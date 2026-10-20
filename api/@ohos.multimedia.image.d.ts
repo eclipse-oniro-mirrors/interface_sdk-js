@@ -3871,6 +3871,47 @@ declare namespace image {
   }
 
   /**
+   * Purgeable memory modes requested when decoding a PixelMap.
+   *
+   * @syscap SystemCapability.Multimedia.Image.ImageSource
+   * @since 26.0.0 dynamiconly
+   */
+  enum PurgeableMode {
+    /**
+     * Do not request purgeable memory. A system debugging parameter may override this mode.
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    NONE = 0,
+
+    /**
+     * Request discard-and-rebuild memory. If association fails, decoding still returns an ordinary PixelMap.
+     * Successful association supplies one initial pin reference to the caller.
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    REBUILD = 1,
+
+    /**
+     * Reserved for disk swap-in. Currently returns an ordinary PixelMap.
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    SWAP = 2,
+
+    /**
+     * Reserved for future extension. Currently returns an ordinary PixelMap.
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    RESERVED = 3
+  }
+
+  /**
    * Describes the image decoding options.
    *
    * @syscap SystemCapability.Multimedia.Image.ImageSource
@@ -4015,6 +4056,19 @@ declare namespace image {
      * @since 23 static
      */
     desiredDynamicRange?: DecodingDynamicRange;
+
+    /**
+     * Requests purgeable memory for the decoded PixelMap. Association failure does not fail decoding; use
+     * {@link PixelMap.isPurgeable} to query the actual result. Modes SWAP and RESERVED currently return an ordinary
+     * PixelMap. A successfully associated PixelMap starts with one pin reference managed by the caller.
+     * The built-in rebuilder retains a complete encoded input snapshot and decoding options, not subsequent pixel
+     * edits. To preserve later edits, register a custom rebuilder through the C API or disable purgeable memory.
+     *
+     * @default PurgeableMode.NONE
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    purgeableMode?: PurgeableMode;
 
     /**
      * Image quality.
@@ -5593,6 +5647,60 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
    * @since 23 static
    */
   interface PixelMap {
+    /**
+     * Queries whether this PixelMap is associated with purgeable memory. Does not pin, rebuild, or query whether
+     * the content has been reclaimed. The result describes the query instant only.
+     *
+     * @returns { boolean } True if associated; false for ordinary or disabled PixelMaps, or if the feature is disabled.
+     * @throws { BusinessError } 7600201 - The PixelMap has been released or passed to another thread.
+     * @throws { BusinessError } 7600303 - The backend reports an invalid purgeable status.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @since 26.0.0 dynamiconly
+     */
+    isPurgeable(): boolean;
+
+    /**
+     * Pins purgeable pixel content before reading or writing it. May rebuild reclaimed content; successful return
+     * means the content is valid and protected from reclamation. While associated, each successful call adds one pin
+     * reference, paired with one {@link unpinPurgeableMemory} call. Successful association during decoding already
+     * provides one initial pin reference. Does not replace {@link release} or provide exclusive pixel access.
+     * This synchronous method may block the UI thread during rebuilding; use it with care.
+     *
+     * @throws { BusinessError } 7600201 - The PixelMap is ordinary, disabled, released, or passed to another thread,
+     *     or purgeable support is disabled.
+     * @throws { BusinessError } 7600303 - The pixel content cannot be pinned or rebuilt.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @since 26.0.0 dynamiconly
+     */
+    pinPurgeableMemory(): void;
+
+    /**
+     * Releases one pin reference when the caller temporarily stops using pixel content. The content may be reclaimed
+     * when the total count reaches zero, but is not necessarily reclaimed immediately. Do not read or write
+     * unprotected content. This method does not release the PixelMap object.
+     *
+     * @throws { BusinessError } 7600201 - The PixelMap is ordinary, disabled, released, or passed to another thread,
+     *     or purgeable support is disabled.
+     * @throws { BusinessError } 7600303 - The pin count is invalid, already zero, or the operation fails.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @since 26.0.0 dynamiconly
+     */
+    unpinPurgeableMemory(): void;
+
+    /**
+     * Converts associated pixel memory to ordinary memory and releases its rebuild resources. The backend performs
+     * any necessary restoration. Retains the original PixelMap and pixel buffer, accepts outstanding pins, and cannot
+     * be reversed. Ordinary PixelMaps and repeated calls succeed. Afterwards Pin/Unpin and C rebuilder registration
+     * are unsupported. The PixelMap must still be released through {@link release} when no longer needed.
+     * This synchronous method may block the UI thread during restoration; use it with care.
+     *
+     * @throws { BusinessError } 7600201 - The PixelMap has been released or passed to another thread.
+     * @throws { BusinessError } 7600303 - Failed to disable purgeable memory.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @since 26.0.0 dynamiconly
+     */
+    disablePurgeable(): void;
+
     /**
      * Whether the image pixels are editable. **true** if editable, **false** otherwise. The value **false** provides
      * better image rendering and transmission performance.<br>

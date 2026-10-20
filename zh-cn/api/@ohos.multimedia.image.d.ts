@@ -3808,6 +3808,47 @@ declare namespace image {
   }
 
   /**
+   * 解码创建PixelMap时请求的purgeable内存模式。
+   *
+   * @syscap SystemCapability.Multimedia.Image.ImageSource
+   * @since 26.0.0 dynamiconly
+   */
+  enum PurgeableMode {
+    /**
+     * 不请求关联purgeable内存。系统调试参数可能覆盖此模式。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    NONE = 0,
+
+    /**
+     * 请求丢弃重建型内存。关联失败不影响解码成功，仍返回普通PixelMap。
+     * 成功关联时为调用方提供一次初始Pin引用。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    REBUILD = 1,
+
+    /**
+     * 预留落盘换入模式，当前返回普通PixelMap。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    SWAP = 2,
+
+    /**
+     * 预留扩展模式，当前返回普通PixelMap。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    RESERVED = 3
+  }
+
+  /**
    * 图像解码设置选项。
    *
    * @syscap SystemCapability.Multimedia.Image.ImageSource
@@ -3942,6 +3983,18 @@ declare namespace image {
      * @since 23 static
      */
     desiredDynamicRange?: DecodingDynamicRange;
+
+    /**
+     * 请求为解码后的PixelMap关联purgeable内存。关联失败不会导致解码失败，实际结果通过{@link PixelMap.isPurgeable}查询。
+     * SWAP和RESERVED模式当前返回普通PixelMap。成功关联的PixelMap初始带有一次由调用方管理的Pin引用。
+     * 内置重建器保存完整编码输入的独立快照和解码选项，不记录后续像素编辑。
+     * 若需保留后续编辑结果，应通过C API注册自定义重建器，或取消purgeable关联。
+     *
+     * @default PurgeableMode.NONE
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @since 26.0.0 dynamiconly
+     */
+    purgeableMode?: PurgeableMode;
 
     /**
      * 画质效果等级。
@@ -5618,6 +5671,55 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
    * @since 23 static
    */
   interface PixelMap {
+    /**
+     * 查询PixelMap是否关联purgeable内存。不执行Pin或重建，也不查询像素内容是否已经被回收。
+     * 返回值仅描述查询时刻的关联状态。
+     *
+     * @returns { boolean } 已关联返回true；普通、已取消关联的PixelMap或功能未启用时返回false。
+     * @throws { BusinessError } 7600201 - PixelMap已释放或已传递到其他线程。
+     * @throws { BusinessError } 7600303 - 底层返回无效的purgeable状态。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @since 26.0.0 dynamiconly
+     */
+    isPurgeable(): boolean;
+
+    /**
+     * 在读写purgeable像素内容前获取Pin保护。已回收的内容可能触发重建，正常返回表示内容有效且受到回收保护。
+     * 保持关联时，每次成功调用增加一次Pin引用，需要配对一次{@link unpinPurgeableMemory}。
+     * 解码成功关联时已经提供一次初始Pin引用。此接口不能替代{@link release}，也不提供像素访问互斥锁。
+     * 同步接口，重建可能阻塞UI线程，应谨慎使用。
+     *
+     * @throws { BusinessError } 7600201 - PixelMap为普通、已取消关联、已释放或已传递到其他线程的对象，或功能未启用。
+     * @throws { BusinessError } 7600303 - 像素内容无法获得Pin保护或重建失败。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @since 26.0.0 dynamiconly
+     */
+    pinPurgeableMemory(): void;
+
+    /**
+     * 调用方短期不使用像素内容时释放一次Pin引用。总计数归零后允许回收，但不表示立即回收。
+     * 不能读写未受到保护的像素内容。此接口不释放PixelMap对象。
+     *
+     * @throws { BusinessError } 7600201 - PixelMap为普通、已取消关联、已释放或已传递到其他线程的对象，或功能未启用。
+     * @throws { BusinessError } 7600303 - Pin计数无效、已经为零或操作失败。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @since 26.0.0 dynamiconly
+     */
+    unpinPurgeableMemory(): void;
+
+    /**
+     * 将已关联的像素内存转换为普通内存，并释放重建资源，底层完成必要的内容恢复。
+     * 保留原PixelMap及像素内存，允许存在尚未释放的Pin，且不可逆。普通PixelMap或重复调用均成功。
+     * 之后Pin/Unpin和C重建器注册均不支持。不再使用时仍需调用{@link release}释放PixelMap。
+     * 同步接口，恢复内容可能阻塞UI线程，应谨慎使用。
+     *
+     * @throws { BusinessError } 7600201 - PixelMap已释放或已传递到其他线程。
+     * @throws { BusinessError } 7600303 - 取消purgeable关联失败。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @since 26.0.0 dynamiconly
+     */
+    disablePurgeable(): void;
+
     /**
      * 图像像素是否可被编辑。true表示可被编辑，false表示不可被编辑。为false时，图像的渲染和传输性能更好。
      *
