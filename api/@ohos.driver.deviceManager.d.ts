@@ -198,7 +198,6 @@ declare namespace deviceManager {
    * @returns { Array<Readonly<DeviceInfo>> } List of detailed information about peripherals.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission denied. A non-system application cannot call a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Incorrect parameter types.
    * @throws { BusinessError } 26300001 - ExternalDeviceManager service exception.
    * @syscap SystemCapability.Driver.ExternalDevice
    * @systemapi
@@ -216,7 +215,6 @@ declare namespace deviceManager {
    * @returns { Array<Readonly<DriverInfo>> } List of detailed information about peripheral drivers.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission denied. A non-system application cannot call a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Incorrect parameter types.
    * @throws { BusinessError } 26300001 - ExternalDeviceManager service exception.
    * @syscap SystemCapability.Driver.ExternalDevice
    * @systemapi
