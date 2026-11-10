@@ -14557,6 +14557,18 @@ declare namespace window {
      * @since 26.0.0 dynamic&static
      */
     zLevelAboveParentLoosened?: boolean;
+
+    /**
+     * Whether bind the dock icon and the hover thumbnail preview.
+     * If true, the current window will display its icon and hover thumbnail preview on the dock.
+     *
+     * @default false
+     * @type { ?boolean }
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bindDock?: boolean;
   }
   /**
    * Implements a window manager, which manages each basic window unit, that is, [Window]{@link @ohos.window} instance.
