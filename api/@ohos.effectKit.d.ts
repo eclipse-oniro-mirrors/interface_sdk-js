@@ -433,16 +433,23 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * Edge light and shadow intensity. The x component indicates the light intensity, and the y component
-     * indicates the shadow intensity. Value range of each component (tentative): [0, +∞); the specific range
-     * is to be confirmed.
+     * Edge light intensity. Value range: [0, +∞). Default value: 0.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    edgeLightIntensity: common2D.Point;
+    edgeLightIntensity: double;
+    /**
+     * Edge shadow intensity. Value range: [0, +∞). Default value: 0.
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeDarkIntensity: double;
     /**
      * Spot light position. The coordinate origin is at the top-left corner, the positive X-axis points right,
      * and the positive Y-axis points downward. The x and y components indicate the horizontal and vertical

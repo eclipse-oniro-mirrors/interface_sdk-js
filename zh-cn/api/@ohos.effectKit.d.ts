@@ -357,14 +357,23 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * 边缘光影强度，x分量表示光照强度，y分量表示阴影强度。各分量的取值范围暂定为[0, +∞)，具体范围待确认。
+     * 边缘光强度。取值范围为[0, +∞)。默认值为0。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    edgeLightIntensity: common2D.Point;
+    edgeLightIntensity: double;
+    /**
+     * 边缘阴影强度。取值范围为[0, +∞)。默认值为0。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeDarkIntensity: double;
     /**
      * 点光源位置，坐标原点在左上角，x轴向右为正，y轴向下为正，x、y分量分别表示横坐标和纵坐标，单位为px，取值不限。
      *
