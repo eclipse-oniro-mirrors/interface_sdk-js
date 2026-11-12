@@ -271,7 +271,7 @@ declare namespace effectKit {
     getEffectPixelMap(useCpuRender : boolean): Promise<image.PixelMap>;
 
     /**
-     * 将浮雕效果添加至效果链表，并返回链表头节点。该效果沿图像主体轮廓生成透明描边以呈现浮雕反光，
+     * 将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
      * 并模拟折射、边缘光照、阴影、点光源、方向光等多重光效。支持调整描边宽度以及多重光效参数。
      *
      * > **说明：**
@@ -279,15 +279,15 @@ declare namespace effectKit {
      * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入图像可能产生异常效果。
      *
-     * @param { double } outlineWidth - 透明描边宽度，用于呈现浮雕反光作用，单位为px。取值范围为[0, +∞)。值为0时不生成描边。
-     * @param { EmbossOptions } [embossOptions] - 可选参数，多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。不填写时取默认值。
+     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * @param { EmbossParam } [embossParam] - 可选参数，浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。不填写时取默认值。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(outlineWidth: double, embossOptions?: EmbossOptions): Filter;
+    emboss(outlineWidth: double, embossParam?: EmbossParam): Filter;
 
     /**
      * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱色带，
@@ -298,16 +298,16 @@ declare namespace effectKit {
      * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明。
      * > 不符合该标准的输入图像可能产生异常效果。
      *
-     * @param { number } outlineWidth - 描边宽度，取正整数，单位为px。取值范围为[0, +∞)。
-     * @param { IridescenceOptions } [iridescenceOptions] - 可选参数，光谱相关参数，包含光谱条纹密度、光谱方向、进度。
-     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置，包括阴影半径、偏移距离、光照方向、颜色和透明度。不传时使用默认阴影配置生成阴影。
+     * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，用于设置阴影模糊半径、阴影偏移距离、光照方向、以及阴影颜色和透明度。不传时使用默认阴影配置。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    iridescence(outlineWidth: number, iridescenceOptions?: IridescenceOptions, shadowOptions?: ShadowOptions): Filter;
+    iridescence(iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
   }
 
   /**
@@ -318,9 +318,9 @@ declare namespace effectKit {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  interface EmbossOptions {
+  interface EmbossParam {
     /**
-     * 折射率，用于控制折射采样的偏移距离。取值范围暂定为[0, 10.0]，具体范围待确认。
+     * 折射率，用于控制折射采样的偏移距离。取值范围暂定为[0, 10.0]，超出取值范围时按边界值截断，具体范围待确认。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -329,7 +329,7 @@ declare namespace effectKit {
      */
     refractionRate: double;
     /**
-     * 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。取值范围暂定为[0.0, 2.0]，具体范围待确认。
+     * 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。取值范围暂定为[0.0, 2.0]，超出取值范围时按边界值截断，具体范围待确认。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -338,7 +338,7 @@ declare namespace effectKit {
      */
     dirIntensity: double;
     /**
-     * 边缘光带宽度，单位为px。取值范围为[0, outlineWidth]。根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
+     * 边缘光带宽度，单位为px。取值范围为[0, outlineWidth]，超出取值范围时按边界值截断。根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -347,7 +347,7 @@ declare namespace effectKit {
      */
     edgeLightWidth: double;
     /**
-     * 边缘光的衰减起始位置，采用归一化距离表示，取值范围[0, 1]：外边界处为0，贴纸边界处为1。
+     * 边缘光的衰减起始位置，采用归一化距离表示，取值范围[0, 1]：外边界处为0，贴纸边界处为1。超出取值范围时按边界值截断。
      * 从该参数指定的位置至贴纸边界，边界光效果逐渐减弱至0。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -357,7 +357,7 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * 边缘光强度。取值范围为[0, +∞)。默认值为0。
+     * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -366,7 +366,7 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * 边缘阴影强度。取值范围为[0, +∞)。默认值为0。
+     * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -384,7 +384,7 @@ declare namespace effectKit {
      */
     spotLightCenter: common2D.Point;
     /**
-     * 点光源整体亮度系数，同时控制其漫反射和高光强度。取值范围暂定为[0.0, 1.0]，具体范围待确认。
+     * 点光源整体亮度系数，同时控制其漫反射和高光强度。取值范围暂定为[0.0, 1.0]，超出取值范围时按边界值截断，具体范围待确认。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -420,87 +420,38 @@ declare namespace effectKit {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  interface IridescenceOptions {
+  interface IridescenceParam {
     /**
-     * 可选参数，光谱条纹密度系数，用于控制色彩梯度条纹的疏密。以乘数作用于余弦函数的自变量，
-     * 值越大，同一区域内的光谱周期数越多、条纹越密集。取值范围为[0, +∞)。
-     * 单个周期宽度为(.../frequency) px。未填写时默认为1.0。
+     * 光谱条纹密度系数，用于控制色彩梯度条纹的疏密。以乘数作用于余弦函数的自变量，
+     * 值越大，同一区域内的光谱周期数越多、条纹越密集。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * 单个周期宽度为(2π/frequency) px。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    frequency?: number;
+    frequency: number;
     /**
-     * 可选参数，光谱流动方向，与色带垂直。x轴向右为正，y轴向下为正。
-     * 取值为(0, 0)时，色带沿竖直方向排列。未填写时默认为(1.0, 1.0)。
+     * 光谱流动方向，与色带垂直。x轴向右为正，y轴向下为正。
+     * 取值为(0, 0)时，色带沿竖直方向排列。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    direction?: common2D.Point;
+    direction: common2D.Point;
     /**
-     * 可选参数，进度，用于驱动光谱流动。取值范围为[0, 1]。随着值增大，颜色沿direction指定的方向移动；
-     * 从0增大至1时，恰好移动一个周期。未填写时默认为0。
+     * 进度，用于驱动光谱流动。取值范围为[0, 1]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；
+     * 从0增大至1时，恰好移动一个周期。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    progress?: number;
-  }
-
-  /**
-   * 阴影属性集合，用于控制阴影的模糊程度、偏移效果、颜色和透明度。
-   *
-   * @syscap SystemCapability.Multimedia.Image.Core
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  interface ShadowOptions {
-    /**
-     * 阴影模糊半径，单位为px。取值范围为[0, +∞)。值为0时不进行模糊；值越大，阴影边缘越柔和。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    radius: number;
-    /**
-     * 阴影偏移距离，单位为px。取值范围为[0, +∞)。用于模拟主体悬浮于投影平面上方的效果，
-     * 配合lightDirection控制阴影偏移。值为0时不发生偏移；值越大，阴影偏移越远。该参数不影响阴影模糊半径。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    elevationShadowOffset: number;
-    /**
-     * 光照方向向量，配合elevationShadowOffset控制阴影偏移。x轴向右为正，y轴向下为正。
-     * 向量为(0, 0)时，阴影不发生偏移。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    lightDirection: common2D.Point;
-    /**
-     * 阴影颜色，可通过Alpha通道设置阴影透明度。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    color: common2D.Color;
+    progress: number;
   }
 
   /**

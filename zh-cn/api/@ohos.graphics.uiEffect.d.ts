@@ -467,23 +467,26 @@ declare namespace uiEffect {
     mapColorByBrightness(colors: Array<Color>, positions: Array<double>): Filter;
 
     /**
-     * 为组件内容添加浮雕效果。该效果沿内容主体轮廓生成透明描边以呈现浮雕反光，
+     * 为组件内容添加浮雕效果。该效果提取内容中非透明区域的轮廓生成透明描边以呈现浮雕反光，
      * 并模拟折射、边缘光照、阴影、点光源、方向光等多重光效。支持调整描边宽度以及多重光效参数。
      *
      * > **说明**
      * >
+     * > 建议作为前景滤镜使用。
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
+     * > 与effectKit不同，UIEffect不会截断超出图像范围的效果，效果可以超出组件大小，
+     * > 但这需要额外的外扩适配，否则会出现脏区刷新异常的问题。
      *
-     * @param { double } outlineWidth - 透明描边宽度，用于呈现浮雕反光作用，单位为px。取值范围为[0, +∞)。值为0时不生成描边。
-     * @param { EmbossOptions } [embossOptions] - 可选参数，多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。不填写时取默认值。
+     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * @param { EmbossParam } [embossParam] - 可选参数，浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。不填写时取默认值。
      * @returns { Filter } - 返回挂载了浮雕效果的Filter。
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(outlineWidth: double, embossOptions?: EmbossOptions): Filter;
+    emboss(outlineWidth: double, embossParam?: EmbossParam): Filter;
 
     /**
      * 为组件内容添加镭射效果。该效果根据光谱参数在组件内容上生成光谱色带，
@@ -491,19 +494,22 @@ declare namespace uiEffect {
      *
      * > **说明**
      * >
+     * > 建议作为前景滤镜使用。
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
+     * > 与effectKit不同，UIEffect不会截断超出图像范围的效果，效果可以超出组件大小，
+     * > 但这需要额外的外扩适配，否则会出现脏区刷新异常的问题。
      *
-     * @param { number } outlineWidth - 描边宽度，取正整数，单位为px。取值范围为[0, +∞)。
-     * @param { IridescenceOptions } [iridescenceOptions] - 可选参数，光谱相关参数，包含光谱条纹密度、光谱方向、进度。
-     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置，包括阴影半径、偏移距离、光照方向、颜色和透明度。不传时使用默认阴影配置生成阴影。
+     * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，用于设置阴影模糊半径、阴影偏移距离、光照方向、以及阴影颜色和透明度。不传时使用默认阴影配置。
      * @returns { Filter } - 返回挂载了镭射效果的Filter。
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    iridescence(outlineWidth: number, iridescenceOptions?: IridescenceOptions, shadowOptions?: ShadowOptions): Filter;
+    iridescence(iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
   }
 
   /**
@@ -982,10 +988,10 @@ declare namespace uiEffect {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  interface EmbossOptions {
+  interface EmbossParam {
     /**
      * 折射率，用于控制折射采样的偏移距离。
-     * 取值范围暂定为[0, 10.0]，具体范围待确认。
+     * 取值范围暂定为[0, 10.0]，超出取值范围时按边界值截断，具体范围待确认。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -996,7 +1002,7 @@ declare namespace uiEffect {
 
     /**
      * 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。
-     * 取值范围暂定为[0.0, 2.0]，具体范围待确认。
+     * 取值范围暂定为[0.0, 2.0]，超出取值范围时按边界值截断，具体范围待确认。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1006,7 +1012,7 @@ declare namespace uiEffect {
     dirIntensity: double;
 
     /**
-     * 边缘光带宽度，单位为px。取值范围为[0, outlineWidth]。
+     * 边缘光带宽度，单位为px。取值范围为[0, outlineWidth]，超出取值范围时按边界值截断。
      * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
      * @syscap SystemCapability.Graphics.Drawing
@@ -1017,7 +1023,7 @@ declare namespace uiEffect {
     edgeLightWidth: double;
 
     /**
-     * 边缘光的衰减起始位置，采用归一化距离表示，取值范围[0, 1]：外边界处为0，贴纸边界处为1。
+     * 边缘光的衰减起始位置，采用归一化距离表示，取值范围[0, 1]：外边界处为0，贴纸边界处为1。超出取值范围时按边界值截断。
      * 从该参数指定的位置至贴纸边界，边界光效果逐渐减弱至0。
      *
      * @syscap SystemCapability.Graphics.Drawing
@@ -1028,15 +1034,24 @@ declare namespace uiEffect {
     edgeLightFeatherRate: double;
 
     /**
-     * 边缘光影强度，x分量表示光照强度，y分量表示阴影强度。
-     * 各分量的取值范围暂定为[0, +∞)，具体范围待确认。
+     * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    edgeLightIntensity: common2D.Point;
+    edgeLightIntensity: double;
+
+    /**
+     * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0。
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeDarkIntensity: double;
 
     /**
      * 点光源位置，坐标原点在左上角，x轴向右为正，y轴向下为正，
@@ -1051,7 +1066,7 @@ declare namespace uiEffect {
 
     /**
      * 点光源整体亮度系数，同时控制其漫反射和高光强度。
-     * 取值范围暂定为[0.0, 1.0]，具体范围待确认。
+     * 取值范围暂定为[0.0, 1.0]，超出取值范围时按边界值截断，具体范围待确认。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1090,44 +1105,48 @@ declare namespace uiEffect {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  interface IridescenceOptions {
+  interface IridescenceParam {
     /**
-     * 可选参数，光谱条纹密度系数，用于控制色彩梯度条纹的疏密。以乘数作用于余弦函数的自变量，
-     * 值越大，同一区域内的光谱周期数越多、条纹越密集。取值范围为[0, +∞)。
-     * 单个周期宽度为(.../frequency) px。未填写时默认为1.0。
+     * 光谱条纹密度系数，用于控制色彩梯度条纹的疏密。以乘数作用于余弦函数的自变量，
+     * 值越大，同一区域内的光谱周期数越多、条纹越密集。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * 单个周期宽度为(2π/frequency) px。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    frequency?: number;
+    frequency: number;
 
     /**
-     * 可选参数，光谱流动方向，与色带垂直。x轴向右为正，y轴向下为正。
-     * 取值为(0, 0)时，色带沿竖直方向排列。未填写时默认为(1.0, 1.0)。
+     * 光谱流动方向，与色带垂直。x轴向右为正，y轴向下为正。
+     * 取值为(0, 0)时，色带沿竖直方向排列。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    direction?: common2D.Point;
+    direction: common2D.Point;
 
     /**
-     * 可选参数，进度，用于驱动光谱流动。取值范围为[0, 1]。随着值增大，颜色沿direction指定的方向移动；
-     * 从0增大至1时，恰好移动一个周期。未填写时默认为0。
+     * 进度，用于驱动光谱流动。取值范围为[0, 1]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；
+     * 从0增大至1时，恰好移动一个周期。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    progress?: number;
+    progress: number;
   }
 
   /**
-   * 阴影属性集合，用于控制阴影的模糊程度、偏移效果、颜色和透明度。
+   * 阴影配置参数，用于设置阴影模糊半径、阴影偏移距离、光照方向、以及阴影颜色和透明度。
+   *
+   * > **说明**
+   * >
+   * > 超出图像范围的阴影会被截断。
    *
    * @syscap SystemCapability.Graphics.Drawing
    * @systemapi
@@ -1136,46 +1155,45 @@ declare namespace uiEffect {
    */
   interface ShadowOptions {
     /**
-     * 阴影模糊半径，单位为px。取值范围为[0, +∞)。值为0时不进行模糊；值越大，阴影边缘越柔和。
+     * 可选参数，阴影模糊半径，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。值为0时无阴影效果，值越大阴影边缘越柔和。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    radius: number;
+    radius?: double;
 
     /**
-     * 阴影偏移距离，单位为px。取值范围为[0, +∞)。用于模拟主体悬浮于投影平面上方的效果，
-     * 配合lightDirection控制阴影偏移。值为0时不发生偏移；值越大，阴影偏移越远。该参数不影响阴影模糊半径。
+     * 可选参数，光照方向向量，默认值为(0, 0)，取值范围为(-∞, +∞)。X轴向右为正，Y轴向下为正。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    elevationShadowOffset: number;
+    lightDirection?: common2D.Point;
 
     /**
-     * 光照方向向量，配合elevationShadowOffset控制阴影偏移。x轴向右为正，y轴向下为正。
-     * 向量为(0, 0)时，阴影不发生偏移。
+     * 可选参数，阴影偏移距离，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
+     * 该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域，当值为0时，lightDirection为任意方向时，阴影均不发生偏移。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    lightDirection: common2D.Point;
+    shadowDistance?: double;
 
     /**
-     * 阴影颜色，可通过Alpha通道设置阴影透明度。
+     * 可选参数，阴影颜色，默认值为黑色{red:0, green:0, blue:0, alpha:26}。可通过Alpha通道设置阴影透明度。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    color: common2D.Color;
+    color?: common2D.Color;
   }
 
   /**

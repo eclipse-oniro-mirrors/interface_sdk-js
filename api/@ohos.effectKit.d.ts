@@ -328,10 +328,10 @@ declare namespace effectKit {
     getEffectPixelMap(useCpuRender : boolean): Promise<image.PixelMap>;
 
     /**
-     * Adds the emboss effect to the effect chain and returns the head node of the chain. This effect generates a
-     * transparent outline along the main body contour of the image to present the emboss reflection, and simulates
-     * multiple light effects including refraction, edge lighting, shadow, spot light, and directional light. It
-     * supports adjusting the outline width and the multiple light effect parameters.
+     * Adds the emboss effect to the effect chain and returns the head node of the chain. This effect extracts
+     * the edges of non-transparent areas in the image to generate a transparent outline that presents the emboss
+     * reflection, and simulates multiple light effects including refraction, edge lighting, shadow, spot light,
+     * and directional light. It supports adjusting the outline width and the multiple light effect parameters.
      *
      * > **NOTE**
      * >
@@ -339,11 +339,12 @@ declare namespace effectKit {
      * > subject area is fully opaque and the background area is fully transparent. Input images that do not meet
      * > this standard may produce abnormal effects.
      *
-     * @param { double } outlineWidth - Transparent outline width, used to present the emboss reflection, in px.
-     * Value range: [0, +∞). When the value is 0, no outline is generated.
-     * @param { EmbossOptions } [embossOptions] - Optional. Parameters of the multiple light effects, including
-     * refraction, edge lighting, shadow, spot light, and directional light. When not specified, the default
-     * values are used.
+     * @param { double } outlineWidth - Outline width, in px. The subject extends outward with a transparent outline
+     * of the width specified by outlineWidth, which is automatically truncated beyond the image range. Value
+     * range: [0, +∞). Values outside the value range are clamped to the boundary value.
+     * @param { EmbossParam } [embossParam] - Optional. Parameters of the multiple light effects of the emboss
+     * effect, including refraction, edge lighting, shadow, spot light, and directional light. When not
+     * specified, the default values are used.
      * @returns { Filter } Returns the Filter instance with the added effects, for further adding effects or
      * obtaining the processed image.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -351,7 +352,7 @@ declare namespace effectKit {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(outlineWidth: double, embossOptions?: EmbossOptions): Filter;
+    emboss(outlineWidth: double, embossParam?: EmbossParam): Filter;
 
     /**
      * Adds the iridescence and shadow effects to the effect chain and returns the head node of the chain. This
@@ -364,12 +365,14 @@ declare namespace effectKit {
      * > subject area is fully opaque and the background area is fully transparent. Input images that do not meet
      * > this standard may produce abnormal effects.
      *
-     * @param { number } outlineWidth - Outline width, a positive integer, in px. Value range: [0, +∞).
-     * @param { IridescenceOptions } [iridescenceOptions] - Optional. Spectrum-related parameters, including the
-     * spectrum stripe density, spectrum direction, and progress.
-     * @param { ShadowOptions } [shadowOptions] - Optional. Shadow configuration parameters, including the shadow
-     * blur radius, offset distance, light direction, and shadow color and opacity. When not specified, the
-     * default shadow configuration is used to generate the shadow.
+     * @param { IridescenceParam } iridescenceParam - Spectrum-related parameters, used to set the spectrum stripe
+     * density, spectrum direction, and progress.
+     * @param { double } [outlineWidth] - Optional. Outline width, in px. The subject extends outward with a
+     * white edge of the width specified by outlineWidth, which is automatically truncated beyond the image
+     * range. Value range: [0, +∞). Values outside the value range are clamped to the boundary value.
+     * @param { ShadowOptions } [shadowOptions] - Optional. Shadow configuration parameters, used to set the
+     * shadow blur radius, shadow offset distance, light direction, and shadow color and opacity. When not
+     * specified, the default shadow configuration is used.
      * @returns { Filter } Returns the Filter instance with the added effects, for further adding effects or
      * obtaining the processed image.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -377,7 +380,7 @@ declare namespace effectKit {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    iridescence(outlineWidth: number, iridescenceOptions?: IridescenceOptions, shadowOptions?: ShadowOptions): Filter;
+    iridescence(iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
   }
 
   /**
@@ -389,10 +392,11 @@ declare namespace effectKit {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  interface EmbossOptions {
+  interface EmbossParam {
     /**
      * Refraction rate, used to control the offset distance of refraction sampling. Value range (tentative):
-     * [0, 10.0]; the specific range is to be confirmed.
+     * [0, 10.0]; values outside the value range are clamped to the boundary value; the specific range is to
+     * be confirmed.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -402,8 +406,8 @@ declare namespace effectKit {
     refractionRate: double;
     /**
      * Brightness coefficient of the directional light (contour light), whose diffuse reflection result is also
-     * used to control the edge light intensity. Value range (tentative): [0.0, 2.0]; the specific range is to
-     * be confirmed.
+     * used to control the edge light intensity. Value range (tentative): [0.0, 2.0]; values outside the value
+     * range are clamped to the boundary value; the specific range is to be confirmed.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -412,8 +416,9 @@ declare namespace effectKit {
      */
     dirIntensity: double;
     /**
-     * Edge light band width, in px. Value range: [0, outlineWidth]. Pixels within the edge light band are
-     * brightened or darkened according to the light direction and the normal vector at the pixel position.
+     * Edge light band width, in px. Value range: [0, outlineWidth]. Values outside the value range are clamped
+     * to the boundary value. Pixels within the edge light band are brightened or darkened according to the
+     * light direction and the normal vector at the pixel position.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -423,8 +428,9 @@ declare namespace effectKit {
     edgeLightWidth: double;
     /**
      * Attenuation start position of the edge light, expressed as a normalized distance. Value range: [0, 1]:
-     * 0 at the outer boundary and 1 at the sticker boundary. From the position specified by this parameter to
-     * the sticker boundary, the edge light effect gradually decreases to 0.
+     * 0 at the outer boundary and 1 at the sticker boundary. Values outside the value range are clamped to
+     * the boundary value. From the position specified by this parameter to the sticker boundary, the edge
+     * light effect gradually decreases to 0.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -433,7 +439,8 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * Edge light intensity. Value range: [0, +∞). Default value: 0.
+     * Edge light intensity. Value range: [0, +∞). Values outside the value range are clamped to the boundary
+     * value. Default value: 0.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -442,7 +449,8 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * Edge shadow intensity. Value range: [0, +∞). Default value: 0.
+     * Edge shadow intensity. Value range: [0, +∞). Values outside the value range are clamped to the boundary
+     * value. Default value: 0.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -463,7 +471,8 @@ declare namespace effectKit {
     spotLightCenter: common2D.Point;
     /**
      * Overall brightness coefficient of the spot light, which controls both its diffuse reflection and specular
-     * intensity. Value range (tentative): [0.0, 1.0]; the specific range is to be confirmed.
+     * intensity. Value range (tentative): [0.0, 1.0]; values outside the value range are clamped to the
+     * boundary value; the specific range is to be confirmed.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -501,94 +510,41 @@ declare namespace effectKit {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  interface IridescenceOptions {
+  interface IridescenceParam {
     /**
-     * Optional. Spectrum stripe density coefficient, used to control the density of the color gradient stripes.
+     * Spectrum stripe density coefficient, used to control the density of the color gradient stripes.
      * It acts as a multiplier on the argument of the cosine function. A larger value produces more spectrum
-     * periods and denser stripes within the same area. Value range: [0, +∞). The width of a single period is
-     * (.../frequency) px. Default value: 1.0.
+     * periods and denser stripes within the same area. Value range: [0, +∞). Values outside the value range
+     * are clamped to the boundary value. The width of a single period is (2π/frequency) px.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    frequency?: number;
+    frequency: number;
     /**
-     * Optional. Spectrum flow direction, perpendicular to the color bands. The positive X-axis points right,
+     * Spectrum flow direction, perpendicular to the color bands. The positive X-axis points right,
      * and the positive Y-axis points downward. When the value is (0, 0), the color bands are arranged along the
-     * vertical direction. Default value: (1.0, 1.0).
+     * vertical direction.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    direction?: common2D.Point;
+    direction: common2D.Point;
     /**
-     * Optional. Progress, used to drive the spectrum flow. Value range: [0, 1]. As the value increases, the
-     * colors move along the direction specified by direction; when the value increases from 0 to 1, the colors
-     * move exactly one period. Default value: 0.
+     * Progress, used to drive the spectrum flow. Value range: [0, 1]. Values outside the value range are
+     * clamped to the boundary value. As the value increases, the colors move along the direction specified
+     * by direction; when the value increases from 0 to 1, the colors move exactly one period.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    progress?: number;
-  }
-
-  /**
-   * Shadow attribute set, used to control the shadow blur degree, offset effect, color, and opacity.
-   *
-   * @syscap SystemCapability.Multimedia.Image.Core
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  interface ShadowOptions {
-    /**
-     * Shadow blur radius, in px. Value range: [0, +∞). When the value is 0, no blur is performed; a larger
-     * value produces a softer shadow edge.
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    radius: number;
-    /**
-     * Shadow offset distance, in px. Value range: [0, +∞). Used to simulate the effect of the subject floating
-     * above the projection plane, working with lightDirection to control the shadow offset. When the value is
-     * 0, no offset occurs; a larger value produces a farther shadow offset. This parameter does not affect the
-     * shadow blur radius.
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    elevationShadowOffset: number;
-    /**
-     * Light direction vector, working with elevationShadowOffset to control the shadow offset. The positive
-     * X-axis points right, and the positive Y-axis points downward. When the vector is (0, 0), the shadow does
-     * not shift.
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    lightDirection: common2D.Point;
-    /**
-     * Shadow color. The shadow opacity can be set through the Alpha channel.
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    color: common2D.Color;
+    progress: number;
   }
 
   /**
