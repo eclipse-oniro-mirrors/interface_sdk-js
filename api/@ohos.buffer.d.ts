@@ -1217,7 +1217,7 @@ declare namespace buffer {
     writeBigInt64LE(value: bigint, offset?: int): int;
 
     /**
-     * Writes a 64-bit, big-endian, signed big integer to this **Buffer** object at the specified offset.
+     * Writes a 64-bit, big-endian, unsigned big integer to this **Buffer** object at the specified offset.
      *
      * @param { bigint } value - Data to write.
      * @param { int } [offset] - Offset. The default value is **0**. Value range: 0 <= offset <= Buffer.length - 8

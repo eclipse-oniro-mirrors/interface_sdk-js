@@ -2889,7 +2889,8 @@ declare namespace collections {
      * @param { ArrayBuffer } buffer - ArrayBuffer object used to construct the ArkTS Uint8Array. The number of bytes
      *     occupied by the buffer must be an integer multiple of 1.
      * @param { number } [byteOffset] - Byte offset of the buffer, beginning at 0. The default value is **0**.
-     * @param { number } [length] - Length of the ArkTS Uint8Array. The default value is **0**.
+     * @param { number } [length] - Length of the ArkTS Uint8Array. The sum of byteOffset and length must not exceed
+           buffer.byteLength; otherwise, an exception is thrown.The default value is buffer.byteLength - byteOffset.
      * @throws { BusinessError } 10200012 - The Uint8Array's constructor cannot be directly invoked.
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform [since 18]
@@ -6570,7 +6571,7 @@ declare namespace collections {
      * @param { number } fromIndex - Start index of the range (inclusive). If **fromIndex** is less than **0** or
      *     greater than or equal to **toIndex**, an error is thrown.
      * @param { number } toIndex - End index of the range (inclusive). If **toIndex** is less than **0** or greater than
-     *     or equal to **length**, an error is thrown.
+     *     **length**, an error is thrown.
      * @returns { boolean } Check result. The value **true** is returned if the bit value exists; otherwise, **false**
      *     is returned.
      * @throws { BusinessError } 10200001 - The value of fromIndex or toIndex is out of range.

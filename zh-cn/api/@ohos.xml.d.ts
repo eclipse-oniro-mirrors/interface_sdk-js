@@ -205,7 +205,7 @@ declare namespace xml {
      * >
      * > 该接口对所添加数据不做标准XML校验处理，请确保所添加的数据符合标准XML规范。例如不允许在CDATA标签中添加包含"\]\]\>"字符串的数据。
      *
-     * @param { string } text - CDATA标签中的数据内容。所组成的XML长度不能超过100000。
+     * @param { string } text - CDATA标签中的数据内容。所组成的XML长度不能超过100000。不能是空字符串。
      * @throws { BusinessError } 10200062 - The cumulative length of xml has exceeded the upper limit 100000.
      * @throws { BusinessError } 10200064 - Cannot be an empty string.
      * @syscap SystemCapability.Utils.Lang
@@ -238,7 +238,7 @@ declare namespace xml {
     /**
      * 写入文档类型。
      *
-     * @param { string } text - 文档类型声明的内容。所组成的XML长度不能超过100000。
+     * @param { string } text - 文档类型声明的内容。所组成的XML长度不能超过100000。不能是空字符串。
      * @throws { BusinessError } 10200062 - The cumulative length of xml has exceeded the upper limit 100000.
      * @throws { BusinessError } 10200064 - Cannot be an empty string.
      * @syscap SystemCapability.Utils.Lang
