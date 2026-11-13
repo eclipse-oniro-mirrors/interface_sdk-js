@@ -888,7 +888,7 @@ declare namespace uiEffect {
      *
      * > **NOTE**
      * >
-     * > It is recommended to use this effect as a material filter or background filter.
+     * > It is applied to the background layer of the component.
      * > The input content should be a cutout image containing only a single subject with a clear contour,
      * > where the subject area is fully opaque and the background area is fully transparent. Input content
      * > that does not meet this standard may produce abnormal effects.
