@@ -521,4 +521,20 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void;
+
+
+  /**
+   * Callback for the notification received event. This callback is triggered when a notification is published,
+   * and is triggered again each time a live view notification is updated.
+   * You should subscribe to this event through the
+   * [adminManager.subscribeNotificationEvent]{@link @ohos.enterprise.adminManager:adminManager.subscribeNotificationEvent}
+   * API.
+   *
+   * @param { common.NotificationInfo } notificationInfo - Notification information, including the hash code,
+   *     the bundle name, the clone index, the name of the application that publishes this notification and the notification type.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onNotificationReceived(notificationInfo: common.NotificationInfo): void;
 }

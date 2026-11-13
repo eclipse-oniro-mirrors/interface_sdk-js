@@ -855,6 +855,89 @@ declare namespace common {
      */
     configs: Array<USBConfigurationInfo>;
   }
+
+  /**
+   * 通知类型。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export enum SlotType {
+    /**
+     * 普通通知。非实况窗通知均为该值，包含发布方未声明通知渠道类型的通知。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    NORMAL = 0,
+
+    /**
+     * 实况窗通知。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    LIVE_VIEW = 1
+  }
+
+
+  /**
+   * 通知信息。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export interface NotificationInfo {
+    /**
+     * 通知的唯一标识符。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    hashCode: string;
+
+    /**
+     * 通知归属应用的包名。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    bundleName: string;
+
+    /**
+     * 应用克隆的索引。
+     * 取值应≥0。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    appIndex: number;
+
+    /**
+     * 应用名称。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    appName: string;
+
+    /**
+     * 通知类型。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    slotType: SlotType;
+  }
 }
 
 export default common;
