@@ -366,7 +366,7 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0。
+     * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
