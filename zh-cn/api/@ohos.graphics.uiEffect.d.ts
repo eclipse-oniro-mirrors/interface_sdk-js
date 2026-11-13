@@ -472,11 +472,11 @@ declare namespace uiEffect {
      *
      * > **说明**
      * >
-     * > 建议作为前景滤镜使用。
+     * > 建议作为材质滤镜或背景滤镜使用。
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
      *
-     * @param { image.PixelMap } pictureMask - 用于确定效果施加范围的遮罩图片，图片中主体区域不透明，其余区域透明。
+     * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
      * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。
      * @returns { Filter } - 返回挂载了浮雕效果的Filter。
@@ -485,7 +485,7 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(pictureMask: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter;
+    emboss(picture: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter;
   }
 
   /**
@@ -760,10 +760,11 @@ declare namespace uiEffect {
      *
      * > **说明**
      * >
+     * > 建议作为材质滤镜或背景滤镜使用。
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
      *
-     * @param { image.PixelMap } pictureMask - 用于确定效果施加范围的遮罩图片，图片中主体区域不透明，其余区域透明。
+     * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
      * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
      * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
      * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
@@ -773,7 +774,7 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    iridescence(pictureMask: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): VisualEffect;
+    iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): VisualEffect;
   }
 
   /**

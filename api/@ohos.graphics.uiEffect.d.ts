@@ -565,12 +565,12 @@ declare namespace uiEffect {
      *
      * > **NOTE**
      * >
-     * > It is recommended to use this filter as a foreground filter.
+     * > It is recommended to use this filter as a material filter or background filter.
      * > The input content should be a cutout image containing only a single subject with a clear contour,
      * > where the subject area is fully opaque and the background area is fully transparent. Input content
      * > that does not meet this standard may produce abnormal effects.
      *
-     * @param { image.PixelMap } pictureMask - The mask image used to determine the range where the effect
+     * @param { image.PixelMap } picture - The image used to determine the range where the effect
      *     is applied. In the image, the subject area is opaque and other areas are transparent.
      * @param { double } outlineWidth - Outline width, in px. The subject extends outward with a transparent
      *     outline of the width specified by outlineWidth, which is automatically truncated beyond the image
@@ -583,7 +583,7 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(pictureMask: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter;
+    emboss(picture: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter;
   }
 
   /**
@@ -888,11 +888,12 @@ declare namespace uiEffect {
      *
      * > **NOTE**
      * >
+     * > It is recommended to use this effect as a material filter or background filter.
      * > The input content should be a cutout image containing only a single subject with a clear contour,
      * > where the subject area is fully opaque and the background area is fully transparent. Input content
      * > that does not meet this standard may produce abnormal effects.
      *
-     * @param { image.PixelMap } pictureMask - The mask image used to determine the range where the effect
+     * @param { image.PixelMap } picture - The image used to determine the range where the effect
      *     is applied. In the image, the subject area is opaque and other areas are transparent.
      * @param { IridescenceParam } iridescenceParam - Spectrum-related parameters, used to set the spectrum
      *     stripe density, spectrum direction, and progress.
@@ -908,7 +909,7 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    iridescence(pictureMask: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double,
+    iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double,
       shadowOptions?: ShadowOptions): VisualEffect;
   }
 
