@@ -477,7 +477,8 @@ declare namespace uiEffect {
      * > 不符合该标准的输入内容可能产生异常效果。
      *
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
-     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。
+     *     取值范围为[0, +∞)，超出取值范围时按边界值截断。
      * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。
      * @returns { Filter } - 返回挂载了浮雕效果的Filter。
      * @syscap SystemCapability.Graphics.Drawing
@@ -766,7 +767,8 @@ declare namespace uiEffect {
      *
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
      * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
-     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。
+     *     取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
      * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
      * @returns { VisualEffect } - 返回挂载了镭射效果的VisualEffect。
      * @syscap SystemCapability.Graphics.Drawing

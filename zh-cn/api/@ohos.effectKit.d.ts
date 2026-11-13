@@ -220,6 +220,47 @@ declare namespace effectKit {
     halftone(halftoneParam: HalftoneParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
 
     /**
+     * 将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
+     * 并模拟折射、边缘光照、阴影、点光源、方向光等多重光效。支持调整描边宽度以及多重光效参数。
+     *
+     * > **说明：**
+     * >
+     * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
+     * > 不符合该标准的输入图像可能产生异常效果。
+     *
+     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。
+     *     取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。
+     * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
+
+    /**
+     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱色带，
+     * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
+     *
+     * > **说明：**
+     * >
+     * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明。
+     * > 不符合该标准的输入图像可能产生异常效果。
+     *
+     * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。
+     *     取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
+     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
+     * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    iridescence(iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
+
+    /**
      * 获取已添加链表效果的源图像的image.PixelMap。常用于图片处理后需要保存或显示结果的场景。
      *
      * > **说明：**
@@ -269,45 +310,6 @@ declare namespace effectKit {
      * @since 23 static
      */
     getEffectPixelMap(useCpuRender : boolean): Promise<image.PixelMap>;
-
-    /**
-     * 将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
-     * 并模拟折射、边缘光照、阴影、点光源、方向光等多重光效。支持调整描边宽度以及多重光效参数。
-     *
-     * > **说明：**
-     * >
-     * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
-     * > 不符合该标准的输入图像可能产生异常效果。
-     *
-     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。
-     * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
-
-    /**
-     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱色带，
-     * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
-     *
-     * > **说明：**
-     * >
-     * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明。
-     * > 不符合该标准的输入图像可能产生异常效果。
-     *
-     * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
-     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
-     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
-     * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    iridescence(iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
   }
 
   /**
