@@ -475,41 +475,17 @@ declare namespace uiEffect {
      * > 建议作为前景滤镜使用。
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
-     * > 与effectKit不同，UIEffect不会截断超出图像范围的效果，效果可以超出组件大小，
-     * > 但这需要额外的外扩适配，否则会出现脏区刷新异常的问题。
      *
+     * @param { image.PixelMap } pictureMask - 用于确定效果施加范围的遮罩图片，图片中主体区域不透明，其余区域透明。
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * @param { EmbossParam } [embossParam] - 可选参数，浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。不填写时取默认值。
+     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。
      * @returns { Filter } - 返回挂载了浮雕效果的Filter。
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(outlineWidth: double, embossParam?: EmbossParam): Filter;
-
-    /**
-     * 为组件内容添加镭射效果。该效果根据光谱参数在组件内容上生成光谱色带，
-     * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
-     *
-     * > **说明**
-     * >
-     * > 建议作为前景滤镜使用。
-     * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
-     * > 不符合该标准的输入内容可能产生异常效果。
-     * > 与effectKit不同，UIEffect不会截断超出图像范围的效果，效果可以超出组件大小，
-     * > 但这需要额外的外扩适配，否则会出现脏区刷新异常的问题。
-     *
-     * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
-     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，用于设置阴影模糊半径、阴影偏移距离、光照方向、以及阴影颜色和透明度。不传时使用默认阴影配置。
-     * @returns { Filter } - 返回挂载了镭射效果的Filter。
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    iridescence(iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
+    emboss(pictureMask: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter;
   }
 
   /**
@@ -777,6 +753,27 @@ declare namespace uiEffect {
      */
     glassMarbleEffect(material: GlassMarbleMaterialParam, marbleShell: GlassMarbleSphereParam | Mask,
       content?: GlassMarbleContentParam): VisualEffect;
+
+    /**
+     * 为组件内容添加镭射效果。该效果根据光谱参数在组件内容上生成光谱色带，
+     * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
+     *
+     * > **说明**
+     * >
+     * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
+     * > 不符合该标准的输入内容可能产生异常效果。
+     *
+     * @param { image.PixelMap } pictureMask - 用于确定效果施加范围的遮罩图片，图片中主体区域不透明，其余区域透明。
+     * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
+     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
+     * @returns { VisualEffect } - 返回挂载了镭射效果的VisualEffect。
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    iridescence(pictureMask: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): VisualEffect;
   }
 
   /**
@@ -1034,7 +1031,7 @@ declare namespace uiEffect {
     edgeLightFeatherRate: double;
 
     /**
-     * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0。
+     * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1044,7 +1041,7 @@ declare namespace uiEffect {
     edgeLightIntensity: double;
 
     /**
-     * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0。
+     * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1116,7 +1113,7 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    frequency: number;
+    frequency: double;
 
     /**
      * 光谱流动方向，与色带垂直。x轴向右为正，y轴向下为正。
@@ -1138,11 +1135,11 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    progress: number;
+    progress: double;
   }
 
   /**
-   * 阴影配置参数，用于设置阴影模糊半径、阴影偏移距离、光照方向、以及阴影颜色和透明度。
+   * 阴影配置参数。
    *
    * > **说明**
    * >
@@ -1165,7 +1162,7 @@ declare namespace uiEffect {
     radius?: double;
 
     /**
-     * 可选参数，光照方向向量，默认值为(0, 0)，取值范围为(-∞, +∞)。X轴向右为正，Y轴向下为正。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
+     * 可选参数，光照方向向量，默认值为(0, 0)，取值范围为(-∞, +∞)。X轴向右为正，Y轴向下为正。光照方向向量表示阴影偏移的方向。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi

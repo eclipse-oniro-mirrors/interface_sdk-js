@@ -569,54 +569,21 @@ declare namespace uiEffect {
      * > The input content should be a cutout image containing only a single subject with a clear contour,
      * > where the subject area is fully opaque and the background area is fully transparent. Input content
      * > that does not meet this standard may produce abnormal effects.
-     * > Unlike effectKit, UIEffect does not truncate effects beyond the image; the effect can exceed the
-     * > component size. However, this requires additional outward expansion adaptation; otherwise,
-     * > dirty-region refresh anomalies may occur.
      *
+     * @param { image.PixelMap } pictureMask - The mask image used to determine the range where the effect
+     *     is applied. In the image, the subject area is opaque and other areas are transparent.
      * @param { double } outlineWidth - Outline width, in px. The subject extends outward with a transparent
      *     outline of the width specified by outlineWidth, which is automatically truncated beyond the image
      *     range. Value range: [0, +∞). Values outside the value range are clamped to the boundary value.
-     * @param { EmbossParam } [embossParam] - Optional. Parameters of the multiple light effects of the emboss
-     *     effect, including refraction, edge lighting, shadow, spot light, and directional light. When not
-     *     specified, the default values are used.
+     * @param { EmbossParam } embossParam - Parameters of the multiple light effects of the emboss
+     *     effect, including refraction, edge lighting, shadow, spot light, and directional light.
      * @returns { Filter } - Returns the Filter with the emboss effect attached.
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(outlineWidth: double, embossParam?: EmbossParam): Filter;
-
-    /**
-     * Adds an iridescence effect to the component content. This effect generates spectrum color bands on the
-     * component content based on the spectrum parameters. It supports adjusting the outline width, spectrum
-     * stripe density, spectrum direction, flow progress, and shadow configuration.
-     *
-     * > **NOTE**
-     * >
-     * > It is recommended to use this filter as a foreground filter.
-     * > The input content should be a cutout image containing only a single subject with a clear contour,
-     * > where the subject area is fully opaque and the background area is fully transparent. Input content
-     * > that does not meet this standard may produce abnormal effects.
-     * > Unlike effectKit, UIEffect does not truncate effects beyond the image; the effect can exceed the
-     * > component size. However, this requires additional outward expansion adaptation; otherwise,
-     * > dirty-region refresh anomalies may occur.
-     *
-     * @param { IridescenceParam } iridescenceParam - Spectrum-related parameters, used to set the spectrum
-     *     stripe density, spectrum direction, and progress.
-     * @param { double } [outlineWidth] - Optional. Outline width, in px. The subject extends outward with a
-     *     white edge of the width specified by outlineWidth, which is automatically truncated beyond the
-     *     image range. Value range: [0, +∞). Values outside the value range are clamped to the boundary value.
-     * @param { ShadowOptions } [shadowOptions] - Optional. Shadow configuration parameters, used to set the
-     *     shadow blur radius, shadow offset distance, light direction, and shadow color and opacity. When
-     *     not specified, the default shadow configuration is used.
-     * @returns { Filter } - Returns the Filter with the iridescence effect attached.
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    iridescence(iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
+    emboss(pictureMask: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter;
   }
 
   /**
@@ -913,6 +880,36 @@ declare namespace uiEffect {
      */
     glassMarbleEffect(material: GlassMarbleMaterialParam, marbleShell: GlassMarbleSphereParam | Mask,
       content?: GlassMarbleContentParam): VisualEffect;
+
+    /**
+     * Adds an iridescence effect to the component content. This effect generates spectrum color bands on the
+     * component content based on the spectrum parameters. It supports adjusting the outline width, spectrum
+     * stripe density, spectrum direction, flow progress, and shadow configuration.
+     *
+     * > **NOTE**
+     * >
+     * > The input content should be a cutout image containing only a single subject with a clear contour,
+     * > where the subject area is fully opaque and the background area is fully transparent. Input content
+     * > that does not meet this standard may produce abnormal effects.
+     *
+     * @param { image.PixelMap } pictureMask - The mask image used to determine the range where the effect
+     *     is applied. In the image, the subject area is opaque and other areas are transparent.
+     * @param { IridescenceParam } iridescenceParam - Spectrum-related parameters, used to set the spectrum
+     *     stripe density, spectrum direction, and progress.
+     * @param { double } [outlineWidth] - Optional. Outline width, in px. The subject extends outward with a
+     *     white edge of the width specified by outlineWidth, which is automatically truncated beyond the
+     *     image range. Value range: [0, +∞). Values outside the value range are clamped to the boundary
+     *     value. Default value: 0.0.
+     * @param { ShadowOptions } [shadowOptions] - Optional. Shadow configuration parameters. When not
+     *     specified, the default shadow configuration is used.
+     * @returns { VisualEffect } - Returns the VisualEffect with the iridescence effect attached.
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    iridescence(pictureMask: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double,
+      shadowOptions?: ShadowOptions): VisualEffect;
   }
 
   /**
@@ -1197,7 +1194,7 @@ declare namespace uiEffect {
 
     /**
      * Edge light intensity. Value range: [0, +∞). Values outside the value range are clamped to the
-     * boundary value. Default value: 0.
+     * boundary value.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1208,7 +1205,7 @@ declare namespace uiEffect {
 
     /**
      * Edge shadow intensity. Value range: [0, +∞). Values outside the value range are clamped to the
-     * boundary value. Default value: 0.
+     * boundary value.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1287,7 +1284,7 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    frequency: number;
+    frequency: double;
 
     /**
      * Spectrum flow direction, perpendicular to the color bands. The positive X-axis points
@@ -1312,12 +1309,11 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    progress: number;
+    progress: double;
   }
 
   /**
-   * Shadow configuration parameters, used to set the shadow blur radius, shadow offset distance,
-   * light direction, and shadow color and opacity.
+   * Shadow configuration parameters.
    *
    * > **NOTE**
    * >
@@ -1343,8 +1339,9 @@ declare namespace uiEffect {
 
     /**
      * Optional. Light direction vector. Default value: (0, 0). Value range: (-∞, +∞). The positive
-     * X-axis direction is to the right, and the positive Y-axis direction is downward. When the vector
-     * is (0, 0), the shadow does not shift for any shadowDistance value.
+     * X-axis direction is to the right, and the positive Y-axis direction is downward. The light
+     * direction vector indicates the direction of shadow offset. When the vector is (0, 0), the
+     * shadow does not shift for any shadowDistance value.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi

@@ -342,9 +342,8 @@ declare namespace effectKit {
      * @param { double } outlineWidth - Outline width, in px. The subject extends outward with a transparent outline
      * of the width specified by outlineWidth, which is automatically truncated beyond the image range. Value
      * range: [0, +∞). Values outside the value range are clamped to the boundary value.
-     * @param { EmbossParam } [embossParam] - Optional. Parameters of the multiple light effects of the emboss
-     * effect, including refraction, edge lighting, shadow, spot light, and directional light. When not
-     * specified, the default values are used.
+     * @param { EmbossParam } embossParam - Parameters of the multiple light effects of the emboss
+     * effect, including refraction, edge lighting, shadow, spot light, and directional light.
      * @returns { Filter } Returns the Filter instance with the added effects, for further adding effects or
      * obtaining the processed image.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -352,7 +351,7 @@ declare namespace effectKit {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(outlineWidth: double, embossParam?: EmbossParam): Filter;
+    emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
 
     /**
      * Adds the iridescence and shadow effects to the effect chain and returns the head node of the chain. This
@@ -369,9 +368,9 @@ declare namespace effectKit {
      * density, spectrum direction, and progress.
      * @param { double } [outlineWidth] - Optional. Outline width, in px. The subject extends outward with a
      * white edge of the width specified by outlineWidth, which is automatically truncated beyond the image
-     * range. Value range: [0, +∞). Values outside the value range are clamped to the boundary value.
-     * @param { ShadowOptions } [shadowOptions] - Optional. Shadow configuration parameters, used to set the
-     * shadow blur radius, shadow offset distance, light direction, and shadow color and opacity. When not
+     * range. Value range: [0, +∞). Values outside the value range are clamped to the boundary value. Default
+     * value: 0.0.
+     * @param { ShadowOptions } [shadowOptions] - Optional. Shadow configuration parameters. When not
      * specified, the default shadow configuration is used.
      * @returns { Filter } Returns the Filter instance with the added effects, for further adding effects or
      * obtaining the processed image.
@@ -439,8 +438,8 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * Edge light intensity. Value range: [0, +∞). Values outside the value range are clamped to the boundary
-     * value. Default value: 0.
+     * Edge light intensity. Value range: [0, +∞). Values outside the value range are clamped to the
+     * boundary value.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -449,8 +448,8 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * Edge shadow intensity. Value range: [0, +∞). Values outside the value range are clamped to the boundary
-     * value. Default value: 0.
+     * Edge shadow intensity. Value range: [0, +∞). Values outside the value range are clamped to the
+     * boundary value.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -522,7 +521,7 @@ declare namespace effectKit {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    frequency: number;
+    frequency: double;
     /**
      * Spectrum flow direction, perpendicular to the color bands. The positive X-axis points right,
      * and the positive Y-axis points downward. When the value is (0, 0), the color bands are arranged along the
@@ -544,7 +543,7 @@ declare namespace effectKit {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    progress: number;
+    progress: double;
   }
 
   /**

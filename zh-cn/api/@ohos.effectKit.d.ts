@@ -280,14 +280,14 @@ declare namespace effectKit {
      * > 不符合该标准的输入图像可能产生异常效果。
      *
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * @param { EmbossParam } [embossParam] - 可选参数，浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。不填写时取默认值。
+     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    emboss(outlineWidth: double, embossParam?: EmbossParam): Filter;
+    emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
 
     /**
      * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱色带，
@@ -299,8 +299,8 @@ declare namespace effectKit {
      * > 不符合该标准的输入图像可能产生异常效果。
      *
      * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
-     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，用于设置阴影模糊半径、阴影偏移距离、光照方向、以及阴影颜色和透明度。不传时使用默认阴影配置。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
+     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -357,7 +357,7 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0。
+     * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -431,7 +431,7 @@ declare namespace effectKit {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    frequency: number;
+    frequency: double;
     /**
      * 光谱流动方向，与色带垂直。x轴向右为正，y轴向下为正。
      * 取值为(0, 0)时，色带沿竖直方向排列。
@@ -451,7 +451,7 @@ declare namespace effectKit {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    progress: number;
+    progress: double;
   }
 
   /**
