@@ -221,16 +221,16 @@ declare namespace effectKit {
 
     /**
      * 将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
-     * 并模拟折射、边缘光照、阴影、点光源、方向光等多重光效。支持调整描边宽度以及多重光效参数。
+     * 并模拟折射、边缘光照、阴影、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
      *
      * > **说明：**
      * >
      * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入图像可能产生异常效果。
      *
-     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。
-     *     取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。
+     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
+     *     超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源和方向光等。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -240,17 +240,18 @@ declare namespace effectKit {
     emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
 
     /**
-     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱色带，
+     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱条纹，
      * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
      *
      * > **说明：**
      * >
      * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明。
+     * >
      * > 不符合该标准的输入图像可能产生异常效果。
      *
-     * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
-     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。
-     *     取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
+     * @param { IridescenceParam } iridescenceParam - 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，
+     *     超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
      * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -313,7 +314,7 @@ declare namespace effectKit {
   }
 
   /**
-   * 浮雕效果多重光效参数集合，用于配置浮雕效果的折射、边缘光照、阴影、点光源、方向光等参数。
+   * 浮雕多重光效参数。
    *
    * @syscap SystemCapability.Multimedia.Image.Core
    * @systemapi
@@ -322,7 +323,8 @@ declare namespace effectKit {
    */
   interface EmbossParam {
     /**
-     * 折射率，用于控制折射采样的偏移距离。取值范围暂定为[0, 10.0]，超出取值范围时按边界值截断，具体范围待确认。
+      * 折射率，用于控制折射采样的偏移距离。取值范围为[0, 10.0]，超出取值范围时按边界值截断。
+      * 0表示无折射效果，10.0表示折射偏移距离最大。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -331,7 +333,8 @@ declare namespace effectKit {
      */
     refractionRate: double;
     /**
-     * 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。取值范围暂定为[0.0, 2.0]，超出取值范围时按边界值截断，具体范围待确认。
+      * 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。取值范围为[0.0, 2.0]，超出取值范围时按边界值截断。
+      * 0表示方向光效果消失，2.0表示方向光亮度最大。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -340,7 +343,9 @@ declare namespace effectKit {
      */
     dirIntensity: double;
     /**
-     * 边缘光带宽度，单位为px。取值范围为[0, outlineWidth]，超出取值范围时按边界值截断。根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
+      * 边缘光带宽度，单位为px。取值范围为[0, outlineWidth]，超出取值范围时按边界值截断。
+      * 0表示无边缘光带，outlineWidth表示边缘光带覆盖整个描边区域。
+      * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -349,8 +354,7 @@ declare namespace effectKit {
      */
     edgeLightWidth: double;
     /**
-     * 边缘光的衰减起始位置，采用归一化距离表示，取值范围[0, 1]：外边界处为0，贴纸边界处为1。超出取值范围时按边界值截断。
-     * 从该参数指定的位置至贴纸边界，边界光效果逐渐减弱至0。
+      * 边缘羽化程度，取值范围为[0, 1]，超出取值范围时按边界值截断。从0到1，边缘从内向外参与羽化，1时整个边缘均被羽化。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -359,7 +363,7 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+      * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。0表示边缘提亮效果消失。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -368,7 +372,7 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+      * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。0表示边缘压暗效果消失。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -377,7 +381,7 @@ declare namespace effectKit {
      */
     edgeDarkIntensity: double;
     /**
-     * 点光源位置，坐标原点在左上角，x轴向右为正，y轴向下为正，x、y分量分别表示横坐标和纵坐标，单位为px，取值不限。
+     * 点光源位置，坐标原点在左上角，x轴向右为正，y轴向下为正，x和y分量分别表示横坐标和纵坐标，单位为px，取值不限。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -386,7 +390,8 @@ declare namespace effectKit {
      */
     spotLightCenter: common2D.Point;
     /**
-     * 点光源整体亮度系数，同时控制其漫反射和高光强度。取值范围暂定为[0.0, 1.0]，超出取值范围时按边界值截断，具体范围待确认。
+      * 点光源整体亮度系数，同时控制其漫反射和高光强度。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。
+      * 0表示点光源效果消失，1.0表示点光源亮度最大。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -395,7 +400,8 @@ declare namespace effectKit {
      */
     spotLightIntensity: double;
     /**
-     * 高光锐利度，对应Blinn-Phong模型中的高光指数。取值范围待定。值越大，高光区域越小、越锐利。
+      * 高光锐利度，对应Blinn-Phong模型中的高光指数。取值范围为[0, 1]，超出取值范围时按边界值截断。
+      * 0表示高光区域最大，1表示高光区域最小、最锐利。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -404,7 +410,8 @@ declare namespace effectKit {
      */
     specPow: double;
     /**
-     * 镜面反射强度，用于在主体正面模拟镜面反光，通过提亮形成高光效果。取值范围待确认。
+      * 镜面反射强度，用于在主体正面模拟镜面反光，通过提亮形成高光效果。取值范围为[0, 1]，超出取值范围时按边界值截断。
+      * 0表示高光效果消失，1表示高光亮度最大。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -415,7 +422,7 @@ declare namespace effectKit {
   }
 
   /**
-   * 光谱相关参数，用于控制光谱条纹密度、光谱方向和进度。
+   * 光谱相关的参数。
    *
    * @syscap SystemCapability.Multimedia.Image.Core
    * @systemapi
@@ -424,9 +431,8 @@ declare namespace effectKit {
    */
   interface IridescenceParam {
     /**
-     * 光谱条纹密度系数，用于控制色彩梯度条纹的疏密。以乘数作用于余弦函数的自变量，
-     * 值越大，同一区域内的光谱周期数越多、条纹越密集。取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * 单个周期宽度为(2π/frequency) px。
+      * 光谱条纹单个周期的宽度，单位为px。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+      * 值越小，同一区域内的光谱周期数越多、条纹越密集；值越大，条纹越稀疏。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -435,8 +441,8 @@ declare namespace effectKit {
      */
     frequency: double;
     /**
-     * 光谱流动方向，与色带垂直。x轴向右为正，y轴向下为正。
-     * 取值为(0, 0)时，色带沿竖直方向排列。
+      * 光谱流动方向，与光谱条纹垂直。x轴向右为正，y轴向下为正。
+      * 取值为(0, 0)时，光谱条纹沿竖直方向排列。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -445,8 +451,8 @@ declare namespace effectKit {
      */
     direction: common2D.Point;
     /**
-     * 进度，用于驱动光谱流动。取值范围为[0, 1]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；
-     * 从0增大至1时，恰好移动一个周期。
+      * 光谱的流动进度，取值范围为[0, 1]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；
+      * 从0增大至1时，恰好移动一个周期。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi

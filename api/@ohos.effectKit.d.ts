@@ -299,14 +299,15 @@ declare namespace effectKit {
 
     /**
      * Adds the iridescence and shadow effects to the effect chain and returns the head node of the chain. This
-     * effect generates spectrum color bands on the image based on the spectrum parameters. It supports adjusting
+     * effect generates spectrum stripes on the image based on the spectrum parameters. It supports adjusting
      * the outline width, spectrum stripe density, spectrum direction, flow progress, and shadow configuration.
      *
      * > **NOTE**
      * >
      * > The input image should be a cutout image containing only a single subject with a clear contour, where the
-     * > subject area is fully opaque and the background area is fully transparent. Input images that do not meet
-     * > this standard may produce abnormal effects.
+     * > subject area is fully opaque and the background area is fully transparent.
+     * >
+     * > Input images that do not meet this standard may produce abnormal effects.
      *
      * @param { IridescenceParam } iridescenceParam - Spectrum-related parameters, used to set the spectrum stripe
      * density, spectrum direction, and progress.
@@ -383,8 +384,7 @@ declare namespace effectKit {
   }
 
   /**
-   * Emboss effect parameter set, used to configure the multiple light effects of the emboss effect, including
-   * refraction, edge lighting, shadow, spot light, and directional light.
+   * Multiple light effect parameters of the emboss effect.
    *
    * @syscap SystemCapability.Multimedia.Image.Core
    * @systemapi
@@ -393,9 +393,9 @@ declare namespace effectKit {
    */
   interface EmbossParam {
     /**
-     * Refraction rate, used to control the offset distance of refraction sampling. Value range (tentative):
-     * [0, 10.0]; values outside the value range are clamped to the boundary value; the specific range is to
-     * be confirmed.
+      * Refraction rate, used to control the offset distance of refraction sampling. Value range: [0, 10.0];
+      * values outside the value range are clamped to the boundary value. 0 indicates no refraction effect,
+      * and 10.0 indicates the maximum refraction offset.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -404,9 +404,10 @@ declare namespace effectKit {
      */
     refractionRate: double;
     /**
-     * Brightness coefficient of the directional light (contour light), whose diffuse reflection result is also
-     * used to control the edge light intensity. Value range (tentative): [0.0, 2.0]; values outside the value
-     * range are clamped to the boundary value; the specific range is to be confirmed.
+      * Brightness coefficient of the directional light (contour light), whose diffuse reflection result is also
+      * used to control the edge light intensity. Value range: [0.0, 2.0]; values outside the value range are
+      * clamped to the boundary value. 0 indicates the directional light effect disappears, and 2.0
+      * indicates the maximum directional light brightness.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -415,9 +416,10 @@ declare namespace effectKit {
      */
     dirIntensity: double;
     /**
-     * Edge light band width, in px. Value range: [0, outlineWidth]. Values outside the value range are clamped
-     * to the boundary value. Pixels within the edge light band are brightened or darkened according to the
-     * light direction and the normal vector at the pixel position.
+      * Edge light band width, in px. Value range: [0, outlineWidth]. Values outside the value range are clamped
+      * to the boundary value. 0 indicates no edge light band, and outlineWidth indicates the edge light
+      * band covers the entire outline. Pixels within the edge light band are brightened or darkened
+      * according to the light direction and the normal vector at the pixel position.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -426,10 +428,9 @@ declare namespace effectKit {
      */
     edgeLightWidth: double;
     /**
-     * Attenuation start position of the edge light, expressed as a normalized distance. Value range: [0, 1]:
-     * 0 at the outer boundary and 1 at the sticker boundary. Values outside the value range are clamped to
-     * the boundary value. From the position specified by this parameter to the sticker boundary, the edge
-     * light effect gradually decreases to 0.
+      * Edge feathering degree. Value range: [0, 1]; values outside the value range are clamped to the
+      * boundary value. As the value increases from 0 to 1, the edge participates in feathering from the
+      * inside out; at 1, the entire edge is feathered.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -438,8 +439,8 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * Edge light intensity. Value range: [0, +∞). Values outside the value range are clamped to the
-     * boundary value.
+      * Edge light intensity. Value range: [0, +∞). Values outside the value range are clamped to the
+      * boundary value. 0 indicates the edge brightening effect disappears.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -448,8 +449,8 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * Edge shadow intensity. Value range: [0, +∞). Values outside the value range are clamped to the
-     * boundary value.
+      * Edge shadow intensity. Value range: [0, +∞). Values outside the value range are clamped to the
+      * boundary value. 0 indicates the edge darkening effect disappears.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -469,9 +470,10 @@ declare namespace effectKit {
      */
     spotLightCenter: common2D.Point;
     /**
-     * Overall brightness coefficient of the spot light, which controls both its diffuse reflection and specular
-     * intensity. Value range (tentative): [0.0, 1.0]; values outside the value range are clamped to the
-     * boundary value; the specific range is to be confirmed.
+      * Overall brightness coefficient of the spot light, which controls both its diffuse reflection and specular
+      * intensity. Value range: [0.0, 1.0]; values outside the value range are clamped to the boundary value.
+      * 0 indicates the spot light effect disappears, and 1.0 indicates the maximum spot light
+      * brightness.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -480,8 +482,9 @@ declare namespace effectKit {
      */
     spotLightIntensity: double;
     /**
-     * Specular sharpness, corresponding to the specular exponent in the Blinn-Phong model. The value range is
-     * to be confirmed. A larger value produces a smaller and sharper highlight area.
+      * Specular sharpness, corresponding to the specular exponent in the Blinn-Phong model. Value range:
+      * [0, 1]; values outside the value range are clamped to the boundary value. 0 indicates the largest
+      * highlight area, and 1 indicates the smallest and sharpest highlight area.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -490,8 +493,10 @@ declare namespace effectKit {
      */
     specPow: double;
     /**
-     * Specular reflection intensity, used to simulate specular reflection on the front of the subject and form
-     * a highlight effect through brightening. The value range is to be confirmed.
+      * Specular reflection intensity, used to simulate specular reflection on the front of the subject and
+      * form a highlight effect through brightening. Value range: [0, 1]; values outside the value range are
+      * clamped to the boundary value. 0 indicates the highlight effect disappears, and 1 indicates
+      * the maximum highlight brightness.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -502,7 +507,7 @@ declare namespace effectKit {
   }
 
   /**
-   * Spectrum-related parameters, used to control the spectrum stripe density, spectrum direction, and progress.
+   * Spectrum-related parameters.
    *
    * @syscap SystemCapability.Multimedia.Image.Core
    * @systemapi
@@ -511,10 +516,9 @@ declare namespace effectKit {
    */
   interface IridescenceParam {
     /**
-     * Spectrum stripe density coefficient, used to control the density of the color gradient stripes.
-     * It acts as a multiplier on the argument of the cosine function. A larger value produces more spectrum
-     * periods and denser stripes within the same area. Value range: [0, +∞). Values outside the value range
-     * are clamped to the boundary value. The width of a single period is (2π/frequency) px.
+      * Width of a single spectrum stripe period, in px. Value range: [0, +∞). Values outside the value
+      * range are clamped to the boundary value. A smaller value produces more spectrum periods and denser
+      * stripes within the same area; a larger value produces sparser stripes.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -523,9 +527,9 @@ declare namespace effectKit {
      */
     frequency: double;
     /**
-     * Spectrum flow direction, perpendicular to the color bands. The positive X-axis points right,
-     * and the positive Y-axis points downward. When the value is (0, 0), the color bands are arranged along the
-     * vertical direction.
+      * Spectrum flow direction, perpendicular to the spectrum stripes. The positive X-axis points right,
+      * and the positive Y-axis points downward. When the value is (0, 0), the spectrum stripes are arranged
+      * along the vertical direction.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -534,9 +538,9 @@ declare namespace effectKit {
      */
     direction: common2D.Point;
     /**
-     * Progress, used to drive the spectrum flow. Value range: [0, 1]. Values outside the value range are
-     * clamped to the boundary value. As the value increases, the colors move along the direction specified
-     * by direction; when the value increases from 0 to 1, the colors move exactly one period.
+      * Spectrum flow progress. Value range: [0, 1]. Values outside the value range are clamped to the
+      * boundary value. As the value increases, the colors move along the direction specified by direction;
+      * when the value increases from 0 to 1, the colors move exactly one period.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi

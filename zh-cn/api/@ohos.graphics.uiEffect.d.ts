@@ -468,18 +468,19 @@ declare namespace uiEffect {
 
     /**
      * 为组件内容添加浮雕效果。该效果提取内容中非透明区域的轮廓生成透明描边以呈现浮雕反光，
-     * 并模拟折射、边缘光照、阴影、点光源、方向光等多重光效。支持调整描边宽度以及多重光效参数。
+     * 并模拟折射、边缘光照、阴影、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
      *
      * > **说明**
      * >
      * > 建议作为材质滤镜或背景滤镜使用。
+     * >
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
      *
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
-     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。
-     *     取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源、方向光等。
+     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
+     *     超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源和方向光等。
      * @returns { Filter } - 返回挂载了浮雕效果的Filter。
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -756,19 +757,20 @@ declare namespace uiEffect {
       content?: GlassMarbleContentParam): VisualEffect;
 
     /**
-     * 为组件内容添加镭射效果。该效果根据光谱参数在组件内容上生成光谱色带，
+     * 为组件内容添加镭射效果。该效果根据光谱参数在组件内容上生成光谱条纹，
      * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
      *
      * > **说明**
      * >
      * > 作用于组件的背景层。
+     * >
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
      *
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
-     * @param { IridescenceParam } iridescenceParam - 光谱相关参数，用于设置光谱条纹密度、光谱方向、以及进度。
-     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。
-     *     取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
+     * @param { IridescenceParam } iridescenceParam - 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，
+     *     超过作用图像范围自动截断。取值范围为[0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
      * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
      * @returns { VisualEffect } - 返回挂载了镭射效果的VisualEffect。
      * @syscap SystemCapability.Graphics.Drawing
@@ -981,7 +983,7 @@ declare namespace uiEffect {
   }
 
   /**
-   * 浮雕效果多重光效参数集合，用于配置浮雕效果的折射、边缘光照、阴影、点光源、方向光等参数。
+   * 浮雕多重光效参数。
    *
    * @syscap SystemCapability.Graphics.Drawing
    * @systemapi
@@ -990,8 +992,8 @@ declare namespace uiEffect {
    */
   interface EmbossParam {
     /**
-     * 折射率，用于控制折射采样的偏移距离。
-     * 取值范围暂定为[0, 10.0]，超出取值范围时按边界值截断，具体范围待确认。
+      * 折射率，用于控制折射采样的偏移距离。
+      * 取值范围为[0, 10.0]，超出取值范围时按边界值截断。0表示无折射效果，10.0表示折射偏移距离最大。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1001,8 +1003,8 @@ declare namespace uiEffect {
     refractionRate: double;
 
     /**
-     * 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。
-     * 取值范围暂定为[0.0, 2.0]，超出取值范围时按边界值截断，具体范围待确认。
+      * 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。
+      * 取值范围为[0.0, 2.0]，超出取值范围时按边界值截断。0表示方向光效果消失，2.0表示方向光亮度最大。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1012,8 +1014,9 @@ declare namespace uiEffect {
     dirIntensity: double;
 
     /**
-     * 边缘光带宽度，单位为px。取值范围为[0, outlineWidth]，超出取值范围时按边界值截断。
-     * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
+      * 边缘光带宽度，单位为px。取值范围为[0, outlineWidth]，超出取值范围时按边界值截断。
+      * 0表示无边缘光带，outlineWidth表示边缘光带覆盖整个描边区域。
+      * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1023,8 +1026,7 @@ declare namespace uiEffect {
     edgeLightWidth: double;
 
     /**
-     * 边缘光的衰减起始位置，采用归一化距离表示，取值范围[0, 1]：外边界处为0，贴纸边界处为1。超出取值范围时按边界值截断。
-     * 从该参数指定的位置至贴纸边界，边界光效果逐渐减弱至0。
+      * 边缘羽化程度，取值范围为[0, 1]，超出取值范围时按边界值截断。从0到1，边缘从内向外参与羽化，1时整个边缘均被羽化。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1034,7 +1036,7 @@ declare namespace uiEffect {
     edgeLightFeatherRate: double;
 
     /**
-     * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+      * 边缘光强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。0表示边缘提亮效果消失。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1044,7 +1046,7 @@ declare namespace uiEffect {
     edgeLightIntensity: double;
 
     /**
-     * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+      * 边缘阴影强度。取值范围为[0, +∞)，超出取值范围时按边界值截断。0表示边缘压暗效果消失。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1055,7 +1057,7 @@ declare namespace uiEffect {
 
     /**
      * 点光源位置，坐标原点在左上角，x轴向右为正，y轴向下为正，
-     * x、y分量分别表示横坐标和纵坐标，单位为px，取值不限。
+     * x和y分量分别表示横坐标和纵坐标，单位为px，取值不限。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1065,8 +1067,8 @@ declare namespace uiEffect {
     spotLightCenter: common2D.Point;
 
     /**
-     * 点光源整体亮度系数，同时控制其漫反射和高光强度。
-     * 取值范围暂定为[0.0, 1.0]，超出取值范围时按边界值截断，具体范围待确认。
+      * 点光源整体亮度系数，同时控制其漫反射和高光强度。
+      * 取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0表示点光源效果消失，1.0表示点光源亮度最大。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1076,8 +1078,8 @@ declare namespace uiEffect {
     spotLightIntensity: double;
 
     /**
-     * 高光锐利度，对应Blinn-Phong模型中的高光指数。取值范围待定。
-     * 值越大，高光区域越小、越锐利。
+      * 高光锐利度，对应Blinn-Phong模型中的高光指数。取值范围为[0, 1]，超出取值范围时按边界值截断。
+      * 0表示高光区域最大，1表示高光区域最小、最锐利。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1087,7 +1089,8 @@ declare namespace uiEffect {
     specPow: double;
 
     /**
-     * 镜面反射强度，用于在主体正面模拟镜面反光，通过提亮形成高光效果。取值范围待确认。
+      * 镜面反射强度，用于在主体正面模拟镜面反光，通过提亮形成高光效果。取值范围为[0, 1]，超出取值范围时按边界值截断。
+      * 0表示高光效果消失，1表示高光亮度最大。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1098,7 +1101,7 @@ declare namespace uiEffect {
   }
 
   /**
-   * 光谱相关参数，用于控制光谱条纹密度、光谱方向和进度。
+   * 光谱相关的参数。
    *
    * @syscap SystemCapability.Graphics.Drawing
    * @systemapi
@@ -1107,9 +1110,8 @@ declare namespace uiEffect {
    */
   interface IridescenceParam {
     /**
-     * 光谱条纹密度系数，用于控制色彩梯度条纹的疏密。以乘数作用于余弦函数的自变量，
-     * 值越大，同一区域内的光谱周期数越多、条纹越密集。取值范围为[0, +∞)，超出取值范围时按边界值截断。
-     * 单个周期宽度为(2π/frequency) px。
+      * 光谱条纹单个周期的宽度，单位为px。取值范围为[0, +∞)，超出取值范围时按边界值截断。
+      * 值越小，同一区域内的光谱周期数越多、条纹越密集；值越大，条纹越稀疏。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1119,8 +1121,8 @@ declare namespace uiEffect {
     frequency: double;
 
     /**
-     * 光谱流动方向，与色带垂直。x轴向右为正，y轴向下为正。
-     * 取值为(0, 0)时，色带沿竖直方向排列。
+      * 光谱流动方向，与光谱条纹垂直。x轴向右为正，y轴向下为正。
+      * 取值为(0, 0)时，光谱条纹沿竖直方向排列。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1130,8 +1132,8 @@ declare namespace uiEffect {
     direction: common2D.Point;
 
     /**
-     * 进度，用于驱动光谱流动。取值范围为[0, 1]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；
-     * 从0增大至1时，恰好移动一个周期。
+      * 光谱的流动进度，取值范围为[0, 1]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；
+      * 从0增大至1时，恰好移动一个周期。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1155,7 +1157,8 @@ declare namespace uiEffect {
    */
   interface ShadowOptions {
     /**
-     * 可选参数，阴影模糊半径，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。值为0时无阴影效果，值越大阴影边缘越柔和。
+      * 可选参数，阴影模糊半径，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
+      * 值为0时无阴影效果，值越大阴影边缘越柔和。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1165,7 +1168,8 @@ declare namespace uiEffect {
     radius?: double;
 
     /**
-     * 可选参数，光照方向向量，默认值为(0, 0)，取值范围为(-∞, +∞)。X轴向右为正，Y轴向下为正。光照方向向量表示阴影偏移的方向。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
+      * 可选参数，光照方向向量，表示阴影偏移的方向，默认值为(0, 0)，取值范围为(-∞, +∞)。
+      * x轴向右为正，y轴向下为正。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1176,7 +1180,8 @@ declare namespace uiEffect {
 
     /**
      * 可选参数，阴影偏移距离，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
-     * 该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域，当值为0时，lightDirection为任意方向时，阴影均不发生偏移。
+      * 该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域。
+      * 当值为0时，lightDirection为任意方向时，阴影均不发生偏移。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
