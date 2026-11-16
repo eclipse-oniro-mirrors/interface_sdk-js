@@ -153,7 +153,7 @@ declare namespace power {
    * 如需获取当前设备的电源模式子模式，请使用[getPowerSubMode]{@link getPowerSubMode}。
    *
    * @returns { DevicePowerMode } 当前设备的电源模式，取值包括标准模式、省电模式、性能模式、扩展省电模式等。当获取当前设备的电源模式失败时返回0，
-   *     该值不在[DevicePowerMode](#devicepowermode9)枚举定义范围内。开发者应检查返回值是否为有效枚举值（600及以上）。
+   *     该值不在[DevicePowerMode](#devicepowermode9)枚举定义范围内。开发者应检查返回值是否为有效枚举值。
    * @syscap SystemCapability.PowerManager.PowerManager.Core
    * @since 9 dynamic
    * @since 23 static
