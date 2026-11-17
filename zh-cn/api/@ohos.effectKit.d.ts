@@ -431,8 +431,8 @@ declare namespace effectKit {
    */
   interface IridescenceParam {
     /**
-      * 光谱条纹单个周期的宽度，单位为px。取值范围为[0, +∞)，超出取值范围时按边界值截断。
-      * 值越小，同一区域内的光谱周期数越多、条纹越密集；值越大，条纹越稀疏。
+      * 频率，用于控制光谱条纹的疏密。值越大，同一区域内的光谱周期数越多、条纹越密集。
+      * 取值范围为[0, +∞)，超出取值范围时按边界值截断。单个周期宽度为(10.0/frequency) px。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi

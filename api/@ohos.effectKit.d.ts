@@ -516,9 +516,10 @@ declare namespace effectKit {
    */
   interface IridescenceParam {
     /**
-      * Width of a single spectrum stripe period, in px. Value range: [0, +∞). Values outside the value
-      * range are clamped to the boundary value. A smaller value produces more spectrum periods and denser
-      * stripes within the same area; a larger value produces sparser stripes.
+      * Frequency, used to control the density of spectrum stripes. A larger value produces more
+      * spectrum periods and denser stripes within the same area. Value range: [0, +∞). Values outside
+      * the value range are clamped to the boundary value. The width of a single period is
+      * (10.0/frequency) px.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
