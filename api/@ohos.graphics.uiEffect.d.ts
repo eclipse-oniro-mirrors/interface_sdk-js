@@ -1142,9 +1142,9 @@ declare namespace uiEffect {
    */
   interface EmbossParam {
     /**
-      * Refraction rate, used to control the offset distance of refraction sampling.
-      * Value range: [0.0, 10.0]; values outside the value range are clamped to the boundary value. 0.0
-      * indicates no refraction effect, and 10.0 indicates the maximum refraction offset.
+     * Refraction rate, used to control the offset distance of refraction sampling.
+     * Value range: [0.0, 10.0]; values outside the value range are clamped to the boundary value. 0.0
+     * indicates no refraction effect, and 10.0 indicates the maximum refraction offset.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1154,11 +1154,11 @@ declare namespace uiEffect {
     refractionRate: double;
 
     /**
-      * Brightness coefficient of the directional light (contour light), whose diffuse reflection result is
-      * also used to control the edge light intensity.
-      * Value range: [0.0, 2.0]; values outside the value range are clamped to the boundary value. 0.0
-      * indicates the directional light effect disappears, and 2.0 indicates the maximum directional
-      * light brightness.
+     * Brightness coefficient of the directional light (contour light), whose diffuse reflection result is
+     * also used to control the edge light intensity.
+     * Value range: [0.0, 2.0]; values outside the value range are clamped to the boundary value. 0.0
+     * indicates the directional light effect disappears, and 2.0 indicates the maximum directional
+     * light brightness.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1168,11 +1168,11 @@ declare namespace uiEffect {
     dirIntensity: double;
 
     /**
-      * Edge light band width, in px. Value range: [0.0, outlineWidth]. Values outside the value range are
-      * clamped to the boundary value. 0.0 indicates no edge light band, and outlineWidth indicates the
-      * edge light band covers the entire outline.
-      * Pixels within the edge light band are brightened or darkened according to the light direction
-      * and the normal vector at the pixel position.
+     * Edge light band width, in px. Value range: [0.0, outlineWidth]. Values outside the value range are
+     * clamped to the boundary value. 0.0 indicates no edge light band, and outlineWidth indicates the
+     * edge light band covers the entire outline.
+     * Pixels within the edge light band are brightened or darkened according to the light direction
+     * and the normal vector at the pixel position.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1182,9 +1182,9 @@ declare namespace uiEffect {
     edgeLightWidth: double;
 
     /**
-      * Edge feathering degree. Value range: [0.0, 1.0]; values outside the value range are clamped to the
-      * boundary value. As the value increases from 0.0 to 1.0, the edge participates in feathering from
-      * the inside out; at 1.0, the entire edge is feathered.
+     * Edge feathering degree. Value range: [0.0, 1.0]; values outside the value range are clamped to the
+     * boundary value. As the value increases from 0.0 to 1.0, the edge participates in feathering from
+     * the inside out; at 1.0, the entire edge is feathered.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1194,8 +1194,8 @@ declare namespace uiEffect {
     edgeLightFeatherRate: double;
 
     /**
-      * Edge light intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
-      * 0.0 indicates the edge brightening effect disappears.
+     * Edge light intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+     * 0.0 indicates the edge brightening effect disappears.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1205,8 +1205,8 @@ declare namespace uiEffect {
     edgeLightIntensity: double;
 
     /**
-      * Edge shadow intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
-      * 0.0 indicates the edge darkening effect disappears.
+     * Edge shadow intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+     * 0.0 indicates the edge darkening effect disappears.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1228,11 +1228,11 @@ declare namespace uiEffect {
     spotLightCenter: common2D.Point;
 
     /**
-      * Overall brightness coefficient of the spot light, which controls both its diffuse reflection and
-      * specular intensity.
-      * Value range: [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0
-      * indicates the spot light effect disappears, and 1.0 indicates the maximum spot light
-      * brightness.
+     * Overall brightness coefficient of the spot light, which controls both its diffuse reflection and
+     * specular intensity.
+     * Value range: [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0
+     * indicates the spot light effect disappears, and 1.0 indicates the maximum spot light
+     * brightness.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1242,9 +1242,9 @@ declare namespace uiEffect {
     spotLightIntensity: double;
 
     /**
-      * Specular sharpness, corresponding to the specular exponent in the Blinn-Phong model. Value range:
-      * [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0 indicates the largest
-      * highlight area, and 1.0 indicates the smallest and sharpest highlight area.
+     * Specular sharpness, corresponding to the specular exponent in the Blinn-Phong model. Value range:
+     * [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0 indicates the largest
+     * highlight area, and 1.0 indicates the smallest and sharpest highlight area.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1254,10 +1254,10 @@ declare namespace uiEffect {
     specPow: double;
 
     /**
-      * Specular reflection intensity, used to simulate specular reflection on the front of the subject
-      * and form a highlight effect through brightening. Value range: [0.0, 1.0]; values outside the value
-      * range are clamped to the boundary value. 0.0 indicates the highlight effect disappears, and
-      * 1.0 indicates the maximum highlight brightness.
+     * Specular reflection intensity, used to simulate specular reflection on the front of the subject
+     * and form a highlight effect through brightening. Value range: [0.0, 1.0]; values outside the value
+     * range are clamped to the boundary value. 0.0 indicates the highlight effect disappears, and
+     * 1.0 indicates the maximum highlight brightness.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1277,9 +1277,9 @@ declare namespace uiEffect {
    */
   interface IridescenceParam {
     /**
-      * Frequency, used to control the density of spectrum stripes. A larger value produces more
-      * spectrum periods and denser stripes within the same area. Value range: [0.0, +∞). Negative values
-      * are treated as 0.0. The width of a single period is (10.0/frequency) px.
+     * Frequency, used to control the density of spectrum stripes. A larger value produces more
+     * spectrum periods and denser stripes within the same area. Value range: [0.0, +∞). Negative values
+     * are treated as 0.0. The width of a single period is (10.0/frequency) px.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1289,9 +1289,9 @@ declare namespace uiEffect {
     frequency: double;
 
     /**
-      * Spectrum flow direction, perpendicular to the spectrum stripes. The positive X-axis points
-      * right, and the positive Y-axis points downward. When the value is (0, 0), the spectrum stripes
-      * are arranged along the vertical direction.
+     * Spectrum flow direction, perpendicular to the spectrum stripes. The positive X-axis points
+     * right, and the positive Y-axis points downward. When the value is (0, 0), the spectrum stripes
+     * are arranged along the vertical direction.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1301,9 +1301,9 @@ declare namespace uiEffect {
     direction: common2D.Point;
 
     /**
-      * Spectrum flow progress. Value range: [0.0, 1.0]. Values outside the value range are clamped to the
-      * boundary value. As the value increases, the colors move along the direction specified by
-      * direction; when the value increases from 0.0 to 1.0, the colors move exactly one period.
+     * Spectrum flow progress. Value range: [0.0, 1.0]. Values outside the value range are clamped to the
+     * boundary value. As the value increases, the colors move along the direction specified by
+     * direction; when the value increases from 0.0 to 1.0, the colors move exactly one period.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1339,10 +1339,10 @@ declare namespace uiEffect {
     radius?: double;
 
     /**
-      * Optional. Light direction vector, indicating the direction of shadow offset. Default value:
-      * (0, 0). Value range: (-∞, +∞). The positive X-axis direction is to the right, and the positive
-      * Y-axis direction is downward. When the vector is (0, 0), the shadow does not shift for any
-      * shadowDistance value.
+     * Optional. Light direction vector, indicating the direction of shadow offset. Default value:
+     * (0, 0). Value range: (-∞, +∞). The positive X-axis direction is to the right, and the positive
+     * Y-axis direction is downward. When the vector is (0, 0), the shadow does not shift for any
+     * shadowDistance value.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
