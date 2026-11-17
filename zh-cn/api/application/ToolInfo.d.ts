@@ -171,6 +171,27 @@ export interface ToolInfo {
    * @since 26.1.0 dynamiconly
    */
   readonly supportedDevices?: Array<string>;
+
+  /**
+   * 标识当前工具是否为长时工具，默认为false。
+   * 注意：本字段仅作为状态声明，不会改变execTool的超时行为。
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  readonly isLongRunningHint?: boolean;
+
+  /**
+   * 标识当前工具是否支持通过cancelSession进行协作式取消，默认为false。true表示可接收取消信号，false表示不支持接收取消信号。
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  readonly cancelable?: boolean;
 }
 
 /**
@@ -292,4 +313,25 @@ export interface SubCommandInfo {
    * @since 26.0.0 dynamiconly
    */
   readonly eventSchemas?: Record<string, Record<string, Object>>;
+
+  /**
+   * 标识当前子命令是否为长时命令，默认为false。
+   * 注意：本字段仅作为状态声明，不会改变execTool的超时行为。
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  readonly isLongRunningHint?: boolean;
+
+  /**
+   * 标识当前子命令是否支持通过cancelSession进行协作式取消，默认为false。true表示可接收取消信号，false表示不支持接收取消信号。
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  readonly cancelable?: boolean;
 }

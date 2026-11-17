@@ -440,6 +440,38 @@ declare namespace cliManager {
   }
 
   /**
+   * Enumerates the cancellation signals that can be sent to a CLI tool process. The values are aligned with the
+   * Linux signal values.
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  enum CancellationSignal {
+    /**
+     * Interrupt signal. This is the default signal sent by {@link cliManager.cancelSession} when no signal
+     * is specified.
+     *
+     * @syscap SystemCapability.Ability.AgentRuntime.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamiconly
+     */
+    SIGINT = 2,
+
+    /**
+     * Termination signal.
+     *
+     * @syscap SystemCapability.Ability.AgentRuntime.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamiconly
+     */
+    SIGTERM = 15
+  }
+
+  /**
    * Describes the session information of a CLI tool or command execution.
    *
    * @syscap SystemCapability.Ability.AgentRuntime.Core
@@ -672,6 +704,42 @@ declare namespace cliManager {
    * @since 26.0.0 dynamiconly
    */
   function clearSession(sessionId: string): Promise<void>;
+
+  /**
+   * Sends a cooperative cancellation signal to the process of a running CLI tool session.
+   *
+   * Unlike {@link clearSession}, which forcibly terminates the tool process with SIGKILL, this method sends the
+   * specified signal (SIGINT by default) to the tool process so that the tool can perform cleanup, persist data,
+   * and return partial results before exiting by itself.
+   *
+   * The session must be created by the caller and be in the RUNNING or SPAWNING state, and the corresponding tool
+   * or subcommand must be declared with **cancelable** in its configuration. This method only guarantees that
+   * the signal has been delivered: it does not wait for the tool to exit and does not change the session state.
+   * If the tool does not exit after the cancellation signal is delivered, call {@link clearSession} to forcibly
+   * terminate it.
+   *
+   * @permission ohos.permission.EXEC_CLI_TOOL
+   * @param { string } sessionId - The session id of target command process.
+   * @param { CancellationSignal } [signal] - The cancellation signal to send.
+   *     <br>- Only members of {@link CancellationSignal} are allowed; any other value causes a parameter error.
+   *     <br>- The default value is {@link CancellationSignal.SIGINT}.
+   * @returns { Promise<void> } The promise returned by the function.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 35600032 - The specified session does not exist or is not running.
+   * @throws { BusinessError } 35600037 - The tool does not support cancellation.
+   * @throws { BusinessError } 35600038 - Failed to send the signal to the tool process.
+   * @throws { BusinessError } 35600039 - The caller is not the session owner.
+   * @throws { BusinessError } 35600050 - System Error.
+   *     <br>1. Failed to connect to the system service;
+   *     <br>2. The system service failed to communicate with the dependent module.
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  function cancelSession(sessionId: string, signal?: CancellationSignal): Promise<void>;
 
   /**
    * Queries the current status and execution result of a session.
