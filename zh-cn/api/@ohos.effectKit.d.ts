@@ -229,7 +229,7 @@ declare namespace effectKit {
      * > 不符合该标准的输入图像可能产生异常效果。
      *
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
-     *     超过作用图像范围自动截断。取值范围为[0.0, +∞)，超出取值范围时按边界值截断。
+     *     超过作用图像范围自动截断。取值范围为[0.0, +∞)。
      * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源和方向光等。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -251,7 +251,7 @@ declare namespace effectKit {
      *
      * @param { IridescenceParam } iridescenceParam - 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。
      * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，
-     *     超过作用图像范围自动截断。取值范围为[0.0, +∞)，超出取值范围时按边界值截断。默认值为0.0。
+     *     超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。
      * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -364,7 +364,7 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-      * 边缘光强度。取值范围为[0.0, +∞)，超出取值范围时按边界值截断。0.0表示边缘提亮效果消失。
+      * 边缘光强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘提亮效果消失。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -373,7 +373,7 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-      * 边缘阴影强度。取值范围为[0.0, +∞)，超出取值范围时按边界值截断。0.0表示边缘压暗效果消失。
+      * 边缘阴影强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -433,7 +433,7 @@ declare namespace effectKit {
   interface IridescenceParam {
     /**
       * 频率，用于控制光谱条纹的疏密。值越大，同一区域内的光谱周期数越多、条纹越密集。
-      * 取值范围为[0.0, +∞)，超出取值范围时按边界值截断。单个周期宽度为(10.0/frequency) px。
+      * 取值范围为[0.0, +∞)，负值按0.0处理。单个周期宽度为(10.0/frequency) px。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi

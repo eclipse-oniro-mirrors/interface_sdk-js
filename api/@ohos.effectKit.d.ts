@@ -285,7 +285,7 @@ declare namespace effectKit {
      *
      * @param { double } outlineWidth - Outline width, in px. The subject extends outward with a transparent outline
       * of the width specified by outlineWidth, which is automatically truncated beyond the image range. Value
-      * range: [0.0, +∞). Values outside the value range are clamped to the boundary value.
+      * range: [0.0, +∞).
      * @param { EmbossParam } embossParam - Parameters of the multiple light effects of the emboss
      * effect, including refraction, edge lighting, shadow, spot light, and directional light.
      * @returns { Filter } Returns the Filter instance with the added effects, for further adding effects or
@@ -313,8 +313,7 @@ declare namespace effectKit {
      * density, spectrum direction, and progress.
      * @param { double } [outlineWidth] - Optional. Outline width, in px. The subject extends outward with a
      * white edge of the width specified by outlineWidth, which is automatically truncated beyond the image
-     * range. Value range: [0.0, +∞). Values outside the value range are clamped to the boundary value. Default
-     * value: 0.0.
+      * range. Value range: [0.0, +∞). Default value: 0.0.
      * @param { ShadowOptions } [shadowOptions] - Optional. Shadow configuration parameters. When not
      * specified, the default shadow configuration is used.
      * @returns { Filter } Returns the Filter instance with the added effects, for further adding effects or
@@ -439,8 +438,8 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-      * Edge light intensity. Value range: [0.0, +∞). Values outside the value range are clamped to the
-      * boundary value. 0.0 indicates the edge brightening effect disappears.
+      * Edge light intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+      * 0.0 indicates the edge brightening effect disappears.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -449,8 +448,8 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-      * Edge shadow intensity. Value range: [0.0, +∞). Values outside the value range are clamped to the
-      * boundary value. 0.0 indicates the edge darkening effect disappears.
+      * Edge shadow intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+      * 0.0 indicates the edge darkening effect disappears.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -517,9 +516,8 @@ declare namespace effectKit {
   interface IridescenceParam {
     /**
       * Frequency, used to control the density of spectrum stripes. A larger value produces more
-      * spectrum periods and denser stripes within the same area. Value range: [0.0, +∞). Values outside
-      * the value range are clamped to the boundary value. The width of a single period is
-      * (10.0/frequency) px.
+      * spectrum periods and denser stripes within the same area. Value range: [0.0, +∞). Negative values
+      * are treated as 0.0. The width of a single period is (10.0/frequency) px.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
