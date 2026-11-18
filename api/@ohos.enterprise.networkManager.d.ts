@@ -1951,7 +1951,8 @@ declare namespace networkManager {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
    * @param { number } netId - ID of the network whose DNS cache is to be cleared. You can obtain the network ID
-   *     from the netId field of NetHandle in the @ohos.net.connection module.
+   *     from the netId field of NetHandle in the @ohos.net.connection module. The value must be greater than or
+   *     equal to 0.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.

@@ -1732,6 +1732,7 @@ declare namespace networkManager {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
    * @param { number } netId - 需要清除DNS缓存的网络ID，可通过@ohos.net.connection模块的NetHandle中的netId字段获取。
+   *     取值范围：大于等于0。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
