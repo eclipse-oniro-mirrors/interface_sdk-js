@@ -1727,15 +1727,17 @@ declare namespace networkManager {
   function setEthernetConfig(admin: Want, networkInterface: string, config: InterfaceConfig): void;
 
   /**
-   * 清除指定网络的DNS缓存。使用异步回调返回结果。
+   * 清除指定网络的DNS缓存。适用于企业网络管理场景，例如在修改域名管控策略后清除DNS缓存，使新的域名解析结果立即生效。
+   * 本接口为同步接口，接口返回时指定网络的DNS缓存已清除。仅超级管理员应用可调用本接口。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
-   * @param { number } netId - 网络ID。取值应≥100。
+   * @param { number } netId - 需要清除DNS缓存的网络ID，可通过@ohos.net.connection模块的NetHandle中的netId字段获取。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
