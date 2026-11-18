@@ -438,7 +438,7 @@ declare namespace applicationManager {
   }
 
   /**
-   * Information about an inhouse application to be installed.
+   * Information about the inhouse application to be installed.
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
@@ -446,23 +446,16 @@ declare namespace applicationManager {
    */
   interface InhouseAppInfo {
     /**
-     * Bundle name of the application to be installed, which must not be an empty string.
+     * Installation manifest of the application, in the JSON object format. MDM Kit reads only the **bundleName**
+     * field of its **app** object, which is the bundle name of the application to install, and transmits the rest
+     * of the manifest as it is. After being converted to a JSON string, the manifest cannot exceed **65536** bytes
+     * in UTF-8.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
      * @since 26.1.0
      */
-    bundleName: string;
-
-    /**
-     * Installation manifest of the application, which must not be an empty string and cannot exceed **65536**
-     * bytes in UTF-8. MDM Kit does not parse the manifest and transmits it as it is.
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    manifest: string;
+    manifest: Record<string, Object>;
 
     /**
      * Modules of the application to be installed. A maximum of **32** modules are supported, and the modules must
@@ -2480,10 +2473,10 @@ declare namespace applicationManager {
   function getAllMainWindowStates(): Array<MainWindowStates>;
 
   /**
-   * Installs inhouse applications for a specified user. An inhouse application is an enterprise application that
+   * Installs an inhouse application for a specified user. An inhouse application is an enterprise application that
    * is not published on an application market. The installation is silent, which means no confirmation is required
-   * on the device. A maximum of **10** applications can be installed at a time, and an installation task is created
-   * for each application.
+   * on the device. An installation task is created for the application. To install multiple applications, call this
+   * API once for each application.
    * Unlike [bundleManager.install]{@link @ohos.enterprise.bundleManager:bundleManager.install} and
    * [bundleManager.installForResult]{@link @ohos.enterprise.bundleManager:bundleManager.installForResult}, which
    * install the package files already stored on the device, or
@@ -2493,14 +2486,16 @@ declare namespace applicationManager {
    *
    * > **NOTE**
    * >
-   * > A successful call to this API only means the installation tasks are accepted, and does not mean the
-   * > applications are installed. The final installation result of each task is returned through the
+   * > A successful call to this API only means the installation task is accepted, and does not mean the
+   * > application is installed. The final installation result is returned through the
    * > [EnterpriseAdminExtensionAbility.onMarketAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onMarketAppInstallResult}
-   * > callback. The installation progress cannot be queried, and the created tasks cannot be cancelled.
-   * > MDM Kit does not parse the installation manifest, and does not check whether the manifest matches the module
-   * > packages. Such adjudication is made by the installation task. If the manifest cannot be parsed, or does not
-   * > match the module packages, or the module package files cannot be read or are too large, or an installation
-   * > task already exists, error code 9201002 is reported. If the **VersionCode** of the application to be
+   * > callback. The installation progress cannot be queried, and the created task cannot be cancelled.
+   * > MDM Kit reads only the **app.bundleName** field from the manifest, and does not check whether the manifest
+   * > matches the module packages. Such adjudication is made by the installation task. If the manifest is empty,
+   * > or cannot be converted to a JSON string, or does not contain the **app.bundleName** field, or the manifest
+   * > exceeds the size limit, or the number of modules exceeds the limit, error code 9200012 is reported. If the
+   * > number of ongoing installation tasks reaches **32**, or the installation task reports a failure other than
+   * > the **VersionCode** issue, error code 9201002 is reported. If the **VersionCode** of the application to be
    * > installed is not greater than that of the installed application, error code 9201030 is reported.
    * > After this API returns, the caller can close the file descriptors opened by itself, because the file
    * > descriptors are copied when they are transmitted across processes.
@@ -2508,8 +2503,7 @@ declare namespace applicationManager {
    * > [systemManager.setInstallLocalEnterpriseAppEnabled]{@link @ohos.enterprise.systemManager:systemManager.setInstallLocalEnterpriseAppEnabled}.
    *
    * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
-   * @param { Array<InhouseAppInfo> } appInfos - Inhouse applications to be installed. The array can contain 1 to
-   *     10 elements.
+   * @param { InhouseAppInfo } appInfo - Information about the inhouse application to be installed.
    * @param { number } accountId - User account ID.
    *     <br>The value must be greater than or equal to 0.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -2519,6 +2513,8 @@ declare namespace applicationManager {
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200007 - The system ability works abnormally.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @throws { BusinessError } 9201002 - Failed to install the application.
    * @throws { BusinessError } 9201030 - Failed to install the HAP because the VersionCode to be updated is not
@@ -2527,7 +2523,7 @@ declare namespace applicationManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function installInhouseApps(appInfos: Array<InhouseAppInfo>, accountId: number): void;
+  function installInhouseApps(appInfo: InhouseAppInfo, accountId: number): void;
 }
 
 export default applicationManager;
