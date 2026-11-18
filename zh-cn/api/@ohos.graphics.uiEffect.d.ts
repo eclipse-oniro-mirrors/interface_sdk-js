@@ -468,7 +468,7 @@ declare namespace uiEffect {
 
     /**
      * 为组件内容添加浮雕效果。该效果提取内容中非透明区域的轮廓生成透明描边以呈现浮雕反光，
-     * 并模拟折射、边缘光照、阴影、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
+     * 并模拟折射、边缘光照、压暗、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
      *
      * > **说明**
      * >
@@ -480,7 +480,7 @@ declare namespace uiEffect {
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
      *     超过作用图像范围自动截断。取值范围为[0.0, +∞)。
-     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源和方向光等。
+     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、压暗、点光源和方向光等。
      * @returns { Filter } - 返回挂载了浮雕效果的Filter。
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1047,7 +1047,7 @@ declare namespace uiEffect {
     edgeLightIntensity: double;
 
     /**
-     * 边缘阴影强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
+      * 边缘压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1159,7 +1159,7 @@ declare namespace uiEffect {
   interface ShadowOptions {
     /**
      * 可选参数，阴影模糊半径，单位为px，取值范围为[0.0, +∞)，默认值为0.0，负值按0.0处理。
-     * 值为0.0时无阴影效果，值越大阴影边缘越柔和。
+      * 值为0.0时阴影消失，值越大阴影边缘越柔和。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi

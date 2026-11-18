@@ -221,7 +221,7 @@ declare namespace effectKit {
 
     /**
      * 将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
-     * 并模拟折射、边缘光照、阴影、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
+     * 并模拟折射、边缘光照、压暗、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
      *
      * > **说明：**
      * >
@@ -230,7 +230,7 @@ declare namespace effectKit {
      *
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
      *     超过作用图像范围自动截断。取值范围为[0.0, +∞)。
-     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、阴影、点光源和方向光等。
+     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、压暗、点光源和方向光等。
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -373,7 +373,7 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * 边缘阴影强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
+      * 边缘压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi

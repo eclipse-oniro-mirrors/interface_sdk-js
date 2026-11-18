@@ -560,7 +560,7 @@ declare namespace uiEffect {
     /**
      * Adds an emboss effect to the component content. This effect extracts the edges of non-transparent
      * areas in the content to generate a transparent outline that presents the emboss reflection, and
-     * simulates multiple light effects including refraction, edge lighting, shadow, spot light, and
+     * simulates multiple light effects including refraction, edge lighting, darkening, spot light, and
      * directional light. It supports adjusting the outline width and the multiple light effect parameters.
      *
      * > **NOTE**
@@ -577,7 +577,7 @@ declare namespace uiEffect {
      *     outline of the width specified by outlineWidth, which is automatically truncated beyond the image
      *     range. Value range: [0.0, +∞).
      * @param { EmbossParam } embossParam - Parameters of the multiple light effects of the emboss
-     *     effect, including refraction, edge lighting, shadow, spot light, and directional light.
+     *     effect, including refraction, edge lighting, darkening, spot light, and directional light.
      * @returns { Filter } - Returns the Filter with the emboss effect attached.
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1205,7 +1205,7 @@ declare namespace uiEffect {
     edgeLightIntensity: double;
 
     /**
-     * Edge shadow intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+      * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
      * 0.0 indicates the edge darkening effect disappears.
      *
      * @syscap SystemCapability.Graphics.Drawing
@@ -1328,7 +1328,7 @@ declare namespace uiEffect {
   interface ShadowOptions {
     /**
      * Optional. Shadow blur radius, in px. Value range: [0.0, +∞). Default value: 0.0. Negative values are
-     * treated as 0.0. When the value is 0.0, no shadow effect is applied.
+     * treated as 0.0. When the value is 0.0, the shadow disappears.
      * A larger value produces a softer shadow edge.
      *
      * @syscap SystemCapability.Graphics.Drawing

@@ -274,7 +274,7 @@ declare namespace effectKit {
     /**
      * Adds the emboss effect to the effect chain and returns the head node of the chain. This effect extracts
      * the edges of non-transparent areas in the image to generate a transparent outline that presents the emboss
-     * reflection, and simulates multiple light effects including refraction, edge lighting, shadow, spot light,
+     * reflection, and simulates multiple light effects including refraction, edge lighting, darkening, spot light,
      * and directional light. It supports adjusting the outline width and the multiple light effect parameters.
      *
      * > **NOTE**
@@ -287,7 +287,7 @@ declare namespace effectKit {
      * of the width specified by outlineWidth, which is automatically truncated beyond the image range. Value
      * range: [0.0, +∞).
      * @param { EmbossParam } embossParam - Parameters of the multiple light effects of the emboss
-     * effect, including refraction, edge lighting, shadow, spot light, and directional light.
+     * effect, including refraction, edge lighting, darkening, spot light, and directional light.
      * @returns { Filter } Returns the Filter instance with the added effects, for further adding effects or
      * obtaining the processed image.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -448,7 +448,7 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * Edge shadow intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+      * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
      * 0.0 indicates the edge darkening effect disappears.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
