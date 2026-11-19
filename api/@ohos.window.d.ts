@@ -4369,6 +4369,82 @@ declare namespace window {
   function moveMainWindowToTargetDisplay(displayId: long, windowId: int, userId?: int): Promise<void>;
 
   /**
+   * Moves the window specified by windowId to the target position. This API uses a promise to return the
+   * result.
+   *
+   * > **NOTE**
+   * >
+   * > - When the main window is in floating window mode, this API does not take effect or return an error if called
+   * > in non-[freeform window](docroot://windowmanager/window-terminology.md#freeform-window) state.
+   * >
+   * > - In [freeform window](docroot://windowmanager/window-terminology.md#freeform-window) mode,
+   * > if the title bar of the main window or a child window is moved out of the screen's visible area,
+   * > the system will automatically snap the window back to ensure the title bar is visible.
+   *
+   * @permission ohos.permission.CONTROL_DEVICE
+   * @param { int } windowId - ID of the target window. The value must be a non-negative integer.
+   * @param { int } x - X-coordinate to which the window moves, in px, with the top-left corner of the display used
+   *     as the origin. A positive value indicates that the window moves to the right, and a negative value
+   *     indicates that the window moves to the left. The value must be an integer. Non-integer values are rounded
+   *     down.
+   * @param { int } y - Y-coordinate to which the window moves, in px, with the top-left corner of the display used
+   *     as the origin. A positive value indicates that the window moves downwards, and a negative value indicates
+   *     that the window moves upwards. The value must be an integer. Non-integer values are rounded down.
+   * @returns { Promise<void> } - Promise that returns no value.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 1300003 - This window manager service works abnormally.
+   * @throws { BusinessError } 1300010 - The operation in the current window status is invalid.
+   *     Possible cause: The window status is not FLOATING.
+   * @syscap SystemCapability.Window.SessionManager
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function moveById(windowId: int, x: int, y: int): Promise<void>;
+
+  /**
+   * Changes the size of the window specified by windowId based on the top-left vertex of the window. This API
+   * uses a promise to return the result.
+   *
+   * The window width and height set by this API are subject to the restrictions of the following rules:
+   *
+   * If the window width or height is less than the minimum width or height limit, then the minimum width or height
+   * limit takes effect. However, the system window and global floating window settings are not subject to these
+   * minimum width or height restrictions.
+   *
+   * If the window width or height is greater than the maximum width or height limit, then the maximum width or
+   * height limit takes effect.
+   *
+   * > **NOTE**
+   * >
+   * > - In non-[freeform window](docroot://windowmanager/window-terminology.md#freeform-window) mode,
+   * > this API does not work for the main window.
+   *
+   * @permission ohos.permission.CONTROL_DEVICE
+   * @param { int } windowId - ID of the target window. The value must be a non-negative integer.
+   * @param { int } width - New width of the window, in px. The value must be an integer.
+   *     If a floating-point number is passed in, the value is rounded down.
+   *     A negative value is invalid, and error code 401 is thrown.
+   * @param { int } height - New height of the window, in px. The value must be an integer.
+   *     If a floating-point number is passed in, the value is rounded down.
+   *     A negative value is invalid, and error code 401 is thrown.
+   * @returns { Promise<void> } - Promise that returns no value.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 1300003 - This window manager service works abnormally.
+   * @throws { BusinessError } 1300010 - The operation in the current window status is invalid.
+   *     Possible cause: The window status is not FLOATING.
+   * @syscap SystemCapability.Window.SessionManager
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function resizeById(windowId: int, width: int, height: int): Promise<void>;
+
+  /**
    * Enumerates the target z-order to which the z-order of a main window can be adjusted.
    *
    * @syscap SystemCapability.Window.SessionManager
