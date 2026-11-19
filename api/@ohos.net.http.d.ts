@@ -167,6 +167,24 @@ declare namespace http {
     usingCache?: boolean;
 
     /**
+     * Indicates whether to enable certificate revocation status verification. The default value is false. If this
+     * parameter is set to false, the certificate revocation status is not verified. When this parameter is set to true,
+     * in a TLS handshake phase, a certificate revocation list(Certificate Revocation List, CRL) or an online
+     * certificate status protocol (Online Certificate StatusProtocol, OCSP) is used to check whether the certificate is
+     * revoked. If the certificate has been revoked or the revocation status cannot be determined due to the failure to
+     * obtain the OCSP/CRL, the request is terminated and the error code 2300060 is returned. If this function is
+     * enabled, new connections are forcibly established and TLS session multiplexing is disabled,which may increase
+     * the request delay. This parameter does not take effect when the cache is hit, remoteValidation is set to skip, or
+     * certificate verification is taken over by validationCallback.
+     * 
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    enableCertRevocationCheck?: boolean;
+
+    /**
      * Priority of HTTP/HTTPS requests. A larger value indicates a higher priority. The value range is [1,1000], and the
      * default value is **1**. If the value is out of range, the default value will be used.
      *
