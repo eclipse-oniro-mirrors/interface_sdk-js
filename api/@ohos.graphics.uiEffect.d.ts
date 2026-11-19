@@ -570,11 +570,12 @@ declare namespace uiEffect {
      * > The input content should be a cutout image containing only a single subject with a clear contour,
      * > where the subject area is fully opaque and the background area is fully transparent. Input content
      * > that does not meet this standard may produce abnormal effects.
+     * >
+     * > The pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102;
+     * > pixel formats that do not meet this standard may cause abnormal output.
      *
      * @param { image.PixelMap } picture - The image used to determine the range where the effect
-     *     is applied. In the image, the subject area is opaque and other areas are transparent. The pixel
-     *     format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102; pixel
-     *     formats that do not meet this standard may cause abnormal output.
+     *     is applied. In the image, the subject area is opaque and other areas are transparent.
      * @param { double } outlineWidth - Outline width, in px. The subject extends outward with a transparent
      *     outline of the width specified by outlineWidth, which is automatically truncated beyond the image
      *     range. Value range: [0.0, +∞).
@@ -896,11 +897,12 @@ declare namespace uiEffect {
      * > The input content should be a cutout image containing only a single subject with a clear contour,
      * > where the subject area is fully opaque and the background area is fully transparent. Input content
      * > that does not meet this standard may produce abnormal effects.
+     * >
+     * > The pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102;
+     * > pixel formats that do not meet this standard may cause abnormal output.
      *
      * @param { image.PixelMap } picture - The image used to determine the range where the effect
-     *     is applied. In the image, the subject area is opaque and other areas are transparent. The pixel
-     *     format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102; pixel
-     *     formats that do not meet this standard may cause abnormal output.
+     *     is applied. In the image, the subject area is opaque and other areas are transparent.
      * @param { IridescenceParam } iridescenceParam - Spectrum-related parameters, used to set the spectrum
      *     stripe density, spectrum direction, and progress.
      * @param { double } [outlineWidth] - Optional. Outline width, in px. The subject extends outward with a

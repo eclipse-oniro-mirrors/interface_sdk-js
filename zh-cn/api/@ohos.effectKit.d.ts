@@ -220,15 +220,16 @@ declare namespace effectKit {
     halftone(halftoneParam: HalftoneParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
 
     /**
-     * 将浮雕效果添加至效果链表，并返回链表头节点。
-     * 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
-     * 该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
+     * 将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
      * 并模拟折射、边缘光照、压暗、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
      *
      * > **说明：**
      * >
      * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入图像可能产生异常效果。
+     * >
+     * > 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+     * > 不符合该标准的像素格式会导致输出异常。
      *
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
      *     超过作用图像范围自动截断。取值范围为[0.0, +∞)。
@@ -242,15 +243,17 @@ declare namespace effectKit {
     emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
 
     /**
-     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。
-     * 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
-     * 该效果根据光谱参数在图像上生成光谱条纹，支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
+     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱条纹，
+     * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
      *
      * > **说明：**
      * >
      * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明。
      * >
      * > 不符合该标准的输入图像可能产生异常效果。
+     * >
+     * > 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+     * > 不符合该标准的像素格式会导致输出异常。
      *
      * @param { IridescenceParam } iridescenceParam - 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。
      * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，

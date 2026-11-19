@@ -476,10 +476,11 @@ declare namespace uiEffect {
      * >
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
+     * >
+     * > 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+     * > 不符合该标准的像素格式会导致输出异常。
      *
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
-     *     输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
-     *     不符合该标准的像素格式会导致输出异常。
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
      *     超过作用图像范围自动截断。取值范围为[0.0, +∞)。
      * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、压暗、点光源和方向光等。
@@ -768,10 +769,11 @@ declare namespace uiEffect {
      * >
      * > 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
      * > 不符合该标准的输入内容可能产生异常效果。
+     * >
+     * > 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+     * > 不符合该标准的像素格式会导致输出异常。
      *
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
-     *     输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
-     *     不符合该标准的像素格式会导致输出异常。
      * @param { IridescenceParam } iridescenceParam - 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。
      * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，
      *     超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。

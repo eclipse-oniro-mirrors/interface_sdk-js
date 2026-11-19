@@ -272,18 +272,19 @@ declare namespace effectKit {
     halftone(halftoneParam: HalftoneParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
 
     /**
-     * Adds the emboss effect to the effect chain and returns the head node of the chain. The pixel format of
-     * the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102; pixel formats that do not
-     * meet this standard may cause abnormal output. This effect extracts the edges of non-transparent areas in
-     * the image to generate a transparent outline that presents the emboss reflection, and simulates multiple
-     * light effects including refraction, edge lighting, darkening, spot light, and directional light. It
-     * supports adjusting the outline width and the multiple light effect parameters.
+     * Adds the emboss effect to the effect chain and returns the head node of the chain. This effect extracts
+     * the edges of non-transparent areas in the image to generate a transparent outline that presents the emboss
+     * reflection, and simulates multiple light effects including refraction, edge lighting, darkening, spot light,
+     * and directional light. It supports adjusting the outline width and the multiple light effect parameters.
      *
      * > **NOTE**
      * >
      * > The input image should be a cutout image containing only a single subject with a clear contour, where the
      * > subject area is fully opaque and the background area is fully transparent. Input images that do not meet
      * > this standard may produce abnormal effects.
+     * >
+     * > The pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102;
+     * > pixel formats that do not meet this standard may cause abnormal output.
      *
      * @param { double } outlineWidth - Outline width, in px. The subject extends outward with a transparent outline
      * of the width specified by outlineWidth, which is automatically truncated beyond the image range. Value
@@ -300,11 +301,9 @@ declare namespace effectKit {
     emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
 
     /**
-     * Adds the iridescence and shadow effects to the effect chain and returns the head node of the chain. The
-     * pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102; pixel
-     * formats that do not meet this standard may cause abnormal output. This effect generates spectrum stripes
-     * on the image based on the spectrum parameters. It supports adjusting the outline width, spectrum stripe
-     * density, spectrum direction, flow progress, and shadow configuration.
+     * Adds the iridescence and shadow effects to the effect chain and returns the head node of the chain. This
+     * effect generates spectrum stripes on the image based on the spectrum parameters. It supports adjusting
+     * the outline width, spectrum stripe density, spectrum direction, flow progress, and shadow configuration.
      *
      * > **NOTE**
      * >
@@ -312,6 +311,9 @@ declare namespace effectKit {
      * > subject area is fully opaque and the background area is fully transparent.
      * >
      * > Input images that do not meet this standard may produce abnormal effects.
+     * >
+     * > The pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102;
+     * > pixel formats that do not meet this standard may cause abnormal output.
      *
      * @param { IridescenceParam } iridescenceParam - Spectrum-related parameters, used to set the spectrum stripe
      * density, spectrum direction, and progress.
