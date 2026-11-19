@@ -478,6 +478,8 @@ declare namespace uiEffect {
      * > 不符合该标准的输入内容可能产生异常效果。
      *
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
+     *     输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+     *     不符合该标准的像素格式会导致输出异常。
      * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
      *     超过作用图像范围自动截断。取值范围为[0.0, +∞)。
      * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、压暗、点光源和方向光等。
@@ -768,6 +770,8 @@ declare namespace uiEffect {
      * > 不符合该标准的输入内容可能产生异常效果。
      *
      * @param { image.PixelMap } picture - 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。
+     *     输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+     *     不符合该标准的像素格式会导致输出异常。
      * @param { IridescenceParam } iridescenceParam - 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。
      * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，
      *     超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。
@@ -1014,8 +1018,11 @@ declare namespace uiEffect {
     dirIntensity: double;
 
     /**
-     * 边缘光带宽度，单位为px。取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。
+     * 边缘光带距离图像主体边缘的宽度，单位为px。
+     * 边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制。
+     * 取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。
      * 0.0表示无边缘光带，outlineWidth表示边缘光带覆盖整个描边区域。
+     * 以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮，背对的边缘压暗。
      * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
      * @syscap SystemCapability.Graphics.Drawing
@@ -1027,7 +1034,8 @@ declare namespace uiEffect {
 
     /**
      * 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。
-     * 从0.0到1.0，边缘从内向外参与羽化，1.0时整个边缘均被羽化。
+     * 记边缘光带由远到靠近图像的两边为1.0和0.0，边缘光强在1.0到羽化程度内保持不变，
+     * 从羽化程度到0.0时边缘光强变为0.0，视觉上起到过渡效果。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1047,7 +1055,7 @@ declare namespace uiEffect {
     edgeLightIntensity: double;
 
     /**
-      * 边缘压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
+     * 边缘压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1159,7 +1167,7 @@ declare namespace uiEffect {
   interface ShadowOptions {
     /**
      * 可选参数，阴影模糊半径，单位为px，取值范围为[0.0, +∞)，默认值为0.0，负值按0.0处理。
-      * 值为0.0时阴影消失，值越大阴影边缘越柔和。
+     * 值为0.0时阴影消失，值越大阴影边缘越柔和。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi

@@ -272,10 +272,12 @@ declare namespace effectKit {
     halftone(halftoneParam: HalftoneParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
 
     /**
-     * Adds the emboss effect to the effect chain and returns the head node of the chain. This effect extracts
-     * the edges of non-transparent areas in the image to generate a transparent outline that presents the emboss
-     * reflection, and simulates multiple light effects including refraction, edge lighting, darkening, spot light,
-     * and directional light. It supports adjusting the outline width and the multiple light effect parameters.
+     * Adds the emboss effect to the effect chain and returns the head node of the chain. The pixel format of
+     * the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102; pixel formats that do not
+     * meet this standard may cause abnormal output. This effect extracts the edges of non-transparent areas in
+     * the image to generate a transparent outline that presents the emboss reflection, and simulates multiple
+     * light effects including refraction, edge lighting, darkening, spot light, and directional light. It
+     * supports adjusting the outline width and the multiple light effect parameters.
      *
      * > **NOTE**
      * >
@@ -298,9 +300,11 @@ declare namespace effectKit {
     emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
 
     /**
-     * Adds the iridescence and shadow effects to the effect chain and returns the head node of the chain. This
-     * effect generates spectrum stripes on the image based on the spectrum parameters. It supports adjusting
-     * the outline width, spectrum stripe density, spectrum direction, flow progress, and shadow configuration.
+     * Adds the iridescence and shadow effects to the effect chain and returns the head node of the chain. The
+     * pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102; pixel
+     * formats that do not meet this standard may cause abnormal output. This effect generates spectrum stripes
+     * on the image based on the spectrum parameters. It supports adjusting the outline width, spectrum stripe
+     * density, spectrum direction, flow progress, and shadow configuration.
      *
      * > **NOTE**
      * >
@@ -415,10 +419,13 @@ declare namespace effectKit {
      */
     dirIntensity: double;
     /**
-     * Edge light band width, in px. Value range: [0.0, outlineWidth]. Values outside the value range are clamped
-     * to the boundary value. 0.0 indicates no edge light band, and outlineWidth indicates the edge light
-     * band covers the entire outline. Pixels within the edge light band are brightened or darkened
-     * according to the light direction and the normal vector at the pixel position.
+     * Width of the edge light band away from the image subject edge, in px. The edge light band is drawn
+     * within the range of [outlineWidth - edgeLightWidth, outlineWidth]. Value range: [0.0, outlineWidth].
+     * Values outside the value range are clamped to the boundary value. 0.0 indicates no edge light band,
+     * and outlineWidth indicates the edge light band covers the entire outline.
+     * The light direction is from spotLightCenter toward the center of the image: the edge facing the light
+     * is brightened, and the edge facing away is darkened. Pixels within the edge light band are brightened
+     * or darkened according to the light direction and the normal vector at the pixel position.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -428,8 +435,9 @@ declare namespace effectKit {
     edgeLightWidth: double;
     /**
      * Edge feathering degree. Value range: [0.0, 1.0]; values outside the value range are clamped to the
-     * boundary value. As the value increases from 0.0 to 1.0, the edge participates in feathering from the
-     * inside out; at 1.0, the entire edge is feathered.
+     * boundary value. Define the two ends of the edge light band, from the far end to the end close to the
+     * image, as 1.0 and 0.0: the edge light intensity remains unchanged from 1.0 to the feathering degree,
+     * and becomes 0.0 from the feathering degree to 0.0, creating a visual transition effect.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -448,7 +456,7 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-      * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+     * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
      * 0.0 indicates the edge darkening effect disappears.
      *
      * @syscap SystemCapability.Multimedia.Image.Core

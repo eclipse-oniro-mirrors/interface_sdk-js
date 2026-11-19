@@ -572,7 +572,9 @@ declare namespace uiEffect {
      * > that does not meet this standard may produce abnormal effects.
      *
      * @param { image.PixelMap } picture - The image used to determine the range where the effect
-     *     is applied. In the image, the subject area is opaque and other areas are transparent.
+     *     is applied. In the image, the subject area is opaque and other areas are transparent. The pixel
+     *     format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102; pixel
+     *     formats that do not meet this standard may cause abnormal output.
      * @param { double } outlineWidth - Outline width, in px. The subject extends outward with a transparent
      *     outline of the width specified by outlineWidth, which is automatically truncated beyond the image
      *     range. Value range: [0.0, +∞).
@@ -896,7 +898,9 @@ declare namespace uiEffect {
      * > that does not meet this standard may produce abnormal effects.
      *
      * @param { image.PixelMap } picture - The image used to determine the range where the effect
-     *     is applied. In the image, the subject area is opaque and other areas are transparent.
+     *     is applied. In the image, the subject area is opaque and other areas are transparent. The pixel
+     *     format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102; pixel
+     *     formats that do not meet this standard may cause abnormal output.
      * @param { IridescenceParam } iridescenceParam - Spectrum-related parameters, used to set the spectrum
      *     stripe density, spectrum direction, and progress.
      * @param { double } [outlineWidth] - Optional. Outline width, in px. The subject extends outward with a
@@ -1168,11 +1172,13 @@ declare namespace uiEffect {
     dirIntensity: double;
 
     /**
-     * Edge light band width, in px. Value range: [0.0, outlineWidth]. Values outside the value range are
-     * clamped to the boundary value. 0.0 indicates no edge light band, and outlineWidth indicates the
-     * edge light band covers the entire outline.
-     * Pixels within the edge light band are brightened or darkened according to the light direction
-     * and the normal vector at the pixel position.
+     * Width of the edge light band away from the image subject edge, in px. The edge light band is drawn
+     * within the range of [outlineWidth - edgeLightWidth, outlineWidth]. Value range: [0.0, outlineWidth].
+     * Values outside the value range are clamped to the boundary value. 0.0 indicates no edge light band,
+     * and outlineWidth indicates the edge light band covers the entire outline.
+     * The light direction is from spotLightCenter toward the center of the image: the edge facing the light
+     * is brightened, and the edge facing away is darkened. Pixels within the edge light band are brightened
+     * or darkened according to the light direction and the normal vector at the pixel position.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1183,8 +1189,9 @@ declare namespace uiEffect {
 
     /**
      * Edge feathering degree. Value range: [0.0, 1.0]; values outside the value range are clamped to the
-     * boundary value. As the value increases from 0.0 to 1.0, the edge participates in feathering from
-     * the inside out; at 1.0, the entire edge is feathered.
+     * boundary value. Define the two ends of the edge light band, from the far end to the end close to the
+     * image, as 1.0 and 0.0: the edge light intensity remains unchanged from 1.0 to the feathering degree,
+     * and becomes 0.0 from the feathering degree to 0.0, creating a visual transition effect.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1205,7 +1212,7 @@ declare namespace uiEffect {
     edgeLightIntensity: double;
 
     /**
-      * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+     * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
      * 0.0 indicates the edge darkening effect disappears.
      *
      * @syscap SystemCapability.Graphics.Drawing

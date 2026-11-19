@@ -220,7 +220,9 @@ declare namespace effectKit {
     halftone(halftoneParam: HalftoneParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
 
     /**
-     * 将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
+     * 将浮雕效果添加至效果链表，并返回链表头节点。
+     * 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
+     * 该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
      * 并模拟折射、边缘光照、压暗、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
      *
      * > **说明：**
@@ -240,8 +242,9 @@ declare namespace effectKit {
     emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
 
     /**
-     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱条纹，
-     * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
+     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。
+     * 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
+     * 该效果根据光谱参数在图像上生成光谱条纹，支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
      *
      * > **说明：**
      * >
@@ -343,8 +346,11 @@ declare namespace effectKit {
      */
     dirIntensity: double;
     /**
-     * 边缘光带宽度，单位为px。取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。
+     * 边缘光带距离图像主体边缘的宽度，单位为px。
+     * 边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制。
+     * 取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。
      * 0.0表示无边缘光带，outlineWidth表示边缘光带覆盖整个描边区域。
+     * 以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮，背对的边缘压暗。
      * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -355,7 +361,8 @@ declare namespace effectKit {
     edgeLightWidth: double;
     /**
      * 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。
-     * 从0.0到1.0，边缘从内向外参与羽化，1.0时整个边缘均被羽化。
+     * 记边缘光带由远到靠近图像的两边为1.0和0.0，边缘光强在1.0到羽化程度内保持不变，
+     * 从羽化程度到0.0时边缘光强变为0.0，视觉上起到过渡效果。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -373,7 +380,7 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-      * 边缘压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
+     * 边缘压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
