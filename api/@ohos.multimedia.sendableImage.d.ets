@@ -343,8 +343,10 @@ declare namespace sendableImage {
      * the content has been reclaimed. The result describes the query instant only.
      *
      * @returns { boolean } True if associated; false for ordinary or disabled PixelMaps, or if the feature is disabled.
-     * @throws { BusinessError } 7600201 - The PixelMap has been released.
-     * @throws { BusinessError } 7600303 - The backend reports an invalid purgeable status.
+     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
+     * @throws { BusinessError } 7600105 - The PixelMap has been released.
+     * @throws { BusinessError } 7600206 - The method does not accept arguments.
+     * @throws { BusinessError } 7600901 - Failed to query the purgeable association status.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 26.0.0 dynamiconly
      */
@@ -357,7 +359,10 @@ declare namespace sendableImage {
      * provides one initial pin reference. Does not replace {@link release} or provide exclusive pixel access.
      * This synchronous method may block the UI thread during rebuilding; use it with care.
      *
-     * @throws { BusinessError } 7600201 - The PixelMap is ordinary, disabled, or released, or purgeable support is disabled.
+     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
+     * @throws { BusinessError } 7600105 - The PixelMap has been released.
+     * @throws { BusinessError } 7600201 - The PixelMap is ordinary or disabled, or purgeable support is disabled.
+     * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600303 - The pixel content cannot be pinned or rebuilt.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 26.0.0 dynamiconly
@@ -369,7 +374,10 @@ declare namespace sendableImage {
      * when the total count reaches zero, but is not necessarily reclaimed immediately. Do not read or write
      * unprotected content. This method does not release the PixelMap object.
      *
-     * @throws { BusinessError } 7600201 - The PixelMap is ordinary, disabled, or released, or purgeable support is disabled.
+     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
+     * @throws { BusinessError } 7600105 - The PixelMap has been released.
+     * @throws { BusinessError } 7600201 - The PixelMap is ordinary or disabled, or purgeable support is disabled.
+     * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600303 - The pin count is invalid, already zero, or the operation fails.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 26.0.0 dynamiconly
@@ -383,8 +391,10 @@ declare namespace sendableImage {
      * are unsupported. The PixelMap must still be released through {@link release} when no longer needed.
      * This synchronous method may block the UI thread during restoration; use it with care.
      *
-     * @throws { BusinessError } 7600201 - The PixelMap has been released.
-     * @throws { BusinessError } 7600303 - Failed to disable purgeable memory.
+     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
+     * @throws { BusinessError } 7600105 - The PixelMap has been released.
+     * @throws { BusinessError } 7600206 - The method does not accept arguments.
+     * @throws { BusinessError } 7600901 - Failed to disable purgeable memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 26.0.0 dynamiconly
      */

@@ -5676,8 +5676,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 返回值仅描述查询时刻的关联状态。
      *
      * @returns { boolean } 已关联返回true；普通、已取消关联的PixelMap或功能未启用时返回false。
-     * @throws { BusinessError } 7600201 - PixelMap已释放或已传递到其他线程。
-     * @throws { BusinessError } 7600303 - 底层返回无效的purgeable状态。
+     * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
+     * @throws { BusinessError } 7600105 - PixelMap已释放。
+     * @throws { BusinessError } 7600106 - PixelMap已传递到其他线程。
+     * @throws { BusinessError } 7600206 - 接口不接受参数。
+     * @throws { BusinessError } 7600901 - 查询purgeable关联状态失败。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 26.0.0 dynamiconly
      */
@@ -5689,8 +5692,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 解码成功关联时已经提供一次初始Pin引用。此接口不能替代{@link release}，也不提供像素访问互斥锁。
      * 同步接口，重建可能阻塞UI线程，应谨慎使用。
      *
-     * @throws { BusinessError } 7600201 - PixelMap为普通、已取消关联、已释放或已传递到其他线程的对象，或功能未启用。
-     * @throws { BusinessError } 7600303 - 像素内容无法获得Pin保护或重建失败。
+     * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
+     * @throws { BusinessError } 7600105 - PixelMap已释放。
+     * @throws { BusinessError } 7600106 - PixelMap已传递到其他线程。
+     * @throws { BusinessError } 7600201 - PixelMap未关联purgeable、已取消关联，或purgeable功能未启用。
+     * @throws { BusinessError } 7600206 - 接口不接受参数。
+     * @throws { BusinessError } 7600303 - 像素内容无法保护或重建失败。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 26.0.0 dynamiconly
      */
@@ -5700,7 +5707,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 调用方短期不使用像素内容时释放一次Pin引用。总计数归零后允许回收，但不表示立即回收。
      * 不能读写未受到保护的像素内容。此接口不释放PixelMap对象。
      *
-     * @throws { BusinessError } 7600201 - PixelMap为普通、已取消关联、已释放或已传递到其他线程的对象，或功能未启用。
+     * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
+     * @throws { BusinessError } 7600105 - PixelMap已释放。
+     * @throws { BusinessError } 7600106 - PixelMap已传递到其他线程。
+     * @throws { BusinessError } 7600201 - PixelMap未关联purgeable、已取消关联，或purgeable功能未启用。
+     * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600303 - Pin计数无效、已经为零或操作失败。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 26.0.0 dynamiconly
@@ -5713,8 +5724,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 之后Pin/Unpin和C重建器注册均不支持。不再使用时仍需调用{@link release}释放PixelMap。
      * 同步接口，恢复内容可能阻塞UI线程，应谨慎使用。
      *
-     * @throws { BusinessError } 7600201 - PixelMap已释放或已传递到其他线程。
-     * @throws { BusinessError } 7600303 - 取消purgeable关联失败。
+     * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
+     * @throws { BusinessError } 7600105 - PixelMap已释放。
+     * @throws { BusinessError } 7600106 - PixelMap已传递到其他线程。
+     * @throws { BusinessError } 7600206 - 接口不接受参数。
+     * @throws { BusinessError } 7600901 - 取消purgeable关联失败。
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 26.0.0 dynamiconly
      */
