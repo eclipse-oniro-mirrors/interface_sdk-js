@@ -199,6 +199,24 @@ declare namespace webSocket {
      * @since 26.0.1 static
      */
     supportOriginPort?: boolean;
+
+    /**
+     * WSS（通过TLS加密的WebSocket连接）建连场景下，TLS握手时的SNI（Server Name Indication）服务名称，仅支持域名，用于IP直连场景下显式指定SNI，供服务端选择相应的证书。
+     * <br/>- 设置后，TLS握手使用该参数作为SNI，握手请求Host头的主机名也使用该域名。Host头沿用原有端口规则。header中自定义的Host头将被删除，其他请求头保留。
+     * <br/>- 未设置时，SNI与Host头均使用
+     * [url]{@link @ohos.net.webSocket:webSocket.WebSocket.connect(url: string, options?: WebSocketRequestOptions)}
+     * 中的主机名（即域名或IP的部分，不含端口）。
+     * <br/>- 本参数在调用[WebSocket.connect()]
+     * {@link @ohos.net.webSocket:webSocket.WebSocket.connect(url: string, options?: WebSocketRequestOptions)}时读取并生效。
+     * 连接建立后修改该参数不影响当前连接。若要使修改生效，需关闭当前连接后重新调用WebSocket.connect()。
+     * <br/>- 仅对加密的WSS连接生效，明文WebSocket连接忽略该参数。
+     * <br/>- 取值非法（如IP地址、非法域名、超过127字节）时忽略该参数，按未设置处理。最大长度为127字节。默认值为undefined。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    serverName?: string;
   }
 
   /**

@@ -3890,11 +3890,12 @@ declare namespace socket {
     timeout?: int;
 
     /**
-     * The host name required for SSL server host name verification.
-     * The default value of sslServerHostnameVerify is true. When sslServerHostnameVerify is set to false, domain name
-     * verification is disabled.
-     * In this scenario, the certificate domain name verification is ignored when the IP address is used for connection.
-     * Default value: true.
+     * Whether to verify the SSL server hostname.
+     * <br/>If `true`, the client verifies that the server certificate matches the expected hostname or IP address.
+     * The client uses the domain name in `serverName` if it is valid. If `serverName` is unset or invalid,
+     * the client uses the domain name or IP address in `address`.
+     * <br/>If `false`, the client skips hostname verification.
+     * <br/>The default value is `false`.
      *
      * @syscap SystemCapability.Communication.NetStack
      * @stagemodelonly
@@ -3902,6 +3903,29 @@ declare namespace socket {
      * @since 26.1.0 dynamic&static
      */
     sslServerHostnameVerification?: boolean;
+
+    /**
+     * The domain name to send as Server Name Indication (SNI) during the TLS handshake.
+     * Set this parameter when connecting directly to an IP address so
+     * the server can select the appropriate certificate.
+     * <br/>- If set, the client sends this domain name to the server as SNI. The system also uses the domain name to
+     * look up the trusted CA configuration for verifying the server certificate.
+     * <br/>- If unset, the client sends the domain name in `address` as SNI.
+     * If `address` is an IP address, the client omits SNI.
+     * <br/>- Setting this parameter leaves hostname verification and the connection destination unaffected.
+     * <br/>- This parameter is read and applied when you call [TLSSocket.connect()]
+     * {@link @ohos.net.socket:socket.TLSSocket.connect(options: TLSConnectOptions)}.
+     * Changes after the connection is established have no effect on that connection. To apply a change, close the
+     * current connection and call TLSSocket.connect() again.
+     * <br/>- An invalid value, such as an IP address, an invalid domain name, or a value longer than 253 bytes, is
+     * treated as unset. The maximum length is 253 bytes. The default value is `undefined`.
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    serverName?: string;
   }
 
   /**
