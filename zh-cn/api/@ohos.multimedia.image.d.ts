@@ -3811,14 +3811,14 @@ declare namespace image {
    * 解码创建PixelMap时请求的purgeable内存模式。
    *
    * @syscap SystemCapability.Multimedia.Image.ImageSource
-   * @since 26.0.0 dynamiconly
+   * @since 26.1.0 dynamiconly
    */
   enum PurgeableMode {
     /**
      * 不请求关联purgeable内存。系统调试参数可能覆盖此模式。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     NONE = 0,
 
@@ -3827,7 +3827,7 @@ declare namespace image {
      * 成功关联时为调用方提供一次初始Pin引用。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     REBUILD = 1,
 
@@ -3835,7 +3835,7 @@ declare namespace image {
      * 预留落盘换入模式，当前返回普通PixelMap。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     SWAP = 2,
 
@@ -3843,7 +3843,7 @@ declare namespace image {
      * 预留扩展模式，当前返回普通PixelMap。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     RESERVED = 3
   }
@@ -3992,7 +3992,7 @@ declare namespace image {
      *
      * @default PurgeableMode.NONE
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     purgeableMode?: PurgeableMode;
 
@@ -5682,7 +5682,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600901 - 查询purgeable关联状态失败。
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     isPurgeable(): boolean;
 
@@ -5699,7 +5699,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600303 - 像素内容无法保护或重建失败。
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     pinPurgeableMemory(): void;
 
@@ -5714,7 +5714,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600303 - Pin计数无效、已经为零或操作失败。
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     unpinPurgeableMemory(): void;
 
@@ -5730,7 +5730,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600901 - 取消purgeable关联失败。
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     disablePurgeable(): void;
 

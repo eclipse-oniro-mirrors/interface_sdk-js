@@ -390,7 +390,7 @@ declare namespace sendableImage {
      * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600901 - 查询purgeable关联状态失败。
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     isPurgeable(): boolean;
 
@@ -406,7 +406,7 @@ declare namespace sendableImage {
      * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600303 - 像素内容无法保护或重建失败。
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     pinPurgeableMemory(): void;
 
@@ -420,7 +420,7 @@ declare namespace sendableImage {
      * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600303 - Pin计数无效、已经为零或操作失败。
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     unpinPurgeableMemory(): void;
 
@@ -435,7 +435,7 @@ declare namespace sendableImage {
      * @throws { BusinessError } 7600206 - 接口不接受参数。
      * @throws { BusinessError } 7600901 - 取消purgeable关联失败。
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     disablePurgeable(): void;
 

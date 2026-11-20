@@ -3874,14 +3874,14 @@ declare namespace image {
    * Purgeable memory modes requested when decoding a PixelMap.
    *
    * @syscap SystemCapability.Multimedia.Image.ImageSource
-   * @since 26.0.0 dynamiconly
+   * @since 26.1.0 dynamiconly
    */
   enum PurgeableMode {
     /**
      * Do not request purgeable memory. A system debugging parameter may override this mode.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     NONE = 0,
 
@@ -3890,7 +3890,7 @@ declare namespace image {
      * Successful association supplies one initial pin reference to the caller.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     REBUILD = 1,
 
@@ -3898,7 +3898,7 @@ declare namespace image {
      * Reserved for disk swap-in. Currently returns an ordinary PixelMap.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     SWAP = 2,
 
@@ -3906,7 +3906,7 @@ declare namespace image {
      * Reserved for future extension. Currently returns an ordinary PixelMap.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     RESERVED = 3
   }
@@ -4066,7 +4066,7 @@ declare namespace image {
      *
      * @default PurgeableMode.NONE
      * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     purgeableMode?: PurgeableMode;
 
@@ -5658,7 +5658,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600901 - Failed to query the purgeable association status.
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     isPurgeable(): boolean;
 
@@ -5676,7 +5676,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600303 - The pixel content cannot be pinned or rebuilt.
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     pinPurgeableMemory(): void;
 
@@ -5692,7 +5692,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600303 - The pin count is invalid, already zero, or the operation fails.
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     unpinPurgeableMemory(): void;
 
@@ -5709,7 +5709,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600901 - Failed to disable purgeable memory.
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     disablePurgeable(): void;
 

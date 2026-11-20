@@ -348,7 +348,7 @@ declare namespace sendableImage {
      * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600901 - Failed to query the purgeable association status.
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     isPurgeable(): boolean;
 
@@ -365,7 +365,7 @@ declare namespace sendableImage {
      * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600303 - The pixel content cannot be pinned or rebuilt.
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     pinPurgeableMemory(): void;
 
@@ -380,7 +380,7 @@ declare namespace sendableImage {
      * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600303 - The pin count is invalid, already zero, or the operation fails.
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     unpinPurgeableMemory(): void;
 
@@ -396,7 +396,7 @@ declare namespace sendableImage {
      * @throws { BusinessError } 7600206 - The method does not accept arguments.
      * @throws { BusinessError } 7600901 - Failed to disable purgeable memory.
      * @syscap SystemCapability.Multimedia.Image.Core
-     * @since 26.0.0 dynamiconly
+     * @since 26.1.0 dynamiconly
      */
     disablePurgeable(): void;
 
