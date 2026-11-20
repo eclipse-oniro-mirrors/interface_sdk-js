@@ -1470,6 +1470,74 @@ declare namespace connection {
   function queryProbeResult(destination: string, duration: int): Promise<ProbeResultInfo>;
 
   /**
+   * 订阅当前应用的HTTP代理变化。
+   *
+   * > **说明：**
+   * >
+   * > - 注册后立即回调当前应用的代理配置；未配置应用代理时返回空代理。
+   * > - 调用[setAppHttpProxy]{@link connection.setAppHttpProxy}后，应用代理的地址、端口、旁路列表中任意一个发生变化时，触发回调。
+   * > - 可同时注册多个不同的回调函数。
+   * > - 回调只提供host、port和exclusionList，不提供代理用户名和密码。
+   * > - 重复注册同一个回调函数时，仅首次注册生效，且不会重复触发注册时的立即回调。
+   *
+   * @param { Callback<HttpProxy> } callback - 回调函数，返回当前应用代理信息。
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAppHttpProxy(callback: Callback<HttpProxy>): void;
+ 
+  /**
+   * 取消订阅当前应用的HTTP代理变化。
+   *
+   * @param { Callback<HttpProxy> } [callback] - 回调函数。传入[onAppHttpProxy]{@link connection.onAppHttpProxy}中的callback对象时，取消对应的订阅；
+   *     不传入或传入undefined时，取消当前应用注册的全部应用代理回调。默认值：undefined。
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAppHttpProxy(callback?: Callback<HttpProxy>): void;
+ 
+  /**
+   * 订阅当前默认HTTP代理的变化。应用级代理优先于全局代理，选择规则与[getDefaultHttpProxy]{@link connection.getDefaultHttpProxy}一致。
+   *
+   * > **说明：**
+   * >
+   * > - 注册后立即回调当前有效代理；当前没有有效代理时返回空代理。如果注册时暂时无法查询代理，则本次不立即回调。
+   * > - 默认代理的地址、端口、旁路列表中任意一个发生变化时，触发回调。
+   * > - 可同时注册多个不同的回调函数。
+   * > - 回调只提供host、port和exclusionList，不提供代理用户名和密码。
+   * > - 重复注册同一个回调函数时，仅首次注册生效，且不会重复触发注册时的立即回调。
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { Callback<HttpProxy> } callback - 回调函数，返回当前有效默认代理信息。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onDefaultHttpProxy(callback: Callback<HttpProxy>): void;
+ 
+  /**
+   * 取消订阅当前应用的默认HTTP代理变化。
+   *
+   * > **说明：**
+   * >
+   * > 若因权限不足取消失败，原回调仍有效，可在获得权限后重试。
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { Callback<HttpProxy> } [callback] - 回调函数。传入[onDefaultHttpProxy]{@link connection.onDefaultHttpProxy}中的callback对象时，取消对应的订阅；
+   *     不传入或传入undefined时，取消当前应用注册的全部默认代理回调。默认值：undefined。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offDefaultHttpProxy(callback?: Callback<HttpProxy>): void;
+
+  /**
     * 重新向DHCP服务器申请指定网络的IP地址。
     *
     * > **说明：**
