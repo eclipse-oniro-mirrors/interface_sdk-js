@@ -381,8 +381,9 @@ declare namespace sendableImage {
    */
   interface PixelMap extends ISendable {
     /**
-     * 查询PixelMap是否关联purgeable内存。不执行Pin或重建，也不查询像素内容是否已经被回收。
-     * 返回值仅描述查询时刻的关联状态。
+     * 查询PixelMap是否仍关联purgeable内存。
+     * 只要仍有关联，即使当前没有Pin保护、内容已被回收或正在重建，也返回true。
+     * 此接口不执行Pin或重建，不判断内容是否已被回收。结果只描述查询时刻的关联状态，不保护后续像素访问。
      *
      * @returns { boolean } 已关联返回true；普通、已取消关联的PixelMap或功能未启用时返回false。
      * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
@@ -395,10 +396,13 @@ declare namespace sendableImage {
     isPurgeable(): boolean;
 
     /**
-     * 在读写purgeable像素内容前获取Pin保护。已回收的内容可能触发重建，正常返回表示内容有效且受到回收保护。
-     * 保持关联时，每次成功调用增加一次Pin引用，需要配对一次{@link unpinPurgeableMemory}。
-     * 解码成功关联时已经提供一次初始Pin引用。此接口不能替代{@link release}，也不提供像素访问互斥锁。
-     * 同步接口，重建可能阻塞UI线程，应谨慎使用。
+     * 在调用方读写尚未受到Pin保护的purgeable像素内容前获取保护。
+     * 成功表示内容有效且受到回收保护；若内容已被回收，先完成重建再报告成功。调用失败后不得访问未受保护的像素。
+     * 保持关联时，每次成功Pin增加一次引用，需要用一次{@link unpinPurgeableMemory}配对释放。
+     * 解码成功关联时已提供一次初始Pin引用，首次访问可以直接使用该保护，首次使用结束后调用一次Unpin。
+     * Pin/Unpin不提供像素访问互斥锁，也不能替代{@link release}。
+     * 解码时的关联条件见{@link image.DecodingOptions.purgeableMode}。
+     * 此接口同步执行，重建可能阻塞UI线程，应谨慎使用。
      *
      * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
      * @throws { BusinessError } 7600105 - PixelMap已释放。
@@ -411,8 +415,12 @@ declare namespace sendableImage {
     pinPurgeableMemory(): void;
 
     /**
-     * 调用方短期不使用像素内容时释放一次Pin引用。总计数归零后允许回收，但不表示立即回收。
-     * 不能读写未受到保护的像素内容。此接口不释放PixelMap对象。
+     * 调用方停止访问purgeable像素内容后，释放自己持有的一次Pin引用。
+     * 保持关联时，每次成功调用只使总Pin计数减1。
+     * 解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。
+     * 总计数已经为0时，调用失败，抛出code为7600303的BusinessError，不会继续减少计数。
+     * 总计数归零后允许系统在内存压力下回收，但不表示内容已经被回收。
+     * 调用方不得读写未受保护的像素内容。此操作不释放PixelMap对象。
      *
      * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
      * @throws { BusinessError } 7600105 - PixelMap已释放。
@@ -425,10 +433,11 @@ declare namespace sendableImage {
     unpinPurgeableMemory(): void;
 
     /**
-     * 将已关联的像素内存转换为普通内存，并释放重建资源，底层完成必要的内容恢复。
-     * 保留原PixelMap及像素内存，允许存在尚未释放的Pin，且不可逆。普通PixelMap或重复调用均成功。
-     * 之后Pin/Unpin和C重建器注册均不支持。不再使用时仍需调用{@link release}释放PixelMap。
-     * 同步接口，恢复内容可能阻塞UI线程，应谨慎使用。
+     * 将已关联的像素内存转换为普通内存，并释放重建资源。
+     * 底层负责必要的内容恢复和转换，调用方无需先Pin。此操作保留原PixelMap和像素内存，允许存在未释放的Pin引用。
+     * 成功后，该PixelMap不能重新接入purgeable；查询关联状态为false，Pin/Unpin和C重建器注册均不支持。
+     * 普通PixelMap及重复调用均成功。不再使用PixelMap时，仍需通过{@link release}释放。
+     * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
      *
      * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
      * @throws { BusinessError } 7600105 - PixelMap已释放。
