@@ -513,6 +513,200 @@ declare namespace telephonyManager {
   function getDefaultData(admin: Want): number;
 
   /**
+   * Adds the trustlist or blocklist for outgoing SMS messages. If no list is set, all numbers can send SMS messages.
+   * Once a list is added, only numbers on the list are allowed (or blocked) from sending SMS messages. For example, an
+   * enterprise can restrict employees to sending SMS messages only to customer service hotlines, or prohibit them from
+   * sending SMS messages to specific numbers.
+   *
+   * A policy conflict is reported when this API is called in the following scenarios:
+   *
+   * 1. The device's SMS capability has been disabled. Adding an outgoing SMS trustlist or blocklist returns error code
+   *    203. To resolve the conflict, enable the SMS capability first.
+   * 2. If an outgoing SMS blocklist has been set via this API, using this API again to add an outgoing SMS trustlist
+   *    returns error code 9200010. To resolve the conflict, remove the previously set blocklist via the
+   *    [removeOutgoingSmsPolicyNumbers]{@link telephonyManager.removeOutgoingSmsPolicyNumbers} API.
+   * 3. If an outgoing SMS trustlist has been set via this API, using this API again to add an outgoing SMS blocklist
+   *    returns error code 9200010. To resolve the conflict, remove the previously set trustlist via the
+   *    [removeOutgoingSmsPolicyNumbers]{@link telephonyManager.removeOutgoingSmsPolicyNumbers} API.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
+   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
+   * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
+   *     and **TRUST_LIST** indicates a trustlist.
+   * @param { Array<string> } numbers - List of phone numbers. Currently, only full number matching is supported. The
+   *     total length of the array must not exceed 10,000.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200010 - A conflict policy has been configured.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
+   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
+   *     capabilities.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function addOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+
+  /**
+   * Removes the trustlist or blocklist for outgoing SMS messages. If the list is not set, the removal fails. For
+   * example, an enterprise can use this API when lifting outgoing SMS restrictions and restoring employees' normal SMS
+   * sending permissions.
+   *
+   * A policy conflict is reported when this API is called in the following scenario:
+   *
+   * If the device's SMS capability has been disabled, using this API to remove an outgoing SMS trustlist or blocklist
+   * returns error code 203. To resolve the conflict, enable the SMS capability first.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
+   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
+   * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
+   *     and **TRUST_LIST** indicates a trustlist.
+   * @param { Array<string> } numbers - List of SMS numbers to remove. The total length of the array must not exceed
+   *     10,000.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
+   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
+   *     capabilities.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function removeOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+
+  /**
+   * Obtains the trustlist or blocklist for outgoing SMS messages.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+   * @param { Want | null } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
+   *     EnterpriseAdminExtensionAbility and the bundle name of the application.<br>If the device has multiple MDM
+   *     applications, you can pass **admin** to query the corresponding policies. If **null** is passed, the policies
+   *     that actually take effect on the device are returned.
+   * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
+   *     and **TRUST_LIST** indicates a trustlist.
+   * @returns { Array<string> } An array of numbers in the outgoing SMS blocklist or trustlist.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
+   *     capabilities.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getOutgoingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array<string>;
+
+  /**
+   * Adds the trustlist or blocklist for incoming SMS messages. If no list is set, all numbers can receive SMS messages.
+   * Once a list is added, only numbers on the list are allowed (or blocked) from receiving SMS messages. For example,
+   * an enterprise can restrict employees to receiving SMS messages only from specific numbers, or prohibit receiving
+   * SMS messages from harassment numbers.
+   *
+   * A policy conflict is reported when this API is called in the following scenarios:
+   *
+   * 1. The device's SMS capability has been disabled. Adding an incoming SMS trustlist or blocklist returns error code
+   *    203. To resolve the conflict, enable the SMS capability first.
+   * 2. If an incoming SMS blocklist has been set via this API, using this API again to add an incoming SMS trustlist
+   *    returns error code 9200010. To resolve the conflict, remove the previously set blocklist via the
+   *    [removeIncomingSmsPolicyNumbers]{@link telephonyManager.removeIncomingSmsPolicyNumbers} API.
+   * 3. If an incoming SMS trustlist has been set via this API, using this API again to add an incoming SMS blocklist
+   *    returns error code 9200010. To resolve the conflict, remove the previously set trustlist via the
+   *    [removeIncomingSmsPolicyNumbers]{@link telephonyManager.removeIncomingSmsPolicyNumbers} API.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
+   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
+   * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
+   *     and **TRUST_LIST** indicates a trustlist.
+   * @param { Array<string> } numbers - List of phone numbers. Currently, only full number matching is supported. The
+   *     total length of the array must not exceed 10,000.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200010 - A conflict policy has been configured.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
+   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
+   *     capabilities.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function addIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+
+  /**
+   * Removes the trustlist or blocklist for incoming SMS messages. If the list is not set, the removal fails. For
+   * example, an enterprise can use this API when lifting incoming SMS restrictions and restoring employees' normal SMS
+   * receiving permissions.
+   *
+   * A policy conflict is reported when this API is called in the following scenario:
+   *
+   * If the device's SMS capability has been disabled, using this API to remove an incoming SMS trustlist or blocklist
+   * returns error code 203. To resolve the conflict, enable the SMS capability first.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
+   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
+   * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
+   *     and **TRUST_LIST** indicates a trustlist.
+   * @param { Array<string> } numbers - List of SMS numbers to remove. The total length of the array must not exceed
+   *     10,000.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
+   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
+   *     capabilities.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function removeIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+
+  /**
+   * Obtains the trustlist or blocklist for incoming SMS messages.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+   * @param { Want | null } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
+   *     EnterpriseAdminExtensionAbility and the bundle name of the application.<br>If the device has multiple MDM
+   *     applications, you can pass **admin** to query the corresponding policies. If **null** is passed, the policies
+   *     that actually take effect on the device are returned.
+   * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
+   *     and **TRUST_LIST** indicates a trustlist.
+   * @returns { Array<string> } An array of numbers in the incoming SMS blocklist or trustlist.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
+   *     capabilities.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getIncomingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array<string>;
+
+  /**
    * Config for querying SMS messages and call logs.
    * Provides common query parameters for telephony-related queries.
    *
