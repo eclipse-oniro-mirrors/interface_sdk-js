@@ -365,6 +365,7 @@ export interface NotificationRequest {
    * @syscap SystemCapability.Notification.Notification
    * @since 7 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
    */
   isUnremovable?: boolean;
 
@@ -768,6 +769,7 @@ export interface NotificationRequest {
    * @systemapi
    * @since 8 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
    */
 
   isRemoveAllowed?: boolean;

@@ -4857,6 +4857,7 @@ declare namespace notificationManager {
      * @systemapi
      * @since 12 dynamic
      * @since 23 static
+     * @deprecated since 26.1.0
      */
     EMERGENCY_INFORMATION = 10,
 
