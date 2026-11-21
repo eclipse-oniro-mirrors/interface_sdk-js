@@ -386,11 +386,12 @@ declare namespace sendableImage {
      * 此接口不执行Pin或重建，不判断内容是否已被回收。结果只描述查询时刻的关联状态，不保护后续像素访问。
      *
      * @returns { boolean } 已关联返回true；普通、已取消关联的PixelMap或功能未启用时返回false。
-     * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
-     * @throws { BusinessError } 7600105 - PixelMap已释放。
-     * @throws { BusinessError } 7600206 - 接口不接受参数。
-     * @throws { BusinessError } 7600901 - 查询purgeable关联状态失败。
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     isPurgeable(): boolean;
@@ -403,31 +404,36 @@ declare namespace sendableImage {
      * Pin/Unpin不提供像素访问互斥锁，也不能替代{@link release}。
      * 解码时的关联条件见{@link image.DecodingOptions.purgeableMode}。
      * 此接口同步执行，重建可能阻塞UI线程，应谨慎使用。
+     * 普通、已取消关联或特性未启用的 PixelMap 不支持本操作；同一线程在重建回调中对原图重入本操作也不支持。
      *
-     * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
-     * @throws { BusinessError } 7600105 - PixelMap已释放。
-     * @throws { BusinessError } 7600201 - PixelMap未关联purgeable、已取消关联，或purgeable功能未启用。
-     * @throws { BusinessError } 7600206 - 接口不接受参数。
-     * @throws { BusinessError } 7600303 - 像素内容无法保护或重建失败。
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     pinPurgeableMemory(): void;
 
     /**
      * 调用方停止访问purgeable像素内容后，释放自己持有的一次Pin引用。
+     * 此接口同步执行。
      * 保持关联时，每次成功调用只使总Pin计数减1。
      * 解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。
-     * 总计数已经为0时，调用失败，抛出code为7600303的BusinessError，不会继续减少计数。
+     * 总计数已经为0时，调用失败，抛出code为7600308的BusinessError，不会继续减少计数。
      * 总计数归零后允许系统在内存压力下回收，但不表示内容已经被回收。
      * 调用方不得读写未受保护的像素内容。此操作不释放PixelMap对象。
+     * 普通、已取消关联或特性未启用的 PixelMap 不支持本操作；同一线程在重建回调中对原图重入本操作也不支持。
      *
-     * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
-     * @throws { BusinessError } 7600105 - PixelMap已释放。
-     * @throws { BusinessError } 7600201 - PixelMap未关联purgeable、已取消关联，或purgeable功能未启用。
-     * @throws { BusinessError } 7600206 - 接口不接受参数。
-     * @throws { BusinessError } 7600303 - Pin计数无效、已经为零或操作失败。
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     unpinPurgeableMemory(): void;
@@ -435,15 +441,17 @@ declare namespace sendableImage {
     /**
      * 将已关联的像素内存转换为普通内存，并释放重建资源。
      * 底层负责必要的内容恢复和转换，调用方无需先Pin。此操作保留原PixelMap和像素内存，允许存在未释放的Pin引用。
-     * 成功后，该PixelMap不能重新接入purgeable；查询关联状态为false，Pin/Unpin和C重建器注册均不支持。
+     * 成功后，该PixelMap不能重新接入purgeable；查询关联状态为false，Pin/Unpin均不支持。
      * 普通PixelMap及重复调用均成功。不再使用PixelMap时，仍需通过{@link release}释放。
      * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
+     * 同一线程在重建回调中再次对正在重建的原 PixelMap 调用本接口时，返回不支持错误。
      *
-     * @throws { BusinessError } 7600104 - 内部错误，例如获取调用参数或拆包失败。
-     * @throws { BusinessError } 7600105 - PixelMap已释放。
-     * @throws { BusinessError } 7600206 - 接口不接受参数。
-     * @throws { BusinessError } 7600901 - 取消purgeable关联失败。
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     disablePurgeable(): void;

@@ -345,11 +345,12 @@ declare namespace sendableImage {
      * The result describes the query instant only and does not protect subsequent pixel access.
      *
      * @returns { boolean } True if associated; false for ordinary or disabled PixelMaps, or if the feature is disabled.
-     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
-     * @throws { BusinessError } 7600105 - The PixelMap has been released.
-     * @throws { BusinessError } 7600206 - The method does not accept arguments.
-     * @throws { BusinessError } 7600901 - Failed to query the purgeable association status.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     isPurgeable(): boolean;
@@ -365,32 +366,39 @@ declare namespace sendableImage {
      * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link release}.
      * For decoding-time association conditions, see {@link image.DecodingOptions.purgeableMode}.
      * This synchronous operation can block the UI thread during rebuilding; use it with care.
+     * This operation is unsupported for ordinary or disabled PixelMaps, or when the feature is disabled.
+     * Re-entering it on the same PixelMap from its rebuild callback is also unsupported.
      *
-     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
-     * @throws { BusinessError } 7600105 - The PixelMap has been released.
-     * @throws { BusinessError } 7600201 - The PixelMap is ordinary or disabled, or purgeable support is disabled.
-     * @throws { BusinessError } 7600206 - The method does not accept arguments.
-     * @throws { BusinessError } 7600303 - The pixel content cannot be pinned or rebuilt.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     pinPurgeableMemory(): void;
 
     /**
      * Releases one pin reference after the caller stops accessing purgeable pixel content.
+     * This operation is synchronous.
      * While associated, each successful call decreases the total pin count by exactly one.
      * The first Unpin after decoding can release the initial reference without a preceding explicit Pin.
-     * If the total count is already zero, this call fails with BusinessError code 7600303.
+     * If the total count is already zero, this call fails with BusinessError code 7600308.
      * The count is not decremented.
      * A count of zero permits reclamation under memory pressure; it does not mean reclamation has already occurred.
      * Do not read or write unprotected pixel content. This operation does not release the PixelMap object.
+     * This operation is unsupported for ordinary or disabled PixelMaps, or when the feature is disabled.
+     * Re-entering it on the same PixelMap from its rebuild callback is also unsupported.
      *
-     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
-     * @throws { BusinessError } 7600105 - The PixelMap has been released.
-     * @throws { BusinessError } 7600201 - The PixelMap is ordinary or disabled, or purgeable support is disabled.
-     * @throws { BusinessError } 7600206 - The method does not accept arguments.
-     * @throws { BusinessError } 7600303 - The pin count is invalid, already zero, or the operation fails.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     unpinPurgeableMemory(): void;
@@ -400,15 +408,17 @@ declare namespace sendableImage {
      * The backend performs any necessary restoration and conversion; the caller does not need to Pin first.
      * The original PixelMap and pixel buffer are retained. Outstanding pins are allowed. After success, this
      * PixelMap cannot be re-associated with purgeable memory. The association query indicates false, and
-     * Pin/Unpin and C rebuilder registration are unsupported. Ordinary PixelMaps and repeated calls succeed.
+     * Pin/Unpin are unsupported. Ordinary PixelMaps and repeated calls succeed.
      * The PixelMap must still be released through {@link release} when no longer needed.
      * This synchronous operation can block the UI thread during restoration; use it with care.
+     * Re-entering this operation on the same PixelMap from its rebuild callback is unsupported.
      *
-     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
-     * @throws { BusinessError } 7600105 - The PixelMap has been released.
-     * @throws { BusinessError } 7600206 - The method does not accept arguments.
-     * @throws { BusinessError } 7600901 - Failed to disable purgeable memory.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     disablePurgeable(): void;

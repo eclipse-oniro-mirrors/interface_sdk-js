@@ -3874,15 +3874,17 @@ declare namespace image {
    * Purgeable memory modes requested when decoding a PixelMap.
    *
    * @syscap SystemCapability.Multimedia.Image.ImageSource
+   * @stagemodelonly
    * @since 26.1.0 dynamiconly
    */
   enum PurgeableMode {
     /**
      * Do not request purgeable memory. When the system debugging parameter
-     * persist.multimedia.image.purgeable.enabled is true, the framework instead attempts REBUILD association
-     * under the same association conditions.
+     * `persist.multimedia.image.purgeable.enabled` is `true`, the framework instead attempts
+     * `PurgeableMode.REBUILD` association under the same association conditions.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     NONE = 0,
@@ -3893,6 +3895,7 @@ declare namespace image {
      * For association conditions and fallback behavior, see {@link DecodingOptions.purgeableMode}.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     REBUILD = 1,
@@ -3901,6 +3904,7 @@ declare namespace image {
      * Reserved for disk swap-in. Currently returns an ordinary PixelMap.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     SWAP = 2,
@@ -3909,6 +3913,7 @@ declare namespace image {
      * Reserved for future extension. Currently returns an ordinary PixelMap.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     RESERVED = 3
@@ -4061,7 +4066,9 @@ declare namespace image {
     desiredDynamicRange?: DecodingDynamicRange;
 
     /**
-     * Requests purgeable memory for the decoded PixelMap. REBUILD attempts association under the conditions below.
+     * Requests purgeable memory for the decoded PixelMap. `PurgeableMode.REBUILD` attempts association under the
+     * conditions below.
+     * The default value is {@link PurgeableMode.NONE}.
      *
      * Association is attempted only when decoding creates a new PixelMap without requesting an existing PixelMap
      * as its output. PixelMaps decoded from an ImageSource created for incremental decoding are not associated,
@@ -4075,15 +4082,15 @@ declare namespace image {
      *
      * The option does not guarantee association. If the conditions are not met, purgeable support is disabled,
      * backup creation fails, or memory association fails, decoding can still succeed with an ordinary PixelMap.
-     * Use {@link PixelMap.isPurgeable} to check the actual result. SWAP and RESERVED return ordinary PixelMaps.
+     * Use {@link PixelMap.isPurgeable} to check the actual result. `PurgeableMode.SWAP` and `PurgeableMode.RESERVED`
+     * return ordinary PixelMaps.
      *
      * Successful association supplies one initial pin reference for the caller's first use; release it with one
      * Unpin call after that use. The built-in rebuilder retains the encoded input and decoding options, not later
-     * pixel edits. To preserve later edits, use the C API OH_PixelmapNative_SetPurgeableRebuilder to register a callback
-     * that reproduces the edited content, or disable purgeable memory before releasing the pin protecting that content.
+     * pixel edits. To preserve later edits, disable purgeable memory before releasing the pin protecting that content.
      *
-     * @default PurgeableMode.NONE
      * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     purgeableMode?: PurgeableMode;
@@ -5672,12 +5679,13 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * The result describes the query instant only and does not protect subsequent pixel access.
      *
      * @returns { boolean } True if associated; false for ordinary or disabled PixelMaps, or if the feature is disabled.
-     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
-     * @throws { BusinessError } 7600105 - The PixelMap has been released.
-     * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
-     * @throws { BusinessError } 7600206 - The method does not accept arguments.
-     * @throws { BusinessError } 7600901 - Failed to query the purgeable association status.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     isPurgeable(): boolean;
@@ -5693,34 +5701,41 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link release}.
      * For decoding-time association conditions, see {@link image.DecodingOptions.purgeableMode}.
      * This synchronous operation can block the UI thread during rebuilding; use it with care.
+     * This operation is unsupported for ordinary or disabled PixelMaps, or when the feature is disabled.
+     * Re-entering it on the same PixelMap from its rebuild callback is also unsupported.
      *
-     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
-     * @throws { BusinessError } 7600105 - The PixelMap has been released.
-     * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
-     * @throws { BusinessError } 7600201 - The PixelMap is ordinary or disabled, or purgeable support is disabled.
-     * @throws { BusinessError } 7600206 - The method does not accept arguments.
-     * @throws { BusinessError } 7600303 - The pixel content cannot be pinned or rebuilt.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     pinPurgeableMemory(): void;
 
     /**
      * Releases one pin reference after the caller stops accessing purgeable pixel content.
+     * This operation is synchronous.
      * While associated, each successful call decreases the total pin count by exactly one.
      * The first Unpin after decoding can release the initial reference without a preceding explicit Pin.
-     * If the total count is already zero, this call fails with BusinessError code 7600303.
+     * If the total count is already zero, this call fails with BusinessError code 7600308.
      * The count is not decremented.
      * A count of zero permits reclamation under memory pressure; it does not mean reclamation has already occurred.
      * Do not read or write unprotected pixel content. This operation does not release the PixelMap object.
+     * This operation is unsupported for ordinary or disabled PixelMaps, or when the feature is disabled.
+     * Re-entering it on the same PixelMap from its rebuild callback is also unsupported.
      *
-     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
-     * @throws { BusinessError } 7600105 - The PixelMap has been released.
-     * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
-     * @throws { BusinessError } 7600201 - The PixelMap is ordinary or disabled, or purgeable support is disabled.
-     * @throws { BusinessError } 7600206 - The method does not accept arguments.
-     * @throws { BusinessError } 7600303 - The pin count is invalid, already zero, or the operation fails.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     unpinPurgeableMemory(): void;
@@ -5730,16 +5745,18 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * The backend performs any necessary restoration and conversion; the caller does not need to Pin first.
      * The original PixelMap and pixel buffer are retained. Outstanding pins are allowed. After success, this
      * PixelMap cannot be re-associated with purgeable memory. The association query indicates false, and
-     * Pin/Unpin and C rebuilder registration are unsupported. Ordinary PixelMaps and repeated calls succeed.
+     * Pin/Unpin are unsupported. Ordinary PixelMaps and repeated calls succeed.
      * The PixelMap must still be released through {@link release} when no longer needed.
      * This synchronous operation can block the UI thread during restoration; use it with care.
+     * Re-entering this operation on the same PixelMap from its rebuild callback is unsupported.
      *
-     * @throws { BusinessError } 7600104 - Internal error, such as failing to retrieve call arguments or unwrap the PixelMap.
-     * @throws { BusinessError } 7600105 - The PixelMap has been released.
-     * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
-     * @throws { BusinessError } 7600206 - The method does not accept arguments.
-     * @throws { BusinessError } 7600901 - Failed to disable purgeable memory.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
     disablePurgeable(): void;
