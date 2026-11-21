@@ -1347,6 +1347,20 @@ declare namespace promptAction {
      * @since 26.1.0 dynamic
      */
     adaptToHandedness?: HandednessFollowMode;
+
+    /**
+     * Adds a color filter effect to the dialog content. The color filter transforms
+     * pixels through a 4x5 color matrix, which can be used to implement visual effects
+     * such as eye-care mode and color temperature adjustment.
+     * The value is a [ColorFilter] object.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 26.1.0 dynamic
+     */
+    colorFilterEffect?: ColorFilter;
   }
   /**
    * Extends [BaseDialogOptions](#basedialogoptions11) to provide enhanced customization capabilities for the dialog box.

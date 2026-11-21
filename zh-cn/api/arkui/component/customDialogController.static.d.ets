@@ -22,7 +22,7 @@ import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
 import { Rectangle, AnimateParam, Callback, ShadowOptions, ShadowStyle, KeyboardAvoidMode, BlurStyle, HoverModeAreaType, DismissReason, BackgroundBlurStyleOptions, BackgroundEffectOptions, DistortionMode, EdgeLightMode } from './common';
 import { ExtendableComponent } from './extendableComponent';
 import { DialogAlignment } from './alertDialog';
-import { Offset, ResourceColor, Dimension, BorderRadiuses, EdgeWidths, EdgeColors, EdgeStyles, VoidCallback } from './units';
+import { Offset, ResourceColor, Dimension, BorderRadiuses, EdgeWidths, EdgeColors, EdgeStyles, VoidCallback, ColorFilter } from './units';
 import { BorderStyle, DialogDisplayMode } from './enums';
 import { LengthMetrics } from '../Graphics';
 import promptAction from '../../@ohos.promptAction';
@@ -690,6 +690,19 @@ export declare interface CustomDialogControllerOptions {
      * @since 26.1.0 static
      */
     adaptToHandedness?: HandednessFollowMode;
+
+    /**
+     * 为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。
+     * 取值为[ColorFilter]对象。
+     *
+     * @type { ?ColorFilter }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 26.1.0 static
+     */
+    colorFilterEffect?: ColorFilter;
 }
 /**
  * 自定义弹窗的外部选项。

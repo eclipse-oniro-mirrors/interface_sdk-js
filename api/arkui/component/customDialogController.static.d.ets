@@ -21,7 +21,7 @@ import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
 import { Rectangle, AnimateParam, Callback, ShadowOptions, ShadowStyle, KeyboardAvoidMode, BlurStyle, HoverModeAreaType, DismissReason, BackgroundBlurStyleOptions, BackgroundEffectOptions, DistortionMode, EdgeLightMode } from './common';
 import { ExtendableComponent } from './extendableComponent';
 import { DialogAlignment } from './alertDialog';
-import { Offset, ResourceColor, Dimension, BorderRadiuses, EdgeWidths, EdgeColors, EdgeStyles, VoidCallback } from './units';
+import { Offset, ResourceColor, Dimension, BorderRadiuses, EdgeWidths, EdgeColors, EdgeStyles, VoidCallback, ColorFilter } from './units';
 import { BorderStyle, DialogDisplayMode } from './enums';
 import { LengthMetrics } from '../Graphics';
 import promptAction from '../../@ohos.promptAction';
@@ -458,6 +458,21 @@ export declare interface CustomDialogControllerOptions {
      * @since 26.1.0 static
      */
     adaptToHandedness?: HandednessFollowMode;
+
+    /**
+     * Adds a color filter effect to the dialog content. The color filter transforms
+     * pixels through a 4x5 color matrix, which can be used to implement visual effects
+     * such as eye-care mode and color temperature adjustment.
+     * The value is a [ColorFilter] object.
+     *
+     * @type { ?ColorFilter }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 26.1.0 static
+     */
+    colorFilterEffect?: ColorFilter;
 }
 /**
  * Defines the external options of CustomDialogController.
