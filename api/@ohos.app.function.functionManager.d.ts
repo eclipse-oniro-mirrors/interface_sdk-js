@@ -20,6 +20,7 @@
 import Context from './application/Context';
 import { FunctionInfo } from './application/FunctionInfo';
 import { FunctionHook, InvokeFunctionParam, FunctionResultWrap } from './application/FunctionHook';
+import type insightIntentDriver from './@ohos.app.ability.insightIntentDriver';
 
 /**
  * A Function is a business logic unit defined in an application package. It can receive structured data provided by a
@@ -95,6 +96,20 @@ declare namespace functionManager {
      * @since 26.1.0 dynamiconly
      */
     taskId?: string;
+
+    /**
+     * Cancellation signal bound to this Function invocation. An agent can cancel the in-flight invocation through
+     * [CancellationSignal.cancel]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal.cancel}.
+     * A signal can be bound to only one in-flight invocation at a time. This takes effect only when the invoked Function
+     * is an intent that declares the cancellable capability; passing a signal for a Function that does not declare the
+     * capability is a parameter error.
+     *
+     * @syscap SystemCapability.Ability.AgentRuntime.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamiconly
+     */
+    cancellationSignal?: insightIntentDriver.CancellationSignal;
   }
 
   /**
@@ -208,6 +223,8 @@ declare namespace functionManager {
    * @throws { BusinessError } 35600060 - The function does not exist.
    * @throws { BusinessError } 35600061 - The function execute failed.
    * @throws { BusinessError } 35600062 - The function execute timeout.
+   * @throws { BusinessError } 35600063 - The function invocation was cancelled through
+   *     InvokeOptions.cancellationSignal.
    * @syscap SystemCapability.Ability.AgentRuntime.Core
    * @systemapi
    * @stagemodelonly

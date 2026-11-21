@@ -89,6 +89,51 @@ declare namespace insightIntent {
   }
 
   /**
+   * 意图执行取消原因的枚举。由调用方与实现方两侧共享：实现方通过
+   * [InsightIntentExecutor]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentExecutor}
+   * 执行入口传入的取消信号的取消监听器接收该原因。
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  enum CancelReason {
+    /**
+     * 执行由用户取消，例如用户在系统入口UI上取消，或经调用方（如智能助手）代表用户取消。
+     *
+     * @syscap SystemCapability.Ability.AbilityRuntime.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    USER_CANCELLED = 0,
+
+    /**
+     * 系统取消执行，例如由于超时、资源或策略约束。
+     *
+     * @syscap SystemCapability.Ability.AbilityRuntime.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SYSTEM = 1
+  }
+
+  /**
+   * 定义意图执行的取消监听器回调，通过
+   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}注册。
+   *
+   * @param { CancelReason } reason - 取消执行的原因，用于差异化清理
+   *     （如USER_CANCELLED回滚未完成的工作、SYSTEM释放占用的资源）。
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  type CancelListenerCallback = (reason: CancelReason) => void;
+
+  /**
    * 定义当前意图执行完成后需要展示的交互界面的信息。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core

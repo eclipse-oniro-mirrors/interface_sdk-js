@@ -20,6 +20,7 @@
  */
 
 import insightIntent from './@ohos.app.ability.insightIntent';
+import { InsightIntentExecutionContext } from './@ohos.app.ability.InsightIntentExecutor';
 
 /**
  * Enum definition of the paramCategory {@link #LinkIntentParamMapping#paramCategory},
@@ -532,6 +533,29 @@ export @interface InsightIntentFunctionMethod {
   result: string = '';
 
   /**
+   * Declares whether the current intent supports cancellation.
+   * When set to **true**, the intent is connected to the system cancellation mechanism, and can be cancelled by the
+   * caller (through the CancellationSignal of insightIntentDriver) or by the system (for example, timeout or resource
+   * constraints). Depending on the method signature, the framework provides the following two handling approaches:
+   * **Cancellation-aware method**: if the last parameter of the static method is declared as
+   * InsightIntentExecutionContext, the toolchain does not include it in the intent parameter schema, and instead
+   * automatically injects a context instance at each execution. The developer can listen for cancellation events
+   * (register setOnCancelListener) or proactively query the cancellation state (poll isCancelled) through the instance
+   * to interrupt the business in a timely manner.
+   * **Cancellation-unaware method**: if the context parameter is not declared, the external cancellation request still
+   * takes effect (after the cancellation completes, the Promise returned by execute() is rejected with error code
+   * 16000139), but the method does not receive any notification and continues to run until it ends (consistent with the
+   * parameterless onExecute fallback behavior of entry intents).
+   * When set to **false** (default value), the intent does not support cancellation and the framework does not inject a
+   * context instance.
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  cancellable: boolean = false;
+
+  /**
    * Specifies whether the intent can be called by third-party applications.
    * The value true indicates the intent can be called by third-party applications. The value false indicates the
    * intent cannot be called by third-party applications.
@@ -544,6 +568,30 @@ export @interface InsightIntentFunctionMethod {
    */
   exported: boolean = false;
 }
+
+/**
+ * Execution context injected by the framework into the static method decorated by the
+ * InsightIntentFunctionMethod annotation, when the intent declares the cancellable capability (the **cancellable** field
+ * of InsightIntentFunctionMethod) and the method declares a trailing parameter. The trailing parameter is not included
+ * in the intent parameter schema: the intent parameters align with the parameters preceding it, and the framework
+ * injects a context instance at each execution. The parameter should be declared as required
+ * (`ctx: InsightIntentExecutionContext`): the toolchain verifies at compile time that the method declares a trailing
+ * parameter of exactly this type, and every execution of the intent is guaranteed to inject it (an optional parameter
+ * would incorrectly imply that there are executions without injection).
+ *
+ * This class is the per-execution counterpart of InsightIntentContext (the latter is bound to the executor instance and
+ * shared across executions): it exposes per-execution capabilities that the executor instance itself does not expose,
+ * especially the cancellation capability, which a static method cannot obtain through any other channel. Converging
+ * per-execution capabilities into a single context object keeps the method signature stable: future capabilities (undo,
+ * progress reporting, long-running task control, etc.) will be added as new members of this class without changing the
+ * signature.
+ *
+ * @syscap SystemCapability.Ability.AbilityRuntime.Core
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export type { InsightIntentExecutionContext } from './@ohos.app.ability.InsightIntentExecutor';
+
 /**
  * Define InsightIntentForm Annotation.
  *
@@ -830,6 +878,19 @@ export @interface InsightIntentEntry {
    * @since 26.0.0 static
    */
   executeMode: insightIntent.ExecuteMode[];
+
+  /**
+   * Declares the cancellable capability of the intent. When set to **true**, the intent is brought into the system
+   * cancellation chain: the execution of this intent can be cancelled by the caller (through the CancellationSignal of
+   * insightIntentDriver) and by the system (timeout and resource constraints), and the subclass onExecute overload with
+   * an InsightIntentExecutionContext parameter receives the context at each execution. When set to **false** (default),
+   * the execution of this intent cannot be cancelled and the parameterless onExecute entry is invoked directly.
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  cancellable: boolean = false;
 }
 
 /**
