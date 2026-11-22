@@ -143,6 +143,68 @@ export enum ToolBarState {
 }
 
 /**
+ * 工具栏滚动隐藏模式。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export declare enum ToolBarHideMode {
+  /**
+   * 不跟随滚动隐藏/显示。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  DEFAULT = 0,
+  /**
+   * 内容向上滚动时隐藏工具栏。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_UP = 1,
+  /**
+   * 内容向下滚动时隐藏工具栏。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_DOWN = 2,
+  /**
+   * 内容向上滚动时隐藏工具栏，并支持最小化。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_UP_WITHMINI = 3,
+  /**
+   * 内容向下滚动时隐藏工具栏，并支持最小化。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_DOWN_WITHMINI = 4
+}
+
+/**
  * 定义浮动工具栏可停靠的区域。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -716,6 +778,164 @@ export class ToolBarController {
 }
 
 /**
+ * 工具栏显隐控制器。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export declare class ToolBarHideController {
+  /**
+   * 获取当前显隐状态。
+   *
+   * @returns { Visibility } 当前显隐状态。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  getVisibility(): Visibility;
+  /**
+   * 隐藏工具栏。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  hide(): void;
+  /**
+   * 显示工具栏。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  show(): void;
+}
+
+/**
+ * 跟随滚动事件控制工具栏显隐的控制器。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+@ObservedV2
+export declare class ToolBarScrollController extends ToolBarHideController {
+  /**
+   * 当前隐藏模式。
+   * 默认值：ToolBarHideMode.DEFAULT。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  hideMode: ToolBarHideMode;
+  /**
+   * 驱动显隐的滚动控制器。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  scroller?: Scroller;
+  /**
+   * 触发隐藏/显示的滚动偏移阈值。
+   * 默认值：56vp。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  hideOffsetThreshold: LengthMetrics;
+  /**
+   * 构造 ToolBarScrollController 实例。
+   *
+   * @param { ToolBarHideMode } [hideMode] - 初始隐藏模式。
+   * @param { Scroller } [scroller] - 驱动显隐的滚动控制器。
+   * @param { LengthMetrics } [hideOffsetThreshold] - 偏移阈值。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold?: LengthMetrics);
+  /**
+   * 获取有效的隐藏模式。
+   *
+   * @returns { ToolBarHideMode } 有效隐藏模式。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  getEffectiveHideMode(): ToolBarHideMode;
+  /**
+   * 显示工具栏并重置滚动偏移。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  show(): void;
+  /**
+   * 通知滚动事件。
+   *
+   * @param { number } xOffset - X 轴偏移量。
+   * @param { number } yOffset - Y 轴偏移量。
+   * @param { ScrollState } scrollState - 当前滚动状态。
+   * @param { ScrollSource } scrollSource - 滚动事件来源。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  notifyWillScroll(xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource): void;
+  /**
+   * 通知滚动停止。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  notifyScrollStop(): void;
+  /**
+   * 通知滚动到边缘。
+   *
+   * @param { Edge } edge - 滚动边缘。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  notifyScrollEdge(edge: Edge): void;
+}
+
+/**
  * 工具栏初始位置参数，指定创建时的停靠区域、方向和状态。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -889,6 +1109,16 @@ export interface ToolBarParams {
    * @since 26.1.0 dynamic
    */
   callbacks?: ToolBarCallbacks;
+  /**
+   * 用于控制工具栏显隐的控制器。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  hiddenController?: ToolBarHideController;
 }
 
 /**
@@ -967,6 +1197,16 @@ export class ToolBarConfigs {
    */
   @Trace
   callbacks?: ToolBarCallbacks;
+  /**
+   * 用于控制工具栏显隐的控制器。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  hiddenController?: ToolBarHideController;
   /**
    * 工具栏配置ToolBarConfigs的构造函数。
    *

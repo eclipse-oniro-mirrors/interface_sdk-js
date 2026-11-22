@@ -143,6 +143,68 @@ export enum ToolBarState {
 }
 
 /**
+ * Defines the hide mode used by the toolbar scroll controller.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export declare enum ToolBarHideMode {
+  /**
+   * Hiding is not controlled by scrolling.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  DEFAULT = 0,
+  /**
+   * The toolbar is hidden when the content scrolls up.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_UP = 1,
+  /**
+   * The toolbar is hidden when the content scrolls down.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_DOWN = 2,
+  /**
+   * The toolbar is hidden when the content scrolls up, and minimizes when hidden.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_UP_WITHMINI = 3,
+  /**
+   * The toolbar is hidden when the content scrolls down, and minimizes when hidden.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_DOWN_WITHMINI = 4
+}
+
+/**
  * Defines the areas where the floating toolbar can dock.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -722,6 +784,166 @@ export class ToolBarController {
 }
 
 /**
+ * Defines a controller for imperatively showing or hiding a toolbar.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export declare class ToolBarHideController {
+  /**
+   * Obtains the current visibility of the toolbar.
+   *
+   * @returns { Visibility } Current visibility.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  getVisibility(): Visibility;
+  /**
+   * Hides the toolbar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  hide(): void;
+  /**
+   * Shows the toolbar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  show(): void;
+}
+
+/**
+ * Defines a controller that shows or hides a toolbar based on scroll events.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+@ObservedV2
+export declare class ToolBarScrollController extends ToolBarHideController {
+  /**
+   * Current hide mode.
+   * Default value: ToolBarHideMode.DEFAULT.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  hideMode: ToolBarHideMode;
+  /**
+   * Scroller that drives the hide/show behavior.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  scroller?: Scroller;
+  /**
+   * Offset threshold used to trigger hiding or showing.
+   * Default value: 56vp.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  hideOffsetThreshold: LengthMetrics;
+  /**
+   * Constructs a ToolBarScrollController instance.
+   *
+   * @param { ToolBarHideMode } [hideMode] - Initial hide mode.
+   * @param { Scroller } [scroller] - Scroller that drives show/hide.
+   * @param { LengthMetrics } [hideOffsetThreshold] - Offset threshold.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold?: LengthMetrics);
+  /**
+   * Obtains the effective hide mode.
+   *
+   * @returns { ToolBarHideMode } Effective hide mode.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  getEffectiveHideMode(): ToolBarHideMode;
+  /**
+   * Shows the toolbar and resets the scroll offset.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  show(): void;
+  /**
+   * Notifies the controller of scroll events.
+   *
+   * @param { number } xOffset - Offset along the X-axis.
+   * @param { number } yOffset - Offset along the Y-axis.
+   * @param { ScrollState } scrollState - Current scroll state.
+   * @param { ScrollSource } scrollSource - Source of the scroll event.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  notifyWillScroll(xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource): void;
+  /**
+   * Notifies the controller that scrolling has stopped.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  notifyScrollStop(): void;
+  /**
+   * Notifies the controller of a scroll edge event.
+   *
+   * @param { Edge } edge - Scroll edge.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  notifyScrollEdge(edge: Edge): void;
+}
+
+/**
  * Initial position parameters of the toolbar, specifying the docking area, direction, and state at creation.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -897,6 +1119,16 @@ export interface ToolBarParams {
    * @since 26.1.0 dynamic
    */
   callbacks?: ToolBarCallbacks;
+  /**
+   * Controller used to show or hide the toolbar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  hiddenController?: ToolBarHideController;
 }
 
 /**
@@ -975,6 +1207,16 @@ export class ToolBarConfigs {
    */
   @Trace
   callbacks?: ToolBarCallbacks;
+  /**
+   * Controller used to show or hide the toolbar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  hiddenController?: ToolBarHideController;
   /**
    * Constructor of the toolbar configuration class ToolBarConfigs.
    *

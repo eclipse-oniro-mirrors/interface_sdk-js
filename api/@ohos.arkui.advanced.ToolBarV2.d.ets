@@ -2073,6 +2073,151 @@ export declare class ToolBarV2StyleConfigs {
  * @since 26.1.0 dynamic
  */
 @ObservedV2
+export declare enum ToolBarResizePreferrence {
+  /**
+   * Resize is disabled.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  NONE = 0,
+  /**
+   * Resize is enabled on both sides of the area.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  ENABLED = 1,
+  /**
+   * Resize is enabled, and the start side is preferred when both sides can be resized.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  START = 2,
+  /**
+   * Resize is enabled, and the end side is preferred when both sides can be resized.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  END = 3
+}
+
+/**
+ * Defines the constructor options for toolbar resize configuration.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export interface ToolBarResizeConfigsOptions {
+  /**
+   * Resize preference of the leading area.
+   * Default value: ToolBarResizePreferrence.NONE.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  leadingResizeMode?: ToolBarResizePreferrence;
+  /**
+   * Resize preference of the main area.
+   * Default value: ToolBarResizePreferrence.NONE.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  mainResizeMode?: ToolBarResizePreferrence;
+  /**
+   * Resize preference of the trailing area.
+   * Default value: ToolBarResizePreferrence.NONE.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  trailingResizeMode?: ToolBarResizePreferrence;
+}
+
+/**
+ * Defines the resize configuration of toolbar areas.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+@ObservedV2
+export declare class ToolBarResizeConfigs {
+  /**
+   * Resize preference of the leading area.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  leadingResizeMode?: ToolBarResizePreferrence;
+  /**
+   * Resize preference of the main area.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  mainResizeMode?: ToolBarResizePreferrence;
+  /**
+   * Resize preference of the trailing area.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  trailingResizeMode?: ToolBarResizePreferrence;
+  /**
+   * Constructs a ToolBarResizeConfigs instance.
+   *
+   * @param { ToolBarResizeConfigsOptions } [options] - Constructor options.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  constructor(options?: ToolBarResizeConfigsOptions);
+}
+
 export declare class AdvancedToolBarV2Modifier {
   /**
    * Sets the length of the toolbar along the layout direction.
@@ -2144,6 +2289,18 @@ export declare class AdvancedToolBarV2Modifier {
    * @since 26.1.0 dynamic
    */
   overflowMenuStyle(menuStyle: ToolBarV2OverflowMenuStyle): AdvancedToolBarV2Modifier;
+  /**
+   * Sets the resize configuration of toolbar areas.
+   *
+   * @param { ToolBarResizeConfigs } configs - The resize configuration object.
+   * @returns { AdvancedToolBarV2Modifier } Returns this modifier for chaining.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  resizeConfigs(configs: ToolBarResizeConfigs): AdvancedToolBarV2Modifier;
 }
 
 /**

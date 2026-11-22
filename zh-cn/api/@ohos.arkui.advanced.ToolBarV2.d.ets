@@ -14,8 +14,8 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
 
 import { SymbolGlyphModifier, DividerModifier } from './@ohos.arkui.modifier';
@@ -2017,6 +2017,151 @@ export declare class ToolBarV2StyleConfigs {
  * @since 26.1.0 dynamic
  */
 @ObservedV2
+export declare enum ToolBarResizePreferrence {
+  /**
+   * 不启用弹性伸缩。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  NONE = 0,
+  /**
+   * 区域两侧均可弹性伸缩。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  ENABLED = 1,
+  /**
+   * 两侧都允许弹性伸缩时，优先使用起始侧。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  START = 2,
+  /**
+   * 两侧都允许弹性伸缩时，优先使用结束侧。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  END = 3
+}
+
+/**
+ * 工具栏弹性伸缩配置构造参数。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export interface ToolBarResizeConfigsOptions {
+  /**
+   * 前导区域的伸缩配置。
+   * 默认值：ToolBarResizePreferrence.NONE。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  leadingResizeMode?: ToolBarResizePreferrence;
+  /**
+   * 主区域的伸缩配置。
+   * 默认值：ToolBarResizePreferrence.NONE。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  mainResizeMode?: ToolBarResizePreferrence;
+  /**
+   * 尾随区域的伸缩配置。
+   * 默认值：ToolBarResizePreferrence.NONE。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  trailingResizeMode?: ToolBarResizePreferrence;
+}
+
+/**
+ * 工具栏各区域的弹性伸缩配置。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+@ObservedV2
+export declare class ToolBarResizeConfigs {
+  /**
+   * 前导区域的伸缩配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  leadingResizeMode?: ToolBarResizePreferrence;
+  /**
+   * 主区域的伸缩配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  mainResizeMode?: ToolBarResizePreferrence;
+  /**
+   * 尾随区域的伸缩配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  trailingResizeMode?: ToolBarResizePreferrence;
+  /**
+   * 构造 ToolBarResizeConfigs 实例。
+   *
+   * @param { ToolBarResizeConfigsOptions } [options] - 构造参数。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  constructor(options?: ToolBarResizeConfigsOptions);
+}
+
 export declare class AdvancedToolBarV2Modifier {
   /**
    * 设置工具栏沿布局方向的长度。
@@ -2088,6 +2233,18 @@ export declare class AdvancedToolBarV2Modifier {
    * @since 26.1.0 dynamic
    */
   overflowMenuStyle(menuStyle: ToolBarV2OverflowMenuStyle): AdvancedToolBarV2Modifier;
+  /**
+   * 设置工具栏各区域的弹性伸缩配置。
+   *
+   * @param { ToolBarResizeConfigs } configs - 弹性伸缩配置对象。
+   * @returns { AdvancedToolBarV2Modifier } 返回当前 modifier，支持链式调用。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  resizeConfigs(configs: ToolBarResizeConfigs): AdvancedToolBarV2Modifier;
 }
 
 /**
