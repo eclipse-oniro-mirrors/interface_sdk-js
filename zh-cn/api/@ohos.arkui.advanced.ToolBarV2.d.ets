@@ -2005,10 +2005,7 @@ export declare class ToolBarV2StyleConfigs {
 }
 
 /**
- * ToolBarV2的高级修饰符。合并布局属性、样式配置、
- * 和溢出菜单样式到单个修饰符类中。
- *
- * 使用可链接的setter方法，这些方法接受原始配置对象。
+ * 工具栏区域的弹性伸缩模式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2016,7 +2013,6 @@ export declare class ToolBarV2StyleConfigs {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-@ObservedV2
 export declare enum ToolBarResizeMode {
   /**
    * 不启用弹性伸缩。
@@ -2162,6 +2158,19 @@ export declare class ToolBarResizeConfigs {
   constructor(options?: ToolBarResizeConfigsOptions);
 }
 
+/**
+ * ToolBarV2的高级修饰符。合并布局属性、样式配置、
+ * 和溢出菜单样式到单个修饰符类中。
+ *
+ * 使用可链接的setter方法，这些方法接受原始配置对象。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+@ObservedV2
 export declare class AdvancedToolBarV2Modifier {
   /**
    * 设置工具栏沿布局方向的长度。

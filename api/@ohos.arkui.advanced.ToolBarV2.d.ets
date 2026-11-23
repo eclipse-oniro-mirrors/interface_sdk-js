@@ -2061,10 +2061,7 @@ export declare class ToolBarV2StyleConfigs {
 }
 
 /**
- * Advanced modifier for ToolBarV2. Merges layout attributes, style configs,
- * and overflow menu style into a single modifier class.
- *
- * Uses chainable setter methods that accept original config objects.
+ * Resize mode of toolbar areas.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2072,7 +2069,6 @@ export declare class ToolBarV2StyleConfigs {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-@ObservedV2
 export declare enum ToolBarResizeMode {
   /**
    * Resize is disabled.
@@ -2218,6 +2214,19 @@ export declare class ToolBarResizeConfigs {
   constructor(options?: ToolBarResizeConfigsOptions);
 }
 
+/**
+ * Advanced modifier for ToolBarV2. Merges layout attributes, style configs,
+ * and overflow menu style into a single modifier class.
+ *
+ * Uses chainable setter methods that accept original config objects.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+@ObservedV2
 export declare class AdvancedToolBarV2Modifier {
   /**
    * Sets the length of the toolbar along the layout direction.
