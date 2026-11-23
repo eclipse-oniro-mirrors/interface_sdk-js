@@ -2017,7 +2017,7 @@ export declare class ToolBarV2StyleConfigs {
  * @since 26.1.0 dynamic
  */
 @ObservedV2
-export declare enum ToolBarResizePreferrence {
+export declare enum ToolBarResizeMode {
   /**
    * 不启用弹性伸缩。
    *
@@ -2047,7 +2047,7 @@ export declare enum ToolBarResizePreferrence {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  START = 2,
+  START_PREFERRED = 2,
   /**
    * 两侧都允许弹性伸缩时，优先使用结束侧。
    *
@@ -2057,7 +2057,7 @@ export declare enum ToolBarResizePreferrence {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  END = 3
+  END_PREFERRED = 3
 }
 
 /**
@@ -2072,7 +2072,7 @@ export declare enum ToolBarResizePreferrence {
 export interface ToolBarResizeConfigsOptions {
   /**
    * 前导区域的伸缩配置。
-   * 默认值：ToolBarResizePreferrence.NONE。
+   * 默认值：ToolBarResizeMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2080,10 +2080,10 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  leadingResizeMode?: ToolBarResizePreferrence;
+  leading?: ToolBarResizeMode;
   /**
    * 主区域的伸缩配置。
-   * 默认值：ToolBarResizePreferrence.NONE。
+   * 默认值：ToolBarResizeMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2091,10 +2091,10 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  mainResizeMode?: ToolBarResizePreferrence;
+  main?: ToolBarResizeMode;
   /**
    * 尾随区域的伸缩配置。
-   * 默认值：ToolBarResizePreferrence.NONE。
+   * 默认值：ToolBarResizeMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2102,7 +2102,7 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  trailingResizeMode?: ToolBarResizePreferrence;
+  trailing?: ToolBarResizeMode;
 }
 
 /**
@@ -2126,7 +2126,7 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  leadingResizeMode?: ToolBarResizePreferrence;
+  leading?: ToolBarResizeMode;
   /**
    * 主区域的伸缩配置。
    *
@@ -2137,7 +2137,7 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  mainResizeMode?: ToolBarResizePreferrence;
+  main?: ToolBarResizeMode;
   /**
    * 尾随区域的伸缩配置。
    *
@@ -2148,7 +2148,7 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  trailingResizeMode?: ToolBarResizePreferrence;
+  trailing?: ToolBarResizeMode;
   /**
    * 构造 ToolBarResizeConfigs 实例。
    *

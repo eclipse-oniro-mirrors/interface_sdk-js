@@ -2073,7 +2073,7 @@ export declare class ToolBarV2StyleConfigs {
  * @since 26.1.0 dynamic
  */
 @ObservedV2
-export declare enum ToolBarResizePreferrence {
+export declare enum ToolBarResizeMode {
   /**
    * Resize is disabled.
    *
@@ -2103,7 +2103,7 @@ export declare enum ToolBarResizePreferrence {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  START = 2,
+  START_PREFERRED = 2,
   /**
    * Resize is enabled, and the end side is preferred when both sides can be resized.
    *
@@ -2113,7 +2113,7 @@ export declare enum ToolBarResizePreferrence {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  END = 3
+  END_PREFERRED = 3
 }
 
 /**
@@ -2128,7 +2128,7 @@ export declare enum ToolBarResizePreferrence {
 export interface ToolBarResizeConfigsOptions {
   /**
    * Resize preference of the leading area.
-   * Default value: ToolBarResizePreferrence.NONE.
+   * Default value: ToolBarResizeMode.NONE.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2136,10 +2136,10 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  leadingResizeMode?: ToolBarResizePreferrence;
+  leading?: ToolBarResizeMode;
   /**
    * Resize preference of the main area.
-   * Default value: ToolBarResizePreferrence.NONE.
+   * Default value: ToolBarResizeMode.NONE.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2147,10 +2147,10 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  mainResizeMode?: ToolBarResizePreferrence;
+  main?: ToolBarResizeMode;
   /**
    * Resize preference of the trailing area.
-   * Default value: ToolBarResizePreferrence.NONE.
+   * Default value: ToolBarResizeMode.NONE.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2158,7 +2158,7 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  trailingResizeMode?: ToolBarResizePreferrence;
+  trailing?: ToolBarResizeMode;
 }
 
 /**
@@ -2182,7 +2182,7 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  leadingResizeMode?: ToolBarResizePreferrence;
+  leading?: ToolBarResizeMode;
   /**
    * Resize preference of the main area.
    *
@@ -2193,7 +2193,7 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  mainResizeMode?: ToolBarResizePreferrence;
+  main?: ToolBarResizeMode;
   /**
    * Resize preference of the trailing area.
    *
@@ -2204,7 +2204,7 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  trailingResizeMode?: ToolBarResizePreferrence;
+  trailing?: ToolBarResizeMode;
   /**
    * Constructs a ToolBarResizeConfigs instance.
    *
