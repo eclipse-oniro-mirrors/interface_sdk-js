@@ -1128,7 +1128,7 @@ export interface ToolBarParams {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  hiddenController?: ToolBarHideController;
+  hideController?: ToolBarHideController;
 }
 
 /**
@@ -1216,7 +1216,7 @@ export class ToolBarConfigs {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  hiddenController?: ToolBarHideController;
+  hideController?: ToolBarHideController;
   /**
    * Constructor of the toolbar configuration class ToolBarConfigs.
    *
