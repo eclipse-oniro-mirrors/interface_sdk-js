@@ -434,6 +434,97 @@ export declare class RectShape extends BaseShape<RectShape> {
 }
 
 /**
+ * Represents an animatable rectangle shape used in the [clipShape]{@link CommonMethod#clipShape} API. Unlike [RectShape]{@link RectShape},
+ * the width and height of an **AnimatableRectShape** can be animated through [animateTo]{@link @ohos.arkui.UIContext:UIContext#animateTo} or
+ * [animation]{@link CommonMethod@animation}.
+ *
+ * This API inherits from [BaseShape]{@link BaseShape}.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export declare class AnimatableRectShape extends BaseShape<AnimatableRectShape> {
+  /**
+   * A constructor used to create an **AnimatableRectShape** object.
+   *
+   * > **NOTE**
+   * >
+   * > - **radius**, **radiusWidth**, and **radiusHeight** in the constructor parameters set the same properties as
+   * > **radius()**, **radiusWidth()**, and **radiusHeight()**.
+   * >
+   * > - A method call overrides the corresponding property value set in the constructor.
+   *
+   * @param { RectShapeOptions | RoundRectShapeOptions } options - Rectangle parameters. If not passed in, the default
+   *     size is used, with a default width of 0 vp, a default height of 0 vp, and a default corner radius of 0 vp.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  constructor(options?: RectShapeOptions | RoundRectShapeOptions);
+
+  /**
+   * Sets the radius width of the rectangle border corners.
+   *
+   * @param { number | string } rWidth - Width of the corner radius of the rectangle shape.
+   *     <br>If the type is number, the value range is
+   *     [0, +∞); if the type is string, the value is specified by [Length]{@link Length}.
+   *     <br>Unit: vp
+   *     <br>If the value is abnormal, 0 vp is used.
+   * @returns { AnimatableRectShape } **AnimatableRectShape** object, which can be used for chained calls.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  radiusWidth(rWidth: number | string): AnimatableRectShape;
+
+  /**
+   * Sets the radius height of the rectangle border corners.
+   *
+   * @param { number | string } rHeight - Height of the corner radius of the rectangle shape. If the type is number,
+   *     the value range is
+   *     [0, +∞); if the type is string, the value is specified by [Length]{@link Length}. Unit: vp. If the value is
+   *     abnormal, 0 vp is used.
+   * @returns { AnimatableRectShape } **AnimatableRectShape** object, which can be used for chained calls.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  radiusHeight(rHeight: number | string): AnimatableRectShape;
+
+  /**
+   * Sets the radius of the rectangle border corners. After setting, the arc width and height of each corner are equal
+   * (circular arc). Unlike **radiusWidth** or **radiusHeight**, which sets the arc width or height separately
+   * (allowing the elliptical arc), **radius** can specify the radius values of the four corners separately through an
+   * array. Use **radius** when circular corners are required, and use **radiusWidth** and **radiusHeight** when
+   * elliptical corners are required.
+   *
+   * @param { number | string | Array<number | string> } radius - Corner radius of the rectangle shape. Only the first
+   *     four elements of the array are accepted, which represent the corner radii of the top-left, top-right,
+   *     bottom-left, and bottom-right corners of the rectangle, respectively.
+   *     <br>If the type is number, the value range is
+   *     [0, +∞); if the type is string, the value is specified by [Length]{@link Length}.
+   *     <br>Unit: vp
+   *     <br>If the value is abnormal, 0 vp is used.
+   * @returns { AnimatableRectShape } **AnimatableRectShape** object, which can be used for chained calls.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  radius(radius: number | string | Array<number | string>): AnimatableRectShape;
+}
+
+/**
  * Represents a circle shape used in the **clipShape** and **maskShape** APIs.
  * 
  * This API inherits from [BaseShape]{@link BaseShape}.

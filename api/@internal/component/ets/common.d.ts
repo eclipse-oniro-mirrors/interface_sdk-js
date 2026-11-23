@@ -20174,6 +20174,17 @@ declare type PathShape = import('../api/@ohos.arkui.shape').PathShape;
 declare type RectShape = import('../api/@ohos.arkui.shape').RectShape;
 
 /**
+ * Defines the AnimatableRectShape type.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare type AnimatableRectShape = import('../api/@ohos.arkui.shape').AnimatableRectShape;
+
+/**
  * Defines the Optional type. The value can be **undefined**.
  *
  * @unionmember { T } The object can be of any custom type.
@@ -25327,6 +25338,35 @@ declare class CommonMethod<T> {
    * @since 18 dynamic
    */
   clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): T;
+
+  /**
+   * Clips this component according to the specified shape (which may include position information). Compared with 
+   * [clipShape<sup>18+</sup>]{@link CommonMethod#clipShape(value: Optional<CircleShape | EllipseShape | PathShape | RectShape>)},
+   * this API supports the **AnimatableRectShape** type.
+   * 
+   * > **NOTE**
+   * >
+   * > - Different shapes support different ranges of attributes. A path is one type of shape, along with others like
+   * > ellipses and rectangles.
+   * >
+   * > - Path shapes do not support setting width and height attributes. For details about the supported attributes, see
+   * > the specific shape documentation.
+   * >
+   * > - The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape**
+   * > API.
+   *
+   * @param { Optional<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape> } shape - Shape (which may include position
+   *     information) to clip the current component.
+   *     <br>The clipped area remains responsive to bound gesture events.
+   *     <br>If the value of **shape** is **undefined**, the specified shape clip is removed.
+   * @returns { T } Current component.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape>): T;
 
   /**
    * Adds a mask to the component to indicate the progress.
