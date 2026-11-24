@@ -3875,7 +3875,7 @@ declare namespace image {
    *
    * @syscap SystemCapability.Multimedia.Image.ImageSource
    * @stagemodelonly
-   * @since 26.1.0 dynamiconly
+   * @since 26.1.0 dynamic&static
    */
   enum PurgeableMode {
     /**
@@ -3885,18 +3885,18 @@ declare namespace image {
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     NONE = 0,
 
     /**
      * Request discard-and-rebuild memory. Association failure returns an ordinary PixelMap without failing decoding.
      * Successful association supplies one initial pin reference to the caller.
-     * For association conditions and fallback behavior, see {@link DecodingOptions.purgeableMode}.
+     * For association conditions and fallback behavior, see {@link image.DecodingOptions.purgeableMode}.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     REBUILD = 1,
 
@@ -3905,7 +3905,7 @@ declare namespace image {
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     SWAP = 2,
 
@@ -3914,7 +3914,7 @@ declare namespace image {
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     RESERVED = 3
   }
@@ -4068,9 +4068,7 @@ declare namespace image {
     /**
      * Requests purgeable memory for the decoded PixelMap. `PurgeableMode.REBUILD` attempts association under the
      * conditions below.
-     * The default value is {@link PurgeableMode.NONE}.
-     * This option does not apply to sendableImage.ImageSource decoding; its results remain non-purgeable
-     * regardless of the system debugging parameter.
+     * The default value is {@link image.PurgeableMode.NONE}.
      *
      * Association is attempted only when decoding creates a new PixelMap without requesting an existing PixelMap
      * as its output. PixelMaps decoded from an ImageSource created for incremental decoding are not associated,
@@ -4084,8 +4082,8 @@ declare namespace image {
      *
      * The option does not guarantee association. If the conditions are not met, purgeable support is disabled,
      * backup creation fails, or memory association fails, decoding can still succeed with an ordinary PixelMap.
-     * Use {@link PixelMap.isPurgeable} to check the actual result. `PurgeableMode.SWAP` and `PurgeableMode.RESERVED`
-     * return ordinary PixelMaps.
+     * Use {@link image.PixelMap.isPurgeable} to check the actual result. `PurgeableMode.SWAP`
+     * and `PurgeableMode.RESERVED` return ordinary PixelMaps.
      *
      * Successful association supplies one initial pin reference for the caller's first use; release it with one
      * Unpin call after that use. The built-in rebuilder retains the encoded input and decoding options, not later
@@ -4093,7 +4091,7 @@ declare namespace image {
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     purgeableMode?: PurgeableMode;
 
@@ -5688,7 +5686,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     isPurgeable(): boolean;
 
@@ -5697,10 +5695,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * Success means that the content is valid and protected from reclamation. Reclaimed content is rebuilt before
      * success is reported. If this call fails, do not access the unprotected pixel content.
      * While the PixelMap remains associated, each successful Pin adds one reference and must be balanced with one
-     * {@link unpinPurgeableMemory} call.
+     * {@link image.PixelMap.unpinPurgeableMemory} call.
      * Successful decoding-time association already supplies one initial reference for the first access.
      * Release that reference with one Unpin after the first use.
-     * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link release}.
+     * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link image.PixelMap.release()}.
      * For decoding-time association conditions, see {@link image.DecodingOptions.purgeableMode}.
      * This synchronous operation can block the UI thread during rebuilding; use it with care.
      * This operation is unsupported for ordinary or disabled PixelMaps, or when the feature is disabled.
@@ -5714,7 +5712,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     pinPurgeableMemory(): void;
 
@@ -5738,7 +5736,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     unpinPurgeableMemory(): void;
 
@@ -5748,7 +5746,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * The original PixelMap and pixel buffer are retained. Outstanding pins are allowed. After success, this
      * PixelMap cannot be re-associated with purgeable memory. The association query indicates false, and
      * Pin/Unpin are unsupported. Ordinary PixelMaps and repeated calls succeed.
-     * The PixelMap must still be released through {@link release} when no longer needed.
+     * The PixelMap must still be released through {@link image.PixelMap.release()} when no longer needed.
      * This synchronous operation can block the UI thread during restoration; use it with care.
      * Re-entering this operation on the same PixelMap from its rebuild callback is unsupported.
      *
@@ -5759,7 +5757,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
-     * @since 26.1.0 dynamiconly
+     * @since 26.1.0 dynamic&static
      */
     disablePurgeable(): void;
 
