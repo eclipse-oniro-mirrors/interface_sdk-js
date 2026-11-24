@@ -865,6 +865,36 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    */
   hideOffsetThreshold: LengthMetrics;
   /**
+   * 驱动显隐的滚动回调。与 Scroll 组件的 onWillScroll 回调匹配，可直接传给 Scroll 的 onWillScroll 属性。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  readonly onWillScroll: ScrollOnWillScrollCallback;
+  /**
+   * 驱动显隐的滚动停止回调。与 Scroll 组件的 onScrollStop 回调匹配，可直接传给 Scroll 的 onScrollStop 属性。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  readonly onScrollStop: VoidCallback;
+  /**
+   * 驱动显隐的滚动边缘回调。与 Scroll 组件的 onScrollEdge 回调匹配，可直接传给 Scroll 的 onScrollEdge 属性。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  readonly onScrollEdge: OnScrollEdgeCallback;
+  /**
    * 构造 ToolBarScrollController 实例。
    *
    * @param { ToolBarHideMode } [hideMode] - 初始隐藏模式。
@@ -877,62 +907,6 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    * @since 26.1.0 dynamic
    */
   constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold?: LengthMetrics);
-  /**
-   * 获取有效的隐藏模式。
-   *
-   * @returns { ToolBarHideMode } 有效隐藏模式。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  getEffectiveHideMode(): ToolBarHideMode;
-  /**
-   * 显示工具栏并重置滚动偏移。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  show(): void;
-  /**
-   * 通知滚动事件。
-   *
-   * @param { number } xOffset - X 轴偏移量。
-   * @param { number } yOffset - Y 轴偏移量。
-   * @param { ScrollState } scrollState - 当前滚动状态。
-   * @param { ScrollSource } scrollSource - 滚动事件来源。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  notifyWillScroll(xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource): void;
-  /**
-   * 通知滚动停止。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  notifyScrollStop(): void;
-  /**
-   * 通知滚动到边缘。
-   *
-   * @param { Edge } edge - 滚动边缘。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  notifyScrollEdge(edge: Edge): void;
 }
 
 /**

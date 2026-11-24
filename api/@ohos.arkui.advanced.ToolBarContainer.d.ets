@@ -872,6 +872,39 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    */
   hideOffsetThreshold: LengthMetrics;
   /**
+   * Scroll callback that drives the hide/show behavior. It matches the Scroll component's onWillScroll callback
+   * and can be passed to Scroll's onWillScroll attribute directly.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  readonly onWillScroll: ScrollOnWillScrollCallback;
+  /**
+   * Scroll stop callback that drives the hide/show behavior. It matches the Scroll component's onScrollStop
+   * callback and can be passed to Scroll's onScrollStop attribute directly.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  readonly onScrollStop: VoidCallback;
+  /**
+   * Scroll edge callback that drives the hide/show behavior. It matches the Scroll component's onScrollEdge
+   * callback and can be passed to Scroll's onScrollEdge attribute directly.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  readonly onScrollEdge: OnScrollEdgeCallback;
+  /**
    * Constructs a ToolBarScrollController instance.
    *
    * @param { ToolBarHideMode } [hideMode] - Initial hide mode.
@@ -884,63 +917,6 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    * @since 26.1.0 dynamic
    */
   constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold?: LengthMetrics);
-  /**
-   * Obtains the effective hide mode.
-   *
-   * @returns { ToolBarHideMode } Effective hide mode.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  getEffectiveHideMode(): ToolBarHideMode;
-  /**
-   * Shows the toolbar and resets the scroll offset.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  show(): void;
-  /**
-   * Notifies the controller of scroll events.
-   *
-   * @param { number } xOffset - Offset along the X-axis.
-   * @param { number } yOffset - Offset along the Y-axis.
-   * @param { ScrollState } scrollState - Current scroll state.
-   * @param { ScrollSource } scrollSource - Source of the scroll event.
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  notifyWillScroll(xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource): void;
-  /**
-   * Notifies the controller that scrolling has stopped.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  notifyScrollStop(): void;
-  /**
-   * Notifies the controller of a scroll edge event.
-   *
-   * @param { Edge } edge - Scroll edge.
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  notifyScrollEdge(edge: Edge): void;
 }
 
 /**
