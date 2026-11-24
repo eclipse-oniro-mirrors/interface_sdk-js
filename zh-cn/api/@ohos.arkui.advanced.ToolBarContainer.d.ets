@@ -865,7 +865,7 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    */
   hideOffsetThreshold: LengthMetrics;
   /**
-   * 驱动显隐的滚动回调。与 Scroll 组件的 onWillScroll 回调匹配，可直接传给 Scroll 的 onWillScroll 属性。
+   * 驱动显隐的滚动回调。与 List/Grid/WaterFlow/Scroll 通用滚动组件的 onWillScroll 回调匹配，可直接传给它们的 onWillScroll 属性。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -873,7 +873,7 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  readonly onWillScroll: ScrollOnWillScrollCallback;
+  readonly onWillScroll: OnWillScrollCallback;
   /**
    * 驱动显隐的滚动停止回调。与 Scroll 组件的 onScrollStop 回调匹配，可直接传给 Scroll 的 onScrollStop 属性。
    *

@@ -872,8 +872,8 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    */
   hideOffsetThreshold: LengthMetrics;
   /**
-   * Scroll callback that drives the hide/show behavior. It matches the Scroll component's onWillScroll callback
-   * and can be passed to Scroll's onWillScroll attribute directly.
+   * Scroll callback that drives the hide/show behavior. It matches the generic scrollable onWillScroll callback
+   * used by List, Grid, WaterFlow, and Scroll, and can be passed to their onWillScroll attribute directly.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -881,7 +881,7 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  readonly onWillScroll: ScrollOnWillScrollCallback;
+  readonly onWillScroll: OnWillScrollCallback;
   /**
    * Scroll stop callback that drives the hide/show behavior. It matches the Scroll component's onScrollStop
    * callback and can be passed to Scroll's onScrollStop attribute directly.
