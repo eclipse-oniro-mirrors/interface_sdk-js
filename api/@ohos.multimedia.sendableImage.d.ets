@@ -838,9 +838,6 @@ declare namespace sendableImage {
      * ensure that all asynchronous operations associated with the instance have finished and the instance is no longer 
      * needed.
      *
-     * The purgeableMode option is ignored. The decoded PixelMap is not associated with purgeable memory,
-     * even when the system debugging parameter persist.multimedia.image.purgeable.enabled is true.
-     *
      * @param { DecodingOptions } options - Decoding options.
      * @returns { Promise<PixelMap> } Promise used to return the PixelMap object.
      * @syscap SystemCapability.Multimedia.Image.ImageSource

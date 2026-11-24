@@ -959,9 +959,6 @@ declare namespace sendableImage {
      * 由于图片占用内存较大，所以当PixelMap对象使用完成后，应主动调用[release]{@link sendableImage.PixelMap.release}方法及时释放内存。释放时应确保该对象的所有异步方法均执行完成，
      * 且后续不再使用该对象。
      *
-     * 不处理purgeableMode选项，解码结果不关联purgeable内存。
-     * 系统调试参数persist.multimedia.image.purgeable.enabled为true时也不关联。
-     *
      * @param { DecodingOptions } options - 解码参数。
      * @returns { Promise<PixelMap> } Promise实例，用于异步返回创建结果。
      * @syscap SystemCapability.Multimedia.Image.ImageSource

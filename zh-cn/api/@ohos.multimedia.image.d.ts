@@ -3816,8 +3816,7 @@ declare namespace image {
    */
   enum PurgeableMode {
     /**
-     * 不请求关联purgeable内存。系统调试参数`persist.multimedia.image.purgeable.enabled`为`true`时，
-     * 框架仍按`PurgeableMode.REBUILD`模式的关联条件尝试接入。
+     * 不请求关联purgeable内存。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly

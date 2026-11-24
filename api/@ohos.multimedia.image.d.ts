@@ -3879,9 +3879,7 @@ declare namespace image {
    */
   enum PurgeableMode {
     /**
-     * Do not request purgeable memory. When the system debugging parameter
-     * `persist.multimedia.image.purgeable.enabled` is `true`, the framework instead attempts
-     * `PurgeableMode.REBUILD` association under the same association conditions.
+     * Do not request purgeable memory.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
