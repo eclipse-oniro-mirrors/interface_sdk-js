@@ -269,6 +269,23 @@ export declare interface NavigationMenuItem {
    * @since 23 static
    */
   action?: () => void;
+
+  /**
+   * Material color of the menu item. Only the material color is independently set for the menu button; other material
+   * properties (material style, blend mode, and so on) follow the title bar overall systemMaterial.
+   * This field takes effect only when the title bar overall systemMaterial is set. When this field is set and the
+   * title bar overall systemMaterial is set, the menu button uses the independent material color, and other
+   * material properties follow the title bar overall systemMaterial. When this field is not set, the menu button
+   * falls back to the title bar overall material color. When the title bar overall systemMaterial is not set,
+   * this field does not take effect, and the menu button uses the default style without any material effect.
+
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @crossplatform
+   * @since 26.1.0 static
+   * /
+  materialColor?: ResourceColor;
 }
 
 /**
@@ -1522,6 +1539,34 @@ export declare enum BarStyle {
 }
 
 /**
+ * Defines the options for the back button on the title bar.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @crossplatform
+ * @since 26.1.0 static
+ */
+export declare interface NavigationBackButtonOptions {
+  /**
+   * Material color of the back button. Only the material color is independently set for the back button; other
+   * material properties (material style, blend mode, and so on) follow the title bar overall systemMaterial.
+   * This field takes effect only when the title bar overall systemMaterial is set. When this field is set and the
+   * title bar overall systemMaterial is set, the back button uses the independent material color, and other
+   * material properties follow the title bar overall systemMaterial. When this field is not set, the back button
+   * falls back to the title bar overall material color. When the title bar overall systemMaterial is not set,
+   * this field does not take effect, and the back button uses the default style without any material effect.
+
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @crossplatform
+   * @since 26.1.0 static
+   */
+  materialColor?: ResourceColor;
+}
+
+/**
  * Indicates the options of Navigation's Toolbar.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1784,6 +1829,26 @@ export declare interface NavigationAttribute extends CommonMethod {
    * @since 23 static
    */
   default backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier | undefined, accessibilityText?: ResourceStr | undefined): this;
+
+  /**
+   * Sets the back button icon, accessibility broadcast content, and system material.
+   *
+   * When the systemMaterial in options is set, the back button uses the independent material effect, which takes
+   * precedence over the title bar overall material. When not set, the back button falls back to the title bar
+   * overall material. When both are not set, the back button uses the default style without any material effect.
+   *
+   * @param { string | PixelMap | Resource | SymbolGlyphModifier } icon - Indicates icon of back button.
+   * @param { ResourceStr | undefined } [accessibilityText] - Indicates content needs to broadcast.
+   * @param { NavigationBackButtonOptions | undefined } [options] - Indicates options for the back button.
+   * @returns { NavigationAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @crossplatform
+   * @since 26.1.0 static
+   */
+  default backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier | undefined,
+    accessibilityText?: ResourceStr | undefined, options?: NavigationBackButtonOptions | undefined): this;
   
   /**
    * Hide the NavBar, which includes title bar, the child of Navigation and tool bar. Supported in all mode.

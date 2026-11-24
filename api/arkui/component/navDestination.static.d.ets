@@ -27,7 +27,7 @@ import { Builder, CustomBuilder, CustomBuilderT } from './builder';
 import { Length, ResourceStr, VoidCallback } from './units';
 import { TitleHeight, Curve } from './enums';
 import { NavPathInfo, NavPathStack, NavigationTitleOptions, NavigationMenuItem, NavigationToolbarOptions, ToolbarItem,
-    NavigationMenuOptions, NavigationOperation, SystemBarStyle } from './navigation';
+    NavigationMenuOptions, NavigationOperation, SystemBarStyle, NavigationBackButtonOptions } from './navigation';
 import { SymbolGlyphModifier } from '../../arkui/SymbolGlyphModifier';
 import { Scroller } from './scroll';
 import { ComponentBuilder } from './builder';
@@ -658,6 +658,26 @@ export declare interface NavDestinationAttribute extends CommonMethod {
    * @since 23 static
    */
   default backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier | undefined, accessibilityText?: ResourceStr | undefined): this;
+
+  /**
+   * Set back button icon, accessibility broadcast content, and system material.
+   *
+   * When the **systemMaterial** in options is set, the back button uses the independent material effect, which takes
+   * precedence over the title bar overall material. When not set, the back button falls back to the title bar
+   * overall material. When both are not set, the back button uses the default style without any material effect.
+   *
+   * @param { ResourceStr | PixelMap | SymbolGlyphModifier | undefined } icon - Indicates icon of back button.
+   * @param { ResourceStr | undefined } [accessibilityText] - Indicates content needs to broadcast.
+   * @param { NavigationBackButtonOptions | undefined } [options] - Indicates options for the back button.
+   * @returns { NavDestinationAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @crossplatform
+   * @since 26.1.0 static
+   */
+  default backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier | undefined,
+    accessibilityText?: ResourceStr | undefined, options?: NavigationBackButtonOptions | undefined): this;
   
   /**
    * NavDestination title bar's menus

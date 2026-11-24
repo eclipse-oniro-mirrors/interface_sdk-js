@@ -33,7 +33,7 @@ import { Length, ResourceStr, VoidCallback } from './units';
 import { TitleHeight, Curve } from './enums';
 
 import { NavPathInfo, NavPathStack, NavigationTitleOptions, NavigationMenuItem, NavigationToolbarOptions, ToolbarItem,
-    NavigationMenuOptions, NavigationOperation, SystemBarStyle } from './navigation';
+    NavigationMenuOptions, NavigationOperation, SystemBarStyle, NavigationBackButtonOptions } from './navigation';
 
 import { SymbolGlyphModifier } from '../../arkui/SymbolGlyphModifier';
 
@@ -720,6 +720,21 @@ export declare interface NavDestinationAttribute extends CommonMethod {
    * @since 23 static
    */
   default backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier | undefined, accessibilityText?: ResourceStr | undefined): this;
+
+  /**
+   * 设置返回按钮图标、无障碍广播内容和选项。
+   *
+   * @param { ResourceStr | PixelMap | SymbolGlyphModifier | undefined } icon - 返回按钮的图标。
+   * @param { ResourceStr | undefined } [accessibilityText] - 需要广播的内容。
+   * @param { NavigationBackButtonOptions | undefined } [options] - 返回按钮的选项。
+   * @returns { NavDestinationAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @systemapi
+   * @since 26.1.0 static
+   */
+  default backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier | undefined,
+    accessibilityText?: ResourceStr | undefined, options?: NavigationBackButtonOptions | undefined): this;
 
   /**
    * > **说明：**

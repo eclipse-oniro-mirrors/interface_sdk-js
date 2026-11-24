@@ -858,6 +858,33 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
   backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier, accessibilityText?: ResourceStr): NavDestinationAttribute;
 
   /**
+   * Sets the icon, accessibility text, and options for the back button on the title bar.
+   *
+   * > **NOTE**
+   * >
+   * > - This API cannot be called within [attributeModifier]{@link CommonMethod#attributeModifier}.
+   * >
+   * > - The following operations are not allowed: modifying the icon size through the **fontSize** attribute of the
+   * > **SymbolGlyphModifier** object, changing the animation effects through the **effectStrategy** attribute, or
+   * > changing the animation effect type through the **symbolEffect** attribute.
+   *
+   * @param { ResourceStr | PixelMap | SymbolGlyphModifier } icon - Icon of the back button on the title bar.
+   * @param { ResourceStr } accessibilityText - Accessibility text for the back button.
+   *     <br>Default value: **back** when the system language is English.
+   * @param { NavigationBackButtonOptions } [options] - Options for the back button. The materialColor in options takes
+   *     effect only when the overall system material of the title bar is set.
+   * @returns { NavDestinationAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @systemapi
+   * @since 26.1.0 dynamic
+   */
+  backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier, accessibilityText?: ResourceStr,
+    options?: Optional<NavigationBackButtonOptions>): NavDestinationAttribute;
+
+  /**
    * Sets the menu items in the upper right corner of the page. If this attribute is not set, no menu item is displayed.
    * When the value type is Array<[NavigationMenuItem]{@link NavigationMenuItem}&gt;, the menu shows a maximum of three
    * icons in portrait mode and a maximum of five icons in landscape mode, with excess icons (if any) placed under the

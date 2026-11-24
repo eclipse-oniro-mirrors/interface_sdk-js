@@ -347,6 +347,19 @@ declare interface NavigationMenuItem {
    * @since 8 dynamic
    */
   action?: () => void;
+
+  /**
+   * 菜单项的独立系统材质颜色。仅当标题栏整体系统材质已设置时生效。设置后，覆盖整体系统材质的 materialColor。
+   *
+   * @type { ?ResourceColor }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @systemapi
+   * @since 26.1.0 dynamic
+   */
+  materialColor?: ResourceColor;
 }
 
 /**
@@ -2018,8 +2031,33 @@ declare enum BarStyle {
 }
 
 /**
-* 工具栏选项。
-*
+ * 定义返回按钮图标的选项。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @systemapi
+ * @since 26.1.0 dynamic
+ */
+declare interface NavigationBackButtonOptions {
+  /**
+   * 返回按钮的独立系统材质颜色。仅当标题栏整体系统材质已设置时生效。设置后，覆盖整体系统材质的 materialColor。
+   *
+   * @type { ?ResourceColor }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @systemapi
+   * @since 26.1.0 dynamic
+   */
+  materialColor?: ResourceColor;
+}
+
+/**
+ * 工具栏选项。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -2389,6 +2427,29 @@ declare class NavigationAttribute extends CommonMethod<NavigationAttribute> {
    * @since 19 dynamic
    */
   backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessibilityText?: ResourceStr): NavigationAttribute;
+
+  /**
+   * 设置标题栏返回按钮的图标、无障碍文本和选项。
+   *
+   * > **NOTE**
+   * >
+   * 该接口不能在 [attributeModifier]{@link CommonMethod#attributeModifier} 中调用。
+   * >
+   * 不允许通过 **SymbolGlyphModifier** 对象的 **fontSize** 属性修改图标大小，不允许通过 **effectStrategy** 属性修改动画效果，不允许通过 **symbolEffect** 属性修改动画效果类型。
+   *
+   * @param { string | PixelMap | Resource | SymbolGlyphModifier } icon - 标题栏返回按钮的图标。
+   * @param { ResourceStr } [accessibilityText] - 返回按钮的无障碍文本。<br>默认值：系统语言为英文时为 **back**。
+   * @param { NavigationBackButtonOptions } [options] - 返回按钮的选项。options 中的 materialColor 仅当标题栏整体系统材质已设置时生效。
+   * @returns { NavigationAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @systemapi
+   * @since 26.1.0 dynamic
+   */
+  backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessibilityText?: ResourceStr,
+    options?: Optional<NavigationBackButtonOptions>): NavigationAttribute;
 
   /**
    * 设置是否隐藏导航页。设置为true时，隐藏Navigation的导航页，包括标题栏、内容区和工具栏。如果此时路由栈中存在NavDestination页面，则直接显示栈顶NavDestination页面，反之显示空白。

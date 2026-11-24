@@ -303,6 +303,16 @@ export declare interface NavigationMenuItem {
    * @since 23 static
    */
   action?: () => void;
+
+  /**
+   * 菜单项的独立系统材质颜色。仅当标题栏整体系统材质已设置时生效。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @systemapi
+   * @since 26.1.0 static
+   */
+  materialColor?: ResourceColor;
 }
 
 /**
@@ -1732,6 +1742,26 @@ export declare enum BarStyle {
 }
 
 /**
+ * Navigation 返回按钮的选项。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @systemapi
+ * @since 26.1.0 static
+ */
+export declare interface NavigationBackButtonOptions {
+  /**
+   * 返回按钮的独立系统材质颜色。仅当标题栏整体系统材质已设置时生效。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @systemapi
+   * @since 26.1.0 static
+   */
+  materialColor?: ResourceColor;
+}
+
+/**
  * 工具栏选项。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1975,6 +2005,21 @@ export declare interface NavigationAttribute extends CommonMethod {
    * @since 23 static
    */
   default backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier | undefined, accessibilityText?: ResourceStr | undefined): this;
+
+  /**
+   * 设置返回按钮图标、无障碍广播内容和选项。
+   *
+   * @param { string | PixelMap | Resource | SymbolGlyphModifier } icon - 返回按钮的图标。
+   * @param { ResourceStr | undefined } [accessibilityText] - 需要广播的内容。
+   * @param { NavigationBackButtonOptions | undefined } [options] - 返回按钮的选项。
+   * @returns { NavigationAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @systemapi
+   * @since 26.1.0 static
+   */
+  default backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier | undefined,
+    accessibilityText?: ResourceStr | undefined, options?: NavigationBackButtonOptions | undefined): this;
 
   /**
    * 设置是否隐藏导航页。设置为true时，隐藏Navigation的导航页，包括标题栏、内容区和工具栏。如果此时路由栈中存在NavDestination页面，则直接显示栈顶NavDestination页面，反之显示空白。
