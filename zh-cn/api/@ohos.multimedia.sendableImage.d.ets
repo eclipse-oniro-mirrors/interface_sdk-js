@@ -326,6 +326,8 @@ declare namespace sendableImage {
 
   /**
    * 通过image下的PixelMap创建出一个sendableImage下的PixelMap，同步返回PixelMap结果。原PixelMap的方法均不可再调用。
+   * 已关联purgeable内存的PixelMap不能转换，需先成功取消purgeable关联。无法查询关联状态时也不允许转换。
+   * 上述情况抛出62980104错误，原PixelMap保持不变。
    *
    * > **说明：**
    * >
@@ -380,82 +382,6 @@ declare namespace sendableImage {
    * @since 12 dynamiconly
    */
   interface PixelMap extends ISendable {
-    /**
-     * 查询PixelMap是否仍关联purgeable内存。
-     * 只要仍有关联，即使当前没有Pin保护、内容已被回收或正在重建，也返回true。
-     * 此接口不执行Pin或重建，不判断内容是否已被回收。结果只描述查询时刻的关联状态，不保护后续像素访问。
-     *
-     * @returns { boolean } 已关联返回true；普通、已取消关联的PixelMap或功能未启用时返回false。
-     * @throws { BusinessError } 7600105 - PixelMap has been released.
-     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @stagemodelonly
-     * @since 26.1.0 dynamiconly
-     */
-    isPurgeable(): boolean;
-
-    /**
-     * 在调用方读写尚未受到Pin保护的purgeable像素内容前获取保护。
-     * 成功表示内容有效且受到回收保护；若内容已被回收，先完成重建再报告成功。调用失败后不得访问未受保护的像素。
-     * 保持关联时，每次成功Pin增加一次引用，需要用一次{@link unpinPurgeableMemory}配对释放。
-     * 解码成功关联时已提供一次初始Pin引用，首次访问可以直接使用该保护，首次使用结束后调用一次Unpin。
-     * Pin/Unpin不提供像素访问互斥锁，也不能替代{@link release}。
-     * 解码时的关联条件见{@link image.DecodingOptions.purgeableMode}。
-     * 此接口同步执行，重建可能阻塞UI线程，应谨慎使用。
-     * 普通、已取消关联或特性未启用的 PixelMap 不支持本操作；同一线程在重建回调中对原图重入本操作也不支持。
-     *
-     * @throws { BusinessError } 7600105 - PixelMap has been released.
-     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @stagemodelonly
-     * @since 26.1.0 dynamiconly
-     */
-    pinPurgeableMemory(): void;
-
-    /**
-     * 调用方停止访问purgeable像素内容后，释放自己持有的一次Pin引用。
-     * 此接口同步执行。
-     * 保持关联时，每次成功调用只使总Pin计数减1。
-     * 解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。
-     * 总计数已经为0时，调用失败，抛出code为7600308的BusinessError，不会继续减少计数。
-     * 总计数归零后允许系统在内存压力下回收，但不表示内容已经被回收。
-     * 调用方不得读写未受保护的像素内容。此操作不释放PixelMap对象。
-     * 普通、已取消关联或特性未启用的 PixelMap 不支持本操作；同一线程在重建回调中对原图重入本操作也不支持。
-     *
-     * @throws { BusinessError } 7600105 - PixelMap has been released.
-     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @stagemodelonly
-     * @since 26.1.0 dynamiconly
-     */
-    unpinPurgeableMemory(): void;
-
-    /**
-     * 将已关联的像素内存转换为普通内存，并释放重建资源。
-     * 底层负责必要的内容恢复和转换，调用方无需先Pin。此操作保留原PixelMap和像素内存，允许存在未释放的Pin引用。
-     * 成功后，该PixelMap不能重新接入purgeable；查询关联状态为false，Pin/Unpin均不支持。
-     * 普通PixelMap及重复调用均成功。不再使用PixelMap时，仍需通过{@link release}释放。
-     * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
-     * 同一线程在重建回调中再次对正在重建的原 PixelMap 调用本接口时，返回不支持错误。
-     *
-     * @throws { BusinessError } 7600105 - PixelMap has been released.
-     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @stagemodelonly
-     * @since 26.1.0 dynamiconly
-     */
-    disablePurgeable(): void;
-
     /**
      * 图像像素是否可被编辑。true表示可被编辑，false表示不可被编辑。为false时，图像的渲染和传输性能更好。
      *
@@ -1032,6 +958,9 @@ declare namespace sendableImage {
      * 
      * 由于图片占用内存较大，所以当PixelMap对象使用完成后，应主动调用[release]{@link sendableImage.PixelMap.release}方法及时释放内存。释放时应确保该对象的所有异步方法均执行完成，
      * 且后续不再使用该对象。
+     *
+     * 不处理purgeableMode选项，解码结果不关联purgeable内存。
+     * 系统调试参数persist.multimedia.image.purgeable.enabled为true时也不关联。
      *
      * @param { DecodingOptions } options - 解码参数。
      * @returns { Promise<PixelMap> } Promise实例，用于异步返回创建结果。

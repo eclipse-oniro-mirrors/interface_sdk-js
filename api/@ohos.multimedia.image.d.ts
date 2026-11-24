@@ -4069,6 +4069,8 @@ declare namespace image {
      * Requests purgeable memory for the decoded PixelMap. `PurgeableMode.REBUILD` attempts association under the
      * conditions below.
      * The default value is {@link PurgeableMode.NONE}.
+     * This option does not apply to sendableImage.ImageSource decoding; its results remain non-purgeable
+     * regardless of the system debugging parameter.
      *
      * Association is attempted only when decoding creates a new PixelMap without requesting an existing PixelMap
      * as its output. PixelMaps decoded from an ImageSource created for incremental decoding are not associated,

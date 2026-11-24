@@ -3993,6 +3993,7 @@ declare namespace image {
     /**
      * 请求为解码后的PixelMap关联purgeable内存。`PurgeableMode.REBUILD`模式按以下条件尝试关联。
      * 默认值为{@link PurgeableMode.NONE}。
+     * 此选项不适用于sendableImage.ImageSource解码；其结果不关联purgeable，系统调试参数也不生效。
      *
      * 仅对解码新建的PixelMap尝试关联，不支持指定已有PixelMap来存放本次解码结果。
      * 以增量方式创建的ImageSource所解码得到的PixelMap不接入purgeable，即使该ImageSource随后已收到全部输入数据。

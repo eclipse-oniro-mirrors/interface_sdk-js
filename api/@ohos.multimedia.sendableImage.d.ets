@@ -302,6 +302,9 @@ declare namespace sendableImage {
 
   /**
    * Creates a sendable image PixelMap from image PixelMap.
+   * PixelMaps associated with purgeable memory cannot be converted. Disable purgeable memory successfully
+   * before converting such a PixelMap. If its association status cannot be queried, conversion also fails.
+   * These failures throw error 62980104 and leave the original PixelMap unchanged.
    *
    * @param { image.PixelMap } pixelmap - the src pixelmap.
    * @returns { PixelMap } Returns the instance if the operation is successful.
@@ -338,91 +341,6 @@ declare namespace sendableImage {
    * @since 12 dynamiconly
    */
   interface PixelMap extends ISendable {
-    /**
-     * Queries whether this PixelMap is associated with purgeable memory.
-     * An associated PixelMap reports true even when no pin is held, or when its content is reclaimed or being rebuilt.
-     * This query does not acquire a pin, rebuild content, or report whether reclamation has occurred.
-     * The result describes the query instant only and does not protect subsequent pixel access.
-     *
-     * @returns { boolean } True if associated; false for ordinary or disabled PixelMaps, or if the feature is disabled.
-     * @throws { BusinessError } 7600105 - PixelMap has been released.
-     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @stagemodelonly
-     * @since 26.1.0 dynamiconly
-     */
-    isPurgeable(): boolean;
-
-    /**
-     * Pins pixel content before the caller reads or writes unprotected purgeable memory.
-     * Success means that the content is valid and protected from reclamation. Reclaimed content is rebuilt before
-     * success is reported. If this call fails, do not access the unprotected pixel content.
-     * While the PixelMap remains associated, each successful Pin adds one reference and must be balanced with one
-     * {@link unpinPurgeableMemory} call.
-     * Successful decoding-time association already supplies one initial reference for the first access.
-     * Release that reference with one Unpin after the first use.
-     * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link release}.
-     * For decoding-time association conditions, see {@link image.DecodingOptions.purgeableMode}.
-     * This synchronous operation can block the UI thread during rebuilding; use it with care.
-     * This operation is unsupported for ordinary or disabled PixelMaps, or when the feature is disabled.
-     * Re-entering it on the same PixelMap from its rebuild callback is also unsupported.
-     *
-     * @throws { BusinessError } 7600105 - PixelMap has been released.
-     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @stagemodelonly
-     * @since 26.1.0 dynamiconly
-     */
-    pinPurgeableMemory(): void;
-
-    /**
-     * Releases one pin reference after the caller stops accessing purgeable pixel content.
-     * This operation is synchronous.
-     * While associated, each successful call decreases the total pin count by exactly one.
-     * The first Unpin after decoding can release the initial reference without a preceding explicit Pin.
-     * If the total count is already zero, this call fails with BusinessError code 7600308.
-     * The count is not decremented.
-     * A count of zero permits reclamation under memory pressure; it does not mean reclamation has already occurred.
-     * Do not read or write unprotected pixel content. This operation does not release the PixelMap object.
-     * This operation is unsupported for ordinary or disabled PixelMaps, or when the feature is disabled.
-     * Re-entering it on the same PixelMap from its rebuild callback is also unsupported.
-     *
-     * @throws { BusinessError } 7600105 - PixelMap has been released.
-     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @stagemodelonly
-     * @since 26.1.0 dynamiconly
-     */
-    unpinPurgeableMemory(): void;
-
-    /**
-     * Converts associated pixel memory to ordinary memory and releases its rebuild resources.
-     * The backend performs any necessary restoration and conversion; the caller does not need to Pin first.
-     * The original PixelMap and pixel buffer are retained. Outstanding pins are allowed. After success, this
-     * PixelMap cannot be re-associated with purgeable memory. The association query indicates false, and
-     * Pin/Unpin are unsupported. Ordinary PixelMaps and repeated calls succeed.
-     * The PixelMap must still be released through {@link release} when no longer needed.
-     * This synchronous operation can block the UI thread during restoration; use it with care.
-     * Re-entering this operation on the same PixelMap from its rebuild callback is unsupported.
-     *
-     * @throws { BusinessError } 7600105 - PixelMap has been released.
-     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @stagemodelonly
-     * @since 26.1.0 dynamiconly
-     */
-    disablePurgeable(): void;
-
     /**
      * Whether the image pixelmap can be edited.
      *
@@ -919,6 +837,9 @@ declare namespace sendableImage {
      * [release]{@link sendableImage.PixelMap.release} to free the memory promptly. Before releasing the instance, 
      * ensure that all asynchronous operations associated with the instance have finished and the instance is no longer 
      * needed.
+     *
+     * The purgeableMode option is ignored. The decoded PixelMap is not associated with purgeable memory,
+     * even when the system debugging parameter persist.multimedia.image.purgeable.enabled is true.
      *
      * @param { DecodingOptions } options - Decoding options.
      * @returns { Promise<PixelMap> } Promise used to return the PixelMap object.
