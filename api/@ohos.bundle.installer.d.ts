@@ -456,6 +456,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
@@ -481,6 +483,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
@@ -507,6 +511,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
