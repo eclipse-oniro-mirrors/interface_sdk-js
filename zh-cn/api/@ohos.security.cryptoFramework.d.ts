@@ -3316,7 +3316,7 @@ declare namespace cryptoFramework {
     setCipherSpec(itemType: CipherSpecItem, itemValue: Uint8Array): void;
 
     /**
-     * 获取加解密参数。当前只支持RSA算法和SM2算法，从API version 11开始，支持SM2算法获取加解密参数。
+     * 获取加解密参数。当前只支持RSA算法和SM2算法，从API版本11开始，支持SM2算法获取加解密参数。
      *
      * @param { CipherSpecItem } itemType - 用于指定需要获取的加解密参数。
      * @returns { string | Uint8Array } 返回获取的加解密参数值。
@@ -4249,7 +4249,7 @@ declare namespace cryptoFramework {
     /**
      * 设置验签参数。常用的验签参数直接通过[createVerify]{@link cryptoFramework.createVerify} 来指定，剩余参数通过本接口指定。
      *
-     * <br>支持RSA算法和SM2算法，从API version 11开始，支持SM2算法设置验签参数。
+     * <br>支持RSA算法和SM2算法，从API版本11开始，支持SM2算法设置验签参数。
      *
      * <br>验签的参数应当与签名的参数保持一致。
      *
@@ -4529,7 +4529,7 @@ declare namespace cryptoFramework {
    *
    * <br>支持的规格详见[密钥协商规格](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。
    *
-   * @param { string } algName - 指定密钥协商算法：目前仅支持ECDH，从API version 11开始，增加支持X25519和DH。<br>支持的规格详见
+   * @param { string } algName - 指定密钥协商算法：目前仅支持ECDH，从API版本11开始，增加支持X25519和DH。<br>支持的规格详见
    *     [密钥协商规格](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。
    * @returns { KeyAgreement } 返回对应算法的KeyAgreement实例。
    * @throws { BusinessError } 401 - [Sync] Invalid parameters. Possible causes:
