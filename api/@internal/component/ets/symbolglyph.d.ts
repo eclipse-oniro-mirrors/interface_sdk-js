@@ -989,6 +989,18 @@ declare class SymbolGlyphAttribute extends CommonMethod<SymbolGlyphAttribute> {
    * @since 20 dynamic
    */
   shaderStyle(shader: Array<ShaderStyle | undefined> | ShaderStyle): SymbolGlyphAttribute;
+
+  /**
+   * Sets the vibrancy mode of the text.
+   *
+   * @param { VibrancyMode | undefined } mode - Vibrancy mode of the text. If the value is **undefined**, no brightening or darkening is applied.
+   * @returns { SymbolGlyphAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  vibrancyMode(mode: VibrancyMode | undefined): SymbolGlyphAttribute;
 }
 
 /**

@@ -1526,6 +1526,18 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
    * @since 26.0.0 dynamic
    */
   punctuationOverflow(enabled: Optional<boolean>): TextAttribute;
+
+  /**
+   * 设置文本的提亮压暗模式。
+   *
+   * @param { VibrancyMode | undefined } mode - 文本的提亮压暗模式，undefined表示不生效或压暗。
+   * @returns { TextAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  vibrancyMode(mode: VibrancyMode | undefined): TextAttribute;
 }
 
 /**

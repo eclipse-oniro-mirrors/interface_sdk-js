@@ -1753,6 +1753,18 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
    * @since 26.0.0 dynamic
    */
   punctuationOverflow(enabled: Optional<boolean>): TextAttribute;
+
+  /**
+   * Sets the vibrancy mode of the text.
+   *
+   * @param { VibrancyMode | undefined } mode - Vibrancy mode of the text. If the value is **undefined**, no brightening or darkening is applied.
+   * @returns { TextAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  vibrancyMode(mode: VibrancyMode | undefined): TextAttribute;
 }
 
 /**
