@@ -19,7 +19,7 @@
  */
 import { KeyboardOptions, PasteEvent } from "./richEditor";
 import { CaretStyle, DeleteValue, EditMenuOptions, EditableTextOnChangeCallback, InsertValue, AutoCapitalizationMode, EditableTextChangeValue, KeyboardAppearance, SelectedDragPreviewStyle, VoiceButtonOptions, TextDirection, LineSpacingOptions, MaxLinesOptions, IMEClient, ShaderStyle, StrokeJoinStyle } from "./textCommon";
-import { BarState, CopyOptions, FontStyle, FontWeight, LineBreakStrategy, TextContentStyle, TextAlign, TextOverflow, TextHeightAdaptivePolicy, WordBreak, EllipsisMode } from "./enums";
+import { BarState, CopyOptions, FontStyle, FontWeight, LineBreakStrategy, TextContentStyle, TextAlign, TextOverflow, TextHeightAdaptivePolicy, WordBreak, EllipsisMode, VibrancyMode } from "./enums";
 import { EnterKeyType, SubmitEvent, ContentType } from "./textInput";
 import { Dimension, Font, Length, LengthMetrics, ResourceColor, ResourceStr, ColorMetrics } from "./units";
 import { InputCounterOptions, TextContentControllerBase, SelectionOptions, TextDecorationOptions, CommonMethod, Callback, Bindable } from './common';
@@ -1379,6 +1379,18 @@ export declare interface TextAreaAttribute extends CommonMethod {
    * @since 26.0.1 staticonly
    */
   default setTextAreaOptions(value?: TextAreaOptions): this;
+
+  /**
+   * 设置文本的提亮压暗模式。
+   *
+   * @param { VibrancyMode | undefined } mode - 文本的提亮压暗模式，undefined表示不生效提亮或压暗。
+   * @returns { TextAreaAttribute } 返回TextAreaAttribute的实例。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default vibrancyMode(mode: VibrancyMode | undefined): this;
 }
 
 /**

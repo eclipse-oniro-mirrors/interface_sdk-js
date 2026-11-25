@@ -19,7 +19,7 @@
  */
 import { CommonMethod, ShadowOptions, Callback, AttributeModifier, SelectionOptions } from "./common";
 import { CustomBuilder, Builder, CustomBuilderT, ConstructorT, ComponentBuilder } from './builder';
-import { EllipsisMode, TextCase, LineBreakStrategy, TextAlign, FontStyle, FontWeight, WordBreak, TextOverflow, CopyOptions, TextHeightAdaptivePolicy, TextSelectableMode } from "./enums";
+import { EllipsisMode, TextCase, LineBreakStrategy, TextAlign, FontStyle, FontWeight, WordBreak, TextOverflow, CopyOptions, TextHeightAdaptivePolicy, TextSelectableMode, VibrancyMode } from "./enums";
 import { Resource, ResourceColor, Font, Length, LengthMetrics, ResourceStr } from "./units";
 import { TextDataDetectorConfig, LayoutManager, FontSettingOptions, EditMenuOptions, SelectedDragPreviewStyle, TextDirection, ShaderStyle, LineSpacingOptions, TextVerticalAlign, ContentTransition, TextContentAlign, FontVariation, IncrementalUpdatePolicy, StrokeJoinStyle } from "./textCommon";
 import { DecorationStyleInterface, StyledString } from "./styledString";
@@ -1063,6 +1063,18 @@ export declare interface TextAttribute extends CommonMethod {
      * @since 26.0.0 static
      */
     default punctuationOverflow(enabled: boolean | undefined): this;
+
+    /**
+     * Sets the vibrancy mode of the text.
+     *
+     * @param { VibrancyMode | undefined } mode - Vibrancy mode of the text. If the value is **undefined**, no brightening or darkening is applied.
+     * @returns { TextAttribute }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default vibrancyMode(mode: VibrancyMode | undefined): this;
 }
 /**
  * Defines span type.
