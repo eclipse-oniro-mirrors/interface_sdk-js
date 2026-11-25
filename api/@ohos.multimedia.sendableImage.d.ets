@@ -302,9 +302,6 @@ declare namespace sendableImage {
 
   /**
    * Creates a sendable image PixelMap from image PixelMap.
-   * PixelMaps associated with purgeable memory cannot be converted. Disable purgeable memory successfully
-   * before converting such a PixelMap. If its association status cannot be queried, conversion also fails.
-   * These failures throw error 62980104 and leave the original PixelMap unchanged.
    *
    * @param { image.PixelMap } pixelmap - the src pixelmap.
    * @returns { PixelMap } Returns the instance if the operation is successful.

@@ -3832,25 +3832,7 @@ declare namespace image {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    REBUILD = 1,
-
-    /**
-     * 预留落盘换入模式，当前返回普通PixelMap。
-     *
-     * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    SWAP = 2,
-
-    /**
-     * 预留扩展模式，当前返回普通PixelMap。
-     *
-     * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    RESERVED = 3
+    REBUILD = 1
   }
 
   /**
@@ -4002,7 +3984,7 @@ declare namespace image {
      *
      * 设置此选项不保证关联成功。上述条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，
      * 只要解码成功，仍会返回普通的、未关联purgeable的PixelMap。实际状态通过{@link image.PixelMap.isPurgeable}确认。
-     * 将模式设置为`PurgeableMode.SWAP`或`PurgeableMode.RESERVED`后，解码得到的是普通PixelMap。
+     * 仅接受`PurgeableMode.NONE`和`PurgeableMode.REBUILD`。传入其他值时，解码接口在开始解码前抛出错误码为7600206的BusinessError。
      *
      * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
      * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，
@@ -14397,6 +14379,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options - 解码参数。
      * @returns { Promise<PixelMap> } Promise对象，返回PixelMap。
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform [since 10]
      * @form [since 12]
@@ -14411,6 +14394,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } [options] Image decoding parameters.
      * @returns { Promise<PixelMap | undefined> } A Promise instance used to return the PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14466,6 +14450,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options - 解码参数。
      * @param { AsyncCallback<PixelMap> } callback - 回调函数，当创建PixelMap对象成功，err为undefined，data为获取到的PixelMap对象；否则为错误对象。
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform [since 10]
      * @form [since 12]
@@ -14480,6 +14465,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options Image decoding parameters.
      * @param { AsyncCallback<PixelMap | undefined> } callback Callback used to return the PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14500,6 +14486,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options - 解码参数。
      * @param { AllocatorType } allocatorType - 用于图像解码的内存类型。默认值为AllocatorType.AUTO。
      * @returns { Promise<PixelMap> } Promise对象，返回PixelMap。
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 401 - Parameter error.Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 7700101 - Bad source. e.g.,1. Image has invalid width or height. 2. Image source
@@ -14528,6 +14515,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } [options] - Image decoding parameters.
      * @param { AllocatorType } [allocatorType] - Indicate which memory type will be used by the returned PixelMap.
      * @returns { Promise<PixelMap | undefined> } A Promise instance used to return the PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7700101 - Bad source.
      * @throws { BusinessError } 7700102 - Unsupported mimetype.
      * @throws { BusinessError } 7700103 - Image too large.
@@ -14561,6 +14549,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options - 解码参数。
      * @returns { PixelMap } 用于同步返回创建结果。
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform
      * @since 12 dynamic
@@ -14572,6 +14561,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } [options] - Image decoding parameters.
      * @returns { PixelMap | undefined } Return the PixelMap. If decoding fails, return undefined.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14592,6 +14582,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options - 解码参数。
      * @param { AllocatorType } allocatorType - 用于图像解码的内存类型。默认值为AllocatorType.AUTO。
      * @returns { PixelMap } 用于同步返回创建结果。
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 401 - Parameter error.Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 7700101 - Bad source. e.g.,1. Image has invalid width or height. 2. Image source
@@ -14620,6 +14611,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } [options] - Image decoding parameters.
      * @param { AllocatorType } [allocatorType] - Indicate which memory type will be used by the returned PixelMap.
      * @returns { PixelMap | undefined } Return the PixelMap. If decoding fails, return undefined.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7700101 - Bad source.
      * @throws { BusinessError } 7700102 - Unsupported MIME type.
      * @throws { BusinessError } 7700103 - Image too large.
@@ -14652,6 +14644,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options - 解码参数。
      * @returns { Promise<Array<PixelMap>> } 异步返回PixelMap数组。
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 62980096 - The operation failed. Possible cause: 1.Image upload exception.
      *     2. Decoding process exception. 3. Insufficient memory.
      * @throws { BusinessError } 62980099 - The shared memory data is abnormal.
@@ -14731,6 +14724,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options - 解码参数。
      * @param { AsyncCallback<Array<PixelMap>> } callback - 回调函数，当创建PixelMap对象数组成功，err为undefined，data为获取到的PixelMap对象数组；否
      *     则为错误对象。
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 62980096 - The operation failed. Possible cause: 1.Image upload exception.
      *     2. Decoding process exception. 3. Insufficient memory.
      * @throws { BusinessError } 62980099 - The shared memory data is abnormal.

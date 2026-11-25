@@ -326,8 +326,6 @@ declare namespace sendableImage {
 
   /**
    * 通过image下的PixelMap创建出一个sendableImage下的PixelMap，同步返回PixelMap结果。原PixelMap的方法均不可再调用。
-   * 已关联purgeable内存的PixelMap不能转换，需先成功取消purgeable关联。无法查询关联状态时也不允许转换。
-   * 上述情况抛出62980104错误，原PixelMap保持不变。
    *
    * > **说明：**
    * >

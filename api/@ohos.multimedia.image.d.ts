@@ -3896,25 +3896,7 @@ declare namespace image {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    REBUILD = 1,
-
-    /**
-     * Reserved for disk swap-in. Currently returns an ordinary PixelMap.
-     *
-     * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    SWAP = 2,
-
-    /**
-     * Reserved for future extension. Currently returns an ordinary PixelMap.
-     *
-     * @syscap SystemCapability.Multimedia.Image.ImageSource
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    RESERVED = 3
+    REBUILD = 1
   }
 
   /**
@@ -4080,8 +4062,9 @@ declare namespace image {
      *
      * The option does not guarantee association. If the conditions are not met, purgeable support is disabled,
      * backup creation fails, or memory association fails, decoding can still succeed with an ordinary PixelMap.
-     * Use {@link image.PixelMap.isPurgeable} to check the actual result. If `PurgeableMode.SWAP`
-     * or `PurgeableMode.RESERVED` is selected, decoding returns an ordinary PixelMap.
+     * Use {@link image.PixelMap.isPurgeable} to check the actual result.
+     * Only `PurgeableMode.NONE` and `PurgeableMode.REBUILD` are accepted. Any other value causes the decoding
+     * API to throw a BusinessError with code 7600206 before decoding starts.
      *
      * Successful association supplies one initial pin reference for the caller's first use; release it with one
      * Unpin call after that use. The built-in rebuilder retains the encoded input and decoding options, not later
@@ -14211,6 +14194,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options - Decoding options.
      * @returns { Promise<PixelMap> } Promise used to return the PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform [since 10]
      * @form [since 12]
@@ -14225,6 +14209,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } [options] Image decoding parameters.
      * @returns { Promise<PixelMap | undefined> } A Promise instance used to return the PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14292,6 +14277,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options - Decoding options.
      * @param { AsyncCallback<PixelMap> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is undefined and **data** is the PixelMap object obtained; otherwise, **err** is an error object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform [since 10]
      * @form [since 12]
@@ -14306,6 +14292,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options Image decoding parameters.
      * @param { AsyncCallback<PixelMap | undefined> } callback Callback used to return the PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14329,6 +14316,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options - Decoding options.
      * @param { AllocatorType } allocatorType - Type of the memory. The default value is **AllocatorType.AUTO**.
      * @returns { Promise<PixelMap> } Promise used to return the PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 401 - Parameter error.Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 7700101 - Bad source. e.g.,1. Image has invalid width or height. 2. Image source
@@ -14357,6 +14345,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } [options] - Image decoding parameters.
      * @param { AllocatorType } [allocatorType] - Indicate which memory type will be used by the returned PixelMap.
      * @returns { Promise<PixelMap | undefined> } A Promise instance used to return the PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7700101 - Bad source.
      * @throws { BusinessError } 7700102 - Unsupported mimetype.
      * @throws { BusinessError } 7700103 - Image too large.
@@ -14396,6 +14385,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options - Decoding options.
      * @returns { PixelMap } PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform
      * @since 12 dynamic
@@ -14407,6 +14397,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } [options] - Image decoding parameters.
      * @returns { PixelMap | undefined } Return the PixelMap. If decoding fails, return undefined.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14432,6 +14423,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options - Decoding options.
      * @param { AllocatorType } allocatorType - Type of the memory. The default value is **AllocatorType.AUTO**.
      * @returns { PixelMap } PixelMap object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 401 - Parameter error.Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 7700101 - Bad source. e.g.,1. Image has invalid width or height. 2. Image source
@@ -14460,6 +14452,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } [options] - Image decoding parameters.
      * @param { AllocatorType } [allocatorType] - Indicate which memory type will be used by the returned PixelMap.
      * @returns { PixelMap | undefined } Return the PixelMap. If decoding fails, return undefined.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7700101 - Bad source.
      * @throws { BusinessError } 7700102 - Unsupported MIME type.
      * @throws { BusinessError } 7700103 - Image too large.
@@ -14497,6 +14490,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { DecodingOptions } options - Decoding options.
      * @returns { Promise<Array<PixelMap>> } Promise used to return an array of PixelMap objects.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 62980096 - The operation failed. Possible cause: 1.Image upload exception.
      *     2. Decoding process exception. 3. Insufficient memory.
      * @throws { BusinessError } 62980099 - The shared memory data is abnormal.
@@ -14592,6 +14586,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { AsyncCallback<Array<PixelMap>> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is undefined and **data** is the array of PixelMap objects obtained; otherwise, **err**
      *     is an error object.
+     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 62980096 - The operation failed. Possible cause: 1.Image upload exception.
      *     2. Decoding process exception. 3. Insufficient memory.
      * @throws { BusinessError } 62980099 - The shared memory data is abnormal.
