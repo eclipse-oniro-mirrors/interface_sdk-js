@@ -3993,21 +3993,20 @@ declare namespace image {
      * 请求为解码后的PixelMap关联purgeable内存。`PurgeableMode.REBUILD`模式按以下条件尝试关联。
      * 默认值为{@link image.PurgeableMode.NONE}。
      *
-     * 仅对解码新建的PixelMap尝试关联，不支持指定已有PixelMap来存放本次解码结果。
-     * 以增量方式创建的ImageSource所解码得到的PixelMap不接入purgeable，即使该ImageSource随后已收到全部输入数据。
+     * 只有解码创建的新PixelMap才会关联purgeable，已有的PixelMap接收解码结果或增量解码场景得到的PixelMap不关联purgeable。
      * 解码后的像素必须使用共享内存或DMA内存。设置此选项不会改变解码流程选择的内存类型。
      *
      * 图片框架必须能够复制并在内存中保留完整的原始图片数据（解码前的编码数据，如PNG/JPEG数据），用于重建。
-     * 原始图片数据的字节数不得超过像素实际分配字节数的50%，等于50%允许接入。
-     * 像素实际分配字节数包含对齐填充字节，不是PixelMap对象的大小。
+     * 原始图片数据的大小超过像素缓冲区实际分配大小的50%时，拒绝关联purgeable。
+     * 这里的实际分配大小指像素缓冲区占用的内存大小，包含内存对齐产生的填充，而非PixelMap对象本身的大小。
      *
      * 设置此选项不保证关联成功。上述条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，
-     * 原本解码成功的结果仍作为普通PixelMap返回。实际状态通过{@link image.PixelMap.isPurgeable}确认。
-     * `PurgeableMode.SWAP`和`PurgeableMode.RESERVED`模式均返回普通PixelMap。
+     * 只要解码成功，仍会返回普通的、未关联purgeable的PixelMap。实际状态通过{@link image.PixelMap.isPurgeable}确认。
+     * 将模式设置为`PurgeableMode.SWAP`或`PurgeableMode.RESERVED`后，解码得到的是普通PixelMap。
      *
-     * 成功关联时提供一次初始Pin引用供首次使用，首次使用结束后用一次Unpin释放。
-     * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。若需保留编辑结果，
-     * 应在释放保护这些编辑结果的Pin引用之前取消purgeable关联。
+     * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
+     * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，
+     * 应先取消purgeable关联，再释放用于保护当前像素内容的Pin引用。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
@@ -5691,9 +5690,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
    */
   interface PixelMap {
     /**
-     * 查询PixelMap是否仍关联purgeable内存。
-     * 只要仍有关联，即使当前没有Pin保护、内容已被回收或正在重建，也返回true。
-     * 此接口不执行Pin或重建，不判断内容是否已被回收。结果只描述查询时刻的关联状态，不保护后续像素访问。
+     * 查询PixelMap是否关联purgeable内存。
+     * 已关联时返回true，与Pin计数及像素内容是否已被回收无关；正在重建时也返回true。
+     * 此接口不执行Pin或重建，也不判断像素内容是否已被回收。查询结果仅表示查询时刻的关联状态，不能替代Pin操作。
      *
      * @returns { boolean } 已关联返回true；普通、已取消关联的PixelMap或功能未启用时返回false。
      * @throws { BusinessError } 7600105 - PixelMap has been released.
@@ -5708,14 +5707,17 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     isPurgeable(): boolean;
 
     /**
-     * 在调用方读写尚未受到Pin保护的purgeable像素内容前获取保护。
-     * 成功表示内容有效且受到回收保护；若内容已被回收，先完成重建再报告成功。调用失败后不得访问未受保护的像素。
-     * 保持关联时，每次成功Pin增加一次引用，需要用一次{@link image.PixelMap.unpinPurgeableMemory}配对释放。
-     * 解码成功关联时已提供一次初始Pin引用，首次访问可以直接使用该保护，首次使用结束后调用一次Unpin。
+     * 对PixelMap的可回收内存执行Pin操作，确保像素内容有效，并防止系统在使用期间回收该内存。
+     * 如果像素内容已被回收，则先尝试重建。调用成功后，像素内容有效，且系统不能回收该内存。
+     * 调用失败后不得访问未受保护的像素。
+     * 每次成功调用增加一次Pin引用，调用方使用结束后，应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该引用。
+     * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
      * Pin/Unpin不提供像素访问互斥锁，也不能替代{@link image.PixelMap.release()}。
      * 解码时的关联条件见{@link image.DecodingOptions.purgeableMode}。
      * 此接口同步执行，重建可能阻塞UI线程，应谨慎使用。
-     * 普通、已取消关联或特性未启用的 PixelMap 不支持本操作；同一线程在重建回调中对原图重入本操作也不支持。
+     * 如果PixelMap未关联purgeable内存，或系统未启用purgeable功能，调用本接口抛出错误码为7600201的BusinessError。
+     * 在重建回调中，同一线程不得对正在重建的PixelMap调用`pinPurgeableMemory`、`unpinPurgeableMemory`或`disablePurgeable`；
+     * 此类调用抛出错误码为7600201的BusinessError。
      *
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
@@ -5730,14 +5732,17 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     pinPurgeableMemory(): void;
 
     /**
-     * 调用方停止访问purgeable像素内容后，释放自己持有的一次Pin引用。
+     * 对PixelMap的可回收内存执行Unpin操作，释放调用方持有的一次Pin引用。
+     * 调用方应在停止读写像素内容后调用本接口。
      * 此接口同步执行。
-     * 保持关联时，每次成功调用只使总Pin计数减1。
+     * 每次成功调用使Pin计数减1。
      * 解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。
      * 总计数已经为0时，调用失败，抛出code为7600308的BusinessError，不会继续减少计数。
-     * 总计数归零后允许系统在内存压力下回收，但不表示内容已经被回收。
+     * Pin计数降为0后，系统可以在内存压力下回收像素内存，但不表示像素内存会立即被回收。
      * 调用方不得读写未受保护的像素内容。此操作不释放PixelMap对象。
-     * 普通、已取消关联或特性未启用的 PixelMap 不支持本操作；同一线程在重建回调中对原图重入本操作也不支持。
+     * 如果PixelMap未关联purgeable内存，或系统未启用purgeable功能，调用本接口抛出错误码为7600201的BusinessError。
+     * 在重建回调中，同一线程不得对正在重建的PixelMap调用`pinPurgeableMemory`、`unpinPurgeableMemory`或`disablePurgeable`；
+     * 此类调用抛出错误码为7600201的BusinessError。
      *
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
@@ -5752,12 +5757,17 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     unpinPurgeableMemory(): void;
 
     /**
-     * 将已关联的像素内存转换为普通内存，并释放重建资源。
-     * 底层负责必要的内容恢复和转换，调用方无需先Pin。此操作保留原PixelMap和像素内存，允许存在未释放的Pin引用。
-     * 成功后，该PixelMap不能重新接入purgeable；查询关联状态为false，Pin/Unpin均不支持。
-     * 普通PixelMap及重复调用均成功。不再使用PixelMap时，仍需通过{@link image.PixelMap.release()}释放。
+     * 取消PixelMap与purgeable内存的关联，将像素内存转换为普通内存，并释放用于重建的资源。
+     * 取消关联时会按需恢复像素内容，调用方无需提前调用Pin，也无需先释放已有的Pin引用。
+     * 此操作不释放PixelMap对象及其像素内存。
+     * 取消关联后，该PixelMap不能再次关联purgeable。调用{@link image.PixelMap.isPurgeable}返回false，
+     * 调用Pin或Unpin抛出错误码为7600201的BusinessError。
+     * 对普通PixelMap或已取消关联的PixelMap调用本接口，均调用成功，不执行额外操作。
+     * 不再使用PixelMap时，仍需通过{@link image.PixelMap.release()}释放。
      * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
-     * 同一线程在重建回调中再次对正在重建的原 PixelMap 调用本接口时，返回不支持错误。
+     * 在重建回调中，同一线程不得对正在重建的PixelMap调用`pinPurgeableMemory`、`unpinPurgeableMemory`或`disablePurgeable`；
+     * 此类调用抛出错误码为7600201的BusinessError。
+     * 本接口无法反馈取消关联过程中像素内容恢复失败的情况。
      *
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
