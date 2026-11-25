@@ -326,6 +326,51 @@ declare namespace effectKit {
      * @since 23 static
      */
     getEffectPixelMap(useCpuRender : boolean): Promise<image.PixelMap>;
+
+    /**
+     * Sets a custom GPU resource tag on the filter for GPU memory tracking. The tag takes effect
+     * for rendering performed on the current Filter instance.
+     *
+     * > **NOTE**
+     * >
+     * > This interface is for DFX purposes only.
+     *
+     * @param { int } customTagId - Custom tag ID set by the application.
+     * @param { string } customTagName - Custom tag name set by the application, with a maximum
+     * of 64 characters. The excess part is automatically truncated.
+     * @returns { Filter } The Filter instance, supporting chained calls.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setGpuResourceTag(customTagId: int, customTagName: string): Filter;
+
+    /**
+     * Obtains the GPU memory statistics of the last image rendering as a formatted string. The
+     * statistics are computed during rendering on the current Filter instance and cached in it.
+     * The application decides how to output the returned string, for example, printing it to
+     * hilog or writing it to a file.
+     *
+     * > **NOTE**
+     * >
+     * > When [setGpuResourceTag()]{@link @ohos.effectKit:effectKit.Filter.setGpuResourceTag}
+     * > is not called, customTagId defaults to 0 and a default tag name is generated from the
+     * > filter types that have been used (such as "blur" and "blur+brightness"); when
+     * > [setGpuResourceTag()]{@link @ohos.effectKit:effectKit.Filter.setGpuResourceTag} is called
+     * > but the passed customTagName is an empty string, the default tag name is also used.
+     * >
+     * > This interface is for DFX purposes only.
+     *
+     * @returns { string } GPU memory usage statistics of the last image rendering. An empty
+     * string is returned when there are no statistics (such as when CPU rendering is used or
+     * no rendering has been performed).
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getGpuMemoryStatistics(): string;
   }
 
   /**

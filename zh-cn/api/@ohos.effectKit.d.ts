@@ -269,6 +269,44 @@ declare namespace effectKit {
      * @since 23 static
      */
     getEffectPixelMap(useCpuRender : boolean): Promise<image.PixelMap>;
+
+    /**
+     * 为滤镜设置自定义的GPU资源标签，用于GPU内存追踪。该标签对当前Filter实例执行的渲染生效。
+     *
+     * > **说明：**
+     * >
+     * > 本接口仅适用于维测。
+     *
+     * @param { int } customTagId - 应用设置的自定义标签ID。
+     * @param { string } customTagName - 应用设置的自定义标签名称，最长64字符，超出部分自动截断。
+     * @returns { Filter } 返回Filter实例，支持链式调用。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setGpuResourceTag(customTagId: int, customTagName: string): Filter;
+
+    /**
+     * 获取上一次图像渲染的GPU内存统计信息，以格式化字符串返回。统计信息在当前Filter实例渲染期间计算并
+     * 缓存到实例内，应用自行决定如何输出返回的字符串（如打印到hilog或写入文件）。
+     *
+     * > **说明：**
+     * >
+     * > 当应用未调用[setGpuResourceTag()]{@link @ohos.effectKit:effectKit.Filter.setGpuResourceTag}时，
+     * > customTagId默认为0，使用调用过的滤镜类型生成默认标签名称（如"blur"、"blur+brightness"）；当调用
+     * > [setGpuResourceTag()]{@link @ohos.effectKit:effectKit.Filter.setGpuResourceTag}但传入的
+     * > customTagName为空字符串时，同样使用默认标签名称。
+     * >
+     * > 本接口仅适用于维测。
+     *
+     * @returns { string } 上一次图像渲染对GPU内存占用的统计信息。当无统计信息（如使用了CPU渲染或尚未渲染）时返回空字符串。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getGpuMemoryStatistics(): string;
   }
 
   /**
