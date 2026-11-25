@@ -2069,7 +2069,7 @@ export declare class ToolBarV2StyleConfigs {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-export declare enum ToolBarResizeMode {
+export declare enum ToolBarV2ResizeMode {
   /**
    * Resize is disabled.
    *
@@ -2121,10 +2121,10 @@ export declare enum ToolBarResizeMode {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-export interface ToolBarResizeConfigsOptions {
+export interface ToolBarV2ResizeConfigsOptions {
   /**
    * Resize preference of the leading area.
-   * Default value: ToolBarResizeMode.NONE.
+   * Default value: ToolBarV2ResizeMode.NONE.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2132,10 +2132,10 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  leading?: ToolBarResizeMode;
+  leading?: ToolBarV2ResizeMode;
   /**
    * Resize preference of the main area.
-   * Default value: ToolBarResizeMode.NONE.
+   * Default value: ToolBarV2ResizeMode.NONE.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2143,10 +2143,10 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  main?: ToolBarResizeMode;
+  main?: ToolBarV2ResizeMode;
   /**
    * Resize preference of the trailing area.
-   * Default value: ToolBarResizeMode.NONE.
+   * Default value: ToolBarV2ResizeMode.NONE.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2154,7 +2154,7 @@ export interface ToolBarResizeConfigsOptions {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  trailing?: ToolBarResizeMode;
+  trailing?: ToolBarV2ResizeMode;
 }
 
 /**
@@ -2167,7 +2167,7 @@ export interface ToolBarResizeConfigsOptions {
  * @since 26.1.0 dynamic
  */
 @ObservedV2
-export declare class ToolBarResizeConfigs {
+export declare class ToolBarV2ResizeConfigs {
   /**
    * Resize preference of the leading area.
    *
@@ -2178,7 +2178,7 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  leading?: ToolBarResizeMode;
+  leading?: ToolBarV2ResizeMode;
   /**
    * Resize preference of the main area.
    *
@@ -2189,7 +2189,7 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  main?: ToolBarResizeMode;
+  main?: ToolBarV2ResizeMode;
   /**
    * Resize preference of the trailing area.
    *
@@ -2200,18 +2200,18 @@ export declare class ToolBarResizeConfigs {
    * @since 26.1.0 dynamic
    */
   @Trace
-  trailing?: ToolBarResizeMode;
+  trailing?: ToolBarV2ResizeMode;
   /**
-   * Constructs a ToolBarResizeConfigs instance.
+   * Constructs a ToolBarV2ResizeConfigs instance.
    *
-   * @param { ToolBarResizeConfigsOptions } [options] - Constructor options.
+   * @param { ToolBarV2ResizeConfigsOptions } [options] - Constructor options.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  constructor(options?: ToolBarResizeConfigsOptions);
+  constructor(options?: ToolBarV2ResizeConfigsOptions);
 }
 
 /**
@@ -2301,7 +2301,7 @@ export declare class AdvancedToolBarV2Modifier {
   /**
    * Sets the resize configuration of toolbar areas.
    *
-   * @param { ToolBarResizeConfigs } configs - The resize configuration object.
+   * @param { ToolBarV2ResizeConfigs } configs - The resize configuration object.
    * @returns { AdvancedToolBarV2Modifier } Returns this modifier for chaining.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2309,7 +2309,7 @@ export declare class AdvancedToolBarV2Modifier {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  resizeConfigs(configs: ToolBarResizeConfigs): AdvancedToolBarV2Modifier;
+  resizeConfigs(configs: ToolBarV2ResizeConfigs): AdvancedToolBarV2Modifier;
 }
 
 /**
