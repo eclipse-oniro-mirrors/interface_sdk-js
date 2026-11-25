@@ -1552,7 +1552,7 @@ declare class UIAbilityContext extends Context {
    * @since 12 dynamic
    * @since 23 static
    * @deprecated since 26.1.0
-   * @useinstead UIAbilityContext#backToCallerAppWithResult(abilityResult: AbilityResult, requestCode: string)
+   * @useinstead UIAbilityContext#backToCallerAppWithResult
    */
   backToCallerAbilityWithResult(abilityResult: AbilityResult, requestCode: string): Promise<void>;
 
