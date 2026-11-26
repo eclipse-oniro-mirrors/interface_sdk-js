@@ -465,11 +465,8 @@ export declare interface CustomDialogControllerOptions {
      * such as eye-care mode and color temperature adjustment.
      * The value is a [ColorFilter] object.
      *
-     * @type { ?ColorFilter }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
-     * @crossplatform
-     * @atomicservice
      * @since 26.1.0 static
      */
     colorFilterEffect?: ColorFilter;
