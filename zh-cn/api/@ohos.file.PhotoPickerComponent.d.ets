@@ -243,16 +243,6 @@ export declare struct PhotoPickerComponent {
   onError?: ErrorCallback;
 
   /**
-   * 当照片拾取器恢复之前的网格状态时的回调。
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  onPickerRecovery?: PickerRecoveryCallback;
-
-  /**
    * 大图浏览时，缩放比例发生变化时的回调。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -1597,36 +1587,6 @@ export declare class CompletedResult {
 }
 
 /**
- * 恢复结果
- *
- * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
- * @stagemodelonly
- * @atomicservice
- * @since 26.1.0 dynamic
- */
-export declare class RecoveryResult {
-  /**
-   * 恢复的相册的URI。
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  albumUri: string;
-
-  /**
-   * 恢复后的专辑名称。
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  albumName: string;
-}
-
-/**
  * 被点击的不可选中的图片详情。
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -2357,17 +2317,6 @@ export type PhotoBrowserChangeStartCallback = (targetPhotoInfo: BaseItemInfo) =>
  * @since 23 dynamic
  */
 export type ErrorCallback = (pickerError: PickerError) => void;
-
-/**
- * onPickerRecovery事件的回调
- *
- * @param { RecoveryResult } recoveryResult
- * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
- * @stagemodelonly
- * @atomicservice
- * @since 26.1.0 dynamic
- */
-export type PickerRecoveryCallback = (recoveryResult: RecoveryResult) => void;
 
 /**
  * 图片选择器组件进入大图后，大图放大缩小时的回调。

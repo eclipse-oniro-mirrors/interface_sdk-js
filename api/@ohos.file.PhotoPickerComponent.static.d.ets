@@ -270,16 +270,6 @@ export declare struct PhotoPickerComponent {
   onError?: ErrorCallback;
 
   /**
-   * Callback when the photo picker restores the previously grid state.
-   *
-   * @type { ?PickerRecoveryCallback }
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @since 26.1.0 static
-   */
-  onPickerRecovery?: PickerRecoveryCallback;
-
-  /**
    * Callback when the zoom scale changes during large image browsing.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -1680,33 +1670,6 @@ export declare class CompletedResult {
 }
 
 /**
- * RecoveryResult
- *
- * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
- * @stagemodelonly
- * @since 26.1.0 static
- */
-export declare class RecoveryResult {
-  /**
-   * URI of the restored album.
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @since 26.1.0 static
-   */
-  albumUri: string;
-
-  /**
-   * Name of the restored album.
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @since 26.1.0 static
-   */
-  albumName: string;
-}
-
-/**
  * Details about the image that is tapped but cannot be selected.
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -2511,17 +2474,6 @@ export type PhotoBrowserChangeStartCallback = (targetPhotoInfo: BaseItemInfo) =>
  * @since 26.0.1 static
  */
 export type ErrorCallback = (pickerError: PickerError) => void;
-
-/**
- * The callback of onPickerRecovery event
- *
- * @typedef { function }
- * @param { RecoveryResult } recoveryResult
- * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
- * @stagemodelonly
- * @since 26.1.0 static
- */
-export type PickerRecoveryCallback = (recoveryResult: RecoveryResult) => void;
 
 /**
  * Called when the user zooms in or out on a full image after entering the full image view through
