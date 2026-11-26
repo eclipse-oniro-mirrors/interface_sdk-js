@@ -197,9 +197,7 @@ declare namespace fileUri {
    *
    * @param { string } path - 应用沙箱内的文件路径。
    * @param { string } extensionName - 应用的 extension ability 名称。
-   * @returns { string } 返回文件的 uri。
-   * @throws { BusinessError }401 - The input parameter is invalidPossible causes:1.Mandatory parameters are left unspecified;
-   * <br>2.Incorrect parameter types.
+   * @returns { string } 返回生成的URI。
    * @syscap SystemCapability.FileManagement.AppFileService
    * @crossplatform
    * @atomicservice
