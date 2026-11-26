@@ -22,7 +22,7 @@
 
 import { BackgroundBlurStyleOptions, BackgroundEffectOptions, BlurStyle, Callback, CommonMethod, TranslateOptions, DividerStyle, Bindable } from './common';
 
-import { EdgeEffect, PageFlipMode, Curve } from "./enums";
+import { EdgeEffect, PageFlipMode, Curve, VibrancyMode } from "./enums";
 
 import { Dimension, Length, ResourceColor } from "./units";
 
@@ -693,6 +693,18 @@ export interface FloatingTabBarStyle {
    * @since 26.1.0 static
    */
   minibar?: TabsMiniBar;
+
+  /**
+   * 页签栏中选中页签内的文本和图标的提亮压暗模式。
+   *
+   * 默认值：**VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  vibrancyMode?: VibrancyMode;
 }
 
 /**

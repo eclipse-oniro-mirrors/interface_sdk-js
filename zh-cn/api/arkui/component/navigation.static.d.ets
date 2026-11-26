@@ -35,7 +35,7 @@ import { Builder, CustomBuilder, CustomBuilderT, PageMapBuilder } from './builde
 
 import { Length, ResourceStr, ResourceColor, Dimension, VoidCallback } from './units';
 
-import { TitleHeight } from './enums';
+import { TitleHeight, VibrancyMode } from './enums';
 
 import { SymbolGlyphModifier } from '../../arkui/SymbolGlyphModifier';
 
@@ -1701,6 +1701,18 @@ export declare interface NavigationTitleOptions {
    * @since 26.0.0 static
    */
   systemMaterial?: uiMaterial.Material;
+
+  /**
+   * 设置标题栏内的文本和图标的提亮压暗模式。
+   *
+   * 默认值：**VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  vibrancyMode?: VibrancyMode;
 }
 
 /**
