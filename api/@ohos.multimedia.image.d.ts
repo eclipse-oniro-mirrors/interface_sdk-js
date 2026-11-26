@@ -4060,6 +4060,8 @@ declare namespace image {
      * 50% of the pixel buffer's actual allocation size. This allocation is the memory allocated for pixels,
      * including alignment padding; it is not the size of the PixelMap object.
      *
+     * If association supplies no initial pin, the framework attempts to disable it. If disabling also fails,
+     * decoding fails with a BusinessError with code 7600307 and does not return a PixelMap.
      * The option does not guarantee association. If the conditions are not met, purgeable support is disabled,
      * backup creation fails, or memory association fails, decoding can still succeed with an ordinary PixelMap.
      * Use {@link image.PixelMap.isPurgeable} to check the actual result.
@@ -5733,20 +5735,22 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * and releases the resources used for rebuilding.
      * Pixel content is restored as needed. The caller does not need to Pin first or release existing pin references.
      * This operation does not release the PixelMap object or its pixel memory.
-     * After disabling, this PixelMap cannot be re-associated with purgeable memory.
+     * After successful disabling, this PixelMap cannot be re-associated with purgeable memory.
      * A call to {@link image.PixelMap.isPurgeable} returns false, and Pin or Unpin throws a BusinessError
      * with code 7600201. Calling this API on an ordinary or already disabled PixelMap succeeds without further action.
      * The PixelMap must still be released through {@link image.PixelMap.release()} when no longer needed.
      * This synchronous operation can block the UI thread during restoration; use it with care.
      * During a rebuild callback, the same thread must not call `pinPurgeableMemory`, `unpinPurgeableMemory`, or
      * `disablePurgeable` on the PixelMap being rebuilt; such calls throw a BusinessError with code 7600201.
-     * This API cannot report failures to restore pixel content during disabling.
+     * If the internal Pin or pixel restoration fails, this API throws a BusinessError with code 7600307.
+     * The purgeable association and rebuilding resources are retained, allowing the caller to retry.
      *
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
      * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -14195,6 +14199,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options - Decoding options.
      * @returns { Promise<PixelMap> } Promise used to return the PixelMap object.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform [since 10]
      * @form [since 12]
@@ -14210,6 +14215,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } [options] Image decoding parameters.
      * @returns { Promise<PixelMap | undefined> } A Promise instance used to return the PixelMap object.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14278,6 +14284,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { AsyncCallback<PixelMap> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is undefined and **data** is the PixelMap object obtained; otherwise, **err** is an error object.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform [since 10]
      * @form [since 12]
@@ -14293,6 +14300,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options Image decoding parameters.
      * @param { AsyncCallback<PixelMap | undefined> } callback Callback used to return the PixelMap object.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14331,6 +14339,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7700203 - Unsupported options, e.g, cannot convert image into desired pixel format.
      * @throws { BusinessError } 7700301 - Failed to decode image.
      * @throws { BusinessError } 7700302 - Failed to allocate memory.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 15 dynamic
      */
@@ -14355,6 +14364,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     a failure in converting an imagge into the desired pixel format.
      * @throws { BusinessError } 7700301 - Failed to decode image.
      * @throws { BusinessError } 7700302 - Failed to allocate memory.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14386,6 +14396,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } options - Decoding options.
      * @returns { PixelMap } PixelMap object.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform
      * @since 12 dynamic
@@ -14398,6 +14409,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { DecodingOptions } [options] - Image decoding parameters.
      * @returns { PixelMap | undefined } Return the PixelMap. If decoding fails, return undefined.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14438,6 +14450,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7700203 - Unsupported options, e.g, cannot convert image into desired pixel format.
      * @throws { BusinessError } 7700301 - Failed to decode image.
      * @throws { BusinessError } 7700302 - Failed to allocate memory.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 15 dynamic
      */
@@ -14462,6 +14475,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     a failure in converting an image into the desired pixel format.
      * @throws { BusinessError } 7700301 - Failed to decode image.
      * @throws { BusinessError } 7700302 - Failed to allocate memory.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @since 23 static
      */
@@ -14506,6 +14520,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 62980137 - Invalid media operation.
      * @throws { BusinessError } 62980173 - The DMA memory does not exist.
      * @throws { BusinessError } 62980174 - The DMA memory data is abnormal.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform
      * @since 10 dynamic
@@ -14602,6 +14617,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 62980137 - Invalid media operation.
      * @throws { BusinessError } 62980173 - The DMA memory does not exist.
      * @throws { BusinessError } 62980174 - The DMA memory data is abnormal.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @crossplatform
      * @since 10 dynamic
