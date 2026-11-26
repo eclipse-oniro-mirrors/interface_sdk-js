@@ -1739,7 +1739,7 @@ declare namespace networkManager {
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
-   * @throws { BusinessError } 9201065 - The DNS cache of the specified network does not exist.
+   * @throws { BusinessError } 9201065 - DNS cache does not exist.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
