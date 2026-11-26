@@ -1003,7 +1003,23 @@ declare namespace formInfo {
      * @stagemodelonly
      * @since 26.1.0 dynamiconly
      */
-    FORM_EDIT_COLOR_MODE_KEY = 'ohos.extra.param.key.form_edit_color_mode'
+    FORM_EDIT_COLOR_MODE_KEY = 'ohos.extra.param.key.form_edit_color_mode',
+
+    /**
+     * 表示卡片刷新有代理提醒刷新数据
+     * 其表示为
+     * want：{
+     * "parameters":{
+     *    HAS_REMINDER_AGENT_REFRESH_DATA_KEY: true
+     *  }
+     * }
+     *
+     * @syscap SystemCapability.Ability.Form
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    HAS_REMINDER_AGENT_REFRESH_DATA_KEY = "ohos.extra.param.key.has_reminder_agent_refresh_data"
   }
 
   /**
