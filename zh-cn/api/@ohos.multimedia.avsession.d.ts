@@ -1513,6 +1513,26 @@ declare namespace avSession {
   function startCasting(session: SessionToken, device: OutputDeviceInfo): Promise<void>;
 
   /**
+   * 对远端设备进行投播。
+   * 此接口用于支持投播时携带投播服务需要的部分扩展信息。
+   *
+   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
+   * @param { SessionToken } session - 会话令牌。SessionToken表示单个token。
+   * @param { OutputDeviceInfo } device - 设备相关信息。
+   * @param { ExtraInfo } [extraInfo] - 投播的扩展信息，传入空值时，不对本次投播事件做额外处理，仅进行基础投播。
+   * @returns { Promise } Promise对象。当命令发送成功并启动投播，无返回结果，否则返回错误对象。
+   * @throws { BusinessError } 201 - 权限校验失败，应用无权限使用该API，需要申请权限。
+   * @throws { BusinessError } 202 - 权限校验失败，非系统应用使用了系统API。
+   * @throws { BusinessError } 6600101 - 会话服务端异常。
+   * @throws { BusinessError } 6600108 - 设备连接失败。
+   * @syscap SystemCapability.Multimedia.AVSession.AVCast
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function startCasting(session: SessionToken, device: OutputDeviceInfo, extraInfo?: ExtraInfo): Promise<void>;
+
+  /**
    * 结束投播。结果通过callback异步回调方式返回。
    *
    * @param { SessionToken } session 会话令牌。SessionToken表示单个token。

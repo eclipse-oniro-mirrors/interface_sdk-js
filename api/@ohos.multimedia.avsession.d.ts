@@ -1515,6 +1515,28 @@ declare namespace avSession {
   function startCasting(session: SessionToken, device: OutputDeviceInfo): Promise<void>;
 
   /**
+   * Cast resource to remote device.
+   * This interface is used to carry some extended information required by the playback service during playback.
+   *
+   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
+   * @param { SessionToken } session Specifies the sessionId which is to be casted.
+   * @param { OutputDeviceInfo } device - Specifies the device to cast.
+   * @param { ExtraInfo } [extraInfo] - Extended information about the playback. If this parameter is left blank, only 
+   *     the playback is performed.
+   * @returns { Promise } Promise that returns no value.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 6600101 - Session service exception.
+   * @throws { BusinessError } 6600108 - Device connecting failed.
+   * @syscap SystemCapability.Multimedia.AVSession.AVCast
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function startCasting(session: SessionToken, device: OutputDeviceInfo, extraInfo?: ExtraInfo): Promise<void>;
+
+  /**
    * Stop current cast and disconnect device connection.
    *
    * @param { SessionToken } session Specifies the sessionId which is to be stopped.
