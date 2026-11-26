@@ -794,6 +794,24 @@ declare namespace i18n {
      * @since 23 static
      */
     static getUsingNumericalDatePattern(): string;
+
+    /**
+     * 将系统语言、地区、24 小时制等本地化设置恢复为出厂默认值。
+     *
+     * @permission ohos.permission.UPDATE_CONFIGURATION
+     * @returns { boolean } true - 本地化设置恢复成功，系统语言、地区、24 小时制等设置已恢复为出厂默认值。
+     *     false - 恢复请求执行失败。常见原因包括：
+     *     系统当前处于不允许恢复本地化设置的状态（例如正在执行配置升级或迁移）。
+     *     处理请求时发生内部错误。
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @syscap SystemCapability.Global.I18n
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    static restoreLocalizationSettings(): boolean;
   }
 
   /**
