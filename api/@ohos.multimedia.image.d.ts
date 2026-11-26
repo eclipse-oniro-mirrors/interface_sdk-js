@@ -4063,8 +4063,8 @@ declare namespace image {
      * The option does not guarantee association. If the conditions are not met, purgeable support is disabled,
      * backup creation fails, or memory association fails, decoding can still succeed with an ordinary PixelMap.
      * Use {@link image.PixelMap.isPurgeable} to check the actual result.
-     * Only `PurgeableMode.NONE` and `PurgeableMode.REBUILD` are accepted. Any other value causes the decoding
-     * API to throw a BusinessError with code 7600206 before decoding starts.
+     * Only `PurgeableMode.NONE` and `PurgeableMode.REBUILD` are accepted. Any other value is rejected through
+     * the decoding API's existing parameter error handling.
      *
      * Successful association supplies one initial pin reference for the caller's first use; release it with one
      * Unpin call after that use. The built-in rebuilder retains the encoded input and decoding options, not later

@@ -3984,7 +3984,7 @@ declare namespace image {
      *
      * 设置此选项不保证关联成功。上述条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，
      * 只要解码成功，仍会返回普通的、未关联purgeable的PixelMap。实际状态通过{@link image.PixelMap.isPurgeable}确认。
-     * 仅接受`PurgeableMode.NONE`和`PurgeableMode.REBUILD`。传入其他值时，解码接口在开始解码前抛出错误码为7600206的BusinessError。
+     * 仅接受`PurgeableMode.NONE`和`PurgeableMode.REBUILD`。传入其他值时，按解码接口原有的参数错误处理方式拒绝该请求。
      *
      * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
      * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，
