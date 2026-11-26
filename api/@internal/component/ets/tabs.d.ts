@@ -2650,6 +2650,20 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarBackgroundBlurStyle(value: Optional<BlurStyle>): TabsAttribute;
 
   /**
+   * Sets whether to enable immersive material for the sidebar.
+   *
+   * @param { Optional<boolean> } value - Whether to enable immersive material for the sidebar.
+   * @returns { TabsAttribute } - the attribute of the tabs.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  enableSidebarImmersiveMaterial(value: Optional<boolean>): TabsAttribute;
+
+  /**
    * Sets the divider between the sidebar tab bar and the content area.
    * This attribute takes effect only when the tab bar is displayed as a sidebar.
    *
