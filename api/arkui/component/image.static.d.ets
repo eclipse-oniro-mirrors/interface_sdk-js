@@ -28,10 +28,10 @@ import { BusinessError } from '../../@ohos.base';
 import { DrawableDescriptor } from '../../@ohos.arkui.drawableDescriptor';
 import { ImageAIOptions, ImageAnalyzerConfig } from "./imageCommon";
 import { ResourceStr, ResourceColor, ColorFilter, EdgeWidths, ColorMetrics, VoidCallback } from "./units";
-import { ImageFit, ImageRepeat, CopyOptions } from "./enums";
 import { Resource } from '../../global/resource';
 import { ComponentBuilder, CustomBuilder, Builder, CustomBuilderT, ConstructorT } from './builder';
 import { AttributeModifier, CommonMethod, PointLightStyle, PixelMap, ContentTransitionEffect } from "./common";
+import { ImageFit, ImageRepeat, CopyOptions, VibrancyMode } from "./enums";
 
 /**
  * Import the DrawingColorFilter type object for image color filter setting.
@@ -1025,6 +1025,23 @@ export declare interface ImageAttribute extends CommonMethod {
    * @since 23 static
    */
   default antialiased(isAntialiased: boolean | undefined): this;
+
+  /**
+   * Brightening and dimming mode of an image. The default value is VibrancyMode.DISABLED. When set, the display of
+   * the picture is brightened or darkened accordingly to improve readability against translucent material
+   * backgrounds. This parameter is valid only for devices with medium or higher computing capabilities. The computing
+   * capability level of a device can be obtained by running the
+   * [getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel()} command.
+   *
+   * @param { VibrancyMode | undefined } mode - Brightening and darkening mode. If this parameter is set to
+   *     undefined, the default value VibrancyMode.DISABLED is used.
+   * @returns { ImageAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default vibrancyMode(mode: VibrancyMode | undefined): this;
 
   /**
    * Set the attribute modifier.
