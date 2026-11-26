@@ -14857,7 +14857,7 @@ declare namespace camera {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     isC2PASignatureSupported(): boolean;
 
@@ -14876,7 +14876,7 @@ declare namespace camera {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     configureC2PASignature(enableC2PA: boolean, config?: C2PASignatureConfig): void;
   }
@@ -18276,7 +18276,7 @@ declare namespace camera {
    * @syscap SystemCapability.Multimedia.Camera.Core
    * @stagemodelonly
    * @atomicservice
-   * @since 26.0.1 dynamic&static
+   * @since 26.1.0 dynamic&static
    */
   interface C2PASignatureConfig{
     /**
@@ -18286,7 +18286,7 @@ declare namespace camera {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     authorID?: string;
 
@@ -18297,7 +18297,7 @@ declare namespace camera {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     authorName?: string;
   }
