@@ -1728,7 +1728,6 @@ declare namespace networkManager {
 
   /**
    * 清空当前用户指定网络的DNS缓存。缓存清空后，访问网络时需要再次进行域名解析，可能出现轻微延迟现象。
-   * 本接口为同步接口，接口返回时指定网络的DNS缓存已清除。仅超级管理员应用可调用本接口。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
    * @param { number } netId - 待清空DNS缓存的网络ID，取值范围：大于等于0。

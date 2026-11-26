@@ -1944,9 +1944,7 @@ declare namespace networkManager {
 
   /**
    * Clears the DNS cache of the specified network of the current user. After the DNS cache is cleared,
-   * domain names need to be resolved again when networks are accessed, and a slight delay may occur. This
-   * API is a synchronous API, and the DNS cache of the specified network has been cleared when the API
-   * returns. Only the super device administrator application can call this API.
+   * domain names need to be resolved again when networks are accessed, and a slight delay may occur.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
    * @param { number } netId - ID of the network whose DNS cache is to be cleared. The value must be greater
