@@ -904,7 +904,7 @@ declare namespace restrictions {
      * @stagemodelonly
      * @since 26.1.0
      */
-    APP_LOCK = 16
+    APP_LOCK = 16,
 
     /**
      * Screenshot capability. After this capability is disabled, screenshots cannot be taken.
@@ -923,6 +923,19 @@ declare namespace restrictions {
      * @since 26.1.0
      */
     SCREEN_RECORD = 18,
+
+    /**
+     * Camera capability. After this capability is disabled, the camera cannot be used by the specified user,
+     * including the system camera, third-party camera apps, built-in cameras, external cameras, and camera
+     * capabilities of other services. A policy conflict occurs when you enable this capability while the device
+     * camera capability ([FeatureForDevice.CAMERA]{@link restrictions.FeatureForDevice}) is disabled, or while this
+     * capability has been disabled for the same user by another administrator.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    CAMERA = 19
   }
 
   /**
