@@ -1943,16 +1943,15 @@ declare namespace networkManager {
   function setEthernetConfig(admin: Want, networkInterface: string, config: InterfaceConfig): void;
 
   /**
-   * Clears the DNS cache of a specified network. This API is suitable for enterprise network management
-   * scenarios, such as making the new domain name resolution result take effect immediately after the domain
-   * name management policy is modified. This API is a synchronous API, and the DNS cache of the specified
-   * network has been cleared when the API returns. Only the super device administrator application can call
-   * this API.
+   * Clears the DNS cache of the specified network of the current user. After the DNS cache is cleared,
+   * domain names need to be resolved again when networks are accessed, and a slight delay may occur. This
+   * API is a synchronous API, and the DNS cache of the specified network has been cleared when the API
+   * returns. Only the super device administrator application can call this API.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
-   * @param { number } netId - ID of the network whose DNS cache is to be cleared. You can obtain the network ID
-   *     from the netId field of NetHandle in the @ohos.net.connection module. The value must be greater than or
-   *     equal to 0.
+   * @param { number } netId - ID of the network whose DNS cache is to be cleared. The value must be greater
+   *     than or equal to 0. You can obtain the ID from the netId field of the NetHandle object obtained from
+   *     @ohos.net.connection.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
