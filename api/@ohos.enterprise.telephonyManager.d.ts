@@ -530,8 +530,6 @@ declare namespace telephonyManager {
    *    [removeOutgoingSmsPolicyNumbers]{@link telephonyManager.removeOutgoingSmsPolicyNumbers} API.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
-   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
-   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
    * @param { Array<string> } numbers - List of phone numbers. Currently, only full number matching is supported. The
@@ -551,7 +549,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function addOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Removes the trustlist or blocklist for outgoing SMS messages. If the list is not set, the removal fails. For
@@ -564,8 +562,6 @@ declare namespace telephonyManager {
    * returns error code 203. To resolve the conflict, enable the SMS capability first.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
-   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
-   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
    * @param { Array<string> } numbers - List of SMS numbers to remove. The total length of the array must not exceed
@@ -583,16 +579,12 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function removeOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Obtains the trustlist or blocklist for outgoing SMS messages.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
-   * @param { Want | null } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
-   *     EnterpriseAdminExtensionAbility and the bundle name of the application.<br>If the device has multiple MDM
-   *     applications, you can pass **admin** to query the corresponding policies. If **null** is passed, the policies
-   *     that actually take effect on the device are returned.
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
    * @returns { Array<string> } An array of numbers in the outgoing SMS blocklist or trustlist.
@@ -607,7 +599,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getOutgoingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array<string>;
+  function getOutgoingSmsPolicyNumbers(policy: adminManager.Policy): Array<string>;
 
   /**
    * Adds the trustlist or blocklist for incoming SMS messages. If no list is set, all numbers can receive SMS messages.
@@ -627,8 +619,6 @@ declare namespace telephonyManager {
    *    [removeIncomingSmsPolicyNumbers]{@link telephonyManager.removeIncomingSmsPolicyNumbers} API.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
-   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
-   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
    * @param { Array<string> } numbers - List of phone numbers. Currently, only full number matching is supported. The
@@ -648,7 +638,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function addIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Removes the trustlist or blocklist for incoming SMS messages. If the list is not set, the removal fails. For
@@ -661,8 +651,6 @@ declare namespace telephonyManager {
    * returns error code 203. To resolve the conflict, enable the SMS capability first.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
-   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
-   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
    * @param { Array<string> } numbers - List of SMS numbers to remove. The total length of the array must not exceed
@@ -680,16 +668,12 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function removeIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Obtains the trustlist or blocklist for incoming SMS messages.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
-   * @param { Want | null } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
-   *     EnterpriseAdminExtensionAbility and the bundle name of the application.<br>If the device has multiple MDM
-   *     applications, you can pass **admin** to query the corresponding policies. If **null** is passed, the policies
-   *     that actually take effect on the device are returned.
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
    * @returns { Array<string> } An array of numbers in the incoming SMS blocklist or trustlist.
@@ -704,7 +688,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getIncomingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array<string>;
+  function getIncomingSmsPolicyNumbers(policy: adminManager.Policy): Array<string>;
 
   /**
    * Config for querying SMS messages and call logs.
