@@ -1307,18 +1307,6 @@ declare namespace promptAction {
          * @since 26.1.0 dynamic
          */
         adaptToHandedness?: HandednessFollowMode;
-
-        /**
-         * 为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。
-         * 取值为[ColorFilter]对象。
-         *
-         * @syscap SystemCapability.ArkUI.ArkUI.Full
-         * @stagemodelonly
-         * @crossplatform
-         * @atomicservice
-         * @since 26.1.0 dynamic
-         */
-        colorFilterEffect?: ColorFilter;
     }
     /**
      * 自定义弹窗的内容，继承自[BaseDialogOptions](#basedialogoptions11)。
@@ -1462,6 +1450,18 @@ declare namespace promptAction {
          * @since 12 dynamic
          */
         backgroundBlurStyle?: BlurStyle;
+
+        /**
+         * 为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。
+         * 取值为[ColorFilter]对象。
+         *
+         * @syscap SystemCapability.ArkUI.ArkUI.Full
+         * @stagemodelonly
+         * @crossplatform
+         * @atomicservice
+         * @since 26.1.0 dynamic
+         */
+        colorFilterEffect?: ColorFilter;
     }
     /**
      * 表示弹窗背板的圆角半径允许的数据字段类型。
