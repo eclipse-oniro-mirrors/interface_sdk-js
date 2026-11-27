@@ -1018,6 +1018,18 @@ export interface ChipOptions {
   activatedBackgroundSystemMaterial?: uiMaterial.Material;
 
   /**
+   * 设置组件激活状态下提亮压暗模式。设置后前景图标、文本做提亮或压暗，以提升通透材质背景下可读性。
+   * 仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}接口获取设备算力等级。
+   * 默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  activatedVibrancyMode?: VibrancyMode;
+
+  /**
    * Chip背景圆角半径大小，不支持百分比，传入百分比时按默认值处理。
    *
    * 取值范围：[0, +∞)

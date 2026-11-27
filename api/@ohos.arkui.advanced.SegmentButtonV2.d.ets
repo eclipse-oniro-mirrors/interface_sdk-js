@@ -1260,6 +1260,23 @@ export declare struct TabSegmentButtonV2 {
     readonly enableStateAnimation?: boolean;
 
     /**
+     * Sets the lightening and dimming mode in the selected state. After setting, the selected backplane and foreground
+     * design elements(icon/text) are highlighted or darkened to improve readability against the transparent material
+     * background. This parameter is valid only for devices with medium and high computing power. The device computing
+     * power level can be obtained through the
+     * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel} interface.
+     * Default value: VibrancyMode.DISABLED. If the value is not configured, undefined, or invalid, the default value is
+     * used.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    @Param
+    readonly selectedVibrancyMode?: VibrancyMode;
+
+    /**
      * Sets the build function of the segmented button.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2040,6 +2057,23 @@ export declare struct CapsuleSegmentButtonV2 {
     readonly enableStateAnimation?: boolean;
 
     /**
+     * Sets the lightening and dimming mode in the selected state. After setting, the selected backplane and foreground
+     * design elements(icon/text) are highlighted or darkened to improve readability against the transparent material
+     * background. This parameter is valid only for devices with medium and high computing power. The device computing
+     * power level can be obtained through the
+     * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel} interface.
+     * Default value: VibrancyMode.DISABLED. If the value is not configured, undefined, or invalid, the default value is
+     * used.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    @Param
+    readonly selectedVibrancyMode?: VibrancyMode;
+
+    /**
      * Sets the build function of the segmented button.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2639,6 +2673,23 @@ export declare struct MultiCapsuleSegmentButtonV2 {
      */
     @Param
     readonly languageDirection?: Direction;
+
+    /**
+     * Sets the lightening and dimming mode in the selected state. After setting, the selected backplane and foreground
+     * design elements(icon/text) are highlighted or darkened to improve readability against the transparent material
+     * background. This parameter is valid only for devices with medium and high computing power. The device computing
+     * power level can be obtained through the
+     * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel} interface.
+     * Default value: VibrancyMode.DISABLED. If the value is not configured, undefined, or invalid, the default value is
+     * used.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    @Param
+    readonly selectedVibrancyMode?: VibrancyMode;
 
     /**
      * Sets the build function of the segmented button.
