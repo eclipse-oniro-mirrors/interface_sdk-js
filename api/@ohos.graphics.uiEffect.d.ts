@@ -1139,251 +1139,6 @@ declare namespace uiEffect {
   }
 
   /**
-   * Multiple light effect parameters of the emboss effect.
-   *
-   * @syscap SystemCapability.Graphics.Drawing
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  interface EmbossParam {
-    /**
-     * Refraction rate, used to control the offset distance of refraction sampling.
-     * Value range: [0.0, 10.0]; values outside the value range are clamped to the boundary value. 0.0
-     * indicates no refraction effect, and 10.0 indicates the maximum refraction offset.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    refractionRate: double;
-
-    /**
-     * Brightness coefficient of the directional light (contour light), whose diffuse reflection result is
-     * also used to control the edge light intensity.
-     * Value range: [0.0, 2.0]; values outside the value range are clamped to the boundary value. 0.0
-     * indicates the directional light effect disappears, and 2.0 indicates the maximum directional
-     * light brightness.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    dirIntensity: double;
-
-    /**
-     * Width of the edge light band away from the image subject edge, in px. The edge light band is drawn
-     * within the range of [outlineWidth - edgeLightWidth, outlineWidth]. Value range: [0.0, outlineWidth].
-     * Values outside the value range are clamped to the boundary value. 0.0 indicates no edge light band.
-     * When the value is outlineWidth, the edge light band width equals the outline width and covers the
-     * entire outline.
-     * The light direction is from spotLightCenter toward the center of the image: the edge facing the light
-     * is brightened, and the edge facing away is darkened. Pixels within the edge light band are brightened
-     * or darkened according to the light direction and the normal vector at the pixel position.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    edgeLightWidth: double;
-
-    /**
-     * Edge feathering degree. Value range: [0.0, 1.0]; values outside the value range are clamped to the
-     * boundary value. 0.0 indicates no feathering, and 1.0 indicates the entire edge light band is feathered.
-     * Define the two ends of the edge light band, from the far end to the end close to the
-     * image, as 1.0 and 0.0: the edge light intensity remains unchanged from 1.0 to the feathering degree,
-     * and becomes 0.0 from the feathering degree to 0.0, creating a visual transition effect.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    edgeLightFeatherRate: double;
-
-    /**
-     * Edge light intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
-     * 0.0 indicates the edge brightening effect disappears.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    edgeLightIntensity: double;
-
-    /**
-     * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
-     * 0.0 indicates the edge darkening effect disappears.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    edgeDarkIntensity: double;
-
-    /**
-     * Spot light position. The coordinate origin is at the top-left corner, the positive X-axis points
-     * right, and the positive Y-axis points downward. The x and y components indicate the horizontal and
-     * vertical coordinates respectively, in px. The value is unrestricted.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    spotLightCenter: common2D.Point;
-
-    /**
-     * Overall brightness coefficient of the spot light, which controls both its diffuse reflection and
-     * specular intensity.
-     * Value range: [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0
-     * indicates the spot light effect disappears, and 1.0 indicates the maximum spot light
-     * brightness.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    spotLightIntensity: double;
-
-    /**
-     * Specular sharpness, corresponding to the specular exponent in the Blinn-Phong model. Value range:
-     * [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0 indicates the largest
-     * highlight area, and 1.0 indicates the smallest and sharpest highlight area.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    specPow: double;
-
-    /**
-     * Specular reflection intensity, used to simulate specular reflection on the front of the subject
-     * and form a highlight effect through brightening. Value range: [0.0, 1.0]; values outside the value
-     * range are clamped to the boundary value. 0.0 indicates the highlight effect disappears, and
-     * 1.0 indicates the maximum highlight brightness.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    specIntensity: double;
-  }
-
-  /**
-   * Spectrum-related parameters.
-   *
-   * @syscap SystemCapability.Graphics.Drawing
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  interface IridescenceParam {
-    /**
-     * Frequency, used to control the density of spectrum stripes. A larger value produces more
-     * spectrum periods and denser stripes within the same area. Value range: [0.0, +∞). Negative values
-     * are treated as 0.0. The width of a single period is (10.0/frequency) px.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    frequency: double;
-
-    /**
-     * Spectrum flow direction, perpendicular to the spectrum stripes. The positive X-axis points
-     * right, and the positive Y-axis points downward. When the value is (0, 0), the spectrum stripes
-     * are arranged along the vertical direction.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    direction: common2D.Point;
-
-    /**
-     * Spectrum flow progress. Value range: [0.0, 1.0]. Values outside the value range are clamped to the
-     * boundary value. As the value increases, the colors move along the direction specified by
-     * direction; when the value increases from 0.0 to 1.0, the colors move exactly one period.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    progress: double;
-  }
-
-  /**
-   * Shadow configuration parameters.
-   *
-   * @syscap SystemCapability.Graphics.Drawing
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  interface ShadowOptions {
-    /**
-     * Optional. Shadow blur radius, in px. Value range: [0.0, +∞). Default value: 0.0. Negative values are
-     * treated as 0.0. When the value is 0.0, the shadow disappears.
-     * A larger value produces a softer shadow edge.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    radius?: double;
-
-    /**
-     * Optional. Light direction vector, indicating the direction of shadow offset. Default value:
-     * (0, 0). Value range: (-∞, +∞). The positive X-axis direction is to the right, and the positive
-     * Y-axis direction is downward. When the vector is (0, 0), the shadow does not shift for any
-     * shadowDistance value.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    lightDirection?: common2D.Point;
-
-    /**
-     * Optional. Shadow offset distance, in px. Value range: [0.0, +∞). Default value: 0.0. Negative
-     * values are treated as 0.0. This parameter determines the shadow offset distance, and together
-     * with lightDirection, determines the shadow coverage area. When the value is 0.0, the shadow does
-     * not shift for any lightDirection value.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    shadowDistance?: double;
-
-    /**
-     * Optional. Shadow color. Default value: black {red:0, green:0, blue:0, alpha:26}. The shadow
-     * opacity can be set through the Alpha channel.
-     *
-     * @syscap SystemCapability.Graphics.Drawing
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    color?: common2D.Color;
-  }
-
-  /**
    * Material effect parameters, used to control the display properties of the material such as
    * refraction, reflection, perturbation, and overlay color.
    *
@@ -1831,6 +1586,251 @@ declare namespace uiEffect {
      * @since 26.0.1 dynamic&static
      */
     radius: double;
+  }
+
+  /**
+   * Multiple light effect parameters of the emboss effect.
+   *
+   * @syscap SystemCapability.Graphics.Drawing
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface EmbossParam {
+    /**
+     * Refraction rate, used to control the offset distance of refraction sampling.
+     * Value range: [0.0, 10.0]; values outside the value range are clamped to the boundary value. 0.0
+     * indicates no refraction effect, and 10.0 indicates the maximum refraction offset.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    refractionRate: double;
+
+    /**
+     * Brightness coefficient of the directional light (contour light), whose diffuse reflection result is
+     * also used to control the edge light intensity.
+     * Value range: [0.0, 2.0]; values outside the value range are clamped to the boundary value. 0.0
+     * indicates the directional light effect disappears, and 2.0 indicates the maximum directional
+     * light brightness.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    dirIntensity: double;
+
+    /**
+     * Width of the edge light band away from the image subject edge, in px. The edge light band is drawn
+     * within the range of [outlineWidth - edgeLightWidth, outlineWidth]. Value range: [0.0, outlineWidth].
+     * Values outside the value range are clamped to the boundary value. 0.0 indicates no edge light band.
+     * When the value is outlineWidth, the edge light band width equals the outline width and covers the
+     * entire outline.
+     * The light direction is from spotLightCenter toward the center of the image: the edge facing the light
+     * is brightened, and the edge facing away is darkened. Pixels within the edge light band are brightened
+     * or darkened according to the light direction and the normal vector at the pixel position.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeLightWidth: double;
+
+    /**
+     * Edge feathering degree. Value range: [0.0, 1.0]; values outside the value range are clamped to the
+     * boundary value. 0.0 indicates no feathering, and 1.0 indicates the entire edge light band is feathered.
+     * Define the two ends of the edge light band, from the far end to the end close to the
+     * image, as 1.0 and 0.0: the edge light intensity remains unchanged from 1.0 to the feathering degree,
+     * and becomes 0.0 from the feathering degree to 0.0, creating a visual transition effect.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeLightFeatherRate: double;
+
+    /**
+     * Edge light intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+     * 0.0 indicates the edge brightening effect disappears.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeLightIntensity: double;
+
+    /**
+     * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+     * 0.0 indicates the edge darkening effect disappears.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeDarkIntensity: double;
+
+    /**
+     * Spot light position. The coordinate origin is at the top-left corner, the positive X-axis points
+     * right, and the positive Y-axis points downward. The x and y components indicate the horizontal and
+     * vertical coordinates respectively, in px. The value is unrestricted.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    spotLightCenter: common2D.Point;
+
+    /**
+     * Overall brightness coefficient of the spot light, which controls both its diffuse reflection and
+     * specular intensity.
+     * Value range: [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0
+     * indicates the spot light effect disappears, and 1.0 indicates the maximum spot light
+     * brightness.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    spotLightIntensity: double;
+
+    /**
+     * Specular sharpness, corresponding to the specular exponent in the Blinn-Phong model. Value range:
+     * [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0 indicates the largest
+     * highlight area, and 1.0 indicates the smallest and sharpest highlight area.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    specPow: double;
+
+    /**
+     * Specular reflection intensity, used to simulate specular reflection on the front of the subject
+     * and form a highlight effect through brightening. Value range: [0.0, 1.0]; values outside the value
+     * range are clamped to the boundary value. 0.0 indicates the highlight effect disappears, and
+     * 1.0 indicates the maximum highlight brightness.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    specIntensity: double;
+  }
+
+  /**
+   * Spectrum-related parameters.
+   *
+   * @syscap SystemCapability.Graphics.Drawing
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface IridescenceParam {
+    /**
+     * Frequency, used to control the density of spectrum stripes. A larger value produces more
+     * spectrum periods and denser stripes within the same area. Value range: [0.0, +∞). Negative values
+     * are treated as 0.0. The width of a single period is (10.0/frequency) px.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    frequency: double;
+
+    /**
+     * Spectrum flow direction, perpendicular to the spectrum stripes. The positive X-axis points
+     * right, and the positive Y-axis points downward. When the value is (0, 0), the spectrum stripes
+     * are arranged along the vertical direction.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    direction: common2D.Point;
+
+    /**
+     * Spectrum flow progress. Value range: [0.0, 1.0]. Values outside the value range are clamped to the
+     * boundary value. As the value increases, the colors move along the direction specified by
+     * direction; when the value increases from 0.0 to 1.0, the colors move exactly one period.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    progress: double;
+  }
+
+  /**
+   * Shadow configuration parameters.
+   *
+   * @syscap SystemCapability.Graphics.Drawing
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ShadowOptions {
+    /**
+     * Optional. Shadow blur radius, in px. Value range: [0.0, +∞). Default value: 0.0. Negative values are
+     * treated as 0.0. When the value is 0.0, the shadow disappears.
+     * A larger value produces a softer shadow edge.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    radius?: double;
+
+    /**
+     * Optional. Light direction vector, indicating the direction of shadow offset. Default value:
+     * (0, 0). Value range: (-∞, +∞). The positive X-axis direction is to the right, and the positive
+     * Y-axis direction is downward. When the vector is (0, 0), the shadow does not shift for any
+     * shadowDistance value.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    lightDirection?: common2D.Point;
+
+    /**
+     * Optional. Shadow offset distance, in px. Value range: [0.0, +∞). Default value: 0.0. Negative
+     * values are treated as 0.0. This parameter determines the shadow offset distance, and together
+     * with lightDirection, determines the shadow coverage area. When the value is 0.0, the shadow does
+     * not shift for any lightDirection value.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    shadowDistance?: double;
+
+    /**
+     * Optional. Shadow color. Default value: black {red:0, green:0, blue:0, alpha:26}. The shadow
+     * opacity can be set through the Alpha channel.
+     *
+     * @syscap SystemCapability.Graphics.Drawing
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    color?: common2D.Color;
   }
 
   /**
