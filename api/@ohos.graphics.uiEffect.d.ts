@@ -1629,9 +1629,6 @@ declare namespace uiEffect {
      * Values outside the value range are clamped to the boundary value. 0.0 indicates no edge light band.
      * When the value is outlineWidth, the edge light band width equals the outline width and covers the
      * entire outline.
-     * The light direction is from spotLightCenter toward the center of the image: the edge facing the light
-     * is brightened, and the edge facing away is darkened. Pixels within the edge light band are brightened
-     * or darkened according to the light direction and the normal vector at the pixel position.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1657,6 +1654,9 @@ declare namespace uiEffect {
     /**
      * Edge light intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
      * 0.0 indicates the edge brightening effect disappears.
+     * The light direction is from spotLightCenter toward the center of the image: the edge facing the light
+     * is brightened, and the edge facing away is darkened. Pixels within the edge light band are brightened
+     * or darkened according to the light direction and the normal vector at the pixel position.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi

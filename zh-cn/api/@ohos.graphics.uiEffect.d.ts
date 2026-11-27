@@ -1458,8 +1458,6 @@ declare namespace uiEffect {
      * 边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制。
      * 取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。
      * 0.0表示无边缘光带；取值为outlineWidth时，边缘光带宽度等于描边宽度，覆盖整个描边区域。
-     * 以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮，背对的边缘压暗。
-     * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1483,6 +1481,8 @@ declare namespace uiEffect {
 
     /**
      * 边缘光强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘提亮效果消失。
+     * 以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮，背对的边缘压暗。
+     * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
