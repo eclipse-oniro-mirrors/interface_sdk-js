@@ -448,7 +448,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function addOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * 移除短信发送的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信发送限制、恢复员工正常发送短信权限时使用。
@@ -474,7 +474,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function removeOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * 获取短信发送的允许或禁用名单。
@@ -495,7 +495,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getOutgoingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array<string>;
+  function getOutgoingSmsPolicyNumbers(policy: adminManager.Policy): Array<string>;
 
   /**
    * 添加短信接收的允许或禁用名单，如果不添加名单，任意号码都可以接收短信，添加后只有名单内的号码允许或禁止接收短信。例如，企业可限制员工只能接收特定号码发来的短信，或禁止接收骚扰号码发来的短信。
@@ -524,7 +524,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function addIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * 移除短信接收的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信接收限制、恢复员工正常接收短信权限时使用。
@@ -550,7 +550,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function removeIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * 获取短信接收的允许或禁用名单。
@@ -571,7 +571,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getIncomingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array<string>;
+  function getIncomingSmsPolicyNumbers(policy: adminManager.Policy): Array<string>;
 
   /**
    * 查询短信和通话记录的选项。
