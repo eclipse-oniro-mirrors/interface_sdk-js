@@ -372,9 +372,9 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * 边缘光强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘提亮效果消失。
-     * 以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮，背对的边缘压暗。
-     * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
+     * 边缘光提亮强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘提亮效果消失。
+     * 以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮。
+     * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -383,7 +383,10 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * 边缘压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
+     * 边缘光压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
+     * 与edgeLightIntensity同时设置时，面朝光的边缘由edgeLightIntensity提亮，背对的边缘由
+     * edgeDarkIntensity压暗。光照方向为spotLightCenter指向图片中心的方向。
+     * 同一像素只会被提亮或压暗，不会同时作用。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -412,7 +415,7 @@ declare namespace effectKit {
     spotLightIntensity: double;
     /**
      * 高光锐利度，对应Blinn-Phong模型中的高光指数。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。
-     * 0.0表示高光区域最大，1.0表示高光区域最小、最锐利。
+     * 0.0表示高光区域最大，1.0表示高光区域最小、最锐利。高光区域指点光源在主体表面形成镜面反射的区域。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi

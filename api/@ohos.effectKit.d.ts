@@ -446,11 +446,11 @@ declare namespace effectKit {
      */
     edgeLightFeatherRate: double;
     /**
-     * Edge light intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+     * Edge light brightening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
      * 0.0 indicates the edge brightening effect disappears.
      * The light direction is from spotLightCenter toward the center of the image: the edge facing the light
-     * is brightened, and the edge facing away is darkened. Pixels within the edge light band are brightened
-     * or darkened according to the light direction and the normal vector at the pixel position.
+     * is brightened. Pixels within the edge light band are brightened according to the light direction and
+     * the normal vector at the pixel position.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -459,8 +459,11 @@ declare namespace effectKit {
      */
     edgeLightIntensity: double;
     /**
-     * Edge darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
-     * 0.0 indicates the edge darkening effect disappears.
+     * Edge light darkening intensity. Value range: [0.0, +∞). Negative values are treated as 0.0.
+     * 0.0 indicates the edge darkening effect disappears. When set together with edgeLightIntensity,
+     * the edge facing the light is brightened by edgeLightIntensity, and the edge facing away from the
+     * light is darkened by edgeDarkIntensity. The light direction is from spotLightCenter toward the center
+     * of the image. A pixel is either brightened or darkened, not both.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -492,9 +495,11 @@ declare namespace effectKit {
      */
     spotLightIntensity: double;
     /**
-     * Specular sharpness, corresponding to the specular exponent in the Blinn-Phong model. Value range:
-     * [0.0, 1.0]; values outside the value range are clamped to the boundary value. 0.0 indicates the largest
-     * highlight area, and 1.0 indicates the smallest and sharpest highlight area.
+     * Specular sharpness of the spot light highlight on the subject surface, corresponding to the
+     * specular exponent in the Blinn-Phong model. Value range: [0.0, 1.0]; values outside the value range
+     * are clamped to the boundary value. 0.0 indicates the largest highlight area, and 1.0 indicates the
+     * smallest and sharpest highlight area. The highlight area is the region on the subject surface where
+     * the spot light's specular reflection is visible.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
