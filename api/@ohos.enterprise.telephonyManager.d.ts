@@ -550,7 +550,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function addOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Removes the trustlist or blocklist for outgoing SMS messages. If the list is not set, the removal fails. For
@@ -582,7 +582,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function removeOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Obtains the trustlist or blocklist for outgoing SMS messages.
@@ -606,7 +606,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getOutgoingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array<string>;
+  function getOutgoingSmsPolicyNumbers(policy: adminManager.Policy): Array<string>;
 
   /**
    * Adds the trustlist or blocklist for incoming SMS messages. If no list is set, all numbers can receive SMS messages.
@@ -646,7 +646,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function addIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Removes the trustlist or blocklist for incoming SMS messages. If the list is not set, the removal fails. For
@@ -678,7 +678,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array<string>): void;
+  function removeIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Obtains the trustlist or blocklist for incoming SMS messages.
@@ -702,7 +702,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getIncomingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array<string>;
+  function getIncomingSmsPolicyNumbers(policy: adminManager.Policy): Array<string>;
 
   /**
    * Config for querying SMS messages and call logs.
