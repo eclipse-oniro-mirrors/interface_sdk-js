@@ -56,6 +56,27 @@ declare namespace kioskManager {
   function enterKioskMode(context: UIAbilityContext): Promise<void>;
 
   /**
+   * Enters kiosk mode with a specified exit policy. This API uses a promise to return the result.
+   * When exitPolicy is DEFAULT, the behavior of entering kiosk mode is identical to [enterKioskMode]{@link @ohos.app.ability.kioskManager:enterKioskMode}.
+   * When exitPolicy is CALLER_ONLY, kiosk mode exits only when the calling process exits.
+   *
+   * @param { UIAbilityContext } context - Context of the UIAbility that needs to enter kiosk mode.
+   * @param { KioskExitPolicy } exitPolicy - Exit policy for kiosk mode.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 16000050 - Failed to connect to the system service.
+   * @throws { BusinessError } 16000110 - The current application is not in Kiosk app list and cannot enter Kiosk mode.
+   * @throws { BusinessError } 16000111 - The system is already in Kiosk mode and cannot enter Kiosk mode again.
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function enterKioskModeWithExitPolicy(context: UIAbilityContext, exitPolicy: KioskExitPolicy): Promise<void>;
+
+  /**
    * Exits kiosk mode. This API uses a promise to return the result.
    * This API takes effect only for applications that have entered kiosk mode.
    * This API can be properly called only on phones, PC/2-in-1 devices, and tablets. On other devices, it returns the
@@ -91,6 +112,35 @@ declare namespace kioskManager {
    * @since 23 static
    */
   function getKioskStatus(): Promise<KioskStatus>;
+
+  /**
+   * Defines the exit policy for kiosk mode.
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum KioskExitPolicy {
+    /**
+     * Default exit policy. Kiosk mode exits when any process of the same bundleName exits,
+     * identical to the behavior of enterKioskMode.
+     *
+     * @syscap SystemCapability.Ability.AbilityRuntime.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DEFAULT = 0,
+
+    /**
+     * Caller-only exit policy. Kiosk mode exits only when the calling process (recorded pid)
+     * exits or crashes. Other processes of the same application do not trigger exit.
+     *
+     * @syscap SystemCapability.Ability.AbilityRuntime.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CALLER_ONLY = 1,
+  }
 
   /**
    * Defines the kiosk status information, including whether the system is in kiosk mode and the information about the
