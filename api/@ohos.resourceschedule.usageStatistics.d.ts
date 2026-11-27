@@ -21,13 +21,10 @@
 import { AsyncCallback, Callback } from './@ohos.base';
 
 /**
- * Provides methods for managing bundle usage statistics,
- * including the methods for querying bundle usage information and state data.
- * 
- * You can use the methods defined in this class to query
- * the usage history and states of bundles in a specified period.
- * The system stores the query result in a {@link BundleStatsInfo} instance and
- * then returns it to you.
+ * The **usageStatistics** module provides APIs for collecting statistics on device usage. For example, you can
+ * use the APIs to query whether an application is commonly used and an application's priority group, usage
+ * duration, system events (hibernation, wakeup, unlocking, and screen locking), application events (foreground,
+ * background, and start and end of continuous tasks), and the number of notifications.
  *
  * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
  * @since 9 dynamic
@@ -35,6 +32,7 @@ import { AsyncCallback, Callback } from './@ohos.base';
  */
 declare namespace usageStatistics {
   /**
+   * Provides the usage duration information of an application.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -43,7 +41,7 @@ declare namespace usageStatistics {
    */
   interface BundleStatsInfo {
     /**
-     * The identifier of BundleStatsInfo.
+     * User ID.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -53,7 +51,7 @@ declare namespace usageStatistics {
     id: int;
 
     /**
-     * The total duration, in milliseconds.
+     * Total time that the application runs in the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -64,7 +62,7 @@ declare namespace usageStatistics {
     abilityInFgTotalTime?: long;
 
     /**
-     * The last time when the application was accessed, in milliseconds.
+     * Last time when the application was used, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -75,7 +73,7 @@ declare namespace usageStatistics {
     abilityPrevAccessTime?: long;
 
     /**
-     * The last time when the application was visible in the foreground, in milliseconds.
+     * Last time when the application was visible in the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -86,7 +84,7 @@ declare namespace usageStatistics {
     abilityPrevSeenTime?: long;
 
     /**
-     * The total duration, in milliseconds.
+     * Total time that the application is visible in the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -97,7 +95,7 @@ declare namespace usageStatistics {
     abilitySeenTotalTime?: long;
 
     /**
-     * The bundle name of the application.
+     * Bundle name of the application.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -107,7 +105,7 @@ declare namespace usageStatistics {
     bundleName?: string;
 
     /**
-     * The total duration, in milliseconds.
+     * Total time that the application accesses the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -118,7 +116,7 @@ declare namespace usageStatistics {
     fgAbilityAccessTotalTime?: long;
 
     /**
-     * The last time when the foreground application was accessed, in milliseconds.
+     * Last time when the application accessed the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -129,7 +127,7 @@ declare namespace usageStatistics {
     fgAbilityPrevAccessTime?: long;
 
     /**
-     * The time of the first bundle usage record in this {@code BundleActiveInfo} object,
+     * Time logged in the first application usage record in the **BundleActiveInfo** object,
      * in milliseconds.
      * <br> Unit:ms
      *
@@ -141,7 +139,7 @@ declare namespace usageStatistics {
     infosBeginTime?: long;
 
     /**
-     * The time of the last bundle usage record in this {@code BundleActiveInfo} object,
+     * Time logged in the last application usage record in the **BundleActiveInfo** object,
      * in milliseconds.
      * <br> Unit:ms
      *
@@ -153,7 +151,7 @@ declare namespace usageStatistics {
     infosEndTime?: long;
 
     /**
-     * The app index of the application.
+     * Application index.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -164,6 +162,7 @@ declare namespace usageStatistics {
   }
 
   /**
+   * Defines the information about the usage record of FA widgets.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -172,7 +171,7 @@ declare namespace usageStatistics {
    */
   interface HapFormInfo {
     /**
-     * The form name.
+     * Widget name.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -182,7 +181,7 @@ declare namespace usageStatistics {
     formName: string;
 
     /**
-     * The form dimension.
+     * Widget dimensions.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -192,7 +191,7 @@ declare namespace usageStatistics {
     formDimension: int;
 
     /**
-     * The form id.
+     * Widget ID.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -202,7 +201,7 @@ declare namespace usageStatistics {
     formId: long;
 
     /**
-     * The last time when the form was accessed, in milliseconds.
+     * Last time when the widget was clicked, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -213,7 +212,7 @@ declare namespace usageStatistics {
     formLastUsedTime: long;
 
     /**
-     * The click count of module.
+     * Number of clicks on the widget.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -224,6 +223,7 @@ declare namespace usageStatistics {
   }
 
   /**
+   * Defines the information about the usage record in the FA model.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -232,7 +232,7 @@ declare namespace usageStatistics {
    */
   interface HapModuleInfo {
     /**
-     * The device id of module.
+     * Device ID.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -242,7 +242,7 @@ declare namespace usageStatistics {
     deviceId?: string;
 
     /**
-     * The bundle name.
+     * Bundle name.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -252,7 +252,7 @@ declare namespace usageStatistics {
     bundleName: string;
 
     /**
-     * The module name.
+     * Name of the module to which the FA belongs.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -262,7 +262,7 @@ declare namespace usageStatistics {
     moduleName: string;
 
     /**
-     * The main ability name of module.
+     * **MainAbility** name of the FA.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -272,7 +272,7 @@ declare namespace usageStatistics {
     abilityName?: string;
 
     /**
-     * The label id of application.
+     * Application label ID of the FA.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -282,7 +282,7 @@ declare namespace usageStatistics {
     appLabelId?: long;
 
     /**
-     * The label id of module.
+     * Label ID of the module to which the FA belongs.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -292,7 +292,7 @@ declare namespace usageStatistics {
     labelId?: long;
 
     /**
-     * The description id of application.
+     * Description ID of the application to which the FA belongs.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -302,7 +302,7 @@ declare namespace usageStatistics {
     descriptionId?: long;
 
     /**
-     * The ability id of main ability.
+     * **MainAbility** label ID of the FA.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -312,7 +312,7 @@ declare namespace usageStatistics {
     abilityLableId?: long;
 
     /**
-     * The description id of main ability.
+     * **MainAbility** description ID of the FA.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -322,7 +322,7 @@ declare namespace usageStatistics {
     abilityDescriptionId?: long;
 
     /**
-     * The icon id of main ability.
+     * **MainAbility** icon ID of the FA.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -332,7 +332,7 @@ declare namespace usageStatistics {
     abilityIconId?: long;
 
     /**
-     * The launch count of module.
+     * Number of FA startup times.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -342,7 +342,7 @@ declare namespace usageStatistics {
     launchedCount: int;
 
     /**
-     * The last time when the module was accessed, in milliseconds.
+     * Last time when the FA was used, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -353,7 +353,7 @@ declare namespace usageStatistics {
     lastModuleUsedTime: long;
 
     /**
-     * The form usage record list of current module.
+     * Array of widget usage records in the FA.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -364,6 +364,7 @@ declare namespace usageStatistics {
   }
 
   /**
+   * Provides statistics about notifications and system events.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -372,7 +373,7 @@ declare namespace usageStatistics {
    */
   interface DeviceEventStats {
     /**
-     * The bundle name or system event name.
+     * Bundle name of the notification sending application or system event name.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -382,7 +383,7 @@ declare namespace usageStatistics {
     name: string;
 
     /**
-     * The event id.
+     * Type of the notification or system event.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -392,7 +393,7 @@ declare namespace usageStatistics {
     eventId: int;
 
     /**
-     * The the event occurrence number.
+     * Number of application notifications or system event triggering times.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -403,6 +404,7 @@ declare namespace usageStatistics {
   }
 
   /**
+   * Provides information about an application event.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -411,7 +413,7 @@ declare namespace usageStatistics {
    */
   interface BundleEvents {
     /**
-     * The usage group of the application.
+     * Group of the application by usage priority.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -421,7 +423,7 @@ declare namespace usageStatistics {
     appGroup?: int;
 
     /**
-     * The bundle name.
+     * Bundle name of the application.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -431,7 +433,7 @@ declare namespace usageStatistics {
     bundleName?: string;
 
     /**
-     * The shortcut ID.
+     * Shortcut ID.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -441,7 +443,7 @@ declare namespace usageStatistics {
     indexOfLink?: string;
 
     /**
-     * The class name.
+     * Class name.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -451,7 +453,7 @@ declare namespace usageStatistics {
     nameOfClass?: string;
 
     /**
-     * The time when this state occurred, in milliseconds.
+     * Timestamp when the application event occurs, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -462,7 +464,7 @@ declare namespace usageStatistics {
     eventOccurredTime?: long;
 
     /**
-     * The event id.
+     * Application event type.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -473,6 +475,7 @@ declare namespace usageStatistics {
   }
 
   /**
+   * Provides the application group changes returned through a callback.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
    * @systemapi Hide this for inner system use.
@@ -481,7 +484,7 @@ declare namespace usageStatistics {
    */
   interface AppGroupCallbackInfo {
     /**
-     * The usage old group of the application
+     * Application group before the change.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -491,7 +494,7 @@ declare namespace usageStatistics {
     appOldGroup: int;
 
     /**
-     * The usage new group of the application
+     * Application group after the change.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -501,7 +504,7 @@ declare namespace usageStatistics {
     appNewGroup: int;
 
     /**
-     * The use id
+     * User ID.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -511,7 +514,9 @@ declare namespace usageStatistics {
     userId: int;
 
     /**
-     * The change reason
+     * Reason for the group change.<br>- 256 (default): A record is initially created.<br>- 512: An exception occurs
+     * when the priority group is calculated.<br>- 768: The usage duration changes.<br>- 1024: Another application
+     * forcibly sets a priority group for the current application.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -521,7 +526,7 @@ declare namespace usageStatistics {
     changeReason: long;
 
     /**
-     * The bundle name
+     * Bundle name.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -532,13 +537,14 @@ declare namespace usageStatistics {
   }
 
   /**
-   * Checks whether the application with a specified bundle name is in the idle state.
+   * Checks whether an application is commonly used (with the value of **GroupType** being less than or equal to 30).
+   * This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { string } bundleName - Indicates the bundle name of the application to query.
-   * @param { AsyncCallback<boolean> } callback - Callback used to return the result.
-   *     The value **true** indicates the application is idle in a particular period, and **false** indicates otherwise.
-   *     The time range of the particular period is defined by the system, which may be hours or days.
+   * @param { string } bundleName - Bundle name of the application.
+   * @param { AsyncCallback<boolean> } callback - Callback used to return the result.<br>If the application is
+   *     commonly used, **true** is returned. If the application is not commonly used or **bundleName** is invalid,
+   *     **false** is returned.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -559,13 +565,13 @@ declare namespace usageStatistics {
   function isIdleState(bundleName: string, callback: AsyncCallback<boolean>): void;
 
   /**
-   * Checks whether the application with a specified bundle name is in the idle state.
+   * Checks whether an application is commonly used (with the value of **GroupType** being less than or equal to 30).
+   * This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { string } bundleName - Indicates the bundle name of the application to query.
-   * @returns { Promise<boolean> } the promise returned by isIdleState.
-   *     boolean value is true mean the application is idle in a particular period; false mean otherwise.
-   *     The time range of the particular period is defined by the system, which may be hours or days.
+   * @param { string } bundleName - Bundle name of the application.
+   * @returns { Promise<boolean> } Promise used to return the result.<br>If the application is commonly used, **true**
+   *     is returned. If the application is not commonly used or **bundleName** is invalid, **false** is returned.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -586,13 +592,13 @@ declare namespace usageStatistics {
   function isIdleState(bundleName: string): Promise<boolean>;
 
   /**
-   * Checks whether the application with a specified bundle name is in the idle state.
+   * Checks whether an application is commonly used (with the value of **GroupType** being less than or equal to 30).
+   * This API returns the result synchronously.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { string } bundleName - Indicates the bundle name of the application to query.
-   * @returns { boolean }
-   *     boolean value is true mean the application is idle in a particular period; false mean otherwise.
-   *     The time range of the particular period is defined by the system, which may be hours or days.
+   * @param { string } bundleName - Bundle name of the application.
+   * @returns { boolean } If the application is commonly used, **true** is returned. If the application is not
+   *     commonly used or **bundleName** is invalid, **false** is returned.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -613,15 +619,11 @@ declare namespace usageStatistics {
   function isIdleStateSync(bundleName: string): boolean;
 
   /**
-   * Queries the app group of the calling application.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * Queries the priority group of this application. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { AsyncCallback<int> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the app group of the calling application.
-   *     Otherwise, **err** is an error object.
+   * @param { AsyncCallback<int> } callback - Callback used to return the priority group. A smaller value indicates
+   *     a higher priority.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -644,14 +646,10 @@ declare namespace usageStatistics {
   function queryAppGroup(callback: AsyncCallback<int>): void;
 
   /**
-   * Queries the app group of the calling application.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * Queries the priority group of this application. This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @returns { Promise<int> } the promise returned by queryAppGroup.
-   *     Returns the app group of the calling application.
+   * @returns { Promise<int> } Promise used to return the priority group. A smaller value indicates a higher priority.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -672,13 +670,10 @@ declare namespace usageStatistics {
   function queryAppGroup(): Promise<int>;
 
   /**
-   * Queries the app group of the calling application.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * Queries the priority group of this application. This API returns the result synchronously.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @returns { int } Returns the app group of the calling application.
+   * @returns { int } Priority group. A smaller value indicates a higher priority.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -699,16 +694,13 @@ declare namespace usageStatistics {
   function queryAppGroupSync(): int;
 
   /**
-   * Queries the usage priority group by bundleName.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * Queries the priority group of the application specified by **bundleName**. This API uses an asynchronous callback
+   * to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { string } bundleName - name of the application.
-   * @param { AsyncCallback<int> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the usage priority group of the calling
-   *     application. Otherwise, **err** is an error object.
+   * @param { string } bundleName - Bundle name of the application.
+   * @param { AsyncCallback<int> } callback - Callback used to return the priority group. A smaller value indicates
+   *     a higher priority.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -731,14 +723,12 @@ declare namespace usageStatistics {
   function queryAppGroup(bundleName: string, callback: AsyncCallback<int>): void;
 
   /**
-   * Queries the usage priority group by bundleName.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * Queries the priority group of the application specified by **bundleName**. This API uses a promise to return
+   * the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { string } bundleName - name of the application.
-   * @returns { Promise<int> } Promise used to return the calling application.
+   * @param { string } bundleName - Bundle name of the application.
+   * @returns { Promise<int> } Promise used to return the priority group. A smaller value indicates a higher priority.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -761,14 +751,12 @@ declare namespace usageStatistics {
   function queryAppGroup(bundleName: string): Promise<int>;
 
   /**
-   * Queries the usage priority group by bundleName.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * Queries the priority group of the application specified by **bundleName**. This API returns the result
+   * synchronously.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { string } bundleName - name of the application.
-   * @returns { int } the usage priority group of the calling application.
+   * @param { string } bundleName - Bundle name of the application.
+   * @returns { int } Priority group. A smaller value indicates a higher priority.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -791,6 +779,7 @@ declare namespace usageStatistics {
   function queryAppGroupSync(bundleName: string): int;
 
   /**
+   * Provides the usage duration information of an application.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -800,18 +789,16 @@ declare namespace usageStatistics {
   type BundleStatsMap = Record<string, BundleStatsInfo>;
 
   /**
-   * Queries usage information about each bundle within a specified period.
-   * 
-   * This method queries usage information at the {@link #BY_OPTIMIZED} interval by default.
+   * Queries the application usage duration statistics based on the specified start time and end time, with the
+   * minimum granularity of a day. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<BundleStatsMap> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the {@link BundleStatsMap} objects containing
-   *     the usage information about each bundle. Otherwise, **err** is an error object.
+   * @param { AsyncCallback<BundleStatsMap> } callback - Callback used to return the application usage duration
+   *     statistics.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -833,17 +820,15 @@ declare namespace usageStatistics {
   function queryBundleStatsInfos(begin: long, end: long, callback: AsyncCallback<BundleStatsMap>): void;
 
   /**
-   * Queries usage information about each bundle within a specified period.
-   * 
-   * This method queries usage information at the {@link #BY_OPTIMIZED} interval by default.
+   * Queries the application usage duration statistics based on the specified start time and end time, with the
+   * minimum granularity of a day. This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<BundleStatsMap> } the promise returned by queryBundleStatsInfos.
-   *     the {@link BundleStatsMap} objects containing the usage information about each bundle.
+   * @returns { Promise<BundleStatsMap> } Promise used to return the application usage duration statistics.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -865,6 +850,7 @@ declare namespace usageStatistics {
   function queryBundleStatsInfos(begin: long, end: long): Promise<BundleStatsMap>;
 
   /**
+   * Provides the detailed usage information of an application (including application clones).
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -874,17 +860,15 @@ declare namespace usageStatistics {
   type AppStatsMap = Record<string, Array<BundleStatsInfo>>;
 
   /**
-   * Queries usage information about each application within a specified period.
-   * 
-   * This method queries usage information at the {@link #BY_OPTIMIZED} interval by default.
+   * Queries the usage duration of an application (including cloned applications) based on the specified start time
+   * and end time, with the minimum granularity of a day. This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<AppStatsMap> } the promise returned by queryAppStatsInfos.
-   *     the {@link AppStatsMap} objects containing the usage information about each application.
+   * @returns { Promise<AppStatsMap> } Promise used to return the application usage details in a specified period.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -906,12 +890,15 @@ declare namespace usageStatistics {
   function queryAppStatsInfos(begin: long, end: long): Promise<AppStatsMap>;
 
   /**
-   * Queries the last usage timestamp by bundleName and app index.
+   * Queries application usage details based on the specified bundle name and application index. The minimum
+   * granularity is day. This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { Record<string, Array<long>> } appInfo - bundle name and app index info for each application.
-   * @returns { Promise<AppStatsMap> } the promise returned by queryLastUseTime.
-   *     the {@link AppStatsMap} objects containing the usage information about each application.
+   * @param { Record<string, Array<long>> } appInfo - The parameter is in the map structure. The key is the bundle
+   *     name, and the value is the index of the queried application. Multiple indexes can be transferred through
+   *     the array.
+   * @returns { Promise<AppStatsMap> } Promise used to return the detailed information about the application with
+   *     the specified bundle name and index.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -933,7 +920,7 @@ declare namespace usageStatistics {
   function queryLastUseTime(appInfo: Record<string, Array<long>>): Promise<AppStatsMap>;
 
   /**
-   * Declares interval type.
+   * Enumerates the interval types for querying the application usage duration.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -942,7 +929,8 @@ declare namespace usageStatistics {
    */
   export enum IntervalType {
     /**
-     * Indicates the interval type that will determine the optimal interval based on the start and end time.
+     * The system queries the application usage duration statistics in the specified time frame at the interval the
+     * system deems appropriate.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -952,7 +940,7 @@ declare namespace usageStatistics {
     BY_OPTIMIZED = 0,
 
     /**
-     * Indicates the daily interval.
+     * The system queries the application usage duration statistics in the specified time frame on a daily basis.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -962,7 +950,7 @@ declare namespace usageStatistics {
     BY_DAILY = 1,
 
     /**
-     * Indicates the weekly interval.
+     * The system queries the application usage duration statistics in the specified time frame on a weekly basis.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -972,7 +960,7 @@ declare namespace usageStatistics {
     BY_WEEKLY = 2,
 
     /**
-     * Indicates the monthly interval.
+     * The system queries the application usage duration statistics in the specified time frame on a monthly basis.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -982,7 +970,7 @@ declare namespace usageStatistics {
     BY_MONTHLY = 3,
 
     /**
-     * Indicates the annually interval.
+     * The system queries the application usage duration statistics in the specified time frame on an annual basis.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -993,19 +981,17 @@ declare namespace usageStatistics {
   }
 
   /**
-   * Queries usage information about each bundle within a specified period at a specified interval.
+   * Queries the application usage duration statistics in the specified time frame at the specified interval (daily,
+   * weekly, monthly, or annually). This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { IntervalType } byInterval - Indicates the interval at which the usage statistics are queried.
-   *     The value can be {@link #BY_OPTIMIZED}, {@link #BY_DAILY},
-   *     {@link #BY_WEEKLY}, {@link #BY_MONTHLY}, or {@link #BY_ANNUALLY}.
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { IntervalType } byInterval - Type of information to be queried.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleStatsInfo>> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the list of {@link BundleStatsInfo} objects
-   *     containing the usage information about each bundle. Otherwise, **err** is an error object.
+   * @param { AsyncCallback<Array<BundleStatsInfo>> } callback - Callback used to return the application usage
+   *     duration statistics.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1032,17 +1018,16 @@ declare namespace usageStatistics {
   ): void;
 
   /**
-   * Queries usage information about each bundle within a specified period at a specified interval.
+   * Queries the application usage duration statistics in the specified time frame at the specified interval (daily,
+   * weekly, monthly, or annually). This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { IntervalType } byInterval - Indicates the interval at which the usage statistics are queried.
-   *     The value can be {@link #BY_OPTIMIZED}, {@link #BY_DAILY},
-   *     {@link #BY_WEEKLY}, {@link #BY_MONTHLY}, or {@link #BY_ANNUALLY}.
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { IntervalType } byInterval - Type of information to be queried.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<Array<BundleStatsInfo>> } Promise used to return the usage information about each bundle.
+   * @returns { Promise<Array<BundleStatsInfo>> } Promise used to return the application usage duration statistics.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1068,16 +1053,15 @@ declare namespace usageStatistics {
   ): Promise<Array<BundleStatsInfo>>;
 
   /**
-   * Queries state data of all bundles within a specified period identified by the start and end time.
+   * Queries events of all applications based on the specified start time and end time. This API uses an asynchronous
+   * callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleEvents>> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the list of {@link BundleEvents} objects
-   *     containing the state data of all bundles. Otherwise, **err** is an error object.
+   * @param { AsyncCallback<Array<BundleEvents>> } callback - Callback used to return the events.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1099,15 +1083,15 @@ declare namespace usageStatistics {
   function queryBundleEvents(begin: long, end: long, callback: AsyncCallback<Array<BundleEvents>>): void;
 
   /**
-   * Queries state data of all bundles within a specified period identified by the start and end time.
+   * Queries events of all applications based on the specified start time and end time. This API uses a promise to
+   * return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<Array<BundleEvents>> } the promise returned by queryBundleEvents.
-   *     the list of {@link BundleEvents} objects containing the state data of all bundles.
+   * @returns { Promise<Array<BundleEvents>> } Promise used to return the events obtained.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1129,16 +1113,16 @@ declare namespace usageStatistics {
   function queryBundleEvents(begin: long, end: long): Promise<Array<BundleEvents>>;
 
   /**
-   * Queries state data of all bundles within a specified period identified by the start and end time.
+   * Queries events of all applications in a specified period based on the specified start time, end time, and
+   * maximum number of events to be returned. If the number of events is greater than the value of **maxNum**, the
+   * events are sorted in descending order of occurrence time and the first **maxNum** events are returned. Otherwise,
+   * all events are returned. This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { int } maxNum - Indicates max record number in result, max value is 1000, default value is 1000.
-   * @returns { Promise<Array<BundleEvents>> } the promise returned by queryBundleEvents.
-   *     the list of {@link BundleEvents} objects containing the state data of all bundles.
+   * @param { long } begin - Start time.<br>Unit: ms
+   * @param { long } end - End time.<br>Unit: ms
+   * @param { int } maxNum - Number of returned events.<br>The value ranges from 1 to 1000.
+   * @returns { Promise<Array<BundleEvents>> } Promise used to return the events obtained.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1160,15 +1144,14 @@ declare namespace usageStatistics {
   function queryBundleEvents(begin: long, end: long, maxNum: int): Promise<Array<BundleEvents>>;
 
   /**
-   * Queries state data of the current bundle within a specified period.
+   * Queries events of this application based on the specified start time and end time. This API uses an asynchronous
+   * callback to return the result.
    *
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleEvents>> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the {@link BundleEvents} object Array containing
-   *     the state data of the current bundle. Otherwise, **err** is an error object.
+   * @param { AsyncCallback<Array<BundleEvents>> } callback - Callback used to return the events.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1188,14 +1171,14 @@ declare namespace usageStatistics {
   function queryCurrentBundleEvents(begin: long, end: long, callback: AsyncCallback<Array<BundleEvents>>): void;
 
   /**
-   * Queries state data of the current bundle within a specified period.
+   * Queries events of this app based on the specified start time and end time. This API uses a promise to return
+   * the result.
    *
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<Array<BundleEvents>> } the promise returned by queryCurrentBundleEvents.
-   *     the {@link BundleEvents} object Array containing the state data of the current bundle.
+   * @returns { Promise<Array<BundleEvents>> } Promise used to return the events obtained.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1215,15 +1198,15 @@ declare namespace usageStatistics {
   function queryCurrentBundleEvents(begin: long, end: long): Promise<Array<BundleEvents>>;
 
   /**
-   * Queries state data of the current bundle within a specified period.
+   * Queries events of all applications in a specified period based on the specified start time, end time, and
+   * maximum number of events to be returned. If the number of events is greater than the value of **maxNum**, the
+   * events are sorted in descending order of occurrence time and the first **maxNum** events are returned. Otherwise,
+   * all events are returned. This API uses a promise to return the result.
    *
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { int } maxNum - Indicates max record number in result, max value is 1000, default value is 1000.
-   * @returns { Promise<Array<BundleEvents>> } the promise returned by queryCurrentBundleEvents.
-   *     the {@link BundleEvents} object Array containing the state data of the current bundle.
+   * @param { long } begin - Start time.<br>Unit: ms
+   * @param { long } end - End time.<br>Unit: ms
+   * @param { int } maxNum - Number of returned events.<br>Value range: 1–1000
+   * @returns { Promise<Array<BundleEvents>> } Promise used to return the events obtained.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 10000001 - Memory operation failed.
    * @throws { BusinessError } 10000002 - Failed to write data into parcel. Possible reasons: 1. Invalid parameters;
@@ -1242,13 +1225,14 @@ declare namespace usageStatistics {
   function queryCurrentBundleEvents(begin: long, end: long, maxNum: int): Promise<Array<BundleEvents>>;
 
   /**
-   * Queries recently module usage records with maxNum.
+   * Queries a given number of usage records of different HAP files for each app in the FA model based on **maxNum**.
+   * If the HAP file contains FA widgets, the usage records also contain the widget information. This API uses an
+   * asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { int } maxNum - Indicates max record number in result, max value is 1000, default value is 1000.
-   * @param { AsyncCallback<Array<HapModuleInfo>> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the {@link HapModuleInfo} object Array containing
-   *     the usage data of the modules. Otherwise, **err** is an error object.
+   * @param { int } maxNum - Number of usage records, in the range [1, 1000].
+   * @param { AsyncCallback<Array<HapModuleInfo>> } callback - Callback used to return the usage records of different
+   *     HAP packages of each app in the FA model, with no more than **maxNum** records.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1270,12 +1254,14 @@ declare namespace usageStatistics {
   function queryModuleUsageRecords(maxNum: int, callback: AsyncCallback<Array<HapModuleInfo>>): void;
 
   /**
-   * Queries recently module usage records with maxNum.
+   * Queries a given number of usage records of different HAP files for each app in the FA model based on **maxNum**.
+   * If the HAP file contains FA widgets, the usage records also contain the widget information. This API uses a
+   * promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { int } maxNum - Indicates max record number in result, max value is 1000, default value is 1000.
-   * @returns { Promise<Array<HapModuleInfo>> } the promise returned by queryModuleUsageRecords.
-   *     the {@link HapModuleInfo} object Array containing the usage data of the modules.
+   * @param { int } maxNum - Number of usage records, in the range [1, 1000].
+   * @returns { Promise<Array<HapModuleInfo>> } Promise object used to return the usage records of different HAP
+   *     packages of each app in the FA model, with no more than **maxNum** records.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1297,12 +1283,13 @@ declare namespace usageStatistics {
   function queryModuleUsageRecords(maxNum: int): Promise<Array<HapModuleInfo>>;
 
   /**
-   * Queries recently module usage records.
+   * Queries the usage records of different HAP files for each app in the FA model (no more than 1000 records). If the
+   * HAP file contains FA widgets, the usage records also contain the widget information. This API uses an
+   * asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { AsyncCallback<Array<HapModuleInfo>> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the {@link HapModuleInfo} object Array containing
-   *     the usage data of the modules. Otherwise, **err** is an error object.
+   * @param { AsyncCallback<Array<HapModuleInfo>> } callback - Callback used to return the usage records of different
+   *     HAP packages of each app in the FA model (no more than 1000 records).
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1324,11 +1311,15 @@ declare namespace usageStatistics {
   function queryModuleUsageRecords(callback: AsyncCallback<Array<HapModuleInfo>>): void;
 
   /**
-   * Queries recently module usage records.
+   * Queries the usage records of different HAP files for each app in the FA model (no more than 1000 records). If the
+   * HAP file contains FA widgets, the usage records also contain the widget information. This API uses a promise to
+   * return the result.
+   *
+   * This API uses a promise to return a maximum of 1000 FA usage records sorted by time (most recent first).
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @returns { Promise<Array<HapModuleInfo>> } the promise returned by queryModuleUsageRecords.
-   *     the {@link HapModuleInfo} object Array containing the usage data of the modules.
+   * @returns { Promise<Array<HapModuleInfo>> } Promise object. Returns the usage records of different HAP packages of
+   *     each application in the FA model (no more than 1000 records).
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1350,7 +1341,7 @@ declare namespace usageStatistics {
   function queryModuleUsageRecords(): Promise<Array<HapModuleInfo>>;
 
   /**
-   * Declares group type.
+   * Enumerates the application group types.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
    * @systemapi Hide this for inner system use.
@@ -1359,7 +1350,7 @@ declare namespace usageStatistics {
    */
   export enum GroupType {
     /**
-     * Indicates the alive group.
+     * Group of active applications.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -1369,7 +1360,7 @@ declare namespace usageStatistics {
     ALIVE_GROUP = 10,
 
     /**
-     * Indicates the daily group.
+     * Group of frequently used applications that are not in the active state.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -1379,7 +1370,7 @@ declare namespace usageStatistics {
     DAILY_GROUP = 20,
 
     /**
-     * Indicates the fixed group.
+     * Group of applications that are used periodically but not every day.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -1389,7 +1380,7 @@ declare namespace usageStatistics {
     FIXED_GROUP = 30,
 
     /**
-     * Indicates the rare group.
+     * Group of rarely used applications.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -1399,7 +1390,7 @@ declare namespace usageStatistics {
     RARE_GROUP = 40,
 
     /**
-     * Indicates the limit group.
+     * Group of restricted applications.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -1409,7 +1400,7 @@ declare namespace usageStatistics {
     LIMITED_GROUP = 50,
 
     /**
-     * Indicates the never group.
+     * Group of applications that have been installed but never run.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
      * @systemapi Hide this for inner system use.
@@ -1420,13 +1411,13 @@ declare namespace usageStatistics {
   }
 
   /**
-   * Set app group by bundleName.
+   * Sets a new group for the app specified by **bundleName**. This API uses an asynchronous callback to return the
+   * result. It can be called only by the current app.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { string } bundleName - name of the application.
-   * @param { GroupType } newGroup - the group of the application whose name is bundleName.
+   * @param { string } bundleName - Bundle name of the application.
+   * @param { GroupType } newGroup - Type of the new group.
    * @param { AsyncCallback<void> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1448,12 +1439,13 @@ declare namespace usageStatistics {
   function setAppGroup(bundleName: string, newGroup: GroupType, callback: AsyncCallback<void>): void;
 
   /**
-   * Set app group by bundleName.
+   * Sets a new group for the application specified by **bundleName**. This API uses a promise to return the result.
+   * It can be called only by the current application.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { string } bundleName - name of the application.
-   * @param { GroupType } newGroup - the group of the application whose name is bundleName.
-   * @returns { Promise<void> } the promise returned by setAppGroup.
+   * @param { string } bundleName - Bundle name of the application.
+   * @param { GroupType } newGroup - Type of the new group.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1475,13 +1467,13 @@ declare namespace usageStatistics {
   function setAppGroup(bundleName: string, newGroup: GroupType): Promise<void>;
 
   /**
-   * Register appGroup change callback to service.
+   * Registers a callback for application group changes. When an application group of the user changes, an
+   * {@link AppGroupCallbackInfo} instance is returned to all applications that have registered the callback. This
+   * API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { Callback<AppGroupCallbackInfo> } groupCallback -
-   *     callback of AppGroupCallbackInfo when the group of app changed.
+   * @param { Callback<AppGroupCallbackInfo> } groupCallback - Application group change information.
    * @param { AsyncCallback<void> } callback - Callback used to return the result.
-   *     If the registration is successful, **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1502,12 +1494,13 @@ declare namespace usageStatistics {
   function registerAppGroupCallBack(groupCallback: Callback<AppGroupCallbackInfo>, callback: AsyncCallback<void>): void;
 
   /**
-   * Register appGroup change callback to service.
+   * Registers a callback for application group changes. When an application group of the user changes, an
+   * {@link AppGroupCallbackInfo} instance is returned to all applications that have registered the callback. This
+   * API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { Callback<AppGroupCallbackInfo> } groupCallback -
-   *     callback of AppGroupCallbackInfo when the group of app changed.
-   * @returns { Promise<void> } the promise returned by registerAppGroupCallBack.
+   * @param { Callback<AppGroupCallbackInfo> } groupCallback - Application group change information.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1528,11 +1521,10 @@ declare namespace usageStatistics {
   function registerAppGroupCallBack(groupCallback: Callback<AppGroupCallbackInfo>): Promise<void>;
 
   /**
-   * Unregister appGroup change callback from service.
+   * Unregisters the callback for app group changes. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { AsyncCallback<void> } callback - Callback used to return the result.
-   *     If the cancellation of registration is successful, **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1553,10 +1545,10 @@ declare namespace usageStatistics {
   function unregisterAppGroupCallBack(callback: AsyncCallback<void>): void;
 
   /**
-   * Unregister appGroup change callback from service.
+   * Unregisters the callback for application group changes. This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @returns { Promise<void> } the promise returned by unregisterAppGroupCallBack.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1577,16 +1569,16 @@ declare namespace usageStatistics {
   function unregisterAppGroupCallBack(): Promise<void>;
 
   /**
-   * Queries device event states data within a specified period identified by the start and end time.
+   * Queries statistics about system events (hibernation, wakeup, unlocking, and locking) that occur between the
+   * specified start time and end time. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<Array<DeviceEventStats>> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the {@link DeviceEventStats} object Array
-   *     containing the event states data. Otherwise, **err** is an error object.
+   * @param { AsyncCallback<Array<DeviceEventStats>> } callback - Callback used to return the statistics about system
+   *     events.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1608,15 +1600,15 @@ declare namespace usageStatistics {
   function queryDeviceEventStats(begin: long, end: long, callback: AsyncCallback<Array<DeviceEventStats>>): void;
 
   /**
-   * Queries device event states data within a specified period identified by the start and end time.
+   * Queries statistics about system events (hibernation, wakeup, unlocking, and locking) that occur between the
+   * specified start time and end time. This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<Array<DeviceEventStats>> } the promise returned by queryDeviceEventStats.
-   *     the {@link DeviceEventStats} object Array containing the event states data.
+   * @returns { Promise<Array<DeviceEventStats>> } Promise used to return the statistics about system events.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1638,16 +1630,16 @@ declare namespace usageStatistics {
   function queryDeviceEventStats(begin: long, end: long): Promise<Array<DeviceEventStats>>;
 
   /**
-   * Queries app notification number within a specified period identified by the start and end time.
+   * Queries the number of notifications from all applications based on the specified start time and end time. This
+   * API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<Array<DeviceEventStats>> } callback - Callback used to return the result.
-   *     If the query is successful, **err** is **undefined**, and data is the {@link DeviceEventStats} object Array
-   *     containing the event states data. Otherwise, **err** is an error object.
+   * @param { AsyncCallback<Array<DeviceEventStats>> } callback - Callback used to return the number of
+   *     notifications.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1673,15 +1665,15 @@ declare namespace usageStatistics {
   ): void;
 
   /**
-   * Queries app notification number within a specified period identified by the start and end time.
+   * Queries the number of notifications from all applications based on the specified start time and end time. This
+   * API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { long } begin - Indicates the start time of the query period, in milliseconds.
+   * @param { long } begin - Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { long } end - Indicates the end time of the query period, in milliseconds.
+   * @param { long } end - End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<Array<DeviceEventStats>> } the promise returned by queryNotificationEventStats.
-   *     the {@link DeviceEventStats} object Array containing the event states data.
+   * @returns { Promise<Array<DeviceEventStats>> } Promise used to return the number of notifications.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

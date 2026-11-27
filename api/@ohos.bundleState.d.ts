@@ -29,6 +29,7 @@ import { AsyncCallback, Callback } from './@ohos.base';
  */
 declare namespace bundleState {
   /**
+   * Provides the usage duration information of an application.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
@@ -36,7 +37,7 @@ declare namespace bundleState {
    */
   interface BundleStateInfo {
     /**
-     * The identifier of BundleStateInfo.
+     * User ID.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -44,7 +45,7 @@ declare namespace bundleState {
      */
     id: number;
     /**
-     * The total duration, in milliseconds.
+     * Total time that the application runs in the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -53,7 +54,7 @@ declare namespace bundleState {
      */
     abilityInFgTotalTime?: number;
     /**
-     * The last time when the application was accessed, in milliseconds.
+     * Last time when the application was used, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -62,7 +63,7 @@ declare namespace bundleState {
      */
     abilityPrevAccessTime?: number;
     /**
-     * The last time when the application was visible in the foreground, in milliseconds.
+     * Last time when the application was visible in the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -71,7 +72,7 @@ declare namespace bundleState {
      */
     abilityPrevSeenTime?: number;
     /**
-     * The total duration when the application was visible in the foreground, in milliseconds.
+     * Total time that the application is visible in the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -80,7 +81,7 @@ declare namespace bundleState {
      */
     abilitySeenTotalTime?: number;
     /**
-     * The bundle name of the application.
+     * Bundle name of the application.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -88,7 +89,7 @@ declare namespace bundleState {
      */
     bundleName?: string;
     /**
-     * The total duration when the foreground application was accessed, in milliseconds.
+     * Total time that the application accesses the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -97,7 +98,7 @@ declare namespace bundleState {
      */
     fgAbilityAccessTotalTime?: number;
     /**
-     * The last time when the foreground application was accessed, in milliseconds.
+     * Last time when the application accessed the foreground, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -106,8 +107,7 @@ declare namespace bundleState {
      */
     fgAbilityPrevAccessTime?: number;
     /**
-     * The time of the first bundle usage record in this {@code BundleActiveInfo} object,
-     * in milliseconds.
+     * Time logged in the first application usage record in the **BundleActiveInfo** object, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -116,8 +116,7 @@ declare namespace bundleState {
      */
     infosBeginTime?: number;
     /**
-     * The time of the last bundle usage record in this {@code BundleActiveInfo} object,
-     * in milliseconds.
+     * Time logged in the last application usage record in the **BundleActiveInfo** object, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -127,11 +126,9 @@ declare namespace bundleState {
     infosEndTime?: number;
 
     /**
-     * Merges a specified {@link BundleActiveInfo} object with this {@link BundleActiveInfo} object.
-     * The bundle name of both objects must be the same.
+     * Merges the device usage statistics of applications with the same bundle name.
      *
-     * @param { BundleStateInfo } toMerge Indicates the {@link BundleActiveInfo} object to merge.
-     *     If the bundle names of the two {@link BundleActiveInfo} objects are different.
+     * @param { BundleStateInfo } toMerge Device usage statistics to merge.
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -140,6 +137,7 @@ declare namespace bundleState {
   }
 
   /**
+   * Provides information about an application event.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
@@ -147,7 +145,7 @@ declare namespace bundleState {
    */
   interface BundleActiveState {
     /**
-     * The usage priority group of the application.
+     * Group of the application by usage priority.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -155,7 +153,7 @@ declare namespace bundleState {
      */
     appUsagePriorityGroup?: number;
     /**
-     * The bundle name.
+     * Bundle name of the application.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -163,7 +161,7 @@ declare namespace bundleState {
      */
     bundleName?: string;
     /**
-     * The shortcut ID.
+     * Shortcut ID.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -171,7 +169,7 @@ declare namespace bundleState {
      */
     indexOfLink?: string;
     /**
-     * The class name.
+     * Class name.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -179,7 +177,7 @@ declare namespace bundleState {
      */
     nameOfClass?: string;
     /**
-     * The time when this state occurred, in milliseconds.
+     * Timestamp when the application event occurs, in milliseconds.
      * <br> Unit:ms
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
@@ -188,7 +186,7 @@ declare namespace bundleState {
      */
     stateOccurredTime?: number;
     /**
-     * The state type.
+     * Application event type.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -227,13 +225,9 @@ declare namespace bundleState {
   function isIdleState(bundleName: string): Promise<boolean>;
 
   /**
-   * Queries the usage priority group of the calling application.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * Queries the priority group of this application. This API uses an asynchronous callback to return the result.
    *
-   * @param { AsyncCallback<number> } callback - the callback of queryAppUsagePriorityGroup.
-   *     Returns the app group of the calling application.
+   * @param { AsyncCallback<number> } callback - Callback used to return the queried application group.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
    * @since 7 dynamiconly
    * @deprecated since 9
@@ -241,13 +235,9 @@ declare namespace bundleState {
   function queryAppUsagePriorityGroup(callback: AsyncCallback<number>): void;
 
   /**
-   * Queries the usage priority group of the calling application.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * Queries the priority group of this application. This API uses a promise to return the result.
    *
-   * @returns { Promise<number> } the promise returned by queryAppUsagePriorityGroup.
-   *     Returns the app group of the calling application.
+   * @returns { Promise<number> } Promise used to return the priority group.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
    * @since 7 dynamiconly
    * @deprecated since 9
@@ -255,6 +245,7 @@ declare namespace bundleState {
   function queryAppUsagePriorityGroup(): Promise<number>;
 
   /**
+   * Provides the usage duration information of an application.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
@@ -262,7 +253,7 @@ declare namespace bundleState {
    */
   interface BundleActiveInfoResponse {
     /**
-     * the struct of BundleActiveInfoResponse.
+     * Usage duration information by application.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -272,17 +263,15 @@ declare namespace bundleState {
   }
 
   /**
-   * Queries usage information about each bundle within a specified period.
-   * 
-   * This method queries usage information at the {@link #BY_OPTIMIZED} interval by default.
+   * Queries the application usage duration statistics based on the specified start time and end time.
+   * This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
+   * @param { number } begin Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
+   * @param { number } end End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<BundleActiveInfoResponse> } callback - the callback of queryBundleStateInfos.
-   *     the {@link BundleActiveInfoResponse} objects containing the usage information about each bundle.
+   * @param { AsyncCallback<BundleActiveInfoResponse> } callback - Callback used to return the application usage duration statistics.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -291,17 +280,15 @@ declare namespace bundleState {
   function queryBundleStateInfos(begin: number, end: number, callback: AsyncCallback<BundleActiveInfoResponse>): void;
 
   /**
-   * Queries usage information about each bundle within a specified period.
-   * 
-   * This method queries usage information at the {@link #BY_OPTIMIZED} interval by default.
+   * Queries the application usage duration statistics based on the specified start time and end time.
+   * This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
+   * @param { number } begin Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
+   * @param { number } end End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<BundleActiveInfoResponse> } the promise returned by queryBundleStatsInfos.
-   *     the {@link BundleActiveInfoResponse} objects containing the usage information about each bundle.
+   * @returns { Promise<BundleActiveInfoResponse> } Promise used to return the result. return the application usage duration statistics.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -310,7 +297,7 @@ declare namespace bundleState {
   function queryBundleStateInfos(begin: number, end: number): Promise<BundleActiveInfoResponse>;
 
   /**
-   * Declares interval type.
+   * Enumerates the interval types for querying the application usage duration.
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
@@ -318,7 +305,8 @@ declare namespace bundleState {
    */
   export enum IntervalType {
     /**
-     * Indicates the interval type that will determine the optimal interval based on the start and end time.
+     * The system obtains the application usage duration statistics in the specified time frame at
+     * the interval the system deems appropriate.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -327,7 +315,8 @@ declare namespace bundleState {
     BY_OPTIMIZED = 0,
 
     /**
-     * Indicates the daily interval.
+     * The system queries the application usage duration statistics in the specified time frame on
+     * a daily basis.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -336,7 +325,8 @@ declare namespace bundleState {
     BY_DAILY = 1,
 
     /**
-     * Indicates the weekly interval.
+     * The system queries the application usage duration statistics in the specified time frame on
+     * a weekly basis.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -345,7 +335,8 @@ declare namespace bundleState {
     BY_WEEKLY = 2,
 
     /**
-     * Indicates the monthly interval.
+     * The system queries the application usage duration statistics in the specified time frame on
+     * a monthly basis.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -354,7 +345,8 @@ declare namespace bundleState {
     BY_MONTHLY = 3,
 
     /**
-     * Indicates the annually interval.
+     * The system queries the application usage duration statistics in the specified time frame on
+     * an annual basis.
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -364,17 +356,17 @@ declare namespace bundleState {
   }
 
   /**
-   * Queries usage information about each bundle within a specified period at a specified interval.
+   * Queries the application usage duration statistics in the specified time frame at the specified
+   * interval (daily, weekly, monthly, or annually). This API uses an asynchronous callback to return
+   * the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { IntervalType } byInterval Indicates the interval at which the usage statistics are queried.
-   *     The value can be {@link #BY_OPTIMIZED}, {@link #BY_DAILY},
-   *     {@link #BY_WEEKLY}, {@link #BY_MONTHLY}, or {@link #BY_ANNUALLY}.
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
+   * @param { IntervalType } byInterval Type of information to be queried.
+   * @param { number } begin Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
+   * @param { number } end End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleStateInfo>> } callback - the callback of usage information about each bundle.
+   * @param { AsyncCallback<Array<BundleStateInfo>> } callback - Callback used to return the application usage duration statistics.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -388,17 +380,16 @@ declare namespace bundleState {
   ): void;
 
   /**
-   * Queries usage information about each bundle within a specified period at a specified interval.
+   * Queries the application usage duration statistics in the specified time frame at the specified
+   * interval (daily, weekly, monthly, or annually). This API uses a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { IntervalType } byInterval Indicates the interval at which the usage statistics are queried.
-   *     The value can be {@link #BY_OPTIMIZED}, {@link #BY_DAILY},
-   *     {@link #BY_WEEKLY}, {@link #BY_MONTHLY}, or {@link #BY_ANNUALLY}.
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
+   * @param { IntervalType } byInterval Type of information to be queried.
+   * @param { number } begin Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
+   * @param { number } end End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<Array<BundleStateInfo>> } the usage information about each bundle.
+   * @returns { Promise<Array<BundleStateInfo>> } Promise used to return the result. return the application usage duration statistics.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -411,14 +402,15 @@ declare namespace bundleState {
   ): Promise<Array<BundleStateInfo>>;
 
   /**
-   * Queries state data of all bundles within a specified period identified by the start and end time.
+   * Queries events of all applications based on the specified start time and end time. This API uses
+   * an asynchronous callback to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
+   * @param { number } begin Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
+   * @param { number } end End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleActiveState>> } callback - the state data of all bundles.
+   * @param { AsyncCallback<Array<BundleActiveState>> } callback - Callback used to return the events obtained.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -427,14 +419,15 @@ declare namespace bundleState {
   function queryBundleActiveStates(begin: number, end: number, callback: AsyncCallback<Array<BundleActiveState>>): void;
 
   /**
-   * Queries state data of all bundles within a specified period identified by the start and end time.
+   * Queries events of all applications based on the specified start time and end time. This API uses
+   * a promise to return the result.
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
+   * @param { number } begin Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
+   * @param { number } end End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<Array<BundleActiveState>> } the state data of all bundles.
+   * @returns { Promise<Array<BundleActiveState>> } Promise used to return the result. return the events obtained.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -443,13 +436,14 @@ declare namespace bundleState {
   function queryBundleActiveStates(begin: number, end: number): Promise<Array<BundleActiveState>>;
 
   /**
-   * Queries state data of the current bundle within a specified period.
+   * Queries events of this application based on the specified start time and end time. This API uses
+   * an asynchronous callback to return the result.
    *
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
+   * @param { number } begin Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
+   * @param { number } end End time, in milliseconds.
    *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleActiveState>> } callback - the state data of the current bundle.
+   * @param { AsyncCallback<Array<BundleActiveState>> } callback - Callback used to return the events.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
    * @deprecated since 9
@@ -461,13 +455,14 @@ declare namespace bundleState {
   ): void;
 
   /**
-   * Queries state data of the current bundle within a specified period.
+   * Queries events of this application based on the specified start time and end time. This API uses
+   * a promise to return the result.
    *
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
+   * @param { number } begin Start time, in milliseconds.
    *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
+   * @param { number } end End time, in milliseconds.
    *     <br> Unit:ms
-   * @returns { Promise<Array<BundleActiveState>> } the state data of the current bundle.
+   * @returns { Promise<Array<BundleActiveState>> } Promise used to return the events.
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
    * @deprecated since 9

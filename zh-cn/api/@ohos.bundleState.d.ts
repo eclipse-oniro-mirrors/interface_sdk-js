@@ -29,6 +29,7 @@ import { AsyncCallback, Callback } from './@ohos.base';
  */
 declare namespace bundleState {
   /**
+   * 提供应用使用时长的具体信息。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
@@ -36,7 +37,7 @@ declare namespace bundleState {
    */
   interface BundleStateInfo {
     /**
-     * The identifier of BundleStateInfo.
+     * 用户id。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -44,8 +45,7 @@ declare namespace bundleState {
      */
     id: number;
     /**
-     * The total duration, in milliseconds.
-     * <br> Unit:ms
+     * 应用在前台使用的总时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -53,8 +53,7 @@ declare namespace bundleState {
      */
     abilityInFgTotalTime?: number;
     /**
-     * The last time when the application was accessed, in milliseconds.
-     * <br> Unit:ms
+     * 应用最后一次使用的时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -62,8 +61,7 @@ declare namespace bundleState {
      */
     abilityPrevAccessTime?: number;
     /**
-     * The last time when the application was visible in the foreground, in milliseconds.
-     * <br> Unit:ms
+     * 应用最后一次在前台可见的时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -71,8 +69,7 @@ declare namespace bundleState {
      */
     abilityPrevSeenTime?: number;
     /**
-     * The total duration when the application was visible in the foreground, in milliseconds.
-     * <br> Unit:ms
+     * 应用在前台可见的总时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -80,7 +77,7 @@ declare namespace bundleState {
      */
     abilitySeenTotalTime?: number;
     /**
-     * The bundle name of the application.
+     * 应用包名。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -88,8 +85,7 @@ declare namespace bundleState {
      */
     bundleName?: string;
     /**
-     * The total duration when the foreground application was accessed, in milliseconds.
-     * <br> Unit:ms
+     * 应用访问前台的总时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -97,8 +93,7 @@ declare namespace bundleState {
      */
     fgAbilityAccessTotalTime?: number;
     /**
-     * The last time when the foreground application was accessed, in milliseconds.
-     * <br> Unit:ms
+     * 应用最后一次访问前台的时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -106,9 +101,7 @@ declare namespace bundleState {
      */
     fgAbilityPrevAccessTime?: number;
     /**
-     * The time of the first bundle usage record in this {@code BundleActiveInfo} object,
-     * in milliseconds.
-     * <br> Unit:ms
+     * BundleActiveInfo对象中第一条应用使用统计的记录时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -116,9 +109,7 @@ declare namespace bundleState {
      */
     infosBeginTime?: number;
     /**
-     * The time of the last bundle usage record in this {@code BundleActiveInfo} object,
-     * in milliseconds.
-     * <br> Unit:ms
+     * BundleActiveInfo对象中最后一条应用使用统计的记录时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -127,11 +118,9 @@ declare namespace bundleState {
     infosEndTime?: number;
 
     /**
-     * Merges a specified {@link BundleActiveInfo} object with this {@link BundleActiveInfo} object.
-     * The bundle name of both objects must be the same.
+     * 合并相同包名的应用使用信息。
      *
-     * @param { BundleStateInfo } toMerge Indicates the {@link BundleActiveInfo} object to merge.
-     *     If the bundle names of the two {@link BundleActiveInfo} objects are different.
+     * @param { BundleStateInfo } toMerge 相同包名的应用使用统计信息。
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -140,6 +129,7 @@ declare namespace bundleState {
   }
 
   /**
+   * 提供应用事件的具体信息。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
@@ -147,7 +137,7 @@ declare namespace bundleState {
    */
   interface BundleActiveState {
     /**
-     * The usage priority group of the application.
+     * 应用程序的使用优先级组。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -155,7 +145,7 @@ declare namespace bundleState {
      */
     appUsagePriorityGroup?: number;
     /**
-     * The bundle name.
+     * 应用包名。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -163,7 +153,7 @@ declare namespace bundleState {
      */
     bundleName?: string;
     /**
-     * The shortcut ID.
+     * 快捷方式id。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -171,7 +161,7 @@ declare namespace bundleState {
      */
     indexOfLink?: string;
     /**
-     * The class name.
+     * 类名。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -179,8 +169,7 @@ declare namespace bundleState {
      */
     nameOfClass?: string;
     /**
-     * The time when this state occurred, in milliseconds.
-     * <br> Unit:ms
+     * 应用事件发生的时间戳，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -188,7 +177,7 @@ declare namespace bundleState {
      */
     stateOccurredTime?: number;
     /**
-     * The state type.
+     * 应用事件类型。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -222,13 +211,9 @@ declare namespace bundleState {
   function isIdleState(bundleName: string): Promise<boolean>;
 
   /**
-   * Queries the usage priority group of the calling application.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * 查询当前应用的优先级分组。使用callback异步回调。
    *
-   * @param { AsyncCallback<number> } callback - the callback of queryAppUsagePriorityGroup.
-   *     Returns the app group of the calling application.
+   * @param { AsyncCallback<number> } callback - Callback回调方法。返回查询的应用分组。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
    * @since 7 dynamiconly
    * @deprecated since 9
@@ -236,13 +221,9 @@ declare namespace bundleState {
   function queryAppUsagePriorityGroup(callback: AsyncCallback<number>): void;
 
   /**
-   * Queries the usage priority group of the calling application.
-   * 
-   * The priority defined in a priority group restricts the resource usage of an application,
-   * for example, restricting the running of background tasks.
+   * 查询当前应用的优先级分组。使用Promise异步回调。
    *
-   * @returns { Promise<number> } the promise returned by queryAppUsagePriorityGroup.
-   *     Returns the app group of the calling application.
+   * @returns { Promise<number> } Promise回调方法。返回查询的应用分组结果。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.AppGroup
    * @since 7 dynamiconly
    * @deprecated since 9
@@ -250,6 +231,7 @@ declare namespace bundleState {
   function queryAppUsagePriorityGroup(): Promise<number>;
 
   /**
+   * 提供应用使用时长的具体信息。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
@@ -257,7 +239,7 @@ declare namespace bundleState {
    */
   interface BundleActiveInfoResponse {
     /**
-     * the struct of BundleActiveInfoResponse.
+     * 不同应用的使用时长统计信息。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -267,17 +249,12 @@ declare namespace bundleState {
   }
 
   /**
-   * Queries usage information about each bundle within a specified period.
-   * 
-   * This method queries usage information at the {@link #BY_OPTIMIZED} interval by default.
+   * 通过指定起始和结束时间查询应用使用时长统计信息，使用Callback形式返回。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { AsyncCallback<BundleActiveInfoResponse> } callback - the callback of queryBundleStateInfos.
-   *     the {@link BundleActiveInfoResponse} objects containing the usage information about each bundle.
+   * @param { number } begin 起始时间，单位：ms。
+   * @param { number } end 结束时间，单位：ms。
+   * @param { AsyncCallback<BundleActiveInfoResponse> } callback - 指定的callback回调方法。返回指定起始和结束时间内应用使用时长统计信息。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -286,17 +263,12 @@ declare namespace bundleState {
   function queryBundleStateInfos(begin: number, end: number, callback: AsyncCallback<BundleActiveInfoResponse>): void;
 
   /**
-   * Queries usage information about each bundle within a specified period.
-   * 
-   * This method queries usage information at the {@link #BY_OPTIMIZED} interval by default.
+   * 通过指定起始和结束时间查询应用使用时长统计信息，使用Promise形式返回。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @returns { Promise<BundleActiveInfoResponse> } the promise returned by queryBundleStatsInfos.
-   *     the {@link BundleActiveInfoResponse} objects containing the usage information about each bundle.
+   * @param { number } begin 起始时间，单位：ms。
+   * @param { number } end 结束时间，单位：ms。
+   * @returns { Promise<BundleActiveInfoResponse> } 指定的Promise回调方法。返回指定起始和结束时间内应用使用时长统计信息。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -305,7 +277,7 @@ declare namespace bundleState {
   function queryBundleStateInfos(begin: number, end: number): Promise<BundleActiveInfoResponse>;
 
   /**
-   * Declares interval type.
+   * 提供应用使用时长的查询类型。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
@@ -313,7 +285,7 @@ declare namespace bundleState {
    */
   export enum IntervalType {
     /**
-     * Indicates the interval type that will determine the optimal interval based on the start and end time.
+     * 表示系统自行判断最合适的查询类型（天、周、月、年）去查询指定时间段间隔的应用使用时长信息。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -322,7 +294,7 @@ declare namespace bundleState {
     BY_OPTIMIZED = 0,
 
     /**
-     * Indicates the daily interval.
+     * 表示系统按照天去查询指定时间段间隔的应用使用时长信息。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -331,7 +303,7 @@ declare namespace bundleState {
     BY_DAILY = 1,
 
     /**
-     * Indicates the weekly interval.
+     * 表示系统按照周去查询指定时间段间隔的应用使用时长信息。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -340,7 +312,7 @@ declare namespace bundleState {
     BY_WEEKLY = 2,
 
     /**
-     * Indicates the monthly interval.
+     * 表示系统按照月去查询指定时间段间隔的应用使用时长信息。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -349,7 +321,7 @@ declare namespace bundleState {
     BY_MONTHLY = 3,
 
     /**
-     * Indicates the annually interval.
+     * 表示系统按照年去查询指定时间段间隔的应用使用时长信息。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @since 7 dynamiconly
@@ -359,17 +331,13 @@ declare namespace bundleState {
   }
 
   /**
-   * Queries usage information about each bundle within a specified period at a specified interval.
+   * 通过指定时间段间隔（天、周、月、年）查询应用使用时长统计信息，使用Callback形式返回。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { IntervalType } byInterval Indicates the interval at which the usage statistics are queried.
-   *     The value can be {@link #BY_OPTIMIZED}, {@link #BY_DAILY},
-   *     {@link #BY_WEEKLY}, {@link #BY_MONTHLY}, or {@link #BY_ANNUALLY}.
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleStateInfo>> } callback - the callback of usage information about each bundle.
+   * @param { IntervalType } byInterval 查询类型。
+   * @param { number } begin 起始时间，单位：ms。
+   * @param { number } end 结束时间，单位：ms。
+   * @param { AsyncCallback<Array<BundleStateInfo>> } callback - 指定的callback回调方法。返回指定时间段间隔（天、周、月、年）查询应用使用时长统计信息。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -383,17 +351,13 @@ declare namespace bundleState {
   ): void;
 
   /**
-   * Queries usage information about each bundle within a specified period at a specified interval.
+   * 通过指定时间段间隔（天、周、月、年）查询应用使用时长统计信息，使用Promise形式返回。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { IntervalType } byInterval Indicates the interval at which the usage statistics are queried.
-   *     The value can be {@link #BY_OPTIMIZED}, {@link #BY_DAILY},
-   *     {@link #BY_WEEKLY}, {@link #BY_MONTHLY}, or {@link #BY_ANNUALLY}.
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @returns { Promise<Array<BundleStateInfo>> } the usage information about each bundle.
+   * @param { IntervalType } byInterval 查询类型。
+   * @param { number } begin 起始时间，单位：ms。
+   * @param { number } end 结束时间，单位：ms。
+   * @returns { Promise<Array<BundleStateInfo>> } 指定的Promise回调方法。返回指定时间段间隔（天、周、月、年）查询应用使用时长统计信息。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -406,14 +370,12 @@ declare namespace bundleState {
   ): Promise<Array<BundleStateInfo>>;
 
   /**
-   * Queries state data of all bundles within a specified period identified by the start and end time.
+   * 通过指定起始和结束时间查询所有应用的事件集合，使用Callback形式返回。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleActiveState>> } callback - the state data of all bundles.
+   * @param { number } begin 起始时间，单位：ms。
+   * @param { number } end 结束时间，单位：ms。
+   * @param { AsyncCallback<Array<BundleActiveState>> } callback - 指定的callback回调方法。返回指定起始和结束时间查询所有应用的事件集合。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -422,14 +384,12 @@ declare namespace bundleState {
   function queryBundleActiveStates(begin: number, end: number, callback: AsyncCallback<Array<BundleActiveState>>): void;
 
   /**
-   * Queries state data of all bundles within a specified period identified by the start and end time.
+   * 通过指定起始和结束时间查询所有应用的事件集合，使用Promise形式返回。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @returns { Promise<Array<BundleActiveState>> } the state data of all bundles.
+   * @param { number } begin 起始时间，单位：ms。
+   * @param { number } end 结束时间，单位：ms。
+   * @returns { Promise<Array<BundleActiveState>> } 指定的Promise回调方法。返回指定起始和结束时间查询所有应用的事件集合。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
    * @since 7 dynamiconly
@@ -438,13 +398,11 @@ declare namespace bundleState {
   function queryBundleActiveStates(begin: number, end: number): Promise<Array<BundleActiveState>>;
 
   /**
-   * Queries state data of the current bundle within a specified period.
+   * 通过指定起始和结束时间查询当前应用的事件集合，使用Callback异步回调。
    *
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { AsyncCallback<Array<BundleActiveState>> } callback - the state data of the current bundle.
+   * @param { number } begin 起始时间，单位：ms。
+   * @param { number } end 结束时间，单位：ms。
+   * @param { AsyncCallback<Array<BundleActiveState>> } callback - callback回调方法。返回当前应用在指定起始和结束时间内的事件集合。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
    * @deprecated since 9
@@ -456,13 +414,11 @@ declare namespace bundleState {
   ): void;
 
   /**
-   * Queries state data of the current bundle within a specified period.
+   * 通过指定起始和结束时间查询当前应用的事件集合，使用Promise异步回调。
    *
-   * @param { number } begin Indicates the start time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @param { number } end Indicates the end time of the query period, in milliseconds.
-   *     <br> Unit:ms
-   * @returns { Promise<Array<BundleActiveState>> } the state data of the current bundle.
+   * @param { number } begin 起始时间，单位：ms。
+   * @param { number } end 结束时间，单位：ms。
+   * @returns { Promise<Array<BundleActiveState>> } Promise回调方法。返回指定起始和结束时间查询当前应用的事件集合。
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @since 7 dynamiconly
    * @deprecated since 9
