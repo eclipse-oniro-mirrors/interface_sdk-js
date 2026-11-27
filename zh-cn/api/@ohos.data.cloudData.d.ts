@@ -252,7 +252,6 @@ declare namespace cloudData {
     /**
      * 表示错误码消息。
      * 仅当{@link code}为**E_ERROR**时才有值，否则为空字符串。
-     * 发生错误时，message提供详细的错误信息。
      * 默认值为""。
      *
      * @syscap SystemCapability.DistributedDataManager.CloudSync.Config
