@@ -466,7 +466,7 @@ declare namespace effectKit {
     direction: common2D.Point;
     /**
      * 光谱的流动进度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；
-     * 从0.0增大至1.0时，恰好移动一个周期。
+     * 从0.0增大至1.0时，恰好移动一个周期。光谱色带由接口内部实现中的预设调色板生成，无法通过本接口配置。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
