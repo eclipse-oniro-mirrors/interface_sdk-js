@@ -1117,7 +1117,7 @@ declare namespace distributedDeviceManager {
     stopDiscovering(): void;
 
     /**
-     * Binds a device. This API uses an asynchronous callback to return the result.
+     * Binds a device<!--RP3--><!--RP3End-->. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { string } deviceId - Device ID. The value is a string of 1 to 255 characters.
@@ -1153,7 +1153,7 @@ declare namespace distributedDeviceManager {
     bindTarget(deviceId: string, bindParam: { [key: string]: Object; }, callback: AsyncCallback<{deviceId: string;}>): void;
 
     /**
-     * Binds a device. This API uses an asynchronous callback to return the result.
+     * Binds a device<!--RP3--><!--RP3End-->. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { string } deviceId - Device ID. The value is a string of 1 to 255 characters.
@@ -1185,7 +1185,7 @@ declare namespace distributedDeviceManager {
     bindTarget(deviceId: string, bindParam: Record<string, int | string>, callback: AsyncCallback<BindTargetResult>): void;
 
     /**
-     * Unbinds a device.
+     * Unbinds a device<!--RP4--><!--RP4End-->.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { string } deviceId - Device ID. The value is a string of 1 to 255 characters.
