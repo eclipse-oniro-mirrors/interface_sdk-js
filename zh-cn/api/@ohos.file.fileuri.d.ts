@@ -196,9 +196,10 @@ declare namespace fileUri {
    * 通过应用沙箱内的文件路径生成URI。路径中的中文及非数字字母的特殊字符会进行百分号编码。
    *
    * @param { string } path - 应用沙箱内的文件路径。
-   * @param { string } extensionName - 应用的 extension ability 名称。
+   * @param { string } extensionName - 应用的extension ability名称。
    * @returns { string } 返回生成的URI。
    * @syscap SystemCapability.FileManagement.AppFileService
+   * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic&static
