@@ -308,9 +308,8 @@ declare namespace effectKit {
      * > **NOTE**
      * >
      * > The input image should be a cutout image containing only a single subject with a clear contour, where the
-     * > subject area is fully opaque and the background area is fully transparent.
-     * >
-     * > Input images that do not meet this standard may produce abnormal effects.
+     * > subject area is fully opaque and the background area is fully transparent. Input images that do
+     * > not meet this standard may produce abnormal effects.
      * >
      * > The pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102;
      * > pixel formats that do not meet this standard may cause abnormal output.
@@ -423,8 +422,9 @@ declare namespace effectKit {
     /**
      * Width of the edge light band away from the image subject edge, in px. The edge light band is drawn
      * within the range of [outlineWidth - edgeLightWidth, outlineWidth]. Value range: [0.0, outlineWidth].
-     * Values outside the value range are clamped to the boundary value. 0.0 indicates no edge light band,
-     * and outlineWidth indicates the edge light band covers the entire outline.
+     * Values outside the value range are clamped to the boundary value. 0.0 indicates no edge light band.
+     * When the value is outlineWidth, the edge light band width equals the outline width and covers the
+     * entire outline.
      * The light direction is from spotLightCenter toward the center of the image: the edge facing the light
      * is brightened, and the edge facing away is darkened. Pixels within the edge light band are brightened
      * or darkened according to the light direction and the normal vector at the pixel position.
@@ -437,7 +437,8 @@ declare namespace effectKit {
     edgeLightWidth: double;
     /**
      * Edge feathering degree. Value range: [0.0, 1.0]; values outside the value range are clamped to the
-     * boundary value. Define the two ends of the edge light band, from the far end to the end close to the
+     * boundary value. 0.0 indicates no feathering, and 1.0 indicates the entire edge light band is feathered.
+     * Define the two ends of the edge light band, from the far end to the end close to the
      * image, as 1.0 and 0.0: the edge light intensity remains unchanged from 1.0 to the feathering degree,
      * and becomes 0.0 from the feathering degree to 0.0, creating a visual transition effect.
      *

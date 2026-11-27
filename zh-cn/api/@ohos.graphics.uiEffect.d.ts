@@ -784,7 +784,8 @@ declare namespace uiEffect {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): VisualEffect;
+    iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double,
+      shadowOptions?: ShadowOptions): VisualEffect;
   }
 
   /**
@@ -1023,7 +1024,7 @@ declare namespace uiEffect {
      * 边缘光带距离图像主体边缘的宽度，单位为px。
      * 边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制。
      * 取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。
-     * 0.0表示无边缘光带，outlineWidth表示边缘光带覆盖整个描边区域。
+     * 0.0表示无边缘光带；取值为outlineWidth时，边缘光带宽度等于描边宽度，覆盖整个描边区域。
      * 以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮，背对的边缘压暗。
      * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮或压暗。
      *
@@ -1035,7 +1036,8 @@ declare namespace uiEffect {
     edgeLightWidth: double;
 
     /**
-     * 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。
+     * 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示不羽化，
+     * 1.0表示整个边缘光带均参与羽化。
      * 记边缘光带由远到靠近图像的两边为1.0和0.0，边缘光强在1.0到羽化程度内保持不变，
      * 从羽化程度到0.0时边缘光强变为0.0，视觉上起到过渡效果。
      *
@@ -1156,10 +1158,6 @@ declare namespace uiEffect {
 
   /**
    * 阴影配置参数。
-   *
-   * > **说明**
-   * >
-   * > 超出图像范围的阴影会被截断。
    *
    * @syscap SystemCapability.Graphics.Drawing
    * @systemapi
