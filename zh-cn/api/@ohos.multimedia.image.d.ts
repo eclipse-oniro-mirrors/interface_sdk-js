@@ -3825,7 +3825,7 @@ declare namespace image {
     NONE = 0,
 
     /**
-     * 请求丢弃重建型内存。关联失败不影响解码成功，仍返回普通PixelMap。
+     * 请求丢弃重建型内存。关联失败不影响解码成功，仍返回未关联purgeable的PixelMap。
      * 成功关联时为调用方提供一次初始Pin引用。关联条件和回退行为见{@link image.DecodingOptions.purgeableMode}。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
@@ -3983,12 +3983,14 @@ declare namespace image {
      * 这里的实际分配大小指像素缓冲区占用的内存大小，包含内存对齐产生的填充，而非PixelMap对象本身的大小。
      *
      * 设置此选项不保证关联成功。上述条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，
-     * 只要解码成功，仍会返回普通的、未关联purgeable的PixelMap。实际状态通过{@link image.PixelMap.isPurgeable}确认。
+     * 不建立purgeable关联，但不影响正常解码。解码成功后返回未关联purgeable的PixelMap。
+     * 实际状态通过{@link image.PixelMap.isPurgeable}确认。
      * 仅接受`PurgeableMode.NONE`和`PurgeableMode.REBUILD`。传入其他值时，按解码接口原有的参数错误处理方式拒绝该请求。
      *
-     * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
+     * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，
+     * 应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该引用。
      * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，
-     * 应先取消purgeable关联，再释放用于保护当前像素内容的Pin引用。
+     * 应在保护当前像素内容的Pin引用仍有效时调用{@link image.PixelMap.disablePurgeable}。取消关联成功后，无需再调用Unpin。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
@@ -5676,11 +5678,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 已关联时返回true，与Pin计数及像素内容是否已被回收无关；正在重建时也返回true。
      * 此接口不执行Pin或重建，也不判断像素内容是否已被回收。查询结果仅表示查询时刻的关联状态，不能替代Pin操作。
      *
-     * @returns { boolean } 已关联返回true；普通、已取消关联的PixelMap或功能未启用时返回false。
+     * @returns { boolean } 已关联返回true；PixelMap未关联purgeable内存或功能未启用时返回false。
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -5693,7 +5694,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 如果像素内容已被回收，则先尝试重建。调用成功后，像素内容有效，且系统不能回收该内存。
      * 调用失败后不得访问未受保护的像素。
      * 每次成功调用增加一次Pin引用，调用方使用结束后，应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该引用。
-     * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
      * Pin/Unpin不提供像素访问互斥锁，也不能替代{@link image.PixelMap.release()}。
      * 解码时的关联条件见{@link image.DecodingOptions.purgeableMode}。
      * 此接口同步执行，重建可能阻塞UI线程，应谨慎使用。
@@ -5705,7 +5705,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
      * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -5719,7 +5718,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 此接口同步执行。
      * 每次成功调用使Pin计数减1。
      * 解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。
-     * 总计数已经为0时，调用失败，抛出code为7600308的BusinessError，不会继续减少计数。
+     * Pin计数已为0时，调用失败并抛出7600308错误码，计数不再减少。
      * Pin计数降为0后，系统可以在内存压力下回收像素内存，但不表示像素内存会立即被回收。
      * 调用方不得读写未受保护的像素内容。此操作不释放PixelMap对象。
      * 如果PixelMap未关联purgeable内存，或系统未启用purgeable功能，调用本接口抛出错误码为7600201的BusinessError。
@@ -5730,7 +5729,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
      * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -5739,12 +5737,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     unpinPurgeableMemory(): void;
 
     /**
-     * 取消PixelMap与purgeable内存的关联，将像素内存转换为普通内存，并释放用于重建的资源。
+     * 取消PixelMap与purgeable内存的关联，将像素内存转换为非purgeable内存，并释放用于重建的资源。
      * 取消关联时会按需恢复像素内容，调用方无需提前调用Pin，也无需先释放已有的Pin引用。
      * 此操作不释放PixelMap对象及其像素内存。
      * 取消关联成功后，该PixelMap不能再次关联purgeable。调用{@link image.PixelMap.isPurgeable}返回false，
      * 调用Pin或Unpin抛出错误码为7600201的BusinessError。
-     * 对普通PixelMap或已取消关联的PixelMap调用本接口，均调用成功，不执行额外操作。
+     * 对未关联purgeable内存的PixelMap调用本接口，调用成功，不执行额外操作。
      * 不再使用PixelMap时，仍需通过{@link image.PixelMap.release()}释放。
      * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
      * 在重建回调中，同一线程不得对正在重建的PixelMap调用`pinPurgeableMemory`、`unpinPurgeableMemory`或`disablePurgeable`；
@@ -5756,7 +5754,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
      * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
