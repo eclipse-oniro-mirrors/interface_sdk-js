@@ -1069,26 +1069,30 @@ declare namespace relationalStore {
     STOP_CLOUD_SYNC = 8,
 
     /**
-     * 表示设备温度已超出执行资产（asset）操作的安全阈值。
-     * 当设备处于可能损害数据完整性或设备安全的高温状态时尝试资产操作，将返回此错误码。
-     * 开发者应在设备温度恢复至正常范围后重试该操作。
+     * NO_LOCAL_SPACE_FOR_ASSET: 本地存储空间
+     * 不写入完成请求的资产操作。
+     * 下载或写入资产时，返回此错误码。
+     * 尝试，但本次可用存储空间不足。
+     * 开发人员应检查可用存储空间和空闲在重新该操作之前，请先占用空间。
      *
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    DEVICE_TEMPERATURE_TOO_HIGH = 9,
+    NO_LOCAL_SPACE_FOR_ASSET = 9,
 
     /**
-     * 表示本地存储空间不足以完成所请求的资产（asset）操作。
-     * 当尝试下载或写入资产但可用本地存储空间不足时，将返回此错误码。
-     * 开发者应检查可用存储空间并清理出足够空间后重试该操作。
+     * DEVICE_TEMPERATURE_TOO_HIGH: 设备温度
+     * 已超过执行资产操作的安全阈值。
+     * 尝试资产操作时返回此错误码。
+     * 当器件处于高温状态时，高温状态可能会危害数据完整性或设备安全。
+     * 开发人员应在设备温度后重新操作恢复到正常范围
      *
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    NO_LOCAL_SPACE_FOR_ASSET = 10
+    DEVICE_TEMPERATURE_TOO_HIGH = 10
   }
 
   /**
