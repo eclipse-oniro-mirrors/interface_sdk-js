@@ -2013,6 +2013,20 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * @since 26.0.1 dynamic
    */
   sidebarSelectedBoardColor(value: Optional<ResourceColor>): TabsAttribute;
+
+  /**
+   * 设置侧边栏是否启用沉浸式材质。
+   *
+   * @param { Optional<boolean> } value - 侧边栏是否启用沉浸式材质。
+   * @returns { TabsAttribute } -tabs的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  enableSidebarImmersiveMaterial(value: Optional<boolean>): TabsAttribute;
 }
 
 /**

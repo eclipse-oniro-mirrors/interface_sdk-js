@@ -1896,6 +1896,18 @@ export declare interface TabsAttribute extends CommonMethod {
   default sidebarBackgroundBlurStyle(value: BlurStyle | undefined): this;
 
   /**
+   * Sets whether to enable immersive material for the sidebar.
+   *
+   * @param { boolean | undefined } value - Whether to enable immersive material for the sidebar.
+   * @returns { TabsAttribute } - the attribute of the tabs.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default enableSidebarImmersiveMaterial(value: boolean | undefined): this;
+
+  /**
    * Sets the divider between the sidebar tab bar and the content area.
    * This attribute takes effect only when the tab bar is displayed as a sidebar.
    *

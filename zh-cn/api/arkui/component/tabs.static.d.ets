@@ -1702,6 +1702,18 @@ export declare interface TabsAttribute extends CommonMethod {
    * @since 26.0.1 static
    */
   default sidebarSelectedBoardColor(value: ResourceColor | undefined): TabsAttribute;
+
+  /**
+   * 设置侧边栏是否启用沉浸式材质。
+   *
+   * @param { boolean | undefined } value - 侧边栏是否启用沉浸式材质。
+   * @returns { TabsAttribute } -tabs的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default enableSidebarImmersiveMaterial(value: boolean | undefined): this;
 }
 
 /**
