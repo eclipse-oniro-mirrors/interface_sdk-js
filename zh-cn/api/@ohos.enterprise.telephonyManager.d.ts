@@ -438,7 +438,6 @@ declare namespace telephonyManager {
    * @throws { BusinessError } 9200010 - A conflict policy has been configured.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
-   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
@@ -511,7 +510,6 @@ declare namespace telephonyManager {
    * @throws { BusinessError } 9200010 - A conflict policy has been configured.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
-   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
