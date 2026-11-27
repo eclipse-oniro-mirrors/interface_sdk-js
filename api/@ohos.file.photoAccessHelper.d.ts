@@ -1454,6 +1454,8 @@ declare namespace photoAccessHelper {
      *     1. The hardware does not support the capability;
      *     2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.[since 15]
+     * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
+     *     A request with the same parameters is currently being processed.[since 22]
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1.Parameter parsing failed, please check the number and types of parameters;
      *     <br>2.The dataHandler parameter must be a valid object;
