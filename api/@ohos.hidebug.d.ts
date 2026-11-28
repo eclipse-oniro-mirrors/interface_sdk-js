@@ -1744,7 +1744,7 @@ declare namespace hidebug {
      * @FaAndStageModel
      * @since 26.1.0 dynamiconly
      */
-    filterSize?: int;
+    filterSize?: long;
 
     /**
      * Maximum stack depth.
@@ -1794,7 +1794,7 @@ declare namespace hidebug {
      * @FaAndStageModel
      * @since 26.1.0 dynamiconly
      */
-    sampleIntervalBytes?: int;
+    sampleIntervalBytes?: long;
 
     /**
      * Discard destroyed records.

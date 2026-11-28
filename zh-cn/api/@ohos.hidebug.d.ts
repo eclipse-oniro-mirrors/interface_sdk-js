@@ -1598,7 +1598,7 @@ declare namespace hidebug {
      * @FaAndStageModel
      * @since 26.1.0 dynamiconly
      */
-    filterSize?: int;
+    filterSize?: long;
 
     /**
      * 最大堆栈深度。
@@ -1648,7 +1648,7 @@ declare namespace hidebug {
      * @FaAndStageModel
      * @since 26.1.0 dynamiconly
      */
-    sampleIntervalBytes?: int;
+    sampleIntervalBytes?: long;
 
     /**
      * 丢弃已释放的记录。
