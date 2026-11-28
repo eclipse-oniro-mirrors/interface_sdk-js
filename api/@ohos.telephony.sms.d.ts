@@ -3097,7 +3097,7 @@ declare namespace sms {
     TYPE_GSM = 1,
 
     /**
-     * CMDA
+     * CDMA
      *
      * @syscap SystemCapability.Telephony.SmsMms
      * @systemapi Hide this for inner system use.
