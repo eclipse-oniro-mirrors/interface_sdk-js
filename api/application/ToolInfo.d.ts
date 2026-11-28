@@ -187,6 +187,29 @@ export interface ToolInfo {
    * @since 26.1.0 dynamiconly
    */
   readonly supportedDevices?: Array<string>;
+
+  /**
+   * Indicates whether the current tool is a long-running tool. The default value is **false**. Note: this field
+   * is a status declaration only and does not change the timeout behavior of execTool.
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  readonly isLongRunningHint?: boolean;
+
+  /**
+   * Indicates whether the current tool supports cooperative cancellation via cancelSession. The default value is
+   * **false**. **true** means the tool can receive cancellation signals; **false** means it cannot receive
+   * cancellation signals.
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  readonly cancelable?: boolean;
 }
 
 /**
@@ -318,4 +341,27 @@ export interface SubCommandInfo {
    * @since 26.0.0 dynamiconly
    */
   readonly eventSchemas?: Record<string, Record<string, Object>>;
+
+  /**
+   * Indicates whether this subcommand is long-running. The default value is **false**. Note: this field is a
+   * status declaration only and does not change the timeout behavior of execTool.
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  readonly isLongRunningHint?: boolean;
+
+  /**
+   * Indicates whether this subcommand supports cooperative cancellation via cancelSession. The default value is
+   * **false**. **true** means the subcommand can receive cancellation signals; **false** means it cannot receive
+   * cancellation signals.
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  readonly cancelable?: boolean;
 }

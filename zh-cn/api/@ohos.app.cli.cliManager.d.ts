@@ -403,6 +403,36 @@ declare namespace cliManager {
   }
 
   /**
+   * 可发送给CLI工具进程的取消信号枚举。取值与Linux信号值对齐。
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  enum CancellationSignal {
+    /**
+     * 中断信号。当未指定信号时，{@link cliManager.cancelSession}默认发送该信号。
+     *
+     * @syscap SystemCapability.Ability.AgentRuntime.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamiconly
+     */
+    SIGINT = 2,
+
+    /**
+     * 终止信号。
+     *
+     * @syscap SystemCapability.Ability.AgentRuntime.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamiconly
+     */
+    SIGTERM = 15
+  }
+
+  /**
    * 执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话信息的格式。
    *
    * @syscap SystemCapability.Ability.AgentRuntime.Core
@@ -622,6 +652,41 @@ declare namespace cliManager {
    * @since 26.0.0 dynamiconly
    */
   function clearSession(sessionId: string): Promise<void>;
+
+  /**
+   * 向运行中的CLI工具会话进程发送协作式取消信号。
+   *
+   * 与强制结束进程的{@link clearSession}不同，本接口向工具进程发送指定信号（默认SIGINT），使工具有机会完成清理、落盘并回传部分结果后自行退出。
+   *
+   * > **说明：**
+   * >
+   * > 会话仅限创建进程管理：只有创建该会话的进程可以调用本接口。
+   * > 会话须处于RUNNING或SPAWNING状态，且对应工具（或其子命令）已在配置中声明**cancelable**，否则抛出错误码35600037。
+   *
+   * 本接口仅保证信号已投递：不等待工具退出，不改变会话状态与订阅关系。若工具收到取消信号后未退出，应调用{@link clearSession}强制结束进程。
+   *
+   * @permission ohos.permission.EXEC_CLI_TOOL
+   * @param { string } sessionId - 目标CLI工具进程的会话ID。
+   * @param { CancellationSignal } [signal] - 发送的取消信号。
+   *     <br>- 仅允许传入{@link CancellationSignal}的枚举成员，传入其他值将导致参数错误。
+   *     <br>- 默认值为{@link CancellationSignal.SIGINT}。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 35600032 - The specified session does not exist or is not running.
+   * @throws { BusinessError } 35600037 - The tool does not support cancellation.
+   * @throws { BusinessError } 35600038 - Failed to send the signal to the tool process.
+   * @throws { BusinessError } 35600039 - The caller is not the session owner.
+   * @throws { BusinessError } 35600050 - System Error.
+   *     <br>1. Failed to connect to the system service;
+   *     <br>2. The system service failed to communicate with the dependent module.
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  function cancelSession(sessionId: string, signal?: CancellationSignal): Promise<void>;
 
   /**
    * 查询指定CLI工具会话的状态和执行结果。
