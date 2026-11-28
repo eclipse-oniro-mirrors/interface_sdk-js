@@ -4048,9 +4048,9 @@ declare namespace image {
     desiredDynamicRange?: DecodingDynamicRange;
 
     /**
-     * Requests purgeable memory for the decoded PixelMap. `PurgeableMode.REBUILD` attempts association under the
-     * conditions below.
+     * Requests purgeable memory for the decoded PixelMap.
      * The default value is {@link image.PurgeableMode.NONE}.
+     * `PurgeableMode.REBUILD` attempts association under the following conditions.
      *
      * Association is attempted only when decoding creates a new PixelMap without requesting an existing PixelMap
      * as its output. PixelMaps decoded from an ImageSource created for incremental decoding are not associated,
@@ -5695,9 +5695,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
      * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
-     *     1. The PixelMap is not associated with purgeable memory.
-     *     2. Purgeable support is disabled.
-     *     3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+     *     <br>1. The PixelMap is not associated with purgeable memory.
+     *     <br>2. Purgeable support is disabled.
+     *     <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
      * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -5724,9 +5724,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
      * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
-     *     1. The PixelMap is not associated with purgeable memory.
-     *     2. Purgeable support is disabled.
-     *     3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+     *     <br>1. The PixelMap is not associated with purgeable memory.
+     *     <br>2. Purgeable support is disabled.
+     *     <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
      * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -5746,7 +5746,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * This synchronous operation can block the UI thread during restoration; use it with care.
      * During a rebuild callback, the same thread must not call `pinPurgeableMemory`, `unpinPurgeableMemory`, or
      * `disablePurgeable` on the PixelMap being rebuilt; such calls throw error code 7600201.
-     * If the internal Pin or pixel restoration fails, this API throws error code 7600307.
+     * If the system Pin operation or pixel restoration fails, this API throws error code 7600307.
      * The purgeable association and rebuilding resources are retained, allowing the caller to retry.
      *
      * @throws { BusinessError } 7600105 - PixelMap has been released.
