@@ -1661,7 +1661,7 @@ declare namespace webview {
     /**
      * 获取所有cookie，使用Promise异步回调。
      *
-     * @param { boolean } incognito - {@code true} Gets all cookies in incognito context; {@code false} otherwise.
+     * @param { boolean } incognito - true表示获取隐私模式下webview的所有cookies，false表示正常非隐私模式下的所有cookies。
      * @returns { Promise<Array<WebHttpCookie>> } Promise对象，用于获取所有cookie及其对应的字段值。
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 dynamic
@@ -2213,9 +2213,9 @@ declare namespace webview {
      * > - 该接口仅适用于调用后会初始化CookieManager的接口，比如本类WebCookieManager的其他接口。调用本接口设置为true后，再调用适用的接口，会在初始化CookieManager时跳过初始化
      * > ArkWeb内核，后续需自行初始化ArkWeb内核。
      * >
-     * > - 从API版本26.0.1开始，调用本接口设置为true后，WebCookieManager的接口支持在异步线程使用。
+     * > - 从API版本26.0.1开始，调用本接口设置为true后，WebCookieManager的接口支持在非UI线程使用。
      *
-     * @param { boolean } lazy - Controls whether to delay the initialization of the web engine.
+     * @param { boolean } lazy - 是否延后初始化ArkWeb内核，true：延后，false：不延后。
      * @syscap SystemCapability.Web.Webview.Core
      * @since 22 dynamic
      */
@@ -4691,10 +4691,6 @@ declare namespace webview {
 
     /**
      * 清除应用内所有Webview(含隐私模式)产生的资源缓存。
-     * 
-     * > **说明：**
-     * >
-     * > 可以通过在data/app/el2/100/base/\<applicationPackageName\>/cache/web/目录下查看Webview的缓存。
      *
      * @param { boolean } clearRom - 设置为true时同时清除ROM和RAM中的缓存，设置为false时只清除RAM中的缓存。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
@@ -5462,7 +5458,7 @@ declare namespace webview {
     clearWebSchemeHandler(): void;
 
     /**
-     * 为当前应用的所有Web组件设置用于拦截ServiceWorker的WebSchemeHandler。
+     * 为当前应用的所有Web组件设置WebSchemeHandler，用于拦截ServiceWorker中指定scheme的请求。
      *
      * @param { string } scheme - 要拦截的协议。
      * @param { WebSchemeHandler } handler - 拦截此协议的拦截器。
@@ -5989,7 +5985,6 @@ declare namespace webview {
      * >
      * > - 可通过[errorPageEvent.request.isMainFrame()]{@link WebResourceRequest#isMainFrame}判断错误来源是mainframe还是subframe，以便在
      * > onOverrideErrorPage回调中分别设置对应的自定义错误页。
-     * > 26.0.0
      *
      * @param { boolean } enable - 表示是否启用mainframe错误页功能。true表示启用，false表示不启用。启用后mainframe加载出错将展示错误页。
      * @param { boolean } includeSubframe - 表示是否同时启用subframe错误页功能。true表示启用，false表示不启用。启用后subframe加载出错也将展示错误页。仅在enable为
@@ -6016,8 +6011,6 @@ declare namespace webview {
 
     /**
      * 查询是否启用了subframe错误页功能。
-     * 
-     * 26.0.0
      *
      * @returns { boolean } 返回是否启用subframe错误页功能。
      *     <br>- true：已启用subframe错误页功能（即enable和includeSubframe均为true）；
@@ -7913,10 +7906,10 @@ declare namespace webview {
     /**
      * 给当前的Response设置头信息。
      *
-     * @param { string } name - 头部（header）的名称，指定要设置的HTTP响应头字段名。常见值包括'Content-Type'（内容类型）、'Authorization'（授权信息）、'Cache-
-     *     Control'（缓存控制）等。
-     * @param { string } value - 头部（header）的值，指定HTTP响应头字段的具体内容。需要与name参数对应的头部字段匹配，如name为'Content-Type'时，value可以是'text/
-     *     html; charset=utf-8'。
+     * @param { string } name - 头部（header）的名称，指定要设置的HTTP响应头字段名。常见值包括'Content-Type'（内容类型）、'Authorization'（授权信息）、
+     *     'Cache-Control'（缓存控制）等。
+     * @param { string } value - 头部（header）的值，指定HTTP响应头字段的具体内容。需要与name参数对应的头部字段匹配，如name为'Content-Type'时，value可以是
+     *     'text/html; charset=utf-8'。
      * @param { boolean } overwrite - 如果为true，将覆盖现有的头部，否则不覆盖。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.

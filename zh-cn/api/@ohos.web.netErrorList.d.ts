@@ -89,7 +89,7 @@ export declare enum WebNetErrorList {
   ERR_INVALID_HANDLE = -5,
 
   /**
-   * 文件未找到。
+   * 文件或目录无法找到。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 23]
@@ -159,7 +159,7 @@ export declare enum WebNetErrorList {
   ERR_INSUFFICIENT_RESOURCES = -12,
 
   /**
-   * 内存溢出。
+   * 内存分配失败。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 23]
