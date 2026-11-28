@@ -33,6 +33,11 @@ import { LinearGradientBlurOptions } from '@ohos.arkui.component';
  *
  * - [Filter]{@link uiEffect.Filter}：用于添加指定Filter效果到组件上。
  * - [VisualEffect]{@link uiEffect.VisualEffect}：用于添加指定VisualEffect效果到组件上。
+ *
+ * > **说明：**
+ * >
+ * > 本模块的接口均依赖画布上已有的内容进行绘制，如果与具有离屏功能的接口（如[blendMode<sup>11+</sup>]{@link @global:CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}的离屏模式）联合使用，可能会产生非预期效果。
+ *
  * @syscap SystemCapability.Graphics.Drawing
  * @form [since 22]
  * @since 12 dynamic

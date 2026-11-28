@@ -105,7 +105,11 @@ declare namespace effectKit {
     /**
      * 将带有椭圆形遮罩的渐变模糊效果添加到效果链表中，返回链表的头节点。
      *
-     * @param { double } blurRadius - 模糊半径，取正整数，单位为px，模糊半径大于60px时自动截断。 模糊效果与所设置的模糊半径值成正比，值越大效果越明显。
+     * > **说明：**
+     * >
+     * > 该接口为静态图像处理接口，为静态图像提供含有椭圆形遮罩的渐变模糊化效果。
+     *
+     * @param { double } blurRadius - 模糊半径，取正整数，单位为px，模糊半径大于60px时自动截断，小于等于0px时无效果。 模糊效果与所设置的模糊半径值成正比，值越大效果越明显。
      * @param { EllipticalMaskCenter } center - 椭圆形遮罩的中心点坐标。
      * @param { EllipticalMaskRadius } maskRadius - 椭圆形遮罩在X轴和Y轴方向的半径。
      * @param { FractionStop[] } fractionStops - 渐变模糊位置与程度数组。数组元素为二元数组，第一个元素表示位置，第二个元素表示模糊程度。
@@ -151,7 +155,7 @@ declare namespace effectKit {
     grayscale(): Filter;
 
     /**
-     * 将反转效果添加到效果链表中，返回链表的实例。该方法将图像的RGB颜色值进行反转，
+     * 将反转效果添加到效果链表中，返回链表的实例。该方法将图像的RGB颜色值进行反转（即新RGB值=255-原RGB值），
      * 常用于实现底片效果、图片艺术处理、夜间模式适配等场景。
      *
      * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
@@ -168,7 +172,7 @@ declare namespace effectKit {
      *
      * @param { Array<double> } colorMatrix - 自定义颜色矩阵。用于创建效果滤镜的4x5大小的矩阵，数组长度必须为20，
      * 前4列对应R、G、B、A通道的变换系数，第5列为常量偏移值。建议元素取值为[-1, 1]，超出此范围可能导致颜色值溢出或产生非预期效果。数组长度不为20时返回null。
-     * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
+     * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像；数组长度不为20时返回null。
      * @throws { BusinessError } 401 - Input parameter error.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @crossplatform [since 14]
@@ -488,8 +492,8 @@ declare namespace effectKit {
      *
      * @param { int } colorCount - 颜色值及对应比例的个数，向下取整。在<!--RP1-->OpenHarmony 6.1<!--RP1End-->之前，取值范围为[1, 10]，
      *     取色个数大于10视为取前10个；从<!--RP1-->OpenHarmony 6.1<!--RP1End-->开始，取值范围为[1, 20]，取色个数大于20视为取前20个。
-     * @returns { Map<Color | null, double | null> } 图像占比前`colorCount`的颜色值与对应比例的字典，比例的取值范围为[0,1]。
-     *     - 当实际读取的特征色个数小于`colorCount`时，字典大小为实际特征色个数。
+     * @returns { Map<Color | null, double | null> } 图像占比前`colorCount`的颜色值及比例的Map，比例的取值范围为[0,1]。
+     *     - 当实际读取的特征色个数小于`colorCount`时，Map大小为实际特征色个数。
      *     - 取色失败或取色个数小于1返回`Map()`。
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -844,7 +848,7 @@ declare namespace effectKit {
    *
    * @param { image.PixelMap } source - image模块创建的PixelMap实例。可通过图片解码或直接创建获得，
    *     具体可见[Image Kit简介](docroot://media/image/image-overview.md)。
-   * @param { Array<double> } region - 指定图片的取色区域。 数组第三个元素需大于第一个元素，第四个元素需大于第二个元素。
+   * @param { Array<double> } region - 指定图片的取色区域。<br>数组元素个数为4，取值范围为[0, 1]，超出边界会在实现时自动截断。分别表示图片区域的左、上、右、下位置，图片最左侧和最上侧对应位置0，最右侧和最下侧对应位置1。数组第三个元素需大于第一个元素，第四个元素需大于第二个元素。
    * @returns { Promise<ColorPicker> } - Promise对象。返回创建的ColorPicker实例。
    * @throws { BusinessError } 401 - Input parameter error.
    * @syscap SystemCapability.Multimedia.Image.Core
@@ -877,7 +881,7 @@ declare namespace effectKit {
    *
    * @param { image.PixelMap } source - image模块创建的PixelMap实例。可通过图片解码或直接创建获得，
    *     具体可见[Image Kit简介](docroot://media/image/image-overview.md)。
-   * @param { Array<double> } region - 指定图片的取色区域。 数组第三个元素需大于第一个元素，第四个元素需大于第二个元素。
+   * @param { Array<double> } region - 指定图片的取色区域。<br>数组元素个数为4，取值范围为[0, 1]，超出边界会在实现时自动截断。分别表示图片区域的左、上、右、下位置，图片最左侧和最上侧对应位置0，最右侧和最下侧对应位置1。数组第三个元素需大于第一个元素，第四个元素需大于第二个元素。
      * @param { AsyncCallback<ColorPicker> } callback - 回调函数。返回创建的ColorPicker实例。
    * @throws { BusinessError } 401 - Input parameter error.
    * @syscap SystemCapability.Multimedia.Image.Core
@@ -1074,6 +1078,8 @@ declare namespace effectKit {
   /**
    * 定义椭圆形遮罩的中心点。
    *
+   * 椭圆形遮罩的中心点坐标。第一个值表示X轴坐标，取值为正表示在原点右方，取值为负表示在原点左方。第二个值表示Y轴坐标，取值为正表示在原点下方，取值为负表示在原点上方。原点坐标为[0,0]，对应为组件的左上角，[1, 1]对应为组件的右下角。
+   *
    * @syscap SystemCapability.Multimedia.Image.Core
    * @systemapi
    * @stagemodelonly
@@ -1085,7 +1091,9 @@ declare namespace effectKit {
 ];
 
   /**
-   * 定义椭圆形遮罩的半径。
+   * 定义椭圆形遮罩的半径，取值为相对于组件宽和高的比例值。
+   *
+   * 椭圆形遮罩在X轴和Y轴方向上的半径，单位分别为相对于组件宽和高的比例，取值均需大于0。例如：[0.5, 1]表示遮罩的X轴半径等于组件宽的一半，Y轴半径等于组件高。
    *
    * @syscap SystemCapability.Multimedia.Image.Core
    * @systemapi

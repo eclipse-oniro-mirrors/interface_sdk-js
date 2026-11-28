@@ -119,8 +119,13 @@ declare namespace effectKit {
      * Adds the elliptical gradient blur effect to the filter linked list, and returns the head node of the linked
      * list.
      *
-     * @param { double } blurRadius - Blur radius, in pixels. The blur effect is proportional to the configured value.
-     *     A larger value indicates a more obvious effect.
+     * > **NOTE**
+     * >
+     * > This API is a static image processing API, providing a gradient blur effect with an elliptical mask for static images.
+     *
+     * @param { double } blurRadius - Blur radius, a positive integer in px. If the blur radius is greater than 60 px, it is
+     *     automatically truncated. If the blur radius is less than or equal to 0 px, no effect is applied. The blur effect
+     *     is proportional to the set blur radius value. A larger value indicates a more obvious effect.
      * @param { EllipticalMaskCenter } center - Set the center point of the ellipse. [0, 0] represents the top-left
      *     corner of
      *     the component, and floating-point numbers are allowed. Values exceeding the boundary will be automatically
@@ -182,8 +187,8 @@ declare namespace effectKit {
 
     /**
      * Adds the invert effect to the effect chain and returns the instance of the chain. This method inverts the
-     * RGB color values of the image. It is commonly used in scenarios such as negative film effect, image artistic
-     * processing, and night mode adaptation.
+     * RGB color values of the image (that is, new RGB value = 255 - original RGB value). It is commonly used in
+     * scenarios such as negative film effect, image artistic processing, and night mode adaptation.
      *
      * @returns { Filter } Returns the Filter instance with the added effects, which can be used to continue adding
      *     effects or obtain the processed image.
@@ -205,7 +210,7 @@ declare namespace effectKit {
      *     element values be in the range [-1, 1]. Values outside this range may cause color value overflow or
      *     unexpected effects. If the array length is not 20, null is returned.
      * @returns { Filter } Filter instance with effects added, which can be used to add more effects or obtain the
-     *     processed image.
+     *     processed image. If the array length is not 20, null is returned.
      * @throws { BusinessError } 401 - Input parameter error.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @crossplatform [since 14]
@@ -1213,6 +1218,11 @@ declare namespace effectKit {
   /**
    * Defines the center point of the elliptical mask.
    *
+   * Center point coordinates of the elliptical mask. The first value indicates the X-axis coordinate. A positive value indicates to the right of the
+   * origin, and a negative value indicates to the left of the origin. The second value indicates the Y-axis coordinate. A positive value indicates below
+   * the origin, and a negative value indicates above the origin. The origin coordinate is [0,0], which corresponds to the upper left corner of the
+   * component, and [1, 1] corresponds to the lower right corner of the component.
+   *
    * @syscap SystemCapability.Multimedia.Image.Core
    * @systemapi
    * @stagemodelonly
@@ -1224,7 +1234,11 @@ declare namespace effectKit {
 ];
 
   /**
-   * Defines the radius of the elliptical mask.
+   * Defines the radius of the elliptical mask, with values as ratios relative to the component's width and height.
+   *
+   * Radius of the elliptical mask in the X-axis and Y-axis directions, in units of ratios relative to the component's width and height, respectively.
+   * Both values must be greater than 0. For example: [0.5, 1] indicates that the X-axis radius of the mask is half the component's width, and the Y-axis
+   * radius is equal to the component's height.
    *
    * @syscap SystemCapability.Multimedia.Image.Core
    * @systemapi
