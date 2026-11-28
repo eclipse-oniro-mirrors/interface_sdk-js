@@ -260,6 +260,19 @@ declare namespace cloudData {
      * @since 23 static
      */
     syncStatus?: SyncStatus;
+
+    /**
+     * Indicates the code message.
+     * Only populated when {@link code} is **E_ERROR**; otherwise an empty string.
+     * The message provides detailed error information when an error occurs.
+     * Default value: "".
+     *
+     * @syscap SystemCapability.DistributedDataManager.CloudSync.Config
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    message?: string;
   }
 
   /**

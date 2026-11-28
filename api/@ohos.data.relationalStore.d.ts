@@ -1160,7 +1160,36 @@ declare namespace relationalStore {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    STOP_CLOUD_SYNC = 8
+    STOP_CLOUD_SYNC = 8,
+
+    /**
+     * NO_LOCAL_SPACE_FOR_ASSET: indicates that the local storage space
+     * is insufficient to complete the requested asset operation.
+     * This error code is returned when an asset download or write is
+     * attempted but the available local storage is insufficient.
+     * The developer should check the available storage space and free
+     * up space before retrying the operation.
+     *
+     * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    NO_LOCAL_SPACE_FOR_ASSET = 9,
+
+    /**
+     * DEVICE_TEMPERATURE_TOO_HIGH: indicates that the device temperature
+     * has exceeded the safe threshold for performing asset operations.
+     * This error code is returned when an asset operation is attempted
+     * while the device is in a high-temperature state that may compromise
+     * data integrity or device safety.
+     * The developer should retry the operation after the device temperature
+     * returns to a normal range.
+     *
+     * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DEVICE_TEMPERATURE_TOO_HIGH = 10
   }
 
   /**
