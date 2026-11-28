@@ -3888,9 +3888,10 @@ declare namespace image {
     NONE = 0,
 
     /**
-     * Request discard-and-rebuild memory. Association failure returns a PixelMap not associated with purgeable memory
-     * without failing decoding.
-     * Successful association supplies one initial pin reference to the caller.
+     * Request association with purgeable memory. Pixel data reclaimed by the system can be restored by decoding again.
+     * Association failure does not affect successful decoding; a PixelMap not associated with purgeable memory is returned.
+     * After successful association, the initial pin count is 1. After the first use, call
+     * {@link image.PixelMap.unpinPurgeableMemory} once to release this count.
      * For association conditions and fallback behavior, see {@link image.DecodingOptions.purgeableMode}.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
@@ -4067,8 +4068,8 @@ declare namespace image {
      * Only `PurgeableMode.NONE` and `PurgeableMode.REBUILD` are accepted. Any other value is rejected through
      * the decoding API's existing parameter error handling.
      *
-     * Successful association supplies one initial pin reference for the caller's first use; release it with one
-     * {@link image.PixelMap.unpinPurgeableMemory} call after that use. The built-in rebuilder retains the encoded input
+     * After successful association, the initial pin count is 1. After the first use, call
+     * {@link image.PixelMap.unpinPurgeableMemory} once to release this count. The built-in rebuilder retains the encoded input
      * and decoding options, not later pixel edits. To preserve later edits, call {@link image.PixelMap.disablePurgeable}
      * while the pin reference protecting the current pixel content is still held. After successful disabling,
      * no Unpin call is needed.
@@ -5683,7 +5684,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * {@link image.PixelMap.unpinPurgeableMemory} call.
      * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link image.PixelMap.release()}.
      * For decoding-time association conditions, see {@link image.DecodingOptions.purgeableMode}.
-     * This synchronous operation can block the UI thread during rebuilding; use it with care.
      * Calling this API on a PixelMap not associated with purgeable memory, or when purgeable support is disabled,
      * throws error code 7600201. During a rebuild callback, the same thread must not call
      * `pinPurgeableMemory`, `unpinPurgeableMemory`, or `disablePurgeable` on the PixelMap being rebuilt;
@@ -5703,7 +5703,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     /**
      * Unpins purgeable PixelMap memory by releasing one pin reference held by the caller.
      * Call this API after the caller stops reading or writing the pixel content.
-     * This operation is synchronous.
      * Each successful call decreases the pin count by exactly one.
      * The first Unpin after decoding can release the initial reference without a preceding explicit Pin.
      * If the pin count is already zero, this call fails and throws error code 7600308. The count is not decremented.
@@ -5735,7 +5734,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * A call to {@link image.PixelMap.isPurgeable} returns false, and Pin or Unpin throws error code 7600201.
      * Calling this API on a PixelMap not associated with purgeable memory succeeds without further action.
      * The PixelMap must still be released through {@link image.PixelMap.release()} when no longer needed.
-     * This synchronous operation can block the UI thread during restoration; use it with care.
      * During a rebuild callback, the same thread must not call `pinPurgeableMemory`, `unpinPurgeableMemory`, or
      * `disablePurgeable` on the PixelMap being rebuilt; such calls throw error code 7600201.
      * If the internal Pin or pixel restoration fails, this API throws error code 7600307.

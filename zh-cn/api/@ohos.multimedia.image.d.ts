@@ -3825,8 +3825,11 @@ declare namespace image {
     NONE = 0,
 
     /**
-     * 请求丢弃重建型内存。关联失败不影响解码成功，仍返回未关联purgeable的PixelMap。
-     * 成功关联时为调用方提供一次初始Pin引用。关联条件和回退行为见{@link image.DecodingOptions.purgeableMode}。
+     * 请求关联purgeable内存。像素数据被系统回收后，可通过重新解码恢复。
+     * 关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。
+     * 关联成功后，Pin计数初始值为1。首次使用结束后，
+     * 应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该计数。
+     * 关联条件和回退行为见{@link image.DecodingOptions.purgeableMode}。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
@@ -3986,8 +3989,8 @@ declare namespace image {
      * 实际状态通过{@link image.PixelMap.isPurgeable}确认。
      * 仅接受`PurgeableMode.NONE`和`PurgeableMode.REBUILD`。传入其他值时，按解码接口原有的参数错误处理方式拒绝该请求。
      *
-     * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，
-     * 应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该引用。
+     * 关联成功后，Pin计数初始值为1。首次使用结束后，
+     * 应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该计数。
      * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，
      * 应在保护当前像素内容的Pin引用仍有效时调用{@link image.PixelMap.disablePurgeable}。取消关联成功后，无需再调用Unpin。
      *
@@ -5695,7 +5698,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 每次成功调用增加一次Pin引用，调用方使用结束后，应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该引用。
      * Pin/Unpin不提供像素访问互斥锁，也不能替代{@link image.PixelMap.release()}。
      * 解码时的关联条件见{@link image.DecodingOptions.purgeableMode}。
-     * 此接口同步执行，重建可能阻塞UI线程，应谨慎使用。
      * 如果PixelMap未关联purgeable内存，或系统未启用purgeable功能，调用本接口抛出7600201错误码。
      * 在重建回调中，同一线程不得对正在重建的PixelMap调用`pinPurgeableMemory`、`unpinPurgeableMemory`或`disablePurgeable`；
      * 此类调用抛出7600201错误码。
@@ -5714,7 +5716,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     /**
      * 对PixelMap的可回收内存执行Unpin操作，释放调用方持有的一次Pin引用。
      * 调用方应在停止读写像素内容后调用本接口。
-     * 此接口同步执行。
      * 每次成功调用使Pin计数减1。
      * 解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。
      * Pin计数已为0时，调用失败并抛出7600308错误码，计数不再减少。
@@ -5743,7 +5744,6 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 调用Pin或Unpin抛出7600201错误码。
      * 对未关联purgeable内存的PixelMap调用本接口，调用成功，不执行额外操作。
      * 不再使用PixelMap时，仍需通过{@link image.PixelMap.release()}释放。
-     * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
      * 在重建回调中，同一线程不得对正在重建的PixelMap调用`pinPurgeableMemory`、`unpinPurgeableMemory`或`disablePurgeable`；
      * 此类调用抛出7600201错误码。
      * 取消关联过程中，底层Pin或像素内容恢复失败时，抛出7600307错误码。
