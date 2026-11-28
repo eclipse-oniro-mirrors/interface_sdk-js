@@ -14,7 +14,7 @@
  */
 
 /**
- * @file File interface
+ * @file File Storage
  * @kit API10LessDeprecatedModules
  */
 
