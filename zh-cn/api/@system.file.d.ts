@@ -14,7 +14,7 @@
  */
 
 /**
- * @file 文件接口
+ * @file 文件存储
  * @kit API10LessDeprecatedModules
  */
 
