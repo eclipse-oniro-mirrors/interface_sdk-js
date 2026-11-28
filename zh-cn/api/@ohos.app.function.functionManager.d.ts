@@ -20,6 +20,7 @@
 import Context from './application/Context';
 import { FunctionInfo } from './application/FunctionInfo';
 import { FunctionHook, InvokeFunctionParam, FunctionResultWrap } from './application/FunctionHook';
+import type insightIntentDriver from './@ohos.app.ability.insightIntentDriver';
 
 /**
  * Function是定义在应用包中的一个业务逻辑单元，可以接收大模型提供的结构化数据来完成应用定义的功能，例如查询实时天气信息、打开指定应用页面等。
@@ -86,6 +87,20 @@ declare namespace functionManager {
      * @since 26.1.0 dynamiconly
      */
     taskId?: string;
+
+    /**
+     * 绑定到本次Function调用的取消信号。Agent可通过
+     * [CancellationSignal.cancel]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal.cancel}
+     * 取消在途的调用。同一信号同一时间只能绑定一个在途调用。
+     * 仅当被调用的Function是声明了可取消能力的意图时才生效；
+     * 对未声明该能力的Function传入信号为参数错误。
+     *
+     * @syscap SystemCapability.Ability.AgentRuntime.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamiconly
+     */
+    cancellationSignal?: insightIntentDriver.CancellationSignal;
   }
 
   /**
@@ -194,6 +209,8 @@ declare namespace functionManager {
    * @throws { BusinessError } 35600060 - The function does not exist.
    * @throws { BusinessError } 35600061 - The function execute failed.
    * @throws { BusinessError } 35600062 - The function execute timeout.
+   * @throws { BusinessError } 35600063 - The function invocation was cancelled through
+   *     InvokeOptions.cancellationSignal.
    * @syscap SystemCapability.Ability.AgentRuntime.Core
    * @systemapi
    * @stagemodelonly

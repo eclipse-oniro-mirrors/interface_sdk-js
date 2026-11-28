@@ -91,6 +91,53 @@ declare namespace insightIntent {
   }
 
   /**
+   * Enumerates the reasons for intent execution cancellation. The reasons are shared by both the caller and the
+   * implementer: the implementer receives the reason through the cancellation listener of the cancellation signal
+   * passed to the [InsightIntentExecutor]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentExecutor}
+   * execution entry.
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  enum CancelReason {
+    /**
+     * The execution is cancelled by the user, for example, when the user cancels it on the system entry UI, or when
+     * the caller (such as an intelligent assistant) cancels it on behalf of the user.
+     *
+     * @syscap SystemCapability.Ability.AbilityRuntime.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    USER_CANCELLED = 0,
+
+    /**
+     * The execution is cancelled by the system, for example, due to a timeout, resource, or policy constraint.
+     *
+     * @syscap SystemCapability.Ability.AbilityRuntime.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SYSTEM = 1
+  }
+
+  /**
+   * Defines the cancellation listener callback for intent execution. It is registered through
+   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}.
+   *
+   * @param { CancelReason } reason - Reason for cancelling the execution, used for differentiated cleanup
+   *     (for example, USER_CANCELLED rolls back unfinished work and SYSTEM releases occupied resources).
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  type CancelListenerCallback = (reason: CancelReason) => void;
+
+  /**
    * Defines the base information of the interaction UI to be displayed after the current intent execution completes.
    * This is a base class. Use its subclasses such as {@link InteractionModalUIExtension} in practice.
    *

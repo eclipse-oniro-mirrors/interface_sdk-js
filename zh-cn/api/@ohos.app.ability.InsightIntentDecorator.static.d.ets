@@ -20,6 +20,7 @@
  */
 
 import insightIntent from './@ohos.app.ability.insightIntent';
+import { InsightIntentExecutionContext } from './@ohos.app.ability.InsightIntentExecutor';
 
 /**
  * [@InsightIntentLink]{@link InsightIntentLink}装饰器的意图参数类别，用于定义意图参数的传递形式。
@@ -556,6 +557,23 @@ export @interface InsightIntentFunctionMethod {
   result: string = '';
 
   /**
+   * 声明当前意图是否支持取消执行。
+   * 设置为**true**时，意图接入系统取消机制，支持由调用方（通过insightIntentDriver的CancellationSignal）或系统（如超时，资源
+   * 受限）触发取消。根据方法签名不同，框架提供以下两种处理方式：
+   * **方法可感知取消**：如果静态方法的最后一个参数声明为InsightIntentExecutionContext类型，工具链不会将其纳入意图参数schema，
+   * 而是在每次执行时自动注入上下文实例。开发者可以通过该实例监听取消事件（注册setOnCancelListener）或主动查询取消状态（轮询
+   * isCancelled），从而及时中断业务。
+   * **方法不感知取消**：如果未声明上述上下文参数，外部取消请求依然有效（取消完成后，execute()返回Promise会以错误码16000139拒绝），
+   * 但方法内部不会收到通知，仍会继续执行直至结束（与入口意图的无参onExecute回退行为一致）。
+   * 设置为**false**（默认值）时，意图不支持取消，框架也不会注入上下文实例。
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  cancellable: boolean = false;
+
+  /**
    * 表示该意图是否可被三方应用调用。
    * 取值为true表示该意图可被三方应用调用，取值为false表示该意图不可被三方应用调用。
    * 默认值：false。
@@ -567,6 +585,25 @@ export @interface InsightIntentFunctionMethod {
    */
   exported: boolean = false;
 }
+
+/**
+ * 当意图声明了可取消能力（InsightIntentFunctionMethod的**cancellable**字段）且方法声明了尾参时，
+ * 框架注入到被InsightIntentFunctionMethod注解装饰的静态方法的执行上下文。
+ * 该尾参不纳入意图参数schema：意图参数与其之前的参数对齐，框架在每次执行时注入上下文实例。应将该参数声明为必选
+ * （`ctx: InsightIntentExecutionContext`）：工具链在编译时校验方法声明了恰为该类型的尾参，
+ * 且该意图的每次执行都保证注入（可选参数会错误地暗示存在不注入的执行）。
+ *
+ * 该类是InsightIntentContext在按执行维度的对应物（后者绑定在执行器实例上、跨执行共享）：
+ * 提供执行器实例本身不暴露的按次执行能力，尤其是取消能力——静态方法无法通过其他途径获得。
+ * 将按执行维度的能力收敛到一个上下文对象，使方法签名保持稳定：未来的能力（撤销、进度上报、长时任务控制等）
+ * 将作为本类的新成员加入，而不会改变签名。
+ *
+ * @syscap SystemCapability.Ability.AbilityRuntime.Core
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export type { InsightIntentExecutionContext } from './@ohos.app.ability.InsightIntentExecutor';
+
 /**
  * 使用该注解装饰[FormExtensionAbility]{@link @ohos.app.form.FormExtensionAbility}并配置FormExtensionAbility绑定的卡片名称，便于AI入口通过意图添加卡
  * 片。
@@ -866,6 +903,18 @@ export @interface InsightIntentEntry {
    * @since 26.0.0 static
    */
   executeMode: insightIntent.ExecuteMode[];
+
+  /**
+   * 声明意图的可取消能力。设置为**true**时，意图纳入系统取消链路：该意图的执行可被调用方
+   * （通过insightIntentDriver的CancellationSignal）和系统（超时、资源约束）取消，且子类带
+   * InsightIntentExecutionContext参数的onExecute重载在每次执行时收到上下文。设置为**false**（默认）时，
+   * 该意图的执行不可被取消，直接调用无参onExecute入口。
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  cancellable: boolean = false;
 }
 
 /**

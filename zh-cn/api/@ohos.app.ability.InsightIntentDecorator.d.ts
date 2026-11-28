@@ -19,6 +19,7 @@
  */
 
 import insightIntent from './@ohos.app.ability.insightIntent';
+import type { InsightIntentExecutionContext } from './@ohos.app.ability.InsightIntentExecutor';
 
 /**
  * 意图装饰器的通用属性，用于定义意图的基本信息（包括意图名称、意图版本号）。适用于本模块的所有装饰器。
@@ -390,6 +391,26 @@ declare interface FunctionIntentDecoratorInfo extends IntentDecoratorInfo {
    * @since 26.1.0 dynamic
    */
   permissions?: string[];
+
+  /**
+   * 声明意图的可取消能力。设置为**true**时，意图纳入系统取消链路：该意图的执行可被调用方
+   * （通过[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
+   * 和系统（超时、资源约束）取消。若被装饰的静态方法声明了
+   * [InsightIntentExecutionContext]{@link InsightIntentExecutionContext}类型的最后一个参数，
+   * 框架将该签名识别为可取消感知：该尾参不纳入意图参数schema，框架在每次执行时注入上下文实例——
+   * 方法即可通过上下文感知取消（注册
+   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}
+   * 或轮询[isCancelled]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.isCancelled}）。
+   * 不带尾参的方法仍可被取消（调用方/系统取消生效，取消收敛后execute()的Promise以16000139拒绝），
+   * 但方法感知不到取消、会运行至完成——对应入口意图的无参onExecute回退行为。
+   * 不设置（默认**false**）时，该意图的执行不可被取消，也不注入上下文。
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  cancellable?: boolean;
 }
 
 /**
@@ -400,6 +421,8 @@ declare interface FunctionIntentDecoratorInfo extends IntentDecoratorInfo {
  * >
  * > 静态方法所在的类需要通过export导出。
  * > 函数的参数名称、参数类型需要与意图定义的参数名称、参数类型保持一致。
+ * > 当**cancellable**设置为**true**时，函数可在最后一个参数额外声明InsightIntentExecutionContext类型以感知取消状态，
+ * > 该尾参不纳入意图参数schema，由框架在每次执行时自动注入。
  *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @stagemodelonly
@@ -476,6 +499,22 @@ declare interface EntryIntentDecoratorInfo extends IntentDecoratorInfo {
    * @since 26.1.0 dynamic
    */
   permissions?: string[];
+
+  /**
+   * 声明意图的可取消能力。设置为**true**时，意图纳入系统取消链路：该意图的执行可被调用方
+   * （通过[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
+   * 和系统（超时、资源约束）取消，且子类带
+   * [InsightIntentExecutionContext]{@link InsightIntentExecutionContext}参数的
+   * [onExecute]{@link @ohos.app.ability.InsightIntentEntryExecutor:InsightIntentEntryExecutor.onExecute}重载
+   * 在每次执行时收到上下文。不设置（默认**false**）时，该意图的执行不可被取消，
+   * 直接调用无参onExecute入口。
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  cancellable?: boolean;
 }
 
 /**
