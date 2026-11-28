@@ -1455,7 +1455,7 @@ declare namespace uiEffect {
 
     /**
      * 边缘光带距离图像主体边缘的宽度，单位为px。
-     * 边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制。
+     * 边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制，该区间以图像主体边缘为起点向外测量。
      * 取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。
      * 0.0表示无边缘光带；取值为outlineWidth时，边缘光带宽度等于描边宽度，覆盖整个描边区域。
      *

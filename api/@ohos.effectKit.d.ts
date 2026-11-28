@@ -421,7 +421,8 @@ declare namespace effectKit {
     dirIntensity: double;
     /**
      * Width of the edge light band away from the image subject edge, in px. The edge light band is drawn
-     * within the range of [outlineWidth - edgeLightWidth, outlineWidth]. Value range: [0.0, outlineWidth].
+     * within the range of [outlineWidth - edgeLightWidth, outlineWidth], measured outward from the image
+     * subject edge. Value range: [0.0, outlineWidth].
      * Values outside the value range are clamped to the boundary value. 0.0 indicates no edge light band.
      * When the value is outlineWidth, the edge light band width equals the outline width and covers the
      * entire outline.
