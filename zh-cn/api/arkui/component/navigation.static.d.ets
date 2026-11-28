@@ -2260,6 +2260,23 @@ export declare interface NavigationAttribute extends CommonMethod {
   default recoverable(recoverable: boolean | undefined): this;
 
   /**
+   * 配置Navigation是否可恢复。若配置为可恢复，当应用进程异常退出并重新冷启动时，可自动创建该Navigation，并恢复至异常退出时的路由栈。
+   *
+   * @param { Optional<boolean> } recoverable - Navigation是否可恢复，默认为不可恢复。
+   *        <br/>true：路由栈可恢复；false：路由栈不可恢复；undefined：路由栈不可恢复。
+   * @param { boolean } [navDestinationRecoverable] - NavDestination的[recoverable]{@link NavDestinationAttribute#recoverable}属性的默认值。默认不指定NavDestination的[recoverable]{@link NavDestinationAttribute#recoverable}属性的默认值。
+   *        <br/>true：NavDestination的[recoverable]{@link NavDestinationAttribute#recoverable}属性的默认值为true。
+   *        <br/>false：NavDestination的[recoverable]{@link NavDestinationAttribute#recoverable}属性的默认值为false。
+   *        <br/>undefined：不指定NavDestination的[recoverable]{@link NavDestinationAttribute#recoverable}属性的默认值。
+   *
+   * @returns { NavigationAttribute } Navigation的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default recoverable(recoverable: boolean | undefined, navDestinationRecoverable?: boolean): this;
+
+  /**
    * 控制分栏场景下是否显示拖拽条。该属性在PC/2in1设备上不生效。
    *
    * @param { boolean | undefined } isEnabled - 是否开启拖拽条，默认为无拖拽条样式。<br/>true：有拖拽条样式；false：无拖拽条样式。<br/>参数非法或为undefined时，
