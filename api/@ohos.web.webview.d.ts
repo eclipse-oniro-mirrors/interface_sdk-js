@@ -2354,9 +2354,11 @@ declare namespace webview {
      * > initialization of the ArkWeb kernel when initializing CookieManager. You need to initialize the ArkWeb kernel
      * > separately afterwards.
      * > 
-     * > - Since API version 26.0.1, when set to **true**, WebCookieManager interfaces can be called in non-UI threads.
+     * > - Since API version 26.0.1, after calling this interface and setting it to true, the WebCookieManager
+     * > interfaces support being used on non-UI threads.
      *
-     * @param { boolean } lazy - Controls whether to delay the initialization of the web engine.
+     * @param { boolean } lazy - Whether to delay the initialization of the ArkWeb kernel. 
+     *     The value **true** means to delay the initialization, and **false** means the opposite.
      * @syscap SystemCapability.Web.Webview.Core
      * @since 22 dynamic
      */
@@ -6359,6 +6361,18 @@ declare namespace webview {
      * Sets a URL trust list for the Web. Only URLs in the trust list are allowed to be loaded or navigated to.
      * Otherwise, they are intercepted and an alert page is displayed.
      *
+     * **Parameters in JSON format**
+     *
+     * | Name | Type | Mandatory | Description |
+     * | ---- | ---- | ---- | ---- |
+     * | scheme | string | No | Optional parameter. The supported protocols are HTTP and HTTPS. |
+     * | host | string | Yes | Mandatory parameter. Exact match: the request is allowed only when the host field
+     * of the URL exactly matches the rule field. Multiple rules can take effect simultaneously for the same host. |
+     * | port | number | No | Optional parameter. If not set, this item is not matched. |
+     * | path | string | No | Optional parameter. If not set, this item is not matched. This field uses prefix matching.
+     * For example, in **pathA/pathB/pathC**, all level-3 directories such as **pathC** can be accessed, which must be
+     *  a complete directory name or file name. Partial matching is not allowed. |
+     *
      * @param { string } urlTrustList - URL whitelist, configured in JSON format. The maximum size is 10 MB.<br/>The
      *     whitelist setting API uses an overwrite mode. When the API is called multiple times, the last setting takes
      *     effect.<br/>When this parameter is set to an empty string, the whitelist is canceled and access to all URLs
@@ -6393,6 +6407,35 @@ declare namespace webview {
      * Sets a URL trust list for the Web. Only URLs in the trust list are allowed to be loaded or navigated to.
      * Otherwise, they are intercepted and an alert page is displayed. This API extends the control over opaque origin
      * URLs and wildcard rules.
+     *
+     * **Parameters in JSON format**
+     *
+     * | Name | Type | Mandatory | Description |
+     * | ---- | ---- | ---- | ---- |
+     * | scheme | string | No | Optional parameter. The supported protocols are HTTP and HTTPS. |
+     * | host | string | Yes | Mandatory parameter.<br/>When **supportWildcard** is **false**, exact match is used,
+     * meaning the URL host field must exactly match the rule field for the request to be allowed. Multiple rules
+     * can take effect simultaneously for the same host.<br/>When **supportWildcard** is **true**, the wildcard \*
+     * can be used for arbitrary string matching. The matching rules are as follows:<br/>1. The host is segmented
+     * by ".". <br/>2. A single wildcard \* matches only one segment. For example, `www.*.com` matches
+     * `www.example.com` but not `www.example1.example2.com`.<br/>3. Multiple wildcards can be used to match
+     * multiple segments. For example, `www.*.*` matches `www.example.com` but not `www.example1.example2.com`.
+     * <br/>4. Wildcards can only be used alone. Consecutive \* characters or combining \* with other strings is
+     * not supported, for example, `**.example.com` or `*ww.example.com`.<br/>5. Wildcards cannot be used for IP
+     * address matching. For example, `127.0.0.*` cannot match `127.0.0.1`.<br/>6. For non-ASCII hosts (such as
+     * Chinese domain names), IDN conversion must be performed in advance. |
+     * | port | number | No | Optional field. If not set, this item is not matched. |
+     * | path | string | No | Optional field. If not set, this item is not matched.<br/>When **supportWildcard** is
+     * **false**, prefix matching is used. Taking `pathA/pathB/pathC` as an example: all content under the
+     * three-level directory `pathA/pathB/pathC` is allowed, where pathC must be a complete directory name or file
+     * name. Partial matching is not supported.<br/>When **supportWildcard** is **true**, the wildcard \* can be
+     * used for arbitrary string matching. The matching rules are as follows:<br/>1. The path is segmented by "/".
+     * <br/>2. If the wildcard \* is not the last segment, it matches only one segment. For example,
+     * `pathA/*\/pathD` matches `pathA/pathB/pathD` but not `pathA/pathB/pathC/pathD`.<br/>3. If the wildcard \* is
+     * the last segment, it can match multiple subsequent segments. For example, `pathA/*` matches `pathA/pathB`
+     * and also `pathA/pathB/pathC`; it can also match files such as `pathA/xxx.txt`.<br/>4. Wildcards can only be
+     * used alone. Multiple \* characters or combining \* with other strings is not supported, for example,
+     * `**\/pathA/pathB` or `path*\/pathB/pathC`.<br/>5. The URL part in the rule must be URL-encoded. |
      *
      * @param { string } urlTrustList - URL whitelist configured in JSON format, with a maximum size of 10 MB.<br/>The
      *     whitelist setting uses an overwrite mode. When this API is called multiple times, the last setting takes

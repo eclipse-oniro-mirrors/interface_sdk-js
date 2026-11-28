@@ -5839,6 +5839,18 @@ declare namespace webview {
     /**
      * 设置Web的URL白名单，只有白名单内的URL才能允许加载/跳转，否则将拦截并弹出告警页。
      *
+     * **白名单json格式参数**
+     *
+     * | 字段 | 参数类型 | 必填 | 参数描述 |
+     * | ---- | ---- | ---- | ---- |
+     * | scheme | string | 否 | 可选参数，不设置即不匹配该项，支持协议：http、https。 |
+     * | host | string | 是 | 必选参数，精准匹配，即URL的host字段和规则字段完全一致才会放行，
+     * 可允许同一host多条规则同时生效。 |
+     * | port | number | 否 | 可选字段，不设置即不匹配该项。 |
+     * | path | string | 否 | 可选字段，不设置即不匹配该项，匹配方式为前缀匹配，
+     * 以"pathA/pathB/pathC"为例：pathA/pathB/pathC三级目录下全部允许访问，
+     * 其中pathC必须是完整的目录名或者文件名，不允许部分匹配。 |
+     *
      * @param { string } urlTrustList - URL白名单列表，使用json格式配置，最大支持10MB。<br/>白名单设置接口为覆盖方式，多次调用接口时，以最后一次设置为准。<br/>当本参数为空字符串
      *     时，表示取消白名单，放行所有URL的访问。
      *     <br/>json格式示例：
@@ -5869,6 +5881,31 @@ declare namespace webview {
 
     /**
      * 设置Web的URL白名单，只有白名单内的URL才能允许加载/跳转，否则将拦截并弹出告警页。扩展了对Opaque Origin URL以及通配符规则的控制能力。
+     *
+     * **白名单json格式参数**
+     *
+     * | 字段 | 参数类型 | 必填 | 参数描述 |
+     * | ---- | ---- | ---- | ---- |
+     * | scheme | string | 否 | 可选参数，不设置即不匹配该项，支持协议：http、https。 |
+     * | host | string | 是 | 必选参数。<br/>当supportWildcard为false时，精准匹配，即URL的host字段和规则字段
+     * 完全一致才会放行，可允许同一host多条规则同时生效。<br/>当supportWildcard为true时，允许使用通配符\*
+     * 进行任意字符串匹配，匹配规则如下：<br/>1. host以“.”进行分段。<br/>2. 一个通配符\*只能匹配一个段。
+     * 例如`www.*.com`只能匹配`www.example.com`，不能匹配`www.example1.example2.com`。<br/>3. 可以使用
+     * 多个通配符匹配多个段。例如`www.*.*`，可以匹配`www.example.com`，不能匹配
+     * `www.example1.example2.com`。<br/>4. 通配符只能单独使用，不支持连续多个\*或者与其他的字符串一起使用，
+     * 例如`**.example.com`，或者`*ww.example.com`是不支持的。<br/>5. 通配符不能用在IP地址的匹配上。
+     * 例如`127.0.0.*`无法匹配`127.0.0.1`。<br/>6. 如果是非ASCII的host（例如中文域名等），需要提前进行
+     * IDN转换。 |
+     * | port | number | 否 | 可选字段，不设置即不匹配该项。 |
+     * | path | string | 否 | 可选字段，不设置即不匹配该项。<br/>当supportWildcard为false时，匹配方式为前缀匹配，
+     * 以`pathA/pathB/pathC`为例：`pathA/pathB/pathC`三级目录下全部允许访问，其中pathC必须是完整的目录名
+     * 或者文件名，不支持部分匹配。<br/>当supportWildcard为true时，允许使用通配符\*进行任意字符串匹配，
+     * 匹配规则如下：<br/>1. path以“/”进行分段。<br/>2. 如果通配符\*不是最后一段，那只能匹配一个段。
+     * 例如`pathA/*\/pathD`，只能匹配`pathA/pathB/pathD`，不能匹配`pathA/pathB/pathC/pathD`。<br/>3.
+     * 如果通配符\*是最后一段，则可以匹配后续的多个段。例如`pathA/*`，可以匹配`pathA/pathB`，也可以匹配
+     * `pathA/pathB/pathC`；也可以匹配文件类例如`pathA/xxx.txt`。<br/>4. 通配符只能单独使用，不支持多个\*
+     * 或者与其他的字符串一起使用，例如`**\/pathA/pathB`，或者`path*\/pathB/pathC`是不支持的。<br/>5.
+     * 规则中URL部分需要做URL-encoded转换。 |
      *
      * @param { string } urlTrustList - URL白名单列表，使用json格式配置，最大支持10MB。<br/>白名单设置接口为覆盖方式，多次调用接口时，以最后一次设置为准。<br/>当本参数为空字符串
      *     时，表示取消白名单，放行所有URL的访问。

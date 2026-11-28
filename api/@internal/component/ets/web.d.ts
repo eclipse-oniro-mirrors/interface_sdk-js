@@ -8342,7 +8342,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    *
    * > **NOTE**
    * >
-   * > - When `onInterceptRequest` returns a custom response, you must set the MIME type through
+   * > - When **onInterceptRequest** returns a custom response, you must set the MIME type through
    * > [setResponseMimeType]{@link WebResourceResponse#setResponseMimeType}. If you do not want to set the MIME type,
    * > use [WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler} instead.
    * >
@@ -8351,14 +8351,14 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > [WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler} based on service requirements.
    *
    * @param { function } callback - Callback invoked when the **Web** component is about to load a URL.
-   *     <br>The return value is [WebResourceResponse]{@link ./web}. If response data is returned, the data is loaded
-   *     based on the response data. If no response data is returned, null is returned, indicating that the data is
-   *     loaded in the original mode. [since 9 - 11]
+   *     <br>The return value is [WebResourceResponse]{@link WebResourceResponse}. If response data is returned,
+   *     the data is loaded based on the response data. If no response data is returned, null is returned, indicating
+   *     that the data is loaded in the original mode. [since 9 - 11]
    * @param { Callback<OnInterceptRequestEvent, WebResourceResponse> } callback - Callback invoked when the **Web**
    *     component is about to load a URL.
-   *     <br>The return value is [WebResourceResponse]{@link ./web}. If response data is returned, the data is loaded
-   *     based on the response data. If no response data is returned, null is returned, indicating that the data is
-   *     loaded in the original mode. [since 12]
+   *     <br>The return value is [WebResourceResponse]{@link WebResourceResponse}. If response data is returned,
+   *     the data is loaded based on the response data. If no response data is returned, null is returned, indicating
+   *     that the data is loaded in the original mode. [since 12]
    * @returns { WebAttribute } If the response value is null, the Web will continue to load the resources.
    *     Otherwise, the response value will be used
    * @syscap SystemCapability.Web.Webview.Core
