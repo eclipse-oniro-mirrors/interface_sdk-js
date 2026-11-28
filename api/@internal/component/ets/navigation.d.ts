@@ -3067,6 +3067,30 @@ declare class NavigationAttribute extends CommonMethod<NavigationAttribute> {
   recoverable(recoverable: Optional<boolean>): NavigationAttribute;
 
   /**
+   * Indicates whether the navigation can be restored. If this parameter is set to Recoverable, the navigation is
+   * automatically created and restored to the routing stack when the application process exits abnormally and then
+   * restarts in cold mode.
+   *
+   * @param { Optional<boolean> } recoverable - Indicates whether the navigation can be restored. By default, the
+   *     navigation cannot be restored. <br/>true: The route stack can be restored. false: The route stack cannot be
+   *     restored. undefined: The route stack cannot be restored.
+   * @param { boolean } [navDestinationRecoverable] - Default value for the
+   *     [recoverable]{@link NavDestinationAttribute#recoverable} attribute of NavDestination. Default does not specify
+   *     the default value for the [recoverable]{@link NavDestinationAttribute#recoverable} property of NavDestination.
+   *     <br/>true: The default value of the [recoverable]{@link NavDestinationAttribute#recoverable} attribute of
+   *     NavDestination is true. <br/>false: The default value of the
+   *     [recoverable]{@link NavDestinationAttribute#recoverable} attribute of NavDestination is false. <br/>undefined:
+   *     The default value of the [recoverable]{@link NavDestinationAttribute#recoverable} attribute of NavDestination
+   *     is not specified.
+   *
+   * @returns { NavigationAttribute }- Attribute object of Navigation.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  recoverable(recoverable: Optional<boolean>, navDestinationRecoverable?: boolean): NavigationAttribute;
+
+  /**
    * Sets whether to display a drag bar in split-column scenarios. This attribute has no effect on PCs/2-in-1 devices.
    *
    * @param { Optional<boolean> } isEnabled - Whether to enable the drag bar. By default, there is no drag bar.
