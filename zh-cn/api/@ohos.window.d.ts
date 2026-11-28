@@ -11801,7 +11801,7 @@ declare namespace window {
      *
      * @param { Record<string, Object> } [wantParameters] - 拉起窗口时会给主窗传递的自定义参数，主窗会在触发
      *     [onNewWant]{@link @ohos.app.ability.AbilityLifecycleCallback:AbilityLifecycleCallback#onNewWant?(ability: UIAbility)}
-     *     回调时收到。默认值为空，代表不向主窗传入任何自定义参数。
+     *     回调时收到。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 801 - Capability not supported.
      *     Failed to call the API due to limited device capabilities.
