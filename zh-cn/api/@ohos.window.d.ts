@@ -11799,9 +11799,9 @@ declare namespace window {
      * 将当前窗口的主窗口恢复到前台显示，如果主窗口已处于前台，则会抬升主窗层级。此接口仅适用于类型为[TYPE_FLOAT]{@link @ohos.window:window.WindowType}的窗口，并且需在窗口触发过
      * [DOWN]{@link ./@internal/component/ets/enums:TouchType}事件后才能调用。使用Promise异步回调。
      *
-     * @param { Record<string, Object> } [wantParameters] - Want parameters.
-     *     Custom want parameter delivered when restoring the main window.
-     *     Want parameters are used for UIAbility onNewWant.
+     * @param { Record<string, Object> } [wantParameters] - 拉起窗口时会给主窗传递的自定义参数，主窗会在触发
+     *     [onNewWant]{@link @ohos.app.ability.AbilityLifecycleCallback:AbilityLifecycleCallback#onNewWant?(ability: UIAbility)}
+     *     回调时收到。默认值为空，代表不向主窗传入任何自定义参数。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 801 - Capability not supported.
      *     Failed to call the API due to limited device capabilities.

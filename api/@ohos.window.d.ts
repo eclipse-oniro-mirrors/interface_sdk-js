@@ -12472,9 +12472,11 @@ declare namespace window {
      * [DOWN]{@link DOWN} event is triggered in the windows. This API uses a
      * promise to return the result.
      *
-     * @param { Record<string, Object> } [wantParameters] - Want parameters.
-     *     Custom want parameter delivered when restoring the main window.
-     *     Want parameters are used for UIAbility onNewWant.
+     * @param { Record<string, Object> } [wantParameters] - Custom parameters passed to the main window when the window
+     *     is started. The main window will receive the parameters when the
+     *     [onNewWant]{@link @ohos.app.ability.AbilityLifecycleCallback:AbilityLifecycleCallback#onNewWant?(ability: UIAbility)}
+     *     callback is triggered. The default value is null, indicating that no custom parameters are passed to the
+     *     main window.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 801 - Capability not supported.
      *     Failed to call the API due to limited device capabilities.

@@ -949,7 +949,7 @@ declare namespace PiPWindow {
      *     <br>3.The main window is not shown (non-auto-start scenario).
      *     <br>4.Navigation component operation failed.
      * @throws { BusinessError } 1300014 - PiP internal error. Possible cause:
-     *     Internal error, failed to show the PiP window. such as insufficient resources or abnormal window service.
+     *     Internal error, failed to show the PiP window. Such as insufficient resources or abnormal window service.
      * @throws { BusinessError } 1300015 - Repeated PiP operation.
      * @throws { BusinessError } 1300034 - This operation conflicts with other floating windows. Possible cause:
      *     App has already started float view. [since 26.0.0]
