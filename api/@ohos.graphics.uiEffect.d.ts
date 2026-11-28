@@ -1640,9 +1640,9 @@ declare namespace uiEffect {
     /**
      * Edge feathering degree. Value range: [0.0, 1.0]; values outside the value range are clamped to the
      * boundary value. 0.0 indicates no feathering, and 1.0 indicates the entire edge light band is feathered.
-     * Define the two ends of the edge light band, from the far end to the end close to the
-     * image, as 1.0 and 0.0: the edge light intensity remains unchanged from 1.0 to the feathering degree,
-     * and becomes 0.0 from the feathering degree to 0.0, creating a visual transition effect.
+     * Define the two ends of the edge light band, from the far end to the end close to the image, as 1.0
+     * and 0.0: the edge light intensity remains unchanged from the 1.0 end to the feathering degree, and
+     * gradually fades to 0.0 from the feathering degree to the 0.0 end, creating a smooth transition effect.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1680,9 +1680,9 @@ declare namespace uiEffect {
     edgeDarkIntensity: double;
 
     /**
-     * Spot light position. The coordinate origin is at the top-left corner, the positive X-axis points
-     * right, and the positive Y-axis points downward. The x and y components indicate the horizontal and
-     * vertical coordinates respectively, in px. The value is unrestricted.
+     * Spot light position. The coordinate origin is at the top-left corner of the image, the positive
+     * X-axis points right, and the positive Y-axis points downward. The x and y components indicate the
+     * horizontal and vertical coordinates respectively, in px. The value is unrestricted.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi
@@ -1755,9 +1755,9 @@ declare namespace uiEffect {
     frequency: double;
 
     /**
-     * Spectrum flow direction, perpendicular to the spectrum stripes. The positive X-axis points
-     * right, and the positive Y-axis points downward. When the value is (0, 0), the spectrum stripes
-     * are arranged along the vertical direction.
+     * Spectrum flow direction, perpendicular to the spectrum stripes. The coordinate origin is at the
+     * top-left corner of the image, the positive X-axis points right, and the positive Y-axis points
+     * downward. When the value is (0, 0), the spectrum stripes are arranged along the vertical direction.
      *
      * @syscap SystemCapability.Graphics.Drawing
      * @systemapi

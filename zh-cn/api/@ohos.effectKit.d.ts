@@ -362,8 +362,8 @@ declare namespace effectKit {
     /**
      * 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示不羽化，
      * 1.0表示整个边缘光带均参与羽化。
-     * 记边缘光带由远到靠近图像的两边为1.0和0.0，边缘光强在1.0到羽化程度内保持不变，
-     * 从羽化程度到0.0时边缘光强变为0.0，视觉上起到过渡效果。
+     * 记边缘光带远离图像的一端为1.0、靠近图像的一端为0.0，边缘光强在1.0到羽化程度之间保持不变，
+     * 在羽化程度到0.0之间逐渐衰减至0.0，视觉上起到平滑过渡效果。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -395,7 +395,7 @@ declare namespace effectKit {
      */
     edgeDarkIntensity: double;
     /**
-     * 点光源位置，坐标原点在左上角，x轴向右为正，y轴向下为正，x和y分量分别表示横坐标和纵坐标，单位为px，取值不限。
+     * 点光源位置，坐标原点为图像左上角，x轴向右为正，y轴向下为正，x和y分量分别表示横坐标和纵坐标，单位为px，取值不限。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -455,7 +455,7 @@ declare namespace effectKit {
      */
     frequency: double;
     /**
-     * 光谱流动方向，与光谱条纹垂直。x轴向右为正，y轴向下为正。
+     * 光谱流动方向，与光谱条纹垂直。坐标原点为图像左上角，x轴向右为正，y轴向下为正。
      * 取值为(0, 0)时，光谱条纹沿竖直方向排列。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
