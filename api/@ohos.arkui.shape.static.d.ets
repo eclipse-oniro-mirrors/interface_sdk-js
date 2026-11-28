@@ -236,7 +236,7 @@ export declare class RectShape extends BaseShape {
      * @stagemodelonly
      * @since 23 static
      */
-     radius(radius: double | string | Array<double | string>): this;
+    radius(radius: double | string | Array<double | string>): this;
 }
 
 /**
@@ -300,7 +300,7 @@ export declare class AnimatableRectShape extends BaseShape {
      * @stagemodelonly
      * @since 26.1.0 static
      */
-    radius(radius: number | string | Array<double | string>): this;
+    radius(radius: double | string | Array<double | string>): this;
 }
 /**
  * Defines a circle drawing class.
