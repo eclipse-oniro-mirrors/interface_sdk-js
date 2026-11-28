@@ -267,6 +267,65 @@ export declare class RectShape extends BaseShape {
      */
     radius(radius: double | string | Array<double | string>): this;
 }
+
+/**
+ * 表示用于[clipShape]{@link CommonMethod#clipShape}接口的可动画矩形形状。与[RectShape]{@link RectShape}不同，
+ * AnimatableRectShape的宽高可以通过[animateTo]{@link @ohos.arkui.UIContext:UIContext#animateTo}或
+ * [animation]{@link CommonMethod@animation}产生动画。
+ *
+ * @extends BaseShape
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare class AnimatableRectShape extends BaseShape {
+    /**
+     * 用于创建AnimatableRectShape对象的构造函数。
+     *
+     * @param { RectShapeOptions | RoundRectShapeOptions } [options] - 矩形参数。如果不传入，使用默认尺寸，默认宽度为0vp，
+     *     默认高度为0vp，默认圆角半径为0vp。
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    constructor(options?: RectShapeOptions | RoundRectShapeOptions);
+    /**
+     * 设置AnimatableRectShape的圆角半径宽度。
+     *
+     * @param { double | string } rWidth - 矩形形状圆角半径的宽度。<br/> 若类型为double，有效值范围为[0, +∞)，
+     *     若类型为string，该值必须符合[Length]{@link Length}类型规范。<br/>单位：vp<br/>取值为异常值时按照0vp处理。
+     * @returns { this } AnimatableRectShape对象，可用于链式调用。
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    radiusWidth(rWidth: double | string): this;
+    /**
+     * 设置AnimatableRectShape的圆角半径高度。
+     *
+     * @param { double | string } rHeight - 矩形形状圆角半径的高度。 <br/> 若类型为double，有效值范围为[0, +∞)，
+     *     若类型为string，该值必须符合[Length]{@link Length}类型规范。<br/>单位：vp<br/>取值为异常值时按照0vp处理。
+     * @returns { this } AnimatableRectShape对象，可用于链式调用。
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    radiusHeight(rHeight: double | string): this;
+    /**
+     * 设置AnimatableRectShape的圆角半径。
+     *
+     * @param { double | string | Array<double | string> } radius - 矩形形状的圆角半径。仅接受数组的前四个元素，
+     *     分别为矩形左上、右上、左下、右下的圆角半径。
+     *     <br>若类型为double，有效值范围为[0, +∞)，若类型为string，该值必须符合[Length]{@link Length}类型规范。
+     *     <br>单位：vp。
+     *     <br>取值为异常值时按照0vp处理。
+     * @returns { this } AnimatableRectShape对象，可用于链式调用。
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    radius(radius: double | string | Array<double | string>): this;
+}
 /**
  * 用于clipShape和maskShape接口的圆形形状。
  * 

@@ -29,7 +29,7 @@ import Want from '../../@ohos.app.ability.Want';
 import { IntentionCode } from '../../@ohos.multimodalInput.intentionCode';
 import { SymbolGlyphModifier } from '../../arkui/SymbolGlyphModifier';
 import { ImageModifier } from '../../arkui/ImageModifier';
-import { CircleShape, EllipseShape, PathShape, RectShape } from '../../@ohos.arkui.shape';
+import { CircleShape, EllipseShape, PathShape, RectShape, AnimatableRectShape } from '../../@ohos.arkui.shape';
 import uiObserver from '@ohos.arkui.observer';
 import { UIContext as _UIContext } from '../../@ohos.arkui.UIContext';
 import { DrawContext as _DrawContext, LengthMetrics } from '../../arkui/Graphics';
@@ -13110,6 +13110,21 @@ export declare interface CommonMethod {
     * @since 23 static
     */
     default clipShape(value: CircleShape | EllipseShape | PathShape | RectShape | undefined): this;
+    /**
+    * Clips this component according to the specified shape (which may include position information).
+    *
+    * > **NOTE**
+    * >
+    * > The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
+    *
+    * @param { AnimatableRectShape | undefined } value - Shape that the component will be clipped into. The clipped area remains responsive to bound gesture events.
+    *     <br>When set to **undefined**, the shape clip is removed.
+    * @returns { this }
+    * @syscap SystemCapability.ArkUI.ArkUI.Full
+    * @stagemodelonly
+    * @since 26.1.0 static
+    */
+    default clipShape(value: AnimatableRectShape | undefined): this;
     /**
      * Adds a mask to the component to indicate the progress.
      *

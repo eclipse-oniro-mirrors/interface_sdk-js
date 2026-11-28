@@ -29,7 +29,7 @@ import Want from '../../@ohos.app.ability.Want';
 import { IntentionCode } from '../../@ohos.multimodalInput.intentionCode';
 import { SymbolGlyphModifier } from '../../arkui/SymbolGlyphModifier';
 import { ImageModifier } from '../../arkui/ImageModifier';
-import { CircleShape, EllipseShape, PathShape, RectShape } from '../../@ohos.arkui.shape';
+import { CircleShape, EllipseShape, PathShape, RectShape, AnimatableRectShape } from '../../@ohos.arkui.shape';
 import uiObserver from '@ohos.arkui.observer';
 import { UIContext as _UIContext } from '../../@ohos.arkui.UIContext';
 import { DrawContext as _DrawContext, LengthMetrics } from '../../arkui/Graphics';
@@ -14317,6 +14317,21 @@ export declare interface CommonMethod {
      * @since 23 static
      */
     default clipShape(value: CircleShape | EllipseShape | PathShape | RectShape | undefined): this;
+    /**
+     * 按指定的形状（形状中可包含位置信息）对当前组件进行裁剪。
+     * 
+     * > **说明：**  
+     * >
+     * > 形状中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}属性对clipShape接口不生效。
+     *
+     * @param { AnimatableRectShape | undefined } value - 组件将被裁剪成的形状。被裁剪区域仍会对绑定的手势事件保持响应。
+     *     <br/>设置为undefined时，恢复为不添加形状裁剪。
+     * @returns { this }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default clipShape(value: AnimatableRectShape | undefined): this;
     /**
      * 为组件上添加可调节进度的遮罩。
      *

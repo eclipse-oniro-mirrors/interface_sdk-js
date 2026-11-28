@@ -236,7 +236,71 @@ export declare class RectShape extends BaseShape {
      * @stagemodelonly
      * @since 23 static
      */
-    radius(radius: double | string | Array<double | string>): this;
+     radius(radius: double | string | Array<double | string>): this;
+}
+
+/**
+ * Represents an animatable rectangle shape used in the [clipShape]{@link CommonMethod#clipShape} API. Unlike [RectShape]{@link RectShape},
+ * the width and height of an AnimatableRectShape can be animated through [animateTo]{@link @ohos.arkui.UIContext:UIContext#animateTo} or
+ * [animation]{@link CommonMethod@animation}.
+ *
+ * @extends BaseShape
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare class AnimatableRectShape extends BaseShape {
+    /**
+     * A constructor used to create an **AnimatableRectShape** object.
+     *
+     * @param { RectShapeOptions | RoundRectShapeOptions } [options] - Rectangle parameters. If not passed in, the default
+     *     size is used, with a default width of 0 vp, a default height of 0 vp, and a default corner radius of 0 vp.
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    constructor(options?: RectShapeOptions | RoundRectShapeOptions);
+    /**
+     * Sets the width of the corner radius for AnimatableRectShape.
+     *
+     * @param { double | string } rWidth - Width of the corner radius of the rectangle shape.
+     *     <br>If the type is double, the value range is [0, +∞); if the type is string, the value is specified by [Length]{@link Length}.
+     *     <br>Unit: vp
+     *     <br>If the value is abnormal, 0 vp is used.
+     * @returns { this }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    radiusWidth(rWidth: double | string): this;
+    /**
+     * Sets the height of the corner radius for AnimatableRectShape.
+     *
+     * @param { double | string } rHeight - Height of the corner radius of the rectangle shape.
+     *     <br>If the type is double, the value range is [0, +∞); if the type is string, the value is specified by [Length]{@link Length}.
+     *     <br>Unit: vp
+     *     <br>If the value is abnormal, 0 vp is used.
+     * @returns { this }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    radiusHeight(rHeight: double | string): this;
+    /**
+     * Sets the corner radius for AnimatableRectShape.
+     *
+     * @param { double | string | Array<double | string> } radius - Corner radius of the rectangle shape. Only the first
+     *     four elements of the array are accepted, which represent the corner radii of the top-left, top-right,
+     *     bottom-left, and bottom-right corners of the rectangle, respectively.
+     *     <br>If the type is double, the value range is [0, +∞); if the type is string, the value is specified by [Length]{@link Length}.
+     *     <br>Unit: vp
+     *     <br>If the value is abnormal, 0 vp is used.
+     * @returns { this }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    radius(radius: number | string | Array<double | string>): this;
 }
 /**
  * Defines a circle drawing class.

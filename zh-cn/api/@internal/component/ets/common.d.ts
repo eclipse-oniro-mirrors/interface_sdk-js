@@ -20292,6 +20292,17 @@ declare type PathShape = import('../api/@ohos.arkui.shape').PathShape;
 declare type RectShape = import('../api/@ohos.arkui.shape').RectShape;
 
 /**
+ * 导入AnimatableRectShape类型对象。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 12 dynamic
+ */
+declare type AnimatableRectShape = import('../api/@ohos.arkui.shape').AnimatableRectShape;
+
+/**
 * 定义可选类型，其值可以是undefined。
 *
  * @unionmember { T } 表示泛型T所指定的类型。
@@ -24772,6 +24783,33 @@ declare class CommonMethod<T> {
    * @since 18 dynamic
    */
   clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): T;
+
+  /**
+   * 按指定的形状（形状中可包含位置信息）对当前组件进行裁剪。与
+   * [clipShape<sup>18+</sup>]{@link CommonMethod#clipShape(value: Optional<CircleShape | EllipseShape | PathShape | RectShape>)}
+   * 相比，新增了对AnimatableRectShape类型的支持。
+   * 
+   * > **说明：**
+   * >
+   * > - 不同的形状支持的属性范围不同，路径是一种形状，除此之外还有椭圆、矩形等形状。
+   * >
+   * > - 路径的形状不支持设置宽度和高度。具体形状支持的属性参考具体[形状]{@link @ohos.arkui.shape}的文档。
+   * >
+   * > - 形状中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}属性对clipShape接口不生效。
+   *
+   * @param { Optional<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape> } shape -
+   *     按指定的形状（形状中可包含位置信息）对当前组件进行裁剪。
+   *     <br>被裁剪仍可响应绑定的手势事件。
+   *     <br>当shape的值为undefined时，恢复为不添加指定形状的裁剪。
+   * @returns { T } 返回当前组件，用于链式调用。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @form
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape>): T;
 
   /**
    * 为组件添加可调节进度的遮罩，遮罩覆盖在组件内容上方，通过进度值控制遮罩的显示范围。
