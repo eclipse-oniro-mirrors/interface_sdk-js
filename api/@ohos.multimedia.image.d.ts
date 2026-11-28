@@ -5684,6 +5684,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * {@link image.PixelMap.unpinPurgeableMemory} call.
      * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link image.PixelMap.release()}.
      * For decoding-time association conditions, see {@link image.DecodingOptions.purgeableMode}.
+     * This synchronous operation can block the UI thread during rebuilding; use it with care.
      * Calling this API on a PixelMap not associated with purgeable memory, or when purgeable support is disabled,
      * throws error code 7600201. During a rebuild callback, the same thread must not call
      * `pinPurgeableMemory`, `unpinPurgeableMemory`, or `disablePurgeable` on the PixelMap being rebuilt;
@@ -5703,6 +5704,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     /**
      * Unpins purgeable PixelMap memory by releasing one pin reference held by the caller.
      * Call this API after the caller stops reading or writing the pixel content.
+     * This operation is synchronous.
      * Each successful call decreases the pin count by exactly one.
      * The first Unpin after decoding can release the initial reference without a preceding explicit Pin.
      * If the pin count is already zero, this call fails and throws error code 7600308. The count is not decremented.
@@ -5734,6 +5736,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * A call to {@link image.PixelMap.isPurgeable} returns false, and Pin or Unpin throws error code 7600201.
      * Calling this API on a PixelMap not associated with purgeable memory succeeds without further action.
      * The PixelMap must still be released through {@link image.PixelMap.release()} when no longer needed.
+     * This synchronous operation can block the UI thread during restoration; use it with care.
      * During a rebuild callback, the same thread must not call `pinPurgeableMemory`, `unpinPurgeableMemory`, or
      * `disablePurgeable` on the PixelMap being rebuilt; such calls throw error code 7600201.
      * If the internal Pin or pixel restoration fails, this API throws error code 7600307.
