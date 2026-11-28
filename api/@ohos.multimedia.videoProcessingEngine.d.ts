@@ -14,7 +14,7 @@
  */
 
 /**
- * @file Provides the capability of image quality processing.
+ * @file Video Processing Engine
  * @kit ImageKit
  */
 
