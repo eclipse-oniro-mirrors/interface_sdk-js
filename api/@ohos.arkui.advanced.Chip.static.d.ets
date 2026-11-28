@@ -34,6 +34,7 @@ import {
   Component,
   Resource,
   LocalizedPadding,
+  VibrancyMode
 } from './@ohos.arkui.component';
 import { SymbolGlyphModifier } from './@ohos.arkui.modifier';
 import uiMaterial from './@ohos.arkui.uiMaterial';
@@ -647,6 +648,21 @@ export interface ChipOptions {
     * @noninterop
     */
   activatedBackgroundSystemMaterial?: uiMaterial.Material;
+
+  /**
+   * Sets the brightness and dimming mode when the component is activated. After setting, the foreground icon and text
+   * are brightened or darkened to improve the readability of the transparent material background. This parameter is
+   * valid only for devices with medium and high computing power. The device computing power level can be obtained
+   * through the
+   * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}
+   * interface. Default value: VibrancyMode.DISABLED. If the value is undefined, the default value is used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  activatedVibrancyMode?: VibrancyMode;
 
   /**
    * Chip radius.
