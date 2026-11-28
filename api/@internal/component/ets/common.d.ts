@@ -30292,50 +30292,50 @@ declare class ScrollableCommonMethod<T> extends CommonMethod<T> {
   edgeEffect(edgeEffect: EdgeEffect, options?: EdgeEffectOptions): T;
 
   /**
-   * Sets whether to enable the edge fading effect and the length of the fading edge.
-   * 
+   * Sets whether to enable the edge fade effect and the edge fade length.
+   *
    * > **NOTE**
    * >
-   * > **fadingEdge** is implemented by setting the [overlay]{@link CommonMethod#overlay} attribute and the 
-   * > [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)} attribute (with the parameter 
-   * > values **BlendMode.SRC_OVER** and **BlendApplyType.OFFSCREEN**). When **fadingEdge** takes effect, it overrides 
-   * > the **.overlay()** and **.blendMode()** attributes of the original component, and causes the APIs that require 
-   * > screen capture of the current component and its child components to fail to capture the correct image. The APIs 
-   * > that require screen capture include [blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)}, 
-   * > [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)}, 
-   * > [brightness]{@link CommonMethod#brightness(value: number)}, [visualEffect]{@link CommonMethod#visualEffect}, 
-   * > [grayscale]{@link CommonMethod#grayscale(value: number)}, [saturate]{@link CommonMethod#saturate(value: number)},
-   * > [contrast]{@link CommonMethod#contrast(value: number)}, 
-   * > [invert]{@link CommonMethod#invert(value: number | InvertOptions)}, 
-   * > [sepia]{@link CommonMethod#sepia(value: number)}, 
-   * > [hueRotate]{@link CommonMethod#hueRotate(value: number | string)}, 
-   * > [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)}, 
-   * > [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)}, 
-   * > [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)}, 
-   * > [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}, and 
-   * > [backgroundBrightness]{@link CommonMethod#backgroundBrightness(params: BackgroundBrightnessOptions)}.
+   * > - fadingEdge is implemented by setting the [overlay]{@link CommonMethod#overlay} and
+   * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)} attributes (the parameter
+   * >   values are BlendMode.SRC_OVER and BlendApplyType.OFFSCREEN). When fadingEdge takes effect, the .overlay() and
+   * >   .blendMode() attributes of the original component are overwritten. As a result, the interfaces of the current
+   * >   component and its subcomponents that require screenshots cannot be captured correctly. The following
+   * >   interfaces require screen capture: [blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)},
+   * >   [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)},
+   * >   [brightness]{@link CommonMethod#brightness(value: number)}, [visualEffect]{@link CommonMethod#visualEffect},
+   * >   [grayscale]{@link CommonMethod#grayscale(value: number)}, [saturate]{@link CommonMethod#saturate(value: number)},
+   * >   [contrast]{@link CommonMethod#contrast(value: number)}, and
+   * >   [invert]{@link CommonMethod#invert(value: number | InvertOptions)},
+   * >   [sepia]{@link CommonMethod#sepia(value: number)},
+   * >   [hueRotate]{@link CommonMethod#hueRotate(value: number | string)},
+   * >   [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)},
+   * >   [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)},
+   * >   [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)},
+   * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)},
+   * >   [backgroundBrightness]{@link CommonMethod#backgroundBrightness(params: BackgroundBrightnessOptions)}.
    * >
-   * > When **fadingEdge** takes effect, it is recommended not to set the [background]{@link CommonMethod#background} 
-   * > related attributes on the component on which the **fadingEdge** attribute is set, because doing so affects the 
-   * > fading display effect.
+   * > - When fadingEdge takes effect, you are advised not to set the [background]{@link CommonMethod#background}
+   * >   attributes on the component where the fadingEdge attribute is set. Otherwise, the faded display effect will
+   * >   be affected.
    * >
-   * > When **fadingEdge** takes effect, it is recommended not to set the 
-   * > [systemMaterial]{@link CommonMethod#systemMaterial} related attributes on the component on which the 
-   * > **fadingEdge** attribute is set or on its child components, because doing so affects the display effect of the 
-   * > system material and causes the material effect to be inconsistent with the expected effect.
+   * > - When fadingEdge takes effect, you are advised not to set [systemMaterial]{@link CommonMethod#systemMaterial}
+   * >   attributes on the component whose fadingEdge attribute is set and its subcomponents. Otherwise, the display
+   * >   effect of system materials will be affected, and the material effect will be inconsistent with the expected
+   * >   effect.
    * >
-   * > When **fadingEdge** takes effect, the component on which the **fadingEdge** attribute is set is clipped to the 
-   * > boundary. Setting the [clip]{@link CommonMethod#clip(value: boolean)} attribute to **false** on this component 
-   * > does not take effect.
+   * > - When fadingEdge is in effect, the component that sets the fadingEdge attribute will crop to the boundary, so
+   * >   setting the [clip]{@link CommonMethod#clip(value: boolean)} property to false or setting the show parameter
+   * >   of the cachedCount property to true is not recommended.
    *
    * @param { Optional<boolean> } enabled - Whether to enable the edge fading effect. **true** to enable, **false**
-   *     otherwise.
-   *     <br>Default value: **false**.
+   *         otherwise.
+   *         <br>Default value: **false**.
    * @param { FadingEdgeOptions } [options] - Object defining edge fading effect properties, such as the fading edge
-   *     length.
-   *     <br>If the value is less than 0, undefined, or not set, the default value is used. The default length is 32 vp.
-   *     <br>If the value exceeds half the height of the container, it is adjusted to exactly half the height of the
-   *     container.
+   *         length.
+   *         <br>If the value is less than 0, undefined, or not set, the default value is used. The default length is 32 vp.
+   *         <br>If the value exceeds half the height of the container, it is adjusted to exactly half the height of the
+   *         container.
    * @returns { T } Current scrollable component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

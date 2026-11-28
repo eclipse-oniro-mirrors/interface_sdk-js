@@ -15094,10 +15094,49 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
      */
     default edgeEffect(edgeEffect: EdgeEffect | undefined, options?: EdgeEffectOptions): this;
     /**
-     * Called when setting whether to enable fading Edge effect.
+     * Sets whether to enable the edge fade effect and the edge fade length.
      *
-     * @param { boolean | undefined } enabled - Whether to turn on the edge fade effect
-     * @param { FadingEdgeOptions } [options] - The options of fadingEdge.
+     * > **NOTE**
+     * >
+     * > - fadingEdge is implemented by setting the [overlay]{@link CommonMethod#overlay} and
+     * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)} attributes (the parameter
+     * >   values are BlendMode.SRC_OVER and BlendApplyType.OFFSCREEN). When fadingEdge takes effect, the .overlay() and
+     * >   .blendMode() attributes of the original component are overwritten. As a result, the interfaces of the current
+     * >   component and its subcomponents that require screenshots cannot be captured correctly. The following
+     * >   interfaces require screen capture: [blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)},
+     * >   [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)},
+     * >   [brightness]{@link CommonMethod#brightness(value: number)}, [visualEffect]{@link CommonMethod#visualEffect},
+     * >   [grayscale]{@link CommonMethod#grayscale(value: number)}, [saturate]{@link CommonMethod#saturate(value: number)},
+     * >   [contrast]{@link CommonMethod#contrast(value: number)}, and
+     * >   [invert]{@link CommonMethod#invert(value: number | InvertOptions)},
+     * >   [sepia]{@link CommonMethod#sepia(value: number)},
+     * >   [hueRotate]{@link CommonMethod#hueRotate(value: number | string)},
+     * >   [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)},
+     * >   [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)},
+     * >   [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)},
+     * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)},
+     * >   [backgroundBrightness]{@link CommonMethod#backgroundBrightness(params: BackgroundBrightnessOptions)}.
+     * >
+     * > - When fadingEdge takes effect, you are advised not to set the [background]{@link CommonMethod#background}
+     * >   attributes on the component where the fadingEdge attribute is set. Otherwise, the faded display effect will
+     * >   be affected.
+     * >
+     * > - When fadingEdge takes effect, you are advised not to set [systemMaterial]{@link CommonMethod#systemMaterial}
+     * >   attributes on the component whose fadingEdge attribute is set and its subcomponents. Otherwise, the display
+     * >   effect of system materials will be affected, and the material effect will be inconsistent with the expected
+     * >   effect.
+     * >
+     * > - When fadingEdge is in effect, the component that sets the fadingEdge attribute will crop to the boundary, so
+     * >   setting the [clip]{@link CommonMethod#clip(value: boolean)} property to false or setting the show parameter
+     * >   of the cachedCount property to true is not recommended.
+     *
+     * @param { boolean | undefined } enabled - Indicates whether to enable the edge fade effect. If this parameter
+     *     is set to true, the edge fade effect is enabled. If this parameter is set to false, the edge fade effect is
+     *     disabled. <br/>Default value: false
+     * @param { FadingEdgeOptions } [options] - Edge fade parameter object. You can use this object to define the
+     *     edge fade effect properties, such as setting the fade length. <br/>If this parameter is set to a value
+     *     smaller than 0, undefined, or not set, the default value is used. The default length is 32 vp. <br/>If the
+     *     length exceeds half of the container height, the fade length is half of the container height.
      * @returns { this }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
