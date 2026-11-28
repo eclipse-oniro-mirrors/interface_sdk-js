@@ -154,6 +154,79 @@ declare namespace inputMethod {
   function injectTextSync(text: string): void;
 
   /**
+   * 将文本注入到指定窗口所属应用程序的当前焦点编辑框中。使用promise异步回调。
+   * <br>
+   * <br> > **注意**
+   * <br> >
+   * <br> > 此接口仅在PC设备上支持。
+   * <br> >
+   * <br> > 当目标窗口所在应用进程存在多个窗口时，若目标窗口为焦点窗口且该应用已与输入法绑定，仍可成功注入。
+   *
+   * @permission ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION or ohos.permission.CONTROL_DEVICE
+   * @param { int } windowId - 被注入文本的目标窗口id。取值范围为大于等于0的整数。
+   *    <br>窗口ID不合法时，返回错误码401。
+   *    <br>窗口ID合法但窗口不存在时，返回错误码12800030.
+   *    <br>窗口ID合法且存在，但所在应用进程存在多个窗口时，返回错误码12800031.
+   * @param { string } text - 要注入的文本。UTF-8编码后长度范围为[0,512]字节。
+   * @returns { Promise<void>> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - permission verification failed.
+   *   The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *  <br>1.The hardware does not support the capability.
+   *  <br>2.The chip does not support the capability.
+   *  <br>3.A dependent service feature is not supported.
+   * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+   *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
+   *     3.ipc failed due to the large amount of data transferred or other reasons.
+   * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
+   *     a system error, such as null pointer, IPC exception.
+   * @throws { BusinessError } 12800016 - input method client is not editable.
+   * @throws { BusinessError } 12800030 - the specified window does not exist.
+   * @throws { BusinessError } 12800031 - the specified window does not support this operation. Possible cause:
+   *   Multiple windows exist in the same application process.
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function injectTextWithWindowId(windowId: int, text: string): Promise<void>;
+
+  /**
+   * 将文本注入到指定窗口所属应用程序的当前焦点编辑框中。
+   * <br>
+   * <br> > **注意**
+   * <br> >
+   * <br> > 此接口仅在PC设备上支持。
+   * <br> >
+   * <br> 当目标窗口所在应用进程存在多个窗口时，若目标窗口为焦点窗口且该应用已与输入法绑定，仍可成功注入。
+   *
+   * @permission ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION or ohos.permission.CONTROL_DEVICE
+   * @param { int } windowId - 被注入文本的目标窗口id。取值范围为大于等于0的整数。
+   *    <br>窗口ID不合法时，返回错误码401.
+   *    <br>窗口ID合法但窗口不存在时，返回错误码12800030.
+   *    <br>窗口ID合法且存在，但所在应用进程存在多个窗口时，返回错误码12800031。
+   * @param { string } text - 要注入的文本。UTF-8编码后长度范围为[0,512]字节。
+   * @throws { BusinessError } 201 - permission verification failed.
+   *   The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *  <br>1.The hardware does not support the capability.
+   *  <br>2.The chip does not support the capability.
+   *  <br>3.A dependent service feature is not supported.
+   * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+   *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
+   *     3.ipc failed due to the large amount of data transferred or other reasons.
+   * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
+   *     a system error, such as null pointer, IPC exception.
+   * @throws { BusinessError } 12800016 - input method client is not editable.
+   * @throws { BusinessError } 12800030 - the specified window does not exist.
+   * @throws { BusinessError } 12800031 - the specified window does not support this operation. Possible cause:
+   *   Multiple windows exist in the same application process.
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function injectTextWithWindowIdSync(windowId: int, text: string): void;
+
+  /**
    * 获取客户端设置实例[InputMethodSetting]{@link inputMethod.InputMethodSetting}。
    *
    * @returns { InputMethodSetting } 返回当前客户端设置实例。
