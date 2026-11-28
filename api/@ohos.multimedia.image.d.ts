@@ -4057,7 +4057,7 @@ declare namespace image {
      * even after all input data has been supplied. The decoded pixels must use shared memory or a DMA buffer.
      * This option does not change how the decoder selects the pixel memory type.
      *
-     * The framework must be able to copy and retain the complete encoded input, such as the PNG or JPEG data
+     * The system must be able to copy and retain the complete encoded input, such as the PNG or JPEG data
      * before decoding, in memory for rebuilding. Association is rejected if the encoded input size in bytes exceeds
      * 50% of the pixel buffer's actual allocation size.
      *
@@ -5677,9 +5677,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     isPurgeable(): boolean;
 
     /**
-     * Pins purgeable PixelMap memory to ensure valid pixel content and prevent reclamation during use.
-     * Success means that the content is valid and protected from reclamation. Reclaimed content is rebuilt before
-     * success is reported. If this call fails, do not access the unprotected pixel content.
+     * Pins the PixelMap's purgeable memory.
+     * If the pixel content has been reclaimed by the system, rebuilding is attempted first.
+     * On success, the pixel content can be accessed normally and the system cannot reclaim the memory.
+     * If this call fails, do not access the unprotected pixel content.
      * Each successful Pin adds one reference. After use, the caller must release that reference with one
      * {@link image.PixelMap.unpinPurgeableMemory} call.
      * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link image.PixelMap.release()}.
@@ -5693,7 +5694,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     1. The PixelMap is not associated with purgeable memory.
+     *     2. Purgeable support is disabled.
+     *     3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
      * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -5719,7 +5723,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     1. The PixelMap is not associated with purgeable memory.
+     *     2. Purgeable support is disabled.
+     *     3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
      * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -5745,7 +5752,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
-     * @throws { BusinessError } 7600201 - Unsupported operation, e.g. on cross-platform.
+     * @throws { BusinessError } 7600201 - Unsupported operation. The API is called on the PixelMap being rebuilt
+     *     from its rebuild callback on the same thread.
      * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
