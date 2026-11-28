@@ -826,9 +826,9 @@ declare namespace restrictions {
      * @stagemodelonly
      * @since 26.1.0
      */
-    APP_LOCK = 16
+    APP_LOCK = 16,
 
-     /**
+    /**
      * 屏幕截图功能。禁用此功能后，将无法进行屏幕截图。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
@@ -845,6 +845,17 @@ declare namespace restrictions {
      * @since 26.1.0
      */
     SCREEN_RECORD = 18,
+
+    /**
+     * 相机能力。禁用后，该用户无法使用摄像头，包括系统相机、三方相机、内置摄像头、外置摄像头及其他业务的相机能力。
+     * 当设备相机能力（[FeatureForDevice.CAMERA]{@link restrictions.FeatureForDevice}）已禁用，
+     * 或其他管理员已为该用户禁用该能力时，再启用该能力，会报策略冲突。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    CAMERA = 19
   }
 
   /**
