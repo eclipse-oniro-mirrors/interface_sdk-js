@@ -2068,6 +2068,30 @@ export declare interface NavigationAttribute extends CommonMethod {
   default recoverable(recoverable: boolean | undefined): this;
 
   /**
+   * Indicates whether the navigation can be restored. If this parameter is set to Recoverable, the navigation is
+   * automatically created and restored to the routing stack when the application process exits abnormally and then
+   * restarts in cold mode.
+   *
+   * @param { Optional<boolean> } recoverable - Indicates whether the navigation can be restored. By default, the
+   *     navigation cannot be restored. <br/>true: The route stack can be restored. false: The route stack cannot be
+   *     restored. undefined: The route stack cannot be restored.
+   * @param { boolean } [navDestinationRecoverable] - Default value for the
+   *     [recoverable]{@link NavDestinationAttribute#recoverable} attribute of NavDestination. Default does not
+   *     specify the default value for the [recoverable]{@link NavDestinationAttribute#recoverable} property of
+   *     NavDestination. <br/>true: The default value of the [recoverable]{@link NavDestinationAttribute#recoverable}
+   *     attribute of NavDestination is true. <br/>false: The default value of the
+   *     [recoverable]{@link NavDestinationAttribute#recoverable} attribute of NavDestination is false.
+   *     <br/>undefined: The default value of the [recoverable]{@link NavDestinationAttribute#recoverable} attribute
+   *     of NavDestination is not specified.
+   *
+   * @returns { NavigationAttribute }Navigation attribute object.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default recoverable(recoverable: boolean | undefined, navDestinationRecoverable?: boolean): this;
+
+  /**
    * Enable dragbar
    *
    * @param { boolean | undefined } isEnabled - enable dragbar or disable dragbar.
