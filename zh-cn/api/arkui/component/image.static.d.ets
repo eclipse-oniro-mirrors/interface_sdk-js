@@ -28,10 +28,10 @@ import { BusinessError } from '../../@ohos.base';
 import { DrawableDescriptor } from '../../@ohos.arkui.drawableDescriptor';
 import { ImageAIOptions, ImageAnalyzerConfig } from "./imageCommon";
 import { ResourceStr, ResourceColor, ColorFilter, EdgeWidths, ColorMetrics, VoidCallback } from "./units";
-import { ImageFit, ImageRepeat, CopyOptions } from "./enums";
 import { Resource } from '../../global/resource';
 import { ComponentBuilder, CustomBuilder, Builder, CustomBuilderT, ConstructorT } from './builder';
 import { AttributeModifier, CommonMethod, PointLightStyle, PixelMap, ContentTransitionEffect } from "./common";
+import { ImageFit, ImageRepeat, CopyOptions, VibrancyMode } from "./enums";
 
 /**
  * type DrawingColorFilter = drawing.ColorFilter
@@ -1227,6 +1227,21 @@ export declare interface ImageAttribute extends CommonMethod {
    * @since 23 static
    */
   default antialiased(isAntialiased: boolean | undefined): this;
+
+  /**
+     * 设置图片的提亮压暗模式，默认值VibrancyMode.DISABLED。
+     * 设置后，图片的显示会相应变亮或变暗，以提高在半透明材质背景下的可读性。
+     * 仅在计算能力中等及以上的设备生效。设备的计算能力等级可
+     * 通过[getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel()}获取。
+     *
+   * @param { VibrancyMode | undefined } mode - 提亮压暗的模式。设置为undefined时，取默认值VibrancyMode.DISABLED。
+   * @returns { ImageAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default vibrancyMode(mode: VibrancyMode | undefined): this;
 
   /**
    * Set the attribute modifier.
