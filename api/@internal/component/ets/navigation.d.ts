@@ -372,6 +372,20 @@ declare interface NavigationMenuItem {
    * @since 8 dynamic
    */
   action?: () => void;
+
+  /**
+   * Independent system material color of the menu item. It takes effect only when the overall system material of the
+   * title bar is set. When set, it overrides the materialColor of the overall system material for this menu item.
+   *
+   * @type { ?ResourceColor }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @systemapi
+   * @since 26.1.0 dynamic
+   */
+  materialColor?: ResourceColor;
 }
 
 /**
@@ -2175,6 +2189,32 @@ declare enum BarStyle {
 }
 
 /**
+ * Defines the options for the back button icon.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @systemapi
+ * @since 26.1.0 dynamic
+ */
+declare interface NavigationBackButtonOptions {
+  /**
+   * Independent system material color of the back button. It takes effect only when the overall system material of the
+   * title bar is set. When set, it overrides the materialColor of the overall system material for the back button.
+   *
+   * @type { ?ResourceColor }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @systemapi
+   * @since 26.1.0 dynamic
+   */
+  materialColor?: ResourceColor;
+}
+
+/**
  * Defines the toolbar options.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2581,6 +2621,33 @@ declare class NavigationAttribute extends CommonMethod<NavigationAttribute> {
    * @since 19 dynamic
    */
   backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessibilityText?: ResourceStr): NavigationAttribute;
+
+  /**
+   * Sets the icon, accessibility text, and options for the back button on the title bar.
+   *
+   * > **NOTE**
+   * >
+   * This API cannot be called within [attributeModifier]{@link CommonMethod#attributeModifier}.
+   * >
+   * The following are not allowed: modify the icon size through the **fontSize** attribute of the
+   * > **SymbolGlyphModifier** object, change the animation effects through the **effectStrategy** attribute, or change
+   * the type of animation effects through the **symbolEffect** attribute.
+   *
+   * @param { string | PixelMap | Resource | SymbolGlyphModifier } icon - Icon of the back button in the title bar.
+   * @param { ResourceStr } [accessibilityText] - Accessibility text for the back button.<br>Default value: **back**
+   *     when the system language is English.
+   * @param { NavigationBackButtonOptions } [options] - Options for the back button. The materialColor in options takes
+   *     effect only when the overall system material of the title bar is set.
+   * @returns { NavigationAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @systemapi
+   * @since 26.1.0 dynamic
+   */
+  backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessibilityText?: ResourceStr,
+    options?: Optional<NavigationBackButtonOptions>): NavigationAttribute;
 
   /**
    * Sets whether to hide the navigation page. If the value is set to **true**, the navigation bar, including the title

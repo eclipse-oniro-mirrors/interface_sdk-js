@@ -838,6 +838,30 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
   backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier, accessibilityText?: ResourceStr): NavDestinationAttribute;
 
   /**
+   * 设置标题栏返回按钮的图标、无障碍文本和选项。
+   *
+   * > **NOTE**
+   * >
+   * > - 该接口不能在 [attributeModifier]{@link CommonMethod#attributeModifier} 中调用。
+   * >
+   * > - 不允许通过 **SymbolGlyphModifier** 对象的 **fontSize** 属性修改图标大小，不允许通过 **effectStrategy** 属性修改动画效果，不允许通过 **symbolEffect** 属性修改动画效果类型。
+   *
+   * @param { ResourceStr | PixelMap | SymbolGlyphModifier } icon - 标题栏返回按钮的图标。
+   * @param { ResourceStr } accessibilityText - 返回按钮的无障碍文本。
+   *     <br>默认值：系统语言为英文时为 **back**。
+   * @param { NavigationBackButtonOptions } [options] - 返回按钮的选项。options 中的 materialColor 仅当标题栏整体系统材质已设置时生效。
+   * @returns { NavDestinationAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @systemapi
+   * @since 26.1.0 dynamic
+   */
+  backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier, accessibilityText?: ResourceStr,
+    options?: Optional<NavigationBackButtonOptions>): NavDestinationAttribute;
+
+  /**
    * 设置页面右上角菜单。不设置时不显示菜单项。使用Array<[NavigationMenuItem]{@link NavigationMenuItem}&gt; 写法时，竖屏最多支持显示3个图标，横屏最多支持显示5个图标，多余的图标
    * 会被放入自动生成的更多图标。
    *
