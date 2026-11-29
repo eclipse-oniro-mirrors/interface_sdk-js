@@ -1175,6 +1175,21 @@ export declare struct ChipGroup {
   selectedBackgroundSystemMaterial?: uiMaterial.Material;
 
   /**
+   * Sets the brightness and dimming mode when the component is activated. After setting, the foreground icon and text
+   * are brightened or darkened to improve the readability of the transparent material background. This parameter is
+   * valid only for devices with medium and high computing power. The device computing power level can be obtained
+   * through the [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}
+   * interface. Default value: VibrancyMode.DISABLED. If the value is undefined, the default value is used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  @Prop
+  activatedVibrancyMode?: VibrancyMode;
+
+  /**
    * Callback invoked when the chip state changes, used to listen for changes in the chip selected state. This callback
    * is triggered after the **selectedIndexes** attribute is updated. Developers can obtain the latest selected state in
    * the callback and perform corresponding operations, such as updating the UI, saving selected data, and triggering

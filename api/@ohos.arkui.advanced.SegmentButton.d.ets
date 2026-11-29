@@ -862,6 +862,22 @@ interface CommonSegmentButtonOptions {
    * @since 26.1.0 dynamic
    */
   interactionMode?: SegmentButtonInteractionMode;
+
+  /**
+   * Sets the lightening and dimming mode in the selected state. After setting, the selected backplane and foreground
+   * design elements(icon/text) are highlighted or darkened to improve readability against the transparent material
+   * background. This parameter is valid only for devices with medium and high computing power. The device computing
+   * power level can be obtained through the
+   * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel} interface.
+   * Default value: VibrancyMode.DISABLED. If the value is not configured, undefined, or invalid, the default value is
+   * used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  selectedVibrancyMode?: VibrancyMode;
 }
 
 /**
@@ -1771,6 +1787,22 @@ declare class SegmentButtonOptions {
    * @since 26.1.0 dynamic
    */
   interactionMode?: SegmentButtonInteractionMode;
+
+  /**
+   * Sets the lightening and dimming mode in the selected state. After setting, the selected backplane and foreground
+   * design elements(icon/text) are highlighted or darkened to improve readability against the transparent material
+   * background. This parameter is valid only for devices with medium and high computing power. The device computing
+   * power level can be obtained through the
+   * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel} interface.
+   * Default value: VibrancyMode.DISABLED. If the value is not configured, undefined, or invalid, the default value is
+   * used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  selectedVibrancyMode?: VibrancyMode;
 
   /**
    * Constructor.

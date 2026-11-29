@@ -1051,6 +1051,19 @@ export declare struct ChipGroup {
   selectedBackgroundSystemMaterial?: uiMaterial.Material;
 
   /**
+   * 设置组件激活状态下提亮压暗模式。设置后前景图标、文本做提亮或压暗，以提升通透材质背景下可读性。
+   * 仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}接口获取设备算力等级。
+   * 默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  @Prop
+  activatedVibrancyMode?: VibrancyMode;
+
+  /**
    * Chip状态改变时的回调方法，用于监听Chip选中状态的变更。该回调在selectedIndexes属性更新后触发，开发者可在回调中获取最新的选中状态并执行相应操作，如更新UI、保存选中数据、触发业务逻辑等。当需要响应Chip选中
    * 状态变化时传入此参数，不传入时不监听状态变化。
    *

@@ -1206,6 +1206,19 @@ export declare struct TabSegmentButtonV2 {
   readonly enableStateAnimation?: boolean;
 
   /**
+   * 设置选中态的提亮压暗模式。设置后选中态背板和前景设计元素（图标/文本）做提亮或压暗，以提升通透材质背景下可读性。
+   * 仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}接口获取设备算力等级。
+   * 默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  @Param
+  readonly selectedVibrancyMode?: VibrancyMode;
+
+  /**
    * 页签型分段按钮构造方法。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1942,6 +1955,19 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly enableStateAnimation?: boolean;
 
   /**
+   * 设置选中态的提亮压暗模式。设置后选中态背板和前景设计元素（图标/文本）做提亮或压暗，以提升通透材质背景下可读性。
+   * 仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}接口获取设备算力等级。
+   * 默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  @Param
+  readonly selectedVibrancyMode?: VibrancyMode;
+
+  /**
    * 单选胶囊型分段按钮构造方法。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2542,6 +2568,19 @@ export declare struct MultiCapsuleSegmentButtonV2 {
    */
   @Param
   readonly languageDirection?: Direction;
+
+  /**
+   * 设置选中态的提亮压暗模式。设置后选中态背板和前景设计元素（图标/文本）做提亮或压暗，以提升通透材质背景下可读性。
+   * 仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}接口获取设备算力等级。
+   * 默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  @Param
+  readonly selectedVibrancyMode?: VibrancyMode;
 
   /**
    * 多选胶囊型分段按钮构造方法。
