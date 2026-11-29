@@ -31,7 +31,8 @@
  */
 
 import {
-  BuilderParam, Builder, Callback, ComponentV2, ResourceStr, VoidCallback, Direction, Length
+  BuilderParam, Builder, Callback, ComponentV2, ResourceStr, VoidCallback, Direction, Length,
+  VibrancyMode
 } from './@ohos.arkui.component';
 import { SymbolGlyphModifier } from './@ohos.arkui.modifier';
 import { Require, Param, ObservedV2, Trace, Event } from './@ohos.arkui.stateManagement';
@@ -380,6 +381,21 @@ export interface ChipGroupV2ItemStyleConfig {
    * @since 26.0.0 static
    */
   selectedBackgroundSystemMaterial?: uiMaterial.Material;
+
+  /**
+   * Sets the brightness and dimming mode when the component is activated. After setting, the foreground icon and text
+   * are brightened or darkened to improve the readability of the transparent material background. This parameter is
+   * valid only for devices with medium and high computing power. The device computing power level can be obtained
+   * through the
+   * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}
+   * interface. Default value: VibrancyMode.DISABLED. If the value is undefined, the default value is used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  activatedVibrancyMode?: VibrancyMode;
 }
 
 /**
@@ -468,6 +484,22 @@ export declare class ChipGroupV2ItemStyle {
    */
   @Trace
   public selectedBackgroundSystemMaterial?: uiMaterial.Material;
+
+  /**
+   * Sets the brightness and dimming mode when the component is activated. After setting, the foreground icon and text
+   * are brightened or darkened to improve the readability of the transparent material background. This parameter is
+   * valid only for devices with medium and high computing power. The device computing power level can be obtained
+   * through the
+   * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}
+   * interface. Default value: VibrancyMode.DISABLED. If the value is undefined, the default value is used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  @Trace
+  public activatedVibrancyMode?: VibrancyMode;
 
   /**
    * The constructor of ChipGroupV2ItemStyle

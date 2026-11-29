@@ -20,7 +20,7 @@
  * @kit ArkUI
  */
 
-import { Component, BuilderParam, Builder, ResourceStr, SizeOptions, ResourceColor, VoidCallback, Length, Callback } from './@ohos.arkui.component';
+import { Component, BuilderParam, Builder, ResourceStr, SizeOptions, ResourceColor, VoidCallback, Length, Callback, VibrancyMode } from './@ohos.arkui.component';
 
 import { PropRef, Require } from './@ohos.arkui.stateManagement';
 
@@ -899,6 +899,19 @@ export declare struct ChipGroup {
    */
   @PropRef
   selectedBackgroundSystemMaterial?: uiMaterial.Material;
+
+  /**
+   * 设置组件激活状态下提亮压暗模式。设置后前景图标、文本做提亮或压暗，以提升通透材质背景下可读性。
+   * 仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}接口获取设备算力等级。
+   * 默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  @PropRef
+  activatedVibrancyMode?: VibrancyMode;
 
   /**
    * Chip状态改变时的回调方法。

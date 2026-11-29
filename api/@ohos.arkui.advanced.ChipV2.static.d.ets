@@ -32,7 +32,8 @@
  */
 
 import {
-    Builder, Callback, ComponentV2, LocalizedPadding, Resource, ResourceStr, VoidCallback, Direction
+    Builder, Callback, ComponentV2, LocalizedPadding, Resource, ResourceStr, VoidCallback, Direction,
+    VibrancyMode
 } from './@ohos.arkui.component';
 import { ImageModifier, SymbolGlyphModifier, TextModifier } from './@ohos.arkui.modifier';
 import { Require, Param, ObservedV2, Trace } from './@ohos.arkui.stateManagement';
@@ -1229,6 +1230,21 @@ export interface IChipV2OptionsConfig {
    * @noninterop
    */
   onClicked?: Callback<void>;
+
+  /**
+   * Sets the brightness and dimming mode when the component is activated. After setting, the foreground icon and text
+   * are brightened or darkened to improve the readability of the transparent material background. This parameter is
+   * valid only for devices with medium and high computing power. The device computing power level can be obtained
+   * through the
+   * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}
+   * interface. Default value: VibrancyMode.DISABLED. If the value is undefined, the default value is used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  activatedVibrancyMode?: VibrancyMode;
 }
 
 /**
@@ -1491,6 +1507,22 @@ export declare class ChipV2Options {
    * @noninterop
    */
   public onClicked?: Callback<void>;
+
+  /**
+   * Sets the brightness and dimming mode when the component is activated. After setting, the foreground icon and text
+   * are brightened or darkened to improve the readability of the transparent material background. This parameter is
+   * valid only for devices with medium and high computing power. The device computing power level can be obtained
+   * through the
+   * [uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}
+   * interface. Default value: VibrancyMode.DISABLED. If the value is undefined, the default value is used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  @Trace
+  public activatedVibrancyMode?: VibrancyMode;
 
   /**
    * The constructor of ChipV2Options

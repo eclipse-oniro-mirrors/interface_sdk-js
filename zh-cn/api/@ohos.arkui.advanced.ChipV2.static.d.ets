@@ -27,7 +27,8 @@
  */
 
 import {
-    Builder, Callback, ComponentV2, LocalizedPadding, Resource, ResourceStr, VoidCallback, Direction
+    Builder, Callback, ComponentV2, LocalizedPadding, Resource, ResourceStr, VoidCallback, Direction,
+    VibrancyMode
 } from './@ohos.arkui.component';
 
 import { ImageModifier, SymbolGlyphModifier, TextModifier } from './@ohos.arkui.modifier';
@@ -1291,6 +1292,18 @@ export interface IChipV2OptionsConfig {
    * @noninterop
    */
   onClicked?: Callback<void>;
+
+  /**
+   * 设置组件激活状态下提亮压暗模式。设置后前景图标、文本做提亮或压暗，以提升通透材质背景下可读性。
+   * 仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}接口获取设备算力等级。
+   * 默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  activatedVibrancyMode?: VibrancyMode;
 }
 
 /**
@@ -1555,6 +1568,19 @@ export declare class ChipV2Options {
    * @noninterop
    */
   public onClicked?: Callback<void>;
+
+  /**
+   * 设置组件激活状态下提亮压暗模式。设置后前景图标、文本做提亮或压暗，以提升通透材质背景下可读性。
+   * 仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel]{@link @ohos.arkui.uiMaterial:uiMaterial.getGlobalMaterialLevel}接口获取设备算力等级。
+   * 默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  @Trace
+  public activatedVibrancyMode?: VibrancyMode;
 
   /**
    * ChipV2Options的构造函数
