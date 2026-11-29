@@ -17,7 +17,7 @@
  * @file
  * @kit ArkUI
  */
-import { ResourceColor, Offset, Dimension, EdgeStyles, EdgeColors, EdgeWidths, BorderRadiuses, VoidCallback } from '@ohos.arkui.component';
+import { ResourceColor, Offset, Dimension, EdgeStyles, EdgeColors, EdgeWidths, BorderRadiuses, VoidCallback, ColorFilter } from '@ohos.arkui.component';
 import { AsyncCallback, Callback } from '@ohos.base';
 import { BlurStyle, ShadowOptions, ShadowStyle, HoverModeAreaType, Rectangle, TransitionEffect, KeyboardAvoidMode, DismissReason, BackgroundBlurStyleOptions, BackgroundEffectOptions, SystemUiMaterial, DistortionMode, EdgeLightMode } from '@ohos.arkui.component';
 import { CustomBuilder } from '@ohos.arkui.component';
@@ -1444,6 +1444,16 @@ declare namespace promptAction {
          * @since 23 static
          */
         backgroundBlurStyle?: BlurStyle;
+
+        /**
+         * 为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。
+         * 取值为[ColorFilter]对象。
+         *
+         * @syscap SystemCapability.ArkUI.ArkUI.Full
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        colorFilterEffect?: ColorFilter;
     }
     /**
      * 表示弹窗背板的圆角半径允许的数据字段类型。

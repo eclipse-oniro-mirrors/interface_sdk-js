@@ -1498,6 +1498,20 @@ declare namespace promptAction {
      * @since 12 dynamic
      */
     backgroundBlurStyle?: BlurStyle;
+
+    /**
+     * Adds a color filter effect to the dialog content. The color filter transforms
+     * pixels through a 4x5 color matrix, which can be used to implement visual effects
+     * such as eye-care mode and color temperature adjustment.
+     * The value is a [ColorFilter] object.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 26.1.0 dynamic
+     */
+    colorFilterEffect?: ColorFilter;
   }
   /**
    * Defines the allowed data types for specifying the background corner radius of a dialog box.
