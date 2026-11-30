@@ -627,7 +627,9 @@ declare namespace distributedKVStore {
     backup?: boolean;
 
     /**
-     * 设置数据库是否支持跨设备自动同步。默认为false，即只支持手动同步。配置为true，即只支持在跨设备Call调用实现的多端协同中生效，其他场景无法生效。
+     * 设置数据库是否支持跨设备自动同步。默认为false，即只支持手动同步。配置为true，<!--RP1-->即只支持在
+     * [跨设备Call调用实现的多端协同](docroot://application-models/hop-multi-device-collaboration.md#using-cross-device-call)
+     * 中生效，其他场景无法生效。<!--RP1End-->
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
