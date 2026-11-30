@@ -2772,6 +2772,21 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   tabViewCustomization(value: Optional<TabViewCustomization>): TabsAttribute;
 
   /**
+   * Provides a callback to set the parallel relationship between the built-in gesture of the **Tabs** component and
+   * gestures of other components in the response chain.
+   *
+   * @param { Optional<ShouldBuiltInRecognizerParallelWithCallback> } callback - A callback instance used
+   *     when a component is doing touch test.
+   * @returns { TabsAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onShouldBuiltInRecognizerParallelWith(callback: Optional<ShouldBuiltInRecognizerParallelWithCallback>): TabsAttribute;
+
+  /**
    * Sets whether to display the bottom tab bar when the sidebar tab bar is collapsed. This attribute takes effect only
    * when the tab bar is displayed as a sidebar. When this property is not set, the bottom tab bar is not displayed when
    * the sidebar tab bar is folded.
