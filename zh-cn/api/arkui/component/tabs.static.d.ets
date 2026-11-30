@@ -20,7 +20,7 @@
  * @kit ArkUI
  */
 
-import { BackgroundBlurStyleOptions, BackgroundEffectOptions, BlurStyle, Callback, CommonMethod, TranslateOptions, DividerStyle, Bindable, ShouldBuiltInRecognizerParallelWithCallback } from './common';
+import { BackgroundBlurStyleOptions, BackgroundEffectOptions, BlurStyle, Callback, CommonMethod, TranslateOptions, DividerStyle, Bindable } from './common';
 
 import { EdgeEffect, PageFlipMode, Curve } from "./enums";
 
@@ -1714,19 +1714,6 @@ export declare interface TabsAttribute extends CommonMethod {
    * @since 26.1.0 static
    */
   default enableSidebarImmersiveMaterial(value: boolean | undefined): this;
-
-  /**
-   * 提供一个回调来设置**Tabs**组件的内置手势与
-   * 响应链中其他组件的手势。
-   *
-   * @param { ShouldBuiltInRecognizerParallelWithCallback | undefined } callback - 时使用的回调实例
-   *     一个组件正在进行触摸测试。
-   * @returns { TabsAttribute }
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @since 26.1.0 static
-   */
-  default onShouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback | undefined): TabsAttribute;
 }
 
 /**
