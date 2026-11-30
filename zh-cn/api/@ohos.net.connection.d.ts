@@ -1470,18 +1470,29 @@ declare namespace connection {
   function queryProbeResult(destination: string, duration: int): Promise<ProbeResultInfo>;
 
   /**
-   * 更新ip地址。
-   *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
-   * @param { NetHandle } netHandle - Network handle.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 2100001 - Invalid parameter value.
-   * @throws { BusinessError } 2100002 - Failed to connect to the service.
-   * @throws { BusinessError } 2100003 - System internal error.
-   * @syscap SystemCapability.Communication.NetManager.Core
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
+    * 重新向DHCP服务器申请指定网络的IP地址。
+    *
+    * > **说明：**
+    * >
+    * > - 当前仅支持Wi-Fi和以太网网络，其他网络类型调用本接口返回错误码2100001。
+    * > - 当句柄对应的网络不存在或已断开时返回错误码2100003。
+    * > - 调用成功后仅表示续租请求已下发，IP地址的更新结果需通过监听网络状态变化如[on('netAvailable')]{@link @ohos.net.connection:connection.NetConnection.on(type: 'netAvailable', callback: Callback<NetHandle>)}
+    * > 或重新查询[getConnectionProperties()]{@link @ohos.net.connection:connection.getConnectionProperties(netHandle: NetHandle)}获取，接口返回不代表续租已完成。
+    * > - 更新IP地址过程中终端会向DHCP服务器重新请求地址，服务器可能分配新的IP地址
+    * > 并导致该网络上已有连接中断，请勿在有长连接业务运行时调用本接口。
+    * > - 本接口同时触发IPv4地址更新；当网络已建立IPv6链路时同时触发IPv6地址更新。
+    *
+    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
+    * @param { NetHandle } netHandle - 网络句柄。
+    * @throws { BusinessError } 201 - Permission verification failed.
+    * The application does not have the permission required to call the API.
+    * @throws { BusinessError } 2100001 - Invalid parameter value.
+    * @throws { BusinessError } 2100002 - Failed to connect to the service.
+    * @throws { BusinessError } 2100003 - System internal error.
+    * @syscap SystemCapability.Communication.NetManager.Core
+    * @stagemodelonly
+    * @since 26.1.0 dynamic&static
+    */
   function renewDhcp(netHandle: NetHandle): void;
 
   /**
