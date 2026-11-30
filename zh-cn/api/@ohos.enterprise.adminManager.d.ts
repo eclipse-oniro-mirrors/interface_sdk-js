@@ -243,6 +243,15 @@ declare namespace adminManager {
     MANAGED_EVENT_POLICIES_CHANGED = 11,
 
     /**
+     * 网卡接口状态变化事件。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MANAGED_EVENT_INTERFACE_STATE_CHANGE = 12,
+
+    /**
      * 密码认证失败事件。
      *
      * **起始版本**：26.1.0
