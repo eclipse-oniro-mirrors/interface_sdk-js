@@ -1019,7 +1019,7 @@ declare namespace formInfo {
      * @atomicservice
      * @since 26.1.0 dynamic&static
      */
-    HAS_REMINDER_AGENT_REFRESH_DATA_KEY = "ohos.extra.param.key.has_reminder_agent_refresh_data"
+    HAS_REMINDER_AGENT_REFRESH_DATA_KEY = 'ohos.extra.param.key.has_reminder_agent_refresh_data'
   }
 
   /**
