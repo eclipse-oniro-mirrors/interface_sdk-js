@@ -4061,18 +4061,16 @@ declare namespace image {
      * before decoding, in memory for rebuilding. Association is rejected if the encoded input size in bytes exceeds
      * 50% of the pixel buffer's actual allocation size.
      *
-     * The option does not guarantee association. If the conditions are not met, purgeable support is disabled,
-     * backup creation fails, or memory association fails, no purgeable association is established, but normal decoding
-     * is unaffected. A successful decode returns a PixelMap not associated with purgeable memory.
-     * Use {@link image.PixelMap.isPurgeable} to check the actual result.
-     * Only `PurgeableMode.NONE` and `PurgeableMode.REBUILD` are accepted. Any other value is rejected through
+     * If the association conditions are not met, purgeable support is disabled, backup creation fails, or memory
+     * association fails, no purgeable association is established; decoding still succeeds and returns an ordinary
+     * PixelMap. Use {@link image.PixelMap.isPurgeable} to check the actual result.
+     * Only `PurgeableMode.NONE` and `PurgeableMode.REBUILD` can be set; any other value is rejected through
      * the decoding API's existing parameter error handling.
      *
      * After successful association, the initial pin count is 1. After the first use, call
      * {@link image.PixelMap.unpinPurgeableMemory} once to release this count. The built-in rebuilder retains the encoded input
      * and decoding options, not later pixel edits. To preserve later edits, call {@link image.PixelMap.disablePurgeable}
-     * while the pin reference protecting the current pixel content is still held. After successful disabling,
-     * no Unpin call is needed.
+     * while the pin count is still greater than zero. After successful disabling, no Unpin call is needed.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
@@ -5677,19 +5675,23 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     isPurgeable(): boolean;
 
     /**
-     * Pins the PixelMap's purgeable memory.
-     * If the pixel content has been reclaimed by the system, rebuilding is attempted first.
-     * On success, the pixel content can be accessed normally and the system cannot reclaim the memory.
-     * If this call fails, do not access the unprotected pixel content.
-     * Each successful Pin adds one reference. After use, the caller must release that reference with one
-     * {@link image.PixelMap.unpinPurgeableMemory} call.
+     * Pins the PixelMap's purgeable memory so that the pixel content cannot be reclaimed by the system until the
+     * pin count drops to zero.
+     * If the pixel content has already been reclaimed, it is rebuilt synchronously first; on success the pixel
+     * content can be accessed normally. For decoding-time association conditions,
+     * see {@link image.DecodingOptions.purgeableMode}.
+     *
+     * Each successful call increases the pin count by one; after use, call
+     * {@link image.PixelMap.unpinPurgeableMemory} once to release the pin reference added by this call.
      * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link image.PixelMap.release()}.
-     * For decoding-time association conditions, see {@link image.DecodingOptions.purgeableMode}.
-     * This synchronous operation can block the UI thread during rebuilding; use it with care.
-     * Calling this API on a PixelMap not associated with purgeable memory, or when purgeable support is disabled,
-     * throws error code 7600201. During a rebuild callback, the same thread must not call
-     * `pinPurgeableMemory`, `unpinPurgeableMemory`, or `disablePurgeable` on the PixelMap being rebuilt;
-     * such calls throw error code 7600201.
+     *
+     * This synchronous operation can block the UI thread during rebuilding.
+     *
+     * Calling this API throws error code 7600201 if the PixelMap is not associated with purgeable memory, if
+     * purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild callback on
+     * the same thread.
+     * If content protection or rebuilding fails, error code 7600307 is thrown; do not access the unprotected pixel
+     * content in that case.
      *
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
@@ -5706,19 +5708,21 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     pinPurgeableMemory(): void;
 
     /**
-     * Unpins purgeable PixelMap memory by releasing one pin reference held by the caller.
-     * Call this API after the caller stops reading or writing the pixel content.
+     * Unpins the PixelMap's purgeable memory by decreasing the pin count by one.
+     * When the pin count reaches zero, the system can reclaim pixel memory under memory pressure; this does not
+     * mean that the memory will be reclaimed immediately.
+     *
+     * Call this API after the caller stops reading or writing the pixel content. The first Unpin after decoding can
+     * release the initial reference without a preceding explicit Pin.
+     * This operation does not release the PixelMap object; do not read or write unprotected pixel content once the
+     * count has dropped to zero.
+     *
      * This operation is synchronous.
-     * Each successful call decreases the pin count by exactly one.
-     * The first Unpin after decoding can release the initial reference without a preceding explicit Pin.
-     * If the pin count is already zero, this call fails and throws error code 7600308. The count is not decremented.
-     * When the pin count reaches zero, the system can reclaim pixel memory under memory pressure;
-     * this does not mean that the memory will be reclaimed immediately.
-     * Do not read or write unprotected pixel content. This operation does not release the PixelMap object.
-     * Calling this API on a PixelMap not associated with purgeable memory, or when purgeable support is disabled,
-     * throws error code 7600201. During a rebuild callback, the same thread must not call
-     * `pinPurgeableMemory`, `unpinPurgeableMemory`, or `disablePurgeable` on the PixelMap being rebuilt;
-     * such calls throw error code 7600201.
+     *
+     * If the pin count is already zero, error code 7600308 is thrown and the count is not decremented.
+     * Calling this API throws error code 7600201 if the PixelMap is not associated with purgeable memory, if
+     * purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild callback on
+     * the same thread.
      *
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
@@ -5735,19 +5739,22 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     unpinPurgeableMemory(): void;
 
     /**
-     * Disables the PixelMap's purgeable association, converts pixel memory to non-purgeable memory,
-     * and releases the resources used for rebuilding.
-     * Pixel content is restored as needed. The caller does not need to Pin first or release existing pin references.
-     * This operation does not release the PixelMap object or its pixel memory.
-     * After successful disabling, this PixelMap cannot be re-associated with purgeable memory.
-     * A call to {@link image.PixelMap.isPurgeable} returns false, and Pin or Unpin throws error code 7600201.
+     * Disables the PixelMap's purgeable association, converts pixel memory to non-purgeable memory, and releases
+     * the resources used for rebuilding.
+     * Pixel content is restored as needed. After successful disabling, {@link image.PixelMap.isPurgeable} returns
+     * false, this PixelMap cannot be re-associated with purgeable memory, and Pin or Unpin throws error code 7600201.
+     *
+     * The caller does not need to Pin first or reduce the pin count to zero, and no Unpin is needed after success.
+     * This operation does not release the PixelMap object or its pixel memory; the PixelMap must still be released
+     * through {@link image.PixelMap.release()} when no longer needed.
      * Calling this API on a PixelMap not associated with purgeable memory succeeds without further action.
-     * The PixelMap must still be released through {@link image.PixelMap.release()} when no longer needed.
-     * This synchronous operation can block the UI thread during restoration; use it with care.
-     * During a rebuild callback, the same thread must not call `pinPurgeableMemory`, `unpinPurgeableMemory`, or
-     * `disablePurgeable` on the PixelMap being rebuilt; such calls throw error code 7600201.
-     * If the system Pin operation or pixel restoration fails, this API throws error code 7600307.
-     * The purgeable association and rebuilding resources are retained, allowing the caller to retry.
+     *
+     * This synchronous operation can block the UI thread during restoration.
+     *
+     * Calling this API on the PixelMap being rebuilt from its rebuild callback on the same thread throws error code
+     * 7600201.
+     * If the system Pin operation or pixel restoration fails, error code 7600307 is thrown; the purgeable
+     * association and rebuilding resources are retained, allowing the caller to retry.
      *
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
