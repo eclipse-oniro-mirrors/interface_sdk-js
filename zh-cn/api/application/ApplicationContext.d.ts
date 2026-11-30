@@ -337,7 +337,7 @@ declare class ApplicationContext extends Context {
    *     如果传入了定义的观察者，则该观察者的侦听器将未注册。
    *     如果没有传入值，则当前进程注册的所有监听器都将被取消注册。
    * @throws { BusinessError } 16000050 - Connect to system server failed.
-   * @throws { BusinessError } 16300004 - The observer does not exist
+   * @throws { BusinessError } 16300004 - The observer does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
