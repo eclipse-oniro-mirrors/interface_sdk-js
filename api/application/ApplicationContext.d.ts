@@ -379,7 +379,7 @@ declare class ApplicationContext extends Context {
    *     If a defined observer is passed in, the listener for that observer is unregistered. If
    *     no value is passed in, all the listeners registered by current process are unregistered.
    * @throws { BusinessError } 16000050 - Connect to system server failed.
-   * @throws { BusinessError } 16300004 - If the observer does not exist
+   * @throws { BusinessError } 16300004 - The observer does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
