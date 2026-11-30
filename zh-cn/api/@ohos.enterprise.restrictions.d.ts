@@ -655,7 +655,16 @@ declare namespace restrictions {
      * @stagemodelonly
      * @since 26.1.0
      */
-    MULTI_WINDOW_DOCK = 62
+    MULTI_WINDOW_DOCK = 62,
+
+    /**
+     * 安全模式。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SAFE_MODE = 63
   }
 
   /**
