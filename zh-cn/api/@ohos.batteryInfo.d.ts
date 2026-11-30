@@ -218,7 +218,14 @@ declare namespace batteryInfo {
      * @syscap SystemCapability.PowerManager.BatteryManager.Core
      * @since 6 dynamic
      */
-    WIRELESS
+    WIRELESS,
+    /**
+     * 表示获取连接的充电器类型失败。
+     *
+     * @syscap SystemCapability.PowerManager.BatteryManager.Core
+     * @since 6 dynamic
+     */
+    BUTT
   }
 
   /**
@@ -260,7 +267,15 @@ declare namespace batteryInfo {
      * @atomicservice [since 12]
      * @since 6 dynamic
      */
-    FULL
+    FULL,
+    /**
+     * 表示获取电池充电状态失败。
+     *
+     * @syscap SystemCapability.PowerManager.BatteryManager.Core
+     * @atomicservice [since 12]
+     * @since 6 dynamic
+     */
+    BUTT
   }
 
   /**
@@ -311,7 +326,14 @@ declare namespace batteryInfo {
      * @syscap SystemCapability.PowerManager.BatteryManager.Core
      * @since 6 dynamic
      */
-    DEAD
+    DEAD,
+    /**
+     * 表示获取电池健康状态失败。
+     *
+     * @syscap SystemCapability.PowerManager.BatteryManager.Core
+     * @since 6 dynamic
+     */
+    BUTT
   }
 
   /**
