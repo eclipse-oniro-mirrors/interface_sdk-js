@@ -830,7 +830,7 @@ declare namespace vibrator {
     count?: int;
 
     /**
-     * Vibration intensity. This parameter is optional. The value range is [0, 100]. The default value is **100**. If 
+     * Vibration intensity. This parameter is optional. The value range is (0, 100]. The default value is **100**. If 
      * vibration intensity adjustment is not supported, the default vibration intensity will be used.
      *
      * @syscap SystemCapability.Sensors.MiscDevice
