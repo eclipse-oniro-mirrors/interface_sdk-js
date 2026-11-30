@@ -2039,6 +2039,21 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * @since 26.1.0 dynamic
    */
   enableSidebarImmersiveMaterial(value: Optional<boolean>): TabsAttribute;
+
+  /**
+   * 提供一个回调来设置**Tabs**组件的内置手势与
+   * 响应链中其他组件的手势。
+   *
+   * @param { Optional<ShouldBuiltInRecognizerParallelWithCallback> } callback - 使用了一个回调实例
+   *     当组件进行触摸测试时。
+   * @returns { TabsAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onShouldBuiltInRecognizerParallelWith(callback: Optional<ShouldBuiltInRecognizerParallelWithCallback>): TabsAttribute;
 }
 
 /**
