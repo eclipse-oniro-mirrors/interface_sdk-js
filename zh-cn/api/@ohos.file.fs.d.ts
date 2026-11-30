@@ -4884,7 +4884,7 @@ declare interface Stat {
   readonly location: LocationType;
 
   /**
-   * 分配给文件的块数，以512字节为单位。
+   * 该字段表示为文件分配的块数，以 512 字节为单位计数。
    *
    * @throws { BusinessError } 13900005 - I/O error
    * @throws { BusinessError } 13900042 - Unknown error
