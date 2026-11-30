@@ -3023,6 +3023,33 @@ declare namespace photoAccessHelper {
     createTemporaryCompatibleDuplicate(): Promise<void>;
 
     /**
+     * 当三方应用不支持HEIF/HEIC图片编码格式、不支持高像素图片、以及不支持视频部分超过4s的动态照片时，
+     *     通过该接口进行转码产生一份应用支持的兼容副本。使用Promise异步回调。
+     *
+     * @permission ohos.permission.WRITE_IMAGEVIDEO
+     * @param {TemporaryCompatibleConfig} compatibleConfig - 创建兼容副本时的配置信息，该参数为可选参数。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
+     *     <br>1. The original file does not exist locally in PhotoAsset;
+     *     <br>2. The original file format is not within the supported range;
+     *     <br>3. The original file is a temporary file or is being edited;
+	   *     <br>4. This operation is not supported for assets in shared albums.
+     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the
+     *     logs.Possible causes:
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @FaAndStageModel
+     * @since 26.1.0 dynamic&static
+     */
+    createTemporaryCompatibleDuplicate(compatibleConfig: TemporaryCompatibleConfig): Promise<void>;
+
+    /**
      * Open the file and cache it in the gallery sandbox when streaming video from the cloud.
      *
      * @permission ohos.permission.READ_IMAGEVIDEO
@@ -9806,6 +9833,28 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     verifyPhotoAssetUris(uris: string[]): Map<string, boolean>;
+
+    /**
+     * 获取指定应用对视频部分超过4s的动态照片的适配情况。
+     *
+     * @permission ohos.permission.READ_IMAGEVIDEO
+     * @param { string } bundleName - 指定的应用包名。
+     * @returns { Promise<LivePhoto4dCapability> } Promise对象，返回${LivePhoto4dCapability}。
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 23800151 - The bundleName is invalid, such as null, undefined and empty.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     Possible causes:
+     *     <br>1. Database corrupted;
+     *     <br>2. The file system is abnormal;
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getLivePhoto4dCapability(bundleName: string): Promise<LivePhoto4dCapability>;
   }
 
   /**
@@ -19778,6 +19827,70 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     static getVideoOffset(singleFileMovingPhotoUri: string): int;
+  }
+  
+  /**
+   * 应用对视频部分超过4s的动态照片的适配情况。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface LivePhoto4dCapability {
+    /**
+     * 视频部分超过4s的动态照片转码配置。
+	   * false：同一个应用不同场景需要不同的转码兼容副本，以场景为维度进行兼容副本生成。
+     *     具体表述为：当某个场景触发转码时，判断存在的兼容副本是否完全匹配该场景，是完全匹配则直接使用，不完全匹配则重新生成。
+     * true：同一个应用不同场景需要不同相同的转码兼容副本，以场景应用为维度进行兼容副本生成。
+     *     具体表述为：当某个场景触发转码时，只要存在该应用生成的兼容副本，直接使用不再继续重新生成。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isGlobalActive: boolean;
+
+    /**
+     * 标记应用是否支持视频部分超过4s的动态照片。true表示支持，不需要截断；false表示不支持，需要转码截断。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    supportedLivePhoto4d: boolean;
+  }
+
+  /**
+   * 生成转码兼容文件时的配置。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface TemporaryCompatibleConfig {
+    /**
+     * 生成转码兼容文件时HEIF是否需要转码的配置。true表示需要转码，false表示无需转码。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    assetCompatible: boolean;
+
+    /**
+     * 生成转码兼容文件时视频部分超过4s的动态照片的转码配置。true表示需要转码，false表示无需转码。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    supportedLivePhoto4d: boolean;
   }
 }
 
