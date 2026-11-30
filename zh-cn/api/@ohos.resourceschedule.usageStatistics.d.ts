@@ -33,7 +33,7 @@ import { AsyncCallback, Callback } from './@ohos.base';
  */
 declare namespace usageStatistics {
   /**
-   * FA模型的使用信息属性集合。
+   * 应用使用时长的具体信息。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -52,7 +52,7 @@ declare namespace usageStatistics {
     id: int;
 
     /**
-     * 应用在前台可见的总时间，单位：ms。
+     * 应用在前台使用的总时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -102,7 +102,7 @@ declare namespace usageStatistics {
     bundleName?: string;
 
     /**
-     * 应用在前台可见的总时间，单位：ms。
+     * 应用访问前台的总时间，单位：ms。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -153,7 +153,7 @@ declare namespace usageStatistics {
   }
 
   /**
-   * FA模型的使用信息属性集合。
+   * FA卡片的使用信息属性集合。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -353,7 +353,7 @@ declare namespace usageStatistics {
   }
 
   /**
-   * FA模型的使用信息属性集合。
+   * 提供通知、系统事件的统计信息。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -372,7 +372,7 @@ declare namespace usageStatistics {
     name: string;
 
     /**
-     * 应用事件类型。
+     * 通知、系统事件类型。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -393,7 +393,7 @@ declare namespace usageStatistics {
   }
 
   /**
-   * FA模型的使用信息属性集合。
+   * 应用事件的具体信息。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -412,7 +412,7 @@ declare namespace usageStatistics {
     appGroup?: int;
 
     /**
-     * 应用名称。
+     * 应用包名。
      *
      * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
      * @systemapi Hide this for inner system use.
@@ -532,7 +532,7 @@ declare namespace usageStatistics {
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { string } bundleName - 应用的bundleName。
-   * @param { AsyncCallback<boolean> } callback - 回调函数。返回true表示应用为常用应用；返回false表示指定应用不是常用应用或bundleName无效。
+   * @param { AsyncCallback<boolean> } callback - 回调函数。<br>若应用为常用应用，返回true；若指定应用不是常用应用或bundleName无效，则返回false。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -607,8 +607,7 @@ declare namespace usageStatistics {
    * 查询当前应用的优先级分组，使用Callback异步回调。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { AsyncCallback<int> } callback - 回调函数。
-   *     当查询成功，err为undefined，data为当前应用优先级分组结果，值越小，优先级越高；否则为错误对象。
+   * @param { AsyncCallback<int> } callback - 回调函数，返回当前应用优先级分组结果，值越小，优先级越高。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -683,8 +682,7 @@ declare namespace usageStatistics {
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { string } bundleName - 应用的bundleName。
-   * @param { AsyncCallback<int> } callback - 回调函数。
-   *     当查询成功，err为undefined，data为指定应用的优先级分组结果，值越小，优先级越高；否则为错误对象。
+   * @param { AsyncCallback<int> } callback - 回调函数，返回指定应用的优先级分组结果，值越小，优先级越高。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -761,7 +759,7 @@ declare namespace usageStatistics {
   function queryAppGroupSync(bundleName: string): int;
 
   /**
-   * FA模型的使用信息属性集合。
+   * 应用使用时长的具体信息。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -776,8 +774,7 @@ declare namespace usageStatistics {
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { long } begin - 起始时间，单位：ms。
    * @param { long } end - 结束时间，单位：ms。
-   * @param { AsyncCallback<BundleStatsMap> } callback - 回调函数。
-   *     当查询成功，err为undefined，data为指定时间段内应用使用时长的具体信息；否则为错误对象。
+   * @param { AsyncCallback<BundleStatsMap> } callback - 回调函数，返回指定时间段内应用使用时长的具体信息。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -826,6 +823,7 @@ declare namespace usageStatistics {
   function queryBundleStatsInfos(begin: long, end: long): Promise<BundleStatsMap>;
 
   /**
+   * 应用使用的具体信息（包含分身应用）。
    *
    * @syscap SystemCapability.ResourceSchedule.UsageStatistics.App
    * @systemapi Hide this for inner system use.
@@ -954,8 +952,7 @@ declare namespace usageStatistics {
    * @param { IntervalType } byInterval - 查询类型。
    * @param { long } begin - 起始时间，单位：ms。
    * @param { long } end - 结束时间，单位：ms。
-   * @param { AsyncCallback<Array<BundleStatsInfo>> } callback - 回调函数。
-   *     当查询成功，err为undefined，data为指定时间段间隔内，应用使用时长的统计信息；否则为错误对象。
+   * @param { AsyncCallback<Array<BundleStatsInfo>> } callback - 回调函数，返回指定时间段间隔内，应用使用时长的统计信息。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1019,8 +1016,7 @@ declare namespace usageStatistics {
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { long } begin - 起始时间，单位：ms。
    * @param { long } end - 结束时间，单位：ms。
-   * @param { AsyncCallback<Array<BundleEvents>> } callback - 回调方法。
-   *     当查询成功，err为undefined，data为起始和结束时间段内，所有应用的事件集合；否则为错误对象。
+   * @param { AsyncCallback<Array<BundleEvents>> } callback - 回调函数，返回起始和结束时间段内，所有应用的事件集合。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1101,8 +1097,7 @@ declare namespace usageStatistics {
    *
    * @param { long } begin - 起始时间，单位：ms。
    * @param { long } end - 结束时间，单位：ms。
-   * @param { AsyncCallback<Array<BundleEvents>> } callback - 回调方法。
-   *     当查询成功，err为undefined，data为指定起始和结束时间段内，当前应用的事件集合；否则为错误对象。
+   * @param { AsyncCallback<Array<BundleEvents>> } callback - 回调函数，返回指定起始和结束时间段内，当前应用的事件集合。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1122,7 +1117,7 @@ declare namespace usageStatistics {
   function queryCurrentBundleEvents(begin: long, end: long, callback: AsyncCallback<Array<BundleEvents>>): void;
 
   /**
-   * 通过指定起始和结束时间段内，查询当前应用的事件集合，使用Promise异步回调。
+   * 通过指定起始和结束时间，查询当前应用的事件集合，使用Promise异步回调。
    *
    * @param { long } begin - 起始时间，单位：ms。
    * @param { long } end - 结束时间，单位：ms。
@@ -1170,12 +1165,11 @@ declare namespace usageStatistics {
   function queryCurrentBundleEvents(begin: long, end: long, maxNum: int): Promise<Array<BundleEvents>>;
 
   /**
-   * 根据设置的maxNum，查询FA模型下各应用不用Hap包的使用记录。若Hap包中存在FA卡片，使用信息中也包含卡片信息。使用Callback异步回调。
+   * 根据设置的maxNum，查询FA模型下各应用不同Hap包的使用记录。若Hap包中存在FA卡片，使用信息中也包含卡片信息。使用Callback异步回调。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { int } maxNum - 使用记录的条数，取值范围为[1，1000]。
-   * @param { AsyncCallback<Array<HapModuleInfo>> } callback - 回调方法。
-   *     当查询成功，err为undefined，data为FA模型下各应用不用Hap包的使用记录（不超过maxNum条）；否则为错误对象。
+   * @param { AsyncCallback<Array<HapModuleInfo>> } callback - 回调方法，返回不超过maxNum条，FA模型下各应用不同Hap包的使用记录。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1197,11 +1191,11 @@ declare namespace usageStatistics {
   function queryModuleUsageRecords(maxNum: int, callback: AsyncCallback<Array<HapModuleInfo>>): void;
 
   /**
-   * 根据设置的maxNum，查询FA模型下各应用不用Hap包的使用记录。若Hap包中存在FA卡片，使用信息中也包含卡片信息。使用Promise异步回调。
+   * 根据设置的maxNum，查询FA模型下各应用不同Hap包的使用记录。若Hap包中存在FA卡片，使用信息中也包含卡片信息。使用Promise异步回调。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { int } maxNum - 使用记录的条数，取值范围为[1，1000]。
-   * @returns { Promise<Array<HapModuleInfo>> } Promise对象，返回不超过maxNum条，FA模型下各应用不用Hap包的使用记录。
+   * @returns { Promise<Array<HapModuleInfo>> } Promise对象，返回不超过maxNum条，FA模型下各应用不同Hap包的使用记录。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1223,11 +1217,10 @@ declare namespace usageStatistics {
   function queryModuleUsageRecords(maxNum: int): Promise<Array<HapModuleInfo>>;
 
   /**
-   * 查询FA模型下各应用不用Hap包的使用记录（不超过1000条）。若Hap包中存在FA卡片，使用信息中也包含卡片信息。使用CallBack异步回调。
+   * 查询FA模型下各应用不同HAP包的使用记录（不超过1000条）。若Hap包中存在FA卡片，使用信息中也包含卡片信息。使用Callback异步回调。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { AsyncCallback<Array<HapModuleInfo>> } callback - 回调函数。
-   *     当查询成功，err为undefined，data为FA模型下各应用不用Hap包的使用记录（不超过1000条）；否则为错误对象。
+   * @param { AsyncCallback<Array<HapModuleInfo>> } callback - 回调函数，返回FA模型下各应用不同HAP包的使用记录（不超过1000条）。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1249,12 +1242,12 @@ declare namespace usageStatistics {
   function queryModuleUsageRecords(callback: AsyncCallback<Array<HapModuleInfo>>): void;
 
   /**
-   * 查询FA模型下各应用不用Hap包的使用记录（不超过1000条）。若Hap包中存在FA卡片，使用信息中也包含卡片信息。使用Promise异步回调。
+   * 查询FA模型下各应用不同HAP包的使用记录（不超过1000条）。若Hap包中存在FA卡片，使用信息中也包含卡片信息。使用Promise异步回调。
    * 
    * 使用Promise形式返回不超过1000条FA使用记录，FA使用记录由近及远排序。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @returns { Promise<Array<HapModuleInfo>> } Promise对象。返回FA模型下各应用不用Hap包的使用记录（不超过1000条）。
+   * @returns { Promise<Array<HapModuleInfo>> } Promise对象。返回FA模型下各应用不同HAP包的使用记录（不超过1000条）。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1346,13 +1339,12 @@ declare namespace usageStatistics {
   }
 
   /**
-   * 将指定bundleName应用的分组设置为newGroup，仅支持当前应用为其他应用设置，使用CallBack异步回调。
+   * 将指定bundleName应用的分组设置为newGroup，仅支持当前应用为其他应用设置，使用Callback异步回调。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { string } bundleName - 应用的bundleName。
    * @param { GroupType } newGroup - 应用分组类型。
-   * @param { AsyncCallback<void> } callback - 回调函数。
-   *     当设置成功，err为undefined；否则为错误对象。
+   * @param { AsyncCallback<void> } callback - 回调函数，返回是否设置成功。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1406,8 +1398,7 @@ declare namespace usageStatistics {
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { Callback<AppGroupCallbackInfo> } groupCallback - 返回的应用分组变化信息。
-   * @param { AsyncCallback<void> } callback - 回调函数。
-   *     当注册监听成功，err为undefined；否则为错误对象。
+   * @param { AsyncCallback<void> } callback - 回调函数，返回注册监听是否成功。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1454,11 +1445,10 @@ declare namespace usageStatistics {
   function registerAppGroupCallBack(groupCallback: Callback<AppGroupCallbackInfo>): Promise<void>;
 
   /**
-   * 应用解除分组变化监听。使用callback异步回调。
+   * 应用解除分组变化监听。使用Callback异步回调。
    *
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
-   * @param { AsyncCallback<void> } callback - 回调函数。
-   *     当解除监听成功，err为undefined；否则为错误对象。
+   * @param { AsyncCallback<void> } callback - 回调函数，返回是否成功解除监听。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1508,8 +1498,7 @@ declare namespace usageStatistics {
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { long } begin - 起始时间，单位：ms。
    * @param { long } end - 结束时间，单位：ms。
-   * @param { AsyncCallback<Array<DeviceEventStats>> } callback - 回调函数。
-   *     当查询成功，err为undefined，data为起始和结束时间段内，系统事件（休眠、唤醒、解锁、锁屏）的统计信息；否则为错误对象。
+   * @param { AsyncCallback<Array<DeviceEventStats>> } callback - 回调函数，返回起始和结束时间段内，系统事件（休眠、唤醒、解锁、锁屏）的统计信息。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1563,8 +1552,7 @@ declare namespace usageStatistics {
    * @permission ohos.permission.BUNDLE_ACTIVE_INFO
    * @param { long } begin - 起始时间，单位：ms。
    * @param { long } end - 结束时间，单位：ms。
-   * @param { AsyncCallback<Array<DeviceEventStats>> } callback - 回调函数。
-   *     当查询成功，err为undefined，data为指定起始和结束时间段内，所有应用的通知次数；否则为错误对象。
+   * @param { AsyncCallback<Array<DeviceEventStats>> } callback - 回调函数，返回指定起始和结束时间段内，所有应用的通知次数。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
