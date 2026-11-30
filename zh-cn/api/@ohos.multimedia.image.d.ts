@@ -3986,13 +3986,12 @@ declare namespace image {
      * 原始图片数据的大小超过像素缓冲区实际分配大小的50%时，拒绝关联purgeable。
      *
      * 关联条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，不建立purgeable关联，
-     * 解码仍正常成功并返回普通PixelMap；实际状态通过{@link image.PixelMap.isPurgeable}确认。
+     * 解码仍正常成功并返回未关联purgeable内存的PixelMap；实际状态通过{@link image.PixelMap.isPurgeable}确认。
      * 仅支持配置`PurgeableMode.NONE`和`PurgeableMode.REBUILD`，传入其他值时按解码接口原有的参数错误处理方式拒绝。
      *
      * 关联成功后，Pin计数初始值为1。首次使用结束后，
      * 应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该计数。
-     * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，
-     * 应在Pin计数仍大于0时调用{@link image.PixelMap.disablePurgeable}。取消关联成功后，无需再调用Unpin。
+     * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
@@ -5744,7 +5743,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     unpinPurgeableMemory(): void;
 
     /**
-     * 取消PixelMap与可丢弃内存（purgeable memory）的关联，将像素内存转换为普通内存，并释放用于重建的资源。
+     * 取消PixelMap与可丢弃内存（purgeable memory）的关联，将像素内存转换为非purgeable内存，并释放用于重建的资源。
      * 取消关联时会按需恢复像素内容。成功后，{@link image.PixelMap.isPurgeable}返回false，
      * 该PixelMap不能再次关联purgeable，Pin/Unpin抛出7600201错误码。
      *

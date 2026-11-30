@@ -4062,15 +4062,14 @@ declare namespace image {
      * 50% of the pixel buffer's actual allocation size.
      *
      * If the association conditions are not met, purgeable support is disabled, backup creation fails, or memory
-     * association fails, no purgeable association is established; decoding still succeeds and returns an ordinary
-     * PixelMap. Use {@link image.PixelMap.isPurgeable} to check the actual result.
+     * association fails, no purgeable association is established; decoding still succeeds and returns a PixelMap
+     * not associated with purgeable memory. Use {@link image.PixelMap.isPurgeable} to check the actual result.
      * Only `PurgeableMode.NONE` and `PurgeableMode.REBUILD` can be set; any other value is rejected through
      * the decoding API's existing parameter error handling.
      *
      * After successful association, the initial pin count is 1. After the first use, call
      * {@link image.PixelMap.unpinPurgeableMemory} once to release this count. The built-in rebuilder retains the encoded input
-     * and decoding options, not later pixel edits. To preserve later edits, call {@link image.PixelMap.disablePurgeable}
-     * while the pin count is still greater than zero. After successful disabling, no Unpin call is needed.
+     * and decoding options, not later pixel edits.
      *
      * @syscap SystemCapability.Multimedia.Image.ImageSource
      * @stagemodelonly
