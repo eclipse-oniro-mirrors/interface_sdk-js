@@ -249,7 +249,7 @@ declare namespace xml {
     /**
      * Adds an empty element.
      *
-     * @param { string } name - Name of the empty element to add.
+     * @param { string } name - Name of the element.The value must not start with a digit.
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform [since 10]
      * @atomicservice [since 11]
@@ -676,7 +676,9 @@ declare namespace xml {
   }
 
   /**
-   * The type of ParseOptions attributeWithTagCallbackFunction.
+   * The type of ParseOptions attributeWithTagCallbackFunction.All three string parameters are automatically extracted
+   * by the XML parser during parsing and cannot be directly customized by developers. Developers can only determine
+   * how to handle these existing attributes through the return value of the callback function.
    *
    * @param { string } tagName - The tag in xml parse node
    * @param { string } key - The key in xml parse node

@@ -271,17 +271,17 @@ declare namespace fastbuffer {
          */
         fill(value: string | FastBuffer | Uint8Array | number, offset?: number, end?: number, encoding?: BufferEncoding): FastBuffer;
         /**
-         * Compares buf with target and returns a number indicating whether buf comes before, after,
-         * or is the same as target in sort order. Comparison is based on the actual sequence of bytes in each FastBuffer.
+         * Compares this with target and returns the comparison result.
          *
          * @param { FastBuffer | Uint8Array } target - The buffer to compare with this buffer
          * @param { number } [targetStart] - targetStart [targetStart = 0] The offset within target at which to begin comparison
          * @param { number } [targetEnd] - targetEnd [targetEnd = target.length] The offset within target at which to end comparison (not inclusive)
          * @param { number } [sourceStart] - sourceStart [sourceStart = 0] The offset within buf at which to begin comparison
          * @param { number } [sourceEnd] - sourceEnd [sourceEnd = buf.length] The offset within buf at which to end comparison (not inclusive)
-         * @returns { -1 | 0 | 1 } 0 is returned if target is the same as buf
-         *         1 is returned if target should come before buf when sorted.
-         *        -1 is returned if target should come after buf when sorted.
+         * @returns { -1 | 0 | 1 } Returns the comparison result.
+         *        -1: The current object is placed before the target;
+         *         0: The current object is the same as the target;
+         *         1: The current object is placed after the target.
          * @throws { BusinessError } 10200001 - Range error. Possible causes:
          * The value of the parameter is not within the specified range.
          * @throws { BusinessError } 10200068 - The underlying ArrayBuffer is null or detach.
