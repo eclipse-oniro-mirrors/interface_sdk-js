@@ -5557,7 +5557,7 @@ declare namespace wifiManager {
 
     /**
      * 已发现的Bonjour服务注册类型。其前缀与[addDnsSdLocalP2pService]{@link wifiManager.addDnsSdLocalP2pService}的入参serviceType相同，
-     * 末尾追加".local."。
+     * 末尾追加".local."。例如serviceType为"_http._tcp"时，取值为"_http._tcp.local."。
      *
      * @syscap SystemCapability.Communication.WiFi.P2P
      * @stagemodelonly
@@ -5584,7 +5584,8 @@ declare namespace wifiManager {
    */
   interface P2pDnsSdTxtInfo {
     /**
-     * TXT记录的完整域名。格式为instanceName + "." + serviceType + ".local."。
+     * TXT记录的完整域名。由instanceName、"."、serviceType和".local."拼接后转为小写。
+     * 例如instanceName为"instanceName"、serviceType为"_http._tcp"时，取值为"instancename._http._tcp.local."。
      *
      * @syscap SystemCapability.Communication.WiFi.P2P
      * @stagemodelonly
@@ -5697,7 +5698,7 @@ declare namespace wifiManager {
    * @param { string } serviceType - 服务类型，用于对端服务发现，最大长度为63字符。不能为空字符串，可自定义，推荐格式为"_<ServiceName>._<Protocol>"，
    *     例如"_http._tcp"。
    * @param { Map<string, string> } txtRecord - 包含键值对的TXT记录。键不能包含等号（=），单条记录长度（key.length + value.length）必须小于255字节。建议所有键和
-   *     值序列化后的总大小保持在200-400字节以内，超出单个mDNS数据包的限制会导致数据无法正确广播或被对端忽略。键值对数量无限制。定义格式见
+   *     值序列化后的总大小保持在200-400字节以内，超出单个mDNS数据包的限制会导致数据无法正确广播或被对端忽略。键值对数量不得超过64。定义格式见
    *     [draft-cheshire-dnsext-dns-sd-11.txt](http://files.dns-sd.org/draft-cheshire-dnsext-dns-sd.txt)。
    * @param { string } serviceName - 用于标识本地服务对象的服务名称，最大长度为63字符。
    * @throws { BusinessError } 201 - Permission denied.
@@ -5722,7 +5723,7 @@ declare namespace wifiManager {
    *     不允许包含空格，建议保持在255字节以内，例如"urn:schemas-upnp-org:device:MediaServer:1"。
    * @param { Array<string> } services - UPnP服务类型列表，字符串表示形式，格式参见
    *     [UPnP Device Architecture 1.1](http://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf)。每个服务的长度不得超
-   *     过512字节，数组中的元素数量不宜过多，例如"urn:schemas-upnp-org:service:ContentDirectory:1"。
+   *     过512字节，数组中的元素数量不得超过64，例如"urn:schemas-upnp-org:service:ContentDirectory:1"。
    * @param { string } serviceName - 用于标识本地服务对象的服务名称，最大长度为63字符。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
@@ -5759,6 +5760,7 @@ declare namespace wifiManager {
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
+   * @throws { BusinessError } 2801001 - Wi-Fi STA disabled.
    * @syscap SystemCapability.Communication.WiFi.P2P
    * @stagemodelonly
    * @since 26.1.0 dynamic&static

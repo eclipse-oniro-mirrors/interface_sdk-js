@@ -5643,6 +5643,7 @@ declare namespace wifiManager {
     /**
      * Registration type of the discovered Bonjour service. The value prefix is the same as
      * the serviceType input parameter in {@link addDnsSdLocalP2pService}, with ".local." appended at the end.
+     * For example, if serviceType is "_http._tcp", the value is "_http._tcp.local.".
      *
      * @syscap SystemCapability.Communication.WiFi.P2P
      * @stagemodelonly
@@ -5669,7 +5670,9 @@ declare namespace wifiManager {
    */
   interface P2pDnsSdTxtInfo {  
     /**
-     * The full domain name of the TXT record. The format is instanceName + "." + serviceType + ".local.".
+     * Full domain name of the TXT record. The value is the lowercase form of
+     * instanceName + "." + serviceType + ".local.". For example, if instanceName is "instanceName" and serviceType is
+     * "_http._tcp", the value is "instancename._http._tcp.local.".
      *
      * @syscap SystemCapability.Communication.WiFi.P2P
      * @stagemodelonly
@@ -5789,7 +5792,7 @@ declare namespace wifiManager {
    *     (=). The length of a single record equals to **key.length** + **value.length**, which must be less than 255
    *     bytes. It is recommended that the total length of all serialized keys and values be 200 to 400 bytes. If the
    *     length exceeds the limit of a single mDNS packet, the data may fail to be broadcast correctly or be ignored by
-   *     the peer device. There is no limit on the number of key-value pairs. For the format, see
+   *     the peer device. The number of key-value pairs cannot exceed 64. For the format, see
    *     [draft-cheshire-dnsext-dns-sd-11.txt](http://files.dns-sd.org/draft-cheshire-dnsext-dns-sd.txt).
    * @param { string } serviceName - Service name, which is used to identify the local service object. The value
    *     contains a maximum of 63 characters.
@@ -5820,8 +5823,8 @@ declare namespace wifiManager {
    * @param { Array<string> } services - Array of UPnP service types, which is in the form of a string. For details
    *     about the format, see
    *     [UPnP Device Architecture 1.1](http://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf). The
-   *     length of each element in the array must not exceed 512 bytes, and the array should not contain too many
-   *     elements. An example of this parameter is **urn:schemas-upnp-org:service:ContentDirectory:1**.
+   *     length of each element in the array must not exceed 512 bytes, and the number of elements in the array
+   *     cannot exceed 64. An example of this parameter is **urn:schemas-upnp-org:service:ContentDirectory:1**.
    * @param { string } serviceName - Service name used to identify the local service object. The value contains a
    *     maximum of 63 characters.
    * @throws { BusinessError } 201 - Permission denied.
@@ -5860,6 +5863,7 @@ declare namespace wifiManager {
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
+   * @throws { BusinessError } 2801001 - Wi-Fi STA disabled.
    * @syscap SystemCapability.Communication.WiFi.P2P
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
