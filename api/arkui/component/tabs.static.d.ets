@@ -21,7 +21,7 @@
  */
 
 import { BackgroundBlurStyleOptions, BackgroundEffectOptions, BlurStyle, Callback, CommonMethod, TranslateOptions, DividerStyle, Bindable } from './common';
-import { EdgeEffect, PageFlipMode, Curve } from "./enums";
+import { EdgeEffect, PageFlipMode, Curve, VibrancyMode } from "./enums";
 import { Dimension, Length, ResourceColor, ResourceStr, Position, Edges, LocalizedEdges } from "./units";
 import { ComponentContentBase } from '../ComponentContent';
 import { Builder, ComponentBuilder, CustomBuilder, CustomBuilderT } from './builder';
@@ -682,6 +682,18 @@ export interface FloatingTabBarStyle {
    * @since 26.1.0 static
    */
   offset?: Position | Edges | LocalizedEdges;
+
+  /**
+   * Vibrancy mode of the text and icons in the selected tab.
+   *
+   * Default value: **VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  vibrancyMode?: VibrancyMode;
 }
 
 /**
