@@ -443,6 +443,17 @@ declare interface UIGridEvent extends UIScrollableCommonEvent {
 declare type OnGridScrollIndexCallback = (first: number, last: number) => void;
 
 /**
+ * 网格项占位信息的提供函数。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare type PlaceholderProvider = import('../api/@ohos.arkui.placeholderRegister').PlaceholderProvider;
+
+/**
 * 除支持[通用属性]{@link CommonMethod}和[滚动组件通用属性]{@link ScrollableCommonMethod}外，还
 * 支持以下属性：
 *
@@ -1207,6 +1218,26 @@ declare class GridAttribute extends ScrollableCommonMethod<GridAttribute> {
    * @since 10 dynamic
    */
   onScrollFrameBegin(event: OnScrollFrameBeginCallback): GridAttribute;
+
+  /**
+   * 设置Grid组件的滚动占位提供者。当框架预测在剩余帧预算内创建下一个网格项会导致超帧时，先为该项显示占位组件，真实网格项在UI线程分帧创建，以减少快速滚动时的丢帧。
+   *
+   * 占位提供者在UI线程滚动过程中同步调用，须为纯计算，入参为即将创建的网格项索引。返回的占位信息中，id为通过[getPlaceholderRegister()]{@link @ohos.arkui.UIContext#getPlaceholderRegister}.register注册的占位模板ID，size为占位的建议尺寸。
+   *
+   * <br>**说明：**</br>
+   * 1. 未设置此属性时，关闭滚动占位，Grid保持既有行为，并且不会影响syncLoad的行为。
+   * 2. 占位模板须为全局、无参、只读静态渲染的@Builder({ isPlaceholder: true })函数。
+   * 3. 真实网格项创建完成后，在[GridItem]{@link grid_item}的正常布局约束下重新布局并替换占位，同时保持滚动锚点。
+   *
+   * @param { PlaceholderProvider } [provider] - 网格项的占位提供者。返回undefined表示该网格项不需要占位；返回的id为空、未注册时，使用系统默认占位，且滚动不中断。
+   * @returns { GridAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  scrollPlaceholder(provider?: PlaceholderProvider): GridAttribute;
 }
 
 /**

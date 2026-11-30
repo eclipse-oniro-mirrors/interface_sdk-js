@@ -38,7 +38,7 @@ declare enum RefreshStatus {
    * @atomicservice [since 11]
    * @since 8 dynamic
    */
-  Inactive,
+  Inactive = 0,
 
   /**
    * 下拉中，下拉距离小于刷新距离。
@@ -51,7 +51,7 @@ declare enum RefreshStatus {
    * @atomicservice [since 11]
    * @since 8 dynamic
    */
-  Drag,
+  Drag = 1,
 
   /**
    * 下拉中，下拉距离超过刷新距离。
@@ -64,7 +64,7 @@ declare enum RefreshStatus {
    * @atomicservice [since 11]
    * @since 8 dynamic
    */
-  OverDrag,
+  OverDrag = 2,
 
   /**
    * 下拉结束，回弹至刷新距离，进入刷新中状态。
@@ -75,7 +75,7 @@ declare enum RefreshStatus {
    * @atomicservice [since 11]
    * @since 8 dynamic
    */
-  Refresh,
+  Refresh = 3,
 
   /**
    * 刷新结束，返回初始状态（顶部）。
@@ -86,7 +86,7 @@ declare enum RefreshStatus {
    * @atomicservice [since 11]
    * @since 8 dynamic
    */
-  Done,
+  Done = 4,
 }
 
 /**
