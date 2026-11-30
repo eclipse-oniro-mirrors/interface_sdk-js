@@ -5670,9 +5670,9 @@ declare namespace wifiManager {
    */
   interface P2pDnsSdTxtInfo {  
     /**
-     * Full domain name of the TXT record. The value is the lowercase form of
-     * instanceName + "." + serviceType + ".local.". For example, if instanceName is "instanceName" and serviceType is
-     * "_http._tcp", the value is "instancename._http._tcp.local.".
+     * Full domain name of the TXT record. The format is instanceName + "." + serviceType + ".local.".
+     * For example, if instanceName is "instanceName" and serviceType is "_http._tcp", the value is
+     * "instanceName._http._tcp.local.".
      *
      * @syscap SystemCapability.Communication.WiFi.P2P
      * @stagemodelonly

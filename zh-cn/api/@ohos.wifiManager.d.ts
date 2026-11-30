@@ -5584,8 +5584,8 @@ declare namespace wifiManager {
    */
   interface P2pDnsSdTxtInfo {
     /**
-     * TXT记录的完整域名。由instanceName、"."、serviceType和".local."拼接后转为小写。
-     * 例如instanceName为"instanceName"、serviceType为"_http._tcp"时，取值为"instancename._http._tcp.local."。
+     * TXT记录的完整域名。格式为instanceName + "." + serviceType + ".local."。
+     * 例如instanceName为"instanceName"、serviceType为"_http._tcp"时，取值为"instanceName._http._tcp.local."。
      *
      * @syscap SystemCapability.Communication.WiFi.P2P
      * @stagemodelonly
