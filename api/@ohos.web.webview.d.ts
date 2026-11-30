@@ -7255,6 +7255,126 @@ declare namespace webview {
     removeNavigationEntryUserData(key: string): void;
 
     /**
+     * Sets the WebDevicePermissionDelegate for the current Web component. Repeated calls will replace previously
+     * registered delegates.
+     *
+     * @param { WebDevicePermissionDelegate } delegate - This interface is used to receive device permission events.
+     * @throws { BusinessError } 17100001 - Init error.
+     *     <br>The WebviewController must be associated with a Web component.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void;
+
+    /**
+     * Revoke permissions on all websites and devices of a specified hardware type.
+     *
+     * @param { WebHardwareType } hardwareType - Hardware device type.
+     * @param { boolean } [incognito] - Whether it is in traceless mode. Default value: false.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void;
+
+    /**
+     * This interface is used to revoke all device permissions on a specified website of a specified hardware type.
+     *
+     * @param { WebHardwareType } hardwareType - Hardware device type.
+     * @param { string } origin - Website. The value must comply with RFC 6454 and contains a maximum of 512 characters.
+     *     <br>Throws 17100011 if the value is invalid or too long.
+     * @param { boolean } [incognito] - Whether it is in traceless mode. Default value: false.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+     * @throws { BusinessError } 17100011 - Invalid origin.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void;
+
+    /**
+     * This interface is used to revoke the permission of a specified device on a specified website of a specified
+     * hardware type.
+     *
+     * @param { WebHardwareType } hardwareType - Hardware device type.
+     * @param { string } origin - Website. The value must comply with RFC 6454 and contains a maximum of 512 characters.
+     *     <br>Throws 17100011 if the value is invalid or too long.
+     * @param { WebDeviceIdentifier } device - Device ID.
+     * @param { boolean } [incognito] - Whether it is in traceless mode. Default value: false.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+     * @throws { BusinessError } 17100011 - Invalid origin.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void;
+
+    /**
+     * Set a device access protection policy for a specified hardware type.
+     *
+     * @param { WebHardwareType } hardwareType - Hardware device type.
+     * @param { WebDeviceGuardPolicy } policy - Indicates the protection policy. When origin is specified, the value
+     *     can be Ask, Block, or Default.
+     *     <br>If the origin is not specified(the global policy is set), only Ask/BLOCK can be used. If the origin is
+     *     set to Default, Ask is used.
+     * @param { string } [origin] - Web site. RFC 6454 compliant.
+     *     <br>The maximum length is 512 characters.
+     *     <br>If this parameter is not specified, set the global policy. Throw 17100011 if the value is invalid or the
+     *     value is too long.
+     * @param { boolean } [incognito] - Whether it is in traceless mode.
+     *     <br>Default value: false.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+     * @throws { BusinessError } 17100011 - Invalid origin.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void;
+
+    /**
+     * This interface is used to query the current device access protection policies of a specified hardware type and a
+     * specified website.
+     *
+     * @param { WebHardwareType } hardwareType - Hardware device type.
+     * @param { string } [origin] - Web site. RFC 6454 compliant.
+     *     <br>The maximum length is 512 characters.
+     *     <br>If this parameter is not specified, the global policy is queried. Throw 17100011 if the value is invalid
+     *     or the value is too long.
+     * @param { boolean } [incognito] - Whether it is in traceless mode.
+     *     <br>Default value: false.
+     * @returns { WebDeviceGuardPolicy } Indicates the current protection policy. The website level can be Ask,
+     *     Block, or Default. Only Ask/BLOCK is returned globally.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+     * @throws { BusinessError } 17100011 - Invalid origin.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy;
+
+    /**
      * Removes visited link records that changed after the specified date.
      * This API uses an asynchronous callback to return the result.
      *
@@ -10312,6 +10432,116 @@ declare namespace webview {
   }
 
   /**
+   * Hardware device types supported by device rights management. A specific device is identified by
+   * WebDeviceIdentifier.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  enum WebHardwareType {
+    /**
+     * USB device type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    USB = 0,
+
+    /**
+     * Serial port device type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    SERIAL = 1,
+
+    /**
+     * Human Interface Device type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    HID = 2,
+
+    /**
+     * Bluetooth device type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    BLUETOOTH = 3
+  }
+
+  /**
+   * Device access protection policy.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  enum WebDeviceGuardPolicy {
+    /**
+     * Ask the user for comments on each device access request.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    ASK = 0,
+
+    /**
+     * Block device access without asking the user for advice.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    BLOCK = 1,
+
+    /**
+     * When configuring a website policy, follow the global policy in real time. Configuring a global policy is
+     * equivalent to configuring an Ask policy.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    DEFAULT = 2
+  }
+
+  /**
+   * Update the device list authorized by the device.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  enum WebDeviceListUpdateAction {
+    /**
+     * Add the new device to the device authorization list.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    ADD = 0,
+
+    /**
+     * Deletes a device from the device authorization list.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    REMOVE = 1
+  }
+
+  /**
    * NavigationThrottle callback action enumeration.
    *
    * @syscap SystemCapability.Web.Webview.Core
@@ -10967,6 +11197,483 @@ declare namespace webview {
    */
   type OnQueryWebSiteConfigCallback =
       (params: WebSiteConfigParams) => WebSiteConfigResult;
+
+  /**
+   * Basic information about device authorization.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDevicePermissionRequestInfo {
+    /**
+     * Hardware device type authorized by the device.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    hardwareType: WebHardwareType;
+
+    /**
+     * Top-level website that triggers device authorization. Complies with RFC 6454. The maximum length is 512
+     * characters.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    origin: string;
+
+    /**
+     * Indicates whether the device authorization is from traceless mode.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    incognito: boolean;
+  }
+
+  /**
+   * Indicates a specific hardware device. Its type is one of WebHardwareType. Forged app identifiers cannot match real
+   * devices, and related operations will be ignored.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDeviceIdentifier {
+    /**
+     * Indicates the vendor ID of a device. It should be copied from the identity provided by ArkWeb and should not be
+     * forged. The value must be an integer ranging from 0 to 65535.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    vendorId: number;
+
+    /**
+     * Device product ID. It should be copied from the identity provided by ArkWeb and should not be forged. The value
+     * must be an integer ranging from 0 to 65535.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    productId: number;
+
+    /**
+     * Anonymized identifier of a device. It should be copied from the identity provided by ArkWeb and should not be
+     * forged. The value contains a maximum of 256 characters.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    deviceKey: string;
+
+    /**
+     * Indicates the device name, which is reported by the device. It should be copied from the identity provided by
+     * ArkWeb and should not be forged. The value contains a maximum of 256 characters.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    deviceName: string;
+  }
+
+  /**
+   * Indicates the event data when the device permission is revoked.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDevicePermissionRevokeEvent {
+    /**
+     * Hardware device type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    hardwareType: WebHardwareType;
+
+    /**
+     * Website whose permission is revoked. The maximum length is 512 characters.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    origin: string;
+
+    /**
+     * ID of the device whose permission is revoked.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    device: WebDeviceIdentifier;
+
+    /**
+     * Whether it is in traceless mode.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    incognito: boolean;
+  }
+
+  /**
+   * Event data for device list updates during permission picker display.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDeviceListUpdateEvent {
+    /**
+     * Unique request ID matching the device picker request.
+     * The maximum length is 63.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    requestId: string;
+
+    /**
+     * Update action type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    action: WebDeviceListUpdateAction;
+
+    /**
+     * Incremental device list. The maximum length of the array is 256.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    devices: Array<WebDeviceIdentifier>;
+  }
+
+  /**
+   * Query object used to obtain the complete device permission configuration.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDevicePermissionQuery {
+    /**
+     * Provides complete device permission configuration. This parameter is mutually exclusive with cancel. The first
+     * invoking is the final decision. After the invoking, the query ends and the next invoking is ignored.
+     *
+     * @param { Array<WebDevicePermissionConfig> } config - Complete device permission configuration.
+     *     <br>The maximum length of the array is the enumerated number of WebHardwareTypes.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    reply(config: Array<WebDevicePermissionConfig>): void;
+
+    /**
+     * Cancel the configuration query. This parameter is mutually exclusive with reply. The first invoking is the final
+     * decision. After the invoking, the query ends and the next invoking is ignored.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    cancel(): void;
+  }
+
+  /**
+   * Complete device permission configuration for a single hardware type.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDevicePermissionConfig {
+    /**
+     * Hardware device type. The same hardware type can be used only once. If the enumerated value is invalid, this
+     * configuration item is ignored.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    hardwareType: WebHardwareType;
+
+    /**
+     * List of authorization records of the hardware type. The value contains a maximum of 1024 characters.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    permissionList: Array<WebDevicePermissionItem>;
+
+    /**
+     * Protection policy configuration of the hardware type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    guard: WebDeviceGuardConfig;
+  }
+
+  /**
+   * A device authorization record indicates the authorization relationship between a website and a device. Constructed
+   * by the application in reply(); The device field should be copied from the identity provided by ArkWeb and should
+   * not be falsified. Many-to-many relationship between websites and devices: A device can be authorized to multiple
+   * websites, and a website can access multiple devices.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDevicePermissionItem {
+    /**
+     * Indicates the vendor ID of a device. It should be copied from the identity provided by ArkWeb and should not be
+     * forged. The record is ignored when it is out of range. The value must be an integer ranging from 0 to 65535.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    vendorId: number;
+
+    /**
+     * Device product ID. It should be copied from the identity provided by ArkWeb and should not be forged. The record
+     * is ignored when it is out of range. The value must be an integer ranging from 0 to 65535.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    productId: number;
+
+    /**
+     * Anonymized identifier of a device. It should be copied from the identity provided by ArkWeb and should not be
+     * forged. The value contains a maximum of 256 characters. If the record is too long, the record is ignored.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    deviceKey: string;
+
+    /**
+     * Authorized website. The value must comply with RFC 6454 and contains a maximum of 512 characters. If the record
+     * is invalid or too long, the record is ignored.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    origin: string;
+
+    /**
+     * Whether it is in traceless mode. Default value: false.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    incognito?: boolean;
+  }
+
+  /**
+   * Protection policy configuration for a single hardware type.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDeviceGuardConfig {
+    /**
+     * Indicates the global protection policy. Only Ask or Block can be selected. When the default value is obtained,
+     * the value of this parameter is as follows:
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    globalPolicy: WebDeviceGuardPolicy;
+
+    /**
+     * List of website-level coverage policies. The value contains a maximum of 256 characters. The same origin can
+     * appear only once. Only the first one is used when repeating.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    sitePolicies: Array<WebDeviceSiteGuardPolicy>;
+  }
+
+  /**
+   * Website-level protection policy.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDeviceSiteGuardPolicy {
+    /**
+     * Website. The value must comply with RFC 6454 and contains a maximum of 512 characters. If the policy is invalid
+     * or the length exceeds the upper limit, the policy is ignored.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    origin: string;
+
+    /**
+     * Protection policy of the website. Default indicates that the website configuration follows the global
+     * configuration in real time.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    policy: WebDeviceGuardPolicy;
+
+    /**
+     * Whether it is in traceless mode. Default value: false.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    incognito?: boolean;
+  }
+
+  /**
+   * Represents device authorization from ArkWeb. The application can invoke the method on this object to submit the
+   * user selection result.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  interface WebDevicePermissionRequest {
+    /**
+     * This interface is used to obtain basic information about device authorization.
+     *
+     * @returns { WebDevicePermissionRequestInfo } Basic information about device authorization.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    getRequestInfo(): WebDevicePermissionRequestInfo;
+
+    /**
+     * Gets the unique request ID, used to match subsequent device list updates.
+     *
+     * @returns { string } Unique request identifier.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    getRequestId(): string;
+
+    /**
+     * This interface is used to obtain the list of available devices.
+     *
+     * @returns { Array<WebDeviceIdentifier> } List of devices that can be authorized.
+     *     <br>The maximum length of the array is 256. An empty array is returned when there is no device.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    getDeviceList(): Array<WebDeviceIdentifier>;
+
+    /**
+     * Grants permission to the selected device.
+     *
+     * @param { WebDeviceIdentifier } device - The device selected by the user.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    select(device: WebDeviceIdentifier): void;
+
+    /**
+     * Cancels the permission request, indicating the user dismissed the picker without selection.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    cancel(): void;
+  }
+
+  /**
+   * Web device permission delegation class, which is used to process device permission interaction between ArkWeb and
+   * applications. The delegation method is executed synchronously in the UI thread. The application must respond in
+   * time. Do not perform time-consuming operations.
+   *
+   * @syscap SystemCapability.Web.Webview.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  class WebDevicePermissionDelegate {
+    /**
+     * This interface is invoked when the ArkWeb needs to obtain the complete device permission configuration.
+     *
+     * @param { Callback<WebDevicePermissionQuery> } query - Indicates the device permission configuration to be
+     *     queried.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    onQueryDevicePermission(query: Callback<WebDevicePermissionQuery>): void;
+
+    /**
+     * This interface is invoked by the ArkWeb when the device permission needs to be revoked.
+     *
+     * @param { Callback<WebDevicePermissionRevokeEvent> } event - Permission revocation event.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    onDevicePermissionRevoke(event: Callback<WebDevicePermissionRevokeEvent>): void;
+
+    /**
+     * This API is invoked when the ArkWeb requests the user to authorize the device.
+     *
+     * @param { Callback<WebDevicePermissionRequest> } request - This time, the device is authorized.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    onDeviceSelect(request: Callback<WebDevicePermissionRequest>): void;
+
+    /**
+     * This interface is invoked by the ArkWeb when the device list needs to be updated.
+     *
+     * @param { Callback<WebDeviceListUpdateEvent> } event - Indicates the device list update event.
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    onDeviceListUpdate(event: Callback<WebDeviceListUpdateEvent>): void;
+  }
 
 }
 
