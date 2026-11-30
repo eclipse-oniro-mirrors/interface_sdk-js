@@ -527,11 +527,16 @@ declare namespace vpnExtension {
     blockedApplications?: Array<string>;
 
     /**
-     * Whether local network (LAN) traffic is routed through the VPN.
-     * When set to false, traffic to local network addresses (for example, 10.0.0.0/8,
-     * 172.16.0.0/12 and 192.168.0.0/16) bypasses the VPN and is sent directly over the
-     * physical network interface. The default value is false.
-     * Default value: false.
+     * Whether to route local network (LAN) traffic to the VPN. When set to true, LAN traffic is allowed to be
+     * forwarded through the VPN. When set to false, LAN traffic bypasses the VPN and is sent directly over the
+     * physical network interface.
+     *
+     * > **NOTE**
+     * >
+     * > When set to true, the VPN application must configure **routes** that cover local network
+     * > segments (for example, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and fc00::/7);
+     * > otherwise, LAN traffic will still be sent over the physical network.
+     * The default value is **false**.
      *
      * @syscap SystemCapability.Communication.NetManager.Vpn
      * @stagemodelonly
