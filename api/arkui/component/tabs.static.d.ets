@@ -20,7 +20,7 @@
  * @kit ArkUI
  */
 
-import { BackgroundBlurStyleOptions, BackgroundEffectOptions, BlurStyle, Callback, CommonMethod, TranslateOptions, DividerStyle, Bindable, ShouldBuiltInRecognizerParallelWithCallback } from './common';
+import { BackgroundBlurStyleOptions, BackgroundEffectOptions, BlurStyle, Callback, CommonMethod, TranslateOptions, DividerStyle, Bindable } from './common';
 import { EdgeEffect, PageFlipMode, Curve } from "./enums";
 import { Dimension, Length, ResourceColor, ResourceStr, Position, Edges, LocalizedEdges } from "./units";
 import { ComponentContentBase } from '../ComponentContent';
@@ -1976,19 +1976,6 @@ export declare interface TabsAttribute extends CommonMethod {
    * @since 26.1.0 static
    */
   default tabViewCustomization(value: TabViewCustomization | undefined): this;
-
-  /**
-   * Provides a callback to set the parallel relationship between the built-in gesture of the **Tabs** component and
-   * gestures of other components in the response chain.
-   *
-   * @param { ShouldBuiltInRecognizerParallelWithCallback | undefined } callback - A callback instance used when
-   *     a component is doing touch test.
-   * @returns { TabsAttribute }
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @since 26.1.0 static
-   */
-  default onShouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback | undefined): TabsAttribute;
 
   /**
    * Sets whether to display the bottom tab bar when the sidebar tab bar is collapsed. This attribute takes effect only
