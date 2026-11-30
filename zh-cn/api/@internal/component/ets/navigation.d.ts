@@ -1983,6 +1983,18 @@ declare interface NavigationTitleOptions {
    * @since 26.0.0 dynamic
    */
   systemMaterial?: Material;
+
+  /**
+   * 设置标题栏内的文本和图标的提亮压暗模式。
+   *
+   * 默认值：**VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  vibrancyMode?: VibrancyMode;
 }
 
 /**

@@ -1123,6 +1123,18 @@ interface FloatingTabBarStyle {
    * @since 26.1.0 dynamic
    */
   offset?: Position | Edges | LocalizedEdges;
+
+  /**
+   * Vibrancy mode of the text and icons in the selected tab.
+   *
+   * Default value: **VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  vibrancyMode?: VibrancyMode;
 }
 
 /**
