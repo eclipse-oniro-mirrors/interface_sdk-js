@@ -16162,6 +16162,16 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     getReceivingSurfaceId(): Promise<string>;
 
     /**
+     * This API is used to obtain a surface ID for the camera or other components. Synchronize the returned result.
+     *
+     * @returns { string }Returns the surface ID string.
+     * @syscap SystemCapability.Multimedia.Image.ImageReceiver
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getReceivingSurfaceIdSync(): string;
+
+    /**
      * Reads the latest image from the ImageReceiver instance. This API uses an asynchronous callback to return the 
      * result.
      * 
