@@ -1091,6 +1091,50 @@ declare namespace policy {
   function offNetBackgroundPolicyChange(callback?: Callback<boolean>): void;
 
   /**
+   * 注册回调，用于监听当前应用自身网络访问策略的变化。
+   *
+   * 应用仅能监听自身网络访问权限的变化。当用户通过 **设置** > **移动网络** > **流量管理** > **联网管理** 修改应用的
+   * 网络访问权限（例如开启或关闭应用的蜂窝或Wi-Fi联网）时，将调用已注册的回调通知应用该变化。回调返回一个
+   * {@link NetAccessPolicy} 对象，包含该应用最新的Wi-Fi和蜂窝网络访问权限。
+   *
+   * > **说明**
+   * >
+   * > 若重复注册同一回调，仅最后一次注册生效。若注册不同的回调，事件发生时将全部调用。
+   *
+   * @param { 'appNetAccessPolicyChange' } type - 订阅的事件类型。'appNetAccessPolicyChange'：应用网络访问策略变化事件。
+   * @param { Callback<NetAccessPolicy> } callback - 回调函数。应用网络访问策略变化时调用，接收一个
+   *         {@link NetAccessPolicy} 对象，其包含 **allowWiFi**（是否允许Wi-Fi访问）和 **allowCellular**（是否允许蜂窝访问）。
+   *         **true** 表示允许联网，**false** 表示禁止联网。
+   * @throws { BusinessError } 2100001 - Invalid parameter value. The callback is not a valid function.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error, such as nullptr.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function on(type: 'appNetAccessPolicyChange', callback: Callback<NetAccessPolicy>): void;
+ 
+  /**
+   * 取消订阅应用网络访问策略变化事件。取消注册后，应用的网络访问策略变化时将不再调用指定的回调。
+   *
+   * > **说明**
+   * >
+   * > 若指定了 **callback** 参数，则仅注销指定的回调；若未指定 **callback** 参数，则注销 **appNetAccessPolicyChange**
+   * > 事件类型下已注册的所有回调。若指定的回调未注册过，该操作将被忽略，不抛出错误。
+   *
+   * @param { 'appNetAccessPolicyChange' } type - 注销的事件类型。'appNetAccessPolicyChange'：应用网络访问策略变化事件。
+   * @param { Callback<NetAccessPolicy> } [callback] - 待注销的回调。若不指定该参数，则注销指定事件类型下已注册的
+   *     所有回调。回调类型必须与 {@link on} 中注册的回调类型一致。
+   * @throws { BusinessError } 2100001 - Invalid parameter value. The callback is not a valid function.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error, such as nullptr.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function off(type: 'appNetAccessPolicyChange', callback?: Callback<NetAccessPolicy>): void;
+
+  /**
    * 当需要设置当前应用能否使用Wi-Fi/蜂窝联网时，调用该接口可以打开当前应用的联网设置界面，以设置应用的联网权限。使用Promise异步回调。
    *
    * @param { Context } context - Stage模型的应用上下文（仅支持UIAbilityContext和ExtensionContext）。

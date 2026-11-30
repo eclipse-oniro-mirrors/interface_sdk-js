@@ -1169,6 +1169,61 @@ declare namespace policy {
   function offNetBackgroundPolicyChange(callback?: Callback<boolean>): void;
 
   /**
+     * Registers a callback for the current application to listen for its own network access policy changes.
+     *
+     * An application can listen for changes to its own network access permission only. When the user changes the network
+     * access permission of the application (for example, enabling or disabling cellular or Wi-Fi access for the
+     * application) through **Settings** > **Mobile network** > **Manage data usage** > **Network access**, the registered
+     * callback is invoked to notify the application of the change. The callback returns a {@link NetAccessPolicy} object,
+     * which contains the latest Wi-Fi and cellular network access permissions of the application.
+     *
+     * > **NOTE**
+     * >
+     * > If the same callback is registered multiple times, only the last registration takes effect. If different
+     * > callbacks are registered, all of them will be invoked when the event occurs.
+     *
+     * @param { 'appNetAccessPolicyChange' } type - Event type. The value **appNetAccessPolicyChange** indicates the
+     *     application network access policy change event.
+     * @param { Callback<NetAccessPolicy> } callback - Callback used to return the result. It is called when the network
+     *         access policy of the application changes. The callback receives a {@link NetAccessPolicy} object, which
+     *         contains **allowWiFi** (whether Wi-Fi access is allowed) and **allowCellular** (whether cellular access is
+     *         allowed). The value **true** indicates that the access permission is enabled, and **false** indicates that the
+     *         permission is disabled.
+     * @throws { BusinessError } 2100001 - Invalid parameter value. The callback is not a valid function.
+     * @throws { BusinessError } 2100002 - Failed to connect to the service.
+     * @throws { BusinessError } 2100003 - System internal error, such as nullptr.
+     * @syscap SystemCapability.Communication.NetManager.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+  function on(type: 'appNetAccessPolicyChange', callback: Callback<NetAccessPolicy>): void;
+  
+  /**
+    * Unsubscribes from the application network access policy change event. After the unregistration, the specified
+    * callback will no longer be invoked when the application's network access policy changes.
+    *
+    * > **NOTE**
+    * >
+    * > If the **callback** parameter is specified, only the specified callback is unregistered. If the **callback**
+    * > parameter is not specified, all callbacks registered for the **appNetAccessPolicyChange** event type are
+    * > unregistered. If the specified callback has not been registered, the operation is ignored and no error is thrown.
+    *
+    * @param { 'appNetAccessPolicyChange' } type - Event type. The value **appNetAccessPolicyChange** indicates the
+    *     application network access policy change event.
+    * @param { Callback<NetAccessPolicy> } [callback] - The callback to unregister. If this parameter is not specified,
+    *     all callbacks registered for the specified event type are unregistered. The callback type must be the same as
+    *     that specified in {@link on}.
+    * @throws { BusinessError } 2100001 - Invalid parameter value. The callback is not a valid function.
+    * @throws { BusinessError } 2100002 - Failed to connect to the service.
+    * @throws { BusinessError } 2100003 - System internal error, such as nullptr.
+    * @syscap SystemCapability.Communication.NetManager.Core
+    * @stagemodelonly
+    * @since 26.1.0 dynamic&static
+    */
+  function off(type: 'appNetAccessPolicyChange', callback?: Callback<NetAccessPolicy>): void;
+
+
+  /**
    * Sets whether the current application can connect to the Wi-Fi or cellular network. You can call this API to open
    * the network access settings page of the current application and set the network access permission of the
    * application. This API uses a promise to return the result.
