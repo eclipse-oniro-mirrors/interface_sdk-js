@@ -587,16 +587,13 @@ export @interface InsightIntentFunctionMethod {
 }
 
 /**
- * 当意图声明了可取消能力（InsightIntentFunctionMethod的**cancellable**字段）且方法声明了尾参时，
- * 框架注入到被InsightIntentFunctionMethod注解装饰的静态方法的执行上下文。
- * 该尾参不纳入意图参数schema：意图参数与其之前的参数对齐，框架在每次执行时注入上下文实例。应将该参数声明为必选
- * （`ctx: InsightIntentExecutionContext`）：工具链在编译时校验方法声明了恰为该类型的尾参，
- * 且该意图的每次执行都保证注入（可选参数会错误地暗示存在不注入的执行）。
- *
- * 该类是InsightIntentContext在按执行维度的对应物（后者绑定在执行器实例上、跨执行共享）：
- * 提供执行器实例本身不暴露的按次执行能力，尤其是取消能力——静态方法无法通过其他途径获得。
- * 将按执行维度的能力收敛到一个上下文对象，使方法签名保持稳定：未来的能力（撤销、进度上报、长时任务控制等）
- * 将作为本类的新成员加入，而不会改变签名。
+ * 意图执行上下文。当InsightIntentFunctionMethod装饰器开启可取消能力（**cancellable**为true）且被装饰的静态方法声明了该类型的
+ * 尾参时，框架会在每次执行时自动注入此上下文实例。
+ * **参数声明与校验**：该尾参不会被纳入意图参数schema，意图参数仅与该尾参之前的参数一一对应。请务必将其声明为必选参数（例如
+ * ctx: InsightIntentExecutionContext），工具链会在编译阶段校验尾参类型，且框架保证每次执行都会注入该实例（若声明为可选参数，
+ * 会错误地暗示存在不注入该上下文的执行场景）。
+ * **功能定位**：该类是InsightIntentContext在每次执行维度上的对应实现。区别于绑定在执行器实例上、跨多次执行共享的
+ * InsightIntentContext，本类专门为静态方法提供按次隔离的执行能力（尤其是取消状态感知，静态方法无法通过其他途径获取该能力）。
  *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @stagemodelonly
@@ -905,10 +902,11 @@ export @interface InsightIntentEntry {
   executeMode: insightIntent.ExecuteMode[];
 
   /**
-   * 声明意图的可取消能力。设置为**true**时，意图纳入系统取消链路：该意图的执行可被调用方
-   * （通过insightIntentDriver的CancellationSignal）和系统（超时、资源约束）取消，且子类带
-   * InsightIntentExecutionContext参数的onExecute重载在每次执行时收到上下文。设置为**false**（默认）时，
-   * 该意图的执行不可被取消，直接调用无参onExecute入口。
+   * 声明当前意图是否支持取消执行。
+   * 设置为**true**时，意图接入系统取消机制，支持由调用方（通过InsightIntentDriver的
+   * CancellationSignal）或系统（如超时、资源受限）触发取消。框架在每次执行时，会调用子类中带有InsightIntentExecutionContext参
+   * 数的onExecute重载方法，并传入执行上下文实例。设置为**false**（默认值）时，意图不支持取消，框架会直接调用无参的onExecute入口
+   * 方法。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly

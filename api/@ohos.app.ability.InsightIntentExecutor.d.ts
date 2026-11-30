@@ -125,19 +125,12 @@ declare class InsightIntentExecutor {
    * context within this execution entry (the closure captures the business context of the current execution).
    *
    * executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only
-   * when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or
-   * the **cancellable** field of
+   * when the intent declares the cancellable capability (that is, when the **cancellable** field is **true** in a
+   * configuration-file intent, or in the
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo} of a
-   * decorator intent): declaring the capability brings the intent into the cancellation chain, and its
-   * cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation
-   * originates from the caller (the
-   * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal} passed
-   * through [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * of [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}) or from
-   * the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities
-   * (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping
-   * this signature stable.
+   * decorator intent). Declaring the capability brings the intent into the cancellation chain, and its
+   * cancellationSignal member reflects the cancellation state of the current execution.
    *
    * @param { string } name - Intent name.
    * @param { Record<string, Object> } param - Intent parameter, which is the data passed from the system entry point to
@@ -169,19 +162,12 @@ declare class InsightIntentExecutor {
    * context within this execution entry (the closure captures the business context of the current execution).
    *
    * executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only
-   * when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or
-   * the **cancellable** field of
+   * when the intent declares the cancellable capability (that is, when the **cancellable** field is **true** in a
+   * configuration-file intent, or in the
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo} of a
-   * decorator intent): declaring the capability brings the intent into the cancellation chain, and its
-   * cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation
-   * originates from the caller (the
-   * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal} passed
-   * through [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * of [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}) or from
-   * the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities
-   * (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping
-   * this signature stable.
+   * decorator intent). Declaring the capability brings the intent into the cancellation chain, and its
+   * cancellationSignal member reflects the cancellation state of the current execution.
    *
    * @param { string } name - InsightIntent name.
    * @param { Record<string, RecordData> } param - InsightIntent call parameter.
@@ -259,19 +245,12 @@ declare class InsightIntentExecutor {
    * [insightIntentProvider.sendExecuteResult]{@link @ohos.app.ability.insightIntentProvider:insightIntentProvider.sendExecuteResult}.
    *
    * executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only
-   * when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or
-   * the **cancellable** field of
+   * when the intent declares the cancellable capability (that is, when the **cancellable** field is **true** in a
+   * configuration-file intent, or in the
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo} of a
-   * decorator intent): declaring the capability brings the intent into the cancellation chain, and its
-   * cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation
-   * originates from the caller (the
-   * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal} passed
-   * through [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * of [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}) or from
-   * the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities
-   * (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping
-   * this signature stable.
+   * decorator intent). Declaring the capability brings the intent into the cancellation chain, and its
+   * cancellationSignal member reflects the cancellation state of the current execution.
    *
    * @param { string } name - Intent name.
    * @param { Record<string, Object> } param - Intent parameter, which is the data passed from the system entry point to
@@ -302,19 +281,12 @@ declare class InsightIntentExecutor {
    * [insightIntentProvider.sendExecuteResult]{@link @ohos.app.ability.insightIntentProvider:insightIntentProvider.sendExecuteResult}.
    *
    * executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only
-   * when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or
-   * the **cancellable** field of
+   * when the intent declares the cancellable capability (that is, when the **cancellable** field is **true** in a
+   * configuration-file intent, or in the
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo} of a
-   * decorator intent): declaring the capability brings the intent into the cancellation chain, and its
-   * cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation
-   * originates from the caller (the
-   * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal} passed
-   * through [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * of [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}) or from
-   * the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities
-   * (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping
-   * this signature stable.
+   * decorator intent). Declaring the capability brings the intent into the cancellation chain, and its
+   * cancellationSignal member reflects the cancellation state of the current execution.
    *
    * @param { string } name - InsightIntent name.
    * @param { Record<string, RecordData> } param - InsightIntent call parameter.
@@ -432,19 +404,12 @@ declare class InsightIntentExecutor {
    * execution entry (the closure captures the business context of the current execution).
    *
    * executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only
-   * when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or
-   * the **cancellable** field of
+   * when the intent declares the cancellable capability (that is, when the **cancellable** field is **true** in a
+   * configuration-file intent, or in the
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo} of a
-   * decorator intent): declaring the capability brings the intent into the cancellation chain, and its
-   * cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation
-   * originates from the caller (the
-   * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal} passed
-   * through [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * of [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}) or from
-   * the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities
-   * (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping
-   * this signature stable.
+   * decorator intent). Declaring the capability brings the intent into the cancellation chain, and its
+   * cancellationSignal member reflects the cancellation state of the current execution.
    *
    * @param { string } name - Intent name.
    * @param { Record<string, Object> } param - Intent parameter, which is the data passed from the system entry point to
@@ -472,19 +437,12 @@ declare class InsightIntentExecutor {
    * execution entry (the closure captures the business context of the current execution).
    *
    * executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only
-   * when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or
-   * the **cancellable** field of
+   * when the intent declares the cancellable capability (that is, when the **cancellable** field is **true** in a
+   * configuration-file intent, or in the
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo} of a
-   * decorator intent): declaring the capability brings the intent into the cancellation chain, and its
-   * cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation
-   * originates from the caller (the
-   * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal} passed
-   * through [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * of [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}) or from
-   * the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities
-   * (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping
-   * this signature stable.
+   * decorator intent). Declaring the capability brings the intent into the cancellation chain, and its
+   * cancellationSignal member reflects the cancellation state of the current execution.
    *
    * @param { string } name - InsightIntent name.
    * @param { Record<string, RecordData> } param - InsightIntent call parameter.
@@ -507,24 +465,18 @@ declare class InsightIntentExecutor {
 
 /**
  * Cancellation signal proxy rebuilt by the system in the implementer process and passed to the execution entry
- * (onExecuteXXX) of [InsightIntentExecutor]{@link InsightIntentExecutor}. It is available only for intents that declare
- * the cancellable capability; in the execution of such an intent, the cancellationSignal member reflects the cancellation
- * state of the current execution, whether the cancellation originates from the caller (the
- * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal} passed
- * through [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
- * of [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}) or from
- * the system (timeout and resource constraints). The implementer registers the cancellation listener in place within the
- * execution entry: the closure captures the business context of the current execution, so there is no need to build a
- * per-execution table on the executor instance.
+ * (onExecuteXXX) of [InsightIntentExecutor]{@link InsightIntentExecutor}. It takes effect only for intents that declare
+ * the cancellable capability (the **cancellable** field set to **true**), and its signal reflects the cancellation state
+ * of the current execution in real time. The implementer only needs to register the cancellation listener in place within
+ * the execution entry and capture the business context of the current execution directly through the closure, without
+ * maintaining a per-execution mapping table on the executor instance.
  *
- * - If the cancellation arrives before setOnCancelListener is registered, the listener is invoked immediately upon
- *   registration (an early cancellation is not lost).
- * - The listener remains registered during the current execution and is unregistered by the framework when the execution
- *   converges.
- * - The listener returns void. If the cleanup must be completed asynchronously, start a cleanup task within the listener
- *   and return the result through
- *   [insightIntentProvider.sendExecuteResult]{@link @ohos.app.ability.insightIntentProvider:insightIntentProvider.sendExecuteResult}
- *   (subject to the system grace period).
+ * If the cancellation notification arrives before setOnCancelListener is registered, the framework immediately invokes the
+ * listener once upon registration. The listener remains registered during the current execution and is automatically
+ * unregistered by the framework when the execution converges. The listener returns void. If the resource cleanup must be
+ * completed asynchronously, start an asynchronous cleanup task within the listener and return the execution result through
+ * [insightIntentProvider.sendExecuteResult]{@link @ohos.app.ability.insightIntentProvider:insightIntentProvider.sendExecuteResult}
+ * (within the system grace period).
  *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @stagemodelonly
@@ -562,17 +514,15 @@ declare class InsightIntentCancellationSignal {
 }
 
 /**
- * Per-execution context injected by the framework into the execution entry (onExecuteXXX) of
- * [InsightIntentExecutor]{@link InsightIntentExecutor} and
- * [InsightIntentEntryExecutor]{@link @ohos.app.ability.InsightIntentEntryExecutor:InsightIntentEntryExecutor}, and into
- * the static method decorated by
- * [@InsightIntentFunctionMethod]{@link @ohos.app.ability.InsightIntentDecorator:InsightIntentFunctionMethod} when the
- * intent declares the cancellable capability and the method declares a trailing parameter. The context is created only for
- * cancellable executions: intents that do not declare the capability never receive a context, and declaring the
- * capability is the only switch that enables the entire per-execution capability chain. Converging per-execution
- * capabilities into a single context object keeps the execution entry signature stable: future capabilities (undo,
- * progress reporting, long-running task control, etc.) will be added as new members of this class, rather than as new
- * trailing parameters or new onExecuteXXX overloads.
+ * Per-execution context injected by the framework. It applies to the execution entry (onExecuteXXX) of
+ * [InsightIntentExecutor]{@link InsightIntentExecutor}, the onExecute overloads of
+ * [InsightIntentEntryExecutor]{@link @ohos.app.ability.InsightIntentEntryExecutor:InsightIntentEntryExecutor}, and the
+ * static method decorated by
+ * [@InsightIntentFunctionMethod]{@link @ohos.app.ability.InsightIntentDecorator:InsightIntentFunctionMethod} that
+ * declares a trailing parameter.
+ * Only when the intent declares the cancellable capability (**cancellable** set to **true**) does the framework create and
+ * inject this context (intents that do not declare the capability never receive an instance).
+ * Declaring the cancellable capability is the only switch that enables the entire per-execution capability chain.
  *
  * This class is the per-execution counterpart of
  * [InsightIntentContext]{@link @ohos.app.ability.InsightIntentContext:InsightIntentContext} (the latter is bound to the
