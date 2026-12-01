@@ -2065,7 +2065,7 @@ export declare enum ToolBarV2ResizeMode {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-export interface ToolBarV2ResizeConfigsOptions {
+export interface ToolBarV2ResizeOptions {
   /**
    * 前导区域的伸缩配置。
    *
@@ -2111,7 +2111,7 @@ export interface ToolBarV2ResizeConfigsOptions {
 export declare class ToolBarV2ResizeConfigs {
   /**
    * 前导区域的伸缩配置。
-   * 默认值：ToolBarV2ResizeMode.NONE
+   * 默认值：ToolBarV2ResizeMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2123,6 +2123,7 @@ export declare class ToolBarV2ResizeConfigs {
   leading?: ToolBarV2ResizeMode;
   /**
    * 主区域的伸缩配置。
+   * 默认值：ToolBarV2ResizeMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2134,6 +2135,7 @@ export declare class ToolBarV2ResizeConfigs {
   main?: ToolBarV2ResizeMode;
   /**
    * 尾随区域的伸缩配置。
+   * 默认值：ToolBarV2ResizeMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2144,16 +2146,16 @@ export declare class ToolBarV2ResizeConfigs {
   @Trace
   trailing?: ToolBarV2ResizeMode;
   /**
-   * 构造 ToolBarV2ResizeConfigs 实例。
+   * 构造ToolBarV2ResizeConfigs实例。
    *
-   * @param { ToolBarV2ResizeConfigsOptions } [options] - 构造参数。
+   * @param { ToolBarV2ResizeOptions } [options] - 构造参数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  constructor(options?: ToolBarV2ResizeConfigsOptions);
+  constructor(options?: ToolBarV2ResizeOptions);
 }
 
 /**
@@ -2244,7 +2246,7 @@ export declare class AdvancedToolBarV2Modifier {
    * 设置工具栏各区域的弹性伸缩配置。
    *
    * @param { ToolBarV2ResizeConfigs } configs - 弹性伸缩配置对象。
-   * @returns { AdvancedToolBarV2Modifier } 返回用于链接的此修改器。
+   * @returns { AdvancedToolBarV2Modifier } 返回此高级修改器。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
