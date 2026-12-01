@@ -377,15 +377,17 @@ export declare type OnWaterFlowScrollIndexCallback = (first: int, last: int) => 
  */
 export declare interface WaterFlowAttribute extends ScrollableCommonMethod {
   /**
-   * 设置当前瀑布流组件布局列的数量，不设置时默认1列。
-   *
-   * 当value设置为string类型时，使用方法参考[columnsTemplate(value: string)]{@link columnsTemplate}。
-   *
-   * 当value设置为ItemFillPolicy类型时，将根据WaterFlow组件宽度对应[断点类型](docroot://ui/arkts-layout-development-grid-layout.md#栅格容器断点)确
-   * 定列数。
-   *
-   * 例如，ItemFillPolicy.BREAKPOINT_DEFAULT在组件宽度属于sm及更小的断点区间时显示2列，属于md断点区间时显示3列，属于lg及更大的断点区间时显示5列，且每列均为1fr。
-   *
+     * 设置当前瀑布流组件布局列的数量，不设置时默认1列。
+     *
+     * 当value设置为string类型时，使用方法参考[columnsTemplate(value: string)]{@link columnsTemplate}。
+     *
+     * 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如columnsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算列数时，应使用repeat(auto-fill, track-size)。
+     *
+     * 当value设置为ItemFillPolicy类型时，将根据WaterFlow组件宽度对应[断点类型](docroot://ui/arkts-layout-development-grid-layout.md#栅格容器断点)确
+     * 定列数。
+     *
+     * 例如，ItemFillPolicy.BREAKPOINT_DEFAULT在组件宽度属于sm及更小的断点区间时显示2列，属于md断点区间时显示3列，属于lg及更大的断点区间时显示5列，且每列均为1fr。
+     *
    * @param { string | ItemFillPolicy | undefined } value - 当前瀑布流组件布局列的数量。<br/>取值为undefined时，当前瀑布流组件布局列的数量为1列。
    * @returns { this }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -410,13 +412,15 @@ export declare interface WaterFlowAttribute extends ScrollableCommonMethod {
   default itemConstraintSize(value: ConstraintSizeOptions | undefined): this;
 
   /**
-   * 设置当前瀑布流组件布局行的数量，不设置时默认1行。
-   *
-   * 例如，'1fr 1fr 2fr'是将父组件分3行，将父组件允许的高分为4等份，第1行占1份，第2行占1份，第3行占2份。
-   *
-   * 可使用rowsTemplate('repeat(auto-fill,track-size)')根据给定的行高track-size自动计算行数，其中repeat、auto-fill为关键字，track-size为可设置的高度，支
-   * 持的单位包括px、vp、%或有效数字，默认单位为vp。
-   *
+     * 设置当前瀑布流组件布局行的数量，不设置时默认1行。
+     *
+     * 例如，'1fr 1fr 2fr'是将父组件分3行，将父组件允许的高分为4等份，第1行占1份，第2行占1份，第3行占2份。
+     *
+     * 可使用rowsTemplate('repeat(auto-fill,track-size)')根据给定的行高track-size自动计算行数，其中repeat、auto-fill为关键字，track-size为可设置的高度，支
+     * 持的单位包括px、vp、%或有效数字，默认单位为vp。
+     *
+     * 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如rowsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算行数时，应使用repeat(auto-fill, track-size)。
+     *
    * @param { string | undefined } value - 当前瀑布流组件布局行的数量。<br/>默认值：'1fr'<br/>取值为undefined时，按默认值处理。
    * @returns { this }
    * @syscap SystemCapability.ArkUI.ArkUI.Full

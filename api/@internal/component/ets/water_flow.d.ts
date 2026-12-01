@@ -615,6 +615,9 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
    * based on the specified column width **track-size**. **repeat** and **auto-fill** are keywords. The units for
    * **track-size** can be px, vp (default), %, or a valid number. For details, see
    * [Example 2](docroot://reference/apis-arkui/arkui-ts/ts-container-waterflow.md#example-2-implementing-automatic-column-count-calculation).
+   * In a template string that is not in repeat format, each item can only be in the following formats:
+   * Number+fr, Number+px, and Number+%. Vp(for example, columnsTemplate('100vp 100vp')) is not supported. When you
+   * need to automatically calculate the number of columns based on a fixed vp size, use repeat(auto-fill, track-size).
    *
    * @param { string } value - Number of columns in the layout.
    *     <br>Default value: **'1fr'**
@@ -692,7 +695,10 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
    *
    * You can use **rowsTemplate('repeat(auto-fill,track-size)')** to automatically calculate the number of rows based on
    * the specified row height **track-size**. **repeat** and **auto-fill** are keywords. The units for **track-size**
-   * can be px, vp (default), %, or a valid number.
+   * can be px, vp (default), %, or a valid number. In a template string that is not in repeat format, each item can
+   * only be in the following formats: number+fr, number+px, and number+%. Vp is not supported, for example,
+   * rowsTemplate('100vp 100vp'). When you need to automatically calculate the number of rows based on a fixed vp size,
+   * use repeat(auto-fill, track-size).
    *
    * @param { string } value - Number of rows in the layout.
    *     <br>Default value: **'1fr'**

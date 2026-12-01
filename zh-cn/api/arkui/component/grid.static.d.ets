@@ -375,14 +375,16 @@ export type OnGridScrollIndexCallback = (first: int, last: int) => void;
 export declare interface GridAttribute extends ScrollableCommonMethod {
 
   /**
-   * 设置当前网格组件布局列的数量，不设置时默认1列。
-   *
-   * 当value设置为string类型时，使用方法参考[columnsTemplate(value: string)]{@link columnsTemplate}。
-   *
-   * 当value设置为ItemFillPolicy类型时，将根据Grid组件宽度对应[断点类型](docroot://ui/arkts-layout-development-grid-layout.md#栅格容器断点)确定列数。
-   *
-   * 例如，ItemFillPolicy.BREAKPOINT_DEFAULT在组件宽度属于sm及更小的断点区间时显示2列，属于md断点区间时显示3列，属于lg及更大的断点区间时显示5列，且每列均为1fr。
-   *
+     * 设置当前网格组件布局列的数量，不设置时默认1列。
+     *
+     * 当value设置为string类型时，使用方法参考[columnsTemplate(value: string)]{@link columnsTemplate}。
+     *
+     * 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如columnsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算列数时，应使用repeat(auto-fill, track-size)。
+     *
+     * 当value设置为ItemFillPolicy类型时，将根据Grid组件宽度对应[断点类型](docroot://ui/arkts-layout-development-grid-layout.md#栅格容器断点)确定列数。
+     *
+     * 例如，ItemFillPolicy.BREAKPOINT_DEFAULT在组件宽度属于sm及更小的断点区间时显示2列，属于md断点区间时显示3列，属于lg及更大的断点区间时显示5列，且每列均为1fr。
+     *
    * @param { string | ItemFillPolicy | undefined } value - 当前网格组件布局列的数量。
    * @returns { this }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -392,23 +394,25 @@ export declare interface GridAttribute extends ScrollableCommonMethod {
   default columnsTemplate(value: string | ItemFillPolicy | undefined): this;
 
   /**
-   * 设置当前网格布局行的数量、固定行高或最小行高值，不设置时默认1行。
-   *
-   * 例如，&nbsp;'1fr&nbsp;1fr&nbsp;2fr'是将父组件分3行，将父组件允许的高分为4等份，第1行占1份，第2行占1份，第3行占2份。
-   *
-   * rowsTemplate('repeat(auto-fit, track-size)')是设置最小行高值为track-size，自动计算行数和实际行高。
-   *
-   * rowsTemplate('repeat(auto-fill, track-size)')是设置固定行高值为track-size，自动计算行数。
-   *
-   * rowsTemplate('repeat(auto-stretch, track-size)')是设置固定行高值为track-size，使用rowsGap为最小行间距，自动计算行数和实际行间距。
-   *
-   * 其中repeat、auto-fit、auto-fill、auto-stretch为关键字。track-size为行高，支持的单位包括px、vp、%或有效数字，默认单位为vp，track-size至少包括一个有效行高。
-   *
-   * auto-fit模式和auto-stretch模式只支持track-size为一个有效行高值，并且auto-stretch模式中的track-size只支持px、vp和有效数字，不支持%。auto-fill模式支持一个或多个有
-   * 效行高，如rowsTemplate('repeat(auto-fill, 20)')、rowsTemplate('repeat(auto-fill, 20 80px)')。
-   *
-   * 设置为'0fr'，则这一行的行高为0，这一行GridItem不显示。设置为其他非法值，按固定1行处理。
-   *
+     * 设置当前网格布局行的数量、固定行高或最小行高值，不设置时默认1行。
+     *
+     * 例如，&nbsp;'1fr&nbsp;1fr&nbsp;2fr'是将父组件分3行，将父组件允许的高分为4等份，第1行占1份，第2行占1份，第3行占2份。
+     *
+     * rowsTemplate('repeat(auto-fit, track-size)')是设置最小行高值为track-size，自动计算行数和实际行高。
+     *
+     * rowsTemplate('repeat(auto-fill, track-size)')是设置固定行高值为track-size，自动计算行数。
+     *
+     * rowsTemplate('repeat(auto-stretch, track-size)')是设置固定行高值为track-size，使用rowsGap为最小行间距，自动计算行数和实际行间距。
+     *
+     * 其中repeat、auto-fit、auto-fill、auto-stretch为关键字。track-size为行高，支持的单位包括px、vp、%或有效数字，默认单位为vp，track-size至少包括一个有效行高。
+     *
+     * auto-fit模式和auto-stretch模式只支持track-size为一个有效行高值，并且auto-stretch模式中的track-size只支持px、vp和有效数字，不支持%。auto-fill模式支持一个或多个有
+     * 效行高，如rowsTemplate('repeat(auto-fill, 20)')、rowsTemplate('repeat(auto-fill, 20 80px)')。
+     *
+     * 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如rowsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算行数时，应使用repeat(auto-fill, track-size)。
+     *
+     * 设置为'0fr'，则这一行的行高为0，这一行GridItem不显示。设置为其他非法值，按固定1行处理。
+     *
    * @param { string | undefined } value
    * @returns { this }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
