@@ -854,6 +854,8 @@ declare namespace distributedDeviceManager {
    *     1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter type;
    *     3. Parameter verification failed.
+   * @throws { BusinessError } 11600101 - Failed to execute the function.
+   * @throws { BusinessError } 11600102 - Failed to obtain the service.
    * @syscap SystemCapability.DistributedHardware.DeviceManager
    * @since 10 dynamic
    * @since 23 static
@@ -1696,7 +1698,8 @@ declare namespace distributedDeviceManager {
      * @permission ohos.permission.ACCESS_SERVICE_DM
      * @param { int } maxNameLength - Length of the local device's display name, in bytes. The value range is [18, 100].
      *     If the value is **0**, the length is not limited.
-     * @returns { Promise<string> } Maximum number of bytes in the local device's display name.
+     * @returns { Promise<string> }Display name of the local device. The length cannot exceed the number of bytes
+     * specified by maxNameLength.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter type;
