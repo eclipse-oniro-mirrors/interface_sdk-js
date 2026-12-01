@@ -275,7 +275,7 @@ export declare interface NavigationMenuItem {
    * @stagemodelonly
    * @crossplatform
    * @since 26.1.0 static
-   * /
+   */
   materialColor?: ResourceColor;
 
   /**
