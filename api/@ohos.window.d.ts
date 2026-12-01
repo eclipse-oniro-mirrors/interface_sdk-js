@@ -13340,6 +13340,37 @@ declare namespace window {
     setParentWindow(windowId: int): Promise<void>;
 
     /**
+     * Bind the current child window to the main window of different processes of the same application. After binding,
+     * the child window follows the lifecycle of the main window(show, hide, and destroy). The independent subwindows and
+     * subwindows created by UIExtension do not support this API.
+     *
+     * @param { int } parentWindowId - Parent window ID, which must be the main window created by another process of
+     *     the same application.
+     * @returns { Promise<void> } Promise object. No result is returned.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 1300002 - This window state is abnormal. Possible cause:
+     *     <br>1. The window is not created or destroyed;
+     *     <br>2. Internal task error.
+     * @throws { BusinessError } 1300003 - This window manager service works abnormally.
+     * @throws { BusinessError } 1300004 - Unauthorized operation. Possible cause:
+     *     The caller is not a subwindow, or the subwindow is an independent subwindow or a
+     *     UIExtension subwindow.
+     * @throws { BusinessError } 1300009 - The parent window is invalid. Possible cause:
+     *     <br>1. The parent window does not exist or has been destroyed;
+     *     <br>2. The parent window is in the same process as the subwindow;
+     *     <br>3. The parent window is not a main window, or does not belong to the same application as the subwindow
+     *     application with the subwindow;
+     *     <br>4. The previous parent window of the subwindow has been destroyed.
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bindWindowCrossProcess(parentWindowId: int): Promise<void>;
+
+    /**
      * Obtains the parent window of this child window.
      *
      * @returns { Window } Parent window.
