@@ -19,7 +19,7 @@
  */
 import { Resource } from '../../global/resource';
 import { ResourceColor, ResourceStr, ColorMetrics } from "./units";
-import { FontWeight } from "./enums";
+import { FontWeight, VibrancyMode } from "./enums";
 import { CommonMethod, AttributeModifier, ShadowOptions } from "./common";
 import { Builder, ComponentBuilder, CustomBuilder, CustomBuilderT } from './builder';
 import { ShaderStyle, FontWeightConfigs } from "./textCommon";
@@ -611,6 +611,18 @@ export declare interface SymbolGlyphAttribute extends CommonMethod {
      * @since 26.0.1 staticonly
      */
     default setSymbolGlyphOptions(value?: Resource): this;
+
+    /**
+     * Sets the vibrancy mode of the symbol.
+     *
+     * @param { VibrancyMode | undefined } mode - Vibrancy mode of the symbol. If the value is **undefined**, no brightening or darkening is applied.
+     * @returns { SymbolGlyphAttribute }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default vibrancyMode(mode: VibrancyMode | undefined): this;
 }
 
 /**

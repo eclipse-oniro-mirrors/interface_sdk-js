@@ -19,7 +19,7 @@
  */
 import { CommonMethod, ShadowOptions, Callback, AttributeModifier, SelectionOptions } from "./common";
 import { CustomBuilder, Builder, CustomBuilderT, ConstructorT } from './builder';
-import { EllipsisMode, TextCase, LineBreakStrategy, TextAlign, FontStyle, FontWeight, WordBreak, TextOverflow, CopyOptions, TextHeightAdaptivePolicy, TextSelectableMode } from "./enums";
+import { EllipsisMode, TextCase, LineBreakStrategy, TextAlign, FontStyle, FontWeight, WordBreak, TextOverflow, CopyOptions, TextHeightAdaptivePolicy, TextSelectableMode, VibrancyMode } from "./enums";
 import { Resource, ResourceColor, Font, Length, LengthMetrics, ResourceStr } from "./units";
 
 import { TextDataDetectorConfig, LayoutManager, FontSettingOptions, EditMenuOptions, SelectedDragPreviewStyle, TextDirection, ShaderStyle, LineSpacingOptions, TextVerticalAlign, ContentTransition, TextContentAlign, FontVariation, IncrementalUpdatePolicy, StrokeJoinStyle } from "./textCommon";
@@ -1153,6 +1153,18 @@ export declare interface TextAttribute extends CommonMethod {
    * @since 26.0.0 static
    */
   default punctuationOverflow(enabled: boolean | undefined): this;
+
+  /**
+   * 设置文本的提亮压暗模式。
+   *
+   * @param { VibrancyMode | undefined } mode - 文本的提亮压暗模式，undefined表示不生效提亮或压暗。
+   * @returns { TextAttribute } 返回TextAttribute的实例。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default vibrancyMode(mode: VibrancyMode | undefined): this;
 }
 /**
  * [Span]{@link Span}类型信息。
