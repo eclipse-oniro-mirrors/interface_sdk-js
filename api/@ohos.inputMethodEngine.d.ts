@@ -5021,7 +5021,7 @@ declare namespace inputMethodEngine {
      * Deletes the fixed-length text before the cursor. This API uses a promise to return the result.
      *
      * @param { int } length - Text length, which cannot be less than 0.
-     *    <br> The vale should be an integer
+     *    <br>The value should be an integer.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
@@ -5037,7 +5037,7 @@ declare namespace inputMethodEngine {
      * Deletes the fixed-length text after the cursor. This API uses a promise to return the result.
      *
      * @param { int } length - Text length, which cannot be less than 0.
-     *    <br> The vale should be an integer
+     *    <br>The value should be an integer.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
@@ -5068,7 +5068,7 @@ declare namespace inputMethodEngine {
      * Obtains the specific-length text before the cursor. This API uses a promise to return the result.
      *
      * @param { int } length - Text length, which cannot be less than 0.
-     *    <br> The vale should be an integer
+     *    <br>The value should be an integer.
      * @returns { Promise<string> } Promise used to return the specific-length text before the cursor.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
@@ -5084,7 +5084,7 @@ declare namespace inputMethodEngine {
      * Obtains the specific-length text after the cursor. This API uses a promise to return the result.
      *
      * @param { int } length - Text length, which cannot be less than 0.
-     *    <br> The vale should be an integer
+     *    <br>The value should be an integer.
      * @returns { Promise<string> } Promise used to return the specific-length text after the cursor.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
@@ -5112,7 +5112,8 @@ declare namespace inputMethodEngine {
     /**
      * Moves the cursor. This API uses a promise to return the result.
      *
-     * @param { int } direction - Direction in which the cursor moves.
+     * @param { Direction } direction - Direction in which the cursor moves.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5241,7 +5242,7 @@ declare namespace inputMethodEngine {
     /**
      * Subscribe 'keyboardShow' event.
      *
-     * @param { Callback<void> } callback - the callback called when the proxy keyboard should be shown.
+     * @param { Callback<void> } callback - the callback called when the proxy keyboard is shown.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5251,7 +5252,7 @@ declare namespace inputMethodEngine {
     /**
      * Unsubscribe 'keyboardShow' event.
      *
-     * @param { Callback<void> } [callback] - optional, the callback called when the proxy keyboard should be shown.
+     * @param { Callback<void> } [callback] - optional, the callback called when the proxy keyboard is shown.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5261,7 +5262,7 @@ declare namespace inputMethodEngine {
     /**
      * Subscribe 'keyboardHide' event.
      *
-     * @param { Callback<void> } callback - the callback called when the proxy keyboard should be hidden.
+     * @param { Callback<void> } callback - the callback called when the proxy keyboard is hidden.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5271,7 +5272,7 @@ declare namespace inputMethodEngine {
     /**
      * Unsubscribe 'keyboardHide' event.
      *
-     * @param { Callback<void> } [callback] - optional, the callback called when the proxy keyboard should be hidden.
+     * @param { Callback<void> } [callback] - optional, the callback called when the proxy keyboard is hidden.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
