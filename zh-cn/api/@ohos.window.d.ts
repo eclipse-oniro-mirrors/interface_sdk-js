@@ -14632,7 +14632,7 @@ declare namespace window {
   enum WindowPostureMode {
     /**
      * 桌面模式。桌面模式适用于折叠屏设备半折叠状态下，窗口铺满整个屏幕并在上下半屏之间
-     * 适配不同布局的场景，例如视频播放、阅读等。
+     * 适配不同布局的场景。
      *
      * @syscap SystemCapability.Window.SessionManager
      * @stagemodelonly
@@ -14641,8 +14641,8 @@ declare namespace window {
     DESKTOP_MODE = 0,
 
     /**
-     * 帐篷模式。帐篷模式适用于折叠屏设备折叠为帐篷形态放置时，窗口铺满屏幕并处于前台
-     * 显示的场景，例如视频播放、免手持观影等。
+     * 帐篷模式。帐篷模式适用于折叠屏设备折叠成倒V形态放置时，窗口铺满屏幕并处于前台
+     * 显示的场景。
      *
      * @syscap SystemCapability.Window.SessionManager
      * @stagemodelonly
