@@ -114,7 +114,23 @@ declare namespace defaultAppManager {
      * @since 12 dynamic
      * @since 23 static
      */
-    EMAIL = 'Email'
+    EMAIL = 'Email',
+    /**
+     * 默认文本查看器。
+     *
+     * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    TEXT = 'Text Viewer',
+    /**
+     * 默认压缩文件查看器。
+     *
+     * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    ARCHIVE = 'Archive Viewer'
   }
 
   /**
