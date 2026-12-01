@@ -4064,6 +4064,71 @@ declare namespace notificationManager {
   function getActiveNotification(hashCode: string): Promise<NotificationRequest>;
 
   /**
+   * 设定指定应用中通知类型的提醒方式开关。使用Promise异步回调。
+   *
+   * @permission ohos.permission.NOTIFICATION_CONTROLLER
+   * @param { BundleOption } bundle - 指定应用的包信息。
+   * @param { long } slotFlags - 通知提醒方式开关。
+   *     <br> - Bit 0：铃声提示。0表示关闭，1表示开启。
+   *     <br> - Bit 1：锁屏。0表示关闭，1表示开启。
+   *     <br> - Bit 2：横幅。0表示关闭，1表示开启。
+   *     <br> - Bit 3：亮屏。0表示关闭，1表示开启。
+   *     <br> - Bit 4：振动。0表示关闭，1表示开启。
+   *     <br> - Bit 5：状态栏通知图标。0表示关闭，1表示开启。
+   * @param { NotificationType } notificationType -通知类型。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 1600001 - Internal error. Possible cause: 1.IPC communication failed.
+   *     2.Memory operation error. 3.Database operation failed.
+   * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
+   * @throws { BusinessError } 1600003 - Failed to connect to the service.
+   * @throws { BusinessError } 17700001 - The specified bundle name was not found.
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setSlotFlagsByBundle(bundle: BundleOption, slotFlags: long, notificationType: NotificationType): Promise<void>;
+
+  /**
+   * 获取指定应用中通知类型的提醒方式开关。使用Promise异步回调。
+   *
+   * @permission ohos.permission.NOTIFICATION_CONTROLLER
+   * @param { BundleOption } bundle - 指定应用的包信息。
+   * @param { NotificationType } notificationType - 通知类型。
+   * @returns { Promise<long> } Promise对象，返回通知提醒方式开关。
+   *     <br>- bit0：铃声提示。0表示关闭，1表示开启。
+   *     <br>- bit1：锁屏。0表示关闭，1表示开启。
+   *     <br>- bit2：横幅。0表示关闭，1表示开启。
+   *     <br>- bit3：亮屏。0表示关闭，1表示开启。
+   *     <br>- bit4：振动。0表示关闭，1表示开启。
+   *     <br>- bit5：状态栏通知图标。0表示关闭，1表示开启。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 1600001 - Internal error. Possible cause: 1.IPC communication failed.
+   *     2.Memory operation error. 3.Database operation failed.
+   * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
+   * @throws { BusinessError } 1600003 - Failed to connect to the service.
+   * @throws { BusinessError } 17700001 - The specified bundle name was not found.
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getSlotFlagsByBundle(bundle: BundleOption, notificationType: NotificationType): Promise<long>;
+
+  /**
    * 描述通知相关开关的设置状态。
    *
    * @syscap SystemCapability.Notification.Notification
@@ -5338,6 +5403,36 @@ declare namespace notificationManager {
      * @since 23 static
      */
     RINGTONE_TYPE_NONE = 3,
+  }
+
+  /**
+   * 描述通知类型。
+   *
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum NotificationType {  
+    /**
+     * 表示普通通知类型。
+     *
+     * @syscap SystemCapability.Notification.Notification
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    NOTIFICATION = 0,
+
+    /**
+     * 表示优先通知类型。
+     *
+     * @syscap SystemCapability.Notification.Notification
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PRIORITY_NOTIFICATION = 1
   }
 
   /**
