@@ -333,13 +333,25 @@ declare namespace vpnExtension {
     protect(socketFd: int): Promise<void>;
 
     /**
-     * Protects sockets against a VPN connection. The data sent through sockets is directly transmitted over the
-     * physical network and therefore the traffic does not traverse through the VPN. This API returns the result
-     * synchronously.
+     * Protect the socket from VPN connections, and data sent through the socket will be sent and received directly over
+     * the physical network, so its traffic will not be forwarded through the VPN.
+     * The value is returned in synchronous mode.
      *
-     * @param { int } socketFd - Socket file descriptor. It can be obtained through
-     *     [getSocketFd]{@link @ohos.net.socket:socket.TCPSocket.getSocketFd()}.
-     *     <br>The value should be an integer.
+     * > **Note: * *
+     * >
+     * > - This interface is invoked synchronously and completes service verification in the current thread. You are not
+     * > advised to invoke a large number of socketFds in serial mode in the UI main thread loop.
+     * > In batch scenarios, the asynchronous [protect]{@link vpnExtension.VpnConnection.protect()} interface or batch
+     * > processing can be used.
+     * > - This interface takes effect only for the input socketFD and needs to be invoked after the socket connection
+     * > is established. A new connection derived from the socket needs to invoke this interface again.
+     * > - When the interface throws the 2203004 error code, it indicates that the fwmark(firewall mark) fails to be
+     * > set, and the traffic of the socket is still forwarded according to the VPN rule.
+     * > Ensure that the socket is valid and try again, or use the asynchronous protect interface instead.
+     *
+     * @param { int } socketFd - Specifies the socketfd to be protected. The file descriptor is obtained through
+     * [getSocketFd]{@link @ohos.net.socket:socket.TCPSocket.getSocketFd()},
+     * <br>The value must be an integer.
      * @throws { BusinessError } 2200001 - Invalid parameter value.
      * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
      * @throws { BusinessError } 2200003 - System internal error.
