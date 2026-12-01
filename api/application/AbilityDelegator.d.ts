@@ -40,7 +40,7 @@ import { InteropAbilityMonitor } from './InteropAbilityMonitor';
  *
  * > **NOTE**
  * >
- * > The APIs of this module can be used only in [JsUnit](https://developer.huawei.com/consumer/cn/doc/doccenter-testing/unittest-guidelines).
+ * > The APIs of this module can be used only in <!--RP1-->[JsUnit](docroot://application-test/unittest-guidelines.md)<!--RP1End-->.
  *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @crossplatform [since 10]
