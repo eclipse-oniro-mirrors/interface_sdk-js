@@ -3954,8 +3954,9 @@ declare namespace drawing {
      * 获取字形数组中每个字形对应的宽度。
      *
      * @param { Array<number> } glyphs - 字形索引数组，可由
-     *     [textToGlyphs]{@link drawing.Font#textToGlyphs(text: string, glyphCount?: number)}生成。
-     * @returns { Array<number> } 返回字形宽度数组，浮点数。单位为物理像素px。
+     *     [textToGlyphs]{@link drawing.Font#textToGlyphs(text: string, glyphCount?: number)}生成。针对搭载<!--RP1-->
+     *     OpenHarmony7.1<!--RP1End-->及以上版本的设备，限制数组长度上限为9000000。
+     * @returns { Array<number> } 返回字形宽度数组，浮点数。单位为物理像素px。获取失败时返回undefined。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types.
      * @syscap SystemCapability.Graphics.Drawing
@@ -3969,7 +3970,8 @@ declare namespace drawing {
      * 获取字形数组中每个字形对应的宽度。
      *
      * @param { Array<int> } glyphs - 字形索引数组，可由
-     *     [textToGlyphs]{@link drawing.Font#textToGlyphs(text: string, glyphCount?: number)}生成。
+     *     [textToGlyphs]{@link drawing.Font#textToGlyphs(text: string, glyphCount?: int)}生成。针对搭载<!--RP1-->
+     *     OpenHarmony7.1<!--RP1End-->及以上版本的设备，限制数组长度上限为9000000。
      * @returns { Array<double> | undefined } 返回字形宽度数组，浮点数。单位为物理像素px。获取失败时返回undefined。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types.
@@ -4152,7 +4154,8 @@ declare namespace drawing {
      * 获取字形数组中每个字形的边界矩形。
      *
      * @param { Array<number> } glyphs - 字形索引数组，可由
-     *     [textToGlyphs]{@link drawing.Font#textToGlyphs(text: string, glyphCount?: number)}生成。
+     *     [textToGlyphs]{@link drawing.Font#textToGlyphs(text: string, glyphCount?: number)}生成。针对搭载<!--RP1-->
+     *     OpenHarmony7.1<!--RP1End-->及以上版本的设备，限制数组长度上限为9000000。
      * @returns { Array<common2D.Rect> } 返回字形边界矩形数组。
      * @syscap SystemCapability.Graphics.Drawing
      * @crossplatform [since 20]
@@ -4165,7 +4168,8 @@ declare namespace drawing {
      * 获取字形数组中每个字形的边界矩形。
      *
      * @param { Array<int> } glyphs - 字形索引数组，可由
-     *     [textToGlyphs]{@link drawing.Font#textToGlyphs(text: string, glyphCount?: number)}生成。
+     *     [textToGlyphs]{@link drawing.Font#textToGlyphs(text: string, glyphCount?: int)}生成。针对搭载<!--RP1-->
+     *     OpenHarmony7.1<!--RP1End-->及以上版本的设备，限制数组长度上限为9000000。
      * @returns { Array<common2D.Rect> | undefined } 返回字形边界矩形数组。
      * @syscap SystemCapability.Graphics.Drawing
      * @since 23 static
