@@ -593,7 +593,8 @@ export interface ToolBarMinimizeOptions {
 @ObservedV2
 export class ToolBarMinimizeConfigs {
   /**
-   * Text label. Default value: undefined, indicating that there is no text content.
+   * Text label. Default value: undefined, indicating that when the buoy icon is derived from a toolbar item,
+   * the text of that item is displayed; otherwise no text is displayed.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -660,6 +661,7 @@ export class ToolBarMinimizeConfigs {
   iconSize?: LengthMetrics;
   /**
    * Diameter of the minimized floating ball.
+   * Default value: toolbar cross-axis length (clamped to a minimum of 36vp).
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
