@@ -90,7 +90,7 @@ export enum HandednessAdaptationMode {
    */
   NONE = 0,
   /**
-   * 工具栏适配启用默认智感握姿适配。
+   * 工具栏启用默认智感握姿适配。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -183,7 +183,7 @@ export declare enum ToolBarHideMode {
    */
   SCROLL_DOWN = 2,
   /**
-   * 内容向上滚动时隐藏工具栏，并支持工具栏最小化态隐藏。
+   * 内容向上滚动时隐藏工具栏，并支持最小化为浮标的工具栏隐藏。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -193,7 +193,7 @@ export declare enum ToolBarHideMode {
    */
   SCROLL_UP_WITHMINI = 3,
   /**
-   * 内容向下滚动时隐藏工具栏，并支持工具栏最小化态隐藏。
+   * 内容向下滚动时隐藏工具栏，并支持最小化为浮标的工具栏隐藏。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -949,6 +949,7 @@ export declare class ToolBarScrollController extends ToolBarHideController {
   hideMode: ToolBarHideMode;
   /**
    * 驱动显隐的滚动控制器。
+   * 默认值：undefined，表示无滚动控制器。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1000,11 +1001,11 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    */
   readonly onScrollEdge: OnScrollEdgeCallback;
   /**
-   * 构造 ToolBarScrollController 实例。
+   * 构造ToolBarScrollController实例。
    *
    * @param { ToolBarHideMode } [hideMode] - 初始隐藏模式。
    * @param { Scroller } [scroller] - 驱动显隐的滚动控制器。
-   * @param { LengthMetrics } [hideOffsetThreshold] - 偏移阈值。
+   * @param { LengthMetrics } [hideOffsetThreshold] - 偏移阈值，默认单位为vp。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1321,7 +1322,7 @@ export interface ToolBarContainerOptions {
    */
   dockOffset?: ToolBarDockOffsetOptions;
   /**
-   * 工具栏超长溢出时的避让间隔。
+   * 工具栏之间的避让间隔。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1376,7 +1377,7 @@ export class ToolBarContainerConfigs {
   @Trace
   dockOffset?: ToolBarDockOffsetOptions;
   /**
-   * 工具栏之间的间隔。
+   * 工具栏之间的避让间隔。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
