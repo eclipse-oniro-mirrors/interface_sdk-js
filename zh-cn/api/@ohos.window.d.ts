@@ -14644,7 +14644,7 @@ declare namespace window {
     DESKTOP_MODE = 0,
 
     /**
-     * 帐篷模式。当折叠屏设备折叠成倒V形态放置，且窗口铺满屏幕并处于前台显示时，
+     * 帐篷模式。当折叠屏设备折叠成Λ形态放置，且窗口铺满屏幕并处于前台显示时，
      * 窗口处于帐篷模式。
      *
      * @syscap SystemCapability.Window.SessionManager
