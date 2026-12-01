@@ -15,7 +15,7 @@
 
 /**
  * @file This module provides the capabilities to security guard.
- * @kit SecurityGuardKit
+ * @kit SecurityGuardSystemKit
  */
 
 import type { Callback } from '@ohos.base';
@@ -706,7 +706,7 @@ declare namespace securityGuard {
      * 关联的客户端会话状态变更时回调。
      *
      * @param { AuthClientInfo[] } clientInfos - 全部客户端会话信息列表。
-     * @throws { BusinessError } 202 - Non-system application attempted to use a system API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Security.SecurityGuard
      * @systemapi Hide this for inner system use.
      * @stagemodelonly
@@ -731,7 +731,12 @@ declare namespace securityGuard {
      * @param { AuthEventInfo } event - 阻断事件信息。
      * @returns { Promise<AuthResult> } Promise对象，返回事件阻断结果。
      * @throws { BusinessError } 201 - Permission verification failed.
-     * @throws { BusinessError } 202 - Non-system application attempted to use a system API.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 27000001 - Internal system error.
      *     <br>The possible causes are as follows:
      *     <br>1. The inter-process IPC call fails.
@@ -755,7 +760,12 @@ declare namespace securityGuard {
    * @param { string } serviceId - 服务标识。
    * @returns { AuthProvider } AuthProvider 实例。
    * @throws { BusinessError } 201 - Permission verification failed.
-   * @throws { BusinessError } 202 - Non-system application attempted to use a system API.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 27000001 - Internal system error.
    *     <br>The possible causes are as follows:
    *     <br>1. The inter-process IPC call fails.
@@ -764,7 +774,7 @@ declare namespace securityGuard {
    * @throws { BusinessError } 27000003 - Global provider count has reached the upper limit.
    * @syscap SystemCapability.Security.SecurityGuard
    * @systemapi Hide this for inner system use.
-   * @see [destroyAuthProvider]{@link securityAudit.destroyAuthProvider} Destroys an **AuthProvider** session.
+   * @see [destroyAuthProvider]{@link securityAudit.destroyAuthProvider} 销毁 AuthProvider 会话。
    * @stagemodelonly
    * @since 26.1.0
    */
@@ -776,7 +786,12 @@ declare namespace securityGuard {
    * @permission ohos.permission.AUTH_SERVICE_ACCESS
    * @param { AuthProvider } provider - 要销毁的 AuthProvider 实例，销毁后不可再用。
    * @throws { BusinessError } 201 - Permission verification failed.
-   * @throws { BusinessError } 202 - Non-system application attempted to use a system API.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 27000001 - Internal system error.
    *     <br>The possible causes are as follows:
    *     <br>1. The inter-process IPC call fails.
