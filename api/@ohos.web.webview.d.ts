@@ -7103,21 +7103,19 @@ declare namespace webview {
     executeAIPageCommand(command: string): Promise<string>;
 
     /**
-     * Set NavigationThrottle to intercept navigation requests in multiple phases.
+     * Sets the NavigationThrottle that intercepts navigation requests from the **Web** component in four phases.
+     * The application can allow, cancel, or defer navigation.
      *
-     * NavigationThrottle provides callbacks for four navigation phases: `willStartRequest`, `willRedirectRequest`,
-     * `willProcessResponse`, `willFailRequest`. Each callback can return whether it isPROCEED, CANCEL, or DEFER.
-     * When DEFER is returned, navigation pauses until `proceed()` or `cancel()` of DeferThrottleCallback is called.
-     *
-     * > **Description* *
+     * > **NOTE**
      * >
-     * > - Invoking this interface replaces the previously set NavigationThrottle, and the original navigationThrottle
-     * > is no longer invoked.
-     * > - This interface does not affect {@link onOverrideUrlLoading}. When both are set,
-     * > Invoke {@link onOverrideUrlLoading} and then the NavigationThrottle callback.
+     * > - Each WebviewController can have only one active NavigationThrottle. Calling this API again replaces the
+     * >   previous instance, which stops receiving callbacks.
+     * > - This API does not affect {@link onOverrideUrlLoading}. When both are set, {@link onOverrideUrlLoading} runs
+     * >   first. If it returns **true**, the application handles the navigation and NavigationThrottle is not called.
+     * > - Associate the WebviewController with a **Web** component before calling this API.
      *
-     * @param { NavigationThrottle } throttle - The NavigationThrottle instance used to intercept navigation.
-     * Pass **undefined** or **null** to clear the current NavigationThrottle.
+     * @param { NavigationThrottle } throttle - Navigation interceptor instance. Pass `undefined` or `null` to clear the
+     *     current NavigationThrottle. After it is cleared, navigation behaves as if no interceptor were registered.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -10320,8 +10318,8 @@ declare namespace webview {
    */
   enum NavigationThrottleAction {
     /**
-     *Allow navigation to continue. This action is used by default when the callback is not implemented or an invalid
-     * value is returned.
+     * Allows navigation to continue. This action is used by default when the callback is not implemented or an
+     * invalid value is returned.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10330,7 +10328,7 @@ declare namespace webview {
     PROCEED = 0,
 
     /**
-     * Cancel navigation. Use when navigation should be blocked.
+     * Cancels navigation. Use this action to block navigation.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10338,7 +10336,7 @@ declare namespace webview {
      */
     CANCEL = 1,
     /**
-    :: Suspend decision-making. Navigation pauses until `proceed()` or `cancel()` is called on
+     * Defers the decision. Navigation pauses until `proceed()` or `cancel()` is called on
      * {@link DeferThrottleCallback}.
      *
      * @syscap SystemCapability.Web.Webview.Core
@@ -10349,14 +10347,23 @@ declare namespace webview {
   }
 
   /**
-   * Navigation information passed to the {@link NavigationThrottle} callback. Different fields are valid in different
-   * callback phases:
-   * - **willStartRequest**: url, isMainFrame, hasUserGesture, pageTransition, requestMethod, and isRendererInitiated
-   * are valid.
-   * - **willRedirectRequest**: url (redirect target), isMainFrame, hasUserGesture, isRedirect, pageTransition,
-   * requestMethod and isRendererInitiated are valid.
-   * - **willProcessResponse**: URL, isMainFrame, statusCode, mimeType, and contentDisposition are valid.
-   * - **willFailRequest**: URL, isMainFrame, errorCode, and errorDescription are valid.
+   * Navigation information passed to the {@link NavigationThrottle} callbacks. It contains navigation metadata
+   * (URL, page transition, frame information, redirect state, request method, HTTP headers, and error information)
+   * without page content. The valid fields depend on the callback phase. Other fields use the defaults below.
+   *
+   * - `willStartRequest`: `url`, `isMainFrame`, `hasUserGesture`, `pageTransition`, `requestMethod`, and
+   *   `isRendererInitiated` are valid. `isRedirect` is `false`, `statusCode` is `0`, `errorCode` is `NET_OK`, and
+   *   `mimeType`, `contentDisposition`, and `errorDescription` are empty strings.
+   * - `willRedirectRequest`: `url` is the redirect target, `isRedirect` is `true`, and `statusCode` is the 3xx redirect
+   *   status code. `isMainFrame`, `hasUserGesture`, `pageTransition`, `requestMethod`, and `isRendererInitiated`
+   *   are also valid. `errorCode` is `NET_OK`. The `mimeType`, `contentDisposition`, and `errorDescription` fields
+   *   are empty strings.
+   * - `willProcessResponse`: `url`, `isMainFrame`, `statusCode`, `mimeType`, and `contentDisposition` are valid.
+   *   `hasUserGesture`, `isRedirect`, and `isRendererInitiated` are `false`, `pageTransition` is `0`, `errorCode` is
+   *   `NET_OK`, and `requestMethod` and `errorDescription` are empty strings.
+   * - `willFailRequest`: `url`, `isMainFrame`, `errorCode`, and `errorDescription` are valid.
+   *   `hasUserGesture`, `isRedirect`, and `isRendererInitiated` are `false`, `pageTransition` and `statusCode` are `0`,
+   *   and `requestMethod`, `mimeType`, and `contentDisposition` are empty strings.
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -10364,7 +10371,8 @@ declare namespace webview {
    */
   interface NavigationInfo {
     /**
-     * URL of the navigation request.
+     * URL of the navigation request. In `willRedirectRequest`, it is the redirect target URL. In
+     * `willFailRequest`, it is the URL of the failed navigation.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10373,9 +10381,9 @@ declare namespace webview {
     url: string;
 
     /**
-     * Page redirection value, which is obtained by bitwise ORing the core type and modifier flag defined in
-     * [PageTransition]{@link webview.PageTransition}.
-     * The mask constants (`CORE_MASK`, `QUALATOR_MASK`, and `IS_REDIRECT_MASK`) can be used for disassembly.
+     * Page transition value obtained by bitwise ORing the core type and modifier flags defined in
+     * [PageTransition]{@link webview.PageTransition}. Use `CORE_MASK` and `QUALIFIER_MASK` to extract the core
+     * type and modifier flags.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10384,7 +10392,8 @@ declare namespace webview {
     pageTransition: number;
 
     /**
-     * Whether to navigate the main frame.
+     * Whether navigation occurs in the main frame. If `false`, navigation occurs in a subframe (iframe),
+     * and the main frame document remains unchanged.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10393,7 +10402,8 @@ declare namespace webview {
     isMainFrame: boolean;
 
     /**
-     * Whether navigation is triggered by user gestures.
+     * Whether navigation is triggered by a user gesture, such as a touch or click. It is `false` for
+     * programmatic navigation, such as changing `location.href` in JavaScript.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10402,7 +10412,8 @@ declare namespace webview {
     hasUserGesture: boolean;
 
     /**
-     * Indicates whether redirection is performed on the server. This parameter is valid only in willRedirectRequest.
+     * Whether navigation is in a server redirect chain. It is `true` only in `willRedirectRequest` and
+     * `false` in all other phases.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10434,8 +10445,9 @@ declare namespace webview {
     isRendererInitiated: boolean;
 
     /**
-     * HTTP status code of the response. The value ranges from 100 to 599. This parameter is valid only in
-     * willProcessResponse.
+     * HTTP response status code, in the range [100, 599]. In `willRedirectRequest`, it is a 3xx redirect status
+     * code (301, 302, 307, or 308). In `willProcessResponse`, it is the final response status code. In other
+     * phases, it is `0`.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10444,8 +10456,8 @@ declare namespace webview {
     statusCode: number;
 
     /**
-     * MIME(Multipurpose Internet Mail Extensions) type of the response. This parameter is valid only in
-     * willProcessResponse.
+     * MIME (Multipurpose Internet Mail Extensions) type of the response, such as `text/html` or
+     * `application/octet-stream`. Valid only in `willProcessResponse`. It can help identify download responses.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10454,7 +10466,8 @@ declare namespace webview {
     mimeType: string;
 
     /**
-     * Content-Disposition header of the response. This parameter is valid only in willProcessResponse.
+     * Content-Disposition header of the response, such as `attachment`. Valid only in `willProcessResponse`.
+     * It can help identify download responses.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10463,8 +10476,8 @@ declare namespace webview {
     contentDisposition: string;
 
     /**
-     * Network error code. This parameter is valid only in willFailRequest. See
-     * [WebNetErrorList]{@link @ohos.web.netErrorList:WebNetErrorList} for details.
+     * Network error code. Valid only in `willFailRequest`. In all other phases it is `NET_OK`.
+     * For details, see [WebNetErrorList]{@link @ohos.web.netErrorList:WebNetErrorList}.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10473,7 +10486,8 @@ declare namespace webview {
     errorCode: WebNetErrorList;
 
     /**
-     * Error description. This parameter is valid only in willFailRequest.
+     * Error description. It is valid and non-empty only in `willFailRequest`, for example
+     * `net::ERR_INTERNET_DISCONNECTED`. It is an empty string in all other phases.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10483,12 +10497,19 @@ declare namespace webview {
   }
 
   /**
-   * Provide asynchronous decision capabilities for {@link NavigationThrottle} callbacks that return DEFER.
+   * Provides an asynchronous decision handle for the {@link NavigationThrottle} callbacks. Each callback receives
+   * this handle as its second parameter. When it returns {@link NavigationThrottleAction}.DEFER, navigation pauses.
+   * Call `proceed()` to resume it or `cancel()` to cancel it. Use this handle for time-consuming decisions such as
+   * confirmation dialogs or cloud-side validation.
    *
-   * Navigation pauses when the NavigationThrottle callback returns {@link NavigationThrottleAction}.DEFER. Second of
-   * NavigationThrottle callback method
-   * The parameter is DeferThrottleCallback. Call `proceed()` to resume navigation, or call `cancel()` to cancel
-   * navigation.
+   * > **NOTE**
+   * >
+   * > - The handle takes effect only while navigation is deferred. Calls outside this state are ignored without
+   * >   throwing an exception.
+   * > - Only the first call on a handle takes effect. Later calls are ignored.
+   * > - There is no built-in timeout. Navigation stays suspended until `proceed()` or `cancel()` is called or the
+   * >   **Web** component is destroyed.
+   * > - Destroying the **Web** component invalidates the handle. Later calls are ignored without crashing.
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -10496,7 +10517,8 @@ declare namespace webview {
    */
   interface DeferThrottleCallback {
     /**
-     *Resumes suspended navigation. Repeated calls, or after `cancel()`, are invalid.
+     * Resumes suspended navigation from the point where it was paused. The result is the same as returning
+     * `PROCEED` synchronously from the callback.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10505,7 +10527,8 @@ declare namespace webview {
     proceed(): void;
 
     /**
-     * Unsuspended navigation. Repeated calls, or after `proceed()`, have no effect.
+     * Cancels suspended navigation and keeps the current page document. The result is the same as returning
+     * `CANCEL` synchronously from the callback.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10515,18 +10538,34 @@ declare namespace webview {
   }
 
   /**
-   * Interface to intercept navigation requests at multiple stages.
+   * Intercepts navigation requests at multiple phases. Implement this interface and call
+   * {@link WebviewController#setNavigationThrottle} to register it with the **Web** component. Use it to control
+   * external navigation, detect redirects, intercept downloads, or show a custom error page.
    *
-   * Set the NavigationThrottle for the Web component through {@link WebviewController#setNavigationThrottle}. Each
-   * callback receives one
-   * {@link NavigationInfo} and a {@link DeferThrottleCallback}, and returns a {@link NavigationThrottleAction}.
+   * The four callbacks correspond to phases of the Chromium navigation pipeline:
+   * - `willStartRequest` is called when navigation is about to start, for example after a link click or a change to
+   *   `location.href`.
+   * - `willRedirectRequest` is called for server redirects with status codes 301, 302, 307, or 308.
+   * - `willProcessResponse` is called when the server response headers are received.
+   * - `willFailRequest` is called when navigation fails, for example because of a network disconnect or
+   *   certificate error.
    *
-   * > **Description* *
+   * Each callback receives a {@link NavigationInfo} and a {@link DeferThrottleCallback}, and returns a
+   * {@link NavigationThrottleAction}:
+   * - `PROCEED` allows navigation to continue as if no interceptor were registered.
+   * - `CANCEL` cancels navigation and keeps the current document.
+   * - `DEFER` pauses navigation. Use {@link DeferThrottleCallback} to resume or cancel it asynchronously.
+   *   In `willFailRequest`, `DEFER` is treated as `PROCEED`.
+   *
+   * > **NOTE**
    * >
-   * > - When the callback is not implemented or an invalid value(for example, undefined) is returned, the default
-   * > value PROCEED is used.
-   * > - Navigation pauses when the callback returns to DEFER, resumes or cancels asynchronously using
-   * > {@link DeferThrottleCallback}.
+   * > - Each WebviewController can have only one active NavigationThrottle. Registering a new one replaces the
+   * >   previous one.
+   * > - If a callback is not implemented or returns an invalid value such as `undefined`, the default action
+   * >   is `PROCEED`.
+   * > - Callbacks run synchronously in the application process. Return promptly and use `DEFER` for time-consuming
+   * >   decisions.
+   * > - Same-document navigations, such as hash changes, do not trigger these callbacks.
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -10537,9 +10576,9 @@ declare namespace webview {
      * Called when the navigation request is about to start.
      *
      * @param { NavigationInfo } info - Navigation information.
-     * @param { DeferThrottleCallback } callback - DeferThrottleCallback for asynchronous decision, used when DEFER
-     *     is returned.
-     * @returns { NavigationThrottleAction }The action to be performed.
+     * @param { DeferThrottleCallback } callback - Asynchronous decision handle. Use it to resume or cancel navigation
+     *     when the callback returns `DEFER`.
+     * @returns { NavigationThrottleAction } The action to take for this navigation.
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10547,12 +10586,13 @@ declare namespace webview {
     willStartRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction;
 
     /**
-     * This interface is invoked when the navigation is redirected by the server.
+     * Called when the server redirects the navigation.
      *
-     * @param { NavigationInfo } info - Navigation information. The **url** field is the redirect target.
-     * @param { DeferThrottleCallback } callback - DeferThrottleCallback for asynchronous decision, used when DEFER
-     *     is returned.
-     * @returns { NavigationThrottleAction }The action to be performed.
+     * @param { NavigationInfo } info - Navigation information. `url` is the redirect target URL, `isRedirect` is
+     *     `true`, and `statusCode` is a 3xx status code.
+     * @param { DeferThrottleCallback } callback - Asynchronous decision handle. Use it to resume or cancel navigation
+     *     when the callback returns `DEFER`.
+     * @returns { NavigationThrottleAction } The action to take for this navigation.
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10560,13 +10600,13 @@ declare namespace webview {
     willRedirectRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction;
 
     /**
-     * This interface is invoked when a response from the navigation server is received.
+     * Called when the server response headers for the navigation are received.
      *
-     * @param { NavigationInfo } info - Navigation information. **statusCode**, **mimeType**, and
-     *     **contentDisposition** are valid.
-     * @param { DeferThrottleCallback } callback - DeferThrottleCallback for asynchronous decision, used when DEFER
-     *     is returned.
-     * @returns { NavigationThrottleAction }The action to be performed.
+     * @param { NavigationInfo } info - Navigation information. `statusCode`, `mimeType`, and `contentDisposition` are
+     *     valid for this response.
+     * @param { DeferThrottleCallback } callback - Asynchronous decision handle. Use it to resume or cancel navigation
+     *     when the callback returns `DEFER`.
+     * @returns { NavigationThrottleAction } The action to take for this navigation.
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10574,12 +10614,15 @@ declare namespace webview {
     willProcessResponse(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction;
 
     /**
-     * Invoked when navigation fails.
+     * Called when navigation fails.
      *
-     * @param { NavigationInfo } info - Navigation information. **errorCode** and **errorDescription** are valid.
-     * @param { DeferThrottleCallback } callback - DeferThrottleCallback for asynchronous decision, used when DEFER
-     *     is returned.
-     * @returns { NavigationThrottleAction }The action to be performed.
+     * @param { NavigationInfo } info - Navigation information. `errorCode` and `errorDescription` are valid for this
+     *     failure.
+     * @param { DeferThrottleCallback } callback - Asynchronous decision handle. Returning `DEFER` is treated as
+     *     `PROCEED` because failed navigation cannot be deferred. The handle has no effect.
+     * @returns { NavigationThrottleAction } The action to take for this navigation. Return `CANCEL` to suppress the
+     *     default error page. The application can display a custom error page. Return `PROCEED` to use the default
+     *     failure behavior.
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
