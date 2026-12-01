@@ -319,6 +319,141 @@ declare namespace effectKit {
   }
 
   /**
+   * 阴影的配置参数。
+   *
+   * > **说明：**
+   * >
+   * > 超出图像范围的阴影会被截断。
+   *
+   * @syscap SystemCapability.Multimedia.Image.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ShadowOptions {
+    /**
+     * 阴影模糊半径，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。值为0时无阴影效果，值越大阴影边缘越柔和。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    radius?: double;
+    /**
+     * 光照方向向量，默认值为(0, 0)，取值范围为(-∞, +∞)。X轴向右为正，Y轴向下为正。光照方向向量表示阴影偏移的方向。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    lightDirection?: common2D.Point;
+    /**
+     * 阴影偏移距离，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
+     * 该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域，当值为0时，lightDirection为任意方向时，阴影均不发生偏移。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    shadowDistance?: double;
+    /**
+     * 阴影颜色，默认值为黑色{red:0, green:0, blue:0, alpha:26}。可通过Alpha通道设置阴影透明度。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    color?: common2D.Color;
+  }
+
+  /**
+   * 网点的配置参数。
+   *
+   * @syscap SystemCapability.Multimedia.Image.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface HalftoneParam {
+    /**
+     * 网格单元边长，即相邻网点的中心间距，单位为px。取值范围为[3, +∞)，超出取值范围时按边界值截断。值越大，网点整体尺寸越大，排列越稀疏。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    gridSize: double;
+    /**
+     * 外圆直径上限与网格边长的比值。取值范围为[0, 1]，默认值为1，超出取值范围时按边界值截断。外圆直径会被maxRadiusRatio * gridSize截断。值为1时，允许的外圆最大直径等于网格边长。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    maxRadiusRatio?: double;
+    /**
+     * 亮度对外圆半径的影响系数，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
+     * 实际外圆半径为clamp(1 - lum * lumCoeff, 0, maxRadiusRatio) * gridSize / 2，
+     * 其中lum为网格中心采样颜色的亮度，该值为采样所得，不需要设置。其他参数不变时，lumCoeff越大，亮度对外圆半径的缩小作用越强。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    lumCoeff?: double;
+    /**
+     * 彩色圆环宽度系数，取值范围为[0, 1]，默认值为0.5，超出取值范围时按边界值截断。设定宽度为colorWidthRatio * gridSize / 2。
+     * 黑色内圆半径为实际外圆半径减去该宽度，结果小于0时按0处理。值为0时无彩色圆环；
+     * 设定宽度大于或等于外圆半径时，效果等同于外圆半径内全部为彩色区域。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    colorWidthRatio?: double;
+    /**
+     * 彩色区域的饱和度插值系数，用于在采样颜色对应的灰度颜色与采样颜色之间进行插值。
+     * 取值范围为[0, 1]，默认值为1，超出取值范围时按边界值截断。值为0时使用灰度颜色，值为1时保留采样颜色。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    saturation?: double;
+    /**
+     * 边缘过渡带半宽与gridSize的比值，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
+     * 分别以内圆和外圆的边界为中心，向两侧各延伸smoothness * gridSize，
+     * 形成总宽度为2 * smoothness * gridSize的过渡带，先处理内圆边缘，再处理外圆边缘。
+     * 值为0时无过渡带，边缘无平滑过渡，值越大，过渡带越宽，边缘越柔和。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    smoothness?: double;
+    /**
+     * 网格坐标的旋转角度，以逆时针为正方向，单位为rad（弧度），用于调整网点排列方向。
+     * 取值范围为(-∞, +∞)，默认值为0。值为0时网格不旋转，网点排列方向为水平向右。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    angle?: double;
+  }
+
+  /**
    * 浮雕多重光效参数。
    *
    * @syscap SystemCapability.Multimedia.Image.Core
@@ -476,141 +611,6 @@ declare namespace effectKit {
      * @since 26.1.0 dynamic&static
      */
     progress: double;
-  }
-
-  /**
-   * 阴影的配置参数。
-   *
-   * > **说明：**
-   * >
-   * > 超出图像范围的阴影会被截断。
-   *
-   * @syscap SystemCapability.Multimedia.Image.Core
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  interface ShadowOptions {
-    /**
-     * 阴影模糊半径，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。值为0时无阴影效果，值越大阴影边缘越柔和。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    radius?: double;
-    /**
-     * 光照方向向量，默认值为(0, 0)，取值范围为(-∞, +∞)。X轴向右为正，Y轴向下为正。光照方向向量表示阴影偏移的方向。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    lightDirection?: common2D.Point;
-    /**
-     * 阴影偏移距离，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
-     * 该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域，当值为0时，lightDirection为任意方向时，阴影均不发生偏移。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    shadowDistance?: double;
-    /**
-     * 阴影颜色，默认值为黑色{red:0, green:0, blue:0, alpha:26}。可通过Alpha通道设置阴影透明度。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    color?: common2D.Color;
-  }
-
-  /**
-   * 网点的配置参数。
-   *
-   * @syscap SystemCapability.Multimedia.Image.Core
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  interface HalftoneParam {
-    /**
-     * 网格单元边长，即相邻网点的中心间距，单位为px。取值范围为[3, +∞)，超出取值范围时按边界值截断。值越大，网点整体尺寸越大，排列越稀疏。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    gridSize: double;
-    /**
-     * 外圆直径上限与网格边长的比值。取值范围为[0, 1]，默认值为1，超出取值范围时按边界值截断。外圆直径会被maxRadiusRatio * gridSize截断。值为1时，允许的外圆最大直径等于网格边长。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    maxRadiusRatio?: double;
-    /**
-     * 亮度对外圆半径的影响系数，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
-     * 实际外圆半径为clamp(1 - lum * lumCoeff, 0, maxRadiusRatio) * gridSize / 2，
-     * 其中lum为网格中心采样颜色的亮度，该值为采样所得，不需要设置。其他参数不变时，lumCoeff越大，亮度对外圆半径的缩小作用越强。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    lumCoeff?: double;
-    /**
-     * 彩色圆环宽度系数，取值范围为[0, 1]，默认值为0.5，超出取值范围时按边界值截断。设定宽度为colorWidthRatio * gridSize / 2。
-     * 黑色内圆半径为实际外圆半径减去该宽度，结果小于0时按0处理。值为0时无彩色圆环；
-     * 设定宽度大于或等于外圆半径时，效果等同于外圆半径内全部为彩色区域。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    colorWidthRatio?: double;
-    /**
-     * 彩色区域的饱和度插值系数，用于在采样颜色对应的灰度颜色与采样颜色之间进行插值。
-     * 取值范围为[0, 1]，默认值为1，超出取值范围时按边界值截断。值为0时使用灰度颜色，值为1时保留采样颜色。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    saturation?: double;
-    /**
-     * 边缘过渡带半宽与gridSize的比值，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
-     * 分别以内圆和外圆的边界为中心，向两侧各延伸smoothness * gridSize，
-     * 形成总宽度为2 * smoothness * gridSize的过渡带，先处理内圆边缘，再处理外圆边缘。
-     * 值为0时无过渡带，边缘无平滑过渡，值越大，过渡带越宽，边缘越柔和。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    smoothness?: double;
-    /**
-     * 网格坐标的旋转角度，以逆时针为正方向，单位为rad（弧度），用于调整网点排列方向。
-     * 取值范围为(-∞, +∞)，默认值为0。值为0时网格不旋转，网点排列方向为水平向右。
-     *
-     * @syscap SystemCapability.Multimedia.Image.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    angle?: double;
   }
 
   /**
