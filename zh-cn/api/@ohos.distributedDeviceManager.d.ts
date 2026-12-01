@@ -851,6 +851,8 @@ declare namespace distributedDeviceManager {
    *     1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter type;
    *     3. Parameter verification failed.
+   * @throws { BusinessError } 11600101 - Failed to execute the function.
+   * @throws { BusinessError } 11600102 - Failed to obtain the service.
    * @syscap SystemCapability.DistributedHardware.DeviceManager
    * @since 10 dynamic
    * @since 23 static
@@ -1677,7 +1679,7 @@ declare namespace distributedDeviceManager {
      *
      * @permission ohos.permission.ACCESS_SERVICE_DM
      * @param { int } maxNameLength - 可显示的设备名称长度（字节数），取值范围为[18，100]，为0时表示不限制。
-     * @returns { Promise<string> } 指定名称长度最大字节数的本机设备显示名。
+     * @returns { Promise<string> } 本机设备显示名，长度不超过maxNameLength指定的字节数。
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter type;
