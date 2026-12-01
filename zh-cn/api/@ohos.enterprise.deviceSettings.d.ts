@@ -634,7 +634,241 @@ declare namespace deviceSettings {
      * @stagemodelonly
      * @since 24
      */
-    SEARCH = 42
+    SEARCH = 42,
+
+    /**
+     * 字体管理。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    FONT_MANAGE = 43,
+
+    /**
+     * 用户。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    USER = 44,
+
+    /**
+     * WLAN-WLAN。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WIFI_SWITCH = 45,
+
+    /**
+     * WLAN-WLAN-安全检测。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_SECURITY_CHECK = 46,
+
+    /**
+     * 星闪和蓝牙-星闪。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    BLUETOOTH_NEARLINK = 47,
+
+    /**
+     * 星闪和蓝牙-蓝牙。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    BLUETOOTH_SWITCH = 48,
+
+    /**
+     * 系统-本地AI模型管理。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_LOCAL_AI_MANAGER = 49,
+
+    /**
+     * 系统-企业和应用管理。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_ENTERPRISE_DEVICES_APPS = 50,
+
+    /**
+     * 系统-企业空间管理。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_MANAGE_ENTERPRISE_SPACES = 51,
+
+    /**
+     * 系统-智慧划词。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_SMART_TEXT_SELECTION = 52,
+
+    /**
+     * 系统-快捷启动与手势。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_SHORTCUTS_GESTURES = 53,
+
+    /**
+     * 系统-开发者选项。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_DEVELOPER_OPTIONS = 54,
+
+    /**
+     * 系统-认证标志。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_CERTIFICATION_LOGOS = 55,
+
+    /**
+     * 钱包和支付。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WALLET_PAY = 56,
+
+    /**
+     * 畅联通信。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MEETIME_COMMUNICATIONS = 57,
+
+    /**
+     * 键盘。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    KEYBOARD = 58,
+
+    /**
+     * 鼠标。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MOUSE = 59,
+
+    /**
+     * 触摸板。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    TOUCHPAD = 60,
+
+    /**
+     * 手写笔。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    STYLUS = 61,
+
+    /**
+     * 网络-WLAN。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_NETWORK_WLAN = 62,
+
+    /**
+     * 网络-以太网。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_ETHERNET = 63,
+
+    /**
+     * 网络-代理。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_PROXY_SETTING = 64,
+
+    /**
+     * 网络-VPN。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_VPN = 65,
+
+    /**
+     * 用户-user。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    USER_SETTINGS = 66,
+
+    /**
+     * 用户-添加电脑用户。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    USER_ADD_USER_BUTTON_KEY = 67,
+
+    /**
+     * 用户-添加企业服务器。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    USER_ADD_DOMAIN_USER_BUTTON_KEY = 68
   }
 
   /**

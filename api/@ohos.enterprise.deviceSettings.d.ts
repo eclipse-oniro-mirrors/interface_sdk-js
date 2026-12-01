@@ -636,7 +636,241 @@ declare namespace deviceSettings {
      * @stagemodelonly
      * @since 24
      */
-    SEARCH = 42
+    SEARCH = 42,
+
+    /**
+     * Font management.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    FONT_MANAGE = 43,
+
+    /**
+     * User.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    USER = 44,
+
+    /**
+     * WLAN-WLAN。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WIFI_SWITCH = 45,
+
+    /**
+     * WLAN-WLAN-security detection.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_SECURITY_CHECK = 46,
+
+    /**
+     * Star twinkle and bluetooth. - star twinkle.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    BLUETOOTH_NEARLINK = 47,
+
+    /**
+     * Starflash and bluetooth. - bluetooth.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    BLUETOOTH_SWITCH = 48,
+
+    /**
+     * System - Local AI Model Management.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_LOCAL_AI_MANAGER = 49,
+
+    /**
+     * Systems - Enterprise and Application Management.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_ENTERPRISE_DEVICES_APPS = 50,
+
+    /**
+     * System-Enterprise Space Management.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_MANAGE_ENTERPRISE_SPACES = 51,
+
+    /**
+     * System-intelligent wording.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_SMART_TEXT_SELECTION = 52,
+
+    /**
+     * System - Quick launch with gestures.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_SHORTCUTS_GESTURES = 53,
+
+    /**
+     * System-Developer Options.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_DEVELOPER_OPTIONS = 54,
+
+    /**
+     * System - Certification Mark.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SYSTEM_CERTIFICATION_LOGOS = 55,
+
+    /**
+     * Wallet and pay.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WALLET_PAY = 56,
+
+    /**
+     * Connect communication.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MEETIME_COMMUNICATIONS = 57,
+
+    /**
+     * Keyboard.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    KEYBOARD = 58,
+
+    /**
+     * The mouse.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MOUSE = 59,
+
+    /**
+     * Touchpad.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    TOUCHPAD = 60,
+
+    /**
+     * Stylus.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    STYLUS = 61,
+
+    /**
+     * Network-WLAN.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_NETWORK_WLAN = 62,
+
+    /**
+     * Network - Ethernet.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_ETHERNET = 63,
+
+    /**
+     * Network-proxy.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_PROXY_SETTING = 64,
+
+    /**
+     * Network-VPN.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WLAN_VPN = 65,
+
+    /**
+     * User-user.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    USER_SETTINGS = 66,
+
+    /**
+     * User - Adds a computer user.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    USER_ADD_USER_BUTTON_KEY = 67,
+
+    /**
+     * Users - Add an enterprise server.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    USER_ADD_DOMAIN_USER_BUTTON_KEY = 68
   }
 
   /**
