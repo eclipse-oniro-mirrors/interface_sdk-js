@@ -15484,7 +15484,18 @@ declare namespace window {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    DESKTOP_MODE = 0
+    DESKTOP_MODE = 0,
+
+    /**
+     * Tent mode, when the following conditions are met:
+     * 1. The posture mode of device is tent mode.
+     * 2. The window is in foreground and fullscreen mode.
+     *
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    TENT_MODE = 1
   }
 
   /**
