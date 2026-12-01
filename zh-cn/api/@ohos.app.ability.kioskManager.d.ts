@@ -51,6 +51,27 @@ declare namespace kioskManager {
   function enterKioskMode(context: UIAbilityContext): Promise<void>;
 
   /**
+   * 进入Kiosk模式并指定退出策略。使用Promise异步回调。
+   * 当exitPolicy为DEFAULT时，进入Kiosk模式的行为与[enterKioskMode]{@link @ohos.app.ability.kioskManager:enterKioskMode}一致。
+   * 当exitPolicy为CALLER_ONLY时，仅调用方进程退出时才退出Kiosk模式。
+   *
+   * @param { UIAbilityContext } context - 需要进入kiosk模式的UIAbility的上下文。
+   * @param { KioskExitPolicy } exitPolicy - Kiosk模式的退出策略。
+   * @returns { Promise<void> } 无返回结果的Promise对象。
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 16000050 - Failed to connect to the system service.
+   * @throws { BusinessError } 16000110 - The current application is not in Kiosk app list and cannot enter Kiosk mode.
+   * @throws { BusinessError } 16000111 - The system is already in Kiosk mode and cannot enter Kiosk mode again.
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function enterKioskModeWithExitPolicy(context: UIAbilityContext, exitPolicy: KioskExitPolicy): Promise<void>;
+
+  /**
    * 退出Kiosk模式。使用Promise异步回调。
    * 该接口仅对已进入Kiosk模式的应用生效。
    * 该接口仅在Phone、PC/2in1和Tablet设备中可正常调用，在其他设备中返回801错误码。
@@ -85,6 +106,33 @@ declare namespace kioskManager {
    * @since 23 static
    */
   function getKioskStatus(): Promise<KioskStatus>;
+
+  /**
+   * 定义Kiosk模式的退出策略。
+   *
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum KioskExitPolicy {
+    /**
+     * 默认退出策略。同bundleName的任一进程退出时退出Kiosk模式，与enterKioskMode的行为一致。
+     *
+     * @syscap SystemCapability.Ability.AbilityRuntime.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DEFAULT = 0,
+
+    /**
+     * 仅调用方退出策略。仅当调用方进程（记录的pid）退出或崩溃时才退出Kiosk模式，同应用的其他进程退出不触发退出。
+     *
+     * @syscap SystemCapability.Ability.AbilityRuntime.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CALLER_ONLY = 1,
+  }
 
   /**
    * Kiosk状态信息，包括系统是否处于Kiosk模式以及该模式下的应用信息。
