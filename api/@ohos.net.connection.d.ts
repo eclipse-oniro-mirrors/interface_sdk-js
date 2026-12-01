@@ -1625,12 +1625,32 @@ declare namespace connection {
    */
   function queryProbeResult(destination: string, duration: int): Promise<ProbeResultInfo>;
 
-  /**
-   * Renew ip address.
+ /**
+   * Re-apply for the IP address of the specified network from the DHCP server.
+   *
+   * > **Note: * *
+   * >
+   * > - Currently, only Wi-Fi and Ethernet networks are supported. The error code 2100001 is returned when this API is
+   * > invoked on other types of networks.
+   * > - The error code 2100003 is returned when the network corresponding to the handle does not exist or is
+   * > disconnected.
+   * > - If the interface is invoked successfully, the renewal request has been delivered. The IP address update result
+   * > needs to be monitored by the network status change, for example, [on('netAvailable')]{@link @ohos.net.connection:connection.NetConnection.on(type: 'netAvailable', callback: Callback<NetHandle>)}
+   * > or query
+   * > [getConnectionProperties()]{@link @ohos.net.connection:connection.getConnectionProperties(netHandle: NetHandle)}
+   * > again to obtain the value. If the value returned by the interface does not indicate that the renewal is complete.
+   * > - During IP address update, the terminal re-requests an IP address from the DHCP server, and the DHCP server may
+   * > assign a new IP address.
+   * > and interrupt existing connections on the network. Do not call this API when the persistent connection service is
+   * > running.
+   * > - This interface triggers an IPv4 address update at the same time. An IPv6 address update is triggered when an
+   * > IPv6 link is established on the network.
+   *
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
    * @param { NetHandle } netHandle - Network handle.
-   * @throws { BusinessError } 201 - Permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 2100001 - Invalid parameter value.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
@@ -1638,6 +1658,7 @@ declare namespace connection {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
+
   function renewDhcp(netHandle: NetHandle): void;
 
   /**
