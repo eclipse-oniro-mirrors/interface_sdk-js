@@ -3984,13 +3984,8 @@ declare namespace image {
      *
      * 3. 原始图片数据（解码前的编码数据，如PNG/JPEG数据）的大小不超过PixelMap实际分配内存大小的50%。
      *
-     * 出现以下任一情况时无法关联可回收内存，解码仍正常成功并返回未关联可回收内存的PixelMap，
-     * 实际状态通过{@link image.PixelMap.isPurgeable}确认：
-     * 1. 上述关联条件不满足。
-     *
-     * 2. 系统未启用可回收内存功能。
-     *
-     * 3. 备份创建失败或内存关联失败。
+     * 关联条件不满足、系统未启用可回收内存功能、备份创建失败或内存关联失败时，无法关联可回收内存，
+     * 解码仍正常成功并返回未关联可回收内存的PixelMap；实际状态通过{@link image.PixelMap.isPurgeable}确认。
      *
      * 允许传入的值参考{@link image.PurgeableMode}。
      *
@@ -5702,12 +5697,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * 此接口同步执行，重建可能阻塞UI线程。
      *
-     * 以下情况抛出7600201错误码：
-     * 1. PixelMap未关联可回收内存。
-     *
-     * 2. 系统未启用可回收内存功能。
-     *
-     * 3. 在重建回调中，同一线程对正在重建的PixelMap调用本接口。
+     * PixelMap未关联可回收内存、系统未启用可回收内存功能，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
      *
      * 内容保护或重建失败时抛出7600307错误码，此时不得访问未受保护的PixelMap内容。
      * @throws { BusinessError } 7600105 - PixelMap has been released.
@@ -5734,12 +5724,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 此接口同步执行。
      *
      * Pin计数已经为0时，抛出7600308错误码，计数不变。
-     * 以下情况抛出7600201错误码：
-     * 1. PixelMap未关联可回收内存。
-     *
-     * 2. 系统未启用可回收内存功能。
-     *
-     * 3. 在重建回调中，同一线程对正在重建的PixelMap调用本接口。
+     * PixelMap未关联可回收内存、系统未启用可回收内存功能，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.

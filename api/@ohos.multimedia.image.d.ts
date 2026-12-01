@@ -4062,14 +4062,10 @@ declare namespace image {
      * 3. The size of the encoded input (the data before decoding, such as PNG or JPEG data) does not exceed 50% of
      * the memory actually allocated for the PixelMap.
      *
-     * If any of the following occurs, the PixelMap cannot be associated with purgeable memory; decoding still
-     * succeeds and returns a PixelMap not associated with purgeable memory.
-     * Use {@link image.PixelMap.isPurgeable} to check the actual result:
-     * 1. The association conditions above are not met.
-     *
-     * 2. Purgeable support is disabled.
-     *
-     * 3. Backup creation or memory association fails.
+     * If the association conditions are not met, purgeable support is disabled, backup creation fails, or memory
+     * association fails, the PixelMap cannot be associated with purgeable memory; decoding still succeeds and
+     * returns a PixelMap not associated with purgeable memory.
+     * Use {@link image.PixelMap.isPurgeable} to check the actual result.
      *
      * Allowed values refer to {@link image.PurgeableMode}.
      *
@@ -5690,12 +5686,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * This synchronous operation can block the UI thread during rebuilding.
      *
-     * Calling this API throws error code 7600201 in any of the following cases:
-     * 1. The PixelMap is not associated with purgeable memory.
-     *
-     * 2. Purgeable support is disabled.
-     *
-     * 3. It is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+     * Calling this API throws error code 7600201 if the PixelMap is not associated with purgeable memory, if
+     * purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild callback on
+     * the same thread.
      *
      * If content protection or rebuilding fails, error code 7600307 is thrown; do not access the unprotected PixelMap
      * content in that case.
@@ -5726,12 +5719,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * This operation is synchronous.
      *
      * If the pin count is already zero, error code 7600308 is thrown and the count is not decremented.
-     * Calling this API throws error code 7600201 in any of the following cases:
-     * 1. The PixelMap is not associated with purgeable memory.
-     *
-     * 2. Purgeable support is disabled.
-     *
-     * 3. It is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+     * Calling this API throws error code 7600201 if the PixelMap is not associated with purgeable memory, if
+     * purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild callback on
+     * the same thread.
      * @throws { BusinessError } 7600105 - PixelMap has been released.
      * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
