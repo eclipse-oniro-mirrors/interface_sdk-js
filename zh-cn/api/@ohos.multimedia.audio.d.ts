@@ -7325,6 +7325,17 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     factoryResetVolumeParameters(): Promise<void>;
+
+    /**
+     * 获取系统为当前应用设置的音量百分比，取值范围为0到100。
+     * {@link getAppVolumePercentage}返回的是应用自身设置的音量，
+     * 而本方法返回的是系统音量条为应用设置的音量。
+     * @returns { int } 系统为应用设置的音量百分比，取值范围为0到100。
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getAppVolumePercentageSetByUser(): int;
   }
 
   /**

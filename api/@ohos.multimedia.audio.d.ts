@@ -7256,6 +7256,17 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     factoryResetVolumeParameters(): Promise<void>;
+
+    /**
+     * Obtains the volume percentage set by the system for the current application. The value ranges from 0 to 100.
+     * {@link getAppVolumePercentage} returns the volume set by the application itself,
+     * while this API returns the volume set for the application via the system volume bar.
+     * @returns { int } Volume percentage set by the system for the application. The value ranges from 0 to 100.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getAppVolumePercentageSetByUser(): int;
   }
 
   /**
