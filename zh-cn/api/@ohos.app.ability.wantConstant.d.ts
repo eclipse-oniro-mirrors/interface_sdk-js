@@ -461,7 +461,8 @@ declare namespace wantConstant {
     FLAG_AUTH_WRITE_URI_PERMISSION = 0x00000002,
 
     /**
-     * 表示该URI可被接收方持久化。目标应用可以通过[fileShare.persistPermission]{@link ./@ohos.fileshare:fileShare.persistPermission}接口进行权限持久化。
+     * 表示该URI可被接收方持久化。接收方可以通过[fileShare.persistPermission]{@link ./@ohos.fileshare:fileShare.persistPermission}接口进行权限持久化。
+     * 该字段仅在PC/2in1设备和平板上生效。
      *
      * @syscap SystemCapability.Ability.AbilityBase
      * @since 12 dynamic
