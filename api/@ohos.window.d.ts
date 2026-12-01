@@ -15489,7 +15489,8 @@ declare namespace window {
     /**
      * Tent mode, when the following conditions are met:
      * 1. The device is folded in tent posture.
-     * 2. The window status is WindowStatusType.FULL_SCREEN and the window is in foreground.
+     * 2. The window status is WindowStatusType.FULL_SCREEN, the window is in foreground,
+     *    and the window display area fully covers the screen.
      *
      * @syscap SystemCapability.Window.SessionManager
      * @stagemodelonly
