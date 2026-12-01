@@ -14641,7 +14641,18 @@ declare namespace window {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    DESKTOP_MODE = 0
+    DESKTOP_MODE = 0,
+
+    /**
+     * 帐篷模式。当满足以下条件时处于帐篷模式：
+     * 1. 当前设备折叠为帐篷形态；
+     * 2. 窗口模式为全屏模式（WindowStatusType.FULL_SCREEN），窗口处于前台，且窗口显示区域铺满屏幕。
+     *
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    TENT_MODE = 1
   }
 
   /**
