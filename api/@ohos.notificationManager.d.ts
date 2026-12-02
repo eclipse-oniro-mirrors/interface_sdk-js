@@ -4469,12 +4469,12 @@ declare namespace notificationManager {
    * @permission ohos.permission.NOTIFICATION_CONTROLLER
    * @param { BundleOption } bundle - Bundle information of the application.
    * @param { long } slotFlags - Notification reminder method switch.
-   *     <br> - Bit 0: sound alert. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 1: locking the screen. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 2: banner. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 3: turning on the screen. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 4: vibration. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 5: notification icon in the status bar. The value **0** means to disable the feature, and **1** means
+   *     <br>- Bit 0: sound alert. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 1: locking the screen. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 2: banner. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 3: turning on the screen. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 4: vibration. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 5: notification icon in the status bar. The value **0** means to disable the feature, and **1** means
    *     the opposite.
    * @param { NotificationType } notificationType - Notification type.
    * @returns { Promise<void> } Promise that returns no value.
@@ -4505,12 +4505,12 @@ declare namespace notificationManager {
    * @param { BundleOption } bundle - Bundle information of the application.
    * @param { NotificationType } notificationType - Notification type.
    * @returns { Promise<long> } Promise used to return the notification reminder method switch.
-   *     <br> - Bit 0: sound alert. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 1: locking the screen. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 2: banner. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 3: turning on the screen. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 4: vibration. The value **0** means to disable the feature, and **1** means the opposite.
-   *     <br> - Bit 5: notification icon in the status bar. The value **0** means to disable the feature, and **1** means
+   *     <br>- Bit 0: sound alert. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 1: locking the screen. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 2: banner. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 3: turning on the screen. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 4: vibration. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 5: notification icon in the status bar. The value **0** means to disable the feature, and **1** means
    *     the opposite.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.

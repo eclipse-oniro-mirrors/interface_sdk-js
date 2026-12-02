@@ -4069,13 +4069,13 @@ declare namespace notificationManager {
    * @permission ohos.permission.NOTIFICATION_CONTROLLER
    * @param { BundleOption } bundle - 指定应用的包信息。
    * @param { long } slotFlags - 通知提醒方式开关。
-   *     <br> - Bit 0：铃声提示。0表示关闭，1表示开启。
-   *     <br> - Bit 1：锁屏。0表示关闭，1表示开启。
-   *     <br> - Bit 2：横幅。0表示关闭，1表示开启。
-   *     <br> - Bit 3：亮屏。0表示关闭，1表示开启。
-   *     <br> - Bit 4：振动。0表示关闭，1表示开启。
-   *     <br> - Bit 5：状态栏通知图标。0表示关闭，1表示开启。
-   * @param { NotificationType } notificationType -通知类型。
+   *     <br>- Bit 0：铃声提示。0表示关闭，1表示开启。
+   *     <br>- Bit 1：锁屏。0表示关闭，1表示开启。
+   *     <br>- Bit 2：横幅。0表示关闭，1表示开启。
+   *     <br>- Bit 3：亮屏。0表示关闭，1表示开启。
+   *     <br>- Bit 4：振动。0表示关闭，1表示开启。
+   *     <br>- Bit 5：状态栏通知图标。0表示关闭，1表示开启。
+   * @param { NotificationType } notificationType - 通知类型。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
