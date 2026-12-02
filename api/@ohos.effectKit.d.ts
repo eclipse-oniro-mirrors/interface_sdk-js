@@ -692,10 +692,13 @@ declare namespace effectKit {
    */
   interface IridescenceParam {
     /**
-     * Frequency, in periods per 10 px, used to control the density of spectrum stripes. A larger
-     * value produces more spectrum periods and denser stripes within the same area. Value range:
-     * [0.0, +∞). Negative values are treated as 0.0. The width of a single spectrum period along the
-     * direction is 10.0/frequency px; when the value is 0, no spectrum stripes are generated.
+     * Spatial frequency of the spectrum stripes, i.e., the number of spectrum periods per 10 px
+     * along the direction. One spectrum period is the spatial length of one complete spectrum color
+     * cycle along the direction: the color changes continuously within a period and returns to the
+     * same color after one period. The period width in px is 10.0 / frequency. For example, a value of
+     * 1.0 means one period per 10 px (a 10 px period), and 0.5 means one period per 20 px. A larger
+     * value produces more periods and denser stripes. Value range: [0.0, +∞). Negative values are
+     * treated as 0.0. When the value is 0, no spectrum stripes are generated.
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi

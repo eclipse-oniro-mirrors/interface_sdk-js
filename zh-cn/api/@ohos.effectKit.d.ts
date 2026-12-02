@@ -581,9 +581,11 @@ declare namespace effectKit {
    */
   interface IridescenceParam {
     /**
-     * 频率，单位为周期/10px，用于控制光谱条纹的疏密。值越大，同一区域内的光谱周期数越多、条纹越密集。
-     * 取值范围为[0.0, +∞)，负值按0.0处理。沿direction方向，单个光谱周期的宽度为10.0/frequency px；
-     * 取值为0时，不生成光谱条纹。
+     * 光谱条纹的空间频率，即沿direction方向每10px内的光谱周期数。一个光谱周期指沿direction方向
+     * 完成一次完整光谱颜色变化的空间长度：周期内颜色连续变化，经过一个周期后回到相同颜色。
+     * 周期宽度为10.0/frequency px。例如，取值为1.0表示每10px一个周期（周期宽度为10px），
+     * 取值为0.5表示每20px一个周期。值越大，周期数越多、条纹越密集。取值范围为[0.0, +∞)，
+     * 负值按0.0处理。取值为0时，不生成光谱条纹。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
