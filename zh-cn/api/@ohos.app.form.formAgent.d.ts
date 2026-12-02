@@ -196,6 +196,6 @@ declare namespace formAgent {
    * @stagemodelonly
    * @since 26.1.0 dynamiconly
    */
-  function requestDeleteForms(formIds: Array<string>): Promise<void>;
+  function requestDeleteForms(formIds: Array<string>): Promise<number>;
 }
 export default formAgent;
