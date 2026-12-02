@@ -3726,7 +3726,7 @@ declare namespace image {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    needsPackXMP?: boolean
+    needsPackXMP?: boolean;
   }
 
   /**
