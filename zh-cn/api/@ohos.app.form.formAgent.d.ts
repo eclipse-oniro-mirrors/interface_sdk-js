@@ -182,24 +182,20 @@ declare namespace formAgent {
   function getVisibleFormRect(formId: string): Promise<formInfo.Rect>;
 
   /**
-   * 请求删除调用方已添加的卡片。系统接口，尽力而为（best-effort）。
-   * 卡片管理服务通过onUninstall通知各卡片使用方，由使用方自行删除卡片。
-   * 不存在的卡片ID（16501001）或不属于调用方的卡片（16501003）会被跳过，不中断批次中其余卡片的处理。
+   * 删除所属应用的已加桌的卡片
    *
-   * @permission ohos.permission.AGENT_REQUIRE_FORM
-   * @param { Array<string> } formIds - 待删除的卡片ID列表。
-   * @returns { Promise<number> } Promise对象，返回成功处理（已通知）的卡片数量。
-   * @throws { BusinessError } 202 - Not a system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
-   * @throws { BusinessError } 16500050 - IPC connection error.
-   * @throws { BusinessError } 16501000 - An internal functional error occurred.
-   * @throws { BusinessError } 16501001 - The form ID does not exist.
-   * @throws { BusinessError } 16501003 - The form cannot be operated by the current application.
+   * @param { Array<string> } formIds - 要把删除的卡片id列表。
+   * @returns { Promise<number> } Promise对象，返回成功处理的卡片数量。
+   * @throws { BusinessError } 202 - The application is not a system application.
+   * @throws { BusinessError } 16500050 - Possible cause IPC connection error. Such as the remote object does not exist.
+   * @throws { BusinessError } 16501000 - Possible cause internal functional error.
+   * @throws { BusinessError } 16501001 - Some Id of the forms to be operated does not exist.
+   * @throws { BusinessError } 16501003 - Some form not belong to the current application.
    * @syscap SystemCapability.Ability.Form
    * @systemapi
-   * @since 26
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
    */
-  function requestDeleteForms(formIds: Array<string>): Promise<number>;
+  function requestDeleteForms(formIds: Array<string>): Promise<void>;
 }
 export default formAgent;
