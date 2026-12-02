@@ -602,6 +602,33 @@ declare namespace defaultAppManager {
    */
   function getDefaultApplicationCandidates(type: ApplicationType, abilityFlags: int,
   userId?: int): Promise<Array<AbilityInfo>>;
+
+  /**
+   * Obtains the collection of system preset default applications.
+   * The result is the union of {@code default_app.json} and {@code backup_default_app.json}.
+   * When the same type exists in both files, the entry from {@code default_app.json} is used.
+   * When the same type appears multiple times in one file, the last entry is used.
+   * Types that cannot be resolved to a system
+   * {@link BundleInfo} are omitted. An empty map is returned when there is nothing to return.
+   *
+   * @permission ohos.permission.GET_DEFAULT_APPLICATION
+   * @returns { Promise<Map<string, BundleInfo>> } Promise used to return the collection of system
+   *     preset default applications.
+   *     The key is the type of the target application. It must be set to a value defined by
+   *     [ApplicationType]{@link defaultAppManager.ApplicationType}, a file type that complies with the media type
+   *     format, or a value defined by [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor}.
+   *     The value is {@link BundleInfo} of a application.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
+   *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
+   * @throws { BusinessError } 17700101 - Bundle manager service exception.
+   * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
+   * @systemapi
+   * @since 26.1.0 dynamic&static
+   */
+  function getPresetDefaultApplications(): Promise<Map<string, BundleInfo>>;
 }
 
 export default defaultAppManager;
