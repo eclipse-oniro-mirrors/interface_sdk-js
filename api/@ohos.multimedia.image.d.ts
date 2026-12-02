@@ -13671,7 +13671,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    static createInstance(): XMPMetadata
+    static createInstance(): XMPMetadata;
 
     /**
      * Register a new namespace according to the xml namespace and prefix.
