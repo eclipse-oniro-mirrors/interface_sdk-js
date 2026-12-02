@@ -202,7 +202,8 @@ declare namespace formAgent {
      * @throws { BusinessError } 202 - Not a system application.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
-     * @throws { BusinessError } 16500001 - Internal system error.
+     * @throws { BusinessError } 16500050 - IPC connection error.
+     * @throws { BusinessError } 16501000 - An internal functional error occurred.
      * @throws { BusinessError } 16501001 - The form ID does not exist.
      * @throws { BusinessError } 16501003 - The form cannot be operated by the current application.
      */
