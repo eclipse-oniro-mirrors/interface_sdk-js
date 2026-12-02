@@ -2477,6 +2477,30 @@ declare namespace applicationManager {
    * @since 26.1.0
    */
   function getEnabledNotificationBundles(accountId: number, queryPolicy?: common.QueryPolicy): Array<string>;
+
+  /**
+   * Removes a notification.
+   * This API can be called only by a super device administrator application, and only removes a notification
+   * that the management channel is allowed to delete.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+   * @param { string } hashcode - Hash code of the notification to remove, which is the **hashCode** value
+   *     obtained from the [onNotificationReceived]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility.onNotificationReceived}
+   *     callback.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201066 - The system Live View cannot be deleted.
+   * @throws { BusinessError } 9201067 - Only the user can delete this notification.
+   * @throws { BusinessError } 9201068 - The notification does not exist.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function removeNotification(hashcode: string): void;
 }
 
 export default applicationManager;

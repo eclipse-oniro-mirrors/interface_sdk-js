@@ -420,4 +420,18 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void;
+
+
+  /**
+   * 通知接收事件回调。当系统发出通知时触发此回调；实况窗通知每次内容更新时会再次触发此回调。
+   * 需要通过接口
+   * [adminManager.subscribeNotificationEvent]{@link @ohos.enterprise.adminManager:adminManager.subscribeNotificationEvent}
+   * 订阅此事件。
+   *
+   * @param { common.NotificationInfo } notificationInfo - 通知信息，包含通知的唯一标识符、归属应用包名、应用索引、应用名称与通知类型。
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onNotificationReceived(notificationInfo: common.NotificationInfo): void;
 }
