@@ -184,7 +184,7 @@ declare namespace formAgent {
   /**
    * 删除所属应用的已加桌的卡片
    *
-   * @param { Array<string> } formIds - 要把删除的卡片id列表。
+   * @param { Array<string> } formIds - 要删除的卡片id列表。
    * @returns { Promise<number> } Promise对象，返回成功处理的卡片数量。
    * @throws { BusinessError } 202 - The application is not a system application.
    * @throws { BusinessError } 16500050 - Possible cause IPC connection error. Such as the remote object does not exist.
