@@ -3337,6 +3337,7 @@ declare namespace inputMethodEngine {
      *         1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @throws { BusinessError } 12800013 - window manager service error.
+     * @throws { BusinessError } 12800017 - invalid panel type or panel flag. [since 26.1.0]
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
      * @since 23 static
@@ -3728,7 +3729,8 @@ declare namespace inputMethodEngine {
 
     /**
      * Obtain the offset area of the input method soft keyboard relative to the system panel in the current state(for
-     * example, collapsed or expanded) of the specified screen and in the current state(for example, floating or fixed)
+     * example, collapsed or expanded) of the specified screen and in the current state
+     * (for example, floating、fixed or deatched)
      * of the input method keyboard. Use Promise asynchronous callbacks.
      
      * @param { number } displayId - Display ID of the screen where the input method keyboard is located. It can be
@@ -3747,7 +3749,9 @@ declare namespace inputMethodEngine {
 
     /**
      * Obtain the offset area of the input method soft keyboard relative to the system panel in the current state(for
-     * example, collapsed or expanded) of the specified screen and in the current state(for example, floating or fixed)
+     * example, collapsed or expanded) of the specified screen and in the current state
+     * (for example, floating、fixed or deatched)
+     * of the input method keyboard. Use Promise asynchronous callbacks.
      * of the input method keyboard. Use Promise asynchronous callbacks.
      * @param { long } displayId - specify which display's system panel insets.
      * @returns { Promise<SystemPanelInsets | null> } the promise returned by the function.
