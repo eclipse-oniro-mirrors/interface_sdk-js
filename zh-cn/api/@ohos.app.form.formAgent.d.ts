@@ -180,5 +180,25 @@ declare namespace formAgent {
    * @since 26.0.1 dynamiconly
    */
   function getVisibleFormRect(formId: string): Promise<formInfo.Rect>;
+
+  /**
+   * 请求删除调用方已添加的卡片。系统接口，尽力而为（best-effort）。
+   * 卡片管理服务通过onUninstall通知各卡片使用方，由使用方自行删除卡片。
+   * 不存在的卡片ID（16501001）或不属于调用方的卡片（16501003）会被跳过，不中断批次中其余卡片的处理。
+   *
+   * @permission ohos.permission.AGENT_REQUIRE_FORM
+   * @param { Array<string> } formIds - 待删除的卡片ID列表。
+   * @returns { Promise<number> } Promise对象，返回成功处理（已通知）的卡片数量。
+   * @throws { BusinessError } 202 - Not a system application.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
+   * @throws { BusinessError } 16500001 - Internal system error.
+   * @throws { BusinessError } 16501001 - The form ID does not exist.
+   * @throws { BusinessError } 16501003 - The form cannot be operated by the current application.
+   * @syscap SystemCapability.Ability.Form
+   * @systemapi
+   * @since 26
+   */
+  function requestDeleteForms(formIds: Array<string>): Promise<number>;
 }
 export default formAgent;
