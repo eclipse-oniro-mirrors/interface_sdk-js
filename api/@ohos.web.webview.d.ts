@@ -10347,23 +10347,17 @@ declare namespace webview {
   }
 
   /**
-   * Navigation information passed to the {@link NavigationThrottle} callbacks. It contains navigation metadata
-   * (URL, page transition, frame information, redirect state, request method, HTTP headers, and error information)
-   * without page content. The valid fields depend on the callback phase. Other fields use the defaults below.
+   * Navigation information passed to the {@link NavigationThrottle} callbacks. It contains only navigation metadata
+   * (URL, page transition, frame information, redirect state, request method, HTTP headers, and error information).
+   * Each phase sets or updates specific fields. Other fields retain their previous values or use the defaults below
+   * if they have yet to be set.
    *
-   * - `willStartRequest`: `url`, `isMainFrame`, `hasUserGesture`, `pageTransition`, `requestMethod`, and
-   *   `isRendererInitiated` are valid. `isRedirect` is `false`, `statusCode` is `0`, `errorCode` is `NET_OK`, and
-   *   `mimeType`, `contentDisposition`, and `errorDescription` are empty strings.
-   * - `willRedirectRequest`: `url` is the redirect target, `isRedirect` is `true`, and `statusCode` is the 3xx redirect
-   *   status code. `isMainFrame`, `hasUserGesture`, `pageTransition`, `requestMethod`, and `isRendererInitiated`
-   *   are also valid. `errorCode` is `NET_OK`. The `mimeType`, `contentDisposition`, and `errorDescription` fields
-   *   are empty strings.
-   * - `willProcessResponse`: `url`, `isMainFrame`, `statusCode`, `mimeType`, and `contentDisposition` are valid.
-   *   `hasUserGesture`, `isRedirect`, and `isRendererInitiated` are `false`, `pageTransition` is `0`, `errorCode` is
-   *   `NET_OK`, and `requestMethod` and `errorDescription` are empty strings.
-   * - `willFailRequest`: `url`, `isMainFrame`, `errorCode`, and `errorDescription` are valid.
-   *   `hasUserGesture`, `isRedirect`, and `isRendererInitiated` are `false`, `pageTransition` and `statusCode` are `0`,
-   *   and `requestMethod`, `mimeType`, and `contentDisposition` are empty strings.
+   * | Callback phase | Fields set or updated | Defaults for other fields when unset |
+   * | --- | --- | --- |
+   * | `willStartRequest` | `url`, `isMainFrame`, `hasUserGesture`, `pageTransition`, `requestMethod`, `isRendererInitiated` | `isRedirect` is `false`. `statusCode` is `0`. `errorCode` is `NET_OK`. `mimeType`, `contentDisposition`, and `errorDescription` are empty strings. |
+   * | `willRedirectRequest` | `url` (redirect target), `isMainFrame`, `hasUserGesture`, `isRedirect` (`true`), `pageTransition`, `requestMethod`, `isRendererInitiated`, `statusCode` (3xx) | `errorCode` is `NET_OK`. `mimeType`, `contentDisposition`, and `errorDescription` are empty strings. |
+   * | `willProcessResponse` | `url`, `isMainFrame`, `statusCode`, `mimeType`, `contentDisposition` | `hasUserGesture`, `isRedirect`, and `isRendererInitiated` are `false`. `pageTransition` is `0`. `errorCode` is `NET_OK`. `requestMethod` and `errorDescription` are empty strings. |
+   * | `willFailRequest` | `url`, `isMainFrame`, `errorCode`, `errorDescription` | `hasUserGesture`, `isRedirect`, and `isRendererInitiated` are `false`. `pageTransition` and `statusCode` are `0`. `requestMethod`, `mimeType`, and `contentDisposition` are empty strings. |
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -10383,7 +10377,7 @@ declare namespace webview {
     /**
      * Page transition value obtained by bitwise ORing the core type and modifier flags defined in
      * [PageTransition]{@link webview.PageTransition}. Use `CORE_MASK` and `QUALIFIER_MASK` to extract the core
-     * type and modifier flags.
+     * type and modifier flags. The value first becomes valid in `willStartRequest` and carries forward to later phases.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10404,6 +10398,7 @@ declare namespace webview {
     /**
      * Whether navigation is triggered by a user gesture, such as a touch or click. It is `false` for
      * programmatic navigation, such as changing `location.href` in JavaScript.
+     * The value first becomes valid in `willStartRequest` and carries forward to later phases.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10412,8 +10407,8 @@ declare namespace webview {
     hasUserGesture: boolean;
 
     /**
-     * Whether navigation is in a server redirect chain. It is `true` only in `willRedirectRequest` and
-     * `false` in all other phases.
+     * Whether navigation is in a server redirect chain. The value first becomes valid in `willRedirectRequest`
+     * and carries forward to later phases.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10423,8 +10418,7 @@ declare namespace webview {
 
     /**
      * HTTP method of the navigation request, such as `GET` and `POST`.
-     * Valid for the first time in the willStartRequest phase; It may be updated in the willRedirectRequest phase(for
-     * example, redirection may change the method). The subsequent phases remain the same.
+     * The value first becomes valid in `willStartRequest` and carries forward to later phases.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10433,10 +10427,10 @@ declare namespace webview {
     requestMethod: string;
 
     /**
-     * Whether navigation is initiated by the rendering process. `true` indicates that it is initiated by the rendering
-     * process(such as clicking a link or redirecting a script).
-     * `false` indicates that the request is initiated by a browser process (for example, through an API).
-     * Valid for the first time in the willStartRequest phase; The subsequent phases remain the same.
+     * Whether navigation is initiated by the rendering process. `true` indicates the renderer process, for
+     * example after a link click or script redirect. `false` indicates the browser process, for example when
+     * the application calls a navigation API.
+     * The value first becomes valid in `willStartRequest` and carries forward to later phases.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10447,7 +10441,7 @@ declare namespace webview {
     /**
      * HTTP response status code, in the range [100, 599]. In `willRedirectRequest`, it is a 3xx redirect status
      * code (301, 302, 307, or 308). In `willProcessResponse`, it is the final response status code. In other
-     * phases, it is `0`.
+     * phases, it retains its previous value and defaults to `0` if it has yet to be set.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10457,7 +10451,7 @@ declare namespace webview {
 
     /**
      * MIME (Multipurpose Internet Mail Extensions) type of the response, such as `text/html` or
-     * `application/octet-stream`. Valid only in `willProcessResponse`. It can help identify download responses.
+     * `application/json`. Valid only in `willProcessResponse`. It can help identify download responses.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -10542,13 +10536,17 @@ declare namespace webview {
    * {@link WebviewController#setNavigationThrottle} to register it with the **Web** component. Use it to control
    * external navigation, detect redirects, intercept downloads, or show a custom error page.
    *
-   * The four callbacks correspond to phases of the Chromium navigation pipeline:
-   * - `willStartRequest` is called when navigation is about to start, for example after a link click or a change to
-   *   `location.href`.
-   * - `willRedirectRequest` is called for server redirects with status codes 301, 302, 307, or 308.
-   * - `willProcessResponse` is called when the server response headers are received.
-   * - `willFailRequest` is called when navigation fails, for example because of a network disconnect or
-   *   certificate error.
+   * The four callbacks correspond to phases of the Chromium navigation pipeline.
+   *
+   * | Callback | Trigger | Valid NavigationInfo fields |
+   * | --- | --- | --- |
+   * | `willStartRequest` | Navigation is about to start, for example after a link click or a change to `location.href`. | `url`, `isMainFrame`, `hasUserGesture`, `pageTransition`, `requestMethod`, `isRendererInitiated` |
+   * | `willRedirectRequest` | The server redirects navigation (301, 302, 307, or 308). | `url` (redirect target), `isMainFrame`, `hasUserGesture`, `isRedirect`, `pageTransition`, `requestMethod`, `isRendererInitiated`, `statusCode` |
+   * | `willProcessResponse` | The server response headers arrive. | `url`, `isMainFrame`, `statusCode`, `mimeType`, `contentDisposition` |
+   * | `willFailRequest` | Navigation fails, for example because of a network disconnect or certificate error. | `url`, `isMainFrame`, `errorCode`, `errorDescription` |
+   *
+   * `hasUserGesture`, `pageTransition`, `requestMethod`, and `isRendererInitiated` are set in `willStartRequest`
+   * and retain their values in `willRedirectRequest` and later phases.
    *
    * Each callback receives a {@link NavigationInfo} and a {@link DeferThrottleCallback}, and returns a
    * {@link NavigationThrottleAction}:

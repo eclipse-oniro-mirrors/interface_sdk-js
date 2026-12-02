@@ -9521,22 +9521,15 @@ declare namespace webview {
   }
 
   /**
-   * NavigationInfo定义{@link NavigationThrottle}回调收到的导航信息，仅包含导航元数据
-   * （URL、页面跳转值、帧信息、重定向状态、请求方法、HTTP头、错误信息），不包含页面内容。
-   * 各字段在不同回调阶段的有效性不同，未到有效阶段的字段取默认值。
+   * NavigationInfo定义{@link NavigationThrottle}回调收到的导航信息，仅包含导航元数据（URL、页面跳转值、帧信息、重定向状态、
+   * 请求方法、HTTP头、错误信息）。各阶段赋值或更新部分字段，其余字段沿用之前阶段的取值，此前未赋值时取表中的默认值。
    *
-   * - `willStartRequest`：`url`、`isMainFrame`、`hasUserGesture`、`pageTransition`、`requestMethod`和
-   *   `isRendererInitiated`有效。`isRedirect`为`false`，`statusCode`为`0`，`errorCode`为`NET_OK`，
-   *   `mimeType`、`contentDisposition`和`errorDescription`为空字符串。
-   * - `willRedirectRequest`：`url`为重定向目标，`isRedirect`为`true`，`statusCode`为3xx重定向状态码。
-   *   `isMainFrame`、`hasUserGesture`、`pageTransition`、`requestMethod`和`isRendererInitiated`也有效。
-   *   `errorCode`为`NET_OK`，`mimeType`、`contentDisposition`和`errorDescription`为空字符串。
-   * - `willProcessResponse`：`url`、`isMainFrame`、`statusCode`、`mimeType`和`contentDisposition`有效。
-   *   `hasUserGesture`、`isRedirect`和`isRendererInitiated`为`false`，`pageTransition`为`0`，
-   *   `errorCode`为`NET_OK`，`requestMethod`和`errorDescription`为空字符串。
-   * - `willFailRequest`：`url`、`isMainFrame`、`errorCode`和`errorDescription`有效。
-   *   `hasUserGesture`、`isRedirect`和`isRendererInitiated`为`false`，`pageTransition`和`statusCode`为`0`，
-   *   `requestMethod`、`mimeType`和`contentDisposition`为空字符串。
+   * | 回调阶段 | 本阶段赋值或更新的字段 | 其余字段尚未赋值时的默认值 |
+   * | --- | --- | --- |
+   * | `willStartRequest` | `url`、`isMainFrame`、`hasUserGesture`、`pageTransition`、`requestMethod`、`isRendererInitiated` | `isRedirect`为`false`，`statusCode`为`0`，`errorCode`为`NET_OK`，`mimeType`、`contentDisposition`和`errorDescription`为空字符串。 |
+   * | `willRedirectRequest` | `url`（重定向目标）、`isMainFrame`、`hasUserGesture`、`isRedirect`（`true`）、`pageTransition`、`requestMethod`、`isRendererInitiated`、`statusCode`（3xx值） | `errorCode`为`NET_OK`，`mimeType`、`contentDisposition`和`errorDescription`为空字符串。 |
+   * | `willProcessResponse` | `url`、`isMainFrame`、`statusCode`、`mimeType`、`contentDisposition` | `hasUserGesture`、`isRedirect`和`isRendererInitiated`为`false`，`pageTransition`为`0`，`errorCode`为`NET_OK`，`requestMethod`和`errorDescription`为空字符串。 |
+   * | `willFailRequest` | `url`、`isMainFrame`、`errorCode`、`errorDescription` | `hasUserGesture`、`isRedirect`和`isRendererInitiated`为`false`，`pageTransition`和`statusCode`为`0`，`requestMethod`、`mimeType`和`contentDisposition`为空字符串。 |
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -9562,7 +9555,8 @@ declare namespace webview {
     isMainFrame: boolean;
  
     /**
-     * 导航是否由用户手势（触摸、点击等真实手势）触发。通过JavaScript修改location.href等程序化跳转为false。
+     * 导航是否由用户手势（触摸、点击等真实手势）触发。通过JavaScript修改`location.href`等程序化跳转时为`false`。
+     * 在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9571,7 +9565,7 @@ declare namespace webview {
     hasUserGesture: boolean;
 
     /**
-     * 导航是否处于服务端重定向链中。仅在willRedirectRequest阶段为true，其余阶段为false。
+     * 导航是否处于服务端重定向链中。在`willRedirectRequest`阶段首次有效，后续阶段保持不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9581,7 +9575,7 @@ declare namespace webview {
 
     /**
      * 页面跳转值，由[PageTransition]{@link webview.PageTransition}中定义的核心类型与修饰标志按位或得到。
-     * 可使用掩码常量（`CORE_MASK`、`QUALIFIER_MASK`）进行拆解。
+     * 可使用掩码常量（`CORE_MASK`、`QUALIFIER_MASK`）进行拆解。在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9590,8 +9584,7 @@ declare namespace webview {
     pageTransition: number;
  
     /**
-     * 导航请求的 HTTP 方法，如`GET`、`POST`。
-     * 在 willStartRequest 阶段首次有效；在 willRedirectRequest 阶段可能更新（如重定向可能改变方法）；后续阶段保持不变。
+     * 导航请求的HTTP方法，如`GET`、`POST`。在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9611,8 +9604,8 @@ declare namespace webview {
     isRendererInitiated: boolean;
  
     /**
-     * 响应的HTTP状态码，取值范围[100, 599]。在willRedirectRequest阶段为3xx重定向状态码（301/302/307/308），
-     * 在willProcessResponse阶段为最终响应状态码，其余阶段为0。
+     * 响应的HTTP状态码，取值范围[100, 599]。在`willRedirectRequest`阶段为3xx重定向状态码（301/302/307/308），
+     * 在`willProcessResponse`阶段为最终响应状态码。其余阶段保持之前阶段的取值，此前未赋值时为`0`。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9621,8 +9614,8 @@ declare namespace webview {
     statusCode: number;
  
     /**
-     * 响应的MIME类型（多用途互联网邮件扩展类型），如text/html、application/octet-stream。
-     * 仅在willProcessResponse阶段有效，可用于下载类响应的判断。
+     * 响应的MIME类型（多用途互联网邮件扩展类型），如`text/html`、`application/json`。
+     * 仅在`willProcessResponse`阶段有效，可用于下载类响应的判断。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9699,11 +9692,17 @@ declare namespace webview {
    * {@link WebviewController#setNavigationThrottle}方法注册后，Web组件的导航会在四个阶段回调应用，
    * 由应用决定放行、取消或挂起导航，可用于外跳管控、重定向检测、下载拦截、自定义错误页等场景。
    *
-   * 四个阶段回调与Chromium导航管线的阶段对齐：
-   * - `willStartRequest`：导航请求即将开始，如点击链接、修改`location.href`。
-   * - `willRedirectRequest`：导航被服务端重定向，状态码为301、302、307或308。
-   * - `willProcessResponse`：导航收到服务端响应头。
-   * - `willFailRequest`：导航失败，如网络断开或证书错误。
+   * 四个阶段回调与Chromium导航管线的阶段对齐。
+   *
+   * | 回调 | 触发时机 | NavigationInfo有效字段 |
+   * | --- | --- | --- |
+   * | `willStartRequest` | 导航请求即将开始，如点击链接、修改`location.href`。 | `url`、`isMainFrame`、`hasUserGesture`、`pageTransition`、`requestMethod`、`isRendererInitiated` |
+   * | `willRedirectRequest` | 导航被服务端重定向（301/302/307/308）。 | `url`（重定向目标）、`isMainFrame`、`hasUserGesture`、`isRedirect`、`pageTransition`、`requestMethod`、`isRendererInitiated`、`statusCode` |
+   * | `willProcessResponse` | 导航收到服务端响应头。 | `url`、`isMainFrame`、`statusCode`、`mimeType`、`contentDisposition` |
+   * | `willFailRequest` | 导航失败，如网络断开或证书错误。 | `url`、`isMainFrame`、`errorCode`、`errorDescription` |
+   *
+   * `hasUserGesture`、`pageTransition`、`requestMethod`和`isRendererInitiated`在`willStartRequest`阶段赋值，
+   * `willRedirectRequest`及之后阶段保持不变。
    *
    * 每个回调接收一个{@link NavigationInfo}和一个{@link DeferThrottleCallback}，并返回一个
    * {@link NavigationThrottleAction}：
