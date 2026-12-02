@@ -1135,6 +1135,19 @@ interface FloatingTabBarStyle {
    * @since 26.1.0 dynamic
    */
   vibrancyMode?: VibrancyMode;
+
+  /**
+   * Indicates whether to adaptively switch the layout of the tab icon and text with the change of the breakpoint. If
+   * this parameter is set to true, the top-down layout and horizontal layout are switched based on the breakpoint
+   * change. If this parameter is set to false, the switchover is not performed. Default value: false.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  adaptiveTabItemLayout?: boolean;
 }
 
 /**
@@ -1518,6 +1531,53 @@ declare enum TabBarDisplayMode {
    * @since 26.1.0 dynamic
    */
   TOP_TABBAR = 2,
+}
+
+/**
+ * Indicates the enumeration of the tabbar display status. This enumeration is used for
+ * [onSidebarStatusChange]{@link TabsAttribute#onSidebarStatusChange} callback to notify developers when the sidebar
+ * switches between the hidden, collapsed, and expanded states. This parameter is valid only when the tab bar is
+ * displayed as a sidebar.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare enum TabsSidebarStatus {
+  /**
+   * Hidden state. The sidebar is completely folded and invisible.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  HIDDEN = 0,
+ 
+  /**
+   * Collapsed state. The sidebar is displayed with the minimum width.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  COLLAPSED = 1,
+ 
+  /**
+   * Expanded. The sidebar is displayed with a width greater than the minimum width.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  EXPANDED = 2
 }
 
 /**
@@ -2804,6 +2864,35 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * @since 26.1.0 dynamic
    */
   showBottomBarOnSidebarCollapse(value: Optional<boolean>): TabsAttribute;
+
+  /**
+   * Enables stepless dragging of the sidebar TabBar.
+   *
+   * @param { Optional<boolean> } value - Indicates whether to enable the sidebar stepless drag function. If this
+   *     parameter is set to true, stepless sidebar drag is enabled. If this parameter is set to false, the sidebar
+   *     stepless drag function is disabled. If this parameter is set to undefined, the default value false is used.
+   * @returns { TabsAttribute }- Properties of the tab.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  sidebarResizable(value: Optional<boolean>): TabsAttribute;
+ 
+  /**
+   * This callback is triggered when the display status of the sidebar tabbar changes. This callback is triggered only
+   * when the sidebar stepless drag function is enabled.
+   *
+   * @param { Optional<Callback<TabsSidebarStatus>> } callback - Sidebar status change callback.
+   * @returns { TabsAttribute }- Properties of the tab.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onSidebarStatusChange(callback: Optional<Callback<TabsSidebarStatus>>): TabsAttribute;
 }
 
 /**
