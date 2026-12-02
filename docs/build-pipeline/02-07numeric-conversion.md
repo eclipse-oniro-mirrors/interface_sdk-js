@@ -41,7 +41,7 @@ node interface/sdk-js/build-tools/intToNumber.js \
 | ---- | ---- |
 | 输入 | 02.6 后的 dynamic SDK 目录：`out/<产品>/sdk-interface/dynamic/sdk-js`，递归读取 `api/`、`arkts/` |
 | 输入 | 非 `.d.ts` / `.d.ets` 文件：每一轮都从原始输入直接复制到最终 `outputDir` |
-| 中间目录 | `out/<产品>/sdk-interface/dynamic/sdk-js/build-tools/` 下的 `APITransformOutPath`、`APIduplicateRemovalOutPath`、`jsDocTransformOutPath` |
+| 中间目录 | `--path` 接口输入目录（`out/<产品>/sdk-interface/dynamic/sdk-js/`）下生成的 `APITransformOutPath`、`APIduplicateRemovalOutPath`、`jsDocTransformOutPath` |
 | 输出 | `out/<产品>/sdk-interface/dynamic/sdk-js/build-tools/type-change/api`、`build-tools/type-change/arkts` |
 | 输出 | 声明文件按分片写入 `build-tools/type-change/api`、`build-tools/type-change/arkts`；非声明文件由每个进程重复复制（内容相同） |
 
@@ -53,7 +53,7 @@ flowchart TD
     B --> C[按 index 切片<br/>前 9 片各 100 个，第 10 片取剩余]
     C --> D[第1轮：声明文件<br/>TypeReference 中 int/long/double 改为 number<br/>struct 去掉首个成员<br/>写入 APITransformOutPath]
     D --> E[第2轮：声明文件<br/>读取 APITransformOutPath<br/>UnionType 按打印文本去重<br/>struct 去掉首个成员<br/>写入 APIduplicateRemovalOutPath]
-    E --> F[第3轮：声明文件<br/>读取 APIduplicateRemovalOutPath<br/>typeExpression 中 int/long/double 改为 number<br/>可空类型补问号<br/>带函数签名的 link 标签替换类型<br/>写入 jsDocTransformOutPath]
+    E --> F[第3轮：声明文件<br/>读取 APIduplicateRemovalOutPath<br/>typeExpression 中 int/long/double 改为 number<br/>可空类型补问号<br/>@useinstead 签名内 int/long/double 改为 number<br/>带函数签名的 link 标签替换类型<br/>写入 jsDocTransformOutPath]
     F --> G[第4轮：声明文件<br/>读取 jsDocTransformOutPath<br/>JSDoc union 内类型转换并按文本去重<br/>写入最终 outputDir]
     G --> H[本进程分片处理完成]
     C -. 每轮遇到非声明文件：从原始输入直接复制到最终 outputDir .-> I[旁路复制]
@@ -67,7 +67,8 @@ flowchart TD
 - 第 3、4 轮虽然遍历 AST 读取 JSDoc，但写盘内容来自 `jsDocContent` 文本，
   不是 printer 输出，因此能保留原始空格与换行。
 - 第 3 轮的 `typeExpression` 处理只在 JSDoc 文本含 `int/long/double` 时触发；
-  `{@link}` 也只处理带函数签名括号的写法。
+  `{@link}` 也只处理带函数签名括号的写法；`@useinstead` 同样只处理值中含
+  `int/long/double` 的场景。
 - 第 4 轮对所有 JSDoc `typeExpression` 的 union 成员做类型转换与按文本去重，
   最终写入 `build-tools/type-change`。
 
@@ -75,7 +76,7 @@ flowchart TD
 | ---- | -------- | -------- | ---- | -------- |
 | 1 | `sdk-js` | `APITransformOutPath` | `recursionAstCallback` → `processVisitEachChild1` | `TypeReference` 中 `int/long/double` 换成 `number`；去除 struct 自动生成的首个 constructor 成员 |
 | 2 | `APITransformOutPath` | `APIduplicateRemovalOutPath` | `recursionAstCallback2` → `processVisitEachChild2` | union 类型成员按文本去重；同样处理 struct 首成员 |
-| 3 | `APIduplicateRemovalOutPath` | `jsDocTransformOutPath` | `parseJSDocCallback` → `parseJSDocVisitEachChild1` | 仅当 JSDoc 文本含 `int/long/double` 时处理 `typeExpression`；可空类型补 `?`/`?(...)`；处理带 `()` 的 `{@link}` 签名；直接写回 `jsDocContent` 文本 |
+| 3 | `APIduplicateRemovalOutPath` | `jsDocTransformOutPath` | `parseJSDocCallback` → `parseJSDocVisitEachChild1` | 仅当 JSDoc 文本含 `int/long/double` 时处理 `typeExpression`；可空类型补 `?`/`?(...)`；`@useinstead` 签名内 `int/long/double` 改为 `number`；处理带 `()` 的 `{@link}` 签名；直接写回 `jsDocContent` 文本 |
 | 4 | `jsDocTransformOutPath` | `--output` | `parseJSDocCallback2` → `parseJSDocVisitEachChild2` | JSDoc union 内的 `int/long/double` 转为 `number` 并按文本去重；最终写回 `jsDocContent` |
 
 ## 5. 转换规则
@@ -102,7 +103,21 @@ flowchart TD
 - 两轮都通过 `tagDataList` 记录 `pos/end`，`changeContent` 从后往前替换，
   以保留原始空格、换行与缩进。
 
-### 5.4 `{@link}` 签名
+### 5.4 `@useinstead` 签名
+
+`@useinstead` 的值为函数签名，其中的 `int/long/double` 改为 `number`，例如：
+
+```text
+@useinstead getOsAccountLocalIdForUid(uid: int, callback: AsyncCallback<int>)
+→ @useinstead getOsAccountLocalIdForUid(uid: number, callback: AsyncCallback<number>)
+```
+
+- 值为 `@` 前缀（如 `@ohos.commonEventManager:xxx(...)`）时，TS 会把同一行拆成
+  两个 tag，因此从 `tag` 起始位置向后取文本、以 `@useinstead` 为首正则匹配值；
+- 匹配从 `@useinstead` 后到下一个 `@` 标签行 / `*/` / 行尾的整段文本，兼容多行；
+- 仅在值内含 `int/long/double` 时替换，空格、换行原样保留。
+
+### 5.5 `{@link}` 签名
 
 只处理带函数签名 `()` 的 `{@link ...}`，例如：
 
@@ -111,7 +126,13 @@ flowchart TD
 ```
 
 参数列表按 `,` 拆分，类型中的 union 会合并重复的 `number`；不带括号的普通
-`{@link Foo}` 不处理。
+`{@link Foo}` 不处理。括号判断用 `\([\s\S]*\)`，因此参数跨多行的签名也能匹配，
+例如 `rpc.RemoteObject#onRemoteMessageRequest( code: int, ...\n *     reply: ... )`
+中的 `code: int` 同样会被替换为 `code: number`。
+
+> 说明：`@unionmember`、`@property` 标签内的类型**不再由本工具转换**，由接口侧
+> 在各自声明中自行修改；本工具仅负责 `@useinstead`、`{@link}` 及常规
+> `typeExpression`（`@param` / `@returns` / `@type` 等）中的数值类型改写。
 
 ## 6. 关键细节
 

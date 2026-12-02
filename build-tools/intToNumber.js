@@ -72,10 +72,15 @@ function main() {
   program.parse(process.argv);
 }
 
+/**
+ * 按 index 参数对文件列表分片，用于并发处理
+ * @param {Array<string>} files 文件相对路径列表
+ * @returns {Array<string>} 分片后的文件列表
+ */
 function splitEntryArray(files) {
   // 需要并发执行
   if (index && index !== '') {
-    const splitNumber = Number.parseInt(index);
+    const splitNumber = Number.parseInt(index, 10);
     if (splitNumber < 9) {
       files = files.splice(splitNumber * SPLIT_LENGTH, SPLIT_LENGTH);
     } else {
@@ -113,9 +118,10 @@ function readFile(dir, utFiles) {
   }
 }
 
-
 /**
  * 遍历所有文件进行处理
+ * @param {string} inputurl 输入目录
+ * @param {string} outputPath 输出目录
  * @param {Array} utFiles 所有文件
  * @param {recursionAstCallback} callback 回调函数
  */
@@ -137,9 +143,9 @@ function tsTransform(inputurl, outputPath, utFiles, callback) {
       });
     } else {
       let content = fs.readFileSync(inputDir + url, 'utf-8');
-      const outputPath = replaceInputDirWithOutputDir(inputDir + url, inputDir, outputDir);
-      ensureDirectoryExists(outputPath);
-      fs.writeFileSync(outputPath, content);
+      const fileOutputPath = replaceInputDirWithOutputDir(inputDir + url, inputDir, outputDir);
+      ensureDirectoryExists(fileOutputPath);
+      fs.writeFileSync(fileOutputPath, content);
     }
   });
 }
@@ -160,15 +166,16 @@ function processFileName(filePath) {
  * 每个文件处理签回调函数第一个
  * @callback recursionAstCallback
  * @param {string} url 文件路径
+ * @param {string} outDirSuffix 输出目录相对输入目录的后缀
  * @returns {Function}
  */
-function recursionAstCallback(url, outputDir) {
+function recursionAstCallback(url, outDirSuffix) {
   return (context) => {
     return (sourceFile) => {
-      node = processVisitEachChild1(context, sourceFile);
+      const node = processVisitEachChild1(context, sourceFile);
       const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
       const result = printer.printNode(ts.EmitHint.Unspecified, node, sourceFile);
-      const outputPath = url.replace(inputDir, inputDir + outputDir);
+      const outputPath = url.replace(inputDir, inputDir + outDirSuffix);
       ensureDirectoryExists(outputPath);
       fs.writeFileSync(outputPath, result);
       return ts.factory.createSourceFile([], ts.SyntaxKind.EndOfFileToken, ts.NodeFlags.None);
@@ -180,15 +187,16 @@ function recursionAstCallback(url, outputDir) {
  * 每个文件处理签回调函数第一个
  * @callback recursionAstCallback
  * @param {string} url 文件路径
+ * @param {string} outDirSuffix 输出目录相对输入目录的后缀
  * @returns {Function}
  */
-function recursionAstCallback2(url, outputDir) {
+function recursionAstCallback2(url, outDirSuffix) {
   return (context) => {
     return (sourceFile) => {
-      node = processVisitEachChild2(context, sourceFile);
+      const node = processVisitEachChild2(context, sourceFile);
       const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
       const result = printer.printNode(ts.EmitHint.Unspecified, node, sourceFile);
-      const outputPath = url.replace(inputDir + apiTransformPath, inputDir + outputDir);
+      const outputPath = url.replace(inputDir + apiTransformPath, inputDir + outDirSuffix);
       ensureDirectoryExists(outputPath);
       fs.writeFileSync(outputPath, result);
       return ts.factory.createSourceFile([], ts.SyntaxKind.EndOfFileToken, ts.NodeFlags.None);
@@ -200,14 +208,15 @@ function recursionAstCallback2(url, outputDir) {
  * 每个文件处理签回调函数第一个
  * @callback parseJSDocCallback
  * @param {string} url 文件路径
+ * @param {string} outDirSuffix 输出目录相对输入目录的后缀
  * @returns {Function}
  */
-function parseJSDocCallback(url, outputDir) {
+function parseJSDocCallback(url, outDirSuffix) {
   return (context) => {
     return (sourceFile) => {
-      node = parseJSDocVisitEachChild1(context, sourceFile);
+      const node = parseJSDocVisitEachChild1(context, sourceFile);
       changeContent(tagDataList);
-      const outputPath = url.replace(inputDir + apiRemovalPath, inputDir + outputDir);
+      const outputPath = url.replace(inputDir + apiRemovalPath, inputDir + outDirSuffix);
       ensureDirectoryExists(outputPath);
       fs.writeFileSync(outputPath, jsDocContent);
       return ts.factory.createSourceFile([], ts.SyntaxKind.EndOfFileToken, ts.NodeFlags.None);
@@ -224,8 +233,7 @@ function parseJSDocCallback(url, outputDir) {
 function parseJSDocCallback2(url) {
   return (context) => {
     return (sourceFile) => {
-      const contents = fs.readFileSync(url, 'utf-8');
-      node = parseJSDocVisitEachChild2(context, sourceFile, contents);
+      const node = parseJSDocVisitEachChild2(context, sourceFile);
       changeContent(tagDataList);
       const outputPath = replaceInputDirWithOutputDir(url, inputDir + jsDocTransformPath, outputDir);
       ensureDirectoryExists(outputPath);
@@ -237,20 +245,32 @@ function parseJSDocCallback2(url) {
 
 /**
  * 遍历处理tsnode节点
- * @param {context} 解下过后的内容
- * @param {node} 解下过后的节点
- * @returns ts.node
+ * @param {ts.TransformationContext} context 遍历转换上下文
+ * @param {ts.Node} node 待处理的节点
+ * @returns {ts.Node} 处理后的节点
  */
 function parseJSDocVisitEachChild1(context, node) {
   return ts.visitEachChild(node, processAllNodes, context);
-  function processAllNodes(node) {
-    if (node.jsDoc) {
-      processAllNodesJSDoc(node.jsDoc);
+  function processAllNodes(currentNode) {
+    if (currentNode.jsDoc) {
+      processAllNodesJSDoc(currentNode.jsDoc);
     }
-    return ts.visitEachChild(node, processAllNodes, context);
+    return ts.visitEachChild(currentNode, processAllNodes, context);
   }
-  function jsDocNodeForeach(tags) {
+  function processAllNodesJSDoc(jsDocNode) {
+    jsDocNode.forEach(doc => {
+      if (/(long|double|int)/.test(doc.getText())) {
+        jsDocNodeForeach(doc.tags || [], doc);
+      }
+    });
+  }
+  function jsDocNodeForeach(tags, doc) {
     tags.forEach(tag => {
+      const tagName = tag.tagName ? tag.tagName.getText() : '';
+      if (tagName === 'useinstead') {
+        handleUseinsteadTag(tag);
+        return;
+      }
       if (!tag.typeExpression) {
         return;
       }
@@ -258,23 +278,12 @@ function parseJSDocVisitEachChild1(context, node) {
       const newTypeExpr = parseTypeExpr(typeExpr);
       applJSDocTransformations(typeExpr.type, newTypeExpr, tagDataList, true);
     });
-  }
-  function processAllNodesJSDoc(jsDocNode) {
-    jsDocNode.forEach(doc => {
-      if (!doc.tags) {
-        return;
-      }
-      if (/(long|double|int)/g.test(doc.getText())) {
-        jsDocNodeForeach(doc.tags);
-      }
-      const commentText = doc.getText();
-      const globalPosStart = doc.pos;
-      const regex = /\{@link\s+([\s\S]*?)\}/gi;
-      let match;
-      while ((match = regex.exec(commentText)) !== null) {
-        handleLinkMatch(match, globalPosStart);
-      }
-    });
+    const commentText = doc.getText();
+    const globalPosStart = doc.pos;
+    const regex = /\{@link\s+([\s\S]*?)\}/gi;
+    for (let match = regex.exec(commentText); match !== null; match = regex.exec(commentText)) {
+      handleLinkMatch(match, globalPosStart);
+    }
   }
 
   function parseTypeExpr(typeExpr) {
@@ -293,11 +302,11 @@ function parseJSDocVisitEachChild1(context, node) {
       return parseTypeExpression(typeExprType.type);
     }
   }
-  function parseTypeExpression(node) {
-    if (ts.isTypeReferenceNode(node) && ts.isIdentifier(node.typeName) && typeArray.includes(node.typeName.getText())) {
-      node = ts.factory.createKeywordTypeNode(ts.SyntaxKind.NumberKeyword);
+  function parseTypeExpression(currentNode) {
+    if (ts.isTypeReferenceNode(currentNode) && ts.isIdentifier(currentNode.typeName) && typeArray.includes(currentNode.typeName.getText())) {
+      currentNode = ts.factory.createKeywordTypeNode(ts.SyntaxKind.NumberKeyword);
     }
-    return ts.visitEachChild(node, parseTypeExpression, context);
+    return ts.visitEachChild(currentNode, parseTypeExpression, context);
   }
 }
 
@@ -311,7 +320,7 @@ function handleLinkMatch(match, globalPosStart) {
   const fullMatch = match[0];
   const linkContent = match[1];
   let convertedText = fullMatch;
-  if (!/\(.*\)/.test(linkContent)) {
+  if (!/\([\s\S]*\)/.test(linkContent)) {
     return;
   }
   const processedContent = processSignatureContent(linkContent);
@@ -323,6 +332,34 @@ function handleLinkMatch(match, globalPosStart) {
       convertedText: convertedText
     });
   }
+}
+
+/**
+ * 处理 @useinstead 标签签名，正则替换 int/long/double
+ * 注意：值为 @ 前缀（如 @ohos.xxx:yyy）时，TS 会将其拆为两个 tag，
+ * useinstead 节点的 getFullText() 只含 "@useinstead "，真正的值落在后一个 tag，
+ * 因此从 tag 起始位置取到整条 JSDoc 注释末尾（tag.parent.getFullText()），
+ * 以 @useinstead 为首正则匹配完整值，无需依赖全局 jsDocContent。
+ * @param {ts.JSDocTag} tag 标签节点
+ */
+function handleUseinsteadTag(tag) {
+  const doc = tag.parent;
+  const docStart = doc.getFullStart();
+  const tagStart = tag.getFullStart();
+  const text = doc.getFullText().substring(tagStart - docStart);
+  const regex = /@useinstead\s+((?:(?!\n\s*\*\s*@)[\s\S])*?)(?=\n\s*\*\s*@|\n\s*\*\/|$)/;
+  const match = regex.exec(text);
+  if (!match) {
+    return;
+  }
+  const value = match[1];
+  if (!/\b(int|long|double)\b/.test(value)) {
+    return;
+  }
+  const converted = value.replace(/\b(int|long|double)\b/g, 'number');
+  const start = tagStart + match.index + match[0].indexOf(value);
+  const end = start + value.length;
+  tagDataList.push({ pos: start, end: end, convertedText: converted });
 }
 
 /**
@@ -369,14 +406,14 @@ function processSingleParameter(param) {
   return paramNamePart + ':' + newTypeItems.join(' | ');
 }
 
-
 /**
- * 
- * @param {typeExpr} 原始typeExpr 
- * @param {newTypeExpr} 新typeExpr 
- * @param {content} 文本内容 
+ * 将转换后的类型打印为文本并记录到待替换列表
+ * @param {ts.TypeNode} typeExpr 原始类型节点
+ * @param {ts.TypeNode} newTypeExpr 转换后的类型节点
+ * @param {Array} dataList 待替换数据列表
+ * @param {boolean} isChange 是否在转换阶段（round3）
  */
-function applJSDocTransformations(typeExpr, newTypeExpr, tagDataList, isChange) {
+function applJSDocTransformations(typeExpr, newTypeExpr, dataList, isChange) {
   if (!typeExpr && !newTypeExpr) {
     return;
   }
@@ -394,14 +431,14 @@ function applJSDocTransformations(typeExpr, newTypeExpr, tagDataList, isChange) 
         end: typeExpr.end,
         convertedText: '?' + `(${finalContent})`
       };
-      tagDataList.push(data);
+      dataList.push(data);
     } else {
       const data = {
         pos: typeExpr.pos,
         end: typeExpr.end,
         convertedText: '?' + finalContent
       };
-      tagDataList.push(data);
+      dataList.push(data);
     }
   } else if (finalContent.includes('number')) {
     const data = {
@@ -409,19 +446,17 @@ function applJSDocTransformations(typeExpr, newTypeExpr, tagDataList, isChange) 
       end: typeExpr.end,
       convertedText: finalContent
     };
-    tagDataList.push(data);
+    dataList.push(data);
   }
 }
 
 /**
- * 
- * @param {typeExpr} 原始typeExpr 
- * @param {newTypeExpr} 新typeExpr 
- * @param {content} 文本内容 
+ * 按位置从后向前应用待替换数据，写回 jsDocContent
+ * @param {Array} dataList 待替换数据列表
  */
-function changeContent(tagDataList) {
-  tagDataList.sort((a, b) => b.pos - a.pos);
-  for (const data of tagDataList) {
+function changeContent(dataList) {
+  dataList.sort((a, b) => b.pos - a.pos);
+  for (const data of dataList) {
     const before = jsDocContent.substring(0, data.pos);
     const after = jsDocContent.substring(data.end);
     // 保证转换后注释空格和源码文件空格一致
@@ -435,17 +470,17 @@ function changeContent(tagDataList) {
 
 /**
  * 遍历处理tsnode节点
- * @param {context} 解下过后的内容
- * @param {node} 解下过后的节点
- * @returns ts.node
+ * @param {ts.TransformationContext} context 遍历转换上下文
+ * @param {ts.Node} node 待处理的节点
+ * @returns {ts.Node} 处理后的节点
  */
 function parseJSDocVisitEachChild2(context, node) {
   return ts.visitEachChild(node, processAllNodes, context);
-  function processAllNodes(node) {
-    if (node.jsDoc) {
-      removeChangeData(node.jsDoc);
+  function processAllNodes(currentNode) {
+    if (currentNode.jsDoc) {
+      removeChangeData(currentNode.jsDoc);
     }
-    return ts.visitEachChild(node, processAllNodes, context);
+    return ts.visitEachChild(currentNode, processAllNodes, context);
   }
   function jsDocNodeForeach(tags) {
     tags.forEach(tag => {
@@ -455,8 +490,8 @@ function parseJSDocVisitEachChild2(context, node) {
       writeDataToFile(tag);
     });
   }
-  function removeChangeData(node) {
-    node.forEach(doc => {
+  function removeChangeData(jsDocNodes) {
+    jsDocNodes.forEach(doc => {
       if (!doc.tags) {
         return;
       }
@@ -473,24 +508,25 @@ function parseJSDocVisitEachChild2(context, node) {
       applJSDocTransformations(typeExpr.type, newTypeExpr, tagDataList, false);
     }
   }
-  function parseTypeExpression(node) {
-    if (ts.isUnionTypeNode(node)) {
-      const types = node.types;
+  function parseTypeExpression(currentNode) {
+    if (ts.isUnionTypeNode(currentNode)) {
+      const types = currentNode.types;
       const newTypes1 = [];
       let newTypes2 = [];
       types.forEach(type => {
         newTypes1.push(collectNewTypes(type));
       });
       newTypes2 = duplicateRemoval(newTypes1);
-      node = ts.factory.updateUnionTypeNode(node, newTypes2);
+      currentNode = ts.factory.updateUnionTypeNode(currentNode, newTypes2);
     }
-    return ts.visitEachChild(node, parseTypeExpression, context);
+    return ts.visitEachChild(currentNode, parseTypeExpression, context);
   }
 }
 
-
 /**
- * @param {type} 需要去重的节点 
+ * 将 int/long/double 类型引用节点转换为 number，其余原样返回
+ * @param {ts.TypeNode} type 需要去重的节点
+ * @returns {ts.TypeNode} 转换后的类型节点
  */
 function collectNewTypes(type) {
   if (ts.isTypeReferenceNode(type) && ts.isIdentifier(type.typeName) && typeArray.includes(type.typeName.getText())) {
@@ -500,11 +536,10 @@ function collectNewTypes(type) {
   }
 }
 
-
 /**
- * 
- * @param {type} 解析过后的节点 
- * @returns 
+ * 按类型文本对节点数组去重
+ * @param {Array<ts.TypeNode>} newTypesArr 解析过后的节点数组
+ * @returns {Array<ts.TypeNode>} 去重后的节点数组
  */
 function duplicateRemoval(newTypesArr) {
   let newTypesNodeArr = [];
@@ -521,30 +556,32 @@ function duplicateRemoval(newTypesArr) {
 
 /**
  * 遍历处理tsnode节点
- * @param {context} 解下过后的内容
- * @param {node} 解下过后的节点
- * @returns ts.node
+ * @param {ts.TransformationContext} context 遍历转换上下文
+ * @param {ts.Node} node 待处理的节点
+ * @returns {ts.Node} 处理后的节点
  */
 function processVisitEachChild1(context, node) {
   return ts.visitEachChild(node, processAllNodes, context);
-  function processAllNodes(node) {
-    if (ts.isTypeReferenceNode(node) && ts.isIdentifier(node.typeName) && typeArray.includes(node.typeName.getText())) {
-      node = ts.factory.createKeywordTypeNode(ts.SyntaxKind.NumberKeyword);
+  function processAllNodes(currentNode) {
+    if (ts.isTypeReferenceNode(currentNode) && ts.isIdentifier(currentNode.typeName) && typeArray.includes(currentNode.typeName.getText())) {
+      currentNode = ts.factory.createKeywordTypeNode(ts.SyntaxKind.NumberKeyword);
     }
-    if (ts.isStructDeclaration(node)) {
-      node = processStructDeclaration(node);
+    if (ts.isStructDeclaration(currentNode)) {
+      currentNode = processStructDeclaration(currentNode);
     }
-    return ts.visitEachChild(node, processAllNodes, context);
+    return ts.visitEachChild(currentNode, processAllNodes, context);
   };
 }
 
 /**
- * 处理struct子节点 
+ * 处理 struct 声明节点，去除首个成员
+ * @param {ts.StructDeclaration} node struct 声明节点
+ * @returns {ts.StructDeclaration} 处理后的节点
  */
 function processStructDeclaration(node) {
   const newMembers = [];
-  node.members.forEach((member, index) => {
-    if (index >= 1) {
+  node.members.forEach((member, memberIndex) => {
+    if (memberIndex >= 1) {
       newMembers.push(member);
     }
   });
@@ -559,28 +596,27 @@ function processStructDeclaration(node) {
   return node;
 }
 
-
 /**
  * 遍历处理tsnode节点去重
- * @param {context} 解下过后的内容
- * @param {node} 解下过后的节点
- * @returns ts.node
+ * @param {ts.TransformationContext} context 遍历转换上下文
+ * @param {ts.Node} node 待处理的节点
+ * @returns {ts.Node} 处理后的节点
  */
 function processVisitEachChild2(context, node) {
   const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
   return ts.visitEachChild(node, processAllNodes, context);
-  function processAllNodes(node) {
-    if (ts.isUnionTypeNode(node)) {
-      node = apiDuplicateRemoval(node);
+  function processAllNodes(currentNode) {
+    if (ts.isUnionTypeNode(currentNode)) {
+      currentNode = apiDuplicateRemoval(currentNode);
     }
-    if (ts.isStructDeclaration(node)) {
-      node = processStructDeclaration(node);
+    if (ts.isStructDeclaration(currentNode)) {
+      currentNode = processStructDeclaration(currentNode);
     }
-    return ts.visitEachChild(node, processAllNodes, context);
+    return ts.visitEachChild(currentNode, processAllNodes, context);
   };
 
-  function apiDuplicateRemoval(node) {
-    const types = node.types;
+  function apiDuplicateRemoval(currentNode) {
+    const types = currentNode.types;
     const newTypes = [];
     const newTypesText = new Set([]);
     types.forEach(type => {
@@ -590,20 +626,20 @@ function processVisitEachChild2(context, node) {
         newTypesText.add(text);
       }
     });
-    node = ts.factory.updateUnionTypeNode(node, newTypes);
-    return node;
+    currentNode = ts.factory.updateUnionTypeNode(currentNode, newTypes);
+    return currentNode;
   }
 }
 
 /**
  * 将输入路径替换为输出路径
  * @param {string} inputFilePath 输入文件的绝对路径
- * @param {string} inputDir 输入目录的绝对路径
- * @param {string} outputDir 输出目录的绝对路径
+ * @param {string} srcDir 输入目录的绝对路径
+ * @param {string} destDir 输出目录的绝对路径
  * @returns {string} 输出文件的绝对路径
  */
-function replaceInputDirWithOutputDir(inputFilePath, inputDir, outputDir) {
-  return inputFilePath.replace(inputDir, outputDir);
+function replaceInputDirWithOutputDir(inputFilePath, srcDir, destDir) {
+  return inputFilePath.replace(srcDir, destDir);
 }
 
 /**
