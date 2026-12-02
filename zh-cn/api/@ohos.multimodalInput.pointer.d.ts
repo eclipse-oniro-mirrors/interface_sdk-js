@@ -1849,9 +1849,6 @@ declare namespace pointer {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
    * @throws { BusinessError } 3800001 - Input service exception. Possible causes: 1. Memory allocation failure.
    *     2. Thread busy. 3. Service terminated abnormally. 4. Other unexpected errors. Try again later.
    * @syscap SystemCapability.MultimodalInput.Input.Pointer
@@ -1869,9 +1866,6 @@ declare namespace pointer {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
    * @throws { BusinessError } 3800001 - Input service exception. Possible causes: 1. Memory allocation failure.
    *     2. Thread busy. 3. Service terminated abnormally. 4. Other unexpected errors. Try again later.
    * @throws { BusinessError } 26500002 - The global high-priority cursor was not set by the caller and
