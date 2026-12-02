@@ -3658,7 +3658,6 @@ declare namespace image {
      * AuxiliaryPicture uses the "quality" for encoding.
      *
      * @syscap SystemCapability.Multimedia.Image.ImagePacker
-     * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */

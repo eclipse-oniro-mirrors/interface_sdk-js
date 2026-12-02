@@ -3597,7 +3597,6 @@ declare namespace image {
      * 指定了独立的编码质量，则对应的辅助图像使用主图编码质量进行编码。
      *
      * @syscap SystemCapability.Multimedia.Image.ImagePacker
-     * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
