@@ -3590,6 +3590,20 @@ declare namespace image {
     quality: int;
 
     /**
+     * 为指定的辅助图片类型设置独立编码质量值的Map，key为
+     * 辅助图片类型，取值为对应辅助图片的编码质量参数。
+     * 质量取值范围为[0, 100]。0表示质量最低，100表示质量最高，
+     * 仅对JPEG和HEIF图像有效。对于任何辅助图片类型，如果不是
+     * 指定了独立的编码质量，则对应的辅助图像使用主图编码质量进行编码。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImagePacker
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    auxiliaryPictureQualityMap?: Map<AuxiliaryPictureType, int>;
+
+    /**
      * 接收编码数据的缓冲区大小，单位：字节（Byte）。如果不设置大小，默认为25MB。如果编码图片超过25MB，需要指定大小。bufferSize需大于编码后图片大小。使用
      * [packToFile]{@link image.ImagePacker.packToFile(source: ImageSource, fd: int, options: PackingOption, callback: AsyncCallback<void>)}
      * 不受此参数限制。
@@ -3703,6 +3717,16 @@ declare namespace image {
      * @since 26.0.1 dynamic&static
      */
     c2paDataSize?: int;
+
+    /**
+     * 是否封装XMP元数据。
+     * 默认值：false。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImagePacker
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    needsPackXMP?: boolean
   }
 
   /**
@@ -8082,6 +8106,30 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @since 26.0.1 dynamic&static
      */
     setMainPixelmap(pixelmap: PixelMap): void;
+
+    /**
+     * 获取主图的XMP元数据对象。
+     *
+     * @returns { Promise<XMPMetadata | undefined> } Promise对象，返回{@link XMPMetadata}对象，
+     *     若XMP元数据不存在，则返回undefined。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getXMPMetadata(): Promise<XMPMetadata | undefined>;
+
+    /**
+     * 设置主图的XMP元数据对象。
+     * 若要将XMP元数据持久化到输出文件中，请在编码时将[PackingOption.needsPackXMP]{@link image.PackingOption.needsPackXMP}
+     * 设置为true。
+     *
+     * @param { XMPMetadata } xmpMetadata - 表示要设置的XMP元数据对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setXMPMetadata(xmpMetadata: XMPMetadata): Promise<void>;
   }
 
   /**
@@ -8375,6 +8423,30 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     acquirePixelmap(): PixelMap | null;
 
     /**
+     * 获取辅助图的XMP元数据对象。
+     *
+     * @returns { Promise<XMPMetadata | undefined> } Promise对象，返回{@link XMPMetadata}对象，
+     *     若XMP元数据不存在，则返回undefined。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getXMPMetadata(): Promise<XMPMetadata | undefined>;
+
+    /**
+     * 设置辅助图的XMP元数据对象。
+     * 若要将XMP元数据持久化到输出文件中，请在编码时将[PackingOption.needsPackXMP]{@link image.PackingOption.needsPackXMP}
+     * 设置为true。
+     *
+     * @param { XMPMetadata } xmpMetadata - 表示要设置的XMP元数据对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setXMPMetadata(xmpMetadata: XMPMetadata): Promise<void>;
+
+    /**
      * 释放辅助图对象，无返回值。
      * 
      * 由于图片占用内存较大，所以当AuxiliaryPicture对象使用完成后，应主动调用该方法，及时释放内存。
@@ -8495,6 +8567,20 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @since 26.0.1 dynamic&static
      */
     MEL_MAP = 12,
+
+    /**
+     * 视差图（Disparity Map）。
+     * 
+     * 用于存储每个像素在双目/多视图图像间的水平位置偏移量（视差），其值与像素到摄像头的距离成反比，
+     * 视差越大表示物体越近，视差越小表示越远，结合相机基线与焦距可转换为深度图。
+     * 
+     * 可用于立体匹配、深度估计、3D重建、背景分离和场景理解等任务。
+     * 
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DISPARITY_MAP = 13
   }
 
   /**
@@ -14038,6 +14124,16 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
    * @since 26.0.0 dynamic&static
    */
   class XMPMetadata {
+    /**
+     * 创建一个空的[XMPMetadata]{@link image.XMPMetadata}实例。
+     *
+     * @returns { XMPMetadata } 返回XMPMetadata的实例。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    static createInstance(): XMPMetadata;
+
     /**
      * Register a new namespace according to the xml namespace and prefix.
      *
