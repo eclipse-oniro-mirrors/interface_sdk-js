@@ -3730,9 +3730,8 @@ declare namespace inputMethodEngine {
     /**
      * Obtain the offset area of the input method soft keyboard relative to the system panel in the current state(for
      * example, collapsed or expanded) of the specified screen and in the current state
-     * (for example, floating、fixed or deatched)
+     * (for example, floating、fixed or detached)
      * of the input method keyboard. Use Promise asynchronous callbacks.
-     
      * @param { number } displayId - Display ID of the screen where the input method keyboard is located. It can be
      *         obtained by calling [getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}.
      * @returns { Promise<SystemPanelInsets> } Promise used to return the offset area between the input method keyboard
@@ -3750,8 +3749,7 @@ declare namespace inputMethodEngine {
     /**
      * Obtain the offset area of the input method soft keyboard relative to the system panel in the current state(for
      * example, collapsed or expanded) of the specified screen and in the current state
-     * (for example, floating、fixed or deatched)
-     * of the input method keyboard. Use Promise asynchronous callbacks.
+     * (for example, floating、fixed or detached)
      * of the input method keyboard. Use Promise asynchronous callbacks.
      * @param { long } displayId - specify which display's system panel insets.
      * @returns { Promise<SystemPanelInsets | null> } the promise returned by the function.
