@@ -531,6 +531,18 @@ declare namespace http {
      * @since 26.0.1 static
      */
     body?: string | Object | ArrayBuffer;
+
+    /**
+     * 是否校验SSL服务端主机名。
+     * 设置为true需要校验SSL服务端主机名，设置为false时将完全忽略主机名校验。
+     * 默认值：true。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    sslServerHostnameVerification?: boolean;
   }
 
   /**
