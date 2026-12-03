@@ -655,7 +655,7 @@ declare namespace deviceSettings {
     USER = 44,
 
     /**
-     * WLAN-WLAN。
+     * WLAN-Wi-Fi开关。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -763,7 +763,7 @@ declare namespace deviceSettings {
     WALLET_PAY = 56,
 
     /**
-     * 畅联通信。
+     * 畅连通信。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
