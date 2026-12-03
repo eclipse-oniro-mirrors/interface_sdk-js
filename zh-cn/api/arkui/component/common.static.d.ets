@@ -7291,7 +7291,15 @@ export declare enum SheetType {
      * @stagemodelonly
      * @since 23 static
      */
-    CONTENT_COVER = 4
+    CONTENT_COVER = 4,
+    /**
+     * 居中的大尺寸弹窗。此时弹窗的默认尺寸为窗口宽高的85%。如果当前窗口宽度小于600vp，则切换为底部样式，即和BOTTOM保持一致。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    CENTER_LARGE = 5
 }
 /**
  * 半模态的显示层级模式。

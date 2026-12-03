@@ -6940,7 +6940,16 @@ export declare enum SheetType {
      * @stagemodelonly
      * @since 23 static
      */
-    CONTENT_COVER = 4
+    CONTENT_COVER = 4,
+    /**
+     * Defines large-size centered sheet type. The default size is 85% of the window width and height. If the current
+     * window width is less than 600vp, it switches to the bottom style, that is, consistent with BOTTOM.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    CENTER_LARGE = 5
 }
 /**
  * Define the display mode of the sheet.

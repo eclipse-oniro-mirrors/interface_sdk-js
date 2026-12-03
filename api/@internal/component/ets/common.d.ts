@@ -13706,6 +13706,18 @@ declare enum SheetType {
    * @since 20 dynamic
    */
   CONTENT_COVER = 4,
+
+  /**
+   * Large-size centered dialog box. The default size of the dialog box is 85% of the window width and height. If the
+   * current window width is less than 600vp, it switches to the bottom style, that is, consistent with BOTTOM.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  CENTER_LARGE = 5
 }
 
 /**
