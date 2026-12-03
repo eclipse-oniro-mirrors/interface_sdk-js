@@ -1377,8 +1377,6 @@ declare namespace restrictions {
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
    * @throws { BusinessError } 9200010 - A conflict policy has been configured.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
-   * @throws { BusinessError } 9200013 - The enterprise management policy has been successfully set,
-   *         but the function has not taken effect in real time.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
