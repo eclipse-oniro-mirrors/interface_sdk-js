@@ -1259,6 +1259,25 @@ declare namespace adminManager {
   function unsubscribeNotificationEvent(): void;
 
   /**
+   * Deactivate the current device management application and uninstall itself. Before uninstallation, all device
+   * management policies delivered by the app will be deleted. The twin app will be uninstalled along with the main app.
+   *
+   * @permission ohos.permission.ENTERPRISE_DEACTIVATE_DEVICE_ADMIN
+   * @returns { Promise<void> }Promise object. No result is returned.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200005 - Failed to deactivate the administrator application of the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200027 - Failed to uninstall the device management application.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function uninstallSelf(): Promise<void>;
+
+  /**
    * The information of a device administrator.
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
