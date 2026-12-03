@@ -4191,8 +4191,8 @@ declare namespace window {
    *
    * @permission ohos.permission.CUSTOM_SCREEN_CAPTURE
    * @param { Array<int> } windowId - 需要获取截图的主窗口ID列表。可通过
-   *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties}方法获取窗口ID属性。也可通过
-   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}获取全部应用的主窗口ID属性。当以下任一情况时，返回错误码401：
+   *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties}方法获取窗口ID。也可通过
+   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}获取全部应用的主窗口ID。当以下任一情况时，返回错误码401：
    *     windowId为null或undefined；windowId小于等于0；windowId存在重复值；windowId的数量超过512个；windowId大于0但不存在对应窗口。
    * @param { WindowSnapshotConfiguration } config - 获取窗口截图时的配置信息。
    * @returns { Promise<Array<image.PixelMap | undefined>> } Promise对象。截图的PixelMap列表，按传入的窗口ID数组的顺序排列。当窗口ID合法但无法找到对应的主窗口时
