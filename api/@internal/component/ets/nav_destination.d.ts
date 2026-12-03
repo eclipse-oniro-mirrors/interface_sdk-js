@@ -1148,9 +1148,9 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    * > This API must be used together with the [recoverable]{@link NavigationAttribute#recoverable} API of
    * > **Navigation**.
    *
-   * @param { boolean } recoverable - Whether the **NavDestination** component is recoverable. By default, it is not
+   * @param { boolean } recoverable - Whether the **NavDestination** component is recoverable. By default, it is
    *     recoverable.
-   *     <br>Default value: **false**.
+   *     <br>Default value: **true**.
    *     <br>**true**: The **NavDestination** component is recoverable.
    *     <br>**false**: The **NavDestination** component is not recoverable.
    * @returns { NavDestinationAttribute }

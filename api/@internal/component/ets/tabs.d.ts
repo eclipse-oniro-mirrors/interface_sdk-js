@@ -1882,8 +1882,8 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * [responsiveSpringMotion]{@link @ohos.curves:curves.responsiveSpringMotion}, and
    * [interpolatingSpring]{@link @ohos.curves:curves.interpolatingSpring}.
    *
-   * @param { number } value - Animation duration for page switching of **Tabs**.<br/>Default value:<br/>Since API
-   *     version 10, when this attribute is not set or is set to null, the default value is 0, that is, no animation is
+   * @param { number } value - Animation duration for page switching of **Tabs**.<br/>Default value:<br/>API version
+   *     10 and earlier, when this attribute is not set or is set to null, the default value is 0, that is, no animation is
    *     applied to page switching of **Tabs**. When it is set to a value less than 0 or undefined, the default value is
    *     300.<br/>Since API version 11, when this attribute is not set or is set to an abnormal value, and tab bar is
    *     set to the BottomTabBarStyle style, the default value is 0. When tab bar is set to another style, the default
