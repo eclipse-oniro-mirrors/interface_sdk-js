@@ -19,6 +19,7 @@
  */
 import type Want from './@ohos.app.ability.Want';
 import adminManager from './@ohos.enterprise.adminManager';
+import common from './@ohos.enterprise.common';
 
 /**
  * The **telephonyManager** module provides the telephony management capability.
@@ -524,10 +525,10 @@ declare namespace telephonyManager {
    *    203. To resolve the conflict, enable the SMS capability first.
    * 2. If an outgoing SMS blocklist has been set via this API, using this API again to add an outgoing SMS trustlist
    *    returns error code 9200010. To resolve the conflict, remove the previously set blocklist via the
-   *    [removeOutgoingSmsPolicyNumbers]{@link telephonyManager.removeOutgoingSmsPolicyNumbers} API.
+   *    [removeSendSmsPolicyNumbers]{@link telephonyManager.removeSendSmsPolicyNumbers} API.
    * 3. If an outgoing SMS trustlist has been set via this API, using this API again to add an outgoing SMS blocklist
    *    returns error code 9200010. To resolve the conflict, remove the previously set trustlist via the
-   *    [removeOutgoingSmsPolicyNumbers]{@link telephonyManager.removeOutgoingSmsPolicyNumbers} API.
+   *    [removeSendSmsPolicyNumbers]{@link telephonyManager.removeSendSmsPolicyNumbers} API.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
@@ -547,7 +548,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
+  function addSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Removes the trustlist or blocklist for outgoing SMS messages. If the list is not set, the removal fails. For
@@ -576,7 +577,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
+  function removeSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Obtains the trustlist or blocklist for outgoing SMS messages.
@@ -584,6 +585,8 @@ declare namespace telephonyManager {
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
+   * @param { common.QueryPolicy } [queryPolicy] - Query policy. If this parameter is not specified, the default value
+   *     {@link common.QueryPolicy.SELF} is used.
    * @returns { Array<string> } An array of numbers in the outgoing SMS blocklist or trustlist.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
@@ -594,7 +597,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getOutgoingSmsPolicyNumbers(policy: adminManager.Policy): Array<string>;
+  function getSendSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.QueryPolicy): Array<string>;
 
   /**
    * Adds the trustlist or blocklist for incoming SMS messages. If no list is set, all numbers can receive SMS messages.
@@ -608,10 +611,10 @@ declare namespace telephonyManager {
    *    203. To resolve the conflict, enable the SMS capability first.
    * 2. If an incoming SMS blocklist has been set via this API, using this API again to add an incoming SMS trustlist
    *    returns error code 9200010. To resolve the conflict, remove the previously set blocklist via the
-   *    [removeIncomingSmsPolicyNumbers]{@link telephonyManager.removeIncomingSmsPolicyNumbers} API.
+   *    [removeReceiveSmsPolicyNumbers]{@link telephonyManager.removeReceiveSmsPolicyNumbers} API.
    * 3. If an incoming SMS trustlist has been set via this API, using this API again to add an incoming SMS blocklist
    *    returns error code 9200010. To resolve the conflict, remove the previously set trustlist via the
-   *    [removeIncomingSmsPolicyNumbers]{@link telephonyManager.removeIncomingSmsPolicyNumbers} API.
+   *    [removeReceiveSmsPolicyNumbers]{@link telephonyManager.removeReceiveSmsPolicyNumbers} API.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
@@ -631,7 +634,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
+  function addReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Removes the trustlist or blocklist for incoming SMS messages. If the list is not set, the removal fails. For
@@ -660,7 +663,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
+  function removeReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array<string>): void;
 
   /**
    * Obtains the trustlist or blocklist for incoming SMS messages.
@@ -668,6 +671,8 @@ declare namespace telephonyManager {
    * @permission ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
+   * @param { common.QueryPolicy } [queryPolicy] - Query policy. If this parameter is not specified, the default value
+   *     {@link common.QueryPolicy.SELF} is used.
    * @returns { Array<string> } An array of numbers in the incoming SMS blocklist or trustlist.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
@@ -678,7 +683,7 @@ declare namespace telephonyManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getIncomingSmsPolicyNumbers(policy: adminManager.Policy): Array<string>;
+  function getReceiveSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.QueryPolicy): Array<string>;
 
   /**
    * Config for querying SMS messages and call logs.
