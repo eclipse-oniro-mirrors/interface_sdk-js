@@ -14641,7 +14641,17 @@ declare namespace window {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    DESKTOP_MODE = 0
+    DESKTOP_MODE = 0,
+
+    /**
+     * 帐篷模式。当折叠屏设备折叠成倒V（"Λ"）形态放置，且窗口铺满屏幕并处于前台显示时，
+     * 窗口处于帐篷模式。
+     *
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    TENT_MODE = 1
   }
 
   /**
