@@ -21,7 +21,7 @@
 import type { AsyncCallback } from './@ohos.base';
 
 /**
- * This module provides the capability of obtaining and resetting the Open Anonymous Device Identifier (OAID).
+ * This module provides the capability of obtaining the Open Anonymous Device Identifier (OAID).
  * 
  * > **NOTE**
  * 
