@@ -3871,6 +3871,38 @@ declare namespace image {
   }
 
   /**
+   * Purgeable memory modes requested when decoding a PixelMap.
+   *
+   * @syscap SystemCapability.Multimedia.Image.ImageSource
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum PurgeableMode {
+    /**
+     * Do not request purgeable memory.
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    NONE = 0,
+
+    /**
+     * Request association with purgeable memory. PixelMap content reclaimed by the system can be restored by
+     * decoding again.
+     * Association failure does not affect successful decoding; a PixelMap not associated with purgeable memory is returned.
+     * After successful association, the purgeable memory starts with a pin count of 1. After the first use, call
+     * {@link image.PixelMap.unpinPurgeableMemory} once to release this count.
+     * For association conditions and fallback behavior, see {@link image.DecodingOptions.purgeableMode}.
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    REBUILD = 1
+  }
+
+  /**
    * Describes the image decoding options.
    *
    * @syscap SystemCapability.Multimedia.Image.ImageSource
@@ -4015,6 +4047,36 @@ declare namespace image {
      * @since 23 static
      */
     desiredDynamicRange?: DecodingDynamicRange;
+
+    /**
+     * Requests purgeable memory for the decoded PixelMap.
+     * The default value is {@link image.PurgeableMode.NONE}.
+     * `PurgeableMode.REBUILD` attempts association under the following conditions:
+     * 1. Association is attempted only when decoding creates a new PixelMap without requesting an existing PixelMap
+     * as its output. PixelMaps decoded from an ImageSource created for incremental decoding are not associated,
+     * even after all input data has been supplied.
+     *
+     * 2. The decoded PixelMap must use shared memory or a DMA buffer. This option does not change how the decoder
+     * selects the pixel memory type.
+     *
+     * 3. The size of the encoded input (the data before decoding, such as PNG or JPEG data) does not exceed 50% of
+     * the memory actually allocated for the PixelMap.
+     *
+     * If the association conditions are not met, purgeable support is disabled, backup creation fails, or memory
+     * association fails, the PixelMap cannot be associated with purgeable memory; decoding still succeeds and
+     * returns a PixelMap not associated with purgeable memory.
+     * Use {@link image.PixelMap.isPurgeable} to check the actual result.
+     *
+     * Allowed values refer to {@link image.PurgeableMode}.
+     *
+     * After successful association, the purgeable memory starts with a pin count of 1. After the first use, call
+     * {@link image.PixelMap.unpinPurgeableMemory} once to release this count. The system retains the encoded input
+     * and decoding options, but not later edits to the PixelMap content.
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    purgeableMode?: PurgeableMode;
 
     /**
      * Image quality.
@@ -5593,6 +5655,116 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
    * @since 23 static
    */
   interface PixelMap {
+    /**
+     * Queries whether this PixelMap is associated with purgeable memory.
+     * Returns true while the PixelMap is associated with purgeable memory or being rebuilt, regardless of the pin
+     * count or whether the PixelMap content has been reclaimed; returns false when it is not associated.
+     * This query does not acquire a pin, rebuild content, or report whether reclamation has occurred.
+     * The result only describes the association at the time of the query and does not replace a Pin call.
+     * @returns { boolean } True if associated; false if the PixelMap is not associated with purgeable memory,
+     * or if the feature is disabled.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isPurgeable(): boolean;
+
+    /**
+     * Pins the PixelMap's purgeable memory so that the PixelMap content cannot be reclaimed by the system until the
+     * pin count drops to zero.
+     * If the PixelMap content has already been reclaimed, it is rebuilt synchronously first; on success the PixelMap
+     * content can be accessed normally. For decoding-time association conditions,
+     * see {@link image.DecodingOptions.purgeableMode}.
+     *
+     * Each successful call increases the pin count by one; after use, call
+     * {@link image.PixelMap.unpinPurgeableMemory} once to release the pin reference added by this call.
+     * Pin/Unpin do not provide an exclusive PixelMap access lock and do not replace {@link image.PixelMap.release()}.
+     *
+     * This synchronous operation can block the UI thread during rebuilding.
+     *
+     * Calling this API throws error code 7600201 if the PixelMap is not associated with purgeable memory, if
+     * purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild callback on
+     * the same thread.
+     *
+     * If content protection or rebuilding fails, error code 7600307 is thrown; do not access the unprotected PixelMap
+     * content in that case.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap is not associated with purgeable memory.
+     *     <br>2. Purgeable support is disabled.
+     *     <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    pinPurgeableMemory(): void;
+
+    /**
+     * Unpins the PixelMap's purgeable memory by decreasing the pin count by one.
+     * When the pin count reaches zero, the system can reclaim the PixelMap memory under memory pressure; this does not
+     * mean that the memory will be reclaimed immediately.
+     *
+     * Call this API after the caller stops reading or writing the PixelMap content. The first Unpin after decoding can
+     * release the initial reference without a preceding explicit Pin.
+     * This operation does not release the PixelMap object; do not read or write unprotected PixelMap content once the
+     * count has dropped to zero.
+     *
+     * This operation is synchronous.
+     *
+     * If the pin count is already zero, error code 7600308 is thrown and the count is not decremented.
+     * Calling this API throws error code 7600201 if the PixelMap is not associated with purgeable memory, if
+     * purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild callback on
+     * the same thread.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap is not associated with purgeable memory.
+     *     <br>2. Purgeable support is disabled.
+     *     <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+     * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    unpinPurgeableMemory(): void;
+
+    /**
+     * Disables the PixelMap's purgeable association, converts the PixelMap memory to non-purgeable memory, and
+     * releases the resources used for rebuilding.
+     * PixelMap content is restored as needed. After successful disabling, {@link image.PixelMap.isPurgeable} returns
+     * false, this PixelMap cannot be re-associated with purgeable memory, and Pin or Unpin throws error code 7600201.
+     *
+     * The caller does not need to Pin first or reduce the pin count to zero, and no Unpin is needed after success.
+     * This operation does not release the PixelMap object or its memory; the PixelMap must still be released
+     * through {@link image.PixelMap.release()} when no longer needed.
+     * Calling this API on a PixelMap not associated with purgeable memory succeeds without further action.
+     *
+     * This synchronous operation can block the UI thread during restoration.
+     *
+     * Calling this API on the PixelMap being rebuilt from its rebuild callback on the same thread throws error code
+     * 7600201.
+     * If the system Pin operation or PixelMap content restoration fails, error code 7600307 is thrown; the purgeable
+     * association and rebuilding resources are retained, allowing the caller to retry.
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation. The API is called on the PixelMap being rebuilt
+     *     from its rebuild callback on the same thread.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    disablePurgeable(): void;
+
     /**
      * Whether the image pixels are editable. **true** if editable, **false** otherwise. The value **false** provides
      * better image rendering and transmission performance.<br>
