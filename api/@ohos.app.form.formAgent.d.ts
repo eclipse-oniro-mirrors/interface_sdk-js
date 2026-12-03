@@ -191,7 +191,7 @@ declare namespace formAgent {
    * Delete the card that has been added to the application.
    *
    * @param { Array<string> } formIds - ID list of cards to be deleted.
-   * @returns { Promise<number> }Promise object, which returns the number of cards that are successfully deleted.
+   * @returns { Promise<number> } Promise object, which returns the number of cards that are successfully deleted.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - Possible cause IPC connection error. Such as the remote object does not exist.
    * @throws { BusinessError } 16501000 - Possible cause internal functional error.
