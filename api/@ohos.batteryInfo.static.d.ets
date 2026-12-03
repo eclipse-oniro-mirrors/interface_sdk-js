@@ -137,8 +137,6 @@ declare namespace batteryInfo {
    * Whether the battery is supported or present. The value **true** means that the battery is supported or present;
    * **false** means the opposite.
    *
-   * Default value: **false**.
-   *
    * @returns { boolean } Returns true if the battery is supported or present; returns false if the battery is not
    *     supported or absent.
    * @syscap SystemCapability.PowerManager.BatteryManager.Core
