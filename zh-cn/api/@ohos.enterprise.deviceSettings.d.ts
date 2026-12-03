@@ -1462,7 +1462,34 @@ declare namespace deviceSettings {
      * @stagemodelonly
      * @since 26.1.0
      */
-    MOBILE_DATA = 6
+    MOBILE_DATA = 6,
+
+    /**
+     * 鸿蒙分享
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    HARMONY_SHARE = 7,
+
+    /**
+     * 无线投屏
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WIRELESS_CAST = 8,
+
+    /**
+     * 键鼠共享
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    KEYBOARD_MOUSE_SHARING = 9
   }
 
 

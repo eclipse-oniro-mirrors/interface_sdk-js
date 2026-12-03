@@ -1468,7 +1468,34 @@ declare namespace deviceSettings {
      * @stagemodelonly
      * @since 26.1.0
      */
-    MOBILE_DATA = 6
+    MOBILE_DATA = 6,
+
+    /**
+     * Harmony Share.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    HARMONY_SHARE = 7,
+
+    /**
+     * Wireless Cast.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    WIRELESS_CAST = 8,
+
+    /**
+     * Keyboard and mouse sharing.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    KEYBOARD_MOUSE_SHARING = 9
   }
 
 
