@@ -113,6 +113,7 @@ declare namespace socket {
    * @throws { BusinessError } 2300002 - System internal error.
    * @throws { BusinessError } 2303601 - Invalid socket FD.
    * @throws { BusinessError } 2303602 - Socket is not connected.
+   * @throws { BusinessError } 2303603 - SSL server hostname verification failed. [since 26.1.0]
    * @syscap SystemCapability.Communication.NetStack
    * @crossplatform [since 24]
    * @since 12 dynamic
@@ -3575,7 +3576,17 @@ declare namespace socket {
      */
     timeout?: int;
 
-
+    /**
+     * 是否校验SSL服务端主机名。
+     * 设置为true需要校验SSL服务端主机名，设置为false时将完全忽略主机名校验。
+     * 默认值：false。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    sslServerHostnameVerification?: boolean;
   }
 
   /**
