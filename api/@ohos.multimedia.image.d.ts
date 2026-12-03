@@ -3650,12 +3650,13 @@ declare namespace image {
     quality: int;
 
     /**
-     * Map for setting independent quality values for specified AuxiliaryPicture types, with the key being the
-     * AuxiliaryPictureType and the value being the encoding quality parameter of the corresponding AuxiliaryPicture.
-     * The quality value range is [0, 100]. The value **0** means the lowest quality, and **100** means the highest
-     * quality. If the value is outside this range, an error will be thrown. This parameter takes effect only for JPEG
-     * and HEIF images. For any AuxiliaryPictureType that does not have specified independent quality, the corresponding
-     * AuxiliaryPicture uses the "quality" for encoding.
+     * Set independent encoding quality parameters for the specified auxiliary graph type. The parameters are
+     * transferred in the data structure of Map<Key, Value>. The key of the map indicates the auxiliary graph type, and
+     * the value indicates the encoding quality of the corresponding auxiliary graph. The value range of the quality
+     * parameter is [0, 100]. * * 0 * * indicates the lowest quality and * * 100 * * indicates the highest quality. This
+     * parameter is valid only for JPEG and HEIF images. For any auxiliary image type, if no independent encoding
+     * quality is specified, the corresponding auxiliary image encoding quality is
+     * [PackingOption.quality]{@link @ohos.multimedia.image:image.PackingOption.quality}.
      *
      * @syscap SystemCapability.Multimedia.Image.ImagePacker
      * @stagemodelonly

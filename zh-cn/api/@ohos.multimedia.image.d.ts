@@ -3590,11 +3590,9 @@ declare namespace image {
     quality: int;
 
     /**
-     * 为指定的辅助图片类型设置独立编码质量值的Map，key为
-     * 辅助图片类型，取值为对应辅助图片的编码质量参数。
-     * 质量取值范围为[0, 100]。0表示质量最低，100表示质量最高，
-     * 仅对JPEG和HEIF图像有效。对于任何辅助图片类型，如果不是
-     * 指定了独立的编码质量，则对应的辅助图像使用主图编码质量进行编码。
+     * 为指定的辅助图类型设置独立的编码质量参数，以Map<Key, Value>的数据结构传入。Map的Key为辅助图类型，Value为对应辅助图的编码质量。
+     * 质量参数取值范围为[0, 100]。0表示质量最低，100表示质量最高。仅对JPEG和HEIF格式图片有效。
+     * 对于任何辅助图类型，如果没有指定独立的编码质量，则对应的辅助图编码时使用的质量为[PackingOption.quality]{@link @ohos.multimedia.image:image.PackingOption.quality}。
      *
      * @syscap SystemCapability.Multimedia.Image.ImagePacker
      * @stagemodelonly
