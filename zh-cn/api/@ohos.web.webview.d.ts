@@ -6237,7 +6237,7 @@ declare namespace webview {
      * > - 持久缓存容量：默认大小为30MB（约30页），可以通过接口[setBlanklessLoadingCacheCapacity]{@link webview.WebviewController#setBlanklessLoadingCacheCapacity}设置缓存容量，具体见该接口说明。
      * > 超过容量时根据LRU（Least Recently Used，淘汰不常用缓存的策略）机制更新缓存。自动清理超过7天的持久缓存数据，缓存清除后第三次加载页面开始有优化效果。
      * >
-     * > - 如果发现快照相似度（即[BlanklessInfo]{@link webview.WebviewController#BlanklessInfo}极低，请确认key值是否传递正确。
+     * > - 如果发现快照相似度（即[BlanklessInfo]{@link webview.WebviewController#BlanklessInfo}中的similarity）极低，请确认key值是否传递正确。
      * >
      * > - 调用本接口后，将启用页面加载快照检测及生成过渡帧计算，会产生一定的资源开销。
      * >
@@ -6458,7 +6458,6 @@ declare namespace webview {
      * > - 当命令无法分发或无结果返回时，Promise可能返回空字符串。
      * >
      * > - 返回值非空时为JSON字符串，应用可通过`JSON.parse`解析后使用。
-     * > 26.0.0
      *
      * @param { string } command - JSON格式的命令参数。不同命令的参数格式不同，查询类命令请参见
      *     [AIPageCommand](docroot://reference/apis-arkweb/arkts-apis-webview-AIPageCommand.md)，交互类命令请参见
