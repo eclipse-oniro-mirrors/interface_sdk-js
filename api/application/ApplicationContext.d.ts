@@ -745,7 +745,6 @@ declare class ApplicationContext extends Context {
    *     using animation if true or not using animation if false.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
-   * @crossplatform
    * @since 26.1.0 dynamic&static
    */
   setFont(font: string, enableAnimation: boolean): void;
