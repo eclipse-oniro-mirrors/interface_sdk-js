@@ -4323,15 +4323,18 @@ declare namespace window {
    * the result.
    *
    * @permission ohos.permission.CUSTOM_SCREEN_CAPTURE
-   * @param { Array<int> } windowId - Array of main window IDs. These IDs can be obtained using
-   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}. If the array is null or undefined, contains
-   *     any negative number, includes duplicates, or has more than 512 entries, error code 401 is returned. If the
-   *     array contains any positive ID that does not match an existing window, undefined is returned.
+   * @param { Array<int> } windowId - Array of main window IDs. These IDs can be obtained using the
+   *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties} method. Alternatively, you can
+   *     use [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo} to obtain the main window IDs of all
+   *     applications. In any of the following cases, error code 401 is returned: the array is null or undefined; any
+   *     element is less than or equal to 0; the array contains duplicates; the array has more than 512 entries; or any
+   *     element is greater than 0 but no matching window exists.
    * @param { WindowSnapshotConfiguration } config - Configuration for obtaining the window screenshot.
    * @returns { Promise<Array<image.PixelMap | undefined>> } Promise used to return an array of PixelMap objects of the
    *     screenshots, representing the screenshots, in the order of the provided window ID array. If a window ID is
-   *     valid but the corresponding main window cannot be found, undefined is returned.
+   *     valid but the corresponding main window cannot be found, error code 401 is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
+   * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
    *     capabilities.
    * @throws { BusinessError } 1300003 - This window manager service works abnormally.
