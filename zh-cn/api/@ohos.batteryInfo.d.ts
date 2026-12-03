@@ -85,7 +85,7 @@ declare namespace batteryInfo {
   const batterySOC: number;
 
   /**
-   * 表示当前设备电池的充电状态。
+   * 表示当前设备电池的充电状态。返回枚举值以外的值表示获取当前设备电池的充电状态失败。
    *
    * @syscap SystemCapability.PowerManager.BatteryManager.Core
    * @atomicservice [since 12]
@@ -94,7 +94,7 @@ declare namespace batteryInfo {
   const chargingStatus: BatteryChargeState;
 
   /**
-   * 表示当前设备电池的健康状态。
+   * 表示当前设备电池的健康状态。返回枚举值以外的值表示获取当前设备电池的健康状态失败。
    *
    * @syscap SystemCapability.PowerManager.BatteryManager.Core
    * @since 6 dynamic
@@ -102,7 +102,7 @@ declare namespace batteryInfo {
   const healthStatus: BatteryHealthState;
 
   /**
-   * 表示当前设备连接的充电器类型。
+   * 表示当前设备连接的充电器类型。返回枚举值以外的值表示获取当前设备连接的充电器类型失败。
    *
    * @syscap SystemCapability.PowerManager.BatteryManager.Core
    * @since 6 dynamic
