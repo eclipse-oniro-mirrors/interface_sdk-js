@@ -595,9 +595,22 @@ declare namespace http {
     body?: string | Object | ArrayBuffer;
 
     /**
-     * Whether to convert POST method to GET when following 301/302/303 redirect responses.
+     * Whether to convert POST requests to GET requests when automatically following 301, 302, or 303 redirects. This
+     * parameter is valid only for POST requests.
      * Default value: false.
-     * 
+     *
+     * - true: Convert the request to a GET request and discard the request body. When the interceptor is used, the
+     * Content-Type and Content-Length request headers are also removed.
+     * - false: The request method is not converted and the request body is retained.
+     * - When a 307, 308, or other 3xx response is received, the original request method and request body are retained,
+     * regardless of the impact of this parameter.
+     * - This parameter determines whether a request is a POST request based on the method field. When customMethod is
+     * used to customize a POST request, set method to POST.
+     * - This parameter is valid only when automatic redirection is enabled.
+     * - When maxRedirects is set to 0 (disable automatic redirection) or the number of redirection times reaches the
+     * upper limit, the request method is not converted and error code 2300047 is returned when any 3xx response is
+     * received.
+     *
      * @syscap SystemCapability.Communication.NetStack
      * @stagemodelonly
      * @crossplatform

@@ -533,6 +533,24 @@ declare namespace http {
     body?: string | Object | ArrayBuffer;
 
     /**
+     * 自动跟随301、302或303重定向时，是否将POST请求转换为GET请求。该参数仅对POST请求生效。
+     * 默认值：false。
+     *
+     * - true：转换为GET请求并丢弃请求体。使用拦截器时，还会移除Content-Type和Content-Length请求头。
+     * - false：不转换请求方法，并保留请求体。
+     * - 收到307、308或其他3xx响应时，将保留原请求方法和请求体，不受该参数影响。
+     * - 该参数依据method字段判断请求是否为POST请求。使用customMethod字段自定义POST请求时，需同时将method字段设置为POST。
+     * - 该参数仅在自动跟随重定向时生效。
+     * - 当maxRedirects设置为0（关闭自动重定向），或重定向次数达到上限时，在接收到所有3xx响应时，不会转换请求方法，并返回错误码2300047。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    followRedirectPostToGet?: boolean;
+
+    /**
      * 是否校验SSL服务端主机名。
      * 设置为true需要校验SSL服务端主机名，设置为false时将完全忽略主机名校验。
      * 默认值：true。
