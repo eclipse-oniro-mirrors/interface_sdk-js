@@ -8169,6 +8169,33 @@ declare namespace audio {
   }
 
   /**
+   * File type for audio effect.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum AudioEffectFileType {
+    /**
+     * Customization HRTF file type.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_HRTF_FILE = 0,
+    /**
+     * Customization XML file type.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_XML_FILE = 1
+  }
+
+  /**
    * Implements audio spatialization management.
    * @typedef AudioSpatializationManager
    * This interface implements spatial audio management.
@@ -8910,6 +8937,31 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     downloadPersonalizedHRTF(hrtfDescriptor: AudioHRTFAnonymousDescriptor): Promise<void>;
+
+    /**
+     * Downloads the audio effect file to the system through the file descriptor.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } fd - File descriptor of the audio effect file.
+     * @param { long } length - Size of the entire audio effect file, in bytes. The maximum allowed file size is 10 MB.
+     * @param { AudioEffectFileType } fileType - Type of the audio effect file.
+     * @returns { Promise<void> } Promise used to return the result.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 6800101 - Parameter verification failed, The parameter value is invalid.
+     * @throws { BusinessError } 6800105 - Processing timeout. Task takes too long.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
+     * @syscap SystemCapability.Multimedia.Audio.Spatialization
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    downloadAudioEffectFile(fd: int, length: long, fileType: AudioEffectFileType): Promise<void>;
   }
 
   /**
