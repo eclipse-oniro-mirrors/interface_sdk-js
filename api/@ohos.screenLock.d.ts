@@ -298,7 +298,27 @@ declare namespace screenLock {
      * @since 12 dynamic
      * @since 23 static
      */
-    POLICY_RESTRICTION = 0x00000008
+    POLICY_RESTRICTION = 0x00000008,
+
+    /**
+     * Indicates the strong authentication reason requested by security enhancement.
+     *
+     * @syscap SystemCapability.MiscServices.ScreenLock
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    SECURITY_ENHANCEMENT = 0x00000010,
+
+    /**
+     * Indicates the strong authentication reason requested after a new credential is added.
+     *
+     * @syscap SystemCapability.MiscServices.ScreenLock
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    AFTER_CREDENTIAL_ADDED = 0x00000020,
   }
 
   /**
@@ -380,6 +400,36 @@ declare namespace screenLock {
      * @since 23 static
      */
     AUTHED_BY_FACE = 6,
+
+    /**
+     * Indicates the screen lock is pre authenticated and received the auth result by credential.
+     *
+     * @syscap SystemCapability.MiscServices.ScreenLock
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PRE_AUTHED_RESULT_BY_CREDENTIAL = 7,
+
+    /**
+     * Indicates the screen lock is pre authenticated and received the auth result by fingerprint.
+     *
+     * @syscap SystemCapability.MiscServices.ScreenLock
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PRE_AUTHED_RESULT_BY_FINGERPRINT = 8,
+
+    /**
+     * Indicates the screen lock is pre authenticated and received the auth result by face.
+     *
+     * @syscap SystemCapability.MiscServices.ScreenLock
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PRE_AUTHED_RESULT_BY_FACE = 9,
   }
 
   /**
@@ -420,6 +470,16 @@ declare namespace screenLock {
      * @since 26.0.0 dynamic&static
      */
     EXTENDED_AUTH_AND_SYSTEM = 2,
+
+    /**
+     * Indicates that the screen lock is unlocked using the extended or system authentication modes.
+     *
+     * @syscap SystemCapability.MiscServices.ScreenLock
+     * @systemapi Hide this for internal system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    EXTENDED_AUTH_OR_SYSTEM = 3,
   }
 
   /**
