@@ -651,10 +651,17 @@ declare namespace http {
     sslServerHostnameVerification?: boolean;
 
     /**
-     * Low speed limit threshold in bytes per second.
-     * If the transfer speed is lower than this value for longer than lowSpeedTime,
-     * the transfer will be aborted.
-     * The value should be an integer.
+     * Low speed limit threshold in bytes per second. The default is not set, and low speed detection is disabled.
+     * The option takes effect only when both lowSpeedLimit and lowSpeedTime are set to integers greater than 0.
+     * If the transfer speed stays below this value for longer than lowSpeedTime during an HTTP transfer,
+     * the request is aborted and error 2300028 (Operation timeout) is returned.
+     *
+     * The detection uses the average speed of the entire transfer (upload and download combined), and the
+     * directions are not checked independently; the low-speed timer resets after the average speed recovers
+     * above the threshold.
+     * This timeout is independent of readTimeout; whichever condition is met first triggers the timeout.
+     *
+     * The value range is [1, 2147483647].
      *
      * @type { ?int }
      * @syscap SystemCapability.Communication.NetStack
@@ -665,10 +672,14 @@ declare namespace http {
     lowSpeedLimit?: int;
 
     /**
-     * Low speed duration threshold in milliseconds.
-     * If the transfer speed is lower than lowSpeedLimit for longer than this value,
-     * the transfer will be aborted.
-     * The value should be an integer.
+     * Low speed duration threshold in milliseconds. The default is not set, and low speed detection is disabled.
+     * The option takes effect only when both lowSpeedLimit and lowSpeedTime are set to integers greater than 0.
+     * The value is rounded up to seconds. For example, 1 to 1000 ms is treated as 1 second, and 1001 to 2000 ms
+     * is treated as 2 seconds. If the transfer speed stays below lowSpeedLimit for longer than this value,
+     * the request is aborted,and error 2300028 (Operation timeout) is returned.
+     * This timeout is independent of readTimeout; whichever condition is met first triggers the timeout.
+     *
+     * The value range is [1, 2147483647].
      *
      * @type { ?int }
      * @syscap SystemCapability.Communication.NetStack
