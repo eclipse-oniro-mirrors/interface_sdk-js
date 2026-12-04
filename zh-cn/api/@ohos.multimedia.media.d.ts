@@ -10397,6 +10397,19 @@ declare namespace media {
     sqrFactor?: int;
 
     /**
+     * 视频录制场景，是否启用ROI编码，仅在输入buffer携带随帧ROI信息时才生效。
+     * <br>1.true/不赋值：启用ROI编码，编码器会使用buffer内的ROI信息做码率优化；
+     * <br>2.false：关闭ROI编码，即使输入Buffer携带ROI信息，编码器也忽略该ROI数据，按普通策略编码。
+     * <br>默认值：true
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVRecorder
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    enableRoi?: boolean;
+
+    /**
      * 视频录制是否启用B帧编码。true表示启用B帧编码（仅在视频编码格式为H.265且设备硬件支持的情况下生效），false表示不启用B帧编码。<br>该参数为视频录制场景下的可选项，默认值为false。
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
