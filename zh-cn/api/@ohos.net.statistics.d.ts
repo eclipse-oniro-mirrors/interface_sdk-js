@@ -145,7 +145,7 @@ declare namespace statistics {
    * > - 在API版本26.1.0之前，请在蜂窝网络处于连接状态时调用本接口，否则将抛出错误码2103012。
    * > - 从API版本26.1.0开始，蜂窝网络未连接时也可调用本接口，查询已消耗的下行蜂窝网络流量数据。
    *
-   * @returns { Promise<long> } Promise对象，返回从最近一次开机开始到现在，蜂窝上所消耗的下行流量总和（单位：字节）。
+   * @returns { Promise<long> } Promise对象，返回蜂窝网络从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
@@ -185,7 +185,7 @@ declare namespace statistics {
    * > - 在API版本26.1.0之前，请在蜂窝网络处于连接状态时调用本接口，否则将抛出错误码2103012。
    * > - 从API版本26.1.0开始，蜂窝网络未连接时也可调用本接口，查询已消耗的上行蜂窝网络流量数据。
    *
-   * @returns { Promise<long> } Promise对象，返回指定网卡从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。
+   * @returns { Promise<long> } Promise对象，返回蜂窝网络从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
