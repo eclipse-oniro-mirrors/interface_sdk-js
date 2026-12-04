@@ -354,6 +354,8 @@ declare namespace utils {
        * resulting promise with a BusinessError instance if the lock is not acquired before timeout exceeds.
        * The error message, in this case, will contain the held and waited locks information and possible deadlock
        * warnings.
+       * When isAvailable in {@link AsyncLockOptions} is true and a timeout value is set, the rejected promise will
+       * carry a custom error message instead of the BusinessError instance described above.
        *
        * @param { AsyncLockCallback<T> } callback - function to call when the lock gets acquired.
        * @param { AsyncLockMode } mode - mode of the lock operation.
@@ -606,6 +608,8 @@ declare namespace utils {
        * @param { number } timeout  - The maximum time to wait.
        *     The value should be an integer.
        *     <br>Unit: ms.
+       *     The value range is [1, 2147483647]. If an overflow occurs, the
+       *     value is converted to 0, which may cause unexpected results.
        * @returns { Promise<void> } A promise that will be resolved once the ConditionVariable is notified or
        *     the
        *     specified time limit is reached.

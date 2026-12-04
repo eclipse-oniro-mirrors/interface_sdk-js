@@ -960,6 +960,7 @@ declare namespace taskpool {
    * @param { number } delayTime - Delay, in ms. The value must be greater than or equal to 0.
    *     The value should be an integer.
    *     <br>Unit:milliseconds.
+   *     The value range is [0, 2147483647].
    * @param { Task } task - Task to be executed with a delay.
    * @param { Priority } [priority] - Priority of the task. The default value is **taskpool.Priority.MEDIUM**.
    * @returns { Promise<Object> } Promise used to return an object that carries the function execution result.
@@ -984,6 +985,7 @@ declare namespace taskpool {
    * @param { number } delayTime - Delay, in ms. The value must be greater than or equal to 0.
    *     The value should be an integer.
    *     <br>Unit:milliseconds.
+   *     The value range is [0, 2147483647].
    * @param { GenericsTask<A, R> } task - Generic task to be executed with a delay.
    * @param { Priority } [priority] - Priority of the task. The default value is **taskpool.Priority.MEDIUM**.
    * @returns { Promise<R> } Promise used to return an object that carries the function execution result.
@@ -1005,6 +1007,7 @@ declare namespace taskpool {
    * @param { number } period - Execution period, in ms. The value must be greater than or equal to 0.
    *     The value should be an integer.
    *     <br>Unit:milliseconds.
+   *     The value range is [0, 2147483647].
    * @param { Task } task - Task to be executed.
    * @param { Priority } [priority] - Priority of the task. The default value is **taskpool.Priority.MEDIUM**.
    * @throws { BusinessError } 10200006 - An exception occurred during serialization.
@@ -1027,6 +1030,7 @@ declare namespace taskpool {
    * @param { number } period - Execution period, in ms. The value must be greater than or equal to 0.
    *     The value should be an integer.
    *     <br>Unit:milliseconds.
+   *     The value range is [0, 2147483647].
    * @param { GenericsTask<A, R> } task - Generic task to be executed periodically.
    * @param { Priority } [priority] - Priority of the task. The default value is **taskpool.Priority.MEDIUM**.
    * @throws { BusinessError } 10200006 - An exception occurred during serialization.
