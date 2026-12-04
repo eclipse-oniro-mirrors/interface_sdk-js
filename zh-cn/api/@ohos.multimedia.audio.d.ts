@@ -8296,6 +8296,33 @@ declare namespace audio {
   }
 
   /**
+   * 音效文件类型枚举。
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum AudioEffectFileType {
+    /**
+     * 定制化HRTF文件类型。
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_HRTF_FILE = 0,
+    /**
+     * 定制化XML文件类型。
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_XML_FILE = 1
+  }
+
+  /**
    * 空间音频管理。在使用AudioSpatializationManager的接口前，需要使用
    * [getSpatializationManager]{@link @ohos.multimedia.audio:audio.AudioManager.getSpatializationManager}获取
    * AudioSpatializationManager实例。
@@ -9018,6 +9045,31 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     downloadPersonalizedHRTF(hrtfDescriptor: AudioHRTFAnonymousDescriptor): Promise<void>;
+
+    /**
+     * 通过文件描述符下载音效文件到系统内。
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } fd - 音效文件描述符。
+     * @param { long } length - 整个音效文件大小，单位为字节，最大允许10MB的文件。
+     * @param { AudioEffectFileType } fileType - 音效文件类型。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 6800101 - Parameter verification failed, The parameter value is invalid.
+     * @throws { BusinessError } 6800105 - Processing timeout. Task takes too long.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
+     * @syscap SystemCapability.Multimedia.Audio.Spatialization
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    downloadAudioEffectFile(fd: int, length: long, fileType: AudioEffectFileType): Promise<void>;
 
     /**
      * 获取当前空间音频源类型。同步返回结果。
