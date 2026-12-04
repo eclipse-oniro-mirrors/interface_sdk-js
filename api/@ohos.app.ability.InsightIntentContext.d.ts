@@ -77,8 +77,7 @@ declare class InsightIntentContext {
    * Checks whether the current intent execution has been cancelled. This is available only when the intent declares the
    * cancellable capability: for an execution that does not declare the capability, this method always returns **false**.
    * The implementer can poll this method in cleanup paths where the cancellation listener registered through
-   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}
-   * cannot be delivered in time (for example, a synchronous loop within the execution entry).
+   * setOnCancelListener cannot be delivered in time (for example, a synchronous loop within the execution entry).
    *
    * @returns { boolean } True if the current intent execution has been cancelled or a cancellation request has been
    *     received.

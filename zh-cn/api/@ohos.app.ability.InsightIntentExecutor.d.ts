@@ -106,20 +106,14 @@ declare class InsightIntentExecutor {
     insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>;
 
   /**
-   * 当意图执行依赖[UIAbility]{@link @ohos.app.ability.UIAbility}组件前台启动时，会在UIAbility组件生命周期执行中触发本意图执行接口，
-   * 并携带按次执行上下文。支持同步返回和使用Promise异步返回。实现方应在本执行接口内通过上下文注册取消监听器
-   * （闭包捕获本次执行的业务上下文）。
-   *
-   * executionContext为系统在实现方进程重建的按次执行上下文。仅当意图声明了可取消能力
-   * （配置文件意图的**cancellable**字段，或装饰器意图的
+   * 当意图执行依赖[UIAbility]{@link @ohos.app.ability.UIAbility}组件前台启动时，系统会在UIAbility组件生命周期执行过程中触发
+   * 本意图执行接口，并传入按次隔离的执行上下文。本接口支持同步返回以及使用Promise异步返回。建议实现方在方法内部通过该上下文注册
+   * 取消监听器（利用闭包捕获本次执行的业务上下文）。
+   * 仅当意图声明了可取消能力（即配置文件意图中的**cancellable**字段，或装饰器意图
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo}
-   * 的**cancellable**字段）时才会注入：声明该能力即把意图纳入取消链路，且其cancellationSignal成员反映本次执行的取消状态——
-   * 无论取消源自调用方（经[insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}并经
-   * [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * 传入的[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 还是源自系统（超时与系统侧取消仍会触发监听器）。
-   * 未来的按次执行能力（撤销、进度上报、长时任务控制等）将作为上下文的新成员加入，本签名保持稳定。
+   * 中的**cancellable**字段为true）时，系统才会在实现方进程重建并注入executionContext。声明该能力即把意图纳入取消链路，且其
+   * cancellationSignal反映本次执行的取消状态。
    *
    * @param { string } name - 意图名称。
    * @param { Record<string, Object> } param - 意图参数，表示本次意图执行由系统入口传递给应用的数据。
@@ -131,9 +125,8 @@ declare class InsightIntentExecutor {
    *     [setOnCancelListener]{@link InsightIntentCancellationSignal.setOnCancelListener}注册取消监听器，
    *     接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询
    *     [isCancelled]{@link InsightIntentCancellationSignal.isCancelled}。
-   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Intent execution result or a Promise
-   *     object containing the intent execution result, representing the data returned to the system entry point from this
-   *     intent execution.
+   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Promise对象，返回
+   *     insightIntent.ExecuteResult。返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @stagemodelonly
    * @atomicservice
@@ -144,20 +137,14 @@ declare class InsightIntentExecutor {
     insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>;
 
   /**
-   * 当意图执行依赖[UIAbility]{@link @ohos.app.ability.UIAbility}组件前台启动时，会在UIAbility组件生命周期执行中触发本意图执行接口，
-   * 并携带按次执行上下文。支持同步返回和使用Promise异步返回。实现方应在本执行接口内通过上下文注册取消监听器
-   * （闭包捕获本次执行的业务上下文）。
-   *
-   * executionContext为系统在实现方进程重建的按次执行上下文。仅当意图声明了可取消能力
-   * （配置文件意图的**cancellable**字段，或装饰器意图的
+   * 当意图执行依赖[UIAbility]{@link @ohos.app.ability.UIAbility}组件前台启动时，系统会在UIAbility组件生命周期执行过程中触发
+   * 本意图执行接口，并传入按次隔离的执行上下文。本接口支持同步返回以及使用Promise异步返回。建议实现方在方法内部通过该上下文注册
+   * 取消监听器（利用闭包捕获本次执行的业务上下文）。
+   * 仅当意图声明了可取消能力（即配置文件意图中的**cancellable**字段，或装饰器意图
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo}
-   * 的**cancellable**字段）时才会注入：声明该能力即把意图纳入取消链路，且其cancellationSignal成员反映本次执行的取消状态——
-   * 无论取消源自调用方（经[insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}并经
-   * [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * 传入的[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 还是源自系统（超时与系统侧取消仍会触发监听器）。
-   * 未来的按次执行能力（撤销、进度上报、长时任务控制等）将作为上下文的新成员加入，本签名保持稳定。
+   * 中的**cancellable**字段为true）时，系统才会在实现方进程重建并注入executionContext。声明该能力即把意图纳入取消链路，且其
+   * cancellationSignal反映本次执行的取消状态。
    *
    * @param { string } name - 意图调用名称。
    * @param { Record<string, RecordData> } param - 意图调用参数。
@@ -167,9 +154,8 @@ declare class InsightIntentExecutor {
    *     [setOnCancelListener]{@link InsightIntentCancellationSignal.setOnCancelListener}注册取消监听器，
    *     接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询
    *     [isCancelled]{@link InsightIntentCancellationSignal.isCancelled}。
-   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Intent execution result or a Promise
-   *     object containing the intent execution result, representing the data returned to the system entry point from this
-   *     intent execution.
+   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Promise对象，返回
+   *     insightIntent.ExecuteResult。返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @stagemodelonly
    * @since 26.1.0 static
@@ -218,21 +204,14 @@ declare class InsightIntentExecutor {
     insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>;
 
   /**
-   * 当意图执行依赖[UIAbility]{@link @ohos.app.ability.UIAbility}组件后台启动时，会在UIAbility组件生命周期执行中触发本意图执行接口，
-   * 并携带按次执行上下文。支持同步返回和使用Promise异步返回。实现方应在本执行接口内通过上下文注册取消监听器
-   * （闭包捕获本次执行的业务上下文），若清理需异步完成，在监听器内启动清理任务并通过
-   * [insightIntentProvider.sendExecuteResult]{@link @ohos.app.ability.insightIntentProvider:insightIntentProvider.sendExecuteResult}回传结果。
-   *
-   * executionContext为系统在实现方进程重建的按次执行上下文。仅当意图声明了可取消能力
-   * （配置文件意图的**cancellable**字段，或装饰器意图的
+   * 当意图执行依赖[UIAbility]{@link @ohos.app.ability.UIAbility}组件后台启动时，系统会在该组件生命周期执行中触发本接口，并接入
+   * 按次隔离的执行上下文。支持同步返回或使用Promise异步返回。建议实现方在方法内部通过该上下文注册取消监听器（利用闭包捕获本次执行
+   * 的业务上下文）；若清理操作需要异步完成，可在监听器内部启动清理任务并回传结果。
+   * 仅当意图声明了可取消能力（即配置文件意图中的**cancellable**字段，或装饰器意图
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo}
-   * 的**cancellable**字段）时才会注入：声明该能力即把意图纳入取消链路，且调用方通过
-   * [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}并经
-   * [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * 传入的[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 还是源自系统（超时与系统侧取消仍会触发监听器）。
-   * 未来的按次执行能力（撤销、进度上报、长时任务控制等）将作为上下文的新成员加入，本签名保持稳定。
+   * 中的**cancellable**字段为true）时，系统才会在实现方进程重建并注入executionContext。声明该能力即把意图纳入取消链路，且其
+   * cancellationSignal反映本次执行的取消状态。
    *
    * @param { string } name - 意图名称。
    * @param { Record<string, Object> } param - 意图参数，表示本次意图执行由系统入口传递给应用的数据。
@@ -241,9 +220,8 @@ declare class InsightIntentExecutor {
    *     [setOnCancelListener]{@link InsightIntentCancellationSignal.setOnCancelListener}注册取消监听器，
    *     接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询
    *     [isCancelled]{@link InsightIntentCancellationSignal.isCancelled}。
-   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Intent execution result or a Promise
-   *     object containing the intent execution result, representing the data returned to the system entry point from this
-   *     intent execution.
+   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Promise对象，返回
+   *     insightIntent.ExecuteResult。返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @atomicservice
@@ -254,21 +232,14 @@ declare class InsightIntentExecutor {
     insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>;
 
   /**
-   * 当意图执行依赖[UIAbility]{@link @ohos.app.ability.UIAbility}组件后台启动时，会在UIAbility组件生命周期执行中触发本意图执行接口，
-   * 并携带按次执行上下文。支持同步返回和使用Promise异步返回。实现方应在本执行接口内通过上下文注册取消监听器
-   * （闭包捕获本次执行的业务上下文），若清理需异步完成，在监听器内启动清理任务并通过
-   * [insightIntentProvider.sendExecuteResult]{@link @ohos.app.ability.insightIntentProvider:insightIntentProvider.sendExecuteResult}回传结果。
-   *
-   * executionContext为系统在实现方进程重建的按次执行上下文。仅当意图声明了可取消能力
-   * （配置文件意图的**cancellable**字段，或装饰器意图的
+   * 当意图执行依赖[UIAbility]{@link @ohos.app.ability.UIAbility}组件后台启动时，系统会在该组件生命周期执行中触发本接口，并接入
+   * 按次隔离的执行上下文。支持同步返回或使用Promise异步返回。建议实现方在方法内部通过该上下文注册取消监听器（利用闭包捕获本次执行
+   * 的业务上下文）；若清理操作需要异步完成，可在监听器内部启动清理任务并回传结果。
+   * 仅当意图声明了可取消能力（即配置文件意图中的**cancellable**字段，或装饰器意图
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo}
-   * 的**cancellable**字段）时才会注入：声明该能力即把意图纳入取消链路，且调用方通过
-   * [insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}并经
-   * [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * 传入的[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 还是源自系统（超时与系统侧取消仍会触发监听器）。
-   * 未来的按次执行能力（撤销、进度上报、长时任务控制等）将作为上下文的新成员加入，本签名保持稳定。
+   * 中的**cancellable**字段为true）时，系统才会在实现方进程重建并注入executionContext。声明该能力即把意图纳入取消链路，且其
+   * cancellationSignal反映本次执行的取消状态。
    *
    * @param { string } name - 意图调用名称。
    * @param { Record<string, RecordData> } param - 意图调用参数。
@@ -277,9 +248,8 @@ declare class InsightIntentExecutor {
    *     [setOnCancelListener]{@link InsightIntentCancellationSignal.setOnCancelListener}注册取消监听器，
    *     接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询
    *     [isCancelled]{@link InsightIntentCancellationSignal.isCancelled}。
-   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Intent execution result or a Promise
-   *     object containing the intent execution result, representing the data returned to the system entry point from this
-   *     intent execution.
+   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Promise对象，返回
+   *     insightIntent.ExecuteResult。返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 26.1.0 static
@@ -371,20 +341,14 @@ declare class InsightIntentExecutor {
     insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>;
 
   /**
-   * 当意图执行依赖ServiceExtensionAbility组件启动时，会在ServiceExtensionAbility组件生命周期执行中触发本意图执行接口，
-   * 并携带按次执行上下文。支持同步返回和使用Promise异步返回。实现方应在本执行接口内通过上下文注册取消监听器
-   * （闭包捕获本次执行的业务上下文）。
-   *
-   * executionContext为系统在实现方进程重建的按次执行上下文。仅当意图声明了可取消能力
-   * （配置文件意图的**cancellable**字段，或装饰器意图的
+   * 当意图执行依赖ServiceExtensionAbility组件启动时，系统会在该组件生命周期执行中触发本接口，并接入
+   * 按次隔离的执行上下文。支持同步返回或使用Promise异步返回。建议实现方在方法内部通过该上下文注册取消监听器（利用闭包捕获本次执行
+   * 的业务上下文）；若清理操作需要异步完成，可在监听器内部启动清理任务并回传结果。
+   * 仅当意图声明了可取消能力（即配置文件意图中的**cancellable**字段，或装饰器意图
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo}
-   * 的**cancellable**字段）时才会注入：声明该能力即把意图纳入取消链路，且其cancellationSignal成员反映本次执行的取消状态——
-   * 无论取消源自调用方（经[insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}并经
-   * [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * 传入的[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 还是源自系统（超时与系统侧取消仍会触发监听器）。
-   * 未来的按次执行能力（撤销、进度上报、长时任务控制等）将作为上下文的新成员加入，本签名保持稳定。
+   * 中的**cancellable**字段为true）时，系统才会在实现方进程重建并注入executionContext。声明该能力即把意图纳入取消链路，且其
+   * cancellationSignal反映本次执行的取消状态。
    *
    * @param { string } name - 意图名称。
    * @param { Record<string, Object> } param - 意图参数，表示本次意图执行由系统入口传递给应用的数据。
@@ -393,9 +357,8 @@ declare class InsightIntentExecutor {
    *     [setOnCancelListener]{@link InsightIntentCancellationSignal.setOnCancelListener}注册取消监听器，
    *     接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询
    *     [isCancelled]{@link InsightIntentCancellationSignal.isCancelled}。
-   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Intent execution result or a Promise
-   *     object containing the intent execution result, representing the data returned to the system entry point from this
-   *     intent execution.
+   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Promise对象，返回
+   *     insightIntent.ExecuteResult。返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic
@@ -405,20 +368,14 @@ declare class InsightIntentExecutor {
     insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>;
 
   /**
-   * 当意图执行依赖ServiceExtensionAbility组件启动时，会在ServiceExtensionAbility组件生命周期执行中触发本意图执行接口，
-   * 并携带按次执行上下文。支持同步返回和使用Promise异步返回。实现方应在本执行接口内通过上下文注册取消监听器
-   * （闭包捕获本次执行的业务上下文）。
-   *
-   * executionContext为系统在实现方进程重建的按次执行上下文。仅当意图声明了可取消能力
-   * （配置文件意图的**cancellable**字段，或装饰器意图的
+   * 当意图执行依赖ServiceExtensionAbility组件启动时，系统会在该组件生命周期执行中触发本接口，并接入
+   * 按次隔离的执行上下文。支持同步返回或使用Promise异步返回。建议实现方在方法内部通过该上下文注册取消监听器（利用闭包捕获本次执行
+   * 的业务上下文）；若清理操作需要异步完成，可在监听器内部启动清理任务并回传结果。
+   * 仅当意图声明了可取消能力（即配置文件意图中的**cancellable**字段，或装饰器意图
    * [EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo} /
    * [FunctionIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:FunctionIntentDecoratorInfo}
-   * 的**cancellable**字段）时才会注入：声明该能力即把意图纳入取消链路，且其cancellationSignal成员反映本次执行的取消状态——
-   * 无论取消源自调用方（经[insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}并经
-   * [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * 传入的[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 还是源自系统（超时与系统侧取消仍会触发监听器）。
-   * 未来的按次执行能力（撤销、进度上报、长时任务控制等）将作为上下文的新成员加入，本签名保持稳定。
+   * 中的**cancellable**字段为true）时，系统才会在实现方进程重建并注入executionContext。声明该能力即把意图纳入取消链路，且其
+   * cancellationSignal反映本次执行的取消状态。
    *
    * @param { string } name - 意图调用名称。
    * @param { Record<string, RecordData> } param - 意图调用参数。
@@ -427,9 +384,8 @@ declare class InsightIntentExecutor {
    *     [setOnCancelListener]{@link InsightIntentCancellationSignal.setOnCancelListener}注册取消监听器，
    *     接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询
    *     [isCancelled]{@link InsightIntentCancellationSignal.isCancelled}。
-   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Intent execution result or a Promise
-   *     object containing the intent execution result, representing the data returned to the system entry point from this
-   *     intent execution.
+   * @returns { insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult> } Promise对象，返回
+   *     insightIntent.ExecuteResult。返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 26.1.0 static
@@ -440,18 +396,14 @@ declare class InsightIntentExecutor {
 }
 
 /**
- * 系统在实现方进程重建的取消信号代理，传入[InsightIntentExecutor]{@link InsightIntentExecutor}的执行接口（onExecuteXXX）。
- * 仅对声明了可取消能力的意图可用；在该能力的执行中，其cancellationSignal成员反映本次执行的取消状态——无论取消源自调用方
- * （经[insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}并经
- * [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
- * 传入的[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
- * 还是源自系统（超时、资源约束）。实现方在执行接口内就地注册取消监听器：闭包捕获本次执行的业务上下文，无需在执行器实例上按执行维度建表。
- *
- * - 若取消先于setOnCancelListener注册到达，则注册时立即补调监听器（早到的取消不丢失）。
- * - 监听器在本次执行期间保持注册状态；执行收敛时由框架注销。
- * - 监听器返回void。若清理需异步完成，在监听器内启动清理任务并经
- *   [insightIntentProvider.sendExecuteResult]{@link @ohos.app.ability.insightIntentProvider:insightIntentProvider.sendExecuteResult}
- *   回传结果（受系统宽限期约束）。
+ * 系统在实现方进程中重建的取消信号代理，通过[InsightIntentExecutor]{@link InsightIntentExecutor}的执行接口传入。
+ * 仅对声明了可取消能力（**cancellable**为true）的意图生效，其signal实时反映本次执行的取消状态。实现方只需在执行接口内就地注册
+ * 取消监听器，直接通过闭包捕获本次执行的业务上下文，无需在执行器实例上按执行维度自行维护映射表。
+ * 若取消通知先于setOnCancelListener注册到达，框架会在注册时立刻补调一次监听器。
+ * 监听器在本次执行期间保持注册状态，待执行结束收敛时由框架自动注销。
+ * 监听器返回void；若资源清理需要异步完成，请在监听器内部启动异步清理任务，并在完成后通过
+ * [insightIntentProvider.sendExecuteResult]{@link @ohos.app.ability.insightIntentProvider:insightIntentProvider.sendExecuteResult}
+ * 回传执行结果（需在系统宽限期内完成）。
  *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @stagemodelonly
@@ -471,7 +423,7 @@ declare class InsightIntentCancellationSignal {
   isCancelled(): boolean;
 
   /**
-   * 为本次执行注册取消监听器。应在onExecuteXXX执行接口内注册：闭包捕获本次执行的业务上下文（订单ID、任务句柄等）。
+   * 为本次执行注册取消监听器。应在执行接口内注册；闭包捕获本次执行的业务上下文（订单ID、任务句柄等）；
    *
    * 若取消先于本调用到达，则注册时立即补调监听器。监听器在执行收敛前保持注册状态。
    *
@@ -486,13 +438,12 @@ declare class InsightIntentCancellationSignal {
 }
 
 /**
- * 框架注入到[InsightIntentExecutor]{@link InsightIntentExecutor}和
- * [InsightIntentEntryExecutor]{@link @ohos.app.ability.InsightIntentEntryExecutor:InsightIntentEntryExecutor}
- * 的执行接口（onExecuteXXX）、以及意图声明了可取消能力且方法声明了尾参时被
- * [@InsightIntentFunctionMethod]{@link @ohos.app.ability.InsightIntentDecorator:InsightIntentFunctionMethod}
- * 装饰的静态方法的按次执行上下文。上下文仅为可取消的执行创建：未声明该能力的意图永远不会拿到上下文，
- * 声明即开启整条按次执行能力链路的唯一开关。将按执行维度的能力收敛到一个上下文对象，使执行接口签名保持稳定：
- * 未来的能力（撤销、进度上报、长时任务控制等）将作为本类的新成员加入，而不会新增尾参或新的onExecuteXXX重载。
+ * 框架在单次执行维度上注入的执行上下文，适用于[InsightIntentExecutor]{@link InsightIntentExecutor}的执行接口、
+ * [InsightIntentEntryExecutor]{@link @ohos.app.ability.InsightIntentEntryExecutor:InsightIntentEntryExecutor}的
+ * onExecute重载，以及声明了尾参的
+ * [@InsightIntentFunctionMethod]{@link @ohos.app.ability.InsightIntentDecorator:InsightIntentFunctionMethod}静态方法。
+ * 仅当意图声明了可取消能力（**cancellable**为true）时，框架才会创建并注入此上下文（未声明该能力的意图不会获取该实例）。
+ * 声明可取消能力是开启整条按次执行能力链路的唯一开关。
  *
  * 该类是[InsightIntentContext]{@link @ohos.app.ability.InsightIntentContext:InsightIntentContext}在按执行维度的
  * 对应物（后者绑定在执行器实例上、跨执行共享）：提供执行器实例本身不暴露的按次执行能力，尤其是取消能力。

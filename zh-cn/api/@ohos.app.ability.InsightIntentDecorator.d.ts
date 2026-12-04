@@ -393,17 +393,12 @@ declare interface FunctionIntentDecoratorInfo extends IntentDecoratorInfo {
   permissions?: string[];
 
   /**
-   * 声明意图的可取消能力。设置为**true**时，意图纳入系统取消链路：该意图的执行可被调用方
-   * （通过[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 和系统（超时、资源约束）取消。若被装饰的静态方法声明了
-   * [InsightIntentExecutionContext]{@link InsightIntentExecutionContext}类型的最后一个参数，
-   * 框架将该签名识别为可取消感知：该尾参不纳入意图参数schema，框架在每次执行时注入上下文实例——
-   * 方法即可通过上下文感知取消（注册
-   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}
-   * 或轮询[isCancelled]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.isCancelled}）。
-   * 不带尾参的方法仍可被取消（调用方/系统取消生效，取消收敛后execute()的Promise以16000139拒绝），
-   * 但方法感知不到取消、会运行至完成——对应入口意图的无参onExecute回退行为。
-   * 不设置（默认**false**）时，该意图的执行不可被取消，也不注入上下文。
+   * 声明当前意图是否支持取消执行，默认值为false。
+   * 设置为**true**时，意图接入系统取消机制，支持由调用方或系统（如超时、资源受限）触发取消。若被装饰的静态方法在最后一个参数声明
+   * 了InsightIntentExecutionContext类型，框架会将该签名识别为可取消感知：此尾参不纳入意图参数schema，框架在每次执行时自动注入
+   * 上下文实例，方法即可通过注册setOnCancelListener或轮询isCancelled感知取消状态。
+   * 未设置或设置为**false**时，意图不支持取消，框架也不会注入上下文实例。
+   * 默认值：false。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -501,13 +496,11 @@ declare interface EntryIntentDecoratorInfo extends IntentDecoratorInfo {
   permissions?: string[];
 
   /**
-   * 声明意图的可取消能力。设置为**true**时，意图纳入系统取消链路：该意图的执行可被调用方
-   * （通过[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 和系统（超时、资源约束）取消，且子类带
-   * [InsightIntentExecutionContext]{@link InsightIntentExecutionContext}参数的
-   * [onExecute]{@link @ohos.app.ability.InsightIntentEntryExecutor:InsightIntentEntryExecutor.onExecute}重载
-   * 在每次执行时收到上下文。不设置（默认**false**）时，该意图的执行不可被取消，
-   * 直接调用无参onExecute入口。
+   * 声明当前意图是否支持取消执行，默认值为false。
+   * 设置为**true**时，意图接入系统取消机制，支持由调用方（通过CancellationSignal）或系统（如超时、资源受限）触发取消。框架在每次
+   * 执行时，会调用子类带InsightIntentExecutionContext参数的onExecute重载方法并传入上下文实例。
+   * 未设置或设置为**false**时，意图不支持取消，框架直接调用无参的onExecute入口方法。
+   * 默认值：false。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
