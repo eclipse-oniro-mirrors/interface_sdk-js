@@ -152,6 +152,27 @@ declare namespace http {
     usingCache?: boolean;
 
     /**
+     * 是否启用证书吊销状态校验。默认值为false。
+     * 
+     * 设置为false时不校验证书吊销状态。
+     * 
+     * 设置为true时，在TLS握手阶段通过证书吊销列表（Certificate Revocation List, CRL）或在线证书状态协议（Online Certificate Status Protocol, OCSP）
+     * 校验证书是否被吊销；
+     * 
+     * 若证书已被吊销或无法获取OCSP/CRL导致吊销状态无法确定，则中断本次请求并返回错误码2300060。
+     * 
+     * 启用后会强制新建连接并禁用TLS会话复用，可能增加请求延迟。
+     * 
+     * 命中缓存、remoteValidation设置为'skip'或通过validationCallback接管证书校验时，该字段不生效。
+     * 
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    enableCertRevocationCheck?: boolean;
+
+    /**
      * HTTP/HTTPS请求并发优先级，值越大优先级越高，范围[1,1000]，默认为1，超出范围将设置为默认值。
      *
      * @syscap SystemCapability.Communication.NetStack
