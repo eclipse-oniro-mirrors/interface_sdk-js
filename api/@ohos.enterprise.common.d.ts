@@ -184,6 +184,47 @@ declare namespace common {
   }
 
   /**
+   * An object that holds the installation result of an inhouse application.
+   *
+   * This object is used as a callback parameter in
+   * [EnterpriseAdminExtensionAbility.onInhouseAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onInhouseAppInstallResult}.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export interface InhouseInstallationResult {
+    /**
+     * ID of the user under which the installation result is reported.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    accountId: number;
+
+    /**
+     * Application installation result message.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    message: string;
+
+    /**
+     * Installation result of the inhouse application. **0** indicates that the application is installed successfully
+     * and can be properly used. A non-zero value indicates that the application fails to be installed and is
+     * unavailable, and the value is defined by the installation task.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    result: number;
+  }
+
+  /**
    * Startup wizard completion scenario. When the initial switch to a sub-user (only on PCs), OTA upgrade, and first-
    * time startup wizard are complete, the device system calls the
    * [onStartupGuideCompleted]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onStartupGuideCompleted}

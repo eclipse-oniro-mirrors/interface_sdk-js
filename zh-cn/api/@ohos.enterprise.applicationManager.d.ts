@@ -396,64 +396,6 @@ declare namespace applicationManager {
   }
 
   /**
-   * 企业内部应用的模块信息。
-   *
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  interface InhouseModuleInfo {
-    /**
-     * 模块名称，不能为空字符串。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    name: string;
-
-    /**
-     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，例如调用**@ohos.file.fs**的
-     * **openSync**。取值应≥0。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    fd: number;
-  }
-
-  /**
-   * 待安装的企业内部应用信息。
-   *
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  interface InhouseAppInfo {
-    /**
-     * 待安装应用的安装清单，JSON对象格式。MDM Kit只读取其中app对象的bundleName字段，即待安装应用的包名，
-     * 清单的其余内容按原样透传。安装清单转换为JSON字符串后，UTF-8编码下长度不超过**65536**字节。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    manifest: Record<string, Object>;
-
-    /**
-     * 待安装应用的模块信息，最多支持**32**个，需按模块在安装清单中出现的顺序排列。提供该参数时，从文件
-     * 描述符读取模块包体文件，忽略安装清单中的下载链接；未提供该参数时，从安装清单中的链接下载模块包体
-     * 文件。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    moduleInfos?: Array<InhouseModuleInfo>;
-  }
-
-  /**
    * 添加应用至应用运行禁止名单，添加至禁止名单的应用不允许在当前用户下运行，不在禁止名单中的应用允许运行。使用callback异步回调。从API version 21开始，如果应用运行允许名单
    * [addAllowedRunningBundles]{@link applicationManager.addAllowedRunningBundles}非空，就不能再通过本接口添加应用运行禁止名单，否则会报9200010冲突错误
    * 码。
@@ -2191,52 +2133,6 @@ declare namespace applicationManager {
    * @since 26.1.0
    */
   function getAllMainWindowStates(): Array<MainWindowStates>;
-
-  /**
-   * 为指定用户安装企业内部应用。企业内部应用指未上架应用市场的企业应用。安装过程静默执行，设备上无需用户
-   * 确认。本接口为待安装应用创建一个安装任务，需要安装多个应用时，为每个应用分别调用本接口。
-   * 与[bundleManager.install]{@link @ohos.enterprise.bundleManager:bundleManager.install}和
-   * [bundleManager.installForResult]{@link @ohos.enterprise.bundleManager:bundleManager.installForResult}
-   * 只安装已存放在设备上的包体文件、
-   * [bundleManager.installMarketApps]{@link @ohos.enterprise.bundleManager:bundleManager.installMarketApps}
-   * 只安装已上架应用市场的应用不同，本接口可安装未上架的私有应用，也可使用非应用市场的下载链接。
-   *
-   * > **说明：**
-   * >
-   * > 本接口调用成功仅表示安装任务已被受理，不代表应用已安装完成。安装结果通过
-   * > [EnterpriseAdminExtensionAbility.onMarketAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onMarketAppInstallResult}
-   * > 回调返回。安装进度不支持查询，已创建的任务不支持取消。
-   * > MDM Kit只读取安装清单中的app.bundleName字段，不校验清单与模块包体是否对应，此类判定由安装任务完成。
-   * > 安装清单为空、无法转换为JSON字符串、不含app.bundleName字段、清单长度超出上限、模块数量超出上限时，
-   * > 报9200012；在途安装任务数达到**32**、或安装任务报除**VersionCode**问题外的其他失败时，报9201002；
-   * > 待安装应用的**VersionCode**不高于已安装应用的**VersionCode**时，报9201030。
-   * > 本接口返回后，调用方可立即关闭自身打开的文件描述符，不影响任务执行——文件描述符跨进程传递时使用副本。
-   * > 本接口不受
-   * > [systemManager.setInstallLocalEnterpriseAppEnabled]{@link @ohos.enterprise.systemManager:systemManager.setInstallLocalEnterpriseAppEnabled}
-   * > 设置的企业内部应用本地安装管控策略约束。
-   *
-   * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
-   * @param { InhouseAppInfo } appInfo - 待安装的企业内部应用信息。
-   * @param { number } accountId - 用户账号ID。
-   *     <br>取值应≥0。
-   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-   *     required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
-   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
-   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
-   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
-   * @throws { BusinessError } 9200007 - The system ability works abnormally.
-   * @throws { BusinessError } 9200012 - Parameter verification failed.
-   * @throws { BusinessError } 9200016 - Service timeout.
-   * @throws { BusinessError } 9201002 - Failed to install the application.
-   * @throws { BusinessError } 9201030 - Failed to install the HAP because the VersionCode to be updated is not
-   *     greater than the current VersionCode.
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  function installInhouseApps(appInfo: InhouseAppInfo, accountId: number): void;
 }
 
 export default applicationManager;

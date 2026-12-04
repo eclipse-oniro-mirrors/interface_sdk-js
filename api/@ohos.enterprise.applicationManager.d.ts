@@ -409,69 +409,6 @@ declare namespace applicationManager {
   }
 
   /**
-   * Information about a module of an inhouse application.
-   *
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  interface InhouseModuleInfo {
-    /**
-     * Name of the module, which must not be an empty string.
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    name: string;
-
-    /**
-     * File descriptor of the module package file, which is obtained by the caller by opening the package file in
-     * the read-only mode in its own sandbox, for example, by calling **openSync** of **@ohos.file.fs**. The value
-     * must be greater than or equal to 0.
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    fd: number;
-  }
-
-  /**
-   * Information about the inhouse application to be installed.
-   *
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  interface InhouseAppInfo {
-    /**
-     * Installation manifest of the application, in the JSON object format. MDM Kit reads only the **bundleName**
-     * field of its **app** object, which is the bundle name of the application to install, and transmits the rest
-     * of the manifest as it is. After being converted to a JSON string, the manifest cannot exceed **65536** bytes
-     * in UTF-8.
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    manifest: Record<string, Object>;
-
-    /**
-     * Modules of the application to be installed. A maximum of **32** modules are supported, and the modules must
-     * be arranged in the order in which they appear in the installation manifest. If this parameter is specified,
-     * the module package files are read from the file descriptors, and the download URLs in the manifest are
-     * ignored. If this parameter is not specified, the module package files are downloaded from the URLs in the
-     * manifest.
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    moduleInfos?: Array<InhouseModuleInfo>;
-  }
-
-  /**
    * Adds the applications that are not allowed to run under the current user. This API uses an asynchronous callback to
    * return the result. From API version 21, if the allowed application list
    * [addAllowedRunningBundles]{@link applicationManager.addAllowedRunningBundles} is not empty, the prohibited
@@ -2471,59 +2408,6 @@ declare namespace applicationManager {
    * @since 26.1.0
    */
   function getAllMainWindowStates(): Array<MainWindowStates>;
-
-  /**
-   * Installs an inhouse application for a specified user. An inhouse application is an enterprise application that
-   * is not published on an application market. The installation is silent, which means no confirmation is required
-   * on the device. An installation task is created for the application. To install multiple applications, call this
-   * API once for each application.
-   * Unlike [bundleManager.install]{@link @ohos.enterprise.bundleManager:bundleManager.install} and
-   * [bundleManager.installForResult]{@link @ohos.enterprise.bundleManager:bundleManager.installForResult}, which
-   * install the package files already stored on the device, or
-   * [bundleManager.installMarketApps]{@link @ohos.enterprise.bundleManager:bundleManager.installMarketApps}, which
-   * installs only the applications published on an application market, this API can install the private
-   * applications that are not published, or use the download URLs other than those of an application market.
-   *
-   * > **NOTE**
-   * >
-   * > A successful call to this API only means the installation task is accepted, and does not mean the
-   * > application is installed. The final installation result is returned through the
-   * > [EnterpriseAdminExtensionAbility.onMarketAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onMarketAppInstallResult}
-   * > callback. The installation progress cannot be queried, and the created task cannot be cancelled.
-   * > MDM Kit reads only the **app.bundleName** field from the manifest, and does not check whether the manifest
-   * > matches the module packages. Such adjudication is made by the installation task. If the manifest is empty,
-   * > or cannot be converted to a JSON string, or does not contain the **app.bundleName** field, or the manifest
-   * > exceeds the size limit, or the number of modules exceeds the limit, error code 9200012 is reported. If the
-   * > number of ongoing installation tasks reaches **32**, or the installation task reports a failure other than
-   * > the **VersionCode** issue, error code 9201002 is reported. If the **VersionCode** of the application to be
-   * > installed is not greater than that of the installed application, error code 9201030 is reported.
-   * > After this API returns, the caller can close the file descriptors opened by itself, because the file
-   * > descriptors are copied when they are transmitted across processes.
-   * > This API is not restricted by the policy of installing local enterprise applications, which is set by
-   * > [systemManager.setInstallLocalEnterpriseAppEnabled]{@link @ohos.enterprise.systemManager:systemManager.setInstallLocalEnterpriseAppEnabled}.
-   *
-   * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
-   * @param { InhouseAppInfo } appInfo - Information about the inhouse application to be installed.
-   * @param { number } accountId - User account ID.
-   *     <br>The value must be greater than or equal to 0.
-   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-   *     required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
-   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
-   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
-   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
-   * @throws { BusinessError } 9200007 - The system ability works abnormally.
-   * @throws { BusinessError } 9200012 - Parameter verification failed.
-   * @throws { BusinessError } 9200016 - Service timeout.
-   * @throws { BusinessError } 9201002 - Failed to install the application.
-   * @throws { BusinessError } 9201030 - Failed to install the HAP because the VersionCode to be updated is not
-   *     greater than the current VersionCode.
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  function installInhouseApps(appInfo: InhouseAppInfo, accountId: number): void;
 }
 
 export default applicationManager;

@@ -2184,6 +2184,106 @@ declare namespace bundleManager {
   function installMarketApps(admin: Want, bundleNames: Array<string>): void;
 
   /**
+   * 企业内部应用的模块信息。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface InhouseModuleInfo {
+    /**
+     * 模块名称，为安装清单中约定的模块名，不是应用的包名或应用标识。取值不能为空字符串。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    name: string;
+
+    /**
+     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，例如调用**@ohos.file.fs**的
+     * **openSync**。取值应≥0。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    fd: number;
+  }
+
+  /**
+   * 待安装的企业内部应用信息。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface InhouseAppInfo {
+    /**
+     * 待安装应用的安装清单，JSON对象格式，由企业内部的应用发布平台提供。MDM Kit不解析清单内容，将其转换为
+     * JSON字符串后按原样透传。待安装应用的包名取自清单内部的app.bundleName字段。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    manifest: Record<string, Object>;
+
+    /**
+     * 待安装应用的模块信息，需按模块在安装清单中出现的顺序排列。提供该参数时，从文件描述符读取模块包体
+     * 文件，忽略安装清单中的下载链接；未提供该参数时，从安装清单中的链接下载模块包体文件。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    moduleInfos?: Array<InhouseModuleInfo>;
+  }
+
+  /**
+   * 为指定用户安装企业内部应用。企业内部应用指未上架应用市场的企业应用。安装过程静默执行，设备上无需用户
+   * 确认。当企业自有应用市场或内部分发平台需要在受管设备上静默安装指定版本的企业私有应用时，使用本接口。
+   * 一次调用受理一个应用的安装任务，需要安装多个应用时，为每个应用分别调用本接口。
+   * 与[install]{@link bundleManager.install}和
+   * [installForResult]{@link bundleManager.installForResult}
+   * 只安装已存放在设备上的包体文件、[installMarketApps]{@link bundleManager.installMarketApps}
+   * 只安装已上架应用市场的应用不同，本接口可安装未上架的应用，也可使用非应用市场的下载链接。
+   *
+   * > **说明：**
+   * >
+   * > 本接口为同步接口，会阻塞调用线程，直至安装任务被受理或请求超时（最长60秒），请谨慎在主线程调用。
+   * > 本接口调用成功仅表示安装任务已被受理，不代表应用已安装完成。安装结果通过
+   * > [EnterpriseAdminExtensionAbility.onInhouseAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onInhouseAppInstallResult}
+   * > 回调返回，不会通过仅上报[installMarketApps]{@link bundleManager.installMarketApps}安装结果的
+   * > [EnterpriseAdminExtensionAbility.onMarketAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onMarketAppInstallResult}
+   * > 回调返回。安装进度不支持查询，已创建的任务不支持取消。
+   * > MDM Kit不解析安装清单内容，也不校验清单与模块包体是否对应，此类判定由安装任务完成。
+   * > 本接口返回后，调用方可关闭自身打开的文件描述符，不影响任务执行——文件描述符跨进程传递时使用副本。
+   * > 本接口不受
+   * > [systemManager.setInstallLocalEnterpriseAppEnabled]{@link @ohos.enterprise.systemManager:systemManager.setInstallLocalEnterpriseAppEnabled}
+   * > 设置的企业内部应用本地安装管控策略约束。
+   *
+   * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+   * @param { InhouseAppInfo } appInfo - 待安装的企业内部应用信息。
+   * @param { number } accountId - 待安装应用所属用户的账号ID，取值应≥0。
+   *     <br>可通过**@ohos.account.osAccount**的
+   *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()}获取
+   *     账号ID。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
+   *     capabilities.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function installInhouseApps(appInfo: InhouseAppInfo, accountId: number): void;
+
+  /**
    * 获取设备指定用户下已安装应用的存储占用信息。使用Promise异步回调。
    * 
    * > **说明：**

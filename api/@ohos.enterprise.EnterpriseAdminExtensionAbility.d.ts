@@ -359,6 +359,25 @@ export default class EnterpriseAdminExtensionAbility {
   onMarketAppInstallResult(bundleName: string, result: common.InstallationResult): void;
 
   /**
+   * Called when the installation of an inhouse application triggered by the
+   * [bundleManager.installInhouseApps]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApps} API
+   * is complete. This callback contains the application bundle name and the installation result. Different from
+   * [onMarketAppInstallResult]{@link EnterpriseAdminExtensionAbility#onMarketAppInstallResult}, which reports the
+   * installation result of the applications published on an application market, this callback reports the
+   * installation result of inhouse applications. The two callbacks are triggered separately according to the
+   * installation type.
+   *
+   * @param { string } bundleName - Bundle name of the installed application, which is the **app.bundleName** field
+   *     of the installation manifest.
+   * @param { common.InhouseInstallationResult } result - Installation result of the inhouse application, including
+   *     the installation success or failure.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onInhouseAppInstallResult(bundleName: string, result: common.InhouseInstallationResult): void;
+
+  /**
    * Callback for the startup wizard completion event. You can receive this callback only after you register the
    * **MANAGED_EVENT_STARTUP_GUIDE_COMPLETED** event through the
    * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}

@@ -297,6 +297,21 @@ export default class EnterpriseAdminExtensionAbility {
   onMarketAppInstallResult(bundleName: string, result: common.InstallationResult): void;
 
   /**
+   * 企业内部应用静默安装结果回调，由
+   * [bundleManager.installInhouseApps]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApps}
+   * 创建的安装任务执行结束时回调，回调中包含应用包名和安装结果。与上报应用市场应用安装结果的
+   * [onMarketAppInstallResult]{@link EnterpriseAdminExtensionAbility#onMarketAppInstallResult}不同，本回调专门
+   * 上报企业内部应用的安装结果，两者按安装类型分别触发。
+   *
+   * @param { string } bundleName - 已安装应用的包名，取自安装清单中的app.bundleName字段。
+   * @param { common.InhouseInstallationResult } result - 企业内部应用的安装结果，包含安装成功或失败的状态信息。
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onInhouseAppInstallResult(bundleName: string, result: common.InhouseInstallationResult): void;
+
+  /**
    * 开机向导完成事件回调。通过接口
    * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}
    * 注册MANAGED_EVENT_STARTUP_GUIDE_COMPLETED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅开机向导完成事件，端侧系统在首次切换子用户完成（仅限PC）、OTA升级完成、首次开机完成开机向导
