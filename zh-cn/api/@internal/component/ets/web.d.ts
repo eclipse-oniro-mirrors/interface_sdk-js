@@ -7713,7 +7713,9 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   /**
    * 注册回调，在内核异步更新上下文菜单项状态时调用。内核完成异步处理后触发该回调，通知应用更新菜单项的显示状态。
    *
-   * shouldOfferLinkToText()方法返回同步初始值，此回调提供异步最终值，两者互补。
+   * shouldOfferLinkToText()方法返回的是同步初始值，而此回调提供的是异步最终值，两者互为补充。
+   * 
+   * 在单次上下文菜单会话期间，此回调可能被多次调用，每个被内核异步更新状态的菜单项各触发一次。回调绑定于Web组件生命周期，组件销毁时自动释放。
    *
    * @param { OnContextMenuUpdateCallback } callback - 接收菜单项ID和选项的回调函数。
    * @returns { WebAttribute } 返回WebAttribute对象，支持链式调用。
@@ -9273,10 +9275,14 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   /**
    * 设置是否启用网页自动填充，默认开启。
    * 
+   * <!--RP1-->
+   * 
    * > **说明：**
    * >
    * > 本接口的自动填充功能，依赖“智能填充服务”和“密码填充服务”的支持。
    * 
+   * <!--RP1End-->
+   *
    * @param { boolean } value - 是否启用网页自动填充，true表示启用，false表示不启用。
    *     <br>传入undefined或null时为true。
    * @returns { WebAttribute }
