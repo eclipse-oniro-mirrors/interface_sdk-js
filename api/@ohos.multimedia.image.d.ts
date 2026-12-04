@@ -3650,6 +3650,21 @@ declare namespace image {
     quality: int;
 
     /**
+     * Set independent encoding quality parameters for the specified auxiliary graph type. The parameters are
+     * transferred in the data structure of Map<Key, Value>. The key of the map indicates the auxiliary graph type, and
+     * the value indicates the encoding quality of the corresponding auxiliary graph. The value range of the quality
+     * parameter is [0, 100]. * * 0 * * indicates the lowest quality and * * 100 * * indicates the highest quality. This
+     * parameter is valid only for JPEG and HEIF images. For any auxiliary image type, if no independent encoding
+     * quality is specified, the corresponding auxiliary image encoding quality is
+     * [PackingOption.quality]{@link @ohos.multimedia.image:image.PackingOption.quality}.
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImagePacker
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    auxiliaryPictureQualityMap?: Map<AuxiliaryPictureType, int>;
+
+    /**
      * Size of the buffer for receiving the encoded data, in bytes. If this parameter is not set, the default value 25 
      * MB is used. If the size of an image exceeds 25 MB, you must specify the size. The value of **bufferSize** must be
      * greater than the size of the encoded image. The use of 
@@ -3747,6 +3762,16 @@ declare namespace image {
      * @since 26.0.1 dynamic&static
      */
     c2paDataSize?: int;
+
+    /**
+     * Indicates whether to pack the XMP metadata.
+     * Default value: false.
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImagePacker
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    needsPackXMP?: boolean;
   }
 
   /**
@@ -7829,6 +7854,29 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @since 26.0.1 dynamic&static
      */
     setMainPixelmap(pixelmap: PixelMap): void;
+
+    /**
+     * Obtains the XMP metadata object of the main graph.
+     *
+     * @returns { Promise<XMPMetadata | undefined> }Promise object. The {@link XMPMetadata} object is returned. If
+     *     the XMP metadata does not exist, undefined is returned.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getXMPMetadata(): Promise<XMPMetadata | undefined>;
+
+    /**
+     * Sets the XMP metadata object of the main diagram. To persist the XMP metadata to the output file, set
+     * [PackingOption.needsPackXMP]{@link image.PackingOption.needsPackXMP} to true at encoding time.
+     *
+     * @param { XMPMetadata } xmpMetadata - Represents the XMP metadata object to be set.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setXMPMetadata(xmpMetadata: XMPMetadata): Promise<void>;
   }
 
   /**
@@ -8130,6 +8178,29 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     acquirePixelmap(): PixelMap | null;
 
     /**
+     * Gets the XMP metadata object of the auxiliary graph.
+     *
+     * @returns { Promise<XMPMetadata | undefined> }Promise object. The {@link XMPMetadata} object is returned. If
+     *     the XMP metadata does not exist, undefined is returned.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getXMPMetadata(): Promise<XMPMetadata | undefined>;
+
+    /**
+     * Sets the XMP metadata object of the auxiliary graph. To persist the XMP metadata to the output file, set
+     * [PackingOption.needsPackXMP]{@link image.PackingOption.needsPackXMP} to true at encoding time.
+     *
+     * @param { XMPMetadata } xmpMetadata - Represents the XMP metadata object to be set.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setXMPMetadata(xmpMetadata: XMPMetadata): Promise<void>;
+
+    /**
      * Releases this AuxiliaryPicture object. No value is returned.
      * 
      * Images occupy a large amount of memory. When you finish using an AuxiliaryPicture instance, call this API to free
@@ -8256,6 +8327,19 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @since 26.0.1 dynamic&static
      */
     MEL_MAP = 12,
+
+    /**
+     * Disparity Map. Stores the horizontal position offset(parallax) of each pixel between binocular or multi-view
+     * images. The value is inversely proportional to the distance between the pixel and the camera. A larger parallax
+     * indicates a closer object, and a smaller parallax indicates a farther object. The combination of the camera
+     * baseline and focal length can be converted to a depth map. It can be used for tasks such as stereo matching,
+     * depth estimation, 3D reconstruction, background separation, and scene understanding.
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DISPARITY_MAP = 13
   }
 
   /**
@@ -13751,6 +13835,16 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
    * @since 26.0.0 dynamic&static
    */
   class XMPMetadata {
+    /**
+     * Create an empty [XMPMetadata]{@link image.XMPMetadata} instance.
+     *
+     * @returns { XMPMetadata }Returns an instance of XMPMetadata.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    static createInstance(): XMPMetadata;
+
     /**
      * Register a new namespace according to the xml namespace and prefix.
      *
