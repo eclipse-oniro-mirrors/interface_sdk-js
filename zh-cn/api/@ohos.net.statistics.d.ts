@@ -118,7 +118,7 @@ declare namespace statistics {
   function getIfaceTxBytes(nic: string): Promise<long>;
 
   /**
-   * 获取当前已处于连接状态的蜂窝网络对应的网卡从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用callback异步回调。
+   * 获取蜂窝网络从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用callback异步回调。
    * 
    * > **说明：**
    * >
@@ -138,7 +138,7 @@ declare namespace statistics {
   function getCellularRxBytes(callback: AsyncCallback<long>): void;
 
   /**
-   * 获取当前已处于连接状态的蜂窝网络对应的网卡从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用Promise异步回调。
+   * 获取蜂窝网络从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用Promise异步回调。
    * 
    * > **说明：**
    * >
@@ -158,7 +158,7 @@ declare namespace statistics {
   function getCellularRxBytes(): Promise<long>;
 
   /**
-   * 获取当前已处于连接状态的蜂窝网络对应的网卡从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用callback异步回调。
+   * 获取蜂窝网络从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用callback异步回调。
    * 
    * > **说明：**
    * >
@@ -178,7 +178,7 @@ declare namespace statistics {
   function getCellularTxBytes(callback: AsyncCallback<long>): void;
 
   /**
-   * 获取当前已处于连接状态的蜂窝网络对应的网卡从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用Promise异步回调。
+   * 获取蜂窝网络从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用Promise异步回调。
    * 
    * > **说明：**
    * >
