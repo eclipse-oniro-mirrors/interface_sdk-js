@@ -322,8 +322,8 @@ export declare interface SoundPool {
    * @param {int} soundID - 资源ID，通过load方法获取。
    * @param {PlayParameters} params - play播放相关参数的设置。
    * @param {AsyncCallback<int>} callback - 获取回调的音频流ID，有效值大于0。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -336,8 +336,8 @@ export declare interface SoundPool {
    *
    * @param {int} soundID - 资源ID，通过load方法获取。
    * @param {AsyncCallback<int>} callback - 获取回调的音频流ID，有效值大于0。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -351,8 +351,8 @@ export declare interface SoundPool {
    * @param {int} soundID - 资源ID，通过load方法获取。
    * @param {PlayParameters} params - play播放相关参数的设置。
    * @returns {Promise<int>} Promise对象，返回音频流ID，有效值大于0。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -365,8 +365,8 @@ export declare interface SoundPool {
    *
    * @param {int} streamID - 音频流ID，通过play方法获取。
    * @param {AsyncCallback<void>} callback - 回调函数。当音频池stop回调成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -379,8 +379,8 @@ export declare interface SoundPool {
    *
    * @param {int} streamID - 音频流ID，通过play方法获取。
    * @returns {Promise<void>} Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -405,8 +405,8 @@ export declare interface SoundPool {
    * @param {int} streamID - 音频流ID，通过play方法获取。
    * @param {int} loop - 设置循环次数。<br>当loop≥0时，实际播放次数为loop+1。<br> 当loop＜0时，表示一直循环。
    * @param {AsyncCallback<void>} callback - 回调函数。当setLoop的回调成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -420,8 +420,8 @@ export declare interface SoundPool {
    * @param {int} streamID - 音频流ID，通过play方法获取。
    * @param {int} loop - 设置循环次数。<br>当loop≥0时，实际播放次数为loop+1。<br> 当loop＜0时，表示一直循环。
    * @returns {Promise<void>} Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -435,8 +435,8 @@ export declare interface SoundPool {
    * @param {int} streamID - 音频流ID，通过play方法获取。
    * @param {int} priority - 优先级，0表示最低优先级。设置范围为大于等于0的整数。
    * @param {AsyncCallback<void>} callback - 回调函数。当音频池setPriority方法回调成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -450,8 +450,8 @@ export declare interface SoundPool {
    * @param {int} streamID - 音频流ID，通过play方法获取。
    * @param {int} priority - 优先级，0表示最低优先级。设置范围为大于等于0的整数。
    * @returns {Promise<void>} Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -465,8 +465,8 @@ export declare interface SoundPool {
    * @param {int} streamID - 音频流ID，通过play方法获取。
    * @param {audio.AudioRendererRate} rate - 音频rate相关参数。
    * @param {AsyncCallback<void>} callback - 回调函数。当音频池setRate方法回调成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -480,8 +480,8 @@ export declare interface SoundPool {
    * @param {int} streamID - 音频流ID，通过play方法获取。
    * @param {audio.AudioRendererRate} rate - 音频rate相关参数。
    * @returns {Promise<void>} Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -496,8 +496,8 @@ export declare interface SoundPool {
    * @param {double} leftVolume - 左声道音量，设置范围为[0.0, 1.0]。
    * @param {double} rightVolume - 右声道音量，设置范围为[0.0, 1.0]，当前右声道设置无效，以左声道为准。
    * @param {AsyncCallback<void>} callback - 回调函数。当音频池setVolume方法回调成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -512,8 +512,8 @@ export declare interface SoundPool {
    * @param {double} leftVolume - 左声道音量，设置范围为[0.0, 1.0]。
    * @param {double} rightVolume - 右声道音量，设置范围为[0.0, 1.0]，当前右声道设置无效，以左声道为准。
    * @returns {Promise<void>} Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool

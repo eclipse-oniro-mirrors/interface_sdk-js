@@ -11820,7 +11820,8 @@ declare namespace media {
      *
      * @param {  AVTranscoderConfig  } config - 配置视频转码的相关参数。 <!--RP1--><!--RP1End-->
      * @returns {  Promise<void>  } Promise对象，无返回结果。
-     * @throws {  BusinessError  } 401 - The parameter check failed. Return by promise. 
+     * @throws {  BusinessError  } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws {  BusinessError  } 5400102 - Operation not allowed. Return by promise. 
      * @throws {  BusinessError  } 5400103 - IO error. Return by promise. 
      * @throws {  BusinessError  } 5400105 - Service died. Return by promise. 
@@ -11952,7 +11953,11 @@ declare namespace media {
      *
      * @param { 'error' } type - 转码错误事件回调类型'error'。 <br>'error'：转码过程中发生错误，触发该事件。
      * @param { ErrorCallback } callback - 转码错误事件回调方法。
-     * @throws { BusinessError } 401 - The parameter check failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
+     *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not
+     *     supported.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
@@ -12028,7 +12033,11 @@ declare namespace media {
      * 开发者只能订阅一个错误事件的回调方法，当开发者重复订阅时，以最后一次订阅的回调接口为准。
      *
      * @param { ErrorCallback } callback - 转码错误事件回调方法。
-     * @throws { BusinessError } 401 - The parameter check failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
+     *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not
+     *     supported.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
