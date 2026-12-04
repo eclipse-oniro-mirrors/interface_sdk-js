@@ -40,9 +40,10 @@ declare namespace sharing {
   type NetHandle = connection.NetHandle;
 
   /**
-   * Defines a network address.
+   * Network address.
    *
    * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   type NetAddress = connection.NetAddress;
