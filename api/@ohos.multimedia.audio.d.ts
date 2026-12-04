@@ -12583,7 +12583,24 @@ declare namespace audio {
      * @stagemodelonly
      * @since 23 dynamic&static
      */
-    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19
+    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19,
+
+    /**
+     * Audio source of the AI conversation recording. For
+     * {@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION} of the same voice type, delay is
+     * considered first in the recording policy. When a wireless headset is used, the system preferentially selects the
+     * local microphone as the recording device. It is recommended that the microphone be used in half duplex scenarios
+     * for single speech recognition, such as voice input and voice translation. The recording policy of the AI dialog
+     * type preferentially considers the voice dialog interaction experience. The recording device preferentially
+     * follows the output device to ensure the echo cancellation effect. It is recommended that the recording policy be
+     * used in full duplex scenarios of continuous AI dialogs, such as the AI voice assistant.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SOURCE_TYPE_AI_CONVERSATION = 23
   }
 
   /**
@@ -12739,19 +12756,18 @@ declare namespace audio {
      */
     playbackCaptureConfig?: AudioPlaybackCaptureConfig;
     /**
-     * Perfered input device for this audio capturer. The preferredInputDevice must be an input device, and
-     * the source type in {@link captureInfo} must be {@link SourceType#SOURCE_TYPE_RECONGITION} or
-     * {@link SourceType#SOURCE_TYPE_VOICE_TRANSCRIPTION}, otherwise this parameter will be ignored.
-     * If the user does not specify a device, the system automatically selects the recording device for
-     * the audio capturer. When the user specifies a prefer device to
-     * create a recongition or transcription recording,
-     *
-     * 1) If the prefer device is online, the current audiocapturer may use the preferred device for
-     * recording; if the prefer device goes offline during operation, the system automatically selects
-     * a recording device.
-     * 2) If the prefer device is offline, the system automatically selects a recording device;
-     * if the prefer device comes online during operation, it may switch to the prefer device for recording.
-     * Users can query the device which is in use by {@link AudioCapturer#getCurrentAudioCapturerChangeInfo}.
+     * Indicates the preferred input device of the current audio collector. The preference device must be an input
+     * device, and the recording source type of the audio collector must be [SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}
+     * or [SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION}.
+     * Otherwise, this parameter is ignored. In API 26.1.0, the [SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}
+     * recording source type is supported. If the caller does not specify a device, the system automatically selects a
+     * recording device for the audio collector. When the caller specifies a preferred device to create a recording
+     * stream: 1. If the device is online, the current audio collector can use the device to record. If the preferred
+     * device is offline during operation, the system automatically selects another recording device. 2. If the device
+     * is offline, the system will automatically select another recording device. If the preferred device goes online
+     * during operation, you can switch to the preferred device for recording. The caller can also use [AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}
+     * to query the device in use.
+     * /interface/sdk-js/api/@ohos.multimedia.audio.d.ts
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
@@ -12845,20 +12861,17 @@ declare namespace audio {
      */
     capturerInfo: AudioCapturerInfo;
     /**
-     * Prefered input device for this audio capturer.
-     * The preferred device must be an input device, and the source type in
-     * {@link captureInfo} must be {@link SourceType#SOURCE_TYPE_VOICE_RECOGNITION},
-     * {@link SourceType#SOURCE_TYPE_VOICE_TRANSCRIPTION} or {@link SourceType#SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT},
-     * otherwise this parameter will be ignored.
-     * If the user does not specify a device, the system will automatically select the recording device for
-     * the audio capturer.
-     * When the user specifies a preferred device:
-     * 1) If the preferred device is online, the current audio capturer may use the preferred device for
-     * recording. If the preferred device becomes offline during recording, the system will select
-     * another device.
-     * 2) If the preferred device is offline, the system will select a recording device.
-     * If the preferred device becomes online during recording, it may switch to the preferred device.
-     * The user can query the selected device by {@link AudioCapturer#getCurrentAudioCapturerChangeInfo}.
+     * Indicates the preferred input device of the current audio collector. The preferred device must be an input
+     * device, and the recording source type of the audio collector must be [SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}, [SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION},
+     * or [SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT}.
+     * Otherwise, this parameter is ignored. In API 26.1.0, the [SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}
+     * recording source type is supported. If the caller does not specify a device, the system automatically selects a
+     * recording device for the audio collector. When the caller specifies a preferred device to create a recording
+     * stream: 1. If the device is online, the current audio collector can use the device to record. If the preferred
+     * device is offline during operation, the system automatically selects another recording device. 2. If the device
+     * is offline, the system will automatically select another recording device. If the preferred device goes online
+     * during operation, you can switch to the preferred device for recording. The caller can also use [AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}
+     * to query the device in use.
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
