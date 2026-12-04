@@ -2012,10 +2012,6 @@ declare namespace systemManager {
    * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     <br>1. The hardware does not support the capability.
-   *     <br>2. The chip does not support the capability.
-   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
@@ -2024,6 +2020,7 @@ declare namespace systemManager {
    * @throws { BusinessError } 9201061 - Font not supported.
    * @throws { BusinessError } 9201062 - Font already installed.
    * @throws { BusinessError } 9201063 - Number of installed fonts exceeds the limit.
+   * @throws { BusinessError } 9201072 - Invalid path.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
@@ -2038,10 +2035,6 @@ declare namespace systemManager {
    * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     <br>1. The hardware does not support the capability.
-   *     <br>2. The chip does not support the capability.
-   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
