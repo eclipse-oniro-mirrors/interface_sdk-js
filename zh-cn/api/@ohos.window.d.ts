@@ -13605,7 +13605,7 @@ declare namespace window {
      */
     isModal?: boolean;
     /**
-     * 子窗口是否启用置顶属性。true表示子窗口置顶，false表示子窗口不置顶。不设置，则默认为false。 
+     * 子窗口是否启用置顶属性。true表示子窗口置顶，false表示子窗口不置顶。不设置，则默认为false。
      *
      * @syscap SystemCapability.Window.SessionManager
      * @systemapi Hide this for inner system use.
@@ -13638,7 +13638,7 @@ declare namespace window {
     windowRect?: Rect;
     /**
      * 子窗口是否支持最大化特性。true表示子窗口支持最大化，false表示子窗口不支持最大化。不设置，则默认为false。
-     * 
+     *
      * 该参数在支持并处于[自由窗口](docroot://windowmanager/window-terminology.md#自由窗口)状态的设备上可正常调用；在不支持
      * [自由窗口](docroot://windowmanager/window-terminology.md#自由窗口)状态的设备上，作为入参使用时，对应接口不生效不报错；在支持但不处于
      * [自由窗口](docroot://windowmanager/window-terminology.md#自由窗口)状态的设备上，作为入参使用时，对应接口不生效不报错，切换到
@@ -13663,7 +13663,7 @@ declare namespace window {
 
     /**
      * 子窗口是否显示描边。true表示子窗口显示描边，false表示子窗口不显示描边。不设置，则默认为false。
-     * 
+     *
      * 该参数在2in1设备、其他设备的电脑模式中可正常调用，在其他设备和其他模式中作为入参使用时，对应接口不生效不报错。
      *
      * @syscap SystemCapability.Window.SessionManager
@@ -13682,7 +13682,19 @@ declare namespace window {
      * @since 26.0.0 dynamic&static
      */
     zLevelAboveParentLoosened?: boolean;
+
+    /**
+     * 是否绑定Dock栏图标及悬停缩略图预览。
+     * 若为true，当前窗口将在Dock栏上显示其图标及悬停缩略图预览。
+     *
+     * @default false
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bindDock?: boolean;
   }
+
   /**
    * 窗口管理器。管理各个基本窗口单元，即[Window]{@link @ohos.window}实例。
    * 
