@@ -13968,6 +13968,9 @@ declare namespace audio {
      *
      * @param { Callback<NoiseReductionModeChangeInfo> } callback - Callback used to return the noise reduction mode
      *     change information.
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -13986,6 +13989,8 @@ declare namespace audio {
      * @param { Callback<NoiseReductionModeChangeInfo> } [callback] - Callback function, which is used to cancel
      *     subscription. If this parameter is not specified, all registered callbacks are canceled.
      *     <br>Default value: Default behavior: Cancel all registered noise reduction mode change callbacks by default.
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
