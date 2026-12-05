@@ -54,8 +54,7 @@ declare namespace userAuth {
    */
   const MAX_ALLOWABLE_REUSE_DURATION: 300000;
   /**
-   * 永久锁定时长，单位为毫秒。取值为0x7fffffffff，代表认证永久锁定，不代表具体锁定时长。
-   * 取值范围为全体整数。
+   * 复用解锁认证结果最大有效时长，值为300000毫秒（5分钟）。用于限制认证结果复用的最大时长，防止长时间复用过期的认证结果带来的安全风险。
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @stagemodelonly
@@ -74,8 +73,7 @@ declare namespace userAuth {
   const PERMANENT_LOCKOUT_DURATION: int = 0x7fffffff;
 
   /**
-   * 永久锁定时长，单位为毫秒。取值为0x7fffffffff，代表认证永久锁定，不代表具体锁定时长。
-   * 取值范围为全体整数。
+   * 永久冻结时间，值为0x7fffffff毫秒。当认证不通过次数达到上限后，认证器将进入永久冻结状态，此时需要通过PIN认证才能解锁。
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @stagemodelonly
@@ -778,6 +776,15 @@ declare namespace userAuth {
     FINGERPRINT = 4,
 
     /**
+     * 恢复密钥。一种特殊的PIN认证类型。用户忘记PIN后，可使用此前录入的恢复密钥重置PIN。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    RECOVERY_KEY = 8,
+
+    /**
      * 隐私密码。一种特殊的PIN认证类型，一般用于解锁后的用户二次访问控制（即在设备解锁后，用户访问特定应用或内容前需再次进行身份验证）。例如用户可以选择使用隐私密码保护应用锁（应用锁是一种对应用启动进行二次验证的功能，可防止他人打
      * 开用户的应用），从而阻止知道锁屏密码的家人访问自己的某些应用。
      *
@@ -799,7 +806,173 @@ declare namespace userAuth {
      * @atomicservice
      * @since 26.0.0 dynamic&static
      */
-    COMPANION_DEVICE = 64
+    COMPANION_DEVICE = 64,
+
+    /**
+     * 自定义认证。用户通过预先配置的三方自定义认证凭据完成认证。主要用于使用UKey、短信、扫码等方式登录设备的场景。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOM = 128
+  }
+
+  /**
+   * 表示认证意图枚举。认证意图标识认证执行的业务场景，便于系统应用对应的认证策略。
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  enum AuthIntent {
+    /**
+     * 用于解锁设备或应用的认证。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    UNLOCK = 1,
+
+    /**
+     * 静默认证，认证过程中无需用户交互。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    SILENT_AUTH = 2,
+
+    /**
+     * 通过回答预设的安全问题完成认证。用户答对预先设置的安全问题即视为认证成功，常用于用户忘记锁屏密码时的身份认证。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    QUESTION_AUTH = 3,
+
+    /**
+     * 使用已废弃的密码完成认证、锁屏密码修改后，旧密码即被废弃；忘记当前密码的用户可使用旧密码完成认证，认证通过后重置锁屏密码。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    ABANDONED_PIN_AUTH = 4,
+
+    /**
+     * 用于提权请求的认证。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    SUDO_PIN_AUTH = 5
+  }
+
+  /**
+   * 表示远程认证的可选参数集合。
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  interface RemoteAuthOptions {
+    /**
+     * 凭据校验方的网络ID，默认为空字符串。
+     * 最大长度为64字符。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    verifierNetworkId?: string;
+
+    /**
+     * 凭据采集方的网络ID，默认为空字符串。
+     * 最大长度为64字符。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    collectorNetworkId?: string;
+
+    /**
+     * 凭据采集方的令牌ID，默认为undefined。
+     * 取值限定为整数。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    collectorTokenId?: int;
+  }
+
+  /**
+   * 表示定时认证令牌的兑换计划。整体有效期为[S, E)，其中S为validStartTime的值，E为validEndTime的值。不指定validStartTime时，计划从令牌签发时刻开始；不指定validEndTime时，计划无时间限制。不指定windowConfig时，整个[S, E)为一个可兑换窗口；指定windowConfig时，令牌仅在起点为S + n * windowConfig.repeatInterval（n为非负整数）、长度为windowConfig.windowDuration的窗口内可兑换，每个窗口在E处截断。
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  interface TokenRedemptionSchedule {
+    /**
+     * 整体有效期的开始时间，epoch毫秒，long（64位）类型，同时是第一个兑换窗口的锚点。默认为undefined，表示计划从令牌签发时刻开始。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    validStartTime?: long;
+
+    /**
+     * 整体有效期的结束时间，epoch毫秒，long（64位）类型，不含该时间点。取值必须大于validStartTime。默认为undefined，表示计划无时间限制。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    validEndTime?: long;
+
+    /**
+     * 周期性兑换窗口的配置，默认为undefined。不指定时，整个[validStartTime, validEndTime)为一个兑换窗口。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    windowConfig?: RedemptionWindow;
+  }
+
+  /**
+   * 表示定时认证令牌可兑换的周期性窗口。TokenRedemptionSchedule的validStartTime为第一个窗口的锚点，每个窗口在validEndTime处截断。
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  interface RedemptionWindow {
+    /**
+     * 相邻两个窗口起点之间的间隔，单位为毫秒。取值必须大于0，且不小于windowDuration，也不小于1小时（3600000毫秒）。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    repeatInterval: long;
+
+    /**
+     * 每个兑换窗口的时长，单位为毫秒。取值必须大于0，且不大于repeatInterval。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    windowDuration: long;
   }
 
   /**
@@ -1084,19 +1257,19 @@ declare namespace userAuth {
   /**
    * 查询指定类型和等级的认证能力是否支持。该接口用于检查当前设备是否支持指定的认证类型和认证可信等级，帮助应用在发起认证前判断认证能力是否可用，从而避免不必要的认证不通过。若查询通过（无错误抛出），表示认证能力可用；若抛出错误，应用应
    * 根据错误码判断具体原因并采取相应处理。
-   * 
+   *
    * 错误码返回顺序说明：
-   * 
+   *
    * 如果未注册对应执行器，系统不支持该认证能力，需返回12500005。
-   * 
+   *
    * 如果已注册对应执行器，功能未禁用，但认证安全等级低于业务指定时，需返回12500006。
-   * 
+   *
    * 如果已注册对应执行器，功能未禁用，但用户未注册凭据时，需返回12500010。
-   * 
+   *
    * 如果已注册对应执行器，功能未禁用，但密码过期时，需返回12500013。
-   * 
+   *
    * 注意：
-   * 
+   *
    * 若用户注册的锁屏口令是4位PIN时，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。
    *
    * @permission ohos.permission.ACCESS_BIOMETRIC
@@ -1104,8 +1277,8 @@ declare namespace userAuth {
    *     <br>**说明**：
    *     <br>从API版本11开始支持PIN查询。
    *     <br>从API版本26.0.0开始支持COMPANION_DEVICE查询。
-   * @param { AuthTrustLevel } authTrustLevel - 认证信任等级。用于指定查询的认证可信等级，有效值为ATL1(10000)、ATL2(20000)、ATL3(30000)、ATL4(40000
-   *     )。等级越高，对认证方案的活体检测能力要求越高。
+   * @param { AuthTrustLevel } authTrustLevel - 认证信任等级。用于指定查询的认证可信等级，有效值为ATL1(10000)、ATL2(20000)、ATL3(30000)、ATL4(40000)。
+   *      等级越高，对认证方案的活体检测能力要求越高。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 12500002 - General operation error.
@@ -1488,6 +1661,49 @@ declare namespace userAuth {
      * @since 23 dynamic&static
      */
     credentialIdList?: Uint8Array[];
+
+    /**
+     * 认证意图，默认为undefined。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    authIntent?: AuthIntent;
+
+    /**
+     * 远程认证选项，默认为undefined。不能与scheduledAuthTokenOptions同时指定。该参数仅系统认证支持（例如
+     * [getSystemUserAuthInstance]{@link userAuth.getSystemUserAuthInstance}）；在
+     * [getUserAuthInstance]{@link userAuth.getUserAuthInstance}中指定会导致参数错误。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    remoteAuthOptions?: RemoteAuthOptions;
+
+    /**
+     * 身份认证的附加信息，默认为undefined。
+     * 最大长度为10000字符。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    additionalInfo?: string;
+
+    /**
+     * 签发定时认证令牌的选项，默认为undefined。不指定时签发普通认证令牌。不能与remoteAuthOptions同时指定。该参数仅系统认证支持
+     * （例如[getSystemUserAuthInstance]{@link userAuth.getSystemUserAuthInstance}）；在
+     * [getUserAuthInstance]{@link userAuth.getUserAuthInstance}中指定会导致参数错误。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    scheduledAuthTokenOptions?: TokenRedemptionSchedule[];
   }
 
   /**
@@ -1596,6 +1812,26 @@ declare namespace userAuth {
     token?: Uint8Array;
 
     /**
+     * 认证冻结前剩余的认证尝试次数。值为-1表示当前认证不适用剩余次数信息。
+     * 取值限定为整数。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    remainingAuthAttempts?: int;
+
+    /**
+     * 认证的锁定时长，单位为毫秒。值为-1表示认证未被锁定。
+     * 取值限定为整数。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    lockoutDuration?: int;
+
+    /**
      * 认证通过时，返回实际使用的认证类型。当[AuthParam]{@link userAuth.AuthParam}的authType指定了多种认证类型时，此字段标识用户实际选择并完成认证的类型。
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
@@ -1615,13 +1851,52 @@ declare namespace userAuth {
      * @since 23 static
      */
     enrolledState?: EnrolledState;
+
+    /**
+     * 下一认证阶段的锁定时长，单位为毫秒。存在后续锁定阶段时返回该参数；未返回该参数时表示没有后续锁定阶段。
+     * 取值限定为整数。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    nextPhaseLockoutDuration?: int;
+
+    /**
+     * 当前认证中匹配成功的凭据ID。用于将认证结果与具体凭据关联。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    credentialId?: Uint8Array;
+
+    /**
+     * 完成认证的用户ID。未返回该参数时，表示当前用户。
+     * 取值限定为整数。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    userId?: int;
+
+    /**
+     * 认证使用的锁屏密码的有效期，单位为毫秒。系统策略配置了锁屏密码有效期时返回该参数；未返回该参数时表示未配置锁屏密码有效期。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    pinValidityPeriod?: long;
   }
 
   /**
    * 回调函数，返回认证结果。认证成功时，可以通过UserAuthResult获取到认证成功的令牌信息。
    *
-   * @param { UserAuthResult } result - Authentication result information.
+   * @param { UserAuthResult } result - 用户认证结果。包含认证结果码、认证令牌等信息。
    * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @since 26.1.0 dynamic
    * @since 23 static
    */
   type AuthCallbackOnResultFunc = (result: UserAuthResult) => void;
@@ -1769,12 +2044,21 @@ declare namespace userAuth {
      * @since 23 static
      */
     tipCode: UserAuthTipCode;
+
+    /**
+     * 中间状态对应的扩展信息。该字段仅通过[SystemUserAuthInstance.onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}返回；对于UserAuthInstance的认证提示回调，该字段为undefined。认证执行器未提供扩展信息时，返回空的Uint8Array。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    extraInfo?: Uint8Array;
   }
 
   /**
    * 回调函数，返回认证中间状态。该回调用于在认证过程中获取各种中间状态信息，包括每次认证不通过、冻结状态、界面加载和释放等。通过订阅这些中间状态，应用可以在认证过程中提供更精细的用户交互和状态管理。
    *
-   * @param { AuthTipInfo } authTipInfo - 认证中间状态。包含认证类型(tipType)和状态码(tipCode)。应用应根据tipCode执行相应处理：
+   * @param { AuthTipInfo } authTipInfo - 认证中间状态。包含认证类型（tipType）、状态码（tipCode）和可选的扩展信息（extraInfo）。应用应根据tipCode执行相应处理：
    *     <br>- COMPARE_FAILURE(1)：提示用户重新尝试。
    *     <br>- TIMEOUT(2)：提示用户操作超时。
    *     <br>- TEMPORARILY_LOCKED(3)：提示用户等待冻结解除。
@@ -1834,7 +2118,7 @@ declare namespace userAuth {
      * 订阅用户身份认证的最终结果。通过该接口获取到的是用户在认证控件完成身份认证交互后的最终身份认证结果。认证控件消失前，用户中间的认证失败尝试并不会通过该接口返回。
      * 如果需要感知整个认证过程中用户的每一次认证失败尝试，请通过[on('authTip')]{@link userAuth.UserAuthInstance.on_authTip}接口订阅。
      *
-     * @param { IAuthCallback } callback - Callback used to return the user authentication result.
+     * @param { IAuthCallback } callback - 用于返回认证结果的回调函数。
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
@@ -1873,7 +2157,7 @@ declare namespace userAuth {
      * >
      * > 需要使用已经成功订阅事件的[UserAuthInstance]{@link userAuth.UserAuthInstance}对象调用该接口进行取消订阅。
      *
-     * @param { IAuthCallback } [callback] - Callback to unregister.
+     * @param { IAuthCallback } [callback] - 要取消订阅的回调函数。
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
@@ -1889,7 +2173,9 @@ declare namespace userAuth {
      *
      * > **说明：**
      * >
-     * > 每个UserAuthInstance只能进行一次认证，需要再次认证时，必须重新获取UserAuthInstance。
+     * > <ul>
+     * > <li>每个UserAuthInstance只能进行一次认证，需要再次认证时，必须重新获取UserAuthInstance。</li>
+     * > <li>当应用需要发起后台认证时，需申请ohos.permission.USER_AUTH_FROM_BACKGROUND，该能力及权限仅面向系统应用开放。</li></ul>
      *
      * @permission ohos.permission.ACCESS_BIOMETRIC [since 10 - 19]
      * @permission ohos.permission.ACCESS_BIOMETRIC or ohos.permission.USER_AUTH_FROM_BACKGROUND [since 20]
@@ -2022,6 +2308,139 @@ declare namespace userAuth {
    * @since 23 static
    */
   function getUserAuthInstance(authParam: AuthParam, widgetParam: WidgetParam): UserAuthInstance;
+
+  /**
+   * 获取[SystemUserAuthInstance]{@link userAuth.SystemUserAuthInstance}对象，执行系统用户身份认证。该接口面向不控制认证界面的系统服务：不涉及控件配置，认证弹窗由系统托管并采用默认样式。
+   *
+   * > **说明：**
+   * >
+   * > 每个SystemUserAuthInstance只能进行一次认证，需要再次认证时，必须重新获取SystemUserAuthInstance。认证完成后（无论成功或失败），该实例将无法再次使用。
+   *
+   * @permission ohos.permission.ACCESS_USER_AUTH_INTERNAL
+   * @param { AuthParam } authParam - 用户认证相关参数。包含挑战值、认证类型列表、认证可信等级、待签发认证令牌的选项等。authType必须且只能包含一种认证类型，不支持空列表或多种认证类型。
+   * @returns { SystemUserAuthInstance } SystemUserAuthInstance对象。获取实例后，需调用
+   *     [onResult]{@link userAuth.SystemUserAuthInstance.onResult}订阅认证结果，再调用
+   *     [start]{@link userAuth.SystemUserAuthInstance.start}启动认证。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 12500002 - General operation error.
+   * @throws { BusinessError } 12500005 - The authentication type is not supported.
+   * @throws { BusinessError } 12500006 - The authentication trust level is not supported.
+   * @throws { BusinessError } 12500008 - The parameter is out of range.
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  function getSystemUserAuthInstance(authParam: AuthParam): SystemUserAuthInstance;
+
+  /**
+   * 表示系统用户身份认证实例，供系统服务在无控件配置的情况下执行用户身份认证。认证弹窗由系统托管并采用默认样式。
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  interface SystemUserAuthInstance {
+    /**
+     * 订阅用户身份认证结果。仅最终的认证结果（成功或失败）会通过该回调返回。如需感知认证中间信息，请使用
+     * [onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}。
+     *
+     * @param { AuthCallbackOnResultFunc } callback - 用于返回用户身份认证结果的回调函数。
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    onResult(callback: AuthCallbackOnResultFunc): void;
+
+    /**
+     * 取消订阅用户身份认证结果。
+     *
+     * > **说明：**
+     * >
+     * > 需要使用订阅事件时的[SystemUserAuthInstance]{@link userAuth.SystemUserAuthInstance}实例调用该接口进行取消订阅。
+     *
+     * @param { AuthCallbackOnResultFunc } [callback] - 需要取消订阅的回调函数。不传该参数时，取消通过
+     *     [onResult]{@link userAuth.SystemUserAuthInstance.onResult}注册的所有回调。
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    offResult(callback?: AuthCallbackOnResultFunc): void;
+
+    /**
+     * 订阅标准化的认证中间信息。仅返回可由[UserAuthType]{@link userAuth.UserAuthType}和
+     * [UserAuthTipCode]{@link userAuth.UserAuthTipCode}表示的信息；无法映射到这两个枚举的执行器特定取值不会通过该接口返回。
+     *
+     * @param { AuthTipCallback } callback - 用于返回标准化认证中间信息的回调函数。认证类型、提示码和扩展信息由AuthTipInfo承载。
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    onAcquireInfo(callback: AuthTipCallback): void;
+
+    /**
+     * 取消订阅标准化的认证中间信息。
+     *
+     * > **说明：**
+     * >
+     * > 需要使用订阅事件时的[SystemUserAuthInstance]{@link userAuth.SystemUserAuthInstance}实例调用该接口进行取消订阅。
+     *
+     * @param { AuthTipCallback } [callback] - 需要取消订阅的回调函数。不传该参数时，取消通过
+     *     [onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}注册的所有回调。
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    offAcquireInfo(callback?: AuthTipCallback): void;
+
+    /**
+     * 发起系统用户身份认证。认证弹窗由系统托管并采用默认样式。
+     *
+     * > **说明：**
+     * >
+     * > 每个SystemUserAuthInstance实例只能用于一次认证。需要再次认证时，必须重新获取SystemUserAuthInstance实例。
+     *
+     * @permission ohos.permission.ACCESS_USER_AUTH_INTERNAL
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported.
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @throws { BusinessError } 12500003 - Authentication canceled.
+     * @throws { BusinessError } 12500005 - The authentication type is not supported.
+     * @throws { BusinessError } 12500006 - The authentication trust level is not supported.
+     * @throws { BusinessError } 12500009 - Authentication is locked out.
+     * @throws { BusinessError } 12500010 - The type of credential has not been enrolled.
+     * @throws { BusinessError } 12500013 - Operation failed because of PIN expired.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    start(): void;
+
+    /**
+     * 取消本次认证。
+     *
+     * > **说明：**
+     * >
+     * > 需要使用正在认证的[SystemUserAuthInstance]{@link userAuth.SystemUserAuthInstance}实例调用该接口。
+     *
+     * @permission ohos.permission.ACCESS_USER_AUTH_INTERNAL
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    cancel(): void;
+  }
 
   /**
    * 用户身份认证的通知类型枚举。该枚举定义了系统支持的通知类型，用于标识通知的来源。
@@ -2206,7 +2625,7 @@ declare namespace userAuth {
     PIN_EXPIRED = 12500013,
 
     /**
-     * AuthToken校验失败。verifyAuthToken系统接口错误码，表示验证的AuthToken完整性校验失败，令牌可能被篡改或损坏。
+     * AuthToken校验失败。verifyAuthToken和redeemScheduledAuthToken系统接口错误码，表示令牌完整性校验失败，令牌可能被篡改或损坏。
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -2216,7 +2635,7 @@ declare namespace userAuth {
     AUTH_TOKEN_CHECK_FAILED = 12500015,
 
     /**
-     * AuthToken已过期。verifyAuthToken系统接口错误码，表示AuthToken的签发时间至发起验证时的时间间隔超过传入的最大有效时长（allowableDuration）。
+     * AuthToken已过期。verifyAuthToken和redeemScheduledAuthToken系统接口错误码。对于verifyAuthToken，AuthToken的签发时间至发起验证时的时间间隔超过传入的最大有效时长（allowableDuration），或当前时间不在定时认证令牌声明的整体有效期内；对于redeemScheduledAuthToken，当前时间不在令牌声明的整体有效期内。
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -2233,7 +2652,35 @@ declare namespace userAuth {
      * @since 20 dynamic
      * @since 23 static
      */
-    REUSE_AUTH_RESULT_FAILED = 12500017
+    REUSE_AUTH_RESULT_FAILED = 12500017,
+
+    /**
+     * 当前时间不在定时认证令牌的兑换窗口内。redeemScheduledAuthToken系统接口错误码，表示兑换操作发生在令牌声明的兑换窗口之外。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    AUTH_TOKEN_NOT_IN_WINDOW = 12500018,
+
+    /**
+     * 定时认证令牌绑定的凭据已删除或变更。verifyAuthToken和redeemScheduledAuthToken系统接口错误码，表示令牌绑定的凭据与已录入的凭据不再匹配。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    AUTH_TOKEN_CREDENTIAL_INVALID = 12500019,
+
+    /**
+     * 兑换调用者与执行认证的调用者不一致。redeemScheduledAuthToken系统接口错误码，表示兑换操作不是由发起认证获取定制认证令牌的应用触发的。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    AUTH_TOKEN_CALLER_MISMATCH = 12500020
   }
 
   /**
@@ -2296,7 +2743,7 @@ declare namespace userAuth {
     /**
      * 身份认证控件取消订阅来自用户认证框架的命令。
      *
-     * @param { IAuthWidgetCallback } [callback] - Callback to unregister.
+     * @param { IAuthWidgetCallback } [callback] - 要取消订阅的回调函数。
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
@@ -2479,9 +2926,6 @@ declare namespace userAuth {
 
   /**
    * 用户识别状态枚举。
-   * 
-   * **设备行为差异：** 该接口仅在Car设备中可正常调用，在其他设备类型中返回null。
-   * 
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @stagemodelonly
@@ -2621,8 +3065,7 @@ declare namespace userAuth {
     /**
      * 取消订阅用户识别结果变化事件。
      *
-     * @param { UserRecognitionResultCallback } [callback] - 要取消的回调。仅可取消通过本实例
-     *     [onUserRecognitionChange]{@link userAuth.UserRecognitionMgr.on}订阅的回调；不指定则取消本实例下所有已注册的回调。
+     * @param { UserRecognitionResultCallback } [callback] -
      * @throws { BusinessError } 12500002 - General operation error.
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @stagemodelonly

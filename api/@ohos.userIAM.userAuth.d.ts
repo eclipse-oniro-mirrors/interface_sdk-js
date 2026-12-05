@@ -59,8 +59,9 @@ declare namespace userAuth {
    */
   const MAX_ALLOWABLE_REUSE_DURATION: 300000;
   /**
-   * Maximum reuse duration of the authentication result, in milliseconds. The value is 300000.
-   * The value range is all integers.
+   * Maximum validity period of the multiplexing unlocking authentication result. The value is 300000 ms(5 minutes).
+   * This parameter specifies the maximum duration for reusing authentication results to prevent security risks caused
+   * by reusing expired authentication results for a long time.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @stagemodelonly
@@ -81,8 +82,9 @@ declare namespace userAuth {
   const PERMANENT_LOCKOUT_DURATION: int = 0x7fffffff;
 
   /**
-   * Permanent lockout duration, in milliseconds. The value is 0x7fffffff.
-   * The value range is all integers.
+   * Permanent freezing time. The value is 0x7fffffff, in milliseconds. When the number of authentication failures
+   * reaches the upper limit, the authenticator enters the permanently frozen state. In this case, the authenticator can
+   * be unlocked only after the PIN authentication is passed.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @stagemodelonly
@@ -816,6 +818,16 @@ declare namespace userAuth {
     FINGERPRINT = 4,
 
     /**
+     * Recovery key. A special type of PIN authentication. If the user forgets the PIN, the PIN can be reset using the
+     * recovery key that was previously entered.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    RECOVERY_KEY = 8,
+
+    /**
      * Privacy PIN. It is a special PIN authentication type, which is generally used for secondary access control after
      * the screen is unlocked. (That is, after the device is unlocked, the user needs to be authenticated again before
      * accessing specific apps or content.) For example, a user can use the privacy PIN to protect the application lock
@@ -844,7 +856,191 @@ declare namespace userAuth {
      * @atomicservice
      * @since 26.0.0 dynamic&static
      */
-    COMPANION_DEVICE = 64
+    COMPANION_DEVICE = 64,
+
+    /**
+     * User-defined authentication: Users are authenticated using pre-configured third-party user-defined authentication
+     * credentials. This mode is used to log in to a device through UKey, SMS, or QR code scanning.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOM = 128
+  }
+
+  /**
+   * Indicates the authentication intention enumeration. The authentication intention identifies the service scenario
+   * where the authentication is performed, facilitating the system to apply the corresponding authentication policy.
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  enum AuthIntent {
+    /**
+     * Authentication for unlocking a device or app.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    UNLOCK = 1,
+
+    /**
+     * Silent authentication: No user interaction is required during authentication.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    SILENT_AUTH = 2,
+
+    /**
+     * Complete authentication by answering preset security questions. If a user answers a preset security question
+     * correctly, the authentication succeeds. The authentication is usually performed when the user forgets the lock
+     * screen password.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    QUESTION_AUTH = 3,
+
+    /**
+     * After the old password is used for authentication and the screen lock password is changed, the old password is
+     * discarded. If the user forgets the current password, the user can use the old password to complete the
+     * authentication. After the authentication succeeds, the lock screen password is reset.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    ABANDONED_PIN_AUTH = 4,
+
+    /**
+     * Used to authenticate privilege escalation requests.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    SUDO_PIN_AUTH = 5
+  }
+
+  /**
+   * Indicates the set of optional parameters for remote authentication.
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  interface RemoteAuthOptions {
+    /**
+     * Network ID of the credential verifier. The default value is an empty string. The value contains a maximum of 64
+     * characters.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    verifierNetworkId?: string;
+
+    /**
+     * Network ID of the credential collector. The default value is an empty string. The value contains a maximum of 64
+     * characters.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    collectorNetworkId?: string;
+
+    /**
+     * Token ID of the credential collector. The default value is undefined. The value must be an integer.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    collectorTokenId?: int;
+  }
+
+  /**
+   * Indicates the scheduled authentication token redemption plan. The overall validity period is[S, E), where S is the
+   * value of validStartTime and E is the value of validEndTime. If validStartTime is not specified, the plan starts
+   * from the time when the token is issued. If validEndTime is not specified, there is no time limit for the plan. If
+   * windowConfig is not specified, the whole[S, E) is a convertible window. When windowConfig is specified, the token
+   * is redeemable only in windows whose start point is S + n * windowConfig.repeatInterval(n is a non-negative integer)
+   * and length windowConfig.windowDuration. Each window is truncated at E.
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  interface TokenRedemptionSchedule {
+    /**
+     * Start time of the overall validity period, in epoch milliseconds. The value is of the long(64-bit) type and is
+     * the anchor point of the first redemption window. The default value is undefined, indicating that the plan starts
+     * from the time when the token is issued.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    validStartTime?: long;
+
+    /**
+     * End time of the overall validity period, in epoch milliseconds. The value is of the long(64-bit) type, excluding
+     * the time point. The value must be greater than the value of validStartTime. The default value is undefined,
+     * indicating that the schedule has no time limit.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    validEndTime?: long;
+
+    /**
+     * Configuration of the recurring exchange window. The default value is undefined. If this parameter is not
+     * specified, the entire[validStartTime, validEndTime) is a redemption window.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    windowConfig?: RedemptionWindow;
+  }
+
+  /**
+   * Indicates the periodic window in which a timed authentication token can be redeemed. The validStartTime of
+   * TokenRedemptionSchedule is the anchor of the first window. Each window is truncated at the validEndTime.
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  interface RedemptionWindow {
+    /**
+     * Interval between the start points of two adjacent windows, in milliseconds. The value must be greater than 0, not
+     * less than windowDuration, and not less than 1 hour(3600000 ms).
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    repeatInterval: long;
+
+    /**
+     * Duration of each redemption window, in milliseconds. The value must be greater than 0 and not greater than
+     * repeatInterval.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    windowDuration: long;
   }
 
   /**
@@ -923,8 +1119,11 @@ declare namespace userAuth {
    *
    * It consists of the fields in **Type** in the following table.
    *
-   * @unionmember { 'result' } If the first parameter of [on]{@link userAuth.AuthInstance.on} is **tip**, the
-   *     [callback]{@link userAuth.AuthEvent.callback} returns the authentication tip information.
+   * @unionmember { 'result' } When the first parameter of the [on]{@link userAuth.AuthInstance.on} interface is result:
+   * [callback]{@link userAuth.AuthEvent.callback} Callback to return the authentication result.
+   * @unionmember { 'tip' } When the first parameter of the [on]{@link userAuth.AuthInstance.on} interface is tip:
+   * [callback]{@link userAuth.AuthEvent.callback} Callback to return the prompt information in the authentication
+   * operation.
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @since 9 dynamiconly
    * @deprecated since 11
@@ -1149,13 +1348,13 @@ declare namespace userAuth {
   }
 
   /**
-   * Checks whether the specified authentication capability is supported. This API is used to check whether the current
-   * device supports the specified authentication type and authentication trust level. It helps an application determine
-   * whether the authentication capability is available before initiating authentication, thereby avoiding unnecessary
-   * authentication failures. If the query is successful (no error is thrown), the authentication capability is
-   * available. If an error is thrown, the application should determine the cause based on the error code and take
-   * appropriate measures.
-   * 
+   * Query whether the authentication capability of a specified type and level is supported. This interface is used to
+   * check whether the current device supports the specified authentication type and authentication trust level. This
+   * helps applications determine whether the authentication capability is available before initiating authentication,
+   * preventing unnecessary authentication failures. If the query is successful(no error is thrown), the authentication
+   * capability is available. If an error is thrown, the application should
+   * Determine the specific cause based on the error code and take corresponding measures.
+   *
    * Error code return sequence description:
    *
    * If the corresponding executor is not registered, the system does not support the authentication capability and
@@ -1170,7 +1369,7 @@ declare namespace userAuth {
    * If the corresponding executor has been registered, the function is not disabled, but the password expires, 12500013
    * needs to be returned.
    *
-   * Note:
+   *Note:
    *
    * If the screen lock password is a 4-digit PIN, the authentication trust level is ATL3. When this interface is
    * invoked to query whether ATL4 password authentication is supported, 12500010 is returned.
@@ -1181,10 +1380,9 @@ declare namespace userAuth {
    *     <br>Note:
    *     <br>PIN is supported since API version 11.
    *     <br>COMPANION_DEVICE query is supported since API version 26.0.0.
-   * @param { AuthTrustLevel } authTrustLevel - Authentication trust level. This parameter specifies the authentication
-   *     trust level to be queried. The valid values are **ATL1(10000)**, **ATL2(20000)**, **ATL3(30000)**, and
-   *     **ATL4(40000)**. A higher level indicates a higher requirement on the liveness detection capability of the
-   *     authentication solution.
+   * @param { AuthTrustLevel } authTrustLevel - Authentication trust level. This parameter specifies the
+   *     authentication trust level to be queried. The value can be ATL1(10000), ATL2(20000), ATL3(30000), or ATL4(
+   *     40000). The higher the level, the higher the liveness detection capability of the certification scheme.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 12500002 - General operation error.
@@ -1657,6 +1855,52 @@ declare namespace userAuth {
      * @since 23 dynamic&static
      */
     credentialIdList?: Uint8Array[];
+
+    /**
+     * Authentication intention. The default value is undefined.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    authIntent?: AuthIntent;
+
+    /**
+     * Remote authentication option. The default value is undefined. This parameter cannot be specified together with
+     * scheduledAuthTokenOptions. This parameter is supported only by system authentication(for example,
+     * [getSystemUserAuthInstance]{@link userAuth.getSystemUserAuthInstance}). Specifying in
+     * [getUserAuthInstance]{@link userAuth.getUserAuthInstance} results in parameter errors.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    remoteAuthOptions?: RemoteAuthOptions;
+
+    /**
+     * Additional information for identity authentication. The default value is undefined. The maximum length is 10000
+     * characters.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    additionalInfo?: string;
+
+    /**
+     * Indicates the option for issuing a timed authentication token. The default value is undefined. If this parameter
+     * is not specified, a common authentication token is issued. This parameter cannot be specified together with
+     * remoteAuthOptions. This parameter is supported only by system authentication(for example,
+     * [getSystemUserAuthInstance]{@link userAuth.getSystemUserAuthInstance}). Specifying in
+     * [getUserAuthInstance]{@link userAuth.getUserAuthInstance} results in parameter errors.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    scheduledAuthTokenOptions?: TokenRedemptionSchedule[];
   }
 
   /**
@@ -1792,6 +2036,26 @@ declare namespace userAuth {
     token?: Uint8Array;
 
     /**
+     * Number of remaining authentication attempts before authentication is frozen. A value of - 1 indicates that the
+     * remaining number of times is not applicable to the current authentication. The value must be an integer.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    remainingAuthAttempts?: int;
+
+    /**
+     * Authentication lockout duration, in milliseconds. A value of - 1 indicates that authentication is not locked. The
+     * value must be an integer.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    lockoutDuration?: int;
+
+    /**
      * Authentication type that is actually used when the authentication is successful. If multiple authentication types
      * are specified in the **authType** field of [AuthParam]{@link userAuth.AuthParam}, this field identifies the
      * authentication type that the user selects and completes.
@@ -1816,14 +2080,58 @@ declare namespace userAuth {
      * @since 23 static
      */
     enrolledState?: EnrolledState;
+
+    /**
+     * Locking duration of the next authentication phase, in milliseconds. This parameter is returned when there is a
+     * subsequent lock phase. If this parameter is not returned, there is no subsequent lock phase. The value must be an
+     * integer.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    nextPhaseLockoutDuration?: int;
+
+    /**
+     * ID of the credential that is successfully matched in the current authentication. Used to associate authentication
+     * results with specific credentials.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    credentialId?: Uint8Array;
+
+    /**
+     * ID of the user who completes the authentication. If this parameter is not returned, it indicates the current
+     * user. The value must be an integer.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    userId?: int;
+
+    /**
+     * Validity period of the screen lock password used for authentication, in milliseconds. This parameter is returned
+     * when the screen lock password validity period is configured in the system policy. If this parameter is not
+     * returned, the screen lock password validity period is not configured.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    pinValidityPeriod?: long;
   }
 
   /**
    * Called to return the authentication result. If the authentication is successful,
    * UserAuthResult contains the token information.
    *
-   * @param { UserAuthResult } result - Authentication result information.
+   * @param { UserAuthResult } result - User authentication result. Information such as the authentication result code
+   *     and authentication token.
    * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @since 26.1.0 dynamic
    * @since 23 static
    */
   type AuthCallbackOnResultFunc = (result: UserAuthResult) => void;
@@ -2008,6 +2316,18 @@ declare namespace userAuth {
      * @since 23 static
      */
     tipCode: UserAuthTipCode;
+
+    /**
+     * Extended information corresponding to the intermediate state. This field is returned only through
+     * [SystemUserAuthInstance.onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}. For the
+     * authentication prompt callback of UserAuthInstance, this field is undefined. If the authentication executor does
+     * not provide extended information, an empty Uint8Array is returned.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    extraInfo?: Uint8Array;
   }
 
   /**
@@ -2016,18 +2336,17 @@ declare namespace userAuth {
    * release of the authentication screen. By subscribing to these intermediate statuses, the application can provide
    * more refined user interaction and status management during the authentication process.
    *
-   * @param { AuthTipInfo } authTipInfo - Intermediate authentication status. It contains the authentication type (
-   *     **tipType**) and status code (**tipCode**). The application should perform the corresponding processing based
-   *     on the value of **tipCode**:
-   *     <br>- **COMPARE_FAILURE(1)**: Prompt the user to try again.
-   *     <br>- **TIMEOUT(2)**: Prompt the user that the operation has timed out.
-   *     <br>- **TEMPORARILY_LOCKED(3)**: Prompt the user to wait for unlocking.
-   *     <br>- **PERMANENTLY_LOCKED(4)**: Prompt the user to use PIN authentication.
-   *     <br>- **WIDGET_LOADED(5)**: The authentication screen has been loaded and initialization can be performed.
-   *     <br>- **WIDGET_RELEASED(6)**: The authentication screen has been released, and the subsequent operations can be
-   *     performed.
-   *     <br>- **COMPARE_FAILURE_WITH_FROZEN(7)**: Prompt the user that the authentication fails and the authenticator
-   *     is locked.
+   * @param { AuthTipInfo } authTipInfo - Intermediate status of authentication. Contains the authentication type(
+   *     tipType), status code(tipCode), and optional extended information(extraInfo). The application should perform
+   *     the following operations based on tipCode:
+   *     <br>- COMPARE_FAILURE(1): prompts the user to try again.
+   *     <br>- TIMEOUT(2): indicates that the operation times out.
+   *     <br>- TEMPORARILY_LOCKED(3): prompts the user to wait for the freeze to be released.
+   *     <br>-PERMANENTLY_LOCKED(4): The system prompts the user to unlock the PIN.
+   *     <br>- WIDGET_LOADED(5): The authentication interface has been loaded and can be initialized.
+   *     <br>- WIDGET_RELEASED(6): The authentication page has been released and subsequent operations can be performed.
+   *     <br>- COMPARE_FAILURE_with_FROzen(7): A message is displayed, indicating that the user fails to be
+   *     authenticated and has been frozen.
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @atomicservice
    * @since 20 dynamic
@@ -2095,7 +2414,7 @@ declare namespace userAuth {
      * perceive each authentication failure, use the [on('authTip')]{@link userAuth.UserAuthInstance.on_authTip} API for
      * subscription.
      *
-     * @param { IAuthCallback } callback - Callback used to return the user authentication result.
+     * @param { IAuthCallback } callback - Callback function used to return the authentication result.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
@@ -2144,7 +2463,7 @@ declare namespace userAuth {
      * <br>The UserAuthInstance instance used to invoke this API must be the one used to subscribe to the event.
      * </p>
      *
-     * @param { IAuthCallback } [callback] - Callback to unregister.
+     * @param { IAuthCallback } [callback] - Callback function to unsubscribe from.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
@@ -2156,14 +2475,18 @@ declare namespace userAuth {
     offResult(callback?: IAuthCallback): void;
 
     /**
-     * Starts authentication. This API is commonly used in the following service scenarios: initiating identity
-     * authentication when a user taps the payment button; performing authentication when a user logs in to an
-     * application; confirming identity when a user accesses sensitive data or performs sensitive operations.
+     * Start authentication. This interface is used in the following service scenarios: Identity authentication is
+     * initiated when a user clicks the payment button. Authenticate users when logging in to the application. Identity
+     * verification is performed when users access sensitive data or perform sensitive operations.
      *
-     * > **NOTE**
-     *
-     * > Each **UserAuthInstance** can be used for authentication only once. To perform authentication again, you must
-     * > obtain a new **UserAuthInstance**.
+     * > **Note: * *
+     * >
+     * > <ul>
+     * > <li>A UserAuthInstance can be authenticated only once. If authentication is required again, the
+     * > UserAuthInstance must be obtained again. </li>
+     * > <li>When an application needs to initiate background authentication, it needs to apply for
+     * > ohos.permission.USER_AUTH_FROM_BACKGROUND. This capability and permission are available only to system
+     * > applications. </li></ul>
      *
      * @permission ohos.permission.ACCESS_BIOMETRIC [since 10 - 19]
      * @permission ohos.permission.ACCESS_BIOMETRIC or ohos.permission.USER_AUTH_FROM_BACKGROUND [since 20]
@@ -2320,6 +2643,163 @@ declare namespace userAuth {
    * @since 23 static
    */
   function getUserAuthInstance(authParam: AuthParam, widgetParam: WidgetParam): UserAuthInstance;
+
+  /**
+   * Obtain the [SystemUserAuthInstance]{@link userAuth.SystemUserAuthInstance} object and perform system user identity
+   * authentication. This interface is intended for system services that do not control the authentication page. Control
+   * configuration is not involved. The authentication pop-up window is managed by the system and uses the default
+   * style.
+   *
+   * > **Note: * *
+   * >
+   * > Each SystemUserAuthInstance can be authenticated only once. If the authentication needs to be performed again,
+   * > you must obtain the SystemUserAuthInstance again. After the authentication is complete(regardless of success or
+   * > failure), the instance cannot be used again.
+   *
+   *
+   * @permission ohos.permission.ACCESS_USER_AUTH_INTERNAL
+   * @param { AuthParam } authParam - User authentication parameters. including the challenge value, authentication
+   *     type list, authentication trust level, and options of the authentication token to be issued. authType must
+   *     contain only one authentication type. An empty list or multiple authentication types are not supported.
+   * @returns { SystemUserAuthInstance }SystemUserAuthInstance object. After obtaining the instance, call
+   *     [onResult]{@link userAuth.SystemUserAuthInstance.onResult} to subscribe to the authentication result, and then
+   *     call [start]__LINK__1_ to start authentication.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 12500002 - General operation error.
+   * @throws { BusinessError } 12500005 - The authentication type is not supported.
+   * @throws { BusinessError } 12500006 - The authentication trust level is not supported.
+   * @throws { BusinessError } 12500008 - The parameter is out of range.
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  function getSystemUserAuthInstance(authParam: AuthParam): SystemUserAuthInstance;
+
+  /**
+   * Indicates a system user identity authentication instance, which is used by system services to authenticate users
+   * when no control is configured. The authentication pop-up window is managed by the system and uses the default
+   * style.
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @since 26.1.0 dynamic&static
+   */
+  interface SystemUserAuthInstance {
+    /**
+     * Subscribe to the user identity authentication result. Only the final authentication result(success or failure) is
+     * returned through this callback. To detect intermediate authentication information, use
+     * [onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}.
+     *
+     * @param { AuthCallbackOnResultFunc } callback - Callback function that returns the user authentication result.
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    onResult(callback: AuthCallbackOnResultFunc): void;
+
+    /**
+     * Unsubscribe from the user identity authentication result.
+     *
+     * > **Note: * *
+     * >
+     * > You need to use the [SystemUserAuthInstance]{@link userAuth.SystemUserAuthInstance} instance for subscribing to
+     * > an event to invoke this API to cancel the subscription.
+     *
+     *
+     * @param { AuthCallbackOnResultFunc } [callback] - Callback function whose subscription needs to be canceled.
+     *     If this parameter is not transferred, all callbacks registered through
+     *     [onResult]{@link userAuth.SystemUserAuthInstance.onResult} are canceled.
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    offResult(callback?: AuthCallbackOnResultFunc): void;
+
+    /**
+     * Subscribe to standardized certification intermediate information. Only information that can be represented by
+     * [UserAuthType]{@link userAuth.UserAuthType} and [UserAuthTipCode]{@link userAuth.UserAuthTipCode} is returned.
+     * Actuator-specific values that cannot be mapped to these two enumerations are not returned through this interface.
+     *
+     * @param { AuthTipCallback } callback - This function is used to return the intermediate information about
+     *     standard authentication. AuthTipInfo carries the authentication type, prompt code, and extension information.
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    onAcquireInfo(callback: AuthTipCallback): void;
+
+    /**
+     * Unsubscribe from standardized certification intermediate information.
+     *
+     * > **Note: * *
+     * >
+     * > You need to use the [SystemUserAuthInstance]{@link userAuth.SystemUserAuthInstance} instance for subscribing to
+     * > an event to invoke this API to cancel the subscription.
+     *
+     *
+     * @param { AuthTipCallback } [callback] - Callback function that needs to be unsubscribed from. If this
+     *     parameter is not transferred, all callbacks registered through
+     *     [onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo} are canceled.
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    offAcquireInfo(callback?: AuthTipCallback): void;
+
+    /**
+     * Initiate system user identity authentication. The authentication pop-up window is managed by the system and uses
+     * the default style.
+     *
+     * > **Note: * *
+     * >
+     * > Each SystemUserAuthInstance instance can be used for only one authentication. If re-authentication is required,
+     * > the SystemUserAuthInstance instance must be obtained again.
+     *
+     *
+     * @permission ohos.permission.ACCESS_USER_AUTH_INTERNAL
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported.
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @throws { BusinessError } 12500003 - Authentication canceled.
+     * @throws { BusinessError } 12500005 - The authentication type is not supported.
+     * @throws { BusinessError } 12500006 - The authentication trust level is not supported.
+     * @throws { BusinessError } 12500009 - Authentication is locked out.
+     * @throws { BusinessError } 12500010 - The type of credential has not been enrolled.
+     * @throws { BusinessError } 12500013 - Operation failed because of PIN expired.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    start(): void;
+
+    /**
+     * Cancel this certification.
+     *
+     * > **Note: * *
+     * >
+     * > You need to use the [SystemUserAuthInstance]{@link userAuth.SystemUserAuthInstance} instance that is being
+     * > authenticated to invoke this API.
+     *
+     *
+     * @permission ohos.permission.ACCESS_USER_AUTH_INTERNAL
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 12500002 - General operation error.
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    cancel(): void;
+  }
 
   /**
    * Enumerates the notification types of user authentication. This enum defines the notification types supported by the
@@ -2536,8 +3016,8 @@ declare namespace userAuth {
     PIN_EXPIRED = 12500013,
 
     /**
-     * Failed to verify the **AuthToken**. It is an error code of the system API **verifyAuthToken**, indicating that
-     * the integrity verification of the verified **AuthToken** fails and the token may be tampered or damaged.
+     * Failed to verify the AuthToken. VerifyAuthToken and redeemScheduledAuthToken system interface error codes,
+     * indicating that the token integrity verification fails and the token may be tampered with or damaged.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -2547,9 +3027,11 @@ declare namespace userAuth {
     AUTH_TOKEN_CHECK_FAILED = 12500015,
 
     /**
-     * The **AuthToken** has expired. It is an error code of the system API **verifyAuthToken**, indicating that the
-     * interval between the **AuthToken** issuance time and the **AuthToken** verification time exceeds the maximum
-     * validity period (**allowableDuration**).
+     * The AuthToken has expired. VerifyAuthToken and redeemScheduledAuthToken system interface error codes. For
+     * verifyAuthToken, the interval between the time when the AuthToken is issued and the time when the authentication
+     * is initiated exceeds the maximum validity period(allowableDuration), or the current time is not within the
+     * overall validity period of the timed authentication token. For redeemScheduledAuthToken, the current time is not
+     * within the overall validity period of the token declaration.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -2569,7 +3051,41 @@ declare namespace userAuth {
      * @since 20 dynamic
      * @since 23 static
      */
-    REUSE_AUTH_RESULT_FAILED = 12500017
+    REUSE_AUTH_RESULT_FAILED = 12500017,
+
+    /**
+     * The current time is not within the redemption window of the timed authentication token. redeemScheduledAuthToken
+     * system interface error code, indicating that the redemption operation occurs outside the redemption window
+     * declared by the token.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    AUTH_TOKEN_NOT_IN_WINDOW = 12500018,
+
+    /**
+     * The credentials bound to the timing authentication token have been deleted or changed. VerifyAuthToken and
+     * redeemScheduledAuthToken system interface error codes, indicating that the credential bound to the token does not
+     * match the entered credential.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    AUTH_TOKEN_CREDENTIAL_INVALID = 12500019,
+
+    /**
+     * The redemption caller is different from the caller for authentication. redeemScheduledAuthToken system interface
+     * error code, indicating that the redemption operation is not triggered by the application that initiates
+     * authentication to obtain the customized authentication token.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    AUTH_TOKEN_CALLER_MISMATCH = 12500020
   }
 
   /**
@@ -2644,7 +3160,7 @@ declare namespace userAuth {
     /**
      * Unsubscribes from commands sent from the user authentication framework.
      *
-     * @param { IAuthWidgetCallback } [callback] - Callback to unregister.
+     * @param { IAuthWidgetCallback } [callback] - Callback function to unsubscribe from.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
@@ -2865,10 +3381,7 @@ declare namespace userAuth {
   function queryReusableAuthResult(authParam: AuthParam): Uint8Array;
 
   /**
-   * Enumerates the user recognition statuses.
-   *
-   * **Device behavior difference:** This API can be called normally only on car devices and returns null on other
-   * device types.
+   * User identification status enumeration.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @stagemodelonly
@@ -3010,9 +3523,7 @@ declare namespace userAuth {
     /**
      * Unsubscribes from the user recognition result change event.
      *
-     * @param { UserRecognitionResultCallback } [callback] - Callback to be canceled. Only the callback subscribed
-     *     through [onUserRecognitionChange]{@link userAuth.UserRecognitionMgr.on} of this instance can be canceled. If
-     *     this parameter is not specified, all callbacks registered under this instance are canceled.
+     * @param { UserRecognitionResultCallback } [callback] -
      * @throws { BusinessError } 12500002 - General operation error.
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @stagemodelonly
