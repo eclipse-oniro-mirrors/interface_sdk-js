@@ -389,8 +389,8 @@ export default interface DataShareResultSet {
   /**
    * Obtains the values of all columns in the specified rows. Calling getRows will automatically move the current row
    * of the result set to the row following the last fetched row.
-   * 
-   * @param { int } count - Inducates the maximum number of rows to obtain.
+   *
+   * @param { int } count - Indicates the maximum number of rows to obtain.
    * @returns { Promise<ValuesBucket[]> } Returns the values of all columns of the specified rows.
    * @throws { BusinessError } 202 - Not System Application.
    * @throws { BusinessError } 15600000 - Internal error. Possible causes: System error.
@@ -406,7 +406,7 @@ export default interface DataShareResultSet {
 
   /**
    * Obtains the values of all columns in the current row.
-   * 
+   *
    * @returns { ValuesBucket } Returns the values of all columns in the current row.
    * @throws { BusinessError } 202 - Not System Application.
    * @throws { BusinessError } 15600000 - Internal error. Possible causes: System error.
@@ -416,7 +416,7 @@ export default interface DataShareResultSet {
    * @systemapi
    * @stagemodelonly
    * @since 26.0.0 dynamic&static
-  */
+   */
   getRow(): ValuesBucket;
 }
 
