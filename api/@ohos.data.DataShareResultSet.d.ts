@@ -396,7 +396,7 @@ export default interface DataShareResultSet {
    * @throws { BusinessError } 15600000 - Internal error. Possible causes: System error.
    * @throws { BusinessError } 15600001 - The DataShareResultSet instance is already closed.
    * @throws { BusinessError } 15600002 - The DataShareResultSet is empty or the row index is out of bounds.
-   * @throws { BusinessError } 15600003 - Invalid argument. Possible causes: The input arguments are out of the valid range.
+   * @throws { BusinessError } 15600003 - Invalid arguments. Possible causes: The input arguments are out of the valid range.
    * @syscap SystemCapability.DistributedDataManager.DataShare.Core
    * @systemapi
    * @stagemodelonly
