@@ -4614,6 +4614,43 @@ declare namespace print {
    * @since 24 dynamic&static
    */
   function notifyWatermarkComplete(jobId: string, result: WatermarkHandleResult): void;
+
+  /**
+   * 查询指定打印机PPD文件中内嵌的指定语言选项文案。
+   * 文案在本地解析打印机PPD文件获得，不涉及网络访问。
+   * 当需要展示打印机能力中内嵌'default'与'zh_CN'之外语言的选项文案时，调用此接口获取。
+   *
+   * @permission ohos.permission.MANAGE_PRINT_JOB
+   * @param { string } printerId - 表示打印机ID。
+   *     <br>打印机需已添加到系统。
+   * @param { string } language - 表示要查询的语言。
+   *     <br>取值来自打印机能力中的'ppdAvailableLanguages'选项，该清单是支持语言的唯一来源；
+   *     接受清单值的等价拼写，如大小写差异、'-'/'_'分隔符差异或script段差异（例如'zh-Hans-CN'
+   *     对应'zh_CN'），不做语言别名转换。
+   * @returns { Promise<string> } Promise对象，返回JSON字符串。
+   *     <br>命中时resolve一个JSON字符串。键'language'与'advanceOptions'恒存在；打印机无对应条目时
+   *     键'mediaSizeMap'与'mediaTypeMap'不存在；支持相应形态的打印机才含键'ppdOptionTextMap'。
+   *     'language'的值为回显调用方传入的原始语言标签。
+   *     <br>每个可翻译文本对象恒含'default'键（PPD基础文案），并恒写所查询语言的键：有内嵌译文
+   *     的token取译文，无译文的token以空串占位。语言层值为空串时，标准维度请使用应用内置翻译，
+   *     其余场景回退'default'值。
+   *     <br>所查询语言完全无译文时resolve空字符串，不视为错误。PPD文件中因定长截断产生的非法
+   *     UTF-8字节已在结果中删除。
+   * @throws { BusinessError } 201 - the application does not have permission to call this function.
+   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   *     1.printerId or language is empty; 2.The language format is invalid; 3.The language is not in
+   *     the 'ppdAvailableLanguages' list of the printer.
+   * @throws { BusinessError } 13100002 - the print service cannot be found.
+   * @throws { BusinessError } 13100003 - the print service is unavailable.
+   * @throws { BusinessError } 13100005 - the printer is invalid or no PPD file is available.
+   * @throws { BusinessError } 13100007 - failed to read or parse the PPD file.
+   * @syscap SystemCapability.Print.PrintFramework
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.2.0 dynamic&static
+   */
+  function getPrinterLocalizedStrings(printerId: string, language: string): Promise<string>;
 }
 
 export default print;

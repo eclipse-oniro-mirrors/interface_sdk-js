@@ -4753,6 +4753,49 @@ declare namespace print {
    * @since 24 dynamic&static
    */
   function notifyWatermarkComplete(jobId: string, result: WatermarkHandleResult): void;
+
+  /**
+   * Query the option strings localized in the PPD file of a printer in a specified language.
+   * The localized strings are parsed from the PPD file of the printer. No network access is involved.
+   * When the developer needs to display printer option texts in a language other than the embedded
+   * 'default' and 'zh_CN' ones of the printer capability, call this API to obtain them.
+   *
+   * @permission ohos.permission.MANAGE_PRINT_JOB
+   * @param { string } printerId - Indicates the printer ID.
+   *     <br>The printer must have been added to the system.
+   * @param { string } language - Indicates the language to query.
+   *     <br>Take the value from the 'ppdAvailableLanguages' option in the printer capability, which is
+   *     the only source of supported languages. Equivalent spellings of a listed value, such as case
+   *     differences, '-'/'_' separators, or script segments (for example, 'zh-Hans-CN' for 'zh_CN'),
+   *     are accepted. No language alias conversion is performed.
+   * @returns { Promise<string> } the promise returned by the function.
+   *     <br>On a hit, a JSON string is resolved. The keys 'language' and 'advanceOptions' are always
+   *     present. The keys 'mediaSizeMap' and 'mediaTypeMap' are absent when the printer has no
+   *     corresponding entries, and the key 'ppdOptionTextMap' is present only for the printer form
+   *     that supports it. The value of 'language' echoes the language tag passed by the caller.
+   *     <br>Each translatable text object contains an always-present 'default' key with the base PPD
+   *     text and an always-written key of the queried language. A token with an embedded translation
+   *     carries the translated text, and a token without one carries an empty string as a placeholder.
+   *     For an empty language value, use your built-in translations for standard dimensions, or fall
+   *     back to the 'default' value otherwise.
+   *     <br>If the queried language has no translation at all, an empty string is resolved, which is
+   *     not an error. Invalid UTF-8 bytes caused by the fixed-length text truncation in the PPD file
+   *     are removed from the result.
+   * @throws { BusinessError } 201 - the application does not have permission to call this function.
+   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   *     1.printerId or language is empty; 2.The language format is invalid; 3.The language is not in
+   *     the 'ppdAvailableLanguages' list of the printer.
+   * @throws { BusinessError } 13100002 - the print service cannot be found.
+   * @throws { BusinessError } 13100003 - the print service is unavailable.
+   * @throws { BusinessError } 13100005 - the printer is invalid or no PPD file is available.
+   * @throws { BusinessError } 13100007 - failed to read or parse the PPD file.
+   * @syscap SystemCapability.Print.PrintFramework
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.2.0 dynamic&static
+   */
+  function getPrinterLocalizedStrings(printerId: string, language: string): Promise<string>;
 }
 
 export default print;
