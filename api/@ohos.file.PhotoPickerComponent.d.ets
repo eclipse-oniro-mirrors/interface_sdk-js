@@ -1523,9 +1523,10 @@ export declare class UpdatablePickerConfigs {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @since 26.1.0 static
+   * @atomicservice
+   * @since 26.1.0 dynamic
    */
-  public isDateGroupView?: boolean
+  isDateGroupView?: boolean;
 
   /**
    * Scrolling effect when the grid page of the photo picker component reaches the edge.
