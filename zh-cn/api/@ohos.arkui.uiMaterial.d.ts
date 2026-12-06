@@ -686,6 +686,18 @@ declare namespace uiMaterial {
      */
     lightEffect?: LightEffectOptions | null;
     /**
+     * 材质颜色模式。
+     * 注意：修复材质的明暗模式，覆盖WithTheme，独立于系统主题。
+     * 这仅影响材质效果，使子组件和其他属性保持不变。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 26.1.0 dynamic
+     */
+    colorMode?: ThemeColorMode;
+    /**
      * 材质颜色混色模式。
      * 默认值：uiMaterial.MaterialColorBlendMode.LINEAR_MIX。
      * **说明**：1. 该参数仅对支持沉浸式材质的高算力和中算力设备的显示效果生效。
