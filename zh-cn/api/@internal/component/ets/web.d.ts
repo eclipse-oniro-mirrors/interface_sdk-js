@@ -3536,9 +3536,9 @@ declare class WebResourceResponse {
    * 设置资源响应数据。
    *
    * @param { string | number | Resource } data - 要设置的资源响应数据。string表示HTML格式的字符串。number表示文件句柄，此句柄由系统的Web组件负
-   *     责关闭。Resource表示应用rawfile目录下文件资源。ArrayBuffer表示资源的原始二进制数据。 [since 9 - 10]
+   *     责关闭。Resource表示应用rawfile目录下文件资源（该接口不支持根据Resource对象获取HSP资源）。ArrayBuffer表示资源的原始二进制数据。 [since 9 - 10]
    * @param { string | number | Resource | ArrayBuffer } data - 要设置的资源响应数据。string表示HTML格式的字符串。number表示文件句柄，此句柄由系统的Web组件负
-   *     责关闭。Resource表示应用rawfile目录下文件资源。ArrayBuffer表示资源的原始二进制数据。 [since 11]
+   *     责关闭。Resource表示应用rawfile目录下文件资源（该接口不支持根据Resource对象获取HSP资源）。ArrayBuffer表示资源的原始二进制数据。 [since 11]
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 23]
    * @atomicservice [since 11]
@@ -3584,8 +3584,8 @@ declare class WebResourceResponse {
   /**
    * 设置资源响应头。
    *
-   * @param { Array<Header> } header - 要设置的资源响应头。响应头用于传递HTTP协议头信息，例如设置“Cache-Control”控制缓存策略，设置“Access-Control-Allow-
-   *     Origin”实现跨域访问，设置“Content-Type”指定内容类型。设置响应头会影响浏览器或客户端对资源的处理方式。
+   * @param { Array<Header> } header - 要设置的资源响应头。响应头用于传递HTTP协议头信息，例如设置“Cache-Control”控制缓存策略，设置
+   *     “Access-Control-Allow-Origin”实现跨域访问，设置“Content-Type”指定内容类型。设置响应头会影响浏览器或客户端对资源的处理方式。
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 23]
    * @atomicservice [since 11]
@@ -3612,8 +3612,8 @@ declare class WebResourceResponse {
    * 
    * > **说明：**
    * >
-   * > - 在资源请求拦截场景中，应先调用setResponseData()、setResponseEncoding()、setResponseMimeType()、setResponseHeader()、
-   * > setResponseCode()、setReasonMessage()等方法设置响应的各个属性。最后调用setResponseIsReady(true)来触发资源返回。
+   * > - 在资源请求拦截场景中，应先调用setResponseData()、setResponseBody()、setResponseEncoding()、setResponseMimeType()、
+   * > setResponseHeader()、setResponseCode()、setReasonMessage()等方法设置响应的各个属性。最后调用setResponseIsReady(true)来触发资源返回。
    * >
    * > - 异步数据场景：需先调用setResponseIsReady(false)，待数据准备好后调用setResponseData()等设置方法，最后调用setResponseIsReady(true)来触发资源返回。
    * >
@@ -7646,13 +7646,21 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   onHttpAuthRequest(callback: Callback<OnHttpAuthRequestEvent, boolean>): WebAttribute;
 
   /**
-   * 当Web组件加载URL之前触发该回调，用于拦截URL并返回响应数据。`onInterceptRequest`可拦截所有跳转请求并返回响应数据，但无法访问POST请求体（Body）内容，且不支持分片缓冲（buffer）类型数据获取。
-   * 此类场景需改用[WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler}实现，依据具体业务需求进行判断。
+   * 当Web组件加载URL之前触发该回调，用于拦截URL并返回响应数据。
+   *
+   * > **说明：**
+   * >
+   * > - 使用`onInterceptRequest`返回自定义响应时，必须通过[setResponseMimeType]{@link WebResourceResponse#setResponseMimeType}
+   * > 设置MIME类型。如果不希望设置MIME类型，可使用[WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler}代替。
+   * >
+   * > - `onInterceptRequest`可拦截所有跳转请求并返回响应数据，但无法访问POST请求体（Body）内容，且不支持分片缓冲（buffer）类型数据获取。
+   * > 此类场景需改用[WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler}实现，依据具体业务需求进行判断。
    *
    * @param { function } callback - 当Web组件加载url之前触发此回调。
-   *     <br>返回值[WebResourceResponse]{@link ./web}。返回响应数据则按照响应数据加载，无响应数据则返回null表示按照原来的方式加载。 [since 9 - 11]
+   *     <br>返回值[WebResourceResponse]{@link WebResourceResponse}。返回响应数据则按照响应数据加载，
+   *         无响应数据则返回null表示按照原来的方式加载。 [since 9 - 11]
    * @param { Callback<OnInterceptRequestEvent, WebResourceResponse> } callback - 当Web组件加载url之前触发此回调。
-   *     <br>返回值[WebResourceResponse]{@link ./web}。返回响应数据则按照响应数据加载，无响应数据则返回null表示按照原来的方式加载。 [since 12]
+   *     <br>返回值[WebResourceResponse]{@link WebResourceResponse}。返回响应数据则按照响应数据加载，无响应数据则返回null表示按照原来的方式加载。 [since 12]
    * @returns { WebAttribute } If the response value is null, the Web will continue to load the resources.
    *     Otherwise, the response value will be used
    * @syscap SystemCapability.Web.Webview.Core
@@ -8306,13 +8314,21 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
 
   /**
    * 当Web组件加载url之前触发该回调，用于判断是否阻止此次访问。
-   * 
+   *
    * > **说明：**
    * >
-   * > - onLoadIntercept无法获取到完整的headers，如需获取完整headers建议在[onInterceptRequest]{@link WebAttribute#onInterceptRequest}或者通过
-   * > WebSchemeHandler的
-   * > [onRequestStart]{@link @ohos.web.webview:webview.WebSchemeHandler#onRequestStart( callback: (request: WebSchemeHandlerRequest, handler: WebResourceHandler) => boolean)}
-   * > 中获取。
+   * > - onLoadIntercept是在页面导航前同步触发的回调，回调返回前当前导航处于挂起状态。
+   * >
+   * > - 禁止在回调中直接调用会触发新导航的接口（如[refresh()]{@link @ohos.web.webview:webview.WebviewController#refresh}、
+   * > [loadUrl()]{@link @ohos.web.webview:webview.WebviewController#loadUrl}、
+   * > [setCustomUserAgent()]{@link @ohos.web.webview:webview.WebviewController#setCustomUserAgent}等），
+   * > 否则会导致回调重入或导航状态混乱。
+   * >
+   * > - 如需在拦截后重新加载页面，应在回调返回后通过[setTimeout()]{@link @global:setTimeout}等异步方法延迟调用。
+   * >
+   * > - onLoadIntercept无法获取到完整的headers，如需获取完整headers建议在
+   * > [onInterceptRequest]{@link WebAttribute#onInterceptRequest}或者通过WebSchemeHandler的
+   * > [onRequestStart]{@link @ohos.web.webview:webview.WebSchemeHandler#onRequestStart}中获取。
    *
    * @param { function } callback - Callback triggered when a navigation (including iframe navigation) occurs, allowing
    *     the application to approve or cancel it.
@@ -8703,8 +8719,8 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > **说明：**
    * >
    * > - 该功能需通过调用
-   * > [setErrorPageEnabled]{@link @ohos.web.webview:webview.WebviewController#setErrorPageEnabled(enable: boolean)}<sup
-   * > >20+</sup>启用mainframe错误页功能后才会生效。如需同时启用subframe错误页功能，请调用
+   * > [setErrorPageEnabled]{@link @ohos.web.webview:webview.WebviewController#setErrorPageEnabled(enable: boolean)}
+   * > <sup>20+</sup>启用mainframe错误页功能后才会生效。如需同时启用subframe错误页功能，请调用
    * > [setErrorPageEnabled]{@link @ohos.web.webview:webview.WebviewController#setErrorPageEnabled(enable: boolean, includeSubframe: boolean)}
    * > 接口并将includeSubframe设置为true。
    * >
