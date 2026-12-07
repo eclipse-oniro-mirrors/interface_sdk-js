@@ -4766,9 +4766,7 @@ declare namespace print {
    * @param { string } language - Indicates the language to query.
    *     <br>Take the value from the 'ppdAvailableLanguages' key (an array of strings) in the
    *     'options' field of the printer capability, which is the only source of supported
-   *     languages. Equivalent spellings of a listed value, such as case
-   *     differences, '-'/'_' separators, or script segments (for example, 'zh-Hans-CN' for 'zh_CN'),
-   *     are accepted. No language alias conversion is performed.
+   *     languages.
    * @returns { Promise<string> } the promise returned by the function.
    *     <br>On a hit, a JSON string is resolved. The keys 'language' and 'advanceOptions' are always
    *     present. The keys 'mediaSizeMap' and 'mediaTypeMap' are absent when the printer has no

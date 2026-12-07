@@ -4626,8 +4626,6 @@ declare namespace print {
    * @param { string } language - 表示要查询的语言。
    *     <br>取值来自打印机能力'options'字段内的'ppdAvailableLanguages'键（字符串数组），
    *     该清单是支持语言的唯一来源。
-   *     清单值的大小写、分隔符写法（'-'或'_'）以及是否携带语言文字段（如'Hans'）不作限制，
-   *     例如'zh-Hans-CN'对应'zh_CN'；系统不做语言别名转换。
    * @returns { Promise<string> } Promise对象，返回JSON格式的本地化文案。
    *     <br>结果恒含'language'与'advanceOptions'键；打印机无对应条目时不含'mediaSizeMap'与
    *     'mediaTypeMap'键；仅支持相应形态的打印机含'ppdOptionTextMap'键。'language'的取值与
