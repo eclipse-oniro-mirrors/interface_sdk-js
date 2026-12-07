@@ -21,7 +21,7 @@
 import common from './@ohos.enterprise.common';
 
 /**
- * **virtualManager**模块提供虚拟应用管理能力。
+ * **virtualManager**模块提供虚拟设备管理能力。
  *
  * @syscap SystemCapability.Customization.EnterpriseDeviceManager
  * @stagemodelonly
