@@ -4616,7 +4616,7 @@ declare namespace print {
   function notifyWatermarkComplete(jobId: string, result: WatermarkHandleResult): void;
 
   /**
-   * 查询指定打印机PPD文件中内嵌的指定语言选项文案，使用Promise异步回调。
+   * 查询指定打印机PPD文件中指定语言的内嵌选项文案，使用Promise异步回调。
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - 表示打印机ID。
