@@ -118,18 +118,19 @@ declare namespace statistics {
   function getIfaceTxBytes(nic: string): Promise<long>;
 
   /**
-   * 获取当前已处于连接状态的蜂窝网络对应的网卡从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用callback异步回调。
+   * 获取蜂窝网络从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用callback异步回调。
    * 
    * > **说明：**
    * >
-   * > 本接口建议在蜂窝网络处于连接状态时调用，否则会抛出2103012错误码。
+   * > - 在API版本26.1.0之前，请在蜂窝网络处于连接状态时调用本接口，否则将抛出错误码2103012。
+   * > - 从API版本26.1.0开始，蜂窝网络未连接时也可调用本接口，查询已消耗的下行蜂窝网络流量数据。
    *
    * @param { AsyncCallback<long> } callback - 回调函数。当成功获取到流量数据时，error为undefined，否则为错误对象。
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
    * @throws { BusinessError } 2103011 - Failed to create a system map.
-   * @throws { BusinessError } 2103012 - Failed to obtain the NIC name.
+   * @throws { BusinessError } 2103012 - Failed to obtain the NIC name.[since 10-26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Core
    * @since 10 dynamic
    * @since 23 static
@@ -137,18 +138,19 @@ declare namespace statistics {
   function getCellularRxBytes(callback: AsyncCallback<long>): void;
 
   /**
-   * 获取当前已处于连接状态的蜂窝网络对应的网卡从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用Promise异步回调。
+   * 获取蜂窝网络从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用Promise异步回调。
    * 
    * > **说明：**
    * >
-   * > 本接口建议在蜂窝网络处于连接状态时调用，否则会抛出2103012错误码。
+   * > - 在API版本26.1.0之前，请在蜂窝网络处于连接状态时调用本接口，否则将抛出错误码2103012。
+   * > - 从API版本26.1.0开始，蜂窝网络未连接时也可调用本接口，查询已消耗的下行蜂窝网络流量数据。
    *
-   * @returns { Promise<long> } The promise returned by the function.
+   * @returns { Promise<long> } Promise对象，返回蜂窝网络从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
    * @throws { BusinessError } 2103011 - Failed to create a system map.
-   * @throws { BusinessError } 2103012 - Failed to obtain the NIC name.
+   * @throws { BusinessError } 2103012 - Failed to obtain the NIC name.[since 10-26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Core
    * @since 10 dynamic
    * @since 23 static
@@ -156,18 +158,19 @@ declare namespace statistics {
   function getCellularRxBytes(): Promise<long>;
 
   /**
-   * 获取当前已处于连接状态的蜂窝网络对应的网卡从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用callback异步回调。
+   * 获取蜂窝网络从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用callback异步回调。
    * 
    * > **说明：**
    * >
-   * > 本接口建议在蜂窝网络处于连接状态时调用，否则会抛出2103012错误码。
+   * > - 在API版本26.1.0之前，请在蜂窝网络处于连接状态时调用本接口，否则将抛出错误码2103012。
+   * > - 从API版本26.1.0开始，蜂窝网络未连接时也可调用本接口，查询已消耗的上行蜂窝网络流量数据。
    *
    * @param { AsyncCallback<long> } callback - 回调函数。当成功获取到流量数据时，error为undefined，否则为错误对象。
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
    * @throws { BusinessError } 2103011 - Failed to create a system map.
-   * @throws { BusinessError } 2103012 - Failed to obtain the NIC name.
+   * @throws { BusinessError } 2103012 - Failed to obtain the NIC name.[since 10-26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Core
    * @since 10 dynamic
    * @since 23 static
@@ -175,18 +178,19 @@ declare namespace statistics {
   function getCellularTxBytes(callback: AsyncCallback<long>): void;
 
   /**
-   * 获取当前已处于连接状态的蜂窝网络对应的网卡从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用Promise异步回调。
+   * 获取蜂窝网络从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用Promise异步回调。
    * 
    * > **说明：**
    * >
-   * > 本接口建议在蜂窝网络处于连接状态时调用，否则会抛出2103012错误码。
+   * > - 在API版本26.1.0之前，请在蜂窝网络处于连接状态时调用本接口，否则将抛出错误码2103012。
+   * > - 从API版本26.1.0开始，蜂窝网络未连接时也可调用本接口，查询已消耗的上行蜂窝网络流量数据。
    *
-   * @returns { Promise<long> } The promise returned by the function.
+   * @returns { Promise<long> } Promise对象，返回蜂窝网络从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
    * @throws { BusinessError } 2103011 - Failed to create a system map.
-   * @throws { BusinessError } 2103012 - Failed to obtain the NIC name.
+   * @throws { BusinessError } 2103012 - Failed to obtain the NIC name.[since 10-26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Core
    * @since 10 dynamic
    * @since 23 static

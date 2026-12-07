@@ -126,17 +126,18 @@ declare namespace statistics {
   function getIfaceTxBytes(nic: string): Promise<long>;
 
   /**
-   * Obtains the total downlink traffic (in bytes) of the NIC corresponding to the currently connected cellular network
-   * from the last startup to the time when this API is called. This API uses an asynchronous callback to return the
-   * result.
+   * Obtains the total downlink traffic(in bytes) of the cellular network from the last startup to the time when this
+   * API is called. This API uses an asynchronous callback to return the result.
    *
    * > **NOTE**
    * >
-   * > It is recommended to call this API when the cellular network is in the connected state.
-   * > Otherwise, error code 2103012 will be thrown.
+   * > - In versions earlier than API version 26.1.0, call this API when the cellular network is connected. Otherwise,
+   * > error code 2103012 will be returned.
+   * > - Since API version 26.1.0, this API can be called to query the consumed cellular network traffic even when the
+   * > cellular network is not connected.
    *
-   * @param { AsyncCallback<long> } callback - Callback used to return the result. If the traffic data is successfully
-   *     obtained, **error** is **undefined**; otherwise, it is an error object.
+   * @param { AsyncCallback<long> } callback - Callback used to return the result. If the traffic data is
+   *     successfully obtained, **err** is **undefined**; otherwise, it is an error object.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
@@ -149,16 +150,18 @@ declare namespace statistics {
   function getCellularRxBytes(callback: AsyncCallback<long>): void;
 
   /**
-   * Obtains the total downlink traffic (in bytes) of the NIC corresponding to the currently connected cellular network
-   * from the last startup to the time when this API is called. This API uses a promise to return the result.
+   * Obtains the total downlink traffic(in bytes) of the cellular network from the last startup to the time when this
+   * API is called. This API uses a promise to return the result.
    *
    * > **NOTE**
    * >
-   * > It is recommended to call this API when the cellular network is in the connected state.
-   * > Otherwise, error code 2103012 will be thrown.
+   * > - In versions earlier than API version 26.1.0, call this API when the cellular network is connected. Otherwise,
+   * > error code 2103012 will be returned.
+   * > - Since API version 26.1.0, this API can be called to query the consumed cellular network traffic even when the
+   * > cellular network is not connected.
    *
-   * @returns { Promise<long> } Promise used to return the total downlink traffic of the specified network card from the
-   *     last boot to the time of interface call (in bytes).
+   * @returns { Promise<long> } Promise used to return the total downlink traffic(in bytes) of the cellular network
+   *     from the last startup to the time when this API is called.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
@@ -171,17 +174,18 @@ declare namespace statistics {
   function getCellularRxBytes(): Promise<long>;
 
   /**
-   * Obtains the total uplink traffic (in bytes) of the NIC corresponding to the currently connected cellular network
-   * from the last startup to the time when this API is called. This API uses an asynchronous callback to return the
-   * result.
+   * Obtains the total uplink traffic(in bytes) of the cellular network from the last startup to the time when this API
+   * is called. This API uses an asynchronous callback to return the result.
    *
    * > **NOTE**
    * >
-   * > It is recommended to call this API when the cellular network is in the connected state.
-   * > Otherwise, error code 2103012 will be thrown.
+   * > - In versions earlier than API version 26.1.0, call this API when the cellular network is connected. Otherwise,
+   * > error code 2103012 will be returned.
+   * > - Since API version 26.1.0, this API can be called to query the consumed cellular network traffic even when the
+   * > cellular network is not connected.
    *
-   * @param { AsyncCallback<long> } callback - Callback used to return the result. If the traffic data is successfully
-   *     obtained, **error** is **undefined**; otherwise, it is an error object.
+   * @param { AsyncCallback<long> } callback - Callback used to return the result. If the traffic data is
+   *     successfully obtained, **err** is **undefined**; otherwise, it is an error object.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
@@ -194,16 +198,18 @@ declare namespace statistics {
   function getCellularTxBytes(callback: AsyncCallback<long>): void;
 
   /**
-   * Obtains the total uplink traffic (in bytes) of the NIC corresponding to the currently connected cellular network
-   * from the last startup to the time when this API is called. This API uses a promise to return the result.
+   * Obtains the total uplink traffic(in bytes) of the cellular network from the last startup to the time when this API
+   * is called. This API uses a promise to return the result.
    *
    * > **NOTE**
    * >
-   * > It is recommended to call this API when the cellular network is in the connected state.
-   * > Otherwise, error code 2103012 will be thrown.
+   * > - In versions earlier than API version 26.1.0, call this API when the cellular network is connected. Otherwise,
+   * > error code 2103012 will be returned.
+   * > - Since API version 26.1.0, this API can be called to query the consumed cellular network traffic even when the
+   * > cellular network is not connected.
    *
-   * @returns { Promise<long> } Promise used to return the total uplink traffic consumed on the cellular network from
-   *     the last boot to now (in bytes).
+   * @returns { Promise<long> } Promise used to return the total uplink traffic(in bytes) of the cellular network
+   *     from the last startup to the current time.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
