@@ -2198,6 +2198,42 @@ declare namespace http {
     offDataReceive(callback?: Callback<ArrayBuffer>): void;
 
     /**
+     * Subscribe to the HTTP response metadata event.
+     *
+     * > **NOTE**
+     * >
+     * > The callback is triggered when the client receives the complete response header. The callback carries the
+     * > current response status code and response headers, and is invoked before the first `dataReceive` event.
+     * > When a 1xx response (for example, 103 Early Hints) or automatic redirection occurs, the status code and
+     * > response headers of each response are notified in the order they are received.
+     * > When the response is served from the cache, only the cached response status code and response headers are
+     * > notified.
+     *
+     * @param { Callback<HttpResponseMetadata> } callback - Callback used to return the HTTP response metadata.
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onMetadataReceive(callback: Callback<HttpResponseMetadata>): void;
+
+    /**
+     * Unsubscribe from the HTTP response metadata event.
+     *
+     * > **NOTE**
+     * >
+     * > If the callback used in [onMetadataReceive]{@link @ohos.net.http:http.HttpRequest.onMetadataReceive} is
+     * > passed, the subscription corresponding to the callback is canceled. If no callback is passed, all HTTP
+     * > response metadata event subscriptions are canceled.
+     *
+     * @param { Callback<HttpResponseMetadata> } [callback] - Callback to cancel. If not specified, all
+     *     `metadataReceive` subscriptions are canceled.
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offMetadataReceive(callback?: Callback<HttpResponseMetadata>): void;
+
+    /**
      * Registers an observer for events indicating completion of receiving HTTP streaming responses.
      *
      * @param { "dataEnd" } type - Event type. The value is **dataEnd**.
@@ -3254,6 +3290,34 @@ declare namespace http {
      * @since 26.1.0 dynamic&static
      */
     receivedTotalBytes?: int;
+  }
+
+  /**
+   * HTTP response metadata, including the response status code and response headers, but not the response body.
+   *
+   * @syscap SystemCapability.Communication.NetStack
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface HttpResponseMetadata {
+    /**
+     * Current response status code.
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    responseCode: ResponseCode | int;
+ 
+    /**
+     * Current complete response headers. Header names are lowercase. Multiple Set-Cookie headers are concatenated into
+     * a single string using `\r\n`. Response header fields whose parsed values are empty are not returned.
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    header: Record<string, string>;
   }
 
   /**
