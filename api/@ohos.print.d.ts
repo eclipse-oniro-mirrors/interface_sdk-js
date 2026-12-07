@@ -4776,7 +4776,7 @@ declare namespace print {
    *     fall back to your built-in texts for common options such as paper size and media type,
    *     or to the 'default' base text for other entries.
    *     <br>An empty string is returned when the queried language has no translation at all,
-   *     which is a normal case. All returned texts are valid UTF-8 encoded.
+   *     which is a normal case.
    * @throws { BusinessError } 201 - the application does not have permission to call this function.
    * @throws { BusinessError } 202 - not system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:

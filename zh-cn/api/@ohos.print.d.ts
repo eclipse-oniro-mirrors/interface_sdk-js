@@ -4631,8 +4631,7 @@ declare namespace print {
    *     <br>选项文案由'default'键（基础文案）与所查询语言的键组成：该语言有译文的条目返回
    *     译文，无译文的条目返回空串。遇到空串时，纸张尺寸、介质类型等常见选项可回退到应用
    *     内置文案，其余条目可回退'default'基础文案。
-   *     <br>所查询语言完全无译文时返回空字符串，属于正常情形。返回的文案均为合法的
-   *     UTF-8编码。
+   *     <br>所查询语言完全无译文时返回空字符串，属于正常情形。
    * @throws { BusinessError } 201 - the application does not have permission to call this function.
    * @throws { BusinessError } 202 - not system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
