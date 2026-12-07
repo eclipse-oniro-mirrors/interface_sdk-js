@@ -4766,18 +4766,17 @@ declare namespace print {
    *     'options' field of the printer capability, which is the only source of supported
    *     languages.
    * @returns { Promise<string> } the promise returned by the function.
-   *     <br>On a hit, a JSON string is resolved. The keys 'language' and 'advanceOptions' are always
-   *     present. The keys 'mediaSizeMap' and 'mediaTypeMap' are absent when the printer has no
-   *     corresponding entries, and the key 'ppdOptionTextMap' is present only for the printer form
-   *     that supports it. The value of 'language' echoes the language tag passed by the caller.
-   *     <br>Each translatable text object contains an always-present 'default' key with the base PPD
-   *     text and an always-written key of the queried language. A token with an embedded translation
-   *     carries the translated text, and a token without one carries an empty string as a placeholder.
-   *     For an empty language value, use your built-in translations for standard dimensions, or fall
-   *     back to the 'default' value otherwise.
-   *     <br>If the queried language has no translation at all, an empty string is resolved, which is
-   *     not an error. Invalid UTF-8 bytes caused by the fixed-length text truncation in the PPD file
-   *     are removed from the result.
+   *     <br>The result always contains the keys 'language' and 'advanceOptions'. The keys
+   *     'mediaSizeMap' and 'mediaTypeMap' are returned when the printer has corresponding
+   *     entries, and the key 'ppdOptionTextMap' is returned for some printer forms. The value
+   *     of 'language' is the language tag passed by the caller.
+   *     <br>The text of an option consists of the 'default' key with the base text and the key
+   *     of the queried language. An entry with a translation in the language returns the
+   *     translated text, and an entry without one returns an empty string. For an empty string,
+   *     fall back to your built-in texts for common options such as paper size and media type,
+   *     or to the 'default' base text for other entries.
+   *     <br>An empty string is returned when the queried language has no translation at all,
+   *     which is a normal case. All returned texts are valid UTF-8 encoded.
    * @throws { BusinessError } 201 - the application does not have permission to call this function.
    * @throws { BusinessError } 202 - not system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:

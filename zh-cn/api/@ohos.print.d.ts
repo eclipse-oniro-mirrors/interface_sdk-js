@@ -4625,14 +4625,14 @@ declare namespace print {
    *     <br>取值来自打印机能力'options'字段内的'ppdAvailableLanguages'键（字符串数组），
    *     该清单是支持语言的唯一来源。
    * @returns { Promise<string> } Promise对象，返回JSON格式的本地化文案。
-   *     <br>结果恒含'language'与'advanceOptions'键；打印机无对应条目时不含'mediaSizeMap'与
-   *     'mediaTypeMap'键；仅支持相应形态的打印机含'ppdOptionTextMap'键。'language'的取值与
-   *     调用方传入的语言标签一致。
-   *     <br>每个可翻译文本恒含'default'键（PPD基础文案），并同时含所查询语言的键：有内嵌译文
-   *     的条目取译文，无译文的条目返回空串。所查询语言键值为空串时，标准维度请使用应用内置
-   *     翻译，其余条目回退'default'基础文案。
-   *     <br>所查询语言完全无译文时返回空字符串，该情形不属于错误。PPD文件中因定长截断产生的
-   *     非法UTF-8字节已在结果中删除。
+   *     <br>结果必含'language'与'advanceOptions'键；打印机有对应条目时返回'mediaSizeMap'与
+   *     'mediaTypeMap'键；部分打印机形态还会返回'ppdOptionTextMap'键。'language'的取值为
+   *     调用方传入的语言标签。
+   *     <br>选项文案由'default'键（基础文案）与所查询语言的键组成：该语言有译文的条目返回
+   *     译文，无译文的条目返回空串。遇到空串时，纸张尺寸、介质类型等常见选项可回退到应用
+   *     内置文案，其余条目可回退'default'基础文案。
+   *     <br>所查询语言完全无译文时返回空字符串，属于正常情形。返回的文案均为合法的
+   *     UTF-8编码。
    * @throws { BusinessError } 201 - the application does not have permission to call this function.
    * @throws { BusinessError } 202 - not system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
