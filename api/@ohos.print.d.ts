@@ -4763,8 +4763,7 @@ declare namespace print {
    *     <br>The printer must have been added to the system.
    * @param { string } language - Indicates the language to query.
    *     <br>Take the value from the 'ppdAvailableLanguages' key (an array of strings) in the
-   *     'options' field of the printer capability, which is the only source of supported
-   *     languages.
+   *     'options' field of the printer capability.
    * @returns { Promise<string> } the promise returned by the function.
    *     <br>The result always contains the keys 'language' and 'advanceOptions'. The keys
    *     'mediaSizeMap' and 'mediaTypeMap' are returned when the printer has corresponding
