@@ -15215,6 +15215,16 @@ export declare interface CommonMethod {
      */
     default debugLine(sourceLine: string, moduleName?: string): this;
     /**
+     * 通知组件已完成属性设置。
+     * 
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.0.1 staticonly
+     * @unpublished
+     */
+    default applyAttributesFinish(): void;
+    /**
      * 设置组件智慧手势响应行为配置。
      *
      * @param { SmartGestureShortcutOptions } [options] - 组件智慧手势响应配置。<br/>SmartGestureShortcutOptions中enabled用于配置组件是否响应智慧手势。<br/>selectable用于设置组件被智慧手势操作选中后是否展示并保留选中态。<br/>action用于设置智慧手势响应优先级，当前仅支持GestureShortcut.PRIMARY，会使组件在智慧手势的滑动，点击等操作中作为首选响应目标。<br/>建议显式传入，避免因缺省配置导致预期不一致，缺省配置处理参考[SmartGestureShortcutOptions]{@link SmartGestureShortcutOptions}。
