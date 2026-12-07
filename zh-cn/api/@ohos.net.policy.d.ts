@@ -1103,6 +1103,44 @@ declare namespace policy {
   function showAppNetPolicySettings(context: Context): Promise<void>;
 
   /**
+   * 设置本应用的联网策略（是否允许使用Wi-Fi、蜂窝网络上网）。使用Promise异步回调。
+   *
+   * > **说明：**
+   * >
+   * > - 本策略与用户设置叠加生效：若用户已在设置中禁止本应用使用对应类型的网络，无论本接口如何设置，本应用仍无法使用该网络；
+   * >   仅当用户设置与本接口设置均允许时，应用才可访问该网络。
+   * > - 本策略仅保存在内存中，不会修改用户设置的联网策略，应用进程退出后失效。
+   * > - 本接口设置成功并不代表策略实际生效，实际生效的策略可通过[getAppNetAccessPolicy()]{@link @ohos.net.policy:policy.getAppNetAccessPolicy}查询。
+   *
+   * @param { NetAccessPolicy } policy - 待设置的联网策略。
+   * @returns { Promise<void> } Promise对象。无返回结果。
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setAppNetAccessPolicy(policy: NetAccessPolicy): Promise<void>;
+
+  /**
+   * 查询本应用当前实际生效的联网策略（用户设置策略与本应用自设策略的叠加结果）。使用Promise异步回调。
+   *
+   * > **说明:**
+   * >
+   * > 本接口返回的是应用调用[setAppNetAccessPolicy()]{@link @ohos.net.policy:policy.setAppNetAccessPolicy}后的叠加生效的联网策略，
+   * > 而[getNetAccessPolicy()]{@link @ohos.net.policy:policy.getNetAccessPolicy}接口返回的是"设置 > 移动网络 > 移动数据 > 应用联网"界面的开关状态，
+   * > 两者会存在不一致的情况。
+   *
+   * @returns { Promise<NetAccessPolicy> } Promise对象，返回本应用当前实际生效的联网策略。
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getAppNetAccessPolicy(): Promise<NetAccessPolicy>;
+
+  /**
    * 后台网络策略。
    *
    * @syscap SystemCapability.Communication.NetManager.Core
