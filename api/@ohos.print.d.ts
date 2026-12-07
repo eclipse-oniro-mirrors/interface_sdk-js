@@ -4774,8 +4774,8 @@ declare namespace print {
    *     <br>The text of an option consists of the 'default' key with the base text and the key
    *     of the queried language. An entry with a translation in the language returns the
    *     translated text, and an entry without one returns an empty string.
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100002 - The print service cannot be found.
    * @throws { BusinessError } 13100003 - The print service is unavailable.
    * @throws { BusinessError } 13100005 - Can not find the printer or printer's ppd file in system.

@@ -4630,8 +4630,8 @@ declare namespace print {
    *     调用方传入的语言标签。
    *     <br>选项文案由'default'键（基础文案）与所查询语言的键组成：该语言有译文的条目返回
    *     译文，无译文的条目返回空串。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100002 - The print service cannot be found.
    * @throws { BusinessError } 13100003 - The print service is unavailable.
    * @throws { BusinessError } 13100005 - Can not find the printer or printer's ppd file in system.
