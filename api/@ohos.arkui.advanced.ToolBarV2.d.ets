@@ -2121,7 +2121,7 @@ export declare enum ToolBarV2ResizeMode {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-export interface ToolBarV2ResizeOptions {
+export interface ToolBarV2ResizeConfigsOptions {
   /**
    * Resize preference of the leading area.
    * Default value: ToolBarV2ResizeMode.NONE.
@@ -2204,14 +2204,14 @@ export declare class ToolBarV2ResizeConfigs {
   /**
    * Constructs a ToolBarV2ResizeConfigs instance.
    *
-   * @param { ToolBarV2ResizeOptions } [options] - Constructor options.
+   * @param { ToolBarV2ResizeConfigsOptions } [options] - Constructor options.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  constructor(options?: ToolBarV2ResizeOptions);
+  constructor(options?: ToolBarV2ResizeConfigsOptions);
 }
 
 /**
