@@ -4647,7 +4647,7 @@ declare namespace print {
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @stagemodelonly
-   * @since 26.2.0 dynamic&static
+   * @since 26.1.0 dynamic&static
    */
   function getPrinterLocalizedStrings(printerId: string, language: string): Promise<string>;
 }
