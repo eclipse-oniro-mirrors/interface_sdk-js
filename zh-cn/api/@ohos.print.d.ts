@@ -4624,7 +4624,8 @@ declare namespace print {
    * @param { string } printerId - 表示打印机ID。
    *     <br>打印机需已添加到系统。
    * @param { string } language - 表示要查询的语言。
-   *     <br>取值来自打印机能力中的'ppdAvailableLanguages'选项，该清单是支持语言的唯一来源。
+   *     <br>取值来自打印机能力'options'字段内的'ppdAvailableLanguages'键（字符串数组），
+   *     该清单是支持语言的唯一来源。
    *     清单值的大小写、分隔符写法（'-'或'_'）以及是否携带语言文字段（如'Hans'）不作限制，
    *     例如'zh-Hans-CN'对应'zh_CN'；系统不做语言别名转换。
    * @returns { Promise<string> } Promise对象，返回JSON格式的本地化文案。

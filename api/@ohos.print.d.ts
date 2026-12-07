@@ -4764,8 +4764,9 @@ declare namespace print {
    * @param { string } printerId - Indicates the printer ID.
    *     <br>The printer must have been added to the system.
    * @param { string } language - Indicates the language to query.
-   *     <br>Take the value from the 'ppdAvailableLanguages' option in the printer capability, which is
-   *     the only source of supported languages. Equivalent spellings of a listed value, such as case
+   *     <br>Take the value from the 'ppdAvailableLanguages' key (an array of strings) in the
+   *     'options' field of the printer capability, which is the only source of supported
+   *     languages. Equivalent spellings of a listed value, such as case
    *     differences, '-'/'_' separators, or script segments (for example, 'zh-Hans-CN' for 'zh_CN'),
    *     are accepted. No language alias conversion is performed.
    * @returns { Promise<string> } the promise returned by the function.
