@@ -1425,6 +1425,7 @@ export declare class ToolBarV2TitleConfigs {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
+  @Trace
   subTitleContent?: ResourceStr;
   /**
    * Placement position of the title within the toolbar.
