@@ -246,7 +246,8 @@ declare namespace uiExtensionHost {
      * > **NOTE**
      * >
      * > - A non-secure window refers to any window that may obstruct the
-     * > [EmbeddedComponent]{@link @global:EmbeddedComponent} or UIExtensionComponent, such as global floating windows
+     * > [EmbeddedComponent]{@link @global:EmbeddedComponent} or
+     * > [UIExtensionComponent]{@link @global:UIExtensionComponent}, such as global floating windows
      * > , host subwindows, and dialog box windows created by the host application (excluding windows of these types
      * > created by system applications).
      * >
