@@ -1418,7 +1418,7 @@ declare namespace zlib {
      *
      * @param { ArrayBuffer } dest - 目标缓冲区。
      * @param { ArrayBuffer } source - 源数据缓冲区。
-     * @param { long } sourceLen - 源数据长度。默认值为0。
+     * @param { long } sourceLen - 源数据长度，单位为字节。取值范围为[0, source.byteLength]。未传入时，默认使用source.byteLength。
      * @returns { Promise<ZipOutputInfo> } Promise对象。返回结果状态和目标缓冲区的总大小。
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1438,7 +1438,7 @@ declare namespace zlib {
      * @param { ArrayBuffer } dest - 目标缓冲区。
      * @param { ArrayBuffer } source - 源数据缓冲区。
      * @param { CompressLevel } level - 参考[CompressLevel枚举定义]{@link zlib.CompressLevel}。
-     * @param { long } sourceLen - 源数据长度。默认值为0。
+     * @param { long } sourceLen - 源数据长度，单位为字节。取值范围为[0, source.byteLength]。未传入时，默认使用source.byteLength。
      * @returns { Promise<ZipOutputInfo> } Promise对象。返回结果状态和目标缓冲区的总大小。
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1474,7 +1474,7 @@ declare namespace zlib {
      *
      * @param { ArrayBuffer } dest - 目标缓冲区。
      * @param { ArrayBuffer } source - 源数据缓冲区。
-     * @param { long } sourceLen - 源数据长度。默认值为0。
+     * @param { long } sourceLen - 源数据长度，单位为字节。取值范围为[0, source.byteLength]。未传入时，默认使用source.byteLength。
      * @returns { Promise<ZipOutputInfo> } Promise对象。返回结果状态和目标缓冲区的总大小。
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1495,7 +1495,7 @@ declare namespace zlib {
      *
      * @param { ArrayBuffer } dest - 目标缓冲区。
      * @param { ArrayBuffer } source - 源数据缓冲区。
-     * @param { long } sourceLen - 源数据长度。默认值为0。
+     * @param { long } sourceLen - 源数据长度，单位为字节。取值范围为[0, source.byteLength]。未传入时，默认使用source.byteLength。
      * @returns { Promise<DecompressionOutputInfo> } Promise对象。返回结果状态、目标缓冲区的总大小和源数据长度。
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1608,8 +1608,7 @@ declare namespace zlib {
      * 重置指定解压缩流的状态并更新窗口大小配置，以重新开始新的解压操作。不会释放或重新分配内部缓冲区。使用Promise异步回调。
      *
      * @param { ZStream } strm - 参考[ZStream定义]{@link zlib.ZStream}。
-     * @param { int } windowBits - 控制内存窗口的大小，并指定数据的格式（zlib、gzip、raw deflate）。取值如下：<br />zlib格式：[1, 15]。<br />gzip格式：大于15
-     *     。<br />raw deflate格式：[-15, -1]。
+     * @param { int } windowBits - 控制内存窗口的大小，并指定数据的格式（zlib、gzip、raw deflate）。取值如下：<br />zlib格式：[8, 15]。<br />gzip格式：[24, 31]。<br />raw deflate格式：[-15, -8]。
      * @returns { Promise<ReturnStatus> } Promise对象。返回结果状态。
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1678,8 +1677,7 @@ declare namespace zlib {
      * 初始化解压缩流并设置指定的 windowBits 参数。使用Promise异步回调。
      *
      * @param { ZStream } strm - 参考[ZStream定义]{@link zlib.ZStream}。
-     * @param { int } windowBits - 控制内存窗口的大小，并指定数据的格式（zlib、gzip、raw deflate）。取值如下：<br />zlib格式：[1, 15]。<br />gzip格式：大于15
-     *     。<br />raw deflate格式：[-15, -1]。
+     * @param { int } windowBits - 控制内存窗口的大小，并指定数据的格式（zlib、gzip、raw deflate）。取值如下：<br />zlib格式：[8, 15]。<br />gzip格式：[24, 31]。<br />raw deflate格式：[-15, -8]。
      * @returns { Promise<ReturnStatus> } Promise对象。返回结果状态。
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1797,9 +1795,8 @@ declare namespace zlib {
      * 使用inflateBack()函数前初始化内部流状态以进行解压缩。使用Promise异步回调。
      *
      * @param { ZStream } strm - 参考[ZStream定义]{@link zlib.ZStream}。
-     * @param { long } windowBits - 控制内存窗口的大小，并指定数据的格式（zlib、gzip、raw deflate）。取值如下：<br />zlib格式：[1, 15]。<br />gzip格式：大于1
-     *     5。<br />raw deflate格式：[-15, -1]。
-     * @param { ArrayBuffer } window - 预设的窗口缓冲区。
+     * @param { long } windowBits - raw deflate解压缩窗口大小（字节数）以2为底的对数。取值范围为[8, 15]。
+     * @param { ArrayBuffer } window - 调用方提供的窗口缓冲区，大小至少为2的windowBits次方字节。
      * @returns { Promise<ReturnStatus> } Promise对象。返回结果状态。
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1914,8 +1911,7 @@ declare namespace zlib {
      * @param { ZStream } strm - 参考[ZStream定义]{@link zlib.ZStream}。
      * @param { CompressLevel } level - 参考[CompressLevel枚举定义]{@link zlib.CompressLevel}。
      * @param { CompressMethod } method - 参考[CompressMethod枚举定义]{@link zlib.CompressMethod}。
-     * @param { int } windowBits - 控制内存窗口的大小，并指定数据的格式（zlib、gzip、raw deflate）。取值如下：<br />zlib格式：[1, 15]。<br />gzip格式：大于15
-     *     。<br />raw deflate格式：[-15, -1]。
+     * @param { int } windowBits - 控制内存窗口的大小，并指定压缩输出的数据格式。取值如下：<br />zlib格式：[8, 15]。<br />gzip格式：[25, 31]。<br />raw deflate格式：[-15, -9]。
      * @param { MemLevel } memLevel - 参考[MemLevel枚举定义]{@link zlib.MemLevel}。
      * @param { CompressStrategy } strategy - 参考[CompressStrategy枚举定义]{@link zlib.CompressStrategy}。
      * @returns { Promise<ReturnStatus> } Promise对象。返回结果状态。
