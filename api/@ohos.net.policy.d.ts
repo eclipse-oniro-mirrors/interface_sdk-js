@@ -1184,6 +1184,52 @@ declare namespace policy {
   function showAppNetPolicySettings(context: Context): Promise<void>;
 
   /**
+   * Sets the network access policy of this application (that is, whether the application is allowed to access
+   * the Internet over Wi-Fi and cellular networks). This API uses a promise to return the result.
+   *
+   * > **NOTE**
+   * >
+   * > - This policy takes effect together with the user settings: if the user has forbidden this application
+   * >   from using a network of the corresponding type in Settings, this application cannot use that network
+   * >   no matter how this API is set. The application can access a network only when both the user settings
+   * >   and the settings of this API allow it.
+   * > - This policy is stored only in memory and does not modify the network access policy configured by the
+   * >   user. The policy becomes invalid after the application process exits.
+   * > - A successful call of this API does not necessarily mean that the policy has taken effect. To query the
+   * >   policy that actually takes effect, call [getAppNetAccessPolicy()]{@link @ohos.net.policy:policy.getAppNetAccessPolicy}.
+   *
+   * @param { NetAccessPolicy } policy - Network access policy to be set.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setAppNetAccessPolicy(policy: NetAccessPolicy): Promise<void>;
+
+  /**
+   * Queries the network access policy that actually takes effect for this application (the combined result of the
+   * policy set by the user and the policy set by the application). This API uses a promise to return the result.
+   *
+   * > **NOTE**
+   * >
+   * > - This API returns the combined network access policy that takes effect after the application calls
+   * >   [setAppNetAccessPolicy()]{@link @ohos.net.policy:policy.setAppNetAccessPolicy}, while
+   * >   [getNetAccessPolicy()]{@link @ohos.net.policy:policy.getNetAccessPolicy} returns the switch status on the
+   * >   **Settings > Mobile Network > Mobile Data > App Networking** screen. The results of the two APIs may differ.
+   *
+   * @returns { Promise<NetAccessPolicy> } Promise used to return the network access policy that actually takes
+   *     effect for the application.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getAppNetAccessPolicy(): Promise<NetAccessPolicy>;
+
+  /**
    * Enumerates the background network policies.
    *
    * @syscap SystemCapability.Communication.NetManager.Core
