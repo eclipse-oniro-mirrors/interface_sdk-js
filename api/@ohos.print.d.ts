@@ -4762,8 +4762,8 @@ declare namespace print {
    * @param { string } printerId - Indicates the printer ID.
    *     <br>The printer must have been added to the system.
    * @param { string } language - Indicates the language to query.
-   *     <br>Take the value from the 'ppdAvailableLanguages' key (an array of strings) in the
-   *     'options' field of the printer capability.
+   *     <br>Take the value from the 'ppdAvailableLanguages' key in the 'options' field of the
+   *     printer capability.
    * @returns { Promise<string> } Promise used to return the localized strings in JSON format.
    *     <br>An empty string is returned when the queried language has no translation at all.
    *     <br>The result always contains the keys 'language' and 'advanceOptions'. The keys
