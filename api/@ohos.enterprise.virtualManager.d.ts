@@ -21,7 +21,7 @@
 import common from './@ohos.enterprise.common';
 
 /**
- * The **virtualManager** module provides virtual application management capabilities.
+ * The **virtualManager** module provides virtual device management capabilities.
  *
  * @syscap SystemCapability.Customization.EnterpriseDeviceManager
  * @stagemodelonly
