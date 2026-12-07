@@ -4623,8 +4623,8 @@ declare namespace print {
    *     <br>打印机需已添加到系统。
    * @param { string } language - 表示要查询的语言。
    *     <br>取值来自打印机能力'options'字段内的'ppdAvailableLanguages'键（字符串数组）。
-   * @returns { Promise<string> } Promise对象。
-   *     <br>所查询语言完全无译文时，返回空字符串；否则返回JSON格式的本地化文案。
+   * @returns { Promise<string> } Promise对象，返回JSON格式的本地化文案。
+   *     <br>所查询语言完全无译文时，返回空字符串。
    *     <br>结果必含'language'与'advanceOptions'键；打印机有对应条目时返回'mediaSizeMap'与
    *     'mediaTypeMap'键；'ppdOptionTextMap'为可选键，是否返回随设备而异。'language'的取值为
    *     调用方传入的语言标签。

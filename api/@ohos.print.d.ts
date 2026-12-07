@@ -4764,9 +4764,8 @@ declare namespace print {
    * @param { string } language - Indicates the language to query.
    *     <br>Take the value from the 'ppdAvailableLanguages' key (an array of strings) in the
    *     'options' field of the printer capability.
-   * @returns { Promise<string> } the promise returned by the function.
+   * @returns { Promise<string> } Promise used to return the localized strings in JSON format.
    *     <br>An empty string is returned when the queried language has no translation at all.
-   *     Otherwise, the localized strings are returned in JSON format.
    *     <br>The result always contains the keys 'language' and 'advanceOptions'. The keys
    *     'mediaSizeMap' and 'mediaTypeMap' are returned when the printer has corresponding
    *     entries. The key 'ppdOptionTextMap' is optional, and its presence varies by device.
