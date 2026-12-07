@@ -14,7 +14,7 @@
  */
 
 /**
- * @file Virtual application management
+ * @file Virtual service management
  * @kit MDMKit
  */
 
@@ -29,14 +29,12 @@ import common from './@ohos.enterprise.common';
  */
 declare namespace virtualManager {
   /**
-   * Adds applications to the running blocklist. On a product with the vendor runtime-disposal extension, the
-   * applications in the blocklist cannot run after being added.
+   * Adds applications to the running blocklist. After being added, applications in the blocklist cannot run.
    * For example, an enterprise can add non-enterprise or unauthorized applications to the running blocklist to prevent
-   * them from running on enterprise devices. This is a synchronous API and may block the main thread during the call.
+   * them from running on enterprise devices.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
    * @param { Array<string> } packageNames - Names of the applications to be added to the running blocklist.
-   *     A maximum of 200 unique application names is allowed in a single call and in the merged list.
    * @param { number } accountId - User account ID.
    *     <br>The value must be greater than or equal to 0.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -54,14 +52,11 @@ declare namespace virtualManager {
   function addDisallowedRunningApps(packageNames: Array<string>, accountId: number): void;
 
   /**
-   * Removes applications from the running blocklist. On a product with the vendor runtime-disposal extension, the
-   * applications can run normally after being removed by all administrators.
-   * For example, an enterprise can remove applications that no longer need to be blocked. This is a
-   * synchronous API and may block the main thread during the call.
+   * Removes applications from the running blocklist. After being removed, applications can run normally.
+   * For example, an enterprise can remove applications that no longer need to be blocked from the running blocklist.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
    * @param { Array<string> } packageNames - Names of the applications to be removed from the running blocklist.
-   *     A maximum of 200 unique application names is allowed in a single call.
    * @param { number } accountId - User account ID.
    *     <br>The value must be greater than or equal to 0.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -79,14 +74,12 @@ declare namespace virtualManager {
   function removeDisallowedRunningApps(packageNames: Array<string>, accountId: number): void;
 
   /**
-   * Obtains the applications in the running blocklist. This is a synchronous API and may block the main thread during
-   * the call.
+   * Obtains the applications in the running blocklist.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
    * @param { number } accountId - User account ID.
    *     <br>The value must be greater than or equal to 0.
-   * @param { common.QueryPolicy } [queryPolicy] - Query policy. The default value is
-   *     {@link common.QueryPolicy.SELF}. An invalid numeric value is also handled as SELF.
+   * @param { common.QueryPolicy } [queryPolicy] - Query policy.
    * @returns { Array<string> } Names of the applications in the running blocklist.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
