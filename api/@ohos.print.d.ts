@@ -4772,8 +4772,7 @@ declare namespace print {
    *     <br>The text of an option consists of the 'default' key with the base text and the key
    *     of the queried language. An entry with a translation in the language returns the
    *     translated text, and an entry without one returns an empty string.
-   *     <br>An empty string is returned when the queried language has no translation at all,
-   *     which is a normal case.
+   *     <br>An empty string is returned when the queried language has no translation at all.
    * @throws { BusinessError } 201 - the application does not have permission to call this function.
    * @throws { BusinessError } 202 - not system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
