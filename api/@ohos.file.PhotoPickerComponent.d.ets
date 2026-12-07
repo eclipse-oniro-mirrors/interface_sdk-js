@@ -920,6 +920,19 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
   isSlidingSupported?: boolean;
 
   /**
+   * 是否开启宫格页的日期分组视图，true表示开启，false表示不开启。本属性支持在Picker
+   * 组件生命周期内更新，更新后立即生效。
+   *
+   * 默认值：undefined。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  isDateGroupView?: boolean
+
+  /**
    * Scrolling effect when the Picker grid page reaches the edge.
    *
    * The default value is [EdgeEffect.Spring]{@link EdgeEffect}.
@@ -1501,6 +1514,19 @@ export declare class UpdatablePickerConfigs {
    * @since 23 dynamic
    */
   isSlidingSupported?: boolean;
+
+  /**
+   * 是否开启宫格页的日期分组视图，true表示开启，false表示不开启。本属性支持在Picker
+   * 组件生命周期内更新，更新后立即生效。
+   *
+   * 默认值：undefined。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  isDateGroupView?: boolean;
 
   /**
    * Scrolling effect when the grid page of the photo picker component reaches the edge.
