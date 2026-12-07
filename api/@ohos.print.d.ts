@@ -4756,6 +4756,7 @@ declare namespace print {
 
   /**
    * Query the option strings localized in the PPD file of a printer in a specified language.
+   * This API uses a promise to return the result.
    * The localized strings are parsed from the PPD file of the printer. No network access is involved.
    * When the developer needs to display printer option texts in a language other than the embedded
    * 'default' and 'zh_CN' ones of the printer capability, call this API to obtain them.
@@ -4785,10 +4786,10 @@ declare namespace print {
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.printerId or language is empty; 2.The language format is invalid; 3.The language is not in
    *     the 'ppdAvailableLanguages' list of the printer.
-   * @throws { BusinessError } 13100002 - the print service cannot be found.
-   * @throws { BusinessError } 13100003 - the print service is unavailable.
-   * @throws { BusinessError } 13100005 - the printer is invalid or no PPD file is available.
-   * @throws { BusinessError } 13100007 - failed to read or parse the PPD file.
+   * @throws { BusinessError } 13100002 - The print service cannot be found.
+   * @throws { BusinessError } 13100003 - The print service is unavailable.
+   * @throws { BusinessError } 13100005 - Can not find the printer or printer's ppd file in system.
+   * @throws { BusinessError } 13100007 - Failed to read or parse the PPD file.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @stagemodelonly

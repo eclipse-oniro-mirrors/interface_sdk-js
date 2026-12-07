@@ -4616,7 +4616,7 @@ declare namespace print {
   function notifyWatermarkComplete(jobId: string, result: WatermarkHandleResult): void;
 
   /**
-   * 查询指定打印机PPD文件中内嵌的指定语言选项文案。
+   * 查询指定打印机PPD文件中内嵌的指定语言选项文案，使用Promise异步回调。
    * 文案在本地解析打印机PPD文件获得，不涉及网络访问。
    * 当需要展示打印机能力中内嵌'default'与'zh_CN'之外语言的选项文案时，调用此接口获取。
    *
@@ -4640,10 +4640,10 @@ declare namespace print {
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.printerId or language is empty; 2.The language format is invalid; 3.The language is not in
    *     the 'ppdAvailableLanguages' list of the printer.
-   * @throws { BusinessError } 13100002 - the print service cannot be found.
-   * @throws { BusinessError } 13100003 - the print service is unavailable.
-   * @throws { BusinessError } 13100005 - the printer is invalid or no PPD file is available.
-   * @throws { BusinessError } 13100007 - failed to read or parse the PPD file.
+   * @throws { BusinessError } 13100002 - The print service cannot be found.
+   * @throws { BusinessError } 13100003 - The print service is unavailable.
+   * @throws { BusinessError } 13100005 - Can not find the printer or printer's ppd file in system.
+   * @throws { BusinessError } 13100007 - Failed to read or parse the PPD file.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @stagemodelonly
