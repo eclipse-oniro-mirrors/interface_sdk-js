@@ -4771,9 +4771,7 @@ declare namespace print {
    *     The value of 'language' is the language tag passed by the caller.
    *     <br>The text of an option consists of the 'default' key with the base text and the key
    *     of the queried language. An entry with a translation in the language returns the
-   *     translated text, and an entry without one returns an empty string. For an empty string,
-   *     fall back to your built-in texts for common options such as paper size and media type,
-   *     or to the 'default' base text for other entries.
+   *     translated text, and an entry without one returns an empty string.
    *     <br>An empty string is returned when the queried language has no translation at all,
    *     which is a normal case.
    * @throws { BusinessError } 201 - the application does not have permission to call this function.
