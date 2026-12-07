@@ -1095,7 +1095,7 @@ export declare class PromptAction {
  * @stagemodelonly
  * @since 26.0.1 static
  */
-export class DialogPresenter {
+export declare class DialogPresenter {
   /**
    * 提供一个固定样式的弹出框，返回对话结果。使用Promise异步回调。适用于使用系统统一样式展示提示或确认信息的场景。
    *
