@@ -1273,7 +1273,7 @@ export declare class SingleLineConfig {
    * @atomicservice
    * @since 26.1.0 static
    */
-  maxDisplayCount?: number;
+  public maxDisplayCount?: number;
 }
 
 /**
