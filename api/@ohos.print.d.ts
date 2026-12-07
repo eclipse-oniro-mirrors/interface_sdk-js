@@ -4768,8 +4768,8 @@ declare namespace print {
    * @returns { Promise<string> } the promise returned by the function.
    *     <br>The result always contains the keys 'language' and 'advanceOptions'. The keys
    *     'mediaSizeMap' and 'mediaTypeMap' are returned when the printer has corresponding
-   *     entries, and the key 'ppdOptionTextMap' is returned for some printer forms. The value
-   *     of 'language' is the language tag passed by the caller.
+   *     entries. The key 'ppdOptionTextMap' is optional, and its presence varies by device.
+   *     The value of 'language' is the language tag passed by the caller.
    *     <br>The text of an option consists of the 'default' key with the base text and the key
    *     of the queried language. An entry with a translation in the language returns the
    *     translated text, and an entry without one returns an empty string. For an empty string,

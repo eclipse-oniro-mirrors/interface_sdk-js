@@ -4626,7 +4626,7 @@ declare namespace print {
    *     该清单是支持语言的唯一来源。
    * @returns { Promise<string> } Promise对象，返回JSON格式的本地化文案。
    *     <br>结果必含'language'与'advanceOptions'键；打印机有对应条目时返回'mediaSizeMap'与
-   *     'mediaTypeMap'键；部分打印机形态还会返回'ppdOptionTextMap'键。'language'的取值为
+   *     'mediaTypeMap'键；'ppdOptionTextMap'为可选键，是否返回随设备而异。'language'的取值为
    *     调用方传入的语言标签。
    *     <br>选项文案由'default'键（基础文案）与所查询语言的键组成：该语言有译文的条目返回
    *     译文，无译文的条目返回空串。遇到空串时，纸张尺寸、介质类型等常见选项可回退到应用
