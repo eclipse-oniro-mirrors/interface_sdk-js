@@ -2007,6 +2007,28 @@ declare namespace hiAppEvent {
   }
 
   /**
+   * Sliding frame freezing event configuration policy.
+   *
+   * @syscap SystemCapability.HiviewDFX.HiAppEvent
+   * @FaAndStageModel
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  interface ScrollJankPolicy {
+    /**
+     * Threshold for reporting flicking and frame freezing detection. The unit is millisecond. Value range: [33, 500].
+     * Default value: 50. If the value of this parameter exceeds the value range, the value of this parameter will be
+     * inherited. If there is no last time, the default value 50 is used.
+     *
+     * @syscap SystemCapability.HiviewDFX.HiAppEvent
+     * @FaAndStageModel
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    scrollJankThreshold?: int;
+  }
+
+  /**
    * Defines the system event configuration policy, which is set by calling
    * [configEventPolicy]{@link hiAppEvent.configEventPolicy}.
    *
@@ -2075,6 +2097,16 @@ declare namespace hiAppEvent {
      * @since 24 dynamic&static
      */
     addressSanitizerPolicy?: AddressSanitizerPolicy;
+     
+    /**
+     * Sliding frame freezing event configuration policy.
+     *
+     * @syscap SystemCapability.HiviewDFX.HiAppEvent
+     * @FaAndStageModel
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    scrollJankPolicy?: ScrollJankPolicy;
   }
 
   /**
