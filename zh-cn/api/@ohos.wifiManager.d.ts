@@ -5693,7 +5693,7 @@ declare namespace wifiManager {
   /**
    * 添加并注册一个DNS-SD（DNS Service Discovery，基于DNS的服务发现）本地P2P服务描述，供对端进行服务发现。
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { string } instanceName - 实例名，用于对端服务发现，最大长度为63字符。
    * @param { string } serviceType - 服务类型，用于对端服务发现，最大长度为63字符。不能为空字符串，可自定义，推荐格式为"_<ServiceName>._<Protocol>"，
    *     例如"_http._tcp"。
@@ -5715,7 +5715,7 @@ declare namespace wifiManager {
   /**
    * 添加并注册一个UPnP（Universal Plug and Play，通用即插即用）本地P2P服务描述，供对端进行服务发现。
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { string } uuid - 该UUID的字符串表示形式，格式参见[RFC 4122](http://www.ietf.org/rfc/rfc4122.txt)。标准固定长度为36个字符，不允许包含空格，
    *     例如"6859dede-8574-59ab-9332-123456789012"。
    * @param { string } device - UPnP设备类型，字符串表示形式，格式参见
@@ -5740,7 +5740,7 @@ declare namespace wifiManager {
    * 移除通过[addDnsSdLocalP2pService]{@link wifiManager.addDnsSdLocalP2pService}或
    * [addUpnpLocalP2pService]{@link wifiManager.addUpnpLocalP2pService}添加的已注册本地服务。
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { WifiP2pServiceInfo } srvInfo - 与已注册服务一致的服务描述。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
@@ -5755,11 +5755,12 @@ declare namespace wifiManager {
   /**
    * 查询本地P2P服务，使用Promise异步回调。
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.GET_WIFI_INFO
    * @returns { Promise<Array<WifiP2pServiceInfo>> } Promise对象。用于返回已注册的本地P2P服务列表。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
+   * @throws { BusinessError } 2801001 - Wi-Fi STA disabled.
    * @syscap SystemCapability.Communication.WiFi.P2P
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
@@ -5769,7 +5770,7 @@ declare namespace wifiManager {
   /**
     * 添加DNS-SD服务发现请求，用于匹配DNS-SD服务。
     *
-    * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+    * @permission ohos.permission.SET_WIFI_INFO
     * @param { string } [serviceType] - 服务类型，用于对端服务发现。推荐格式为"_<服务名>._<协议>"，例如："_http._tcp"。
     *     与[addDnsSdLocalP2pService]{@link wifiManager.addDnsSdLocalP2pService}的入参serviceType对应。
     *     未指定该参数时，默认为空字符串，匹配所有服务类型。
@@ -5789,7 +5790,7 @@ declare namespace wifiManager {
   /**
     * 添加UPnP服务发现请求，用于匹配指定的搜索目标。
     *
-    * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+    * @permission ohos.permission.SET_WIFI_INFO
     * @param { string } [searchTarget] - UPnP搜索目标。未指定该参数时，默认为空字符串。<br>
     *     入参类型示例如下：<br>
     *     <ul>
@@ -5814,7 +5815,7 @@ declare namespace wifiManager {
   /**
     * 查询待处理的P2P服务发现请求，使用Promise异步回调。
     *
-    * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+    * @permission ohos.permission.GET_WIFI_INFO
     * @returns { Promise<Array<WifiP2pServiceRequest>> } Promise对象。用于返回待处理的服务发现请求列表。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
@@ -5829,7 +5830,7 @@ declare namespace wifiManager {
   /**
     * 移除指定的服务发现请求。可以通过[getP2pServiceRequest]{@link wifiManager.getP2pServiceRequest}获取已注册的服务发现请求列表。
     *
-    * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+    * @permission ohos.permission.SET_WIFI_INFO
     * @param { WifiP2pServiceRequest } request - 待移除的服务发现请求。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
@@ -5844,7 +5845,7 @@ declare namespace wifiManager {
   /**
     * 移除所有待处理的服务发现请求。
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
@@ -5860,7 +5861,7 @@ declare namespace wifiManager {
     * 启动发现前，请先通过[addDnsSdServiceRequest]{@link wifiManager.addDnsSdServiceRequest}或
     * [addUpnpServiceRequest]{@link wifiManager.addUpnpServiceRequest}添加服务请求。
    *
-   * @permission ohos.permission.GET_WIFI_PEERS_MAC
+   * @permission ohos.permission.SET_WIFI_INFO
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
@@ -5875,7 +5876,8 @@ declare namespace wifiManager {
     * 订阅来自对端设备的通用服务响应事件。
     *
     * @permission ohos.permission.GET_WIFI_INFO
-    * @param { Callback<P2pServiceDiscoveryInfo> } callback - 收到对端设备的服务发现响应时触发的回调函数。
+    * @param { Callback<P2pServiceDiscoveryInfo> } callback - 收到对端设备的服务发现响应时触发的回调函数。如果应用申请了
+    *     ohos.permission.GET_WIFI_PEERS_MAC权限，则回调中WifiP2pDevice的deviceAddress为真实设备地址，否则替换为00:00:00:00:00:00。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
