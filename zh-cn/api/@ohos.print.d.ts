@@ -4628,7 +4628,7 @@ declare namespace print {
    *     <br>结果必含'language'与'advanceOptions'键；打印机有对应条目时返回'mediaSizeMap'与
    *     'mediaTypeMap'键；'ppdOptionTextMap'为可选键，是否返回随设备而异。'language'的取值为
    *     调用方传入的语言标签。
-   *     <br>选项文案由'default'键（基础文案）与所查询语言的键组成：该语言有译文的条目返回
+   *     <br>选项文案由'default'键与所查询语言的键组成：该语言有译文的条目返回
    *     译文，无译文的条目返回空串。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
