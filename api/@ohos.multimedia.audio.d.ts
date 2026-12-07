@@ -12477,7 +12477,13 @@ declare namespace audio {
      */
     SOURCE_TYPE_MIC = 0,
     /**
-     * Voice recognition source.
+     * Audio source of the speech recognition recording. This type of recording policy preferentially considers the
+     * delay. When a wireless headset is used, the system preferentially selects the local microphone as the recording
+     * device. It is recommended that the microphone be used in half duplex scenarios for single speech recognition,
+     * such as voice input and voice translation. Since API version 26.1.0,
+     * {@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION} is recommended for full duplex
+     * scenarios of continuous voice conversations, such as AI voice assistants. The recording device selection policy
+     * is preferentially based on the output device, which has better echo cancellation effect.
      *
      * @syscap SystemCapability.Multimedia.Audio.Core
      * @crossplatform [since 12]

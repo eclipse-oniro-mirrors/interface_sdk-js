@@ -12398,9 +12398,13 @@ declare namespace audio {
      */
     SOURCE_TYPE_MIC = 0,
     /**
-     * 语音识别源。
+     * 语音识别录音的音频源。
      *
-     * SystemCapability.Multimedia.Audio.Core
+     * 本类型的录音策略优先考虑时延。在使用无线耳机的情况，系统优先选择本机麦克风作为录音设备，
+     * 推荐用于语音输入法、语音翻译等单次语音识别的半双工（Half Duplex）场景。
+     * 从API版本26.1.0开始，对于AI语音助手等连续语音对话的全双工（Full Duplex）场景，
+     * 更推荐使用{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}，
+     * 其录音设备选择策略优先跟随输出设备，有更佳的回声消除效果。
      *
      * @syscap SystemCapability.Multimedia.Audio.Core
      * @crossplatform [since 12]
