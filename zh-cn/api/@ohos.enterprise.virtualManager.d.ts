@@ -14,7 +14,7 @@
  */
 
 /**
- * @file 虚拟应用管理
+ * @file 虚拟服务管理
  * @kit MDMKit
  */
 
@@ -29,13 +29,11 @@ import common from './@ohos.enterprise.common';
  */
 declare namespace virtualManager {
   /**
-   * 将应用添加至运行禁止名单。在具备厂商运行处置扩展的产品上，添加后名单中的应用无法运行。
-   * 例如，企业可将非企业应用或未授权应用添加至运行禁止名单，防止其在企业设备上运行。
-   * 本接口为同步接口，调用期间可能阻塞主线程。
+   * 将应用添加至运行禁止名单。添加后，名单中的应用无法运行。例如，企业可将非企业应用或未授权应用添加至运行禁止名单，
+   * 防止其在企业设备上运行。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
    * @param { Array<string> } packageNames - 待添加至禁止名单的应用包名数组。
-   *     单次调用及合并名单最多支持200个去重后的应用包名。
    * @param { number } accountId - 用户账号ID，取值需大于等于0。
    *     <br>取值应≥0。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -53,13 +51,10 @@ declare namespace virtualManager {
   function addDisallowedRunningApps(packageNames: Array<string>, accountId: number): void;
 
   /**
-   * 将应用从运行禁止名单中移除。在具备厂商运行处置扩展的产品上，所有管理员均移除后，应用可正常运行。
-   * 例如，当企业不再需要禁止某些应用运行时，可将其从禁止名单中移除。
-   * 本接口为同步接口，调用期间可能阻塞主线程。
+   * 将应用从运行禁止名单中移除。移除后，应用可正常运行。例如，当企业不再需要禁止某些应用运行时，可将其从禁止名单中移除。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
    * @param { Array<string> } packageNames - 待从禁止名单中移除的应用包名数组。
-   *     单次调用最多支持200个去重后的应用包名。
    * @param { number } accountId - 用户账号ID，取值需大于等于0。
    *     <br>取值应≥0。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -77,13 +72,12 @@ declare namespace virtualManager {
   function removeDisallowedRunningApps(packageNames: Array<string>, accountId: number): void;
 
   /**
-   * 获取应用运行禁止名单。本接口为同步接口，调用期间可能阻塞主线程。
+   * 获取应用运行禁止名单。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
    * @param { number } accountId - 用户账号ID，取值需大于等于0。
    *     <br>取值应≥0。
-   * @param { common.QueryPolicy } [queryPolicy] - 查询策略。缺省为{@link common.QueryPolicy.SELF}；
-   *     非法数值同样按SELF处理。
+   * @param { common.QueryPolicy } [queryPolicy] - 查询策略。
    * @returns { Array<string> } 返回运行禁止名单中的应用包名。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
