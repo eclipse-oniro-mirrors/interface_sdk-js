@@ -4765,6 +4765,8 @@ declare namespace print {
    *     <br>Take the value from the 'ppdAvailableLanguages' key (an array of strings) in the
    *     'options' field of the printer capability.
    * @returns { Promise<string> } the promise returned by the function.
+   *     <br>An empty string is returned when the queried language has no translation at all.
+   *     Otherwise, the localized strings are returned in JSON format.
    *     <br>The result always contains the keys 'language' and 'advanceOptions'. The keys
    *     'mediaSizeMap' and 'mediaTypeMap' are returned when the printer has corresponding
    *     entries. The key 'ppdOptionTextMap' is optional, and its presence varies by device.
@@ -4772,7 +4774,6 @@ declare namespace print {
    *     <br>The text of an option consists of the 'default' key with the base text and the key
    *     of the queried language. An entry with a translation in the language returns the
    *     translated text, and an entry without one returns an empty string.
-   *     <br>An empty string is returned when the queried language has no translation at all.
    * @throws { BusinessError } 201 - the application does not have permission to call this function.
    * @throws { BusinessError } 202 - not system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
