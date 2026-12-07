@@ -4635,8 +4635,7 @@ declare namespace print {
    * @throws { BusinessError } 201 - the application does not have permission to call this function.
    * @throws { BusinessError } 202 - not system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.printerId or language is empty; 2.The language format is invalid; 3.The language is not in
-   *     the 'ppdAvailableLanguages' list of the printer.
+   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
    * @throws { BusinessError } 13100002 - The print service cannot be found.
    * @throws { BusinessError } 13100003 - The print service is unavailable.
    * @throws { BusinessError } 13100005 - Can not find the printer or printer's ppd file in system.
