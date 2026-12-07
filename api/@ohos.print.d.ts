@@ -4757,9 +4757,6 @@ declare namespace print {
   /**
    * Query the option strings localized in the PPD file of a printer in a specified language.
    * This API uses a promise to return the result.
-   * The localized strings are parsed from the PPD file of the printer. No network access is involved.
-   * When the developer needs to display printer option texts in a language other than the embedded
-   * 'default' and 'zh_CN' ones of the printer capability, call this API to obtain them.
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - Indicates the printer ID.
