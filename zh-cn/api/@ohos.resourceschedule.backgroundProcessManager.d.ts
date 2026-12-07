@@ -141,7 +141,7 @@ declare namespace backgroundProcessManager {
      * - 应用需要执行压缩、解压缩、编译等耗时较长的计算任务，不希望这些任务受到显著的CPU资源限制（即被迫进入能效模式）。
      *
      * @permission ohos.permission.BACKGROUND_MANAGER_POWER_SAVE_MODE
-     * @param { int } pid - 进程号。
+     * @param { int } pid - 进程号。<br>取值为正整数。
      * @param { PowerSaveMode } powerSaveMode - 能效模式。
      * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -162,7 +162,7 @@ declare namespace backgroundProcessManager {
      * 查询进程是否处于能效模式，使用Promise异步回调。
      *
      * @permission ohos.permission.BACKGROUND_MANAGER_POWER_SAVE_MODE
-     * @param { int } pid - 进程号。
+     * @param { int } pid - 进程号。<br>取值为正整数。
      * @returns { Promise<boolean> } Promise对象。返回进程PID是否处于能效模式，返回true表示进程处于能效模式，返回false表示进程未处于能效模式。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -179,7 +179,7 @@ declare namespace backgroundProcessManager {
      * 获取进程能效模式。使用Promise异步回调。
      *
      * @permission ohos.permission.BACKGROUND_MANAGER_POWER_SAVE_MODE
-     * @param { int } pid - 进程号。<br>取值范围：大于0的整数。
+     * @param { int } pid - 进程号。<br>取值为正整数。
      * @returns { Promise<PowerSaveMode> } Promise对象。返回进程能效模式状态。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -192,11 +192,11 @@ declare namespace backgroundProcessManager {
     function getPowerSaveMode(pid: int): Promise<PowerSaveMode>;
 
     /**
-     * 主动清理后台资源。
+     * 主动清理后台资源。使用Promise异步回调。
      *
      * @permission ohos.permission.CLEAR_BACKGROUND_APPS
      * @param { ClearType } clearType - 资源清理类型。
-     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
