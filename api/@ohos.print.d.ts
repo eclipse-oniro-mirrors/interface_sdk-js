@@ -4755,8 +4755,8 @@ declare namespace print {
   function notifyWatermarkComplete(jobId: string, result: WatermarkHandleResult): void;
 
   /**
-   * Query the option strings localized in the PPD (PostScript Printer Description) file of a
-   * printer in a specified language. This API uses a promise to return the result.
+   * Query the option strings embedded in the printer driver of a specified printer in a
+   * specified language. This API uses a promise to return the result.
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - Indicates the printer ID.
