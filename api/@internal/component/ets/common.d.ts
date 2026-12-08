@@ -5464,7 +5464,7 @@ declare interface LocalizedVerticalAlignParam {
  */
 declare interface LocalizedAlignRuleOptions {
   /**
-   * Left alignment with left-to-right scripts and right alignment with right-to-left scripts in the horizontal 
+   * Left alignment with left-to-right scripts and right alignment with right-to-left scripts in the horizontal
    * direction.
    *
    * @type { ?LocalizedHorizontalAlignParam }
@@ -5477,7 +5477,7 @@ declare interface LocalizedAlignRuleOptions {
   start?: LocalizedHorizontalAlignParam;
 
   /**
-   * Right alignment with left-to-right scripts and left alignment with right-to-left scripts in the horizontal 
+   * Right alignment with left-to-right scripts and left alignment with right-to-left scripts in the horizontal
    * direction.
    *
    * @type { ?LocalizedHorizontalAlignParam }
@@ -5504,7 +5504,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Top alignment in the vertical direction.
    *
-   * @type { ?LocalizedHorizontalAlignParam }
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -5516,7 +5516,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Bottom alignment in the vertical direction.
    *
-   * @type { ?LocalizedHorizontalAlignParam }
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -5528,6 +5528,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Center alignment in the vertical direction.
    *
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

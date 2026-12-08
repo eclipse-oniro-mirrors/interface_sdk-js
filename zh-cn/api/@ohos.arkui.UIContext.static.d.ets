@@ -5020,7 +5020,7 @@ export declare class UIContext {
 }
 
 /**
- * Enum of KeyBoardAvoidMethodType
+ * 配置键盘弹出时页面的避让模式。
  *
  * @enum { number } KeyBoardAvoidMethodType
  * @syscap SystemCapability.ArkUI.ArkUI.Full
