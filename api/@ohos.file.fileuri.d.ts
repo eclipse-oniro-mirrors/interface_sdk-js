@@ -193,15 +193,18 @@ declare namespace fileUri {
   function getUriFromPath(path: string): string;
 
   /**
-   * Generates a URI based on the file path in the application sandbox. Chinese characters and non-digit characters in
-   * the path are encoded into percentages.
+   * Obtains the URI of an application extension based on the input path and extension name(which specifies the name of
+   * the extension ability). When converting the path to a URI,
+   * Chinese characters and non-digit characters in the path are encoded into percentages and concatenated to the URI.
+   * The input path can be obtained from the application context, for example, **context.filesDir**.
    *
-   * @param { string } path - File path in the application sandbox.
-   * @param { string } extensionName - Extension ability name of the application.
+   * @param { string } path - Sandbox path of the file. Chinese characters and non-digit characters in the path are
+   *     encoded into percentages. If the parameter is invalid, error code 401 is thrown.
+   * @param { string } extensionName - Extension ability name of the application. If the parameter is invalid, error
+   *     code 401 is thrown.
    * @returns { string } Generated URI.
    * @syscap SystemCapability.FileManagement.AppFileService
    * @stagemodelonly
-   * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic&static
    */
