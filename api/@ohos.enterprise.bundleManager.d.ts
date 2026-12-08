@@ -2417,7 +2417,7 @@ declare namespace bundleManager {
    * @throws { BusinessError } 9201082 - Installation package verification failed.
    * @throws { BusinessError } 9201083 - Failed to verify the installation package distribution type.
    * @throws { BusinessError } 9201084 - The task already exists or the same or later application version exists
-   *     on the local PC.
+   *     on the local device.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
