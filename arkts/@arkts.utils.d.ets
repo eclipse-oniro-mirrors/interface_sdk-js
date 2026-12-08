@@ -606,10 +606,10 @@ declare namespace utils {
        * Waits for the ConditionVariable to be notified, or until the specified time limit is reached.
        *
        * @param { number } timeout  - The maximum time to wait.
-       *     The value should be an integer.
+       *     The value should be a non-negative integer.
        *     <br>Unit: ms.
-       *     The value range is [1, 2147483647]. If an overflow occurs, the
-       *     value is converted to 0, which may cause unexpected results.
+       *     The value range is [0, 2147483647]. If an overflow occurs, the
+       *     value is converted to 0.
        * @returns { Promise<void> } A promise that will be resolved once the ConditionVariable is notified or
        *     the
        *     specified time limit is reached.
