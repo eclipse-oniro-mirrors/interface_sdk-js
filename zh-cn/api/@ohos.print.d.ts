@@ -1277,14 +1277,14 @@ declare namespace print {
     vendorOptions?: string;
   }
 
-   /**
-    * 打印数据格式的枚举。
-    *
-    * @syscap SystemCapability.Print.PrintFramework
-    * @stagemodelonly
-    * @since 23 dynamic&static
-    */
-   enum PrintDocumentFormat {
+  /**
+   * 打印数据格式的枚举。
+   *
+   * @syscap SystemCapability.Print.PrintFramework
+   * @stagemodelonly
+   * @since 23 dynamic&static
+   */
+  enum PrintDocumentFormat {
     /**
      * 表示自动检测格式。
      *
@@ -1338,16 +1338,16 @@ declare namespace print {
      * @since 23 dynamic&static
      */
     DOCUMENT_FORMAT_RAW = 5
-	}
+  }
 
-   /**
-    * 打印数据来源形式的枚举。
-    *
-    * @syscap SystemCapability.Print.PrintFramework
-    * @stagemodelonly
-    * @since 23 dynamic&static
-    */
-   enum DocFlavor {
+  /**
+   * 打印数据来源形式的枚举。
+   *
+   * @syscap SystemCapability.Print.PrintFramework
+   * @stagemodelonly
+   * @since 23 dynamic&static
+   */
+  enum DocFlavor {
     /**
      * 表示文件描述符。
      *
@@ -1365,7 +1365,7 @@ declare namespace print {
      * @since 23 dynamic&static
      */
     BYTES = 1
-	}
+  }
   /**
    * 打印接口，传入文件或者二进制数据进行打印，使用Promise异步回调。该接口直接通过PrintJobData指定目标打印机ID及打印参数创建打印任务；如需拉起系统打印预览界面，请使用print.print接口。
    *
@@ -1412,7 +1412,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    DIRECTION_MODE_LANDSCAPE = 2,
+    DIRECTION_MODE_LANDSCAPE = 2
   }
 
   /**
@@ -1439,7 +1439,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    COLOR_MODE_COLOR = 1,
+    COLOR_MODE_COLOR = 1
   }
 
   /**
@@ -1475,7 +1475,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    DUPLEX_MODE_SHORT_EDGE = 2,
+    DUPLEX_MODE_SHORT_EDGE = 2
   }
 
   /**
@@ -1592,7 +1592,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    PAGE_B_TABLOID = 11,
+    PAGE_B_TABLOID = 11
   }
 
   /**
@@ -1646,7 +1646,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    PRINT_TASK_BLOCK = 4,
+    PRINT_TASK_BLOCK = 4
   }
 
   /**
@@ -1682,7 +1682,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    PRINT_FILE_CREATED_UNRENDERED = 2,
+    PRINT_FILE_CREATED_UNRENDERED = 2
   }
 
   /**
@@ -1745,7 +1745,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    PRINTER_RUNNING = 5,
+    PRINTER_RUNNING = 5
   }
 
   /**
@@ -1799,7 +1799,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    PRINT_JOB_COMPLETED = 4,
+    PRINT_JOB_COMPLETED = 4
   }
 
   /**
@@ -2114,7 +2114,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    PRINT_JOB_BLOCK_UNKNOWN = 99,
+    PRINT_JOB_BLOCK_UNKNOWN = 99
   }
 
   /**
@@ -2294,7 +2294,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    APPLICATION_CLOSED_FOR_CANCELED = 2,
+    APPLICATION_CLOSED_FOR_CANCELED = 2
   }
 
   /**
@@ -3713,7 +3713,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    QUALITY_HIGH = 5,
+    QUALITY_HIGH = 5
   }
 
   /**
@@ -3767,7 +3767,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    ORIENTATION_MODE_NONE = 4,
+    ORIENTATION_MODE_NONE = 4
   }
 
   /**
@@ -3803,7 +3803,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    PRINTER_UNAVAILABLE = 2,
+    PRINTER_UNAVAILABLE = 2
   }
 
   /**
@@ -3895,7 +3895,7 @@ declare namespace print {
      */
     defaultReverse?: boolean;
 
-	/**
+    /**
      * 表示以JSON格式字符串化的打印机驱动的厂商打印机首选项。
      *
      * @syscap SystemCapability.Print.PrintFramework
@@ -3974,7 +3974,7 @@ declare namespace print {
      * @since 18 dynamic
      * @since 23 static
      */
-    PRINTER_EVENT_LAST_USED_PRINTER_CHANGED = 5,
+    PRINTER_EVENT_LAST_USED_PRINTER_CHANGED = 5
   }
 
   /**
@@ -4001,7 +4001,7 @@ declare namespace print {
      * @since 18 dynamic
      * @since 23 static
      */
-    DEFAULT_PRINTER_TYPE_LAST_USED_PRINTER = 1,
+    DEFAULT_PRINTER_TYPE_LAST_USED_PRINTER = 1
   }
 
   /**
