@@ -3057,7 +3057,9 @@ declare namespace photoAccessHelper {
      * 
      * - 应包含有效文件主名和图片或视频扩展名。
      * - 文件名字符串长度的取值范围为[1, 255]。
-     * - 文件主名中不允许出现的非法英文字符，包括：. .. \ / : * ? " ' ` < > | { } [ ]。
+     * - 文件主名中不允许出现的非法英文字符。
+     * - API版本26.1.0开始，非法字符包括：\ / : * ? " ' ` < > | { } [ ]；允许包含英文句点（.），但不允许以英文句点（.）作为首字符。
+     * - API版本26.1.0之前，非法字符包括：. .. \ / : * ? " ' ` < > | { } [ ]
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
