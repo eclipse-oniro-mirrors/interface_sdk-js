@@ -111,7 +111,8 @@ export class ConnectOptions<T extends object> {
 
   /**
    * 加密级别：EL1-EL5，对应数值：0-4，详见[加密级别](docroot://application-models/application-context-stage.md#获取和修改加密分区)。不传时默认为EL2，不同加密级
-   * 别对应不同的加密分区，即不同的存储路径，传入的加密级别数值不在0-4会直接运行crash。同一个key使用不同的加密级别时，以第一次globalConnect的加密级别为准。
+   * 别对应不同的加密分区，即不同的存储路径，传入的加密级别数值不在0-4范围内，将抛出**BusinessError**异常（140106）。
+   * 同一个key使用不同的加密级别时，以第一次globalConnect的加密级别为准。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -165,6 +166,11 @@ export declare class AppStorageV2 {
    * @param { StorageDefaultCreator<T> } [defaultCreator] - 获取默认值的构造器。默认值为undefined。如果数据未存储在AppStorageV2中，且没有传递默认构造器，则返回
    *     undefined。
    * @returns { T | undefined } 创建或获取AppStorageV2数据成功时，返回数据；否则返回undefined。
+   * @throws { BusinessError } 140103 - The specified type is not supported.
+   * @throws { BusinessError } 140104 - The data is not stored in AppStorageV2, and the constructor used to
+   *     obtain the default value is not a valid function.
+   * @throws { BusinessError } 140107 - The default value type or the connected data type does not match the key.
+   * @throws { BusinessError } 140116 - The key is invalid; for example, the type name cannot be resolved to a valid key.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -186,6 +192,7 @@ export declare class AppStorageV2 {
    * > 删除AppStorageV2中不存在的key会报警告。
    *
    * @param { string | TypeConstructorWithArgs<T> } keyOrType - 需要删除的key；如果指定的是type类型，删除的key为type的name。
+   * @throws { BusinessError } 140116 - The key is invalid: the actual type does not match the type or the string.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -327,6 +334,11 @@ export declare class PersistenceV2 extends AppStorageV2 {
    *
    * @param { ConnectOptions<T> } type - globalConnect的配置参数，包含指定的类型、key、默认构造器和加密级别等配置项，详细说明见ConnectOptions参数说明。
    * @returns { T | undefined } 创建或获取数据成功时，返回数据；否则返回undefined。
+   * @throws { BusinessError } 140103 - The specified type is not supported.
+   * @throws { BusinessError } 140105 - The key has already been connected by connect.
+   * @throws { BusinessError } 140106 - The specified security level is not in the range **0** to **4**.
+   * @throws { BusinessError } 140107 - The data type does not match the key.
+   * @throws { BusinessError } 140116 - The key is invalid; for example, the key cannot be parsed as a valid key.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -357,6 +369,11 @@ export declare class PersistenceV2 extends AppStorageV2 {
    *     <br>当开发者在ConnectOptionsCollections中提供默认defaultSubCreator时，则需要同时提供默认创建器defaultCreator，如果不提供，会导致持久化失败。且集合项类型S必须与
    *     defaultSubCreator的返回类型相同。如果返回类型不一致，编译会报错。
    * @returns { T | undefined } 创建或获取数据成功时，返回数据；否则返回undefined。
+   * @throws { BusinessError } 140103 - The specified type is not supported.
+   * @throws { BusinessError } 140105 - The key has already been connected by connect.
+   * @throws { BusinessError } 140106 - The specified security level is not in the range **0** to **4**.
+   * @throws { BusinessError } 140107 - The data type does not match the key.
+   * @throws { BusinessError } 140116 - The key is invalid; for example, the key cannot be parsed as a valid key.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -376,8 +393,15 @@ export declare class PersistenceV2 extends AppStorageV2 {
    * > 可调用该接口持久化对应key的数据。
    * >
    * > 手动持久化当前内存中不处于connect状态的key是无意义的。
+   * >
+   * > 持久化过程中发生错误（如序列化失败或配额超限）时，若已通过[notifyOnError]{@link PersistenceV2#notifyOnError}注册回调，则错误通过该回调
+   * > 上报。建议开发者注册回调以感知持久化失败；否则，错误将依据类型以抛出异常或记录错误日志的方式暴露。
+   * >
+   * > 入参为**null**或**undefined**时不会抛出异常，仅上报警告，该接口不生效。
    *
    * @param { string | TypeConstructorWithArgs<T> } keyOrType - 需要持久化的key；如果指定的是type类型，持久化的key为type的name。
+   * @throws { BusinessError } 140103 - The specified type is not supported.
+   * @throws { BusinessError } 140116 - The key is invalid; for example, the key cannot be parsed as a valid key.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -391,6 +415,7 @@ export declare class PersistenceV2 extends AppStorageV2 {
    *
    * @param { PersistenceErrorCallback | undefined } callback - 持久化失败时的回调函数。回调参数包括：key（出错的键值）、reason（出错原因类型，取值为'quota'、'
    *     serialization'或'unknown'）、message（出错的详细信息）和oldValue（反序列化失败时返回的旧数据，可选）。
+   *     若未调用该接口（或传入**undefined**取消注册回调），持久化错误将依据类型以抛出异常或记录错误日志的方式暴露。建议开发者注册回调以感知持久化失败。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1152,6 +1177,19 @@ export declare interface CustomComponentLifecycleObserver {
 
 /**
  * 自定义组件当前的生命周期状态。
+ * 
+ * 生命周期状态由内部状态机驱动。仅以下状态转换为合法转换，[CustomComponentLifecycleObserver]{@link CustomComponentLifecycleObserver}的回调和生命周期
+ * 装饰器仅在这些转换时触发：
+ *
+ * | 当前状态       | 合法的下一状态                        | 触发的回调 |
+ * | -------------- | ------------------------------------ | ------------------ |
+ * | INIT           | APPEARED, DISAPPEARED                | \@ComponentAppear / aboutToAppear |
+ * | APPEARED       | BUILT, DISAPPEARED                   | \@ComponentBuilt / onDidBuild |
+ * | BUILT          | RECYCLED, DISAPPEARED                | \@ComponentRecycle / aboutToRecycle, \@ComponentDisappear / aboutToDisappear |
+ * | RECYCLED       | BUILT（复用）, DISAPPEARED           | \@ComponentReuse / aboutToReuse |
+ * | DISAPPEARED    | （终态）                              | - |
+ *
+ * 可随时调用[getCurrentState]{@link CustomComponentLifecycle#getCurrentState}查询当前状态。非法的状态事件将被状态机忽略并记录于错误日志中。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
