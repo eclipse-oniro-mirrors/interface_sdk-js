@@ -43,7 +43,7 @@
 
 import photoAccessHelper from '@ohos.file.photoAccessHelper';
 import { AsyncCallback } from '@ohos.base';
-import type image from './@ohos.multimedia.image';
+import type image from '@kit.ImageKit';
 
 /**
  * PhotoPickerComponent({ pickerOptions?: PickerOptions, onSelect?: (uri: string) => void, onDeselect?: (uri: string) =>
@@ -232,7 +232,11 @@ export declare struct PhotoPickerComponent {
   onScrollStopAtEnd?: ScrollStopAtEndCallback;
 
   /**
-   * Callback when the grid's level is switched via pinch gesture.
+   * Callback generated when a user enables or disables the dynamic effect in the Picker component. Report the image URI
+   * and dynamic photo status to the application. Callback generated when a user enables or disables the dynamic effect
+   * of an asset of the AssetType.DEFAULT type in the Picker component. Report the image URI and dynamic photo status to
+   * the application. If this callback is not triggered when the dynamic effect is enabled or disabled for shared album
+   * assets, use [onMovingPhotoBadgeStateChangedEx]{@link PhotoPickerComponent.onMovingPhotoBadgeStateChangedEx}.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -272,10 +276,12 @@ export declare struct PhotoPickerComponent {
   onUnselectableItemClicked?: UnselectableItemClickedCallback;
 
   /**
-   * Callback event generated when the image selector component switches between the default state and search state. Triggering time: triggered after entering or exiting the search state. 
-   * The initial status of the picture selector component is [PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}.
-   * In the search state, the callback parameter is [PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}; 
-   * When the home page is displayed, the callback parameter is [PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}.
+   * Callback event generated when the image selector component switches between the default state and search state.
+   * Triggering time: triggered after entering or exiting the search state. The initial status of the picture selector
+   * component is [PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}. In the search state,
+   * the callback parameter is [PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}; When the
+   * home page is displayed, the callback parameter is
+   * [PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -285,9 +291,11 @@ export declare struct PhotoPickerComponent {
   onPickerStateChanged?: PickerStateChangedCallback;
  
   /**
-   * Callback event generated when a user clicks a recommendation tag on the search recommendation page. 
-   * After you click this button, the recommended intelligent entity can be obtained through [RecommendedLabel#smartEntity]{@link @ohos.file.PhotoPickerComponent:RecommendedLabel#smartEntity} in the callback parameter.
-   * When [search]{@link @ohos.file.PhotoPickerComponent:PickerController#search} is invoked, the intelligent entity [id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id} is transferred to perform associated search.
+   * Callback event generated when a user clicks a recommendation tag on the search recommendation page. After you click
+   * this button, the recommended intelligent entity can be obtained through
+   * [RecommendedLabel#smartEntity]{@link @ohos.file.PhotoPickerComponent:RecommendedLabel#smartEntity} in the callback
+   * parameter. When [search]{@link @ohos.file.PhotoPickerComponent:PickerController#search} is invoked, the intelligent
+   * entity [id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id} is transferred to perform associated search.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1734,7 +1742,9 @@ export declare class UnselectableItemInfo {
 }
 
 /**
- * Search information, which is used to invoke the [search]{@link @ohos.file.PhotoPickerComponent:PickerController#search} interface to search for the image selector component.
+ * Search information, which is used to invoke the
+ * [search]{@link @ohos.file.PhotoPickerComponent:PickerController#search} interface to search for the image selector
+ * component.
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
@@ -1807,7 +1817,10 @@ export declare class SmartEntity {
 }
 
 /**
- * Recommendation tag displayed on the search recommendation page. After a user clicks the tag, the tag is returned to the application through [onRecommendedLabelClicked]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onRecommendedLabelClicked} callback.
+ * Recommendation tag displayed on the search recommendation page. After a user clicks the tag, the tag is returned to
+ * the application through
+ * [onRecommendedLabelClicked]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onRecommendedLabelClicked}
+ * callback.
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
@@ -1816,7 +1829,8 @@ export declare class SmartEntity {
  */
 export declare class RecommendedLabel {
   /**
-   * Intelligent entity associated with a tag. A correlation search can be performed through the intelligent entity [id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id}.
+   * Intelligent entity associated with a tag. A correlation search can be performed through the intelligent entity
+   * [id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id}.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1825,6 +1839,7 @@ export declare class RecommendedLabel {
    */
   smartEntity?: SmartEntity;
 }
+ 
 
 
 /**
@@ -2313,7 +2328,7 @@ export declare enum PickerState {
    * @since 26.1.0 dynamic
    */
   DEFAULT = 0,
-
+ 
   /**
    * Search state, including search recommendation page and search result page.
    *
@@ -2480,7 +2495,7 @@ export type UnselectableItemClickedCallback = (unselectableItemInfo: Unselectabl
  * @since 26.1.0 dynamic
  */
 export type PickerStateChangedCallback = (pickerState: PickerState) => void;
-
+ 
 /**
  * Callback of the recommendation tag click event.
  *
