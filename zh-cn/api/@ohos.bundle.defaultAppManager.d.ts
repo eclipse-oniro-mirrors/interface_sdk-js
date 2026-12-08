@@ -553,30 +553,29 @@ declare namespace defaultAppManager {
   function getDefaultApplicationCandidates(type: ApplicationType, abilityFlags: int,
   userId?: int): Promise<Array<AbilityInfo>>;
 
-  /**
-   * 查询系统预置的默认应用合集。
-   * 结果为 {@code default_app.json} 与 {@code backup_default_app.json} 的并集；
-   * 同类型两份文件都有时以 {@code default_app.json} 为准；
-   * 同一文件内相同类型出现多条时取最后一条。
-   * 无法解析为系统应用 {@link BundleInfo} 的类型不会出现在结果中；
-   * 无可返回条目时返回空 Map。
+/**
+   * 查询系统预置的默认应用列表。若不传appType参数，则返回全部默认应用；若传入appType，则仅返回该类型对应的默认应用。
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
-   * @returns { Promise<Map<string, BundleInfo>> } Promise 对象，返回系统预置的默认应用合集。
-   *     key 为规范化后的类型字符串，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
-   *     [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型；
-   *     value 为应用的 {@link BundleInfo}。
+   * @param { ApplicationType } [appType] - 传入
+   *     [ApplicationType]{@link @ohos.bundle.defaultAppManager:defaultAppManager.ApplicationType}枚举值。
+   * @returns { Promise<Map<ApplicationType, BundleInfo>> } Promise对象，返回系统预置的默认应用列表。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
-   *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 17700023 - The specified default app does not exist.
+   * @throws { BusinessError } 17700025 - The specified type is invalid.
    * @throws { BusinessError } 17700101 - Bundle manager service exception.
    * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function getPresetDefaultApplications(): Promise<Map<string, BundleInfo>>;
+  function getPresetDefaultApplications(appType?: ApplicationType): Promise<Map<ApplicationType, BundleInfo>>;
 }
 
 export default defaultAppManager;
