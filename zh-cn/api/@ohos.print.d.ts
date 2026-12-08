@@ -2945,6 +2945,33 @@ declare namespace print {
   function addPrinters(printers: Array<PrinterInfo>): Promise<void>;
 
   /**
+   * 使用本地PPD文件添加打印机到系统中，使用Promise异步回调。该接口面向用户手动指定本地PPD驱动文件添加打印机的场景。
+   *
+   * @permission ohos.permission.MANAGE_PRINT_JOB
+   * @param { string } printerId - 待连接的已发现打印机ID。
+   *     <br>该参数可传空字串。为空时按uri添加打印机（IP添加或自定义队列），非空时按发现记录添加打印机。
+   * @param { string } uri - 打印机URI。
+   * @param { int } ppdFd - 本地PPD文件的文件描述符。
+   *     <br>取值限定为整数。
+   * @param { string } [options] - JSON对象字符串，表示打印机选项参数。预留字段，暂未启用。
+   * @returns { Promise<boolean> } Promise对象。返回true表示添加打印机成功；返回false表示添加打印机失败。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 13100002 - The print service cannot be found.
+   * @throws { BusinessError } 13100003 - Add the printer to system failed.
+   * @syscap SystemCapability.Print.PrintFramework
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function addPrinterWithPpdFile(printerId: string, uri: string, ppdFd: int, options?: string): Promise<boolean>;
+
+  /**
    * 移除打印机，使用callback异步回调。
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
