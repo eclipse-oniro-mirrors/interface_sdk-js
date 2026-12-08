@@ -905,7 +905,8 @@ declare namespace taskpool {
    * > - 如果任务不是长时任务，可以多次调用executeDelayed执行。
    * > - 如果是长时任务，则仅支持执行一次。
    *
-   * @param { number } delayTime - 延时时间。单位：ms。delayTime值必须要大于等于0。取值范围为[0, 2147483647]。
+   * @param { number } delayTime - 延时时间。单位：ms。delayTime值必须要大于等于0。取值范围为[0, 2147483647]，
+   *     超出int32范围时会溢出回绕：回绕为负数时报错，回绕为非负数时按回绕后的值执行。
    * @param { Task } task - 需要延时执行的任务。
    * @param { Priority } [priority] - 延时执行的任务的优先级，该参数默认值为**taskpool.Priority.MEDIUM**。
    * @returns { Promise<Object> } Promise对象，返回任务函数的执行结果。
@@ -925,7 +926,8 @@ declare namespace taskpool {
    * 延时执行泛型任务，使用Promise异步回调。
    * executeDelayed任务的类型校验与GenericsTask的构造类型相关联，参数类型和返回值类型需与new GenericsTask时指定的类型保持一致。
    *
-   * @param { number } delayTime - 延时时间。单位：ms。delayTime值必须要大于等于0。取值范围为[0, 2147483647]。
+   * @param { number } delayTime - 延时时间。单位：ms。delayTime值必须要大于等于0。取值范围为[0, 2147483647]，
+   *     超出int32范围时会溢出回绕：回绕为负数时报错，回绕为非负数时按回绕后的值执行。
    * @param { GenericsTask<A, R> } task - 需要延时执行的泛型任务。
    * @param { Priority } [priority] - 延时执行的任务的优先级，默认值为**taskpool.Priority.MEDIUM**。
    * @returns { Promise<R> } Promise对象，返回任务函数的执行结果。
@@ -948,7 +950,8 @@ declare namespace taskpool {
    * > - 同一个周期任务不能多次调用该接口。
    * > - 执行的任务不能拥有依赖关系。
    *
-   * @param { number } period - 周期时长。单位：ms。period值必须要大于等于0。取值范围为[0, 2147483647]。
+   * @param { number } period - 周期时长。单位：ms。period值必须要大于等于0。取值范围为[0, 2147483647]，
+   *     超出int32范围时会溢出回绕：回绕为负数时报错，回绕为非负数时按回绕后的值执行。
    * @param { Task } task - 需要周期执行的任务。
    * @param { Priority } [priority] - 周期执行的任务的优先级，该参数默认值为**taskpool.Priority.MEDIUM**。
    * @throws { BusinessError } 10200006 - An exception occurred during serialization.
@@ -967,7 +970,8 @@ declare namespace taskpool {
    * 周期执行泛型任务。
    * executePeriodically任务的类型校验与GenericsTask的构造类型相关联，参数类型和返回值类型需与new GenericsTask时指定的类型保持一致。
    *
-   * @param { number } period - 周期时长。单位：ms。period值必须要大于等于0。取值范围为[0, 2147483647]。
+   * @param { number } period - 周期时长。单位：ms。period值必须要大于等于0。取值范围为[0, 2147483647]，
+   *     超出int32范围时会溢出回绕：回绕为负数时报错，回绕为非负数时按回绕后的值执行。
    * @param { GenericsTask<A, R> } task - 需要周期执行的泛型任务。
    * @param { Priority } [priority] - 周期执行的任务的优先级，该参数默认值为**taskpool.Priority.MEDIUM**。
    * @throws { BusinessError } 10200006 - An exception occurred during serialization.
