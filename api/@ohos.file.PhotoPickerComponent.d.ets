@@ -232,11 +232,7 @@ export declare struct PhotoPickerComponent {
   onScrollStopAtEnd?: ScrollStopAtEndCallback;
 
   /**
-   * Callback generated when a user enables or disables the dynamic effect in the Picker component. Report the image URI
-   * and dynamic photo status to the application. Callback generated when a user enables or disables the dynamic effect
-   * of an asset of the AssetType.DEFAULT type in the Picker component. Report the image URI and dynamic photo status to
-   * the application. If this callback is not triggered when the dynamic effect is enabled or disabled for shared album
-   * assets, use [onMovingPhotoBadgeStateChangedEx]{@link PhotoPickerComponent.onMovingPhotoBadgeStateChangedEx}.
+   * Callback when the grid's level is switched via pinch gesture.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
