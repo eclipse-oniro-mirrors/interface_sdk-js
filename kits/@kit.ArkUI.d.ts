@@ -130,7 +130,7 @@ import { ItemState, ToolBar, ToolBarOption, ToolBarOptions, ToolBarModifier } fr
 import {
   ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, ToolBarV2ItemText, ToolBarV2ItemTextOptions,
   ToolBarV2ItemIconType, ToolBarV2ItemImage, ToolBarV2ItemImageOptions, ToolBarV2, ToolBarV2Item, ToolBarV2ItemOptions,
-  AdvancedToolBarV2ItemParams, ToolBarV2ResizeConfigsOptions,
+  AdvancedToolBarV2ItemParams, ToolBarV2ResizeOptions,
   ToolBarV2ResizeConfigs, ToolBarV2ResizeMode,
   ToolBarV2Modifier, ToolBarV2ItemAction, AdvancedToolBarV2Item,
   AdvancedToolBarV2Modifier, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions,
@@ -382,7 +382,7 @@ export {
   ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, HandednessAdaptationMode, ToolBarFloatingOptions, ToolBarFloatingConfigs,
   ToolBarMinimizeOptions, ToolBarMinimizeConfigs, ToolBarController, ToolBarInitialParams, ToolBarParams, ToolBarConfigs, ToolBarCallbacks, ToolBarDockOffsetOptions, ToolBarSafeAreaOptions,
   ToolBarContainerOptions, ToolBarContainerConfigs, ToolBarContainer, ToolBarDragStateCallback, ToolBarDragOffsetCallback, ToolBarStateCallback, ToolBarDockCallback,
-  AdvancedToolBarV2ItemParams, ToolBarV2ResizeConfigsOptions,
+  AdvancedToolBarV2ItemParams, ToolBarV2ResizeOptions,
   ToolBarV2ResizeConfigs, ToolBarV2ResizeMode,
   ToolBarHideMode, ToolBarHideController, ToolBarScrollController,
   TreeListenerManager, TreeView, UIContext, UIInspector, UIObserver, PlaceholderRegister, PageInfo, WindowExtensionAbility, WindowExtensionContext, WithEnv, WithEnvAttribute, XComponentNode,

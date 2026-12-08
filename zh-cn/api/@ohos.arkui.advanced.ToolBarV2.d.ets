@@ -2065,7 +2065,7 @@ export declare enum ToolBarV2ResizeMode {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-export interface ToolBarV2ResizeConfigsOptions {
+export interface ToolBarV2ResizeOptions {
   /**
    * 前导区域的伸缩配置。
    *
@@ -2148,14 +2148,14 @@ export declare class ToolBarV2ResizeConfigs {
   /**
    * 构造ToolBarV2ResizeConfigs实例。
    *
-   * @param { ToolBarV2ResizeConfigsOptions } [options] - 构造参数。
+   * @param { ToolBarV2ResizeOptions } [options] - 构造参数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  constructor(options?: ToolBarV2ResizeConfigsOptions);
+  constructor(options?: ToolBarV2ResizeOptions);
 }
 
 /**
