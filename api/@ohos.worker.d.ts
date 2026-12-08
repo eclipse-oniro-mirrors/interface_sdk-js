@@ -899,12 +899,11 @@ declare namespace worker {
    *
    * 3. Behavior when the callback is not registered or the registered value is undefined
    *
-   *    If onAllErrors is not registered or the registered value is undefined, exceptions
-   *    that occur in the Worker thread are silently discarded and not thrown to the outside, and
-   *    the Worker thread does not terminate.
-   *
-   *    If onerror is not registered or the registered value is undefined, exceptions that occur in the Worker
-   *    thread are still thrown in the form of JS errors, which may cause the application to crash.
+   *    If the registered value of onAllErrors is undefined, exceptions that occur in the Worker thread are
+   *    silently discarded and not thrown to the outside, and the Worker thread does not terminate. Only when
+   *    onAllErrors is not registered are exceptions handled based on the onerror logic. In this case, if
+   *    onerror is also not registered or the registered value is undefined, the exceptions are still thrown
+   *    in the form of JS errors, which may cause the application to crash.
    *
    * 4. Applicable scenarios
    *
