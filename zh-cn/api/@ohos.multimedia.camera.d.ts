@@ -5476,6 +5476,33 @@ declare namespace camera {
      * @since 23 static
      */
     enableAutoDeviceSwitch(enabled: boolean): void;
+
+    /**
+     * 获取可切换的镜头列表，包括手机镜头
+     * 并支持分布式镜头。
+     *
+     * @returns { Array<CameraDevice> } 可切换的镜头列表。
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 7400104 - Operation not supported.
+     * @syscap SystemCapability.Multimedia.Camera.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getSwitchableCameras(): Array<CameraDevice>;
+     /**
+      * 支持手机镜头和分布式镜头之间的切换。
+      *
+      * @param { CameraDevice } device - 要切换到的目标镜头设备。
+      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+      * @throws { BusinessError } 7400104 - Operation not supported.
+      * @throws { BusinessError } 7400201 - Camera service fatal error.
+      * @syscap SystemCapability.Multimedia.Camera.Core
+      * @systemapi
+      * @stagemodelonly
+      * @since 26.1.0 dynamic&static
+      */
+    switchCamera(device: CameraDevice): void;
   }
 
   /**
