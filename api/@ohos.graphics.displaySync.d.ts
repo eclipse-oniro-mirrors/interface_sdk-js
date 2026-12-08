@@ -81,10 +81,9 @@ declare namespace displaySync {
   interface DisplaySync {
     /**
      * Sets the expected frame rate range. The expected frame rate range is used as a reference for system scheduling,
-     * and the system tries to adjust the drawing frame rate within this range. If this API is not called or
-     * ExpectedFrameRateRange(0, 0, 0) is passed in, the current frame rate of the application is followed.
-     * It is recommended to set the range before calling start so that it takes effect immediately. Setting the range
-     * after calling start also takes effect, but there may be a delay.
+     * and the system tries to adjust the drawing frame rate within this range. If this API is not called, the current
+     * frame rate of the application is followed. It is recommended to set the range before calling start so that it
+     * takes effect immediately. Setting the range after calling start also takes effect, but there may be a delay.
      * 
      * @param { ExpectedFrameRateRange } rateRange - Sets the expected frame rate range of DisplaySync, which contains
      *                                               three fields: expected, min, and max, in frames per second (fps).

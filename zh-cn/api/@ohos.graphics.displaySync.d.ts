@@ -74,7 +74,7 @@ declare namespace displaySync {
   interface DisplaySync {
     /**
      * 设置期望的帧率范围。设置的期望帧率范围将作为系统调度的参考，系统会尽量在此范围内调整绘制帧率。
-     * 未调用该方法或传入ExpectedFrameRateRange(0, 0, 0)时将跟随应用当前运行的帧率。建议在调用start前设置，以便立即生效；调用start之后设置也可生效但可能存在延迟。
+     * 未调用该方法时将跟随应用当前运行的帧率。建议在调用start前设置，以便立即生效；调用start之后设置也可生效但可能存在延迟。
      * 
      * @param { ExpectedFrameRateRange } rateRange - 设置DisplaySync期望的帧率范围，包含expected、min和max三个字段，单位为帧/秒（fps），
      *                                               字段需为非负整数，取值范围为[0, 设备最大帧率]，且满足min <= expected <= max。超出有效范围时会抛出401错误码。
