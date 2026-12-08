@@ -4614,6 +4614,35 @@ declare namespace print {
    * @since 24 dynamic&static
    */
   function notifyWatermarkComplete(jobId: string, result: WatermarkHandleResult): void;
+
+  /**
+   * 查询指定打印机驱动中内嵌的指定语言选项文案，使用Promise异步回调。
+   *
+   * @permission ohos.permission.MANAGE_PRINT_JOB
+   * @param { string } printerId - 表示打印机ID。
+   *     <br>打印机需已添加到系统。
+   * @param { string } language - 表示要查询的语言。
+   *     <br>取值来自打印机能力'options'字段内的'ppdAvailableLanguages'键。
+   * @returns { Promise<string> } Promise对象，返回JSON格式的本地化文案。
+   *     <br>所查询语言完全无译文时，返回空字符串。
+   *     <br>结果必含'language'与'advanceOptions'键；打印机有对应条目时返回'mediaSizeMap'与
+   *     'mediaTypeMap'键；'ppdOptionTextMap'为可选键，是否返回随设备而异。'language'的取值为
+   *     调用方传入的语言标签。
+   *     <br>选项文案由'default'键与所查询语言的键组成：该语言有译文的条目返回
+   *     译文，无译文的条目返回空串。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 13100002 - The print service cannot be found.
+   * @throws { BusinessError } 13100003 - The print service is unavailable.
+   * @throws { BusinessError } 13100005 - Can not find the printer or printer's ppd file in system.
+   * @throws { BusinessError } 13100007 - Failed to read or parse the PPD file.
+   * @syscap SystemCapability.Print.PrintFramework
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getPrinterLocalizedStrings(printerId: string, language: string): Promise<string>;
 }
 
 export default print;
