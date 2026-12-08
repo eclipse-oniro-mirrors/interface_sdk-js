@@ -12345,9 +12345,6 @@ declare namespace media {
      * @param { ErrorCallback } callback - Callback invoked when the event is triggered.
      * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
-     * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
-     *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not
-     *     supported.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
@@ -12438,9 +12435,6 @@ declare namespace media {
      * @param { ErrorCallback } callback - Callback invoked when the event is triggered.
      * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
-     * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
-     *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not
-     *     supported.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
