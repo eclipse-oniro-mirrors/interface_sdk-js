@@ -166,7 +166,23 @@ declare namespace authorization {
      * @stagemodelonly
      * @since 26.0.1 dynamic&static
      */
-    PRIVILEGE_MONITOR_RAW_USB_PACKETS = 'ohos.privilege.monitor_raw_usb_packets'
+    PRIVILEGE_MONITOR_RAW_USB_PACKETS = 'ohos.privilege.monitor_raw_usb_packets',
+
+    /**
+     * Privilege to monitor raw Bluetooth packets. After authorization, applications are allowed to directly monitor
+     * the sending and receiving of local Bluetooth data packets, including reading Bluetooth endpoint data and
+     * monitoring Bluetooth bus traffic. This capability can be used for Bluetooth packet capture, protocol analysis,
+     * and performance test.
+     *
+     * > **NOTE**
+     * > This privilege allows the app to read the communication data of all Bluetooth devices on the phone.
+     * > Exercise caution when granting this privilege.
+     *
+     * @syscap SystemCapability.Account.OsAccount
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PRIVILEGE_MONITOR_RAW_BLUETOOTH_PACKETS = 'ohos.privilege.monitor_raw_bluetooth_packets'
   }
 
   /**
