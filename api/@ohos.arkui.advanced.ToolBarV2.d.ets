@@ -793,7 +793,7 @@ export declare class AdvancedToolBarV2Item extends ToolBarV2Item {
   /**
    * Display priority of the toolbar item in the layout container.
    * Higher values indicate higher display priority.
-   * Value range: [0,10]. Default value: 1.
+   * Value range: [0, +∞). Default value: 1.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -973,7 +973,7 @@ export interface AdvancedToolBarV2ItemParams extends ToolBarV2ItemOptions {
   /**
    * Display priority of the toolbar item in the layout container.
    * Higher values indicate higher display priority.
-   * The value range is [0, 10].
+   * The value range is [0, +∞).
    * Default value: 1.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full

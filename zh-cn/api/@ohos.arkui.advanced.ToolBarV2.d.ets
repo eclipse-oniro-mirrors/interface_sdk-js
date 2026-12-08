@@ -771,7 +771,7 @@ export declare class AdvancedToolBarV2Item extends ToolBarV2Item {
   /**
    * 布局容器中工具栏项的显示优先级。
    * 值越高，显示优先级越高。
-   * 默认值：1。取值范围：[0, 10]。
+   * 默认值：1。取值范围：[0, +∞)。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -944,7 +944,7 @@ export interface AdvancedToolBarV2ItemParams extends ToolBarV2ItemOptions {
   /**
    * 布局容器中工具栏项的显示优先级。
    * 值越高，显示优先级越高。
-   * 取值范围[0, 10]。
+   * 取值范围[0, +∞)。
    * 默认值：1。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
