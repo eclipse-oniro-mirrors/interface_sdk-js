@@ -5019,7 +5019,7 @@ export class UIContext {
    * @crossplatform
    * @atomicservice [since 11]
    * @since 10 dynamic
-   */
+   */ 
   getMediaQuery(): MediaQuery;
 
   /**
