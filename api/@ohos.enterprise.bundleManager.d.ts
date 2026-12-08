@@ -2317,7 +2317,7 @@ declare namespace bundleManager {
     /**
      * File descriptor of the module package file, which is obtained by the caller by opening the package file in
      * the read-only mode in its own sandbox, for example, by calling **openSync** of **@ohos.file.fs**. The value
-     * must be greater than or equal to 0.
+     * must be greater than or equal to 0, and the file descriptor must remain valid until this API is called.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2335,10 +2335,11 @@ declare namespace bundleManager {
    */
   interface InhouseAppInfo {
     /**
-     * Installation manifest of the application, in the JSON object format, which is provided by the enterprise's
-     * own application publishing platform. MDM Kit does not parse the content of the manifest. It converts the
-     * object to a JSON string and transmits the string as it is. The bundle name of the application to install is
-     * taken from the **app.bundleName** field inside the manifest.
+     * Installation manifest of the application, in the JSON5 object format, which is assembled by the developer
+     * according to the format defined by the enterprise's own application publishing platform. MDM Kit does not
+     * parse the content of the manifest and does not check its size. It converts the object to a JSON string and
+     * transmits the string as it is. The bundle name of the application to install is taken from the
+     * **app.bundleName** field inside the manifest.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2347,10 +2348,13 @@ declare namespace bundleManager {
     manifest: Record<string, Object>;
 
     /**
-     * Modules of the application to be installed, arranged in the order in which they appear in the installation
-     * manifest. If this parameter is specified, the module package files are read from the file descriptors, and
-     * the download URLs in the manifest are ignored. If this parameter is not specified, the module package files
-     * are downloaded from the URLs in the manifest.
+     * Offline package files of the application to be installed, arranged in the order in which the modules appear
+     * in the installation manifest. The states of this parameter are not equivalent to each other:
+     * **not specified** means no offline package is provided, and the module package files are obtained from the
+     * download URLs in the manifest; **an empty array** means an explicitly empty module list is transmitted to
+     * the installation task, which the task handles differently from the case where this parameter is not
+     * specified; **a non-empty array** means the module package files are read from the file descriptors, and the
+     * download URLs in the manifest are ignored.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2384,9 +2388,12 @@ declare namespace bundleManager {
    * > [installMarketApps]{@link bundleManager.installMarketApps}. The installation progress cannot be queried, and
    * > the created task cannot be cancelled.
    * > MDM Kit does not parse the installation manifest, and does not check whether the manifest matches the module
-   * > packages. Such adjudication is made by the installation task.
-   * > After this API returns, the caller can close the file descriptors opened by itself, because the file
-   * > descriptors are duplicated when they are transmitted across processes.
+   * > packages or whether the files the file descriptors point to are readable. Such adjudication is made by the
+   * > installation task.
+   * > After the installation task is accepted, the caller must not close the file descriptors opened by itself,
+   * > because the package files are read through them during the installation. If the API fails with error code
+   * > **801**, in which case no installation task is created, MDM Kit closes the file descriptors for the caller.
+   * > To retry the installation, open the package files again to obtain new file descriptors.
    * > This API is not restricted by the policy of installing local enterprise applications, which is set by
    * > [systemManager.setInstallLocalEnterpriseAppEnabled]{@link @ohos.enterprise.systemManager:systemManager.setInstallLocalEnterpriseAppEnabled}.
    *
@@ -2405,6 +2412,11 @@ declare namespace bundleManager {
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
    * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201081 - Manifest verification failed.
+   * @throws { BusinessError } 9201082 - Installation package verification failed.
+   * @throws { BusinessError } 9201083 - Failed to verify the installation package distribution type.
+   * @throws { BusinessError } 9201084 - The task already exists or the same or later application version exists
+   *     on the local PC.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0

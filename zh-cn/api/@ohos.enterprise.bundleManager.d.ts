@@ -2202,7 +2202,7 @@ declare namespace bundleManager {
 
     /**
      * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，例如调用**@ohos.file.fs**的
-     * **openSync**。取值应≥0。
+     * **openSync**。取值应≥0，且在调用本接口期间保持有效。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2220,8 +2220,9 @@ declare namespace bundleManager {
    */
   interface InhouseAppInfo {
     /**
-     * 待安装应用的安装清单，JSON对象格式，由企业内部的应用发布平台提供。MDM Kit不解析清单内容，将其转换为
-     * JSON字符串后按原样透传。待安装应用的包名取自清单内部的app.bundleName字段。
+     * 待安装应用的安装清单，JSON5对象格式，由开发者按企业自有应用发布平台约定的格式自行组装。MDM Kit不解析
+     * 清单内容，也不校验清单大小，而是将其转换为JSON字符串后按原样透传。待安装应用的包名取自清单内部的
+     * app.bundleName字段。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2230,8 +2231,10 @@ declare namespace bundleManager {
     manifest: Record<string, Object>;
 
     /**
-     * 待安装应用的模块信息，需按模块在安装清单中出现的顺序排列。提供该参数时，从文件描述符读取模块包体
-     * 文件，忽略安装清单中的下载链接；未提供该参数时，从安装清单中的链接下载模块包体文件。
+     * 待安装应用的模块离线包体文件，需按模块在安装清单中出现的顺序排列。该参数的三种写法语义互不等价：
+     * **不提供该字段**表示不带离线包，模块包体文件从安装清单中的下载链接获取；**传入空数组**表示显式声明
+     * 模块列表为空，该场景与不提供该字段按不同情况处理；**传入非空数组**表示从文件描述符读取模块包体文件，
+     * 忽略安装清单中的下载链接。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2257,8 +2260,11 @@ declare namespace bundleManager {
    * > 回调返回，不会通过仅上报[installMarketApps]{@link bundleManager.installMarketApps}安装结果的
    * > [EnterpriseAdminExtensionAbility.onMarketAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onMarketAppInstallResult}
    * > 回调返回。安装进度不支持查询，已创建的任务不支持取消。
-   * > MDM Kit不解析安装清单内容，也不校验清单与模块包体是否对应，此类判定由安装任务完成。
-   * > 本接口返回后，调用方可关闭自身打开的文件描述符，不影响任务执行——文件描述符跨进程传递时使用副本。
+   * > MDM Kit不解析安装清单内容，也不校验清单与模块列表是否互相匹配、文件描述符指向的文件是否可读，此类
+   * > 判定由安装任务完成。
+   * > 安装任务受理后，调用方不要再自行关闭自身打开的文件描述符——安装过程中需要通过这些句柄读取包体文件。
+   * > 若本接口返回错误码**801**（未创建安装任务），MDM Kit会代为关闭这些文件描述符。重试安装时需重新打开
+   * > 包体文件获取新的文件描述符。
    * > 本接口不受
    * > [systemManager.setInstallLocalEnterpriseAppEnabled]{@link @ohos.enterprise.systemManager:systemManager.setInstallLocalEnterpriseAppEnabled}
    * > 设置的企业内部应用本地安装管控策略约束。
@@ -2277,6 +2283,11 @@ declare namespace bundleManager {
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
    * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201081 - Manifest verification failed.
+   * @throws { BusinessError } 9201082 - Installation package verification failed.
+   * @throws { BusinessError } 9201083 - Failed to verify the installation package distribution type.
+   * @throws { BusinessError } 9201084 - The task already exists or the same or later application version exists
+   *     on the local PC.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0

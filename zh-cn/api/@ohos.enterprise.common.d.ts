@@ -177,47 +177,6 @@ declare namespace common {
   }
 
   /**
-   * 企业内部应用安装结果。
-   *
-   * 该对象目前在
-   * [EnterpriseAdminExtensionAbility.onInhouseAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onInhouseAppInstallResult}
-   * 作为回调入参使用。
-   *
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  export interface InhouseInstallationResult {
-    /**
-     * 上报安装结果时所在用户的账号ID。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    accountId: number;
-
-    /**
-     * 应用安装结果消息。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    message: string;
-
-    /**
-     * 企业内部应用安装结果码。0表示应用安装成功，应用可正常使用；非0表示应用安装失败，应用不可用，具体取值由
-     * 安装任务定义。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    result: number;
-  }
-
-  /**
    * 开机向导完成场景。端侧系统在首次切换子用户完成（仅限PC）、OTA升级完成、首次开机完成开机向导时会通过
    * [onStartupGuideCompleted]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onStartupGuideCompleted}
    * 回调接口通知设备管理应用。

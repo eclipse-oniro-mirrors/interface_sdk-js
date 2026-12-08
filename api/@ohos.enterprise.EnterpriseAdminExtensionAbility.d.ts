@@ -369,13 +369,15 @@ export default class EnterpriseAdminExtensionAbility {
    *
    * @param { string } bundleName - Bundle name of the installed application, which is the **app.bundleName** field
    *     of the installation manifest.
-   * @param { common.InhouseInstallationResult } result - Installation result of the inhouse application, including
-   *     the installation success or failure.
+   * @param { number } accountId - ID of the user carried by this installation result callback.
+   * @param { common.InstallationResult } installationResult - Installation result of the inhouse application.
+   *     The **result** field carries the status reported by the installation task, where **0** indicates that the
+   *     application is installed successfully and a non-zero value indicates the opposite.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
    */
-  onInhouseAppInstallResult(bundleName: string, result: common.InhouseInstallationResult): void;
+  onInhouseAppInstallResult(bundleName: string, accountId: number, installationResult: common.InstallationResult): void;
 
   /**
    * Callback for the startup wizard completion event. You can receive this callback only after you register the

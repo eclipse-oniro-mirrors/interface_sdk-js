@@ -304,12 +304,14 @@ export default class EnterpriseAdminExtensionAbility {
    * 上报企业内部应用的安装结果，两者按安装类型分别触发。
    *
    * @param { string } bundleName - 已安装应用的包名，取自安装清单中的app.bundleName字段。
-   * @param { common.InhouseInstallationResult } result - 企业内部应用的安装结果，包含安装成功或失败的状态信息。
+   * @param { number } accountId - 本次安装结果回调携带的账号ID。
+   * @param { common.InstallationResult } installationResult - 企业内部应用的安装结果。其中result为安装任务
+   *     上报的状态原值，0表示应用安装成功，非0表示安装失败。
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
    */
-  onInhouseAppInstallResult(bundleName: string, result: common.InhouseInstallationResult): void;
+  onInhouseAppInstallResult(bundleName: string, accountId: number, installationResult: common.InstallationResult): void;
 
   /**
    * 开机向导完成事件回调。通过接口
