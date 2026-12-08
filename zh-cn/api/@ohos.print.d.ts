@@ -1277,14 +1277,14 @@ declare namespace print {
     vendorOptions?: string;
   }
 
-   /**
-    * 打印数据格式的枚举。
-    *
-    * @syscap SystemCapability.Print.PrintFramework
-    * @stagemodelonly
-    * @since 23 dynamic&static
-    */
-   enum PrintDocumentFormat {
+  /**
+   * 打印数据格式的枚举。
+   *
+   * @syscap SystemCapability.Print.PrintFramework
+   * @stagemodelonly
+   * @since 23 dynamic&static
+   */
+  enum PrintDocumentFormat {
     /**
      * 表示自动检测格式。
      *
@@ -1338,16 +1338,16 @@ declare namespace print {
      * @since 23 dynamic&static
      */
     DOCUMENT_FORMAT_RAW = 5
-	}
+  }
 
-   /**
-    * 打印数据来源形式的枚举。
-    *
-    * @syscap SystemCapability.Print.PrintFramework
-    * @stagemodelonly
-    * @since 23 dynamic&static
-    */
-   enum DocFlavor {
+  /**
+   * 打印数据来源形式的枚举。
+   *
+   * @syscap SystemCapability.Print.PrintFramework
+   * @stagemodelonly
+   * @since 23 dynamic&static
+   */
+  enum DocFlavor {
     /**
      * 表示文件描述符。
      *
@@ -1365,7 +1365,7 @@ declare namespace print {
      * @since 23 dynamic&static
      */
     BYTES = 1
-	}
+  }
   /**
    * 打印接口，传入文件或者二进制数据进行打印，使用Promise异步回调。该接口直接通过PrintJobData指定目标打印机ID及打印参数创建打印任务；如需拉起系统打印预览界面，请使用print.print接口。
    *
@@ -1412,7 +1412,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    DIRECTION_MODE_LANDSCAPE = 2,
+    DIRECTION_MODE_LANDSCAPE = 2
   }
 
   /**
@@ -1439,7 +1439,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    COLOR_MODE_COLOR = 1,
+    COLOR_MODE_COLOR = 1
   }
 
   /**
@@ -1475,7 +1475,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    DUPLEX_MODE_SHORT_EDGE = 2,
+    DUPLEX_MODE_SHORT_EDGE = 2
   }
 
   /**
@@ -1592,7 +1592,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    PAGE_B_TABLOID = 11,
+    PAGE_B_TABLOID = 11
   }
 
   /**
@@ -1646,7 +1646,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    PRINT_TASK_BLOCK = 4,
+    PRINT_TASK_BLOCK = 4
   }
 
   /**
@@ -1682,7 +1682,7 @@ declare namespace print {
      * @since 11 dynamic
      * @since 23 static
      */
-    PRINT_FILE_CREATED_UNRENDERED = 2,
+    PRINT_FILE_CREATED_UNRENDERED = 2
   }
 
   /**
@@ -1745,7 +1745,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    PRINTER_RUNNING = 5,
+    PRINTER_RUNNING = 5
   }
 
   /**
@@ -1799,7 +1799,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    PRINT_JOB_COMPLETED = 4,
+    PRINT_JOB_COMPLETED = 4
   }
 
   /**
@@ -2114,7 +2114,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    PRINT_JOB_BLOCK_UNKNOWN = 99,
+    PRINT_JOB_BLOCK_UNKNOWN = 99
   }
 
   /**
@@ -2294,7 +2294,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    APPLICATION_CLOSED_FOR_CANCELED = 2,
+    APPLICATION_CLOSED_FOR_CANCELED = 2
   }
 
   /**
@@ -2943,6 +2943,33 @@ declare namespace print {
    * @since 23 static
    */
   function addPrinters(printers: Array<PrinterInfo>): Promise<void>;
+
+  /**
+   * 使用本地PPD文件添加打印机到系统中，使用Promise异步回调。该接口面向用户手动指定本地PPD驱动文件添加打印机的场景。
+   *
+   * @permission ohos.permission.MANAGE_PRINT_JOB
+   * @param { string } printerId - 待连接的已发现打印机ID。
+   *     <br>该参数可传空字串。为空时按uri添加打印机（IP添加或自定义队列），非空时按发现记录添加打印机。
+   * @param { string } uri - 打印机URI。
+   * @param { int } ppdFd - 本地PPD文件的文件描述符。
+   *     <br>取值限定为整数。
+   * @param { string } [options] - JSON对象字符串，表示打印机选项参数。预留字段，暂未启用。
+   * @returns { Promise<boolean> } Promise对象。返回true表示添加打印机成功；返回false表示添加打印机失败。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 13100002 - The print service cannot be found.
+   * @throws { BusinessError } 13100003 - Add the printer to system failed.
+   * @syscap SystemCapability.Print.PrintFramework
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function addPrinterWithPpdFile(printerId: string, uri: string, ppdFd: int, options?: string): Promise<boolean>;
 
   /**
    * 移除打印机，使用callback异步回调。
@@ -3713,7 +3740,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    QUALITY_HIGH = 5,
+    QUALITY_HIGH = 5
   }
 
   /**
@@ -3767,7 +3794,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    ORIENTATION_MODE_NONE = 4,
+    ORIENTATION_MODE_NONE = 4
   }
 
   /**
@@ -3803,7 +3830,7 @@ declare namespace print {
      * @since 14 dynamic
      * @since 23 static
      */
-    PRINTER_UNAVAILABLE = 2,
+    PRINTER_UNAVAILABLE = 2
   }
 
   /**
@@ -3895,7 +3922,7 @@ declare namespace print {
      */
     defaultReverse?: boolean;
 
-	/**
+    /**
      * 表示以JSON格式字符串化的打印机驱动的厂商打印机首选项。
      *
      * @syscap SystemCapability.Print.PrintFramework
@@ -3974,7 +4001,7 @@ declare namespace print {
      * @since 18 dynamic
      * @since 23 static
      */
-    PRINTER_EVENT_LAST_USED_PRINTER_CHANGED = 5,
+    PRINTER_EVENT_LAST_USED_PRINTER_CHANGED = 5
   }
 
   /**
@@ -4001,7 +4028,7 @@ declare namespace print {
      * @since 18 dynamic
      * @since 23 static
      */
-    DEFAULT_PRINTER_TYPE_LAST_USED_PRINTER = 1,
+    DEFAULT_PRINTER_TYPE_LAST_USED_PRINTER = 1
   }
 
   /**
