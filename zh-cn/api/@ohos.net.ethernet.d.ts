@@ -199,63 +199,65 @@ declare namespace ethernet {
   function getAllActiveIfaces(): Promise<Array<string>>;
 
   /**
-   * 注册网卡热插拔事件，使用callback异步回调。
+   * 注册网卡热插拔事件。使用callback异步回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
    * @param { 'interfaceStateChange' } type - 订阅的事件类型，'interfaceStateChange'。
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the
-   *     result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - 回调函数。返回以太网卡状态信息。 [since 11]
+   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 -
+   *     10]
+   * @param { Callback<InterfaceStateInfo> } callback - 回调函数，返回以太网卡状态信息。 [since 11]
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 10 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 10 dynamic
    */
   function on(type: 'interfaceStateChange', callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注册以太网接口激活状态变化的回调。
+   * 注册以太网接口激活状态变化回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } callback - 入参iface表示以太网接口，
-   *     active表示接口是否激活。
+   * @param { Callback<InterfaceStateInfo> } callback - 回调函数，包含iface表示以太网接口，active表示接口是否激活。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 26.0.1 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 26.0.1 static
    */
   function onInterfaceStateChange(callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注销网卡热插拔事件，使用callback异步回调。
+   * 注销网卡热插拔事件。使用callback异步回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
    * @param { 'interfaceStateChange' } type - 订阅的事件类型，'interfaceStateChange'。
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the
-   *     result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - 回调函数。返回以太网卡状态信息。 [since 11]
+   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 -
+   *     10]
+   * @param { Callback<InterfaceStateInfo> } callback - 回调函数，返回以太网卡状态信息。 [since 11]
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 10 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 10 dynamic
    */
   function off(type: 'interfaceStateChange', callback?: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注销以太网接口激活状态变化的回调。
+   * 注销以太网接口激活状态变化回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } [callback] - 入参iface表示以太网接口，
-   *     active表示接口是否激活。
+   * @param { Callback<InterfaceStateInfo> } [callback] - 回调函数，包含iface表示以太网接口，active表示接口是否激活。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 26.0.1 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 26.0.1 static
    */
   function offInterfaceStateChange(callback?: Callback<InterfaceStateInfo>): void;
