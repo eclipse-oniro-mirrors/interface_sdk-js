@@ -357,7 +357,7 @@ declare namespace utils {
        * 在获取的锁下执行操作。该方法首先获取锁，然后调用回调，最后释放锁。回调在调用lockAsync的同一线程中以异步方式执行。
        * 在{@link AsyncLockOptions}中可以提供一个可选的超时值。在这种情况下，如果超时前未能获取锁，lockAsync将返回被拒绝的Promise并带上一个BusinessError实例。
        * 这种情况下，错误信息将包含持有的锁和等待的锁的信息以及可能的死锁警告。
-       * 当{@link AsyncLockOptions}中的isAvailable为true且设置了超时值时，被拒绝的Promise带上的将是自定义错误信息，而非上述BusinessError实例。
+       * 当{@link AsyncLockOptions}中的isAvailable为true且调用时锁已被其他任务持有时，请求不会进入等待队列，lockAsync将立即返回被拒绝的Promise，带上错误信息"The lock is acquired"（与是否设置超时值无关），而非上述BusinessError实例。
        *
        * @param { AsyncLockCallback<T> } callback - 获取锁后要调用的函数。
        * @param { AsyncLockMode } mode - 锁的操作模式。
@@ -601,7 +601,7 @@ declare namespace utils {
       /**
        * 异步调用进入等待中，将在被唤醒或者等待时间结束后继续执行。使用Promise异步回调。
        *
-       * @param { number } timeout  - 等待时间，单位为毫秒，非负整数。取值范围为[0, 2147483647]，溢出时会被转换为0。
+       * @param { number } timeout  - 等待时间，单位为毫秒，非负整数。取值范围为[0, 2147483647]，超出int32范围时会溢出回绕。输入负数和回绕为负数的值都会被转换为0；回绕为非负数时按回绕后的值生效。
        * @returns { Promise<void> } 无返回结果的Promise对象。
        * @syscap SystemCapability.Utils.Lang
        * @crossplatform [since 22]
