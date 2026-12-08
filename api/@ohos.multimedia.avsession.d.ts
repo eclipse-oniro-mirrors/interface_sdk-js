@@ -4288,6 +4288,51 @@ declare namespace avSession {
     sendCustomData(data: Record<string, Object>): Promise<void>;
 
     /**
+     * This interface is used to set whether to preempt the current AVSession object. When multiple modules in an
+     * application multiplex a session, this interface is used to preempt the current AVSession object.
+     *
+     * @param { string } [moduleName] - Name of the module that preempts the session, which is used to notify the
+     *     preempted party of the preemption source. If this parameter is left blank, the moduleName parameter is an
+     *     empty string. moduleName is transferred as an input parameter in the callback function registered by
+     *     {@link @ohos.multimedia.avsession:avSession.AVSession.onOccupiedLost}.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    occupy(moduleName?: string): Promise<void>;
+
+    /**
+     * Sets whether the current AVSession is preempted. When multiple modules in an application share a session, the LI
+     * needs to be registered.
+     *
+     * @param { Callback<string> } callback - Callback for processing session preemption events.
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    onOccupiedLost(callback: Callback<string>): void;
+
+    /**
+     * Cancel the listening on whether the current AVSession is preempted. When multiple modules in an application share
+     * a session, the LI needs to be registered.
+     *
+     * @param { Callback<string> } [callback] - Callback for processing session preemption events. When a valid
+     *     value is transferred, the corresponding preemption event listening is canceled. When the input value is
+     *     empty, all preemption event listening of the current process is canceled.
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    offOccupiedLost(callback?: Callback<string>): void;
+
+    /**
      * Destroy the controller
      *
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully.
