@@ -1214,10 +1214,10 @@ declare namespace policy {
    *
    * > **NOTE**
    * >
-   * > - This API returns the combined network access policy that takes effect after the application calls
-   * >   [setAppNetAccessPolicy()]{@link @ohos.net.policy:policy.setAppNetAccessPolicy}, while
-   * >   [getNetAccessPolicy()]{@link @ohos.net.policy:policy.getNetAccessPolicy} returns the switch status on the
-   * >   **Settings > Manage data usage > Data usage > Network access** screen. The results of the two APIs may differ.
+   * > This API returns the combined network access policy that takes effect after the application calls
+   * > [setAppNetAccessPolicy()]{@link @ohos.net.policy:policy.setAppNetAccessPolicy}, while
+   * > [getNetAccessPolicy()]{@link @ohos.net.policy:policy.getNetAccessPolicy} returns the switch status on the
+   * > **Settings > Manage data usage > Data usage > Network access** screen. The results of the two APIs may differ.
    *
    * @returns { Promise<NetAccessPolicy> } Promise used to return the network access policy that actually takes
    *     effect for the application.
