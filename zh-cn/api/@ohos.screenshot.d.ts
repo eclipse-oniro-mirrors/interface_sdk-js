@@ -78,7 +78,7 @@ declare namespace screenshot {
    *     ohos.permission.CUSTOM_SCREEN_RECORDING [since 26.0.0]
    * @param { ScreenshotOptions } options - 要截取的图像信息。当指定截取屏幕为虚拟屏时，截取图像为白屏。 [since 7 - 21]
    * @param { ScreenshotOptions } [options] - 要截取的图像信息。当指定截取屏幕为虚拟屏时，截取图像为白屏。 [since 22]
-   * @returns { Promise<image.PixelMap> } Promise used to return a PixelMap object.
+   * @returns { Promise<image.PixelMap> } Promise对象。返回一个PixelMap对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -128,7 +128,7 @@ declare namespace screenshot {
    * @permission ohos.permission.CUSTOM_SCREEN_CAPTURE or ohos.permission.CUSTOM_SCREEN_RECORDING [since 22]
    * @param { CaptureOption } options - 截取图像的相关信息。此参数不填时，默认截取displayId为0的屏幕截图。 [since 14 - 21]
    * @param { CaptureOption } [options] - 截取图像的相关信息。此参数不填时，默认截取displayId为0的屏幕截图。 [since 22]
-   * @returns { Promise<image.PixelMap> } Promise used to return a PixelMap object.
+   * @returns { Promise<image.PixelMap> } Promise对象。返回一个PixelMap对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
