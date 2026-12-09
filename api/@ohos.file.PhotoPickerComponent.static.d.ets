@@ -1281,6 +1281,20 @@ export declare class SingleLineConfig {
    * @since 26.0.0 static
    */
   public itemGap?: Length;
+
+  /**
+   * Maximum number of assets that can be displayed in single-line mode. If it is not set, or is set to a negative
+   * number, non-integer, or 0, it is deemed that there is no limit and all assets are displayed in the current order.
+   * If this parameter is set to a positive integer N, only the first N assets are displayed in the current sequence.
+   * Value range: 0 or a positive integer; The actual number of album assets to be displayed is restricted by the
+   * number of album assets. When the configuration takes effect, the search capability in the image selector is not
+   * supported because the single-line mode has a limit on the maximum number of displayed images. Default value: 0.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  public maxDisplayCount?: number;
 }
 
 /**
