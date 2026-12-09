@@ -764,11 +764,17 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
   supportEmptyBranchInLazyLoading(supported: boolean | undefined): WaterFlowAttribute;
 
   /**
-   * 设置**WaterFlow**组件的头部。头部显示在主轴起始位置，参与瀑布流的总大小、可滚动边界和基于索引的滚动。
-   * 头部大小变化时，总大小和可滚动范围会相应更新。
+   * 设置WaterFlow组件的头部组件。头部组件显示在瀑布流主轴起始位置，计入瀑布流内容总大小和可滚动范围。
+   * 头部组件大小变化时，内容总大小和可滚动范围会相应更新。
    *
-   * @param { CustomBuilder | ComponentContent | undefined } builder - **WaterFlow**组件的头部。
-   *     <br>默认值：**undefined**。
+   * > **说明：**
+   * >
+   * > 目前仅支持纵向瀑布流，即[layoutDirection]{@link WaterFlowAttribute#layoutDirection}设置为FlexDirection.Column（默认值）或
+   * > FlexDirection.ColumnReverse时生效；横向布局（FlexDirection.Row或FlexDirection.RowReverse）时，头部组件不显示。
+   *
+   * @param { CustomBuilder | ComponentContent | undefined } builder - 头部组件构造函数。
+   *     <br>默认值：undefined，不显示头部组件。
+   *     <br>取值为undefined时，如果已有头部组件，也会被移除。
    * @returns { WaterFlowAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -779,14 +785,23 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
   header(builder: CustomBuilder | ComponentContent | undefined): WaterFlowAttribute;
 
   /**
-   * 设置**WaterFlow**组件的尾部。尾部显示在主轴末尾位置，参与瀑布流的总大小、可滚动边界和基于索引的滚动。
-   * 尾部大小变化时，总大小和可滚动范围会相应更新。
+   * 设置WaterFlow组件的尾部组件。尾部组件显示在瀑布流主轴末尾位置，计入瀑布流内容总大小和可滚动范围。
+   * 尾部组件大小变化时，内容总大小和可滚动范围会相应更新。
    *
-   * 本属性与[WaterFlowOptions]{@link WaterFlowOptions}中的**footer**和**footerContent**相互独立：
-   * 现有**footer**、**footerContent**和**sections**能力及其优先级不受本属性影响。
+   * 本属性优先级高于[WaterFlowOptions]{@link WaterFlowOptions}中的footer和footerContent：同时设置时，以本属性设置的尾部组件为准，
+   * 通过footer和footerContent设置的尾部组件不生效。
    *
-   * @param { CustomBuilder | ComponentContent | undefined } builder - **WaterFlow**组件的尾部。
-   *     <br>默认值：**undefined**。
+   * > **说明：**
+   * >
+   * > - 目前仅支持纵向瀑布流，即[layoutDirection]{@link WaterFlowAttribute#layoutDirection}设置为FlexDirection.Column（默认值）或
+   * >   FlexDirection.ColumnReverse时生效；横向布局（FlexDirection.Row或FlexDirection.RowReverse）时，通过本属性设置的尾部组件不显示。
+   * > - [WaterFlowOptions]{@link WaterFlowOptions}中的footer和footerContent不受上述方向限制，横向瀑布流中设置的尾部组件仍可显示；
+   * >   若同时设置了本属性，则本属性优先级更高，footer和footerContent不生效，此时横向瀑布流中尾部组件不显示。
+   * > - 使用分组混合布局时，也可以通过本属性设置尾部组件。
+   *
+   * @param { CustomBuilder | ComponentContent | undefined } builder - 尾部组件构造函数。
+   *     <br>默认值：undefined，不显示尾部组件。
+   *     <br>取值为undefined时，如果已有尾部组件，也会被移除。
    * @returns { WaterFlowAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -797,12 +812,20 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
   footer(builder: CustomBuilder | ComponentContent | undefined): WaterFlowAttribute;
 
   /**
-   * 设置滚动过程中，通过[header]{@link WaterFlowAttribute#header}设置的头部是否固定在视口起始位置，
-   * 以及通过[footer]{@link WaterFlowAttribute#footer}设置的尾部是否固定在视口末尾位置。
-   * 仅在已设置头部或尾部时，本属性才生效。
+   * 设置滚动过程中，通过[header]{@link WaterFlowAttribute#header}设置的头部是否吸附在滚动父容器视口的起始位置，
+   * 以及通过[footer]{@link WaterFlowAttribute#footer}设置的尾部是否吸附在滚动父容器视口的末尾位置。
+   * 仅在已设置头部或尾部组件时，本属性生效。
    *
-   * @param { StickyStyle } style - 头部和尾部组件的吸顶吸底样式。
-   *     <br>默认值：**StickyStyle.None**。
+   * > **说明：**
+   * >
+   * > - 吸附相对于WaterFlow向上查找到的第一个滚动父容器生效，该滚动父容器须为Scroll、List、可滚动的Grid或WaterFlow等合法的
+   * >   纵向滚动容器；中间的非滚动容器（如Column）不影响查找，若向上查找到的第一个滚动容器为其他类型（非法），本属性不生效。
+   * > - 通过[WaterFlowOptions]{@link WaterFlowOptions}中的footer或footerContent设置的尾部组件不受本属性影响，不参与吸底。
+   *
+   * @param { StickyStyle } style - 头部组件和尾部组件的吸附模式。可设置为StickyStyle.Header（头部组件吸顶）、
+   *     StickyStyle.Footer（尾部组件吸底）或StickyStyle.BOTH（同时支持头部组件吸顶和尾部组件吸底），
+   *     设置StickyStyle.Header | StickyStyle.Footer也可以达到同时支持头部组件吸顶和尾部组件吸底的效果。
+   *     <br>默认值：StickyStyle.None，不启用吸附效果。
    * @returns { WaterFlowAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
