@@ -14234,7 +14234,7 @@ declare namespace photoAccessHelper {
     placeBefore(album: Album): void;
 
     /**
-     * 删除合影相册。
+     * 删除合影相册。API版本26.1.0开始，也支持删除人和宠物合影相册、宠物和宠物合影相册。
      *
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
