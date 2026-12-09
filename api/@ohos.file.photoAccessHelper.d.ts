@@ -11417,11 +11417,13 @@ declare namespace photoAccessHelper {
      */
     preferredCompatibleMode?: PreferredCompatibleMode;
 
-    /**
-     * Font color of the text displayed in the picker grid and search pages,
-     * such as recommended bubble content, categories and time labels in search.
-     * The value is an 8-digit hexadecimal color code. If the value is an invalid
-     * color format, the default font color is used and no error is thrown.
+   /**
+     * The font color of the text displayed on the picture selector page and the search page. For example, the text
+     * color of the recommendation tag on the image selector page, and the bubble content, category, and time tag
+     * recommended in the search. The value is an 8-digit hexadecimal color code(#AARRGGBB). The first 2 bits indicate
+     * transparency and the last 6 bits indicate the RGB color value. * * Note: * * This format is different from the
+     * CSS standard #RRGGBBAA format, in which alpha is the last two digits. For example, #FFFFFFFF indicates that white
+     * is opaque. "#80FF0000" indicates translucent red.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
