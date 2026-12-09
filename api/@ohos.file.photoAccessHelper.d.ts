@@ -14621,7 +14621,9 @@ declare namespace photoAccessHelper {
 
     /**
      * Removes this group photo album.
-     *
+     * Starting from API version 26.1.0, this API also supports deleting human-pet group photo albums, 
+     * and pet group photo albums.
+     * 
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
