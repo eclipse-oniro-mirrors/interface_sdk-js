@@ -245,6 +245,15 @@ declare namespace adminManager {
     MANAGED_EVENT_POLICIES_CHANGED = 11,
 
     /**
+     * Network adapter interface status change event.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MANAGED_EVENT_INTERFACE_STATE_CHANGE = 12,
+
+    /**
      * Password authentication failure event.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager

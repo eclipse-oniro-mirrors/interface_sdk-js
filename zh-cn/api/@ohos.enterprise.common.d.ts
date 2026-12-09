@@ -569,6 +569,33 @@ declare namespace common {
   }
 
   /**
+   * 枚举网络接口状态。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export enum NetworkInterfaceState {
+    /**
+     * 网络接口已启动且处于活动状态。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    UP = 0,
+
+    /**
+     * 网络接口已关闭且处于非活动状态。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    DOWN = 1
+  }
+
+  /**
    * USB设备配置信息。
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
