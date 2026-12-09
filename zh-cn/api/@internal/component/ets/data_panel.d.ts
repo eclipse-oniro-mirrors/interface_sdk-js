@@ -324,6 +324,7 @@ declare class DataPanelAttribute extends CommonMethod<DataPanelAttribute> {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
@@ -338,6 +339,7 @@ declare class DataPanelAttribute extends CommonMethod<DataPanelAttribute> {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
@@ -358,6 +360,7 @@ declare class DataPanelAttribute extends CommonMethod<DataPanelAttribute> {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
