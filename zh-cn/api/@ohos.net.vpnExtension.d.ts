@@ -275,6 +275,30 @@ declare namespace vpnExtension {
     create(config: VpnConfig): Promise<int>;
 
     /**
+     * 在线更新已连接的VPN网络配置。使用Promise异步回调。
+     * 
+     * > **说明：**
+     * >
+     * > - 本接口仅支持更新已连接且由当前调用方进程创建的VPN。VPN断开或销毁后不能继续更新；创建VPN的进程重启后，需要重新调用
+     * >   [create]{@link @ohos.net.vpnExtension:vpnExtension.VpnConnection.create(config: VpnConfig)}创建VPN。
+     * > - 可在线更新的参数包括addresses、routes、dnsAddresses、searchDomains、mtu、isIPv4Accepted、isIPv6Accepted、trustedApplications和
+     * >   blockedApplications，其余参数不支持在线更新。其中addresses参数至少包含一个有效地址，每次调用都会全量替换当前VPN地址。已传入的参数替换原值，未传入的参数保持原值，
+     * >   数组参数传入空数组表示清空对应配置。
+     * > - 使用系统多VPN能力时，需指定vpnId参数，且需与创建目标VPN时使用的vpnId一致，用于定位需要更新的VPN；单VPN场景无需传入vpnId参数。
+     * > - 如果接口调用失败，部分场景下可能造成VPN仅有部分配置更新，会导致vpn功能异常，此时请断开并重新连接VPN。
+     *
+     * @param { VpnConfig } config - 指定需要在线更新的VPN配置。
+     * @returns { Promise<int> } Promise对象，返回0表示配置更新成功。配置更新失败时则返回对应的错误码。
+     * @throws { BusinessError } 2200001 - Invalid parameter value.
+     * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
+     * @throws { BusinessError } 2200003 - System internal error.
+     * @syscap SystemCapability.Communication.NetManager.Vpn
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    updateVpnConfig(config: VpnConfig): Promise<int>;
+
+    /**
      * 生成VPN唯一标识。使用Promise异步回调。
      * 
      * 如需使用系统多VPN能力，需调用该接口生成vpnId，配置到VpnConfig中。
