@@ -601,7 +601,7 @@ declare namespace utils {
       /**
        * 异步调用进入等待中，将在被唤醒或者等待时间结束后继续执行。使用Promise异步回调。
        *
-       * @param { number } timeout  - 等待时间，单位为毫秒，非负整数。取值范围为[0, 2147483647]，超出int32范围时会溢出回绕。输入负数和回绕为负数的值都会被转换为0；回绕为非负数时按回绕后的值生效。
+       * @param { number } timeout  - 等待时间，单位为毫秒，建议传入非负整数，若传入小数，会被向零截断。取值范围为[0, 2147483647]，超出int32范围时会溢出回绕。输入负数和回绕为负数的值都会被转换为0；回绕为非负数时按回绕后的值生效。
        * @returns { Promise<void> } 无返回结果的Promise对象。
        * @syscap SystemCapability.Utils.Lang
        * @crossplatform [since 22]

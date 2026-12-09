@@ -957,8 +957,8 @@ declare namespace taskpool {
    * task. This API can be called only once for a continuous task, but multiple times for a non-continuous task. This
    * API uses a promise to return the result.
    *
-   * @param { number } delayTime - Delay, in ms. The value must be greater than or equal to 0.
-   *     The value should be an integer.
+   * @param { number } delayTime - Delay, in ms.
+   *     The value should be a non-negative integer. If decimals are passed in, they will be truncated toward zero.
    *     <br>Unit:milliseconds.
    *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps around:
    *     if the wrapped value is negative, an error is reported; if it is non-negative, the wrapped value is
@@ -984,8 +984,8 @@ declare namespace taskpool {
    * The verification of the **executeDelayed** task works in conjunction with **new GenericsTask**, requiring that the
    * parameter and return value types match those specified in **new GenericsTask**.
    *
-   * @param { number } delayTime - Delay, in ms. The value must be greater than or equal to 0.
-   *     The value should be an integer.
+   * @param { number } delayTime - Delay, in ms.
+   *     The value should be a non-negative integer. If decimals are passed in, they will be truncated toward zero.
    *     <br>Unit:milliseconds.
    *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps around:
    *     if the wrapped value is negative, an error is reported; if it is non-negative, the wrapped value is
@@ -1008,8 +1008,8 @@ declare namespace taskpool {
    * the execution. A periodic task cannot be a task in a task group, serial queue, or asynchronous queue. It cannot
    * call **execute()** again or have a dependency relationship.
    *
-   * @param { number } period - Execution period, in ms. The value must be greater than or equal to 0.
-   *     The value should be an integer.
+   * @param { number } period - Execution period, in ms.
+   *     The value should be a non-negative integer. If decimals are passed in, they will be truncated toward zero.
    *     <br>Unit:milliseconds.
    *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps around:
    *     if the wrapped value is negative, an error is reported; if it is non-negative, the wrapped value is
@@ -1033,8 +1033,8 @@ declare namespace taskpool {
    * The verification of the **executePeriodically** task works in conjunction with **new GenericsTask**, requiring that
    * the parameter and return value types match those specified in **new GenericsTask**.
    *
-   * @param { number } period - Execution period, in ms. The value must be greater than or equal to 0.
-   *     The value should be an integer.
+   * @param { number } period - Execution period, in ms.
+   *     The value should be a non-negative integer. If decimals are passed in, they will be truncated toward zero.
    *     <br>Unit:milliseconds.
    *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps around:
    *     if the wrapped value is negative, an error is reported; if it is non-negative, the wrapped value is
