@@ -3339,6 +3339,7 @@ declare namespace webview {
          * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
          * <br>2. Incorrect parameter types.
          * @throws { BusinessError } 17100020 - Failed to register custom schemes.
+         *     Custom schemes cannot be registered after the WebView engine has been initialized.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -3352,6 +3353,7 @@ declare namespace webview {
          *     temporarily stores the registered schemes, which will be passed to WebEngine when it actually
          *     initializes. When false: The interface automatically performs WebEngine initialization internally.
          * @throws { BusinessError } 17100020 - Failed to register custom schemes.
+         *     Custom schemes cannot be registered after the WebView engine has been initialized.
          * @throws { BusinessError } 401 - Parameter error. Possible causes:
          *     1. The length of the schemes array is greater than 10.
          *     2. The character length of the scheme is greater than 32.

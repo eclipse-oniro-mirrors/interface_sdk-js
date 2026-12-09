@@ -5174,15 +5174,21 @@ declare namespace webview {
     restoreWebState(state: Uint8Array) : void;
 
     /**
-     * Grants the cross-domain request and fetch request permissions for custom protocol URLs to the web kernel. When
-     * the Web performs a cross-domain fetch of a custom protocol URL, the fetch request can be intercepted by the
-     * [onInterceptRequest]{@link WebAttribute#onInterceptRequest} event API, so that developers can further process the
-     * request. It is recommended to call this API before any **Web** component is initialized.
+     * Grant the permission for cross-domain requests and fetch requests of user-defined protocol URLs to the web
+     * kernel. When the web system fetches the URL of a user-defined protocol across domains, the fetch request can be
+     * intercepted by the [onInterceptRequest]{@link WebAttribute#onInterceptRequest} event interface so that
+     * developers can further process the request.
+     *
+     * > **NOTE**
+     * >
+     * > - This interface must be invoked before any web component is initialized.
+     * > Otherwise, the error code 17100020 is thrown.
      *
      * @param { Array<WebCustomScheme> } schemes - Array of up to 10 custom schemes.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
-     * @throws { BusinessError } 17100020 - Failed to register custom schemes. [since 12]
+     * @throws { BusinessError } 17100020 - Failed to register custom schemes.
+     *     Custom schemes cannot be registered after the WebView engine has been initialized. [since 12]
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice [since 11]
      * @since 9 dynamic
@@ -5190,10 +5196,15 @@ declare namespace webview {
     static customizeSchemes(schemes: Array<WebCustomScheme>): void;
 
     /**
-     * Grants the cross-domain request and fetch request permissions for custom protocol URLs to the web kernel. When
-     * the Web performs a cross-domain fetch of a custom protocol URL, the fetch request can be intercepted by the
-     * [onInterceptRequest]{@link WebAttribute#onInterceptRequest} event API, so that developers can further process the
-     * request. It is recommended to call this API before any **Web** component is initialized.
+     * Grant the permission for cross-domain requests and fetch requests of user-defined protocol URLs to the web
+     * kernel. When the web system fetches the URL of a user-defined protocol across domains, the fetch request can be
+     * intercepted by the [onInterceptRequest]{@link WebAttribute#onInterceptRequest} event interface so that
+     * developers can further process the request.
+     *
+     * > **NOTE**
+     * >
+     * > - This interface must be invoked before any web component is initialized.
+     * > Otherwise, the error code 17100020 is thrown.
      *
      * @param { Array<WebCustomScheme> } schemes - Array of up to 10 custom schemes.
      * @param { boolean } lazyInitWebEngine - Whether to skip WebEngine initialization in the API.
@@ -5201,6 +5212,7 @@ declare namespace webview {
      *     temporarily. When the WebEngine is initialized, the schemes are transferred to the WebEngine. The value false
      *     means to initialize the WebEngine automatically in the API.
      * @throws { BusinessError } 17100020 - Failed to register custom schemes.
+     *     Custom schemes cannot be registered after the WebView engine has been initialized.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1. The length of the schemes array is greater than 10.
      *     2. The character length of the scheme is greater than 32.
