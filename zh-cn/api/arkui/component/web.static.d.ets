@@ -6798,7 +6798,7 @@ export declare interface WebAttribute extends CommonMethod {
      */
     default blankScreenDetectionConfig(detectConfig: BlankScreenDetectionConfig | undefined): this;
     /**
-     * 设置是否开启白屏监控。开启白屏监控后，监测到白屏并完成根因归因时会触发onMonitoredBlankScreen回调。当属性没有显示调用时，默认关闭白屏监控。
+     * 设置是否开启白屏监控。开启白屏监控后，监测到白屏并完成根因归因时会触发onMonitoredBlankScreen回调。当属性没有显式调用时，默认关闭白屏监控。
      *
      * @param { boolean | undefined } enable - 是否开启白屏监控。true表示开启，false表示关闭。
      * @returns { WebAttribute }
