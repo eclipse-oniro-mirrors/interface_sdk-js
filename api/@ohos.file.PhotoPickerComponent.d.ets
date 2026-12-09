@@ -43,7 +43,7 @@
 
 import photoAccessHelper from '@ohos.file.photoAccessHelper';
 import { AsyncCallback } from '@ohos.base';
-import type image from '@kit.ImageKit';
+import type image from './@ohos.multimedia.image';
 
 /**
  * PhotoPickerComponent({ pickerOptions?: PickerOptions, onSelect?: (uri: string) => void, onDeselect?: (uri: string) =>

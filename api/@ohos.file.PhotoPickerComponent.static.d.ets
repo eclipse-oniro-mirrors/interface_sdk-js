@@ -47,7 +47,7 @@ import { AsyncCallback } from '@ohos.base';
 import { Component, Margin, Curve, EdgeEffect, ICurve, Length, BorderRadiuses, LocalizedBorderRadiuses }
     from '@ohos.arkui.component';
 import { Observed, ObjectLink } from './arkui/stateManagement/decorator';
-import type image from '@kit.ImageKit';
+import type image from './@ohos.multimedia.image';
 import { Builder } from './arkui/component/builder';
 
 /**
