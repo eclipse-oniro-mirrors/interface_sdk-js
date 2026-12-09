@@ -686,6 +686,66 @@ declare namespace bundleManager {
   }
 
   /**
+   * 企业内部应用的模块信息。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface InhouseModuleInfo {
+    /**
+     * 模块名称，为安装清单中约定的模块名，不是应用的包名或应用标识。取值不能为空字符串。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    name: string;
+
+    /**
+     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，例如调用**@ohos.file.fs**的
+     * **openSync**。取值应≥0，且在调用本接口期间保持有效。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    fd: number;
+  }
+
+  /**
+   * 待安装的企业内部应用信息。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface InhouseAppInfo {
+    /**
+     * 待安装应用的安装清单，JSON5对象格式，由开发者按企业自有应用发布平台约定的格式自行组装。MDM Kit不解析
+     * 清单内容，也不校验清单大小，而是将其转换为JSON字符串后按原样透传。待安装应用的包名取自清单内部的
+     * app.bundleName字段。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    manifest: Record<string, Object>;
+
+    /**
+     * 待安装应用的模块离线包体文件，需按模块在安装清单中出现的顺序排列。该参数的三种写法语义互不等价：
+     * **不提供该字段**表示不带离线包，模块包体文件从安装清单中的下载链接获取；**传入空数组**表示显式声明
+     * 模块列表为空，该场景与不提供该字段按不同情况处理；**传入非空数组**表示从文件描述符读取模块包体文件，
+     * 忽略安装清单中的下载链接。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    moduleInfos?: Array<InhouseModuleInfo>;
+  }
+
+  /**
    * 添加应用至当前用户的应用程序包安装允许名单，添加至允许名单的应用允许在当前用户下安装，否则不允许安装，使用callback异步回调。
    *
    * @permission ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
@@ -2184,101 +2244,20 @@ declare namespace bundleManager {
   function installMarketApps(admin: Want, bundleNames: Array<string>): void;
 
   /**
-   * 企业内部应用的模块信息。
-   *
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  interface InhouseModuleInfo {
-    /**
-     * 模块名称，为安装清单中约定的模块名，不是应用的包名或应用标识。取值不能为空字符串。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    name: string;
-
-    /**
-     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，例如调用**@ohos.file.fs**的
-     * **openSync**。取值应≥0，且在调用本接口期间保持有效。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    fd: number;
-  }
-
-  /**
-   * 待安装的企业内部应用信息。
-   *
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  interface InhouseAppInfo {
-    /**
-     * 待安装应用的安装清单，JSON5对象格式，由开发者按企业自有应用发布平台约定的格式自行组装。MDM Kit不解析
-     * 清单内容，也不校验清单大小，而是将其转换为JSON字符串后按原样透传。待安装应用的包名取自清单内部的
-     * app.bundleName字段。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    manifest: Record<string, Object>;
-
-    /**
-     * 待安装应用的模块离线包体文件，需按模块在安装清单中出现的顺序排列。该参数的三种写法语义互不等价：
-     * **不提供该字段**表示不带离线包，模块包体文件从安装清单中的下载链接获取；**传入空数组**表示显式声明
-     * 模块列表为空，该场景与不提供该字段按不同情况处理；**传入非空数组**表示从文件描述符读取模块包体文件，
-     * 忽略安装清单中的下载链接。
-     *
-     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @stagemodelonly
-     * @since 26.1.0
-     */
-    moduleInfos?: Array<InhouseModuleInfo>;
-  }
-
-  /**
-   * 为指定用户安装企业内部应用。企业内部应用指未上架应用市场的企业应用。安装过程静默执行，设备上无需用户
-   * 确认。当企业自有应用市场或内部分发平台需要在受管设备上静默安装指定版本的企业私有应用时，使用本接口。
-   * 一次调用受理一个应用的安装任务，需要安装多个应用时，为每个应用分别调用本接口。
-   * 与[install]{@link bundleManager.install}和
-   * [installForResult]{@link bundleManager.installForResult}
-   * 只安装已存放在设备上的包体文件、[installMarketApps]{@link bundleManager.installMarketApps}
-   * 只安装已上架应用市场的应用不同，本接口可安装未上架的应用，也可使用非应用市场的下载链接。
-   *
-   * > **说明：**
-   * >
-   * > 本接口为同步接口，会阻塞调用线程，直至安装任务被受理或请求超时（最长60秒），请谨慎在主线程调用。
-   * > 本接口调用成功仅表示安装任务已被受理，不代表应用已安装完成。安装结果通过
-   * > [EnterpriseAdminExtensionAbility.onInhouseAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onInhouseAppInstallResult}
-   * > 回调返回，不会通过仅上报[installMarketApps]{@link bundleManager.installMarketApps}安装结果的
-   * > [EnterpriseAdminExtensionAbility.onMarketAppInstallResult]{@link @ohos.enterprise.EnterpriseAdminExtensionAbility:EnterpriseAdminExtensionAbility#onMarketAppInstallResult}
-   * > 回调返回。安装进度不支持查询，已创建的任务不支持取消。
-   * > MDM Kit不解析安装清单内容，也不校验清单与模块列表是否互相匹配、文件描述符指向的文件是否可读，此类
-   * > 判定由安装任务完成。
-   * > 安装任务受理后，调用方不要再自行关闭自身打开的文件描述符——安装过程中需要通过这些句柄读取包体文件。
-   * > 若本接口返回错误码**801**（未创建安装任务），MDM Kit会代为关闭这些文件描述符。重试安装时需重新打开
-   * > 包体文件获取新的文件描述符。
-   * > 本接口不受
-   * > [systemManager.setInstallLocalEnterpriseAppEnabled]{@link @ohos.enterprise.systemManager:systemManager.setInstallLocalEnterpriseAppEnabled}
-   * > 设置的企业内部应用本地安装管控策略约束。
+   * 为指定用户安装企业内部应用。企业内部应用指未上架应用市场的企业应用。
    *
    * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
    * @param { InhouseAppInfo } appInfo - 待安装的企业内部应用信息。
-   * @param { number } accountId - 待安装应用所属用户的账号ID，取值应≥0。
-   *     <br>可通过**@ohos.account.osAccount**的
-   *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()}获取
-   *     账号ID。
+   * @param { number } accountId - 用户ID，取值范围：大于等于0。
+   *     <br> accountId可以通过@ohos.account.osAccount中的
+   *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()}等接口来获取。
+   * @returns { Promise<void> } 无返回结果的Promise对象。当包卸载失败时抛出错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
@@ -2292,7 +2271,7 @@ declare namespace bundleManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function installInhouseApps(appInfo: InhouseAppInfo, accountId: number): void;
+  function installInhouseApp(appInfo: InhouseAppInfo, accountId: number): Promise<void>;
 
   /**
    * 获取设备指定用户下已安装应用的存储占用信息。使用Promise异步回调。

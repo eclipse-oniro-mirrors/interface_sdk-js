@@ -360,7 +360,7 @@ export default class EnterpriseAdminExtensionAbility {
 
   /**
    * Called when the installation of an inhouse application triggered by the
-   * [bundleManager.installInhouseApps]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApps} API
+   * [bundleManager.installInhouseApp]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApp} API
    * is complete. This callback contains the application bundle name and the installation result. Different from
    * [onMarketAppInstallResult]{@link EnterpriseAdminExtensionAbility#onMarketAppInstallResult}, which reports the
    * installation result of the applications published on an application market, this callback reports the

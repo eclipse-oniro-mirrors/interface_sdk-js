@@ -298,7 +298,7 @@ export default class EnterpriseAdminExtensionAbility {
 
   /**
    * 企业内部应用静默安装结果回调，由
-   * [bundleManager.installInhouseApps]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApps}
+   * [bundleManager.installInhouseApp]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApp}
    * 创建的安装任务执行结束时回调，回调中包含应用包名和安装结果。与上报应用市场应用安装结果的
    * [onMarketAppInstallResult]{@link EnterpriseAdminExtensionAbility#onMarketAppInstallResult}不同，本回调专门
    * 上报企业内部应用的安装结果，两者按安装类型分别触发。
