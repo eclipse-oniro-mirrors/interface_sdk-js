@@ -13124,7 +13124,11 @@ export declare interface CommonMethod {
     *
     * > **NOTE**
     * >
-    * > The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
+    * > - Transition animations are supported only when switching between two different AnimatableRectShape objects.
+    * > Switching between an AnimatableRectShape object and other shape objects, or parameter updates within the same
+    * > AnimatableRectShape object, do not support transition animations.
+    * >
+    * > - The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
     *
     * @param { AnimatableRectShape | undefined } value - Shape that the component will be clipped into. The clipped area remains responsive to bound gesture events.
     *     <br>When set to **undefined**, the shape clip is removed.

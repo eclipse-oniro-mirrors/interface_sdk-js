@@ -14330,7 +14330,9 @@ export declare interface CommonMethod {
      * 
      * > **说明：**  
      * >
-     * > 形状中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}属性对clipShape接口不生效。
+     * > - 仅支持两个不同的AnimatableRectShape对象之间切换时执行过渡动画。AnimatableRectShape对象与其他形状对象之间切换，或在同一AnimatableRectShape对象内参数更新，均不支持过渡动画。
+     * >
+     * > - 形状中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}属性对clipShape接口不生效。
      *
      * @param { AnimatableRectShape | undefined } value - 组件将被裁剪成的形状。被裁剪区域仍会对绑定的手势事件保持响应。
      *     <br/>设置为undefined时，恢复为不添加形状裁剪。

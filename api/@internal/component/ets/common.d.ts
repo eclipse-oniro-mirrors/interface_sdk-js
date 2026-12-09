@@ -25739,6 +25739,10 @@ declare class CommonMethod<T> {
    * 
    * > **NOTE**
    * >
+   * > - Transition animations are supported only when switching between two different AnimatableRectShape objects.
+   * > Switching between an AnimatableRectShape object and other shape objects, or parameter updates within the same
+   * > AnimatableRectShape object, do not support transition animations.
+   * >
    * > - Different shapes support different ranges of attributes. A path is one type of shape, along with others like
    * > ellipses and rectangles.
    * >
