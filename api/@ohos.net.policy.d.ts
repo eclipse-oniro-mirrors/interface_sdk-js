@@ -1169,49 +1169,50 @@ declare namespace policy {
   function offNetBackgroundPolicyChange(callback?: Callback<boolean>): void;
 
   /**
-   * Registers a callback for the current application to listen for its own network access policy changes.
+   * Register the callback when the network access policy of the application changes.
    *
-   * An application can listen for changes to its own network access permission only. When the user changes the network
-   * access permission of the application (for example, enabling or disabling cellular or Wi-Fi access for the
-   * application) through **Settings** > **Mobile network** > **Manage data usage** > **Network access**, the registered
-   * callback is invoked to notify the application of the change. The callback returns a {@link NetAccessPolicy} object,
-   * which contains the latest Wi-Fi and cellular network access permissions of the application.
+   * Apps can only listen to their own network access permission changes.
+   * A callback notification is triggered when a user changes the network access permission on the Settings > Mobile
+   * networks > Traffic Management > App Networking page. The latest network access policy of the app is returned.
    *
    * > **NOTE**
    * >
-   * > If the same callback is registered multiple times, only the last registration takes effect. If different
-   * > callbacks are registered, all of them will be invoked when the event occurs.
+   * > - If the same callback is registered multiple times, only the last registration takes effect. If different
+   * > callbacks are registered, all callbacks are called when the event occurs.
+   * > - Registering this event does not call back the current network access policy immediately. To obtain the current
+   * > network access policy, call [getNetAccessPolicy()]{@link @ohos.net.policy:policy.getNetAccessPolicy} as required.
+   * > or [getAppNetAccessPolicy()]{@link @ohos.net.policy:policy.getAppNetAccessPolicy}.
    *
-   * @param { Callback<NetAccessPolicy> } callback - Callback used to return the result. It is called when the network
-   *         access policy of the application changes. The callback receives a {@link NetAccessPolicy} object, which
-   *         contains **allowWiFi** (whether Wi-Fi access is allowed) and **allowCellular** (whether cellular access is
-   *         allowed). The value **true** indicates that the access permission is enabled, and **false** indicates that the
-   *         permission is disabled.
-   * @throws { BusinessError } 2100001 - Invalid parameter value. The callback is not a valid function.
+   *
+   * @param { Callback<NetAccessPolicy> } callback - Callback for returning results.
+   * @throws { BusinessError } 2100001 - Invalid parameter value.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
-   * @throws { BusinessError } 2100003 - System internal error, such as nullptr.
+   * @throws { BusinessError } 2100003 - System internal error.
    * @syscap SystemCapability.Communication.NetManager.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   function onAppNetAccessPolicyChange(callback: Callback<NetAccessPolicy>): void;
-  
+
   /**
-   * Unsubscribes from the application network access policy change event. After the unregistration, the specified
-   * callback will no longer be invoked when the application's network access policy changes.
+   * Callback when the network access policy of the deregistration application changes. After deregistration, the
+   * specified callback will no longer be invoked when the network access policy of the application changes.
    *
    * > **NOTE**
    * >
-   * > If the **callback** parameter is specified, only the specified callback is unregistered. If the **callback**
-   * > parameter is not specified, all callbacks registered for the **appNetAccessPolicyChange** event type are
-   * > unregistered. If the specified callback has not been registered, the operation is ignored and no error is thrown.
+   * > If the callback parameter is specified, only the specified callback is deregistered. If the callback parameter is
+   * > not specified, all callbacks registered through
+   * > [onAppNetAccessPolicyChange()]{@link @ohos.net.policy:policy.onAppNetAccessPolicyChange} are deregistered.
+   * > If the callback to be deregistered is not registered, the operation will be ignored and no error will be thrown.
    *
-   * @param { Callback<NetAccessPolicy> } [callback] - The callback to unregister. If this parameter is not specified,
-   *     all callbacks registered for the specified event type are unregistered. The callback type must be the same as
-   *     that specified in {@link onAppNetAccessPolicyChange}.
-   * @throws { BusinessError } 2100001 - Invalid parameter value. The callback is not a valid function.
+   *
+   * @param { Callback<NetAccessPolicy> } [callback] - Callback that needs to be deregistered. If this parameter is
+   *     not specified, all callbacks registered for the specified event type are unregistered. The callback type must
+   *     be the same as the type specified in
+   *     [onAppNetAccessPolicyChange()]{@link @ohos.net.policy:policy.onAppNetAccessPolicyChange}.
+   * @throws { BusinessError } 2100001 - Invalid parameter value.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
-   * @throws { BusinessError } 2100003 - System internal error, such as nullptr.
+   * @throws { BusinessError } 2100003 - System internal error.
    * @syscap SystemCapability.Communication.NetManager.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
