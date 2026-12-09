@@ -3105,7 +3105,9 @@ declare namespace photoAccessHelper {
      *
      * - A valid file name must include a base name and a supported image or video extension.
      * - The file name length ranges from 1 to 255.
-     * - The base name must not contain any invalid characters, which are:.. \ / : * ? " ' ` < > | { } [ ]
+     * - The base name must not contain any invalid characters.
+     * - API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * - Before API26.1.0, illegal characters include: . \ / : * ? " ' ` < > | { } [ ]
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
