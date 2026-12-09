@@ -129,7 +129,7 @@ declare namespace remoteDevice {
    * @since 26.0.0 dynamic
    * @since 26.0.1 static
    * @see [offPairingRequest]{@link remoteDevice.offPairingRequest(callback?: Callback<PairingRequestParam>): void}
-   *         Unsubscribes from the pairing request event.
+   *     Unsubscribes from the pairing request event.
    */
   function onPairingRequest(callback: Callback<PairingRequestParam>): void;
 
@@ -484,6 +484,64 @@ declare namespace remoteDevice {
      * @since 26.0.1 static
      */
     disconnect(): Promise<void>;
+
+    /**
+     * Enables automatic connection of the remote device. This API uses a promise to return the result.
+     *
+     * After this API is enabled, the system automatically initiates a connection when the remote device is
+     * connectable. After the connection is disconnected, the system automatically reconnects until
+     * [disableAutoConnect]{@link remoteDevice.RemoteDevice.disableAutoConnect} is called.
+     *
+     * The remote device must have been paired with the local device before this API is called. Unlike the one-off
+     * connection request initiated by [connect]{@link remoteDevice.RemoteDevice.connect}, this API only needs to be
+     * called once for the same remote device. Repeated calls have no additional effect. Connection state changes are
+     * reported through [onConnectionStateChange]{@link remoteDevice.onConnectionStateChange}.
+     *
+     * > **NOTE**
+     * >
+     * > After the caller application exits or NearLink is disabled, the enablement becomes invalid and needs to be
+     * > enabled again. The promise returned by this API indicates the enablement result, not the connection result.
+     *
+     * @permission ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+     * @returns { Promise<void> } Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 36100003 - NearLink disabled.
+     * @throws { BusinessError } 36100099 - Operation failed. Possible causes: The remote device is not paired
+     *     with the local device.
+     * @syscap SystemCapability.Communication.NearLink.Base
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     * @see [disableAutoConnect]{@link remoteDevice.RemoteDevice.disableAutoConnect(): Promise<void>} Disables
+     *     automatic connection.
+     */
+    enableAutoConnect(): Promise<void>;
+
+    /**
+     * Disables the automatic connection function of the remote device. This API uses a promise to return the result.
+     *
+     * Only subsequent automatic connection and automatic reconnection are canceled. Established connections are not
+     * disconnected. This API does not terminate a connection that is being established. If automatic connection is
+     * not enabled, this API has no effect. To disconnect the current connection, use
+     * [disconnect]{@link remoteDevice.RemoteDevice.disconnect}.
+     *
+     * @permission ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+     * @returns { Promise<void> } Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 36100003 - NearLink disabled.
+     * @throws { BusinessError } 36100099 - Operation failed.
+     * @syscap SystemCapability.Communication.NearLink.Base
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     * @see [enableAutoConnect]{@link remoteDevice.RemoteDevice.enableAutoConnect(): Promise<void>} Enables automatic
+     *     connection.
+     */
+    disableAutoConnect(): Promise<void>;
 
     /**
      * Obtains the pairing status with a remote device.
