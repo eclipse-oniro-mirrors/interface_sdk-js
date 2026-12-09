@@ -1182,7 +1182,7 @@ declare namespace webview {
     /**
      * 清除被JavaScript存储API使用的所有存储数据，这包括Web SQL数据库和HTML5支持的Web存储API。
      *
-     * @param { boolean } incognito - true表示删除所有隐私模式下内存中的web数据，false表示删除正常非隐私模式下被JavaScript存储API使用的所有存储数据，这包括Web SQL数据库和
+     * @param { boolean } incognito - 是否删除隐私模式下内存中的Web数据。true表示删除所有隐私模式下内存中的Web数据，false表示删除正常非隐私模式下被JavaScript存储API使用的所有存储数据，这包括Web SQL数据库和
      *     HTML5支持的Web存储API。
      *     <br>默认值：false。
      *     <br>传入undefined或null时为false。 [since 11]
@@ -1346,6 +1346,31 @@ declare namespace webview {
 
   /**
    * Web组件数据库管理对象。
+   *
+   * ## 概述
+   *
+   * WebDataBase是Web组件提供的数据库管理类，用于管理Web组件中的HTTP身份验证凭据，包括凭据的保存、查询、判断和删除操作。适用于需要自动管理Web应用HTTP身份验证凭据的场景，能够解决用户频繁输入用户名密码的问题，提升用户体验并减少重复操作。
+   *
+   * ### 基本概念
+   *
+   * - **HTTP身份验证凭据**：包含用户名和密码的认证信息，用于访问受保护的HTTP资源。
+   * - **主机和认证域**：凭据应用的目标主机和认证域。
+   * - **同步方法**：WebDataBase提供的所有方法均为同步方法，调用后立即返回结果。
+   *
+   * ### 关键设计
+   *
+   * WebDataBase采用静态类设计：
+   * 1. 提供静态方法管理HTTP身份验证凭据。
+   * 2. 支持凭据的保存、查询和删除操作。
+   * 3. 所有方法都需要先加载Web组件才能使用。
+   *
+   * ### 主要方法
+   * | 方法名 | 说明 |
+   * |--------|------|
+   * | [getHttpAuthCredentials](#gethttpauthcredentials) | 检索给定主机和域的HTTP身份验证凭据。用于在需要重新登录或验证用户身份时获取已保存的凭据信息，例如应用重启后自动填充登录表单、访问需要身份验证的受保护网页等场景。 |
+   * | [saveHttpAuthCredentials](#savehttpauthcredentials) | 保存给定主机和域的HTTP身份验证凭据。用于用户首次成功登录后保存凭据，以便下次访问相同网站时能够自动登录或无需重复输入认证信息，提升用户体验。 |
+   * | [existHttpAuthCredentials](#existhttpauthcredentials) | 判断是否存在任何已保存的HTTP身份验证凭据。用于在应用启动时检查是否已保存凭据以决定是否显示登录页面，或在用户访问受保护资源前判断是否需要重新认证。 |
+   * | [deleteHttpAuthCredentials](#deletehttpauthcredentials) | 清除所有已保存的HTTP身份验证凭据。用于用户退出登录、切换账户或清除应用数据时删除所有凭据信息，保护用户隐私和账户安全。 |
    *
    * > **说明：**
    * >
@@ -3673,6 +3698,34 @@ declare namespace webview {
      * @since 23 dynamic
      */
     static isActiveWebEngineEvergreen(): boolean;
+
+    /**
+     * 设置当前进程WebEngine的数据目录后缀。
+     * 
+     * 设置的后缀会被追加到数据目录路径上，以实现不同进程间的数据隔离。若未调用本接口，则不使用后缀，
+     * 当前进程WebEngine使用默认数据目录。本接口必须在WebEngine初始化之前调用。
+     *
+     * @param { string } suffix - 数据目录后缀。
+     *     <br>最大长度为128。
+     *     <br>不能包含路径分隔符。
+     *     <br>该值不能为空。
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    static setDataDirectorySuffix(suffix: string): void;
+
+    /**
+     * 获取当前进程的数据目录后缀。
+     * 
+     * 若未设置数据目录后缀，则返回空字符串。
+     *
+     * @returns { string } 当前的数据目录后缀，未设置时返回空字符串。
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    static getDataDirectorySuffix(): string;
 
     /**
      * 在Web组件初始化之前，通过此接口加载Web引擎的动态库文件，以提高启动性能。自动预连接历史访问过的高频网站。
@@ -6535,6 +6588,8 @@ declare namespace webview {
      * > **说明：**
      * >
      * > - 本接口返回当前Web组件实际生效的页面缩放倍率。该倍率可能由本Controller通过{@link setZoomFactor}设置，也可能在[zoomControlAccess]{@link WebAttribute#zoomControlAccess}开启时由用户通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板调整，还可能受其他同Host Web组件的缩放操作影响，因此不一定等于本Controller上次设置的值。
+     * >
+     * > - 当设置的倍率已生效且未被其他操作改变时，由于内部浮点换算，查询值可能与设置后预期的倍率存在小于`0.001`的数值差异。例如，设置为`5`时可能查询到`4.999999999999999`，不影响页面缩放效果。
      * >
      * > - 浏览器实例尚未创建时，**getZoomFactor**返回默认值**1.0**，不会返回尚待应用的设置值。
      *

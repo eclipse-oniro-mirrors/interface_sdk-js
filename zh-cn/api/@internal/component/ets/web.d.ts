@@ -3030,7 +3030,7 @@ declare class WebContextMenuParam {
   getTextFragmentGeneratedLink(): string;
 
   /**
-   * 检查当前网页是否存在Text Fragment高亮。使用此接口判断是否应显示"移除高亮"和"重新分享链接"菜单项。
+   * 检查当前网页是否存在Text Fragment高亮。使用此接口判断是否应显示"撤销突出显示"和"重新分享链接"菜单项。
    *
    * 建议在**onContextMenuShow**事件回调中使用此接口。结果与Chromium的**GetExistingSelectors**行为一致。
    *
@@ -9057,9 +9057,9 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > [dataDetectorConfig]{@link WebAttribute#dataDetectorConfig}和
    * > [enableSelectedDataDetector]{@link WebAttribute#enableSelectedDataDetector}等属性依赖此属性开启时才能正常生效。
    * > 当enableDataDetector设置为true，同时不设置[dataDetectorConfig]{@link WebAttribute#dataDetectorConfig}属性时，默认识别所有类型的实体，所识别实体的
-   * > color和decoration会被更改为如下样式：
+   * > color和decoration会被更改为默认高亮样式（默认色#ff0a59f7、下划线SOLID）。
    * 
-   * <!--code_no_check-->
+   * 属性配置动态更新后，需刷新页面才能生效。
    * 
    * 当enableDataDetector设置为true且[copyOptions]{@link WebAttribute#copyOptions}设置为CopyOptions.LocalDevice时，AI菜单功能将被激活。此时，在
    * 网页中选中文本后，文本选择菜单能够展示对应的AI菜单项，包括[TextMenuItemId]{@link TextMenuItemId}中的url（打开链接）、email（新建邮件）、phoneNumber（呼叫）、address
@@ -9082,6 +9082,9 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * 
    * 需配合[enableDataDetector]{@link WebAttribute#enableDataDetector}一起使用，设置enableDataDetector为true时，dataDetectorConfig的配置
    * 才能生效。
+   * 
+   * TextDataDetectorConfig中的onDetectResultUpdate在Web组件中不支持，设置的回调不会调用。
+   * copyOptions设置为CopyOptions.None时，TextDataDetectorConfig中的enablePreviewMenu配置项无效。
    * 
    * 当两个实体A、B重叠时，按以下规则保留实体：
    * 
@@ -9251,6 +9254,10 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
 
   /**
    * 设置是否启用文本选择的AI菜单功能，启用后可识别选区中的邮件、电话、网址、日期、地址等，并在文本选择菜单中展示对应的AI菜单项。默认启用AI菜单功能。
+   * 
+   * 当enableSelectedDataDetector未配置或设置为true时，将遵循dataDetectorConfig中types的配置；
+   * 若dataDetectorConfig也未配置，则默认识别所有类型。
+   * 当enableSelectedDataDetector设置为false时，不激活实体文本选择AI菜单项。
    * 
    * AI菜单功能启用时，在网页中选中文本后，文本选择菜单能够展示对应的AI菜单项，包括[TextMenuItemId]{@link TextMenuItemId}中的url（打开链接）、email（新建邮件）、phoneNumber（
    * 呼叫）、address（导航前往）、dateTime（新建日程）。
@@ -9534,6 +9541,11 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > - 精确颜色值 **#00000000** 保留为重置哨兵值。重置后使用网页CSS `caret-color`；CSS为 **auto**
    * 或未设置时使用内置默认颜色。
    *
+   * 本属性影响输入光标、选择手柄的外圈及连接线，不改变手柄内圈或文字选区背景。
+   *
+   * 应用需自行配置适合深色和浅色模式的颜色，例如提供对应主题的颜色资源，或监听模式变化后重新设置颜色。
+   * 本属性不自动选择适配颜色或保证对比度。
+   *
    * @param { ResourceColor } value - 网页文本输入光标及选择手柄的颜色。
    *     <br>传入undefined或null时重置该属性。
    * @returns { WebAttribute }
@@ -9544,10 +9556,21 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   caretColor(value: ResourceColor): WebAttribute;
 
   /**
-   * 当网页的浏览器级缩放倍率变化时触发。
+   * 当网页的页面缩放倍率发生变化时触发该回调。
    *
-   * @param { OnZoomChangeCallback } callback - 浏览器级缩放倍率变化时触发的回调。该回调仅由浏览器级缩放
-   *     变化（例如{@link setZoomFactor}）触发；页面显示比例变化（捏合缩放）由{@link onScaleChange}通知。
+   * > **说明：**
+   * >
+   * > - 通过setZoomFactor设置，或zoomControlAccess为`true`时通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板缩放，均会触发该回调。
+   * >
+   * > - 在同一浏览数据上下文中，其他同Host Web组件改变页面缩放倍率后，如果当前Web组件的实际倍率随之变化，也会触发该回调。
+   * >
+   * > - 回调中的`oldZoomFactor`和`newZoomFactor`由内部浮点换算得到，可能与对应的预期倍率存在小于`0.001`的数值差异，不影响页面缩放效果。
+   * >
+   * > - 页面缩放会缩放文字、图片并重新布局页面；CSS `zoom`不会触发该回调，捏合缩放导致的页面显示比例变化由onScaleChange通知。
+   * >
+   * > - 当前Web组件导航至其他Host时，若实际倍率发生变化则触发回调；实际倍率不变时不会重复触发。
+   *
+   * @param { OnZoomChangeCallback } callback - 页面缩放倍率变化时触发的回调。
    * @returns { WebAttribute }
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -10344,9 +10367,9 @@ declare enum AISessionResultType {
 type OnAISessionCallback = (state: AISessionResultType, content: string) => void;
 
 /**
- * 浏览器级缩放倍率变化时触发的回调类型。
+ * 页面缩放倍率变化时所调用的回调函数类型。
  *
- * @param { OnZoomChangeEvent } zoomChangeInfo - 浏览器级缩放倍率变化信息。
+ * @param { OnZoomChangeEvent } zoomChangeInfo - 页面缩放倍率变化的详细信息。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.1.0 dynamic
@@ -10354,7 +10377,7 @@ type OnAISessionCallback = (state: AISessionResultType, content: string) => void
 type OnZoomChangeCallback = (zoomChangeInfo: OnZoomChangeEvent) => void;
 
 /**
- * 描述网页浏览器级缩放倍率变化的信息。
+ * 页面缩放倍率变化的详细信息。回调参数由浏览器提供，无需开发者自行构造；修改回调参数中的字段不会改变页面实际生效的缩放倍率。可通过WebviewController.getZoomFactor获取当前页面缩放倍率。该事件不会返回负值、NaN或Infinity。
  *
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
@@ -10362,7 +10385,7 @@ type OnZoomChangeCallback = (zoomChangeInfo: OnZoomChangeEvent) => void;
  */
 declare interface OnZoomChangeEvent {
   /**
-   * 变化前的浏览器级缩放倍率。
+   * 变化前的页面缩放倍率。无单位浮点数，取值范围 [0.25, 5]，1 表示不缩放。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -10371,7 +10394,7 @@ declare interface OnZoomChangeEvent {
   oldZoomFactor: number;
 
   /**
-   * 变化后的浏览器级缩放倍率。
+   * 变化后的页面缩放倍率。无单位浮点数，取值范围 [0.25, 5]，1 表示不缩放。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly

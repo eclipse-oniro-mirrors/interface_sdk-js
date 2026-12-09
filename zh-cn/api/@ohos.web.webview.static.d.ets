@@ -2561,6 +2561,34 @@ declare namespace webview {
     static isActiveWebEngineEvergreen(): boolean;
 
         /**
+         * 设置当前进程WebEngine的数据目录后缀。
+         * 
+         * 设置的后缀会被追加到数据目录路径上，以实现不同进程间的数据隔离。若未调用本接口，则不使用后缀，
+         * 当前进程WebEngine使用默认数据目录。本接口必须在WebEngine初始化之前调用。
+         *
+         * @param { string } suffix - 数据目录后缀。
+         *     <br>最大长度为128。
+         *     <br>不能包含路径分隔符。
+         *     <br>该值不能为空。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        static setDataDirectorySuffix(suffix: string): void;
+
+        /**
+         * 获取当前进程的数据目录后缀。
+         * 
+         * 若未设置数据目录后缀，则返回空字符串。
+         *
+         * @returns { string } 当前的数据目录后缀，未设置时返回空字符串。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        static getDataDirectorySuffix(): string;
+
+        /**
          * Checks whether the web page can go forward.
          * @returns { boolean } True if the web page can go forward else false.
          * @throws { BusinessError } 17100001 - Init error.
@@ -4763,11 +4791,11 @@ declare namespace webview {
         executeAIPageCommand(command: string): Promise<string>;
 
         /**
-         * 调用此接口设置当前网页的浏览器级缩放倍率。文字与图片同时缩放，页面重新布局（reflow）以适应Web组件宽度。
+         * 调用此接口设置当前网页的页面缩放倍率。文字与图片同时缩放，页面重新布局（reflow）以适应Web组件宽度。
          * 该接口与{@link zoom}、{@link zoomIn}、{@link zoomOut}（仅视觉缩放，不触发重新布局）以及
          * {@link textZoomRatio}（仅缩放文字）相互独立。缩放倍率仅作用于当前Web组件实例，页面内跨文档跳转后保持不变。
          *
-         * @param { double } zoomFactor - 要设置的浏览器级缩放倍率。**1**表示不缩放，小于**1**表示缩小，大于**1**表示放大。
+         * @param { double } zoomFactor - 要设置的页面缩放倍率。**1**表示不缩放，小于**1**表示缩小，大于**1**表示放大。
          *     <br>取值范围：[0.25, 5]。
          *     <br>超出该范围的值会被裁剪到边界值。
          * @throws { BusinessError } 17100001 - Init error.
@@ -4779,9 +4807,9 @@ declare namespace webview {
         setZoomFactor(zoomFactor: double): void;
 
         /**
-         * 获取当前网页的浏览器级缩放倍率。
+         * 获取当前网页的页面缩放倍率。
          *
-         * @returns { double } 当前浏览器级缩放倍率。**1**表示不缩放。
+         * @returns { double } 当前页面缩放倍率。**1**表示不缩放。
          *     <br>取值范围：[0.25, 5.0]，默认值为**1**。
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
