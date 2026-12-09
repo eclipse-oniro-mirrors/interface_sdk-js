@@ -2721,6 +2721,10 @@ declare namespace cryptoFramework {
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported. [since 26.1.0]
      * @throws { BusinessError } 17620001 - Memory operation failed.
      * @throws { BusinessError } 17620002 - Failed to obtain the native object or convert parameters.
      * @throws { BusinessError } 17630001 - Crypto operation error.
@@ -6279,7 +6283,8 @@ declare namespace cryptoFramework {
      * [KEY_PAIR_SPEC]{@link cryptoFramework.AsyKeySpecType}类型密钥参数创建密钥生成器，从生成的密钥对中获取指定私钥。
      *
      * @param { AsyncCallback<PriKey> } callback - 回调函数。当生成私钥成功时，err为undefined，data为获取到的私钥；否则为错误对象。
-     * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes: Mandatory parameters are left unspecified.
+     * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
      * @throws { BusinessError } 17620001 - Memory operation failed.
      * @throws { BusinessError } 17630001 - Crypto operation error.
      * @syscap SystemCapability.Security.CryptoFramework [since 10 - 11]
@@ -6835,7 +6840,7 @@ declare namespace cryptoFramework {
 
   /**
    * 创建密钥派生函数实例。
-   * 
+   *
    * <br>支持的规格详见[密钥派生函数规格](docroot://security/CryptoArchitectureKit/crypto-key-derivation-overview.md)。
    *
    * @param { string } algName - 指定密钥派生算法（包含HMAC配套的散列函数）：目前支持PBKDF2、HKDF、SCRYPT、X963KDF算法，
