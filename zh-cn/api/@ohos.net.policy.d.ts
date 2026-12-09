@@ -1091,6 +1091,47 @@ declare namespace policy {
   function offNetBackgroundPolicyChange(callback?: Callback<boolean>): void;
 
   /**
+   * 注册应用自身联网访问策略发生改变时的回调。
+   *
+   * 应用只能监听自身的网络访问权限变更。
+   * 当用户通过“设置 > 移动网络 > 流量管理 > 应用联网”界面修改联网权限时触发回调通知，返回应用最新的联网访问策略。
+   *
+   * > **说明：**
+   * >
+   * > - 如果同一个回调被多次注册，则只有最后一次注册生效；如果注册的是不同的回调，则事件发生时所有回调都会被调用。
+   * > - 注册本事件不会立即回调当前联网访问策略，如需获取当前联网策略，请按需调用[getNetAccessPolicy()]{@link @ohos.net.policy:policy.getNetAccessPolicy}
+   * >   或者[getAppNetAccessPolicy()]{@link @ohos.net.policy:policy.getAppNetAccessPolicy}。
+   *
+   * @param { Callback<NetAccessPolicy> } callback - 用于返回结果的回调。
+   * @throws { BusinessError } 2100001 - Invalid parameter value.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAppNetAccessPolicyChange(callback: Callback<NetAccessPolicy>): void;
+
+  /**
+   * 注销应用自身联网访问策略发生改变时的回调。取消注册后，当应用的网络访问策略发生变更时，指定的回调将不再被调用。
+   *
+   * > **说明：**
+   * >
+   * > 若指定callback参数，则仅注销指定的回调。若未指定callback参数，则注销通过[onAppNetAccessPolicyChange()]{@link @ohos.net.policy:policy.onAppNetAccessPolicyChange}注册的所有回调。
+   * > 如果要注销的回调尚未注册，该操作将被忽略，不会抛出错误。
+   *
+   * @param { Callback<NetAccessPolicy> } [callback] - 需要注销的回调。如果未指定该参数，则注销为指定事件类型注册的所有回调。
+   *     回调类型必须与[onAppNetAccessPolicyChange()]{@link @ohos.net.policy:policy.onAppNetAccessPolicyChange}中指定的类型一致。
+   * @throws { BusinessError } 2100001 - Invalid parameter value.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAppNetAccessPolicyChange(callback?: Callback<NetAccessPolicy>): void;
+
+  /**
    * 当需要设置当前应用能否使用Wi-Fi/蜂窝联网时，调用该接口可以打开当前应用的联网设置界面，以设置应用的联网权限。使用Promise异步回调。
    *
    * @param { Context } context - Stage模型的应用上下文（仅支持UIAbilityContext和ExtensionContext）。
