@@ -906,7 +906,7 @@ declare namespace taskpool {
    * > - 如果是长时任务，则仅支持执行一次。
    *
    * @param { number } delayTime - 延时时间。单位：ms。建议传入非负整数，若传入小数，会被向零截断。取值范围为[0, 2147483647]，
-   *     超出int32范围时会溢出回绕：回绕为负数时报错，回绕为非负数时按回绕后的值执行。
+   *     超出int32范围时会溢出回绕。截断或回绕后为负数的值都会报错，回绕为非负数时按回绕后的值执行。
    * @param { Task } task - 需要延时执行的任务。
    * @param { Priority } [priority] - 延时执行的任务的优先级，该参数默认值为**taskpool.Priority.MEDIUM**。
    * @returns { Promise<Object> } Promise对象，返回任务函数的执行结果。
@@ -927,7 +927,7 @@ declare namespace taskpool {
    * executeDelayed任务的类型校验与GenericsTask的构造类型相关联，参数类型和返回值类型需与new GenericsTask时指定的类型保持一致。
    *
    * @param { number } delayTime - 延时时间。单位：ms。建议传入非负整数，若传入小数，会被向零截断。取值范围为[0, 2147483647]，
-   *     超出int32范围时会溢出回绕：回绕为负数时报错，回绕为非负数时按回绕后的值执行。
+   *     超出int32范围时会溢出回绕。截断或回绕后为负数的值都会报错，回绕为非负数时按回绕后的值执行。
    * @param { GenericsTask<A, R> } task - 需要延时执行的泛型任务。
    * @param { Priority } [priority] - 延时执行的任务的优先级，默认值为**taskpool.Priority.MEDIUM**。
    * @returns { Promise<R> } Promise对象，返回任务函数的执行结果。
@@ -951,7 +951,7 @@ declare namespace taskpool {
    * > - 执行的任务不能拥有依赖关系。
    *
    * @param { number } period - 周期时长。单位：ms。建议传入非负整数，若传入小数，会被向零截断。取值范围为[0, 2147483647]，
-   *     超出int32范围时会溢出回绕：回绕为负数时报错，回绕为非负数时按回绕后的值执行。
+   *     超出int32范围时会溢出回绕。截断或回绕后为负数的值都会报错，回绕为非负数时按回绕后的值执行。
    * @param { Task } task - 需要周期执行的任务。
    * @param { Priority } [priority] - 周期执行的任务的优先级，该参数默认值为**taskpool.Priority.MEDIUM**。
    * @throws { BusinessError } 10200006 - An exception occurred during serialization.
@@ -971,7 +971,7 @@ declare namespace taskpool {
    * executePeriodically任务的类型校验与GenericsTask的构造类型相关联，参数类型和返回值类型需与new GenericsTask时指定的类型保持一致。
    *
    * @param { number } period - 周期时长。单位：ms。建议传入非负整数，若传入小数，会被向零截断。取值范围为[0, 2147483647]，
-   *     超出int32范围时会溢出回绕：回绕为负数时报错，回绕为非负数时按回绕后的值执行。
+   *     超出int32范围时会溢出回绕。截断或回绕后为负数的值都会报错，回绕为非负数时按回绕后的值执行。
    * @param { GenericsTask<A, R> } task - 需要周期执行的泛型任务。
    * @param { Priority } [priority] - 周期执行的任务的优先级，该参数默认值为**taskpool.Priority.MEDIUM**。
    * @throws { BusinessError } 10200006 - An exception occurred during serialization.
