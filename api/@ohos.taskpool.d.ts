@@ -957,9 +957,12 @@ declare namespace taskpool {
    * task. This API can be called only once for a continuous task, but multiple times for a non-continuous task. This
    * API uses a promise to return the result.
    *
-   * @param { number } delayTime - Delay, in ms. The value must be greater than or equal to 0.
-   *     The value should be an integer.
+   * @param { number } delayTime - Delay, in ms.
+   *     The value should be a non-negative integer. If decimals are passed in, they will be truncated toward zero.
    *     <br>Unit:milliseconds.
+   *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps
+   *     around. If the value is negative after truncation or wraparound, an error is reported; if the
+   *     wrapped value is non-negative, the wrapped value is used for execution.
    * @param { Task } task - Task to be executed with a delay.
    * @param { Priority } [priority] - Priority of the task. The default value is **taskpool.Priority.MEDIUM**.
    * @returns { Promise<Object> } Promise used to return an object that carries the function execution result.
@@ -981,9 +984,12 @@ declare namespace taskpool {
    * The verification of the **executeDelayed** task works in conjunction with **new GenericsTask**, requiring that the
    * parameter and return value types match those specified in **new GenericsTask**.
    *
-   * @param { number } delayTime - Delay, in ms. The value must be greater than or equal to 0.
-   *     The value should be an integer.
+   * @param { number } delayTime - Delay, in ms.
+   *     The value should be a non-negative integer. If decimals are passed in, they will be truncated toward zero.
    *     <br>Unit:milliseconds.
+   *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps
+   *     around. If the value is negative after truncation or wraparound, an error is reported; if the
+   *     wrapped value is non-negative, the wrapped value is used for execution.
    * @param { GenericsTask<A, R> } task - Generic task to be executed with a delay.
    * @param { Priority } [priority] - Priority of the task. The default value is **taskpool.Priority.MEDIUM**.
    * @returns { Promise<R> } Promise used to return an object that carries the function execution result.
@@ -1002,9 +1008,12 @@ declare namespace taskpool {
    * the execution. A periodic task cannot be a task in a task group, serial queue, or asynchronous queue. It cannot
    * call **execute()** again or have a dependency relationship.
    *
-   * @param { number } period - Execution period, in ms. The value must be greater than or equal to 0.
-   *     The value should be an integer.
+   * @param { number } period - Execution period, in ms.
+   *     The value should be a non-negative integer. If decimals are passed in, they will be truncated toward zero.
    *     <br>Unit:milliseconds.
+   *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps
+   *     around. If the value is negative after truncation or wraparound, an error is reported; if the
+   *     wrapped value is non-negative, the wrapped value is used for execution.
    * @param { Task } task - Task to be executed.
    * @param { Priority } [priority] - Priority of the task. The default value is **taskpool.Priority.MEDIUM**.
    * @throws { BusinessError } 10200006 - An exception occurred during serialization.
@@ -1024,9 +1033,12 @@ declare namespace taskpool {
    * The verification of the **executePeriodically** task works in conjunction with **new GenericsTask**, requiring that
    * the parameter and return value types match those specified in **new GenericsTask**.
    *
-   * @param { number } period - Execution period, in ms. The value must be greater than or equal to 0.
-   *     The value should be an integer.
+   * @param { number } period - Execution period, in ms.
+   *     The value should be a non-negative integer. If decimals are passed in, they will be truncated toward zero.
    *     <br>Unit:milliseconds.
+   *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps
+   *     around. If the value is negative after truncation or wraparound, an error is reported; if the
+   *     wrapped value is non-negative, the wrapped value is used for execution.
    * @param { GenericsTask<A, R> } task - Generic task to be executed periodically.
    * @param { Priority } [priority] - Priority of the task. The default value is **taskpool.Priority.MEDIUM**.
    * @throws { BusinessError } 10200006 - An exception occurred during serialization.
