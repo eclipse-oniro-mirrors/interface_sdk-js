@@ -15496,7 +15496,16 @@ declare namespace window {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    DESKTOP_MODE = 0
+    DESKTOP_MODE = 0,
+    /**
+     * Tent mode. When the foldable device is folded into an inverted V ("Λ") shape and placed,
+     * and the window is fullscreen and displayed in the foreground, the window is in tent mode.
+     *
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    TENT_MODE = 1
   }
 
   /**
