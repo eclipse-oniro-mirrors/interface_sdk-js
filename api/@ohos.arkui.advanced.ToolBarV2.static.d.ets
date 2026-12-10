@@ -632,7 +632,7 @@ export declare struct ToolBarV2 {
   @Param
   toolBarList: ToolBarV2Item[];
   /**
-   * Define toolbarV2 activate item index, default is -1, which indicates no activated item.
+   * Define ToolBarV2 activate item index, default is -1, which indicates no activated item.
    * Value range: [-1, 4]. Which is only used for ToolBarV2Item.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
