@@ -438,9 +438,8 @@ declare namespace rdb {
      * 
      * > **NOTE**
      * 
-     * > The value of **device** can be obtained by <!--RP1-->
-     * > [deviceManager.getTrustedDeviceListSync]{@link @ohos.distributedHardware.deviceManager:deviceManager.DeviceManager.getTrustedDeviceListSync()}
-     * > . <!--RP1End-->The APIs of the **deviceManager** module are system interfaces and available only to system 
+     * > The value of **device** can be obtained by deviceManager.getTrustedDeviceListSync.
+     * > The APIs of the **deviceManager** module are system interfaces and available only to system 
      * > applications.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -462,9 +461,8 @@ declare namespace rdb {
      * 
      * > **NOTE**
      * 
-     * > The value of **device** can be obtained by <!--RP1-->
-     * > [deviceManager.getTrustedDeviceListSync]{@link @ohos.distributedHardware.deviceManager:deviceManager.DeviceManager.getTrustedDeviceListSync()}
-     * > . <!--RP1End-->The APIs of the **deviceManager** module are system interfaces and available only to system 
+     * > The value of **device** can be obtained by deviceManager.getTrustedDeviceListSync.
+     * > The APIs of the **deviceManager** module are system interfaces and available only to system 
      * > applications.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -617,9 +615,8 @@ declare namespace rdb {
      * 
      * > **NOTE**
      * 
-     * > The value of **devices** can be obtained by using <!--RP2-->
-     * > [deviceManager.getTrustedDeviceListSync]{@link @ohos.distributedHardware.deviceManager:deviceManager.DeviceManager.getTrustedDeviceListSync()}
-     * > . <!--RP2End-->The APIs of the **deviceManager** module are system interfaces and available only to system 
+     * > The value of **devices** can be obtained by using deviceManager.getTrustedDeviceListSync.
+     * > The APIs of the **deviceManager** module are system interfaces and available only to system 
      * > applications.
      *
      * @param { Array<string> } devices - IDs of the remote devices in the same network.
