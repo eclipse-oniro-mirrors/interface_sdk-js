@@ -876,7 +876,7 @@ declare namespace cooperate {
    * @param { int } inputDeviceId - ID of the input device that initiates screen hopping.
    * @param { CooperateOptions } [cooperateOptions] - Screen hopping options, such as the exit position.
    *     If this parameter is not set, this API works in the same way as
-   *     [activateCooperate]{@link activateCooperate(targetNetworkId: string, inputDeviceId: int)}.
+   *     [activateCooperate]{@link cooperate.activateCooperate(targetNetworkId: string, inputDeviceId: int)}.
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
