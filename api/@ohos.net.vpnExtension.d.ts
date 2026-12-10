@@ -106,6 +106,62 @@ declare namespace vpnExtension {
   function startVpnExtensionAbility(want: Want): Promise<void>;
 
   /**
+   * Enables the VPN extension ability, with the option to enable system proxy keepalive. This API uses a promise
+   * to return the result.
+   *
+   * @param { Want } want - Information identifying the VPN extension ability to start.
+   * @param { boolean } [systemProxyKeepalive] - Whether to enable system proxy keepalive. `true` means to enable
+   *     it, `false` means not to enable it, and the default value is `false`.
+   *     <br>- If `systemProxyKeepalive` is not configured or is set to `false`, the behavior is the same as that
+   *     of [vpnExtension.startVpnExtensionAbility()]
+   *     {@link @ohos.net.vpnExtension:vpnExtension.startVpnExtensionAbility(want: Want)}.
+   *     <br>- If `systemProxyKeepalive` is set to `true` (keepalive enabled), the extension can continue to run
+   *     when the app's main process exits, provided that established VPN connections still exist. If no VPN
+   *     connection exists after the main process exits, the system stops the extension. When the main process is
+   *     still running, the extension is not stopped even if the number of VPN connections drops to zero.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
+   * @throws { BusinessError } 2200003 - System internal error.
+   * @throws { BusinessError } 16000001 - The specified ability does not exist.
+   * @throws { BusinessError } 16000002 - Incorrect ability type.
+   * @throws { BusinessError } 16000006 - Cross-user operations are not allowed.
+   * @throws { BusinessError } 16000008 - The crowdtesting application expires.
+   * @throws { BusinessError } 16000011 - The context does not exist.
+   * @throws { BusinessError } 16000050 - Internal error.
+   * @throws { BusinessError } 16200001 - The caller has been released.
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean): Promise<void>;
+
+  /**
+   * Takes over a VPN extension ability of this application that is still running after the app's main process
+   * restarts. This API uses a promise to return the result.
+   *
+   * > **NOTE**
+   * >
+   * > To call this API, the extension must have been started with the `systemProxyKeepalive` parameter of
+   * > [vpnExtension.startVpnExtensionAbility()]
+   * > {@link @ohos.net.vpnExtension:vpnExtension.startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean)}
+   * > set to `true`.
+   * > <br/>After the takeover succeeds, you can use the returned
+   * > [VpnConnection]{@link @ohos.net.vpnExtension:vpnExtension.VpnConnection} instance to manage existing VPN
+   * > connections, for example, calling [destroy()]
+   * > {@link @ohos.net.vpnExtension:vpnExtension.VpnConnection.destroy()} to destroy a connection. The takeover
+   * > itself does not create VPN connections.
+   *
+   * @param { Want } want - Information identifying the VPN extension ability to take over.
+   * @returns { Promise<VpnConnection> } Promise that returns a VpnConnection instance for managing existing VPN
+   *     connections.
+   * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
+   * @syscap SystemCapability.Communication.NetManager.Vpn
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function connectToVpnExtension(want: Want): Promise<VpnConnection>;
+
+  /**
    * Stops the VPN extension ability. This API uses a promise to return the result.
    *
    * @param { Want } want - Want information.
