@@ -41,8 +41,8 @@ declare namespace photoAccessHelper {
    * @param { Context } context - Context of the ability instance.
    * @returns { PhotoAccessHelper } PhotoAccessHelper instance obtained.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
    *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -58,8 +58,8 @@ declare namespace photoAccessHelper {
    * @param { Context } context - Context of the ability instance.
    * @returns { PhotoAccessHelper | null } Instance of PhotoAccessHelper. if the operation fails, returns null.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
    *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1290,16 +1290,16 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is
-     *     RequestOptions, dataHandler is a valid MediaAssetDataHandler object;
-     *     <br>2.User file service initialization failed, possible causes: (1)Database exception;
-     *     (2)File system exception; (3)IPC timeout. Please check if the context is valid and retry;
-     *     <br>3.Failed to initialize the dataHandler callback, possible causes:
-     *     (1)Memory insufficient; (2)IPC timeout. Please retry.
+     *     <br>1. Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is
+     *     RequestOptions, dataHandler is a valid MediaAssetDataHandler object.
+     *     <br>2. User file service initialization failed, possible causes: (1) Database exception.
+     *     (2) File system exception. (3) IPC timeout. Please check if the context is valid and retry.
+     *     <br>3. Failed to initialize the dataHandler callback, possible causes:
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
      * @since 23 static
@@ -1320,10 +1320,10 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 13 dynamic
      * @since 26.0.0 static
@@ -1349,16 +1349,16 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is
-     *     RequestOptions, dataHandler is a valid MediaAssetDataHandler object;
-     *     <br>2.User file service initialization failed, possible causes: (1)Database exception;
-     *     (2)File system exception; (3)IPC timeout. Please check if the context is valid and retry;
-     *     <br>3.Failed to initialize the dataHandler callback, possible causes:
-     *     (1)Memory insufficient; (2)IPC timeout. Please retry.
+     *     <br>1. Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is
+     *     RequestOptions, dataHandler is a valid MediaAssetDataHandler object.
+     *     <br>2. User file service initialization failed, possible causes: (1) Database exception.
+     *     (2) File system exception. (3) IPC timeout. Please check if the context is valid and retry.
+     *     <br>3. Failed to initialize the dataHandler callback, possible causes:
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
      * @since 23 static
@@ -1380,19 +1380,19 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-     *     1. The hardware does not support the capability;
-     *     2. The chip does not support the capability;
+     *     1. The hardware does not support the capability.
+     *     2. The chip does not support the capability.
      *     3. A dependent service feature is not supported.[since 18]
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Parameter parsing failed, please check the number and types of parameters;
-     *     <br>2.User file service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is valid and retry;
-     *     <br>3.Failed to initialize the dataHandler callback, possible causes:
-     *     (1)Memory insufficient; (2)IPC timeout. Please retry.
+     *     <br>1. Parameter parsing failed, please check the number and types of parameters.
+     *     <br>2. User file service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is valid and retry.
+     *     <br>3. Failed to initialize the dataHandler callback, possible causes:
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamic
      * @since 23 static
@@ -1415,14 +1415,14 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.User file service initialization failed, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout.
-     *     Please check if the context is valid and retry;
-     *     <br>2.The requestId parameter is invalid, please check if it is a valid non-empty string returned by a
+     *     <br>1. User file service initialization failed, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout.
+     *     Please check if the context is valid and retry.
+     *     <br>2. The requestId parameter is invalid, please check if it is a valid non-empty string returned by a
      *     prior request.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamic
@@ -1447,22 +1447,22 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-     *     1. The hardware does not support the capability;
-     *     2. The chip does not support the capability;
+     *     1. The hardware does not support the capability.
+     *     2. The chip does not support the capability.
      *     3. A dependent service feature is not supported.[since 15]
      * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
      *     A request with the same parameters is currently being processed.[since 22]
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Parameter parsing failed, please check the number and types of parameters;
-     *     <br>2.The dataHandler parameter must be a valid object;
-     *     <br>3.User file service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is valid and retry;
-     *     <br>4.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Parameter parsing failed, please check the number and types of parameters.
+     *     <br>2. The dataHandler parameter must be a valid object.
+     *     <br>3. User file service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is valid and retry.
+     *     <br>4. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamic
      * @since 23 static
@@ -1486,12 +1486,12 @@ declare namespace photoAccessHelper {
      * @returns { Promise<MovingPhoto> } Promise used to return the
      *     [MovingPhoto]{@link @ohos.file.photoAccessHelper:photoAccessHelper} instance.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.User file client initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry.
+     *     <br>User file client initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 14]
      * @since 12 dynamic
@@ -1523,8 +1523,8 @@ declare namespace photoAccessHelper {
      *     The asset is not a cloud-enhanced composite photo asset.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     1. The database is corrupted;
-     *     2. The file system is abnormal;
+     *     1. The database is corrupted.
+     *     2. The file system is abnormal.
      *     3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1557,8 +1557,8 @@ declare namespace photoAccessHelper {
      *     1. The context is invalid.  2. The photoAsset does not support local AI enhancement.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     1. The database is corrupted;
-     *     2. The file system is abnormal;
+     *     1. The database is corrupted.
+     *     2. The file system is abnormal.
      *     3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1648,48 +1648,6 @@ declare namespace photoAccessHelper {
   }
 
   /**
-   * Describes the operation result of a media asset URI.
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  interface AssetUriResult {
-    /**
-     * URI of the original asset corresponding to the operation.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    readonly originalUri: string;
-
-    /**
-     * URI of the asset corresponding to the operation result. The value is an empty string if the operation fails.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    readonly resultUri: string;
-
-    /**
-     * Whether the operation is successful. **true** if the operation is successful, **false** otherwise.
-     * If the operation fails, **resultUri** is an empty string.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    readonly isSuccess: boolean;
-  }
-
-
-  /**
    * for interrupting batch operations.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -1706,11 +1664,11 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. No task can be canceled.
+     *     <br>No task can be canceled.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1880,7 +1838,7 @@ declare namespace photoAccessHelper {
      *     to obtain the title, pass in **fetchColumns: ['title']**.
      * @returns { MemberType } **PhotoAsset** member parameter obtained.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The member parameter is invalid, must be a valid member key of the asset data.
+     *     <br>The member parameter is invalid, must be a valid member key of the asset data.
      * @throws { BusinessError } 14000014 - member not exist.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
@@ -1895,23 +1853,19 @@ declare namespace photoAccessHelper {
      * @param { string } member - Name of the member parameter to set, for example,
      *     [PhotoKeys]{@link @ohos.file.photoAccessHelper:photoAccessHelper.PhotoKeys}.TITLE. The string length ranges
      *     from 1 to 255.
-     * @param { string } value - Value of the member parameter to set. Only the value of
-     *     [PhotoKeys]{@link @ohos.file.photoAccessHelper:photoAccessHelper.PhotoKeys}.TITLE can be changed. The title
-     *     must meet the following requirements:
-     *     <br>- It must not contain a file name extension.
-     *     <br>- The string length
-     *     ranges from 1 to 255. (The asset file name is in the format of title + file name extension.)
-     *     <br>- Invalid English characters.
-     *     <br>- API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed,
-     *     but a period (.) cannot be used as the first character.
-     *     <br>- Before API26.1.0, invalid characters include: . \ / : * ? " ' ` < > | { } [ ]
+     * @param { string } value - Specifies the name of a member parameter. Only the value of [PhotoKeys]{@link @ohos.file.photoAccessHelper:photoAccessHelper.PhotoKeys}.TITLE can be changed. The parameter specification of *    title is as follows:
+     *    <br>-Do not contain the extension.
+     *    <br>-The length of the file name string ranges from 1 to 255. (The name of an asset file is in the format of title + extension.)
+     *    <br>-Invalid English characters.
+     *    <br>- API version 26.1.0 and later versions. Invalid characters include:\ /: *?. "'`< > | {} []; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     *    <br>- Before API26.1.0, invalid characters include:.\\ /: *? "'`< > | {} []
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is invalid, expected 1 or 2 parameters;
-     *     <br>2.The member parameter must be a string.
+     *     <br>1. The number of parameters is invalid, expected 1 or 2 parameters.
+     *     <br>2. The member parameter must be a string.
      * @throws { BusinessError } 14000014 - member not exist.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamic
@@ -1929,22 +1883,22 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 11]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 10]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 10]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters exceeds the maximum limit;
-     *     <br>2.The member parameter must be a string.
+     *     <br>1. The number of parameters exceeds the maximum limit.
+     *     <br>2. The member parameter must be a string.
      * @throws { BusinessError } 14000001 - Display name invalid. Possible causes:
-     *     <br>1.Title is invalid;
-     *     <br>2.Cannot modify displayName for burst photos;
-     *     <br>3.Invalid displayName.
+     *     <br>1. Title is invalid.
+     *     <br>2. Cannot modify displayName for burst photos.
+     *     <br>3. Invalid displayName.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.IPC call failed, possible causes:
-     *     (1)Server internal error; (2)Database operation failed. Please retry and check logs;
-     *     <br>2.Database update failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>1. IPC call failed, possible causes:
+     *     (1) Server internal error. (2) Database operation failed. Please retry and check logs.
+     *     <br>2. Database update failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 11]
      * @since 10 dynamic
@@ -1959,22 +1913,22 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 11]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 10]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 10]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters exceeds the maximum limit;
-     *     <br>2.The member parameter must be a string.
+     *     <br>1. The number of parameters exceeds the maximum limit.
+     *     <br>2. The member parameter must be a string.
      * @throws { BusinessError } 14000001 - Display name invalid. Possible causes:
-     *     <br>1.Title is invalid;
-     *     <br>2.Cannot modify displayName for burst photos;
-     *     <br>3.Invalid displayName.
+     *     <br>1. Title is invalid.
+     *     <br>2. Cannot modify displayName for burst photos.
+     *     <br>3. Invalid displayName.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.IPC call failed, possible causes:
-     *     (1)Server internal error; (2)Database operation failed. Please retry and check logs;
-     *     <br>2.Database update failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>1. IPC call failed, possible causes:
+     *     (1) Server internal error. (2) Database operation failed. Please retry and check logs.
+     *     <br>2. Database update failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 11]
      * @since 10 dynamic
@@ -1997,14 +1951,14 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<number> } callback - Callback used to return the file descriptor (FD) of the file opened.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2029,14 +1983,14 @@ declare namespace photoAccessHelper {
      * @returns { Promise<number> } Promise used to return the FD of the file opened.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2056,16 +2010,16 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit or invalid PhotoAsset object;
-     *     <br>2.The PhotoAsset is not a valid PhotoAsset object.
+     *     <br>1. Parameter count exceeds the limit or invalid PhotoAsset object.
+     *     <br>2. The PhotoAsset is not a valid PhotoAsset object.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>2.Failed to open the file, please check if the file exists and the application has permission to
+     *     <br>1. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>2. Failed to open the file, please check if the file exists and the application has permission to
      *     access it.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
@@ -2083,16 +2037,16 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit or invalid PhotoAsset object;
-     *     <br>2.The PhotoAsset is not a valid PhotoAsset object.
+     *     <br>1. Parameter count exceeds the limit or invalid PhotoAsset object.
+     *     <br>2. The PhotoAsset is not a valid PhotoAsset object.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>2.Failed to open the file, please check if the file exists and the application has permission to
+     *     <br>1. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>2. Failed to open the file, please check if the file exists and the application has permission to
      *     access it.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
@@ -2107,16 +2061,16 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<void> } callback - Callback function. If the current file is closed successfully, **err**
      *     is **undefined**. Otherwise, **err** is an error object.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The member parameter is invalid, must be a valid member key.
+     *     <br>The member parameter is invalid, must be a valid member key.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The fd parameter is not a valid number, please check if it is a valid file descriptor returned by
-     *     getReadOnlyFd();
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The fd parameter is not a valid number, please check if it is a valid file descriptor returned by
+     *     getReadOnlyFd().
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
      * @deprecated since 11
@@ -2129,16 +2083,16 @@ declare namespace photoAccessHelper {
      * @param { number } fd - FD of the file to close.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The member parameter is invalid, must be a valid member key.
+     *     <br>1. The member parameter is invalid, must be a valid member key.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The fd parameter is not a valid number, please check if it is a valid file descriptor returned by
-     *     getReadOnlyFd();
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The fd parameter is not a valid number, please check if it is a valid file descriptor returned by
+     *     getReadOnlyFd().
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
      * @deprecated since 11
@@ -2153,19 +2107,19 @@ declare namespace photoAccessHelper {
      *     obtained, **err** is **undefined**, and **data** is the PixelMap of the thumbnail. Otherwise, **err** is an
      *     error object.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit, maximum 2 parameters;
-     *     <br>2.Invalid parameter type.
+     *     <br>1. Parameter count exceeds the limit, maximum 2 parameters.
+     *     <br>2. Invalid parameter type.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The PhotoAsset object is not a valid PhotoAsset;
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>3.Failed to query the thumbnail, possible causes:
-     *     (1)Thumbnail does not exist; (2)Database exception. Please retry and check logs.
+     *     <br>1. The PhotoAsset object is not a valid PhotoAsset.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>3. Failed to query the thumbnail, possible causes:
+     *     (1) Thumbnail does not exist. (2) Database exception. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 22]
      * @since 10 dynamic
@@ -2181,22 +2135,22 @@ declare namespace photoAccessHelper {
      *     obtained, **err** is **undefined**, and **data** is the PixelMap of the thumbnail. Otherwise, **err** is an
      *     error object.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit, maximum 2 parameters;
-     *     <br>2.Invalid parameter type.
+     *     <br>1. Parameter count exceeds the limit, maximum 2 parameters.
+     *     <br>2. Invalid parameter type.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Invalid number of parameters, expected 0 to 2 parameters;
-     *     <br>2.The PhotoAsset object is not a valid PhotoAsset;
-     *     <br>3.The size parameter is not a valid image.Size object,
-     *     please check if width and height are valid numbers;
-     *     <br>4.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>5.Failed to query the thumbnail, possible causes:
-     *     (1)Thumbnail does not exist; (2)Database exception. Please retry and check logs.
+     *     <br>1. Invalid number of parameters, expected 0 to 2 parameters.
+     *     <br>2. The PhotoAsset object is not a valid PhotoAsset.
+     *     <br>3. The size parameter is not a valid image.Size object,
+     *     please check if width and height are valid numbers.
+     *     <br>4. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>5. Failed to query the thumbnail, possible causes:
+     *     (1) Thumbnail does not exist. (2) Database exception. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 22]
      * @since 10 dynamic
@@ -2210,22 +2164,22 @@ declare namespace photoAccessHelper {
      * @param { image.Size } [size] - Size of the thumbnail.
      * @returns { Promise<image.PixelMap> } Promise used to return the PixelMap of the thumbnail.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit, maximum 2 parameters;
-     *     <br>2.Invalid parameter type.
+     *     <br>1. Parameter count exceeds the limit, maximum 2 parameters.
+     *     <br>2. Invalid parameter type.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Invalid number of parameters, expected 0 to 2 parameters;
-     *     <br>2.The PhotoAsset object is not a valid PhotoAsset;
-     *     <br>3.The size parameter is not a valid image.Size object,
-     *     please check if width and height are valid numbers;
-     *     <br>4.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>5.Failed to query the thumbnail, possible causes:
-     *     (1)Thumbnail does not exist; (2)Database exception. Please retry and check logs.
+     *     <br>1. Invalid number of parameters, expected 0 to 2 parameters.
+     *     <br>2. The PhotoAsset object is not a valid PhotoAsset.
+     *     <br>3. The size parameter is not a valid image.Size object,
+     *     please check if width and height are valid numbers.
+     *     <br>4. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>5. Failed to query the thumbnail, possible causes:
+     *     (1) Thumbnail does not exist. (2) Database exception. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 22]
      * @since 10 dynamic
@@ -2242,13 +2196,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2266,11 +2220,11 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -2288,11 +2242,11 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -2313,11 +2267,11 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -2338,11 +2292,11 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -2360,11 +2314,11 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -2382,11 +2336,11 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -2411,12 +2365,12 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<string> } callback - Callback used to return the Exif data, in JSON strings.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamic
@@ -2433,10 +2387,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2459,12 +2413,12 @@ declare namespace photoAccessHelper {
      * @returns { Promise<string> } Promise used to return the Exif data, in JSON strings.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamic
@@ -2492,10 +2446,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2522,10 +2476,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2542,10 +2496,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2562,10 +2516,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2583,12 +2537,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2607,12 +2561,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2631,12 +2585,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2649,25 +2603,23 @@ declare namespace photoAccessHelper {
      * return the result.
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO
-     * @param { string } title - Title of the cloned asset. The title must meet the following requirements:
-     *     <br>- It must not contain a file name extension.
-     *     <br>- The string length ranges from 1 to 255. (The asset file name is in
-     *     the format of title + file name extension.)
-     *     <br>- Invalid English characters.
-     *     <br>- API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed,
-     *     but a period (.) cannot be used as the first character.
-     *     <br>- Before API26.1.0, invalid characters include: . \ / : * ? " ' ` < > | { } [ ]
+     * @param { string } title - Title of the cloned asset. The parameter specification is:
+     * <br>- Should not contain the extension.
+     * <br>-The length of the file name string ranges from 1 to 255. (The name of an asset file is in the format of title + extension.)
+     * <br>-Invalid English characters.
+     * <br>- API version 26.1.0 and later versions. Invalid characters include:\ /: *?. "'`< > | {} []; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * <br>- Before API26.1.0, invalid characters include:.\\ /: *? "'`< > | {} []
      * @returns { Promise<PhotoAsset> } Promise used to return the
      *     [PhotoAsset]{@link @ohos.file.photoAccessHelper:photoAccessHelper} instance.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs
+     *     <br>System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 14 dynamic
      * @since 23 static
@@ -2682,12 +2634,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2704,12 +2656,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2735,12 +2687,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2766,12 +2718,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2794,10 +2746,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2818,10 +2770,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2843,10 +2795,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2864,13 +2816,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2890,10 +2842,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2912,13 +2864,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -2934,10 +2886,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -2956,10 +2908,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 18 dynamic
@@ -2978,12 +2930,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
-     *     <br>1. The original file does not exist locally in PhotoAsset;
-     *     <br>2. The original file format is not within the supported range;
-     *     <br>3. The original file is a temporary file or is being edited;
-     *     <br>4. The title is the same with an image in the same album;
-     *     <br>5. PhotoAsset is a photo in the trash or a hidden photo;
-     *     <br>6. The title does not meet the parameter specifications;
+     *     <br>1. The original file does not exist locally in PhotoAsset.
+     *     <br>2. The original file format is not within the supported range.
+     *     <br>3. The original file is a temporary file or is being edited.
+     *     <br>4. The title is the same with an image in the same album.
+     *     <br>5. PhotoAsset is a photo in the trash or a hidden photo.
+     *     <br>6. The title does not meet the parameter specifications.
      *     <br>7. This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the
      *     logs.Possible causes:
@@ -3006,9 +2958,9 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
-     *     <br>1. The original file does not exist locally in PhotoAsset;
-     *     <br>2. The original file format is not within the supported range;
-     *     <br>3. The original file is a temporary file or is being edited;
+     *     <br>1. The original file does not exist locally in PhotoAsset.
+     *     <br>2. The original file format is not within the supported range.
+     *     <br>3. The original file is a temporary file or is being edited.
      *     <br>4. This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the
      *     logs.Possible causes:
@@ -3023,6 +2975,35 @@ declare namespace photoAccessHelper {
     createTemporaryCompatibleDuplicate(): Promise<void>;
 
     /**
+     * If a third-party app does not support the HEIF/HEIC image encoding format, high-pixel images, or dynamic photos
+     * whose video length exceeds 4s, this API is used to generate a compatible copy supported by the app. Use Promise
+     * asynchronous callbacks.
+     *
+     * @permission ohos.permission.WRITE_IMAGEVIDEO
+     * @param {TemporaryCompatibleConfig} compatibleConfig - Configuration information for creating a compatible
+     *     copy. This parameter is optional.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
+     *     <br>1. The original file does not exist locally in PhotoAsset.
+     *     <br>2. The original file format is not within the supported range.
+     *     <br>3. The original file is a temporary file or is being edited.
+     *     <br>4. This operation is not supported for assets in shared albums.
+     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the
+     *     logs.Possible causes:
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @FaAndStageModel
+     * @since 26.1.0 dynamic&static
+     */
+    createTemporaryCompatibleDuplicate(compatibleConfig: TemporaryCompatibleConfig): Promise<void>;
+
+    /**
      * Open the file and cache it in the gallery sandbox when streaming video from the cloud.
      *
      * @permission ohos.permission.READ_IMAGEVIDEO
@@ -3034,7 +3015,7 @@ declare namespace photoAccessHelper {
      *     The image and video files corresponding to the photoasset do not exist.
      *     Check if the photoasset is valid and the files exist in the gallery.
      * @throws { BusinessError } 23800302 - Failed to open the file. Possible causes:
-     *     1. Unable to access cloud images due to network connectivity issues;
+     *     1. Unable to access cloud images due to network connectivity issues.
      *     2. File system malfunction.
      *     Please check your network connection and try again.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -3101,13 +3082,12 @@ declare namespace photoAccessHelper {
      */
     PHOTO_TYPE = 'media_type',
     /**
-     * File name displayed. The file name must meet the following requirements:
-     *
-     * - A valid file name must include a base name and a supported image or video extension.
-     * - The file name length ranges from 1 to 255.
-     * - The base name must not contain any invalid characters.
-     * - API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed, but a period (.) cannot be used as the first character.
-     * - Before API26.1.0, illegal characters include: . \ / : * ? " ' ` < > | { } [ ]
+     * Display name.Specifications:
+     * - Should contain a valid file name and a picture or video extension.
+     * - The length of the file name string ranges from 1 to 255.
+     * - Invalid English characters are not allowed in the file name.
+     * - API version 26.1.0 and later versions. Invalid characters include:\ /: *?. "'`< > | {} []; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * - Before API version 26.1.0, illegal characters include:..\ /: *? "'`< > | {} []
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
@@ -3824,14 +3804,14 @@ declare namespace photoAccessHelper {
      */
     LOCAL_ENHANCEMENT_STATUS = 'local_enhancement_status',
     /**
-     * Camera personalized color card shooting type.
+     * Photographing type of the camera's personalized color card.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @FaAndStageModel
      * @since 26.1.0 dynamic&static
      */
-    PHOTO_XT_STYLE_TEMPLATE_NUMBER = 'xt_style_template_number',
+    PHOTO_XT_STYLE_TEMPLATE_NUMBER = 'xt_style_template_number'
   }
 
   /**
@@ -4231,15 +4211,12 @@ declare namespace photoAccessHelper {
    */
   interface PhotoCreationConfig {
     /**
-     * Title of the image or video. If this parameter is not passed, the system generates a title. The title must meet
-     * the following requirements:
-     *
-     * - It must not contain a file name extension.
-     * - The total length of the file name, which is in the format of title+file name extension, must be between 1 and 2
-     * 55 characters.
+     * Picture or video title, which is generated by the system if this parameter is not transferred. Parameter specification is:
+     * - Should not include extension.
+     * - The file name string contains 1 to 255 characters (the asset file name is title + extension).
      * - Invalid English characters that are not allowed.
-     * - API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed, but a period (.) cannot be used as the first character.
-     * - Before API26.1.0, illegal characters include: . \ / : * ? " ' ` < > | { } [ ]
+     * - API version 26.1.0 and later versions. Invalid characters include:\ /: *?. "'`< > | {} []; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * - Before API26.1.0, illegal characters include:.\ /: *? "'`< > | {} []
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -4293,16 +4270,14 @@ declare namespace photoAccessHelper {
    */
   export interface CreationSetting {
     /**
-     * Title of the image or video.
+     * Title of a picture or video.
      *
-     * If this parameter is not passed, the system generates a value. The parameter specifications are as follows:
-     *
-     * - It must not contain a file name extension.
+     * If this parameter is not transferred, it is generated by the system. The parameter specifications are as follows:
+     * - The extension name cannot be contained.
      * - Invalid English characters that are not allowed.
-     * - API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed, but a period (.) cannot be used as the first character.
-     * - Before API26.1.0, illegal characters include: . \ / : * ? " ' ` < > | { } [ ]
-     * - The file name consists of the title and file name extension. The file name string length ranges from 1 to 255.
-     * Therefore, the title length cannot be too long.
+     * - API version 26.1.0 and later versions. Invalid characters include:\ /: *?. "'`< > | {} []; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * - Before API26.1.0, illegal characters include:.\ /: *? "'`< > | {} []:
+     * The file name consists of the title and extension. The length of the file name string ranges from 1 to 255. Therefore, the title length should not be too long.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
@@ -4498,11 +4473,11 @@ declare namespace photoAccessHelper {
      *     successfully obtained, **err** is **undefined**, and **data** is the specific search result. Otherwise,
      *     **err** is an error object.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4515,11 +4490,11 @@ declare namespace photoAccessHelper {
      *
      * @returns { Promise<T> } Promise used to return the first object in the result set.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4537,11 +4512,11 @@ declare namespace photoAccessHelper {
      *     successfully obtained, **err** is **undefined**, and **data** is the specific search result. Otherwise,
      *     **err** is an error object.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4557,11 +4532,11 @@ declare namespace photoAccessHelper {
      *
      * @returns { Promise<T> } Promise used to return the next object in the result set.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4575,11 +4550,12 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<T> } callback - Callback function. If the last file asset in the result set is
      *     successfully obtained, **err** is **undefined**, and **data** is the specific search result. Otherwise,
      *     **err** is an error object.
-     * @throws { BusinessError } 13900020 - 1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4592,11 +4568,11 @@ declare namespace photoAccessHelper {
      *
      * @returns { Promise<T> } Promise used to return the last object in the result set.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4613,11 +4589,11 @@ declare namespace photoAccessHelper {
      *     result set is successfully obtained, **err** is **undefined**, and **data** is the specific search result.
      *     Otherwise, **err** is an error object.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4631,11 +4607,11 @@ declare namespace photoAccessHelper {
      * @param { int } index - Index of the file asset to obtain. The value starts from **0**.
      * @returns { Promise<T> } Promise used to return the file asset obtained.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4650,11 +4626,11 @@ declare namespace photoAccessHelper {
      *     successfully obtained, **err** is **undefined**, and **data** is the specific search result. Otherwise,
      *     **err** is an error object.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4667,11 +4643,11 @@ declare namespace photoAccessHelper {
      *
      * @returns { Promise<Array<T>> } Promise used to return an array of all file assets.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Parameter count exceeds the limit;
-     *     <br>2.The object is not a valid instance.
+     *     <br>1. Parameter count exceeds the limit.
+     *     <br>2. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>System internal error. Possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4709,10 +4685,10 @@ declare namespace photoAccessHelper {
      * cannot be invoked.
      *
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
-     *     1. Parameter count exceeds the limit; 2. The current object is invalid.
+     *     1. Parameter count exceeds the limit. 2. The current object is invalid.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>System internal error. Possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -4743,8 +4719,8 @@ declare namespace photoAccessHelper {
      * @returns { Promise<T[]> } Promise object, which returns the file asset array corresponding to the specified index
      *     set.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.The index is out of range, must be within [0, count);
-     *     <br>2.The FetchResType is not supported, must be a valid FetchResType enum value.
+     *     <br>1. The index is out of range, must be within [0, count).
+     *     <br>2. The FetchResType is not supported, must be a valid FetchResType enum value.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
@@ -5014,7 +4990,7 @@ declare namespace photoAccessHelper {
      */
     HIGHLIGHT_SUGGESTIONS = 4105,
     /**
-     * Pet album.
+     * Pet photo albums.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -5023,7 +4999,7 @@ declare namespace photoAccessHelper {
      */
     PET = 4106,
     /**
-     * Human-pet group photo album.
+     * Photo albums of people and pets.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -5032,7 +5008,7 @@ declare namespace photoAccessHelper {
      */
     HUMAN_PET_GROUP_PHOTO = 4112,
     /**
-     * Pet group photo album.
+     * Pets and pet photo albums.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -5259,28 +5235,28 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 12]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 11]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 11]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The predicate contains invalid statements, the key must be a valid PhotoKeys value;
-     *     <br>2.The fetchColumns contain invalid column names, the column must be a valid PhotoKeys value;
-     *     <br>3.The current album object is invalid, the Album is not a valid instance obtained from
-     *     photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>4.The album instance is invalid;
-     *     <br>5.The album ID is invalid;
-     *     <br>6.The album type or subtype is not a valid enum value;
-     *     <br>7.The combination of album type and subtype is invalid.
+     *     <br>1. The predicate contains invalid statements, the key must be a valid PhotoKeys value.
+     *     <br>2. The fetchColumns contain invalid column names, the column must be a valid PhotoKeys value.
+     *     <br>3. The current album object is invalid, the Album is not a valid instance obtained from
+     *     photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>4. The album instance is invalid.
+     *     <br>5. The album ID is invalid.
+     *     <br>6. The album type or subtype is not a valid enum value.
+     *     <br>7. The combination of album type and subtype is invalid.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Database query failed, possible causes:
-     *     (1)Database connection exception; (2)Database operation error. Please retry and check logs;
-     *     <br>2.IPC call failed, the server returned an error code;
-     *     <br>3.Both sandbox query and IPC query failed to retrieve data;
-     *     <br>4.Failed to create the query result, possible causes:
-     *     (1)Memory insufficient; (2)IPC timeout. Please retry;
-     *     <br>5.FetchOptions parsing failed, please check if the parameter is a valid FetchOptions type;
-     *     <br>6.Parameter parsing failed, please check parameter types and count.
+     *     <br>1. Database query failed, possible causes:
+     *     (1) Database connection exception. (2) Database operation error. Please retry and check logs.
+     *     <br>2. IPC call failed, the server returned an error code.
+     *     <br>3. Both sandbox query and IPC query failed to retrieve data.
+     *     <br>4. Failed to create the query result, possible causes:
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
+     *     <br>5. FetchOptions parsing failed, please check if the parameter is a valid FetchOptions type.
+     *     <br>6. Parameter parsing failed, please check parameter types and count.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @since 10 dynamic
@@ -5296,24 +5272,24 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 20]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 19]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 19]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The current album object is invalid, the Album is not a valid instance obtained from
-     *     photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>2.The album instance is invalid;
-     *     <br>3.The album type is invalid, must be a valid AlbumType enum value;
-     *     <br>4.The object is not a valid instance.
+     *     <br>1. The current album object is invalid, the Album is not a valid instance obtained from
+     *     photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>2. The album instance is invalid.
+     *     <br>3. The album type is invalid, must be a valid AlbumType enum value.
+     *     <br>4. The object is not a valid instance.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.FetchOptions parsing failed, please check if the parameter is a valid FetchOptions type;
-     *     <br>2.Parameter parsing failed, please check parameter types and count;
-     *     <br>3.Database query failed, possible causes:
-     *     (1)Database connection exception; (2)Database operation error. Please retry and check logs;
-     *     <br>4.Failed to create the query result, possible causes:
-     *     (1)Memory insufficient; (2)IPC timeout. Please retry;
-     *     <br>5.Database query returned empty result set in async execution path.
+     *     <br>1. FetchOptions parsing failed, please check if the parameter is a valid FetchOptions type.
+     *     <br>2. Parameter parsing failed, please check parameter types and count.
+     *     <br>3. Database query failed, possible causes:
+     *     (1) Database connection exception. (2) Database operation error. Please retry and check logs.
+     *     <br>4. Failed to create the query result, possible causes:
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
+     *     <br>5. Database query returned empty result set in async execution path.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -5331,10 +5307,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -5498,21 +5474,21 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The current album object is invalid, the Album is not a valid instance obtained from
-     *     photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>2.The album is not a user album, only user albums support this operation;
-     *     <br>3.The album name exceeds the length limit or contains invalid characters;
-     *     <br>4.The number of parameters is invalid;
-     *     <br>5.The callback parameter must be of type AsyncCallback<void>.
+     *     <br>1. The current album object is invalid, the Album is not a valid instance obtained from
+     *     photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>2. The album is not a user album, only user albums support this operation.
+     *     <br>3. The album name exceeds the length limit or contains invalid characters.
+     *     <br>4. The number of parameters is invalid.
+     *     <br>5. The callback parameter must be of type AsyncCallback<void>.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The context parameter is invalid or not properly initialized, please pass a valid Context obtained
-     *     from the application context;
-     *     <br>2.The server returned an error during commitModify, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained
+     *     from the application context.
+     *     <br>2. The server returned an error during commitModify, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamic
      * @since 23 static
@@ -5526,20 +5502,20 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.System out of memory, please retry;
-     *     <br>2.The object is not a valid instance;
-     *     <br>3.The album is not a user album, only user albums support this operation;
-     *     <br>4.The album name exceeds the length limit or contains invalid characters;
-     *     <br>5.The number of parameters is invalid.
+     *     <br>1. System out of memory, please retry.
+     *     <br>2. The object is not a valid instance.
+     *     <br>3. The album is not a user album, only user albums support this operation.
+     *     <br>4. The album name exceeds the length limit or contains invalid characters.
+     *     <br>5. The number of parameters is invalid.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The context parameter is invalid or not properly initialized, please pass a valid Context obtained
-     *     from the application context;
-     *     <br>2.The server returned an error during commitModify, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained
+     *     from the application context.
+     *     <br>2. The server returned an error during commitModify, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamic
      * @since 23 static
@@ -5556,29 +5532,29 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.System out of memory, please retry;
-     *     <br>2.The object is not a valid instance;
-     *     <br>3.The album is not a user album, only user albums support this operation;
-     *     <br>4.The assets parameter must be an array;
-     *     <br>5.The assets array is empty;
-     *     <br>6.The array element must be a valid PhotoAsset object;
-     *     <br>7.The number of parameters is invalid;
-     *     <br>8.The array element is not a valid object.
+     *     <br>1. System out of memory, please retry.
+     *     <br>2. The object is not a valid instance.
+     *     <br>3. The album is not a user album, only user albums support this operation.
+     *     <br>4. The assets parameter must be an array.
+     *     <br>5. The assets array is empty.
+     *     <br>6. The array element must be a valid PhotoAsset object.
+     *     <br>7. The number of parameters is invalid.
+     *     <br>8. The array element is not a valid object.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.System memory insufficient, please retry;
-     *     <br>2.The assets array contains elements with invalid file type, each element must be IMAGE or VIDEO type;
-     *     <br>3.IPC call failed, please retry and check logs;
-     *     <br>4.The assets array contains elements that are not valid PhotoAsset objects;
-     *     <br>5.Server returned a non-permission error code;
-     *     <br>6.Failed to update album count, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>7.The assets parameter must be an array;
-     *     <br>8.The assets array is empty;
-     *     <br>9.The array element must be a valid PhotoAsset object.
+     *     <br>1. System memory insufficient, please retry.
+     *     <br>2. The assets array contains elements with invalid file type, each element must be IMAGE or VIDEO type.
+     *     <br>3. IPC call failed, please retry and check logs.
+     *     <br>4. The assets array contains elements that are not valid PhotoAsset objects.
+     *     <br>5. Server returned a non-permission error code.
+     *     <br>6. Failed to update album count, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>7. The assets parameter must be an array.
+     *     <br>8. The assets array is empty.
+     *     <br>9. The array element must be a valid PhotoAsset object.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
      * @deprecated since 11
@@ -5595,30 +5571,30 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The current album object is invalid, the Album is not a valid instance obtained from
-     *     photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>2.The album instance is invalid;
-     *     <br>3.The album is not a user album, only user albums support addAssets;
-     *     <br>4.The assets parameter must be an array;
-     *     <br>5.The assets array is empty;
-     *     <br>6.The array element must be a valid PhotoAsset object;
-     *     <br>7.The number of parameters is invalid, expected at least 1 parameter;
-     *     <br>8.The array element is not a valid PhotoAsset object.
+     *     <br>1. The current album object is invalid, the Album is not a valid instance obtained from
+     *     photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>2. The album instance is invalid.
+     *     <br>3. The album is not a user album, only user albums support addAssets.
+     *     <br>4. The assets parameter must be an array.
+     *     <br>5. The assets array is empty.
+     *     <br>6. The array element must be a valid PhotoAsset object.
+     *     <br>7. The number of parameters is invalid, expected at least 1 parameter.
+     *     <br>8. The array element is not a valid PhotoAsset object.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The assets array contains no valid photo or video resources;
-     *     <br>2.IPC call returned a non-permission error code;
-     *     <br>3.Batch insert failed, database operation error, please retry;
-     *     <br>4.Failed to update album count, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>5.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>6.The assets parameter must be an array;
-     *     <br>7.The assets array is empty;
-     *     <br>8.The array element must be a valid PhotoAsset object.
+     *     <br>1. The assets array contains no valid photo or video resources.
+     *     <br>2. IPC call returned a non-permission error code.
+     *     <br>3. Batch insert failed, database operation error, please retry.
+     *     <br>4. Failed to update album count, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>5. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>6. The assets parameter must be an array.
+     *     <br>7. The assets array is empty.
+     *     <br>8. The array element must be a valid PhotoAsset object.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
      * @deprecated since 11
@@ -5636,28 +5612,28 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The current album object is invalid, the Album is not a valid instance obtained from
-     *     photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>2.The album instance is invalid;
-     *     <br>3.The album is not a user album, only user albums support removeAssets;
-     *     <br>4.The assets parameter must be an array;
-     *     <br>5.The assets array is empty;
-     *     <br>6.The array element must be a valid PhotoAsset object;
-     *     <br>7.The object is not a valid instance;
-     *     <br>8.The array element is invalid.
+     *     <br>1. The current album object is invalid, the Album is not a valid instance obtained from
+     *     photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>2. The album instance is invalid.
+     *     <br>3. The album is not a user album, only user albums support removeAssets.
+     *     <br>4. The assets parameter must be an array.
+     *     <br>5. The assets array is empty.
+     *     <br>6. The array element must be a valid PhotoAsset object.
+     *     <br>7. The object is not a valid instance.
+     *     <br>8. The array element is invalid.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The assets array is empty or contains no valid PhotoAsset elements;
-     *     <br>2.IPC call returned a non-permission error code;
-     *     <br>3.The assets array contains elements that are not valid PhotoAsset objects;
-     *     <br>4.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>5.The assets parameter must be an array;
-     *     <br>6.The assets array is empty;
-     *     <br>7.The array element must be a valid PhotoAsset object.
+     *     <br>1. The assets array is empty or contains no valid PhotoAsset elements.
+     *     <br>2. IPC call returned a non-permission error code.
+     *     <br>3. The assets array contains elements that are not valid PhotoAsset objects.
+     *     <br>4. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>5. The assets parameter must be an array.
+     *     <br>6. The assets array is empty.
+     *     <br>7. The array element must be a valid PhotoAsset object.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
      * @deprecated since 11
@@ -5674,28 +5650,28 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The current album object is invalid, the Album is not a valid instance obtained from
-     *     photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>2.The album instance is invalid;
-     *     <br>3.The album is not a user album, only user albums support removeAssets;
-     *     <br>4.The assets parameter must be an array;
-     *     <br>5.The assets array is empty;
-     *     <br>6.The array element must be a valid PhotoAsset object;
-     *     <br>7.The object is not a valid instance;
-     *     <br>8.The array element is invalid.
+     *     <br>1. The current album object is invalid, the Album is not a valid instance obtained from
+     *     photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>2. The album instance is invalid.
+     *     <br>3. The album is not a user album, only user albums support removeAssets.
+     *     <br>4. The assets parameter must be an array.
+     *     <br>5. The assets array is empty.
+     *     <br>6. The array element must be a valid PhotoAsset object.
+     *     <br>7. The object is not a valid instance.
+     *     <br>8. The array element is invalid.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The assets array is empty or contains no valid PhotoAsset elements;
-     *     <br>2.IPC call returned a non-permission error code;
-     *     <br>3.The assets array contains elements that are not valid PhotoAsset objects;
-     *     <br>4.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>5.The assets parameter must be an array;
-     *     <br>6.The assets array is empty;
-     *     <br>7.The array element must be a valid PhotoAsset object.
+     *     <br>1. The assets array is empty or contains no valid PhotoAsset elements.
+     *     <br>2. IPC call returned a non-permission error code.
+     *     <br>3. The assets array contains elements that are not valid PhotoAsset objects.
+     *     <br>4. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>5. The assets parameter must be an array.
+     *     <br>6. The assets array is empty.
+     *     <br>7. The array element must be a valid PhotoAsset object.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
      * @deprecated since 11
@@ -5711,12 +5687,12 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<void> } callback - Callback that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -5733,12 +5709,12 @@ declare namespace photoAccessHelper {
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -5760,12 +5736,12 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<void> } callback - Callback that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -5788,12 +5764,12 @@ declare namespace photoAccessHelper {
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -5809,13 +5785,13 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<void> } callback - Callback that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
      *     <br>This operation is not supported for this album type.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -5831,13 +5807,13 @@ declare namespace photoAccessHelper {
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
      *     <br>This operation is not supported for this album type.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -5846,19 +5822,19 @@ declare namespace photoAccessHelper {
      */
     setCoverUri(uri: string): Promise<void>;
     /**
-     * Obtains the face identifier on the cover of a portrait album or group photo album.
-     * Starting from API version 26.1.0, this API also returns face identifiers for pet albums, human-pet group photo
-     * albums, and pet group photo albums.
+     * This interface is used to obtain the face identifier on the cover of a portrait album or photo album. Since API
+     * version 26.1.0, pet albums and photo albums of people and pets, and photo albums of pets and pets are also
+     * supported, and face logos are returned.
      *
      * @permission ohos.permission.READ_IMAGEVIDEO
-     * @returns { Promise<string> } Promise used to return **tag_id** of the portrait album, **group_tag** of the group
-     *     photo album, or an empty string if no face identifier is found.
-     *     <br>Starting from API version 26.1.0, pet albums return **tag_id**, and human-pet group photo albums
-     *     and pet group photo albums return **group_tag**.
+     * @returns { Promise<string> }Promise object. Tag_id is returned for portrait albums, group_tag is returned for
+     * photo albums, and an empty character string is returned for photo albums.
+     * <br>From API version 26.1.0, tag_id is returned for pet albums, and group_tag is returned for person and pet
+     * photo albums and pet and pet photo albums.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -5903,8 +5879,8 @@ declare namespace photoAccessHelper {
      *     <br>Possible causes: The input parameter is not within the valid range.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -5924,9 +5900,9 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Unsupported attribute;
-     *     <br>2. The attrs size exceed 20;
-     *     <br>3. Empty or duplicate attribute;
+     *     <br>1. Unsupported attribute.
+     *     <br>2. The attrs size exceed 20.
+     *     <br>3. Empty or duplicate attribute.
      * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
      *     Possible causes:
      *     <br>1. Database corrupted.
@@ -5962,25 +5938,25 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 12]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 11]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 11]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.Invalid number of arguments;
-     *     <br>2.The options parameter is null or undefined;
-     *     <br>3.Parameter parsing failed, please check parameter count and types;
-     *     <br>4.Object is not a valid object;
-     *     <br>5.PhotoAccessHelper object is not a valid object.
+     *     <br>1. Invalid number of arguments.
+     *     <br>2. The options parameter is null or undefined.
+     *     <br>3. Parameter parsing failed, please check parameter count and types.
+     *     <br>4. Object is not a valid object.
+     *     <br>5. PhotoAccessHelper object is not a valid object.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The FetchOptions parameter is invalid, the predicates property is not a valid data predicates object;
-     *     <br>2.The predicates in FetchOptions contain invalid content or operations,
-     *     please check if the predicates are valid;
-     *     <br>3.The fetchColumns in FetchOptions contain invalid column names,
-     *     please refer to PhotoKeys for valid column names;
-     *     <br>4.Database query failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs;
-     *     <br>5.Query returned an empty result set.
+     *     <br>1. The FetchOptions parameter is invalid, the predicates property is not a valid data predicates object.
+     *     <br>2. The predicates in FetchOptions contain invalid content or operations,
+     *     please check if the predicates are valid.
+     *     <br>3. The fetchColumns in FetchOptions contain invalid column names,
+     *     please refer to PhotoKeys for valid column names.
+     *     <br>4. Database query failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
+     *     <br>5. Query returned an empty result set.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @since 10 dynamic
@@ -5995,25 +5971,25 @@ declare namespace photoAccessHelper {
      * @returns { Promise<FetchResult<PhotoAsset>> } Promise used to return the image and video assets obtained.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 20]
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 19]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 19]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs
-     *     <br>2.The number of arguments is invalid;
-     *     <br>3.The argument list is empty;
-     *     <br>4.The object is not a valid instance;
-     *     <br>5.PhotoAccessHelper object is not a valid instance obtained through the proper API;
-     *     <br>6.The callback parameter type does not match, expected AsyncCallback;
-     *     <br>7.Invalid ffetchColumns: contains unknown column name.
+     *     <br>1. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>2. The number of arguments is invalid.
+     *     <br>3. The argument list is empty.
+     *     <br>4. The object is not a valid instance.
+     *     <br>5. PhotoAccessHelper object is not a valid instance obtained through the proper API.
+     *     <br>6. The callback parameter type does not match, expected AsyncCallback.
+     *     <br>7. Invalid ffetchColumns: contains unknown column name.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The FetchOptions parameter is invalid, the predicates property is not a valid data predicates object;
-     *     <br>2.The predicates in FetchOptions contain invalid content or operations,
-     *     please check if the predicates are valid;
-     *     <br>3.The fetchColumns in FetchOptions contain invalid column names,
-     *     please refer to PhotoKeys for valid column names;
-     *     <br>4.Database query failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs;
-     *     <br>5.Query returned an empty result set.
+     *     <br>1. The FetchOptions parameter is invalid, the predicates property is not a valid data predicates object.
+     *     <br>2. The predicates in FetchOptions contain invalid content or operations,
+     *     please check if the predicates are valid.
+     *     <br>3. The fetchColumns in FetchOptions contain invalid column names,
+     *     please refer to PhotoKeys for valid column names.
+     *     <br>4. Database query failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
+     *     <br>5. Query returned an empty result set.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 20]
@@ -6033,16 +6009,16 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Failed to check predicates property;
-     *     <br>2.Failed to get predicates property;
-     *     <br>3.The object is not a valid instance;
-     *     <br>4.The predicates parameter is invalid, not of predicates type;
-     *     <br>5.Invalid predicate, please check the predicates in FetchOptions content or operation;
-     *     <br>6.Failed to parse ffetchColumns array;
-     *     <br>7.Failed to create boolean result;
-     *     <br>8.Sandbox query failed: internal error;
-     *     <br>9.File operation failed;
-     *     <br>10.Failed to parse arguments for getBurstAssets.
+     *     <br>1. Failed to check predicates property.
+     *     <br>2. Failed to get predicates property.
+     *     <br>3. The object is not a valid instance.
+     *     <br>4. The predicates parameter is invalid, not of predicates type.
+     *     <br>5. Invalid predicate, please check the predicates in FetchOptions content or operation.
+     *     <br>6. Failed to parse ffetchColumns array.
+     *     <br>7. Failed to create boolean result.
+     *     <br>8. Sandbox query failed: internal error.
+     *     <br>9. File operation failed.
+     *     <br>10. Failed to parse arguments for getBurstAssets.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 20]
      * @since 12 dynamic
@@ -6068,13 +6044,13 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<PhotoAsset> } callback - Callback used to return the image or video created.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000001 - Invalid display name
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000001 - Invalid display name.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamic
@@ -6099,13 +6075,13 @@ declare namespace photoAccessHelper {
      * @returns { Promise<PhotoAsset> } Promise used to return the created image and video asset.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000001 - Invalid display name
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000001 - Invalid display name.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamic
@@ -6132,13 +6108,13 @@ declare namespace photoAccessHelper {
      * @returns { Promise<PhotoAsset> } Promise used to return the created image and video asset.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000001 - Invalid display name
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000001 - Invalid display name.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamic
@@ -6165,13 +6141,13 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<PhotoAsset> } callback - Callback used to return the image or video created.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000001 - Invalid display name
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000001 - Invalid display name.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamic
@@ -6189,45 +6165,42 @@ declare namespace photoAccessHelper {
      * @permission ohos.permission.WRITE_IMAGEVIDEO
      * @param { PhotoType } photoType - Type of the file to create, which can be **IMAGE** or **VIDEO**.
      * @param { string } extension - File name extension, for example, **'jpg'**.
-     * @param { CreateOptions } options - Options used for creation. Currently, only **title** is supported, for example
-     *     , **{title: 'testPhoto'}**.
-     *     <br>**NOTE**
-     *     <br>If a **subtype** option is passed, the configuration does not take effect. Only DEFAULT images can
-     *     be saved.
-     *     <br> Invalid English characters.
-     *     <br> API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed,
-     *     but a period (.) cannot be used as the first character.
-     *     <br> Before API26.1.0, invalid characters include: . \ / : * ? " ' ` < > | { } [ ]
+     * @param { CreateOptions } options - Creation option. Currently, only title is supported, for example, {title:'testPhoto'}.
+     * <br>**Note: **
+     * <br>If the'subtype' option is transferred, the configuration does not take effect. Only images of the DEFAULT type can be saved.
+     * <br>The file name cannot contain invalid English characters.
+     * <br>API version 26.1.0 and later versions. Invalid characters include:\ /: *?. "'`< > | {} []; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * <br>In versions earlier than API26.1.0, invalid characters include..\ /: *? "'`< > | {} []
      * @param { AsyncCallback<string> } callback - Callback used to return the URI of the created image or video asset.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 11]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 10]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 10]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>2.The number of arguments is invalid;
-     *     <br>3.The argument list is empty;
-     *     <br>4.The object is not a valid instance;
-     *     <br>5.PhotoAccessHelper object is not a valid instance obtained through the proper API;
-     *     <br>6.The callback parameter type does not match, expected AsyncCallback;
-     *     <br>7.Failed to get the photoType parameter, please check the parameter type;
-     *     <br>8.The photoType parameter is not a valid number type;
-     *     <br>9.Invalid file type, must be IMAGE or VIDEO;
-     *     <br>10.Failed to parse the extension parameter, please check if it is a valid string;
-     *     <br>11.Failed to get the options parameter type, please check if it is an object;
-     *     <br>12.Failed to parse CreateOptions, please check the options parameter;
-     *     <br>13.Server returned an invalid argument error;
-     *     <br>14.Failed to get the photoType parameter.
+     *     <br>1. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>2. The number of arguments is invalid.
+     *     <br>3. The argument list is empty.
+     *     <br>4. The object is not a valid instance.
+     *     <br>5. PhotoAccessHelper object is not a valid instance obtained through the proper API.
+     *     <br>6. The callback parameter type does not match, expected AsyncCallback.
+     *     <br>7. Failed to get the photoType parameter, please check the parameter type.
+     *     <br>8. The photoType parameter is not a valid number type.
+     *     <br>9. Invalid file type, must be IMAGE or VIDEO.
+     *     <br>10. Failed to parse the extension parameter, please check if it is a valid string.
+     *     <br>11. Failed to get the options parameter type, please check if it is an object.
+     *     <br>12. Failed to parse CreateOptions, please check the options parameter.
+     *     <br>13. Server returned an invalid argument error.
+     *     <br>14. Failed to get the photoType parameter.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The photoType parameter is not a valid PhotoType enum value, must be IMAGE or VIDEO;
-     *     <br>2.The extension parameter is not a valid string, please check if it is a valid file extension;
-     *     <br>3.The options parameter is invalid, please check if it is a valid CreateOptions object;
-     *     <br>4.Failed to create the asset, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The photoType parameter is not a valid PhotoType enum value, must be IMAGE or VIDEO.
+     *     <br>2. The extension parameter is not a valid string, please check if it is a valid file extension.
+     *     <br>3. The options parameter is invalid, please check if it is a valid CreateOptions object.
+     *     <br>4. Failed to create the asset, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 22]
      * @atomicservice [since 11]
@@ -6250,30 +6223,30 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 11]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 10]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 10]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs
-     *     <br>2.The number of arguments is invalid;
-     *     <br>3.The argument list is empty;
-     *     <br>4.The object is not a valid instance;
-     *     <br>5.PhotoAccessHelper object is not a valid instance obtained through the proper API;
-     *     <br>6.The callback parameter type does not match, expected AsyncCallback;
-     *     <br>7.Failed to get the photoType parameter, please check the parameter type;
-     *     <br>8.The photoType parameter is not a valid number type;
-     *     <br>9.Invalid file type, must be IMAGE or VIDEO;
-     *     <br>10.Failed to parse the extension parameter, please check if it is a valid string;
-     *     <br>11.Failed to get parameter type, please check the parameter;
-     *     <br>12.Failed to get the photoType parameter;
-     *     <br>13.Server returned an invalid argument error.
+     *     <br>1. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>2. The number of arguments is invalid.
+     *     <br>3. The argument list is empty.
+     *     <br>4. The object is not a valid instance.
+     *     <br>5. PhotoAccessHelper object is not a valid instance obtained through the proper API.
+     *     <br>6. The callback parameter type does not match, expected AsyncCallback.
+     *     <br>7. Failed to get the photoType parameter, please check the parameter type.
+     *     <br>8. The photoType parameter is not a valid number type.
+     *     <br>9. Invalid file type, must be IMAGE or VIDEO.
+     *     <br>10. Failed to parse the extension parameter, please check if it is a valid string.
+     *     <br>11. Failed to get parameter type, please check the parameter.
+     *     <br>12. Failed to get the photoType parameter.
+     *     <br>13. Server returned an invalid argument error.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The photoType parameter is not a valid PhotoType enum value, must be IMAGE or VIDEO;
-     *     <br>2.The extension parameter is not a valid string, please check if it is a valid file extension;
-     *     <br>3.Failed to create the asset, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The photoType parameter is not a valid PhotoType enum value, must be IMAGE or VIDEO.
+     *     <br>2. The extension parameter is not a valid string, please check if it is a valid file extension.
+     *     <br>3. Failed to create the asset, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 22]
      * @atomicservice [since 11]
@@ -6292,42 +6265,42 @@ declare namespace photoAccessHelper {
      * @permission ohos.permission.WRITE_IMAGEVIDEO
      * @param { PhotoType } photoType - Type of the file to create, which can be **IMAGE** or **VIDEO**.
      * @param { string } extension - File name extension, for example, **'jpg'**.
-     * @param { CreateOptions } [options] - Options used for creation. Currently, only **title** is supported, for
-     *     example, **{title: 'testPhoto'}**.
-     *     <br>**NOTE**
-     *     <br>If a **subtype** option is passed, the configuration does
-     *     not take effect. Only DEFAULT images can be saved.
-     *     <br>The file name must not contain any invalid characters, which are:.. \ / : * ? " ' ` < > | { } [ ]
+     * @param { CreateOptions } [options] -  Creation option. Currently, only title is supported, for example, {title:'testPhoto'}.
+     * <br>**Note: **
+     * <br>If the'subtype' option is transferred, the configuration does not take effect. Only images of the DEFAULT type can be saved.
+     * <br>The file name cannot contain invalid English characters.
+     * <br>API version 26.1.0 and later versions. Invalid characters include:\ /: *?. "'`< > | {} []; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * <br>In versions earlier than API26.1.0, invalid characters include..\ /: *? "'`< > | {} []
      * @returns { Promise<string> } Promise used to return the URI of the created image or video asset.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 11]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 10]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 10]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.System internal error, possible causes:
-     *     (1)File system exception; (2)IPC timeout. Please retry and check logs
-     *     <br>2.The number of arguments is invalid;
-     *     <br>3.The argument list is empty;
-     *     <br>4.The object is not a valid instance;
-     *     <br>5.PhotoAccessHelper object is not a valid instance obtained through the proper API;
-     *     <br>6.The callback parameter type does not match, expected AsyncCallback;
-     *     <br>7.Failed to get the photoType parameter, please check the parameter type;
-     *     <br>8.The photoType parameter is not a valid number type;
-     *     <br>9.Invalid file type, must be IMAGE or VIDEO;
-     *     <br>10.Failed to parse the extension parameter, please check if it is a valid string;
-     *     <br>11.Failed to get the options parameter type, please check if it is an object;
-     *     <br>12.Failed to parse CreateOptions, please check the options parameter;
-     *     <br>13.Server returned an invalid argument error;
-     *     <br>14.Failed to get the photoType parameter.
+     *     <br>1. System internal error, possible causes:
+     *     (1) File system exception. (2) IPC timeout. Please retry and check logs.
+     *     <br>2. The number of arguments is invalid.
+     *     <br>3. The argument list is empty.
+     *     <br>4. The object is not a valid instance.
+     *     <br>5. PhotoAccessHelper object is not a valid instance obtained through the proper API.
+     *     <br>6. The callback parameter type does not match, expected AsyncCallback.
+     *     <br>7. Failed to get the photoType parameter, please check the parameter type.
+     *     <br>8. The photoType parameter is not a valid number type.
+     *     <br>9. Invalid file type, must be IMAGE or VIDEO.
+     *     <br>10. Failed to parse the extension parameter, please check if it is a valid string.
+     *     <br>11. Failed to get the options parameter type, please check if it is an object.
+     *     <br>12. Failed to parse CreateOptions, please check the options parameter.
+     *     <br>13. Server returned an invalid argument error.
+     *     <br>14. Failed to get the photoType parameter.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The photoType parameter is not a valid PhotoType enum value, must be IMAGE or VIDEO;
-     *     <br>2.The extension parameter is not a valid string, please check if it is a valid file extension;
-     *     <br>3.The options parameter is invalid, please check if it is a valid CreateOptions object;
-     *     <br>4.Failed to create the asset, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The photoType parameter is not a valid PhotoType enum value, must be IMAGE or VIDEO.
+     *     <br>2. The extension parameter is not a valid string, please check if it is a valid file extension.
+     *     <br>3. The options parameter is invalid, please check if it is a valid CreateOptions object.
+     *     <br>4. Failed to create the asset, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 22]
      * @atomicservice [since 11]
@@ -6351,14 +6324,14 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is invalid, expected 2 or 3 parameters;
-     *     <br>2.The photoType parameter must be a number;
-     *     <br>3.The photoType must be IMAGE(1) or VIDEO(2);
-     *     <br>4.The extension parameter must be a string;
-     *     <br>5.The extension does not match the photoType;
-     *     <br>6.The title parameter must be a string (when provided);
-     *     <br>7.The title contains invalid characters or exceeds the length limit;
-     *     <br>8.The server returned an invalid argument error.
+     *     <br>1. The number of parameters is invalid, expected 2 or 3 parameters.
+     *     <br>2. The photoType parameter must be a number.
+     *     <br>3. The photoType must be IMAGE(1) or VIDEO(2) .
+     *     <br>4. The extension parameter must be a string.
+     *     <br>5. The extension does not match the photoType.
+     *     <br>6. The title parameter must be a string (when provided).
+     *     <br>7. The title contains invalid characters or exceeds the length limit.
+     *     <br>8. The server returned an invalid argument error.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
      *     <br>Server returned an invalid argument error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -6384,13 +6357,13 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<Album> } callback - Callback used to return the created album instance.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900015 - The file name already exists.
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -6415,13 +6388,13 @@ declare namespace photoAccessHelper {
      * @returns { Promise<Album> } Promise used to return the created album instance.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900015 - The file name already exists.
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -6437,12 +6410,12 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<void> } callback - Callback that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -6458,12 +6431,12 @@ declare namespace photoAccessHelper {
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -6485,26 +6458,26 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 12]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 11]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 11]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is invalid, expected 0 to 4 parameters;
-     *     <br>2.The callback parameter must be of type AsyncCallback;
-     *     <br>3.The type parameter must be a number;
-     *     <br>4.The type must be a valid AlbumType (USER, SYSTEM, SMART, or SOURCE);
-     *     <br>5.The subtype parameter must be a number;
-     *     <br>6.The subtype must be a valid AlbumSubtype;
-     *     <br>7.The fetchColumns contain invalid column names.
+     *     <br>1. The number of parameters is invalid, expected 0 to 4 parameters.
+     *     <br>2. The callback parameter must be of type AsyncCallback.
+     *     <br>3. The type parameter must be a number.
+     *     <br>4. The type must be a valid AlbumType (USER, SYSTEM, SMART, or SOURCE).
+     *     <br>5. The subtype parameter must be a number.
+     *     <br>6. The subtype must be a valid AlbumSubtype.
+     *     <br>7. The fetchColumns contain invalid column names.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The type parameter is not a valid number, must be a valid AlbumType enum value;
-     *     <br>2.The subtype parameter is not a valid number, must be a valid AlbumSubtype enum value;
-     *     <br>3.The FetchOptions parameter is invalid, the predicates contain invalid content or the fetchColumns
-     *     contain unknown column names;
-     *     <br>4.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>5.The query result is empty, the IPC or database query returned no
+     *     <br>1. The type parameter is not a valid number, must be a valid AlbumType enum value.
+     *     <br>2. The subtype parameter is not a valid number, must be a valid AlbumSubtype enum value.
+     *     <br>3. The FetchOptions parameter is invalid, the predicates contain invalid content or the fetchColumns
+     *     contain unknown column names.
+     *     <br>4. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>5. The query result is empty, the IPC or database query returned no
      *     albums (not caused by permission or system app errors).
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
@@ -6529,24 +6502,24 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 12]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 11]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 11]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is invalid, expected 0 to 4 parameters;
-     *     <br>2.The callback parameter must be of type AsyncCallback;
-     *     <br>3.The type parameter must be a number;
-     *     <br>4.The type must be a valid AlbumType (USER, SYSTEM, SMART, or SOURCE);
-     *     <br>5.The subtype parameter must be a number;
-     *     <br>6.The subtype must be a valid AlbumSubtype.
+     *     <br>1. The number of parameters is invalid, expected 0 to 4 parameters.
+     *     <br>2. The callback parameter must be of type AsyncCallback.
+     *     <br>3. The type parameter must be a number.
+     *     <br>4. The type must be a valid AlbumType (USER, SYSTEM, SMART, or SOURCE).
+     *     <br>5. The subtype parameter must be a number.
+     *     <br>6. The subtype must be a valid AlbumSubtype.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The type parameter is not a valid number, must be a valid AlbumType enum value;
-     *     <br>2.The subtype parameter is not a valid number, must be a valid AlbumSubtype enum value;
-     *     <br>3.The query result is empty, the IPC or database query returned no albums (not caused by permission or
-     *     system app errors);
-     *     <br>4.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The type parameter is not a valid number, must be a valid AlbumType enum value.
+     *     <br>2. The subtype parameter is not a valid number, must be a valid AlbumSubtype enum value.
+     *     <br>3. The query result is empty, the IPC or database query returned no albums (not caused by permission or
+     *     system app errors).
+     *     <br>4. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @since 10 dynamic
@@ -6567,26 +6540,26 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.[since 12]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied [since 10 - 11]
+     * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 11]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is invalid, expected 0 to 4 parameters;
-     *     <br>2.The callback parameter must be of type AsyncCallback;
-     *     <br>3.The type parameter must be a number;
-     *     <br>4.The type must be a valid AlbumType (USER, SYSTEM, SMART, or SOURCE);
-     *     <br>5.The subtype parameter must be a number;
-     *     <br>6.The subtype must be a valid AlbumSubtype;
-     *     <br>7.The fetchColumns contain invalid column names.
+     *     <br>1. The number of parameters is invalid, expected 0 to 4 parameters.
+     *     <br>2. The callback parameter must be of type AsyncCallback.
+     *     <br>3. The type parameter must be a number.
+     *     <br>4. The type must be a valid AlbumType (USER, SYSTEM, SMART, or SOURCE).
+     *     <br>5. The subtype parameter must be a number.
+     *     <br>6. The subtype must be a valid AlbumSubtype.
+     *     <br>7. The fetchColumns contain invalid column names.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The type parameter is not a valid number, must be a valid AlbumType enum value;
-     *     <br>2.The subtype parameter is not a valid number, must be a valid AlbumSubtype enum value;
-     *     <br>3.The FetchOptions parameter is invalid, the predicates contain invalid content or the fetchColumns
-     *     contain unknown column names;
-     *     <br>4.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>5.The query result is empty, the IPC or database query returned no albums (not caused by permission or
+     *     <br>1. The type parameter is not a valid number, must be a valid AlbumType enum value.
+     *     <br>2. The subtype parameter is not a valid number, must be a valid AlbumSubtype enum value.
+     *     <br>3. The FetchOptions parameter is invalid, the predicates contain invalid content or the fetchColumns
+     *     contain unknown column names.
+     *     <br>4. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>5. The query result is empty, the IPC or database query returned no albums (not caused by permission or
      *     system app errors).
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
@@ -6606,8 +6579,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -6627,8 +6600,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -6653,8 +6626,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -6676,8 +6649,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -6695,13 +6668,13 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<void> } callback - Callback that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000002 - The uri format is incorrect or does not exist.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -6717,13 +6690,13 @@ declare namespace photoAccessHelper {
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000002 - The uri format is incorrect or does not exist.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamiconly
@@ -6749,19 +6722,19 @@ declare namespace photoAccessHelper {
      *     [unRegisterChange]{@link photoAccessHelper.PhotoAccessHelper.unRegisterChange} to unregister all listeners
      *     for the URI or a specified callback listener.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is invalid, expected 3 parameters;
-     *     <br>2.The uri parameter must be a string;
-     *     <br>3.The forChildUris parameter must be a boolean;
-     *     <br>4.The callback parameter must be a function;
-     *     <br>5.The uri string extraction failed;
-     *     <br>6.The forChildUris boolean value extraction failed;
-     *     <br>7.The callback is already registered for this uri, duplicate registration is not allowed;
-     *     <br>8.The object is not a valid instance.
+     *     <br>1. The number of parameters is invalid, expected 3 parameters.
+     *     <br>2. The uri parameter must be a string.
+     *     <br>3. The forChildUris parameter must be a boolean.
+     *     <br>4. The callback parameter must be a function.
+     *     <br>5. The uri string extraction failed.
+     *     <br>6. The forChildUris boolean value extraction failed.
+     *     <br>7. The callback is already registered for this uri, duplicate registration is not allowed.
+     *     <br>8. The object is not a valid instance.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamic
      * @since 23 static
@@ -6784,7 +6757,7 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Incorrect parameter types;
+     *     <br>1. Incorrect parameter types.
      *     <br>2. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -6803,16 +6776,16 @@ declare namespace photoAccessHelper {
      *     callbacks for listening for the URI will be canceled. **NOTE**: The specified callback unregistered will not
      *     be invoked when the data changes.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
+     * @throws { BusinessError } 13900012 - Permission denied.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is invalid, expected 1 or 2 parameters;
-     *     <br>2.The uri parameter must be a string;
-     *     <br>3.The uri string extraction failed;
-     *     <br>4.The callback parameter must be a function;
-     *     <br>5.The object is not a valid instance.
+     *     <br>1. The number of parameters is invalid, expected 1 or 2 parameters.
+     *     <br>2. The uri parameter must be a string.
+     *     <br>3. The uri string extraction failed.
+     *     <br>4. The callback parameter must be a function.
+     *     <br>5. The object is not a valid instance.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamic
      * @since 23 static
@@ -6827,21 +6800,21 @@ declare namespace photoAccessHelper {
      *     deleted.
      * @param { AsyncCallback<void> } callback - Callback that returns no value.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900012 - Permission denied. Possible causes:
-     *     <br>1.Not have ohos.permission.WRITE_IMAGEVIDEO;
-     *     <br>2.User deny.
+     *     <br>1. Not have ohos.permission.WRITE_IMAGEVIDEO.
+     *     <br>2. User deny.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The context parameter is invalid, failed to convert to AbilityContext;
-     *     <br>2.Failed to create the dialog, system internal error, please retry.
+     *     <br>1. The context parameter is invalid, failed to convert to AbilityContext.
+     *     <br>2. Failed to create the dialog, system internal error, please retry.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The delete operation failed, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>2.The uriList parameter contains invalid URIs, please check if each URI is a valid file URI obtained
-     *     from a valid query result;
-     *     <br>3.The UI extension component reported an error, please retry.
+     *     <br>1. The delete operation failed, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>2. The uriList parameter contains invalid URIs, please check if each URI is a valid file URI obtained
+     *     from a valid query result.
+     *     <br>3. The UI extension component reported an error, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
      * @deprecated since 11
@@ -6857,21 +6830,21 @@ declare namespace photoAccessHelper {
      *     deleted.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900012 - Permission denied. Possible causes:
-     *     <br>1.Not have ohos.permission.WRITE_IMAGEVIDEO;
-     *     <br>2.User deny.
+     *     <br>1. Not have ohos.permission.WRITE_IMAGEVIDEO.
+     *     <br>2. User deny.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The context parameter is invalid, failed to convert to AbilityContext;
-     *     <br>2.Failed to create the dialog, system internal error, please retry.
+     *     <br>1. The context parameter is invalid, failed to convert to AbilityContext.
+     *     <br>2. Failed to create the dialog, system internal error, please retry.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The delete operation failed, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>2.The uriList parameter contains invalid URIs, please check if each URI is a valid file URI obtained
-     *     from a valid query result;
-     *     <br>3.The UI extension component reported an error, please retry.
+     *     <br>1. The delete operation failed, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>2. The uriList parameter contains invalid URIs, please check if each URI is a valid file URI obtained
+     *     from a valid query result.
+     *     <br>3. The UI extension component reported an error, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamiconly
      * @deprecated since 11
@@ -6913,13 +6886,13 @@ declare namespace photoAccessHelper {
      *     <br>-**-2004**: The image type does not match the file name extension.
      *     <br>-**-203**: Invalid file operation.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 12 dynamic
-     * @since 26.0.0 static
+     * @since 26.1.0 static
      */
     showAssetsCreationDialog(srcFileUris: Array<string>, photoCreationConfigs: Array<PhotoCreationConfig>): Promise<Array<string>>;
 
@@ -6952,15 +6925,15 @@ declare namespace photoAccessHelper {
      * @returns { Promise<Array<string>> } Promise used to return a URI list. The application can use the returned URI
      *     to write data.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Internal error in dialog, please retry;
-     *     <br>2.Dialog result missing required parameters, system internal error;
-     *     <br>3.Callback processing failed, system internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Internal error in dialog, please retry.
+     *     <br>2. Dialog result missing required parameters, system internal error.
+     *     <br>3. Callback processing failed, system internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     showAssetsCreationDialogEx(srcFileUris: Array<string>, creationSettings: Array<CreationSetting>): Promise<Array<string>>;
 
@@ -7000,15 +6973,15 @@ declare namespace photoAccessHelper {
      *     <br>-**-2004**: The image type does not match the file name extension.
      *     <br>-**-203**: Invalid file operation.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Internal error in dialog, please retry;
-     *     <br>2.Dialog result missing required parameters, system internal error;
-     *     <br>3.Callback processing failed, system internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Internal error in dialog, please retry.
+     *     <br>2. Dialog result missing required parameters, system internal error.
+     *     <br>3. Callback processing failed, system internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     showSingleAssetCreationDialogEx(srcFileUri: string, creationSetting: CreationSetting, isImageFullyDisplayed: boolean): Promise<string>;
 
@@ -7032,9 +7005,9 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
-     *     <br>1. The photoCreationConfigs is empty;
+     *     <br>1. The photoCreationConfigs is empty.
      *     <br>2. Incorrect photoCreationConfigs format.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 19 dynamic
@@ -7066,13 +7039,13 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamic
-     * @since 26.0.0 static
+     * @since 26.1.0 static
      */
     createAssetWithShortTermPermission(photoCreationConfig: PhotoCreationConfig): Promise<string>;
 
@@ -7098,15 +7071,15 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Internal error in dialog, please retry;
-     *     <br>2.Dialog result missing required parameters, system internal error;
-     *     <br>3.Dialog operation failed, please retry;
-     *     <br>4.Callback processing failed, system internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Internal error in dialog, please retry.
+     *     <br>2. Dialog result missing required parameters, system internal error.
+     *     <br>3. Dialog operation failed, please retry.
+     *     <br>4. Callback processing failed, system internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     createAssetWithShortTermPermissionEx(creationSetting: CreationSetting): Promise<string>;
 
@@ -7132,10 +7105,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 12 dynamic
@@ -7158,19 +7131,19 @@ declare namespace photoAccessHelper {
      *     <br>Only image and video URIs are supported, and the maximum number of URIs is 100.
      * @returns { Promise<Array<string>> } Promise used to return the URIs granted with the permission.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Internal error in dialog, please retry;
-     *     <br>2.Dialog result missing required parameters, system internal error;
-     *     <br>3.Dialog operation failed, please retry;
-     *     <br>4.Callback processing failed, system internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Internal error in dialog, please retry.
+     *     <br>2. Dialog result missing required parameters, system internal error.
+     *     <br>3. Dialog operation failed, please retry.
+     *     <br>4. Callback processing failed, system internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 14 dynamic
-     * @since 26.0.0 static
+     * @since 26.1.0 static
      */
     requestPhotoUrisReadPermission(srcFileUris: Array<string>): Promise<Array<string>>;
 
@@ -7187,9 +7160,9 @@ declare namespace photoAccessHelper {
      *     permission and the list of invalid URIs.
      * @throws { BusinessError } 23800301 - Internal system error.
      *     It is recommended to retry and check the logs. Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
-     *     <br>3. The IPC request timed out;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
      *     <br>4. This operation is not supported for assets in shared albums.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
@@ -7212,12 +7185,12 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<int> } callback - Callback used to return the index obtained.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamic
@@ -7237,12 +7210,12 @@ declare namespace photoAccessHelper {
      * @returns { Promise<int> } Promise used to return the index obtained.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900012 - Permission denied
-     * @throws { BusinessError } 13900020 - Invalid argument
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 13900012 - Permission denied.
+     * @throws { BusinessError } 13900020 - Invalid argument.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 10 dynamic
@@ -7256,17 +7229,17 @@ declare namespace photoAccessHelper {
      *
      * @param { AsyncCallback<void> } callback - Callback used to return the result.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters exceeds the maximum limit;
-     *     <br>2.The current object is invalid;
-     *     <br>3.The PhotoAccessHelper object is not a valid object.
+     *     <br>1. The number of parameters exceeds the maximum limit.
+     *     <br>2. The current object is invalid.
+     *     <br>3. The PhotoAccessHelper object is not a valid object.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.PhotoAccessHelper has been released, no need to release again;
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>1. PhotoAccessHelper has been released, no need to release again.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamic
      * @since 23 static
@@ -7279,17 +7252,17 @@ declare namespace photoAccessHelper {
      *
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters exceeds the maximum limit;
-     *     <br>2.The current object is invalid;
-     *     <br>3.The PhotoAccessHelper object is not a valid object.
+     *     <br>1. The number of parameters exceeds the maximum limit.
+     *     <br>2. The current object is invalid.
+     *     <br>3. The PhotoAccessHelper object is not a valid object.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.PhotoAccessHelper has been released, no need to release again;
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please retry and check logs.
+     *     <br>1. PhotoAccessHelper has been released, no need to release again.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 10 dynamic
      * @since 23 static
@@ -7307,8 +7280,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -7329,8 +7302,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -7351,8 +7324,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -7378,8 +7351,8 @@ declare namespace photoAccessHelper {
      *     Possible causes: The size of input parameter exceeds 100 or is 0.
      * @throws { BusinessError } 23800301 - Internal system error.
      *     It is recommended to retry and check the logs. Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -7404,8 +7377,8 @@ declare namespace photoAccessHelper {
      *     Possible causes: The size of input parameter exceeds 100 or is 0.
      * @throws { BusinessError } 23800301 - Internal system error.
      *     It is recommended to retry and check the logs. Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -7425,8 +7398,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -7447,8 +7420,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -7469,8 +7442,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -7491,8 +7464,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -7510,14 +7483,14 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.The mediaChangeRequest parameter is not a valid MediaChangeRequest object;
-     *     <br>2.Server returned an error during applyChanges, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
-     *     <br>3.The resource change operation for the current request type is not supported.
+     *     <br>1. The mediaChangeRequest parameter is not a valid MediaChangeRequest object.
+     *     <br>2. Server returned an error during applyChanges, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     *     <br>3. The resource change operation for the current request type is not supported.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 11 dynamic
@@ -7534,7 +7507,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 12 dynamic
@@ -7557,10 +7530,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
-     *     <br>1. Incorrect uri format;
-     *     <br>2. The value of photoPermissionType or hideSensitiveType is out of range;
+     *     <br>1. Incorrect uri format.
+     *     <br>2. The value of photoPermissionType or hideSensitiveType is out of range.
      *     <br>3. This operation is not supported for assets in shared albums.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 19 dynamic
@@ -7589,10 +7562,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
-     *     <br>1. Incorrect uri format;
-     *     <br>2. The value of photoPermissionType or hideSensitiveType is out of range;
+     *     <br>1. Incorrect uri format.
+     *     <br>2. The value of photoPermissionType or hideSensitiveType is out of range.
      *     <br>3. This operation is not supported for assets in shared albums.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 19 dynamic
@@ -7617,10 +7590,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
-     *     <br>1. Incorrect uri format;
-     *     <br>2. The value of photoPermissionType or hideSensitiveType is out of range;
+     *     <br>1. Incorrect uri format.
+     *     <br>2. The value of photoPermissionType or hideSensitiveType is out of range.
      *     <br>3. This operation is not supported for assets in shared albums.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 19 dynamic
@@ -7639,10 +7612,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -7667,9 +7640,9 @@ declare namespace photoAccessHelper {
      *     Possible causes: The predicates invalid.
      * @throws { BusinessError } 23800301 - Internal system error.
      *     It is recommended to retry and check the logs. Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
-     *     <br>3. The IPC request timed out;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
      *     <br>4. This operation is not supported for assets in shared albums.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -7686,10 +7659,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -7706,10 +7679,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -7723,13 +7696,13 @@ declare namespace photoAccessHelper {
      * @returns { Promise<Array<string>> } Promise used to return an array of the supported image or video file name
      *     extensions.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.invalid photoType;
-     *     <br>2.Failed to create string;
-     *     <br>3.Failed to set element.
+     *     <br>1. invalid photoType.
+     *     <br>2. Failed to create string.
+     *     <br>3. Failed to set element.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 18 dynamic
      * @since 23 static
@@ -7748,8 +7721,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -7767,10 +7740,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 18 dynamic
@@ -7799,10 +7772,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 18 dynamic
@@ -7823,7 +7796,7 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 20 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     getRecentPhotoInfo(options?: RecentPhotoOptions): Promise<RecentPhotoInfo>;
 
@@ -7843,8 +7816,8 @@ declare namespace photoAccessHelper {
      *     Possible causes: The input parameter is not within the valid range.
      * @throws { BusinessError } 23800301 - Internal system error.
      *     It is recommended to retry and check the logs. Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -7868,8 +7841,8 @@ declare namespace photoAccessHelper {
      *     <br>Possible causes: The input parameter is not within the valid range.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -7895,13 +7868,13 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.Scenario parameter verification failed;
-     *     <br>2.Invalid parameter.
+     *     <br>1. Scenario parameter verification failed.
+     *     <br>2. Invalid parameter.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Data service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is properly initialized and retry
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Data service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is properly initialized and retry.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 20 dynamic
      */
@@ -7941,24 +7914,24 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.One or two parameters are required;
-     *     <br>2.3.The first parameter is not an object or the second parameter is not a function;
-     *     <br>3.The object is not a valid instance to get asset object;
-     *     <br>4.The PhotoAsset is not a valid PhotoAsset object;
-     *     <br>5.Check whether it is a hidden or recycled album;
-     *     <br>6.Check whether it Iis not a MEDIA_TYPE_IMAGE or MEDIA_TYPE_VIDEO;
-     *     <br>7.Ordinary assets invalid;
-     *     <br>8.Registration has reached the limit;
-     *     <br>9.Failed to create a reference for the callback;
-     *     <br>10.The listener for this resource has been registered with the same callback;
-     *     <br>11.Failed to get photo asset from parameter;
-     *     <br>12.Failed to get file asset instance;
-     *     <br>13.Failed to get fileId from photo asset.
+     *     <br>1. One or two parameters are required.
+     *     <br>2. The first parameter is not an object or the second parameter is not a function.
+     *     <br>3. The object is not a valid instance to get asset object.
+     *     <br>4. The PhotoAsset is not a valid PhotoAsset object.
+     *     <br>5. Check whether it is a hidden or recycled album.
+     *     <br>6. Check whether it Iis not a MEDIA_TYPE_IMAGE or MEDIA_TYPE_VIDEO.
+     *     <br>7. Ordinary assets invalid.
+     *     <br>8. Registration has reached the limit.
+     *     <br>9. Failed to create a reference for the callback.
+     *     <br>10. The listener for this resource has been registered with the same callback.
+     *     <br>11. Failed to get photo asset from parameter.
+     *     <br>12. Failed to get file asset instance.
+     *     <br>13. Failed to get fileId from photo asset.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Data service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is properly initialized and retry
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Data service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is properly initialized and retry.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 23 dynamic&static
      */
@@ -7980,10 +7953,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Data service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is properly initialized and retry
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Data service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is properly initialized and retry.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 20 dynamic
      */
@@ -8025,15 +7998,15 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.The object is not a valid instance;
-     *     <br>2.The parameter type is invalid;
-     *     <br>3.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The object is not a valid instance.
+     *     <br>2. The parameter type is invalid.
+     *     <br>3. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Data service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is properly initialized and retry
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Data service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is properly initialized and retry.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 23 dynamic&static
      */
@@ -8368,13 +8341,13 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.Scenario parameter verification failed;
-     *     <br>2.Invalid parameter.
+     *     <br>1. Scenario parameter verification failed.
+     *     <br>2. Invalid parameter.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Data service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is properly initialized and retry
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Data service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is properly initialized and retry.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 20 dynamic
      */
@@ -8413,21 +8386,21 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.One or two parameters are required;
-     *     <br>2.Invalid parameter;
-     *     <br>3.Album object is not a valid object;
-     *     <br>4.The PhotoAsset is not a valid PhotoAsset object;
-     *     <br>5.Check whether it is a hidden or recycled album;
-     *     <br>6.Ordinary album invalid;
-     *     <br>7.Failed to get URI from photo album;
-     *     <br>8.Registration has reached the limit (>= 50);
-     *     <br>9.Failed to create a reference for the callback;
-     *     <br>10.The listener for this resource has been registered with the same callback.
+     *     <br>1. One or two parameters are required.
+     *     <br>2. Invalid parameter.
+     *     <br>3. Album object is not a valid object.
+     *     <br>4. The PhotoAsset is not a valid PhotoAsset object.
+     *     <br>5. Check whether it is a hidden or recycled album.
+     *     <br>6. Ordinary album invalid.
+     *     <br>7. Failed to get URI from photo album.
+     *     <br>8. Registration has reached the limit (>= 50).
+     *     <br>9. Failed to create a reference for the callback.
+     *     <br>10. The listener for this resource has been registered with the same callback.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Data service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is properly initialized and retry
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Data service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is properly initialized and retry.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 23 dynamic&static
      */
@@ -8450,10 +8423,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Data service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is properly initialized and retry
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Data service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is properly initialized and retry.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 20 dynamic
      */
@@ -8493,20 +8466,20 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.One or two parameters are required;
-     *     <br>2.Invalid parameter;
-     *     <br>3.The first parameter is not an object or the second parameter is not a function;
-     *     <br>4.Object is not a valid object;
-     *     <br>5.Album object is not a valid object;
-     *     <br>6.Ordinary album invalid;
-     *     <br>7.Failed to create callback reference;
-     *     <br>8.No observer has ever been registered;
-     *     <br>9.Observer list is empty.
+     *     <br>1. One or two parameters are required.
+     *     <br>2. Invalid parameter.
+     *     <br>3. The first parameter is not an object or the second parameter is not a function.
+     *     <br>4. Object is not a valid object.
+     *     <br>5. Album object is not a valid object.
+     *     <br>6. Ordinary album invalid.
+     *     <br>7. Failed to create callback reference.
+     *     <br>8. No observer has ever been registered.
+     *     <br>9. Observer list is empty.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Data service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is properly initialized and retry
-     *     <br>2.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. Data service initialization failed, possible causes:
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is properly initialized and retry.
+     *     <br>2. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 23 dynamic&static
      */
@@ -8832,7 +8805,7 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 20 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     getPhotoPickerComponentDefaultAlbumName(): Promise<string>;
 
@@ -8850,7 +8823,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. The IPC request timed out.
-     *     <br>2. system running error
+     *     <br>2. system running error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 21 dynamic
@@ -8981,16 +8954,16 @@ declare namespace photoAccessHelper {
      * @param { string } lpath - Virtual path of the album. The value can contain a maximum of 255 characters.
      * @returns { Promise<int> } Promise used to return the album ID.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is not 1;
-     *     <br>2.The value is not a string or the string fails to be read;
-     *     <br>3.The lpath is an empty string or its length exceeds the maximum limit (255);
-     *     <br>4.The lpath is not in the allowed list of MEDIA_DIRS (excluding /DCIM/Camera, /Pictures/Screenshots,
-     *     and /Pictures/Screenrecords);
-     *     <br>5.The IPC call returns a server error code.
+     *     <br>1. The number of parameters is not 1.
+     *     <br>2. The value is not a string or the string fails to be read.
+     *     <br>3. The lpath is an empty string or its length exceeds the maximum limit (255) .
+     *     <br>4. The lpath is not in the allowed list of MEDIA_DIRS (excluding /DCIM/Camera, /Pictures/Screenshots,
+     *     and /Pictures/Screenrecords).
+     *     <br>5. The IPC call returns a server error code.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.System internal error, failed to create boolean value, please retry;
-     *     <br>2.The IPC call returns a server error code;
-     *     <br>3.Failed to initialize error Field / Failed to initialize data Field.
+     *     <br>1. System internal error, failed to create boolean value, please retry.
+     *     <br>2. The IPC call returns a server error code.
+     *     <br>3. Failed to initialize error Field / Failed to initialize data Field.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @since 22 dynamic
@@ -9009,13 +8982,13 @@ declare namespace photoAccessHelper {
      * @returns { Promise<PhotoAsset[]> } Promise used to return the PhotoAsset object array (which may be empty).
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Invalid value type in ValuesBucket;
-     *     <br>2. Missing required column in ValuesBucket;
+     *     <br>1. Invalid value type in ValuesBucket.
+     *     <br>2. Missing required column in ValuesBucket.
      *     <br>3. Array size exceeds 500.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9039,8 +9012,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails, unsupported media data type.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9060,8 +9033,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - The bundleName is invalid, such as null, undefined and empty.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9081,8 +9054,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - The bundleName or capability is invalid.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9099,20 +9072,20 @@ declare namespace photoAccessHelper {
      * @param { AssetCompatibleCapability } capability - Asset compatibility capability.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
-     *     <br>1.The number of parameters is invalid, expected 1 or 2 parameters;
-     *     <br>2.The bundleName parameter must be a non-empty string;
-     *     <br>3.The config parameter must be an object;
-     *     <br>4.The supportedHighResolution attribute must be a boolean;
-     *     <br>5.The supportedMimeType attribute must be an array of strings;
-     *     <br>6.The supportedMimeType array contains unsupported MIME types, only image/jpeg and image/png are
-     *     supported;
-     *     <br>7.The supportedMimeTypes array size exceeds the limit (max 2 after deduplication);
-     *     <br>8.System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     <br>1. The number of parameters is invalid, expected 1 or 2 parameters.
+     *     <br>2. The bundleName parameter must be a non-empty string.
+     *     <br>3. The config parameter must be an object.
+     *     <br>4. The supportedHighResolution attribute must be a boolean.
+     *     <br>5. The supportedMimeType attribute must be an array of strings.
+     *     <br>6. The supportedMimeType array contains unsupported MIME types, only image/jpeg and image/png are
+     *     supported.
+     *     <br>7. The supportedMimeTypes array size exceeds the limit (max 2 after deduplication).
+     *     <br>8. System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 23800301 - MediaLibrary inner fail. Possible causes:
-     *     <br>1.Parameter is not an array type;
-     *     <br>2.Failed to get array length;
-     *     <br>3.Server returned an invalid argument error.
+     *     <br>1. Parameter is not an array type.
+     *     <br>2. Failed to get array length.
+     *     <br>3. Server returned an invalid argument error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @since 24 dynamic&static
@@ -9129,8 +9102,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - The bundleName is invalid, such as null, undefined and empty.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9150,8 +9123,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - The bundleName is invalid, such as null, undefined and empty.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9172,12 +9145,12 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
      *     Possible causes:
-     *     <br>1. The bundleName is invalid;
-     *     <br>2. The compatibleFlag is invalid;
+     *     <br>1. The bundleName is invalid.
+     *     <br>2. The compatibleFlag is invalid.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9199,14 +9172,14 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Moving to the target directory is not supported;
-     *     <br>2. Assets to be Moved does not exist;
+     *     <br>1. Moving to the target directory is not supported.
+     *     <br>2. Assets to be Moved does not exist.
      *     <br>3. Automatic renaming is not supported.
      *     <br>4. The task is interrupted.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9227,8 +9200,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Moving to the target Album is not supported;
-     *     <br>2. Assets to be Moved does not exist;
+     *     <br>1. Moving to the target Album is not supported.
+     *     <br>2. Assets to be Moved does not exist.
      *     <br>3. Automatic renaming is not supported.
      *     <br>4. The task is interrupted.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
@@ -9252,16 +9225,16 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Asset to be cloned has been deleted or hidden;
+     *     <br>1. Asset to be cloned has been deleted or hidden.
      *     <br>2. The Target Album does not exist.
      *     <br>3. Insufficient system space.
      *     <br>4. Automatic renaming is not supported.
-     *     <br>5. The clone task is interrupted;
+     *     <br>5. The clone task is interrupted.
      *     <br>6. This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9282,16 +9255,16 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Asset to be cloned has been deleted or hidden;
-     *     <br>2. Asset to be cloned is cloud pictures, which can not be cloned;
+     *     <br>1. Asset to be cloned has been deleted or hidden.
+     *     <br>2. Asset to be cloned is cloud pictures, which can not be cloned.
      *     <br>3. The Target Album does not exist.
      *     <br>4. Insufficient system space.
      *     <br>5. Automatic renaming is not supported.
      *     <br>6. The clone task is interrupted.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9312,16 +9285,16 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Asset to be cloned has been delete or hidden;
-     *     <br>2. Asset to be cloned is cloud pictures, which can not be cloned;
+     *     <br>1. Asset to be cloned has been delete or hidden.
+     *     <br>2. Asset to be cloned is cloud pictures, which can not be cloned.
      *     <br>3. The Target Album does not exist.
      *     <br>4. Insufficient system space.
      *     <br>5. Automatic renaming is not supported.
      *     <br>6. The clone task is interrupted.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9340,13 +9313,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Converted an image after filtering into an asset object;
-     *     <br>2. File to be converted is not exist;
+     *     <br>1. Converted an image after filtering into an asset object.
+     *     <br>2. File to be converted is not exist.
      *     <br>3. Only images in the public directory of filemanager can be converted.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9367,13 +9340,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Unsupported or invalid types of config;
-     *     <br>2. The types or uris array size of config exceed max value;
+     *     <br>1. Unsupported or invalid types of config.
+     *     <br>2. The types or uris array size of config exceed max value.
      *     <br>3. This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9391,13 +9364,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Unsupported or invalid AnalysisType of config;
-     *     <br>2. The types or uris array size of config exceed max value;
+     *     <br>1. Unsupported or invalid AnalysisType of config.
+     *     <br>2. The types or uris array size of config exceed max value.
      *     <br>3. This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9417,8 +9390,8 @@ declare namespace photoAccessHelper {
      *     <br>2. The input parameter is null or undefined.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
@@ -9437,8 +9410,8 @@ declare namespace photoAccessHelper {
      *     <br>The input parameter is null or undefined.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
@@ -9455,8 +9428,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
@@ -9481,8 +9454,8 @@ declare namespace photoAccessHelper {
      *     <br>2. The array length of creationSettings is bigger than 500.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9506,8 +9479,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Only the system album can be set without lpath. Otherwise, the setting is not supported;
-     *     <br>2. The orderKey and orderSubKey are not in the specified range;
+     *     <br>1. Only the system album can be set without lpath. Otherwise, the setting is not supported.
+     *     <br>2. The orderKey and orderSubKey are not in the specified range.
      *     <br>3. The order type must be either descending or ascending.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out.
@@ -9532,8 +9505,8 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Only the system album can be set without lpath. Otherwise, the setting is not supported;
-     *     <br>2. The orderKey and orderSubKey are not in the specified range;
+     *     <br>1. Only the system album can be set without lpath. Otherwise, the setting is not supported.
+     *     <br>2. The orderKey and orderSubKey are not in the specified range.
      *     <br>3. The order type must be either descending or ascending.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out.
@@ -9559,8 +9532,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9583,8 +9556,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9607,12 +9580,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800201 - Unsupported operation type, Possible causes:
-     *     <br>1. Restarted repeatedly;
-     *     <br>2. system is busy. Please try again later;
+     *     <br>1. Restarted repeatedly.
+     *     <br>2. system is busy. Please try again later.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9631,8 +9604,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9652,10 +9625,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Unsupported tool type;
+     *     <br>1. Unsupported tool type.
      *     <br>2. The length of **param** in **ToolInvokeConfig** exceeds 16KB.
      * @throws { BusinessError } 23800301 - Internal system error. Possible causes:
-     *     <br>1. IPC timeout;
+     *     <br>1. IPC timeout.
      *     <br>2. System exception.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9677,7 +9650,7 @@ declare namespace photoAccessHelper {
      *     <br>1. Invalid task id.
      *     <br>2. The length of **param** in **ToolCancelConfig** exceeds 16KB.
      * @throws { BusinessError } 23800301 - Internal system error. Possible causes:
-     *     <br>1. IPC timeout;
+     *     <br>1. IPC timeout.
      *     <br>2. System exception.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9751,16 +9724,16 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Asset to be cloned has been deleted or hidden;
-     *     <br>2. Asset to be cloned is cloud pictures, which can not be cloned;
+     *     <br>1. Asset to be cloned has been deleted or hidden.
+     *     <br>2. Asset to be cloned is cloud pictures, which can not be cloned.
      *     <br>3. The Target Album does not exist.
      *     <br>4. Insufficient system space.
      *     <br>5. Automatic renaming is not supported.
      *     <br>6. The clone task is interrupted.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9784,8 +9757,8 @@ declare namespace photoAccessHelper {
      *     <br>2. Filter conditions do not match expectations.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9808,6 +9781,29 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     verifyPhotoAssetUris(uris: string[]): Map<string, boolean>;
+
+    /**
+     * This interface is used to obtain the adaptation status of a specified application to dynamic photos whose video
+     * duration exceeds 4s.
+     *
+     * @permission ohos.permission.READ_IMAGEVIDEO
+     * @param { string } bundleName - Specifies the name of the application package.
+     * @returns { Promise<LivePhoto4dCapability> }Promise object that returns ${LivePhoto4dCapability}.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 23800151 - The bundleName is invalid, such as null, undefined and empty.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     Possible causes:
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getLivePhoto4dCapability(bundleName: string): Promise<LivePhoto4dCapability>;
   }
 
   /**
@@ -11142,6 +11138,96 @@ declare namespace photoAccessHelper {
   }
 
   /**
+   * Sorting mode of image and video grid assets.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  export enum SortType {
+    /**
+     * Sorted in ascending order by shooting time.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    DATE_TAKEN_ASC = 0,
+
+    /**
+     * Sorted by shooting time in descending order.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    DATE_TAKEN_DESC = 1,
+
+    /**
+     * Sorted by adding time in ascending order.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    DATE_ADDED_ASC = 2,
+
+    /**
+     * Sort by adding time in descending order.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    DATE_ADDED_DESC = 3,
+
+    /**
+     * Sort by file name in ascending order.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    DISPLAY_NAME_ASC = 4,
+
+    /**
+     * Sort by file name in descending order.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    DISPLAY_NAME_DESC = 5,
+
+    /**
+     * Sort by file size in ascending order.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    FILE_SIZE_ASC = 6,
+
+    /**
+     * Sort by file size in descending order.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    FILE_SIZE_DESC = 7
+  }
+
+  /**
    * Defines the basic options for selecting media files from Gallery.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -11204,7 +11290,8 @@ declare namespace photoAccessHelper {
     recommendationOptions?: RecommendationOptions;
 
     /**
-     * URI of the preselected image.
+     * URI data of the pre-selected image. Only the URI of the asset type AssetType.DEFAULT is supported. You cannot
+     * preselect other types of assets. Use [preselectedAssetUris]{@link preselectedAssetUris} to preselect assets.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -11344,7 +11431,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     assetFilter?: Array<OperationItem>;
 
@@ -11356,7 +11443,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     autoPlayScenes?: Array<AutoPlayScene>;
 
@@ -11367,7 +11454,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     gridPinchMode?: GridPinchMode;
 
@@ -11379,7 +11466,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     globalMovingPhotoState?: MovingPhotoBadgeStateType;
 
@@ -11391,7 +11478,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 24 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     showDateOnScrollbar?: boolean;
 
@@ -11402,7 +11489,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 24 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     assetCompatibleCapability?: AssetCompatibleCapability;
 
@@ -11413,11 +11500,11 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 26.0.0 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     preferredCompatibleMode?: PreferredCompatibleMode;
 
-   /**
+    /**
      * The font color of the text displayed on the picture selector page and the search page. For example, the text
      * color of the recommendation tag on the image selector page, and the bubble content, category, and time tag
      * recommended in the search. The value is an 8-digit hexadecimal color code(#AARRGGBB). The first 2 bits indicate
@@ -11431,6 +11518,59 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     textColor?: string;
+
+    /**
+     * Indicates whether assets in a shared album can be selected. If this parameter is set to true, the shared album
+     * and its assets are visible and optional in the selector. If this parameter is set to false or left blank, shared
+     * albums are not displayed. If the device or login account does not support album sharing, no value is displayed.
+     * Shared album assets are read-only for applications. After this function is enabled, inventory URI fields and
+     * callbacks(such as [PhotoSelectResult]{@link photoAccessHelper.PhotoSelectResult}.photoUris, onSelect, and
+     * onDeselect) do not carry shared album assets. Use new fields and callbacks based on [AssetUri]{@link
+     * photoAccessHelper.AssetUri}. Default value: false.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    isShareAlbumSupported?: boolean;
+
+    /**
+     * Asset URI of the photo to be preselected. All types of assets are supported. If the asset type is
+     * AssetType.SHARE, this field is used. When this field is specified, it takes precedence over
+     * [preselectedUris]{@link preselectedUris} for the same asset. If the array is not specified or is empty,
+     * [preselectedUris]{@link preselectedUris} takes effect. Default value: [].
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    preselectedAssetUris?: Array<AssetUri>;
+
+    /**
+     * Sorting mode of Gong Ge assets. After the configuration, the asset grid is displayed in the specified sorting
+     * mode. The priority is higher than that of the default sequence of the system gallery album. When this field is
+     * set to undefined, no sorting mode is specified. The grids are displayed in the sequence in which the system
+     * gallery albums are displayed. Some grids do not support specified sorting modes, such as smart album grids,
+     * search result grids, and recommended label grids. These grids are also displayed in the sequence of system
+     * gallery albums. The specific support scope depends on the system gallery capability. Applications do not need to
+     * be aware of the capability, and there is no query interface. Relationship with the scroll bar date: After the
+     * [showDateOnScrollbar]{@link showDateOnScrollbar} is enabled, the scroll bar date follows the corresponding time
+     * reference and forward/reverse order when sorting by shooting time or adding time. The scroll bar does not display
+     * date information when sorting by file name or file size. Relationship with the date grouping view: After
+     * [isDateGroupView]{@link @ohos.file.PhotoPickerComponent:PickerOptions#isDateGroupView} is enabled, the data is
+     * displayed in the date grouping view when the data is sorted by shooting time or adding time(including forward and
+     * reverse order). When the view is sorted by file name or file size, the view is not grouped by date, and the value
+     * of the date grouping switch remains unchanged. The default value is undefined, which is sorted according to the
+     * system gallery album.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    sortType?: SortType;
   }
 
   /**
@@ -11589,7 +11729,7 @@ declare namespace photoAccessHelper {
    * @stagemodelonly
    * @atomicservice
    * @since 22 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   export type OperationValueType = long | double | string | boolean;
 
@@ -11600,7 +11740,7 @@ declare namespace photoAccessHelper {
    * @stagemodelonly
    * @atomicservice
    * @since 22 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   export class OperationItem {
     /**
@@ -11610,7 +11750,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     operationType: OperationType;
 
@@ -11634,7 +11774,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     field?: PhotoKeys;
 
@@ -11649,7 +11789,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     value?: Array<OperationValueType>;
   }
@@ -11694,7 +11834,7 @@ declare namespace photoAccessHelper {
    * @stagemodelonly
    * @atomicservice
    * @since 23 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   export class GridPinchMode {
     /**
@@ -11705,7 +11845,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     gridPinchModeType?: GridPinchModeType;
 
@@ -11716,7 +11856,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     defaultGridLevel?: GridLevel;
   }
@@ -11810,7 +11950,7 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 21 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     contextRecoveryInfo?: ContextRecoveryInfo;
 
@@ -11836,7 +11976,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     maxPhotoSelectNumber?: int;
 
@@ -11849,7 +11989,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     maxVideoSelectNumber?: int;
 
@@ -11860,7 +12000,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 26.0.0 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     isSelectionNumberVisible?: boolean;
 
@@ -11871,7 +12011,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 26.0.0 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     isSelectionOrderAdjustable?: boolean;
 
@@ -11889,7 +12029,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     isReturnToPhotoBrowserEnabled?: boolean;
 
@@ -11900,7 +12040,8 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.0.1 dynamic
+     * @since 26.1.0 static
      */
     pickerColorMode?: PickerColorMode;
   }
@@ -11997,12 +12138,16 @@ declare namespace photoAccessHelper {
    */
   class PhotoSelectResult {
     /**
-     * URIs of the media files selected.
-     *
-     * This URI array can be used only by calling the
-     * [photoAccessHelper.getAssets]{@link @ohos.file.photoAccessHelper:photoAccessHelper.PhotoAccessHelper.getAssets(options: FetchOptions, callback: AsyncCallback<FetchResult<PhotoAsset>>)}
-     * API through temporary authorization. For details, see
-     * [Using a Media File URI](docroot://file-management/user-file-uri-intro.md#using-a-media-file-uri).
+     * Returns the URI array of selected media files in the gallery. This URI array can be used only by invoking the [photoAccessHelper.getAssets]{@link photoAccessHelper.PhotoAccessHelper.getAssets(options: FetchOptions, callback: AsyncCallback<FetchResult<PhotoAsset>>)}
+     * interface in temporary authorization mode. For details, see [Methods of Using Media File URIs](Methods of Using
+     * Media File URIs in docroot://file-management/user-file-uri-intro.md#). * * Note: * * If the resource is of the
+     * continuous photographing type, all resources of the continuous photographing group are returned. For details
+     * about how to determine whether the continuous photographing is a continuous photographing resource, see
+     * [Determining the continuous photographing resource by URI](
+     * docroot://media/medialibrary/medialibrary-faqs/medialibrary-asset-judgment-faq.md# Determines the continuous
+     * photographing resource by URI). This field contains only the URI of the AssetType.DEFAULT asset. If the user
+     * selects an asset of another type, such as AssetType.SHARE, the URI of the asset is not returned. Use the field
+     * [assetUris]{@link assetUris} to get the URI information for all selected assets.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
@@ -12011,6 +12156,18 @@ declare namespace photoAccessHelper {
      * @since 26.0.0 static
      */
     photoUris: Array<string>;
+
+    /**
+     * The URI information of all selected assets is returned, which differentiates different types of assets. When
+     * isMovingPhotoBadgeShown is set to true, this array corresponds to
+     * [movingPhotoBadgeStates]{@link movingPhotoBadgeStates}.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    assetUris: Array<AssetUri>;
 
     /**
      * Whether the selected media file is the original image. **true** if yes, **false** otherwise. The default value is
@@ -12025,26 +12182,27 @@ declare namespace photoAccessHelper {
     isOriginalPhoto: boolean;
 
     /**
-     * Information about the context of exiting the PhotoPicker. This information is returned when the selection process
-     * is complete and is used by the application within **PhotoSelectOptions** during the subsequent launch of the
-     * PhotoPicker to restore the state from the previous exit.
+     * When the user completes the selection, the returned photoSelectResult contains the contextRecoveryInfo for
+     * exiting the picker. The contextRecoveryInfo can be set to PhotoSelectOptions when the application starts the
+     * PhotoPicker next time for site recovery when the application exits the last time.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 21 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     contextRecoveryInfo: ContextRecoveryInfo;
 
     /**
-     * Array of moving photo badge states for the media files selected from Gallery.
-     * If **isMovingPhotoBadgeShown** is set to **true**, this array contains the moving photo badge states. Otherwise,
-     * it is empty.
+     * Returns the dynamic photo status array of the selected media file in the gallery. When isMovingPhotoBadgeShown is
+     * set to true, movingPhotoBadgeStates carries the dynamic photo status. Otherwise, movingPhotoBadgeStates is empty.
+     * Since API 26.1.0, this array corresponds to [assetUris]{@link assetUris}. If isShareAlbumSupported is not
+     * enabled, this parameter also corresponds to [photoUris]{@link photoUris}.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     movingPhotoBadgeStates: Array<MovingPhotoBadgeStateType>;
   }
@@ -12057,7 +12215,7 @@ declare namespace photoAccessHelper {
    * @crossplatform [since 12]
    * @atomicservice [since 11]
    * @since 10 dynamic
-   * @since 26.0.0 static
+   * @since 26.1.0 static
    */
   class PhotoViewPicker {
     /**
@@ -12077,19 +12235,19 @@ declare namespace photoAccessHelper {
      *     0 images and videos are selected by default.
      * @returns { Promise<PhotoSelectResult> } Promise used to return information about the images or videos selected.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900042 - Unknown error.
      * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
      *     <br>1. An illegal enumeration value was passed to PhotoSelectOptions.globalMovingPhotoState.
-     *     Only MOVING_PHOTO_ENABLED and MOVING_PHOTO_DISABLED are supported for configuration;
+     *     Only MOVING_PHOTO_ENABLED and MOVING_PHOTO_DISABLED are supported for configuration.
      *     <br>2. An illegal enumeration value was passed to PhotoSelectOptions.assetCompatibleAbility. [since 12]
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 11]
      * @since 10 dynamic
-     * @since 26.0.0 static
+     * @since 26.1.0 static
      */
     select(option?: PhotoSelectOptions): Promise<PhotoSelectResult>;
 
@@ -12110,18 +12268,18 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<PhotoSelectResult> } callback - Callback used to return information about the images or
      *     videos selected.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900042 - Unknown error.
      * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
-     *     <br>1. An illegal enumeration value was passed to PhotoSelectOptions.globalMovingPhotoState.
-     *     Only MOVING_PHOTO_ENABLED and MOVING_PHOTO_DISABLED are supported for configuration; [since 12]
+     *     <br>An illegal enumeration value was passed to PhotoSelectOptions.globalMovingPhotoState.
+     *     Only MOVING_PHOTO_ENABLED and MOVING_PHOTO_DISABLED are supported for configuration. [since 12]
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 11]
      * @since 10 dynamic
-     * @since 26.0.0 static
+     * @since 26.1.0 static
      */
     select(option: PhotoSelectOptions, callback: AsyncCallback<PhotoSelectResult>): void;
 
@@ -12140,15 +12298,15 @@ declare namespace photoAccessHelper {
      * @param { AsyncCallback<PhotoSelectResult> } callback - Callback used to return information about the images or
      *     videos selected.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 13900042 - Unknown error
+     * @throws { BusinessError } 13900042 - Unknown error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
      * @atomicservice [since 11]
      * @since 10 dynamic
-     * @since 26.0.0 static
+     * @since 26.1.0 static
      */
     select(callback: AsyncCallback<PhotoSelectResult>): void;
   }
@@ -12202,10 +12360,10 @@ declare namespace photoAccessHelper {
      * @param { string } formatVersion - Version of the data format.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -12636,7 +12794,7 @@ declare namespace photoAccessHelper {
    * @stagemodelonly
    * @atomicservice
    * @since 22 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   export enum OperationType {
     /**
@@ -12647,7 +12805,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     EQUAL_TO = 1,
 
@@ -12659,7 +12817,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     NOT_EQUAL_TO = 2,
 
@@ -12671,7 +12829,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     GREATER_THAN = 3,
 
@@ -12683,7 +12841,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     LESS_THAN = 4,
 
@@ -12695,7 +12853,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     GREATER_THAN_OR_EQUAL_TO = 5,
 
@@ -12707,7 +12865,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     LESS_THAN_OR_EQUAL_TO = 6,
 
@@ -12718,7 +12876,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     AND = 7,
 
@@ -12729,7 +12887,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     OR = 8,
 
@@ -12740,7 +12898,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     IN = 9,
 
@@ -12751,7 +12909,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     NOT_IN = 10,
 
@@ -12763,7 +12921,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     BEGIN_WRAP = 11,
 
@@ -12775,7 +12933,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     END_WRAP = 12,
 
@@ -12790,7 +12948,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     BETWEEN = 13,
 
@@ -12805,7 +12963,7 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @atomicservice
      * @since 22 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     NOT_BETWEEN = 14
   }
@@ -12859,16 +13017,16 @@ declare namespace photoAccessHelper {
      *
      * @param { PhotoAsset } asset - Assets to change.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The constructor was not called with the new keyword;
-     *     <br>2. Parameter parsing failed, please check the number and types of parameters;
-     *     <br>3. The asset parameter is not a valid PhotoAsset object;
-     *     <br>4. System memory insufficient, please retry;
+     *     <br>1. The constructor was not called with the new keyword.
+     *     <br>2. Parameter parsing failed, please check the number and types of parameters.
+     *     <br>3. The asset parameter is not a valid PhotoAsset object.
+     *     <br>4. System memory insufficient, please retry.
      *     <br>5. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 12]
      * @since 11 dynamic
@@ -12888,17 +13046,17 @@ declare namespace photoAccessHelper {
      *     .
      * @returns { MediaAssetChangeRequest } **MediaAssetChangeRequest** created.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900002 - The file corresponding to the URI is not in the app sandbox.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained
-     *     from the application context;
-     *     <br>2. IPC communication error, please retry;
-     *     <br>3. System memory insufficient, please retry;
+     *     from the application context.
+     *     <br>2. IPC communication error, please retry.
+     *     <br>3. System memory insufficient, please retry.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 12]
      * @since 11 dynamic
@@ -12914,14 +13072,14 @@ declare namespace photoAccessHelper {
      * @returns { MediaAssetChangeRequest | null } - Returns a MediaAssetChangeRequest instance,
      *     if the operation fails, returns null
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800101 - The file corresponding to the URI is not in the app sandbox.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -12941,17 +13099,17 @@ declare namespace photoAccessHelper {
      *     .
      * @returns { MediaAssetChangeRequest } **MediaAssetChangeRequest** created.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900002 - The file corresponding to the URI is not in the app sandbox.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained
-     *     from the application context;
-     *     <br>2. IPC communication error, please retry;
-     *     <br>3. System memory insufficient, please retry;
+     *     from the application context.
+     *     <br>2. IPC communication error, please retry.
+     *     <br>3. System memory insufficient, please retry.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)PC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) PC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
      */
@@ -12966,14 +13124,14 @@ declare namespace photoAccessHelper {
      * @returns { MediaAssetChangeRequest | null } - Returns a MediaAssetChangeRequest instance.
      *     if the operation fails, returns null.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800101 - The file corresponding to the URI is not in the app sandbox.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 23 static
@@ -12999,11 +13157,11 @@ declare namespace photoAccessHelper {
      * @returns { MediaAssetChangeRequest } **MediaAssetChangeRequest** created.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000001 - Invalid display name
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000001 - Invalid display name.
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -13020,14 +13178,14 @@ declare namespace photoAccessHelper {
      *     if the operation fails, returns null
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800102 - The format or length of the display name does not meet the specifications.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -13041,25 +13199,23 @@ declare namespace photoAccessHelper {
      * @param { Context } context - Context of the ability instance.
      * @param { PhotoType } photoType - Type of the file to create, which can be **IMAGE** or **VIDEO**.
      * @param { string } extension - File name extension, for example, **'jpg'**.
-     * @param { CreateOptions } [options] - Options for creating the image or video asset, for example,
-     *     **{title: 'testPhoto'}**.
-     *     <br>Invalid English characters.
-     *     <br>API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed,
-     *     but a period (.) cannot be used as the first character.
-     *     <br>Before API26.1.0, invalid characters include: . \ / : * ? " ' ` < > | { } [ ]
+     * @param { CreateOptions } [options] - Creation options, for example: {title:'testPhoto'}.
+     * <br>The file name cannot contain invalid English characters.
+     * <br>API version 26.1.0 and later versions. Invalid characters include:\ /: *?. "'`< > | {} []; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * <br>In versions earlier than API 26.1.0, invalid characters include..\ /: *? "'`< > | {} []
      * @returns { MediaAssetChangeRequest } **MediaAssetChangeRequest** created.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained
-     *     from the application context;
+     *     from the application context.
      *     <br>2. User file service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is valid and retry;
-     *     <br>3. System memory insufficient, please retry;
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is valid and retry.
+     *     <br>3. System memory insufficient, please retry.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 11 dynamic
@@ -13077,13 +13233,13 @@ declare namespace photoAccessHelper {
      * @returns { MediaAssetChangeRequest | null } - Returns a MediaAssetChangeRequest instance,
      *     if the operation fails, returns null
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -13102,17 +13258,17 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained
-     *     from the application context;
+     *     from the application context.
      *     <br>2. User file service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is valid and retry;
-     *     <br>3. The assets array contains elements that are not valid PhotoAsset objects;
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is valid and retry.
+     *     <br>3. The assets array contains elements that are not valid PhotoAsset objects.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      *     <br>5. System memory insufficient, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
@@ -13131,19 +13287,19 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000002 - The URI format is incorrect or the URI does not exist.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained
-     *     from the application context;
+     *     from the application context.
      *     <br>2. User file service initialization failed, possible causes:
-     *     (1)Database exception; (2)IPC timeout. Please check if the context is valid and retry;
+     *     (1) Database exception. (2) IPC timeout. Please check if the context is valid and retry.
      *     <br>3. The uriList array contains elements that are not valid string URIs, each element must be a valid
-     *     file URI string;
+     *     file URI string.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs;
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      *     <br>5. System memory insufficient, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
@@ -13160,13 +13316,13 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 23800151 -  The scenario parameter verification fails. Possible causes:
-     *     <br>1. context is null or invalid;
-     *     <br>2. The uri format is incorrect or does not exist;
+     *     <br>1. context is null or invalid.
+     *     <br>2. The uri format is incorrect or does not exist.
      *     <br>3. This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 23 static
@@ -13184,12 +13340,12 @@ declare namespace photoAccessHelper {
      *
      * @returns { PhotoAsset } Asset obtained.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The asset parameter is not a valid PhotoAsset object;
-     *     <br>2. System memory insufficient, please retry;
+     *     <br>1. The asset parameter is not a valid PhotoAsset object.
+     *     <br>2. System memory insufficient, please retry.
      *     <br>3. PC timeout, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 12]
@@ -13203,8 +13359,8 @@ declare namespace photoAccessHelper {
      * @returns { PhotoAsset | null } - Returns the asset. if the operation fails, returns null.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -13232,8 +13388,8 @@ declare namespace photoAccessHelper {
      * @param { boolean } hiddenState - Whether to hide the file. **true** to hide, **false** otherwise.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -13249,10 +13405,10 @@ declare namespace photoAccessHelper {
      * @param { string } userComment - Comment information to set, which cannot exceed 420 characters.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -13267,10 +13423,10 @@ declare namespace photoAccessHelper {
      * @param { double } latitude - Latitude.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -13283,12 +13439,12 @@ declare namespace photoAccessHelper {
      *
      * @param { string } title - Title to set.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The asset parameter is not a valid PhotoAsset object;
-     *     <br>2. System memory insufficient, please retry;
+     *     <br>1. The asset parameter is not a valid PhotoAsset object.
+     *     <br>2. System memory insufficient, please retry.
      *     <br>3. IPC timeout, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 12]
@@ -13303,10 +13459,10 @@ declare namespace photoAccessHelper {
      * @param { MediaAssetEditData } editData - Edited data to save.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -13329,7 +13485,6 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     setCameraEditData(editData: MediaAssetEditData): void;
-
 
     /**
      * Saves MovingPhoto version which is used to determine what special efficacy is supported.
@@ -13359,16 +13514,16 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The asset parameter is not a valid PhotoAsset object;
+     *     <br>1. The asset parameter is not a valid PhotoAsset object.
      *     <br>2. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 14000016 - Operation type not support. Possible causes:
      *     <br>1. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      *     <br>2. A previous asset creation or modification request has not been applied yet.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
@@ -13390,14 +13545,14 @@ declare namespace photoAccessHelper {
      *     application sandbox directory. Example:
      *     **'file://com.example.temptest/data/storage/el2/base/haps/entry/files/test.jpg'**.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900002 - The file corresponding to the URI is not in the app sandbox.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The asset parameter is not a valid PhotoAsset object;
+     *     <br>1. The asset parameter is not a valid PhotoAsset object.
      *     <br>2. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 14000016 - Operation type not support. Possible causes:
      *     <br>A previous asset creation or modification request has not been applied yet.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -13418,13 +13573,13 @@ declare namespace photoAccessHelper {
      * @param { ResourceType } type - Type of the resource to add.
      * @param { ArrayBuffer } data - Data of the resource to add.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The asset parameter is not a valid PhotoAsset object;
+     *     <br>1. The asset parameter is not a valid PhotoAsset object.
      *     <br>2. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 14000016 - Operation type not support. Possible causes:
      *     <br>A previous asset creation or modification request has not been applied yet.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -13445,11 +13600,11 @@ declare namespace photoAccessHelper {
      * @param { PhotoProxy } proxy - PhotoProxy data of the resource to add.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000011 - System inner fail.
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -13466,10 +13621,10 @@ declare namespace photoAccessHelper {
      *     is defined by the system camera.)
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 12 dynamic
@@ -13485,9 +13640,9 @@ declare namespace photoAccessHelper {
      * resources are saved in the default JPG format.
      *
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The asset parameter is not a valid PhotoAsset object;
+     *     <br>1. The asset parameter is not a valid PhotoAsset object.
      *     <br>2. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 14000016 - Operation type not support. Possible causes:
      *     <br>A previous asset creation or modification request has not been applied yet.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -13507,14 +13662,14 @@ declare namespace photoAccessHelper {
      *
      * @param { ImageFileType } imageFileType - File type of the photo to save.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The asset parameter is not a valid PhotoAsset object;
+     *     <br>1. The asset parameter is not a valid PhotoAsset object.
      *     <br>2. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 14000016 - Operation type not support. Possible causes:
      *     <br>1. The operation type is not supported, the asset is a moving photo which does not support
-     *     this operation;
+     *     this operation.
      *     <br>2. A previous asset creation or modification request has not been applied yet, please call
-     *     applyChanges first;
+     *     applyChanges first.
      *     <br>3. The asset is not a moving photo, this operation is only supported for moving photos.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 13 dynamic
@@ -13526,13 +13681,13 @@ declare namespace photoAccessHelper {
      * Discards the photo taken by the camera.
      *
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The asset parameter is not a valid PhotoAsset object;
+     *     <br>1. The asset parameter is not a valid PhotoAsset object.
      *     <br>2. System internal error, IPC communication error, please retry.
      * @throws { BusinessError } 14000016 - Operation type not support. Possible causes:
      *     <br>1. The operation type is not supported, the asset is a moving photo which does not support
-     *     this operation;
+     *     this operation.
      *     <br>2. A previous asset creation or modification request has not been applied yet, please call
-     *     applyChanges first;
+     *     applyChanges first.
      *     <br>3. The asset is not a moving photo, this operation is only supported for moving photos.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamic
@@ -13546,11 +13701,11 @@ declare namespace photoAccessHelper {
      * @param { MovingPhotoEffectMode } mode - Effect to set.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000011 - System inner fail.
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 12 dynamic
@@ -13564,12 +13719,12 @@ declare namespace photoAccessHelper {
      * @param { int } orientation - Rotation angle of the image to set. The value can only be **0**, **90**, **180**, or
      *     **270**.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 15 dynamic
      * @since 23 static
@@ -13628,11 +13783,11 @@ declare namespace photoAccessHelper {
      * @param { string } photoId - The photo id of video
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000011 - Internal system error.
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -13647,10 +13802,10 @@ declare namespace photoAccessHelper {
      *     <br>**NOTE**<br>**WatermarkType.DEFAULT** cannot be passed.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 14 dynamic
@@ -13701,13 +13856,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -13732,11 +13887,11 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 13900020 - Invalid argument
+     * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -13766,89 +13921,19 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The context is empty;
+     *     <br>1. The context is empty.
      *     <br>2. Asset uri array size is empty or bigger than 500 .
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1.Database corrupted;
-     *     <br>2.The file system is abnormal;
-     *     <br>3.The IPC request timed out;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 22 dynamic
      * @since 26.0.0 static
      */
     static deleteLocalAssetsWithUri(context: Context, assetUris: string[]): Promise<void>;
-
-    /**
-     * Deletes local media assets (images or videos) to the trash in batches and returns the operation result of each
-     * asset. This API uses a promise to return the result.
-     *
-     * > **NOTE**
-     * >
-     * > - If the asset exists only on the local device, it is directly deleted to the trash. If the operation is
-     * > successful, **resultUri** is the new URI of the asset in the trash.
-     * >
-     * > - If the asset exists only in the cloud, no processing is performed. In the operation result, **isSuccess**
-     * > is **false**, and **resultUri** is an empty string.
-     * >
-     * > - For assets stored on both the local device and the cloud, after this API is called, only the cloud asset is
-     * > retained, the local asset enters the trash, and if the operation is successful, **resultUri** is the new URI
-     * > of the local asset in the trash.
-     *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO
-     * @param { Context } context - Context of the ability instance.
-     * @param { string[] } assetUris - Array of URIs of the images or videos to be deleted. The array can contain a
-     *     maximum of 500 elements.
-     * @returns { Promise<Array<AssetUriResult>> } Promise used to return the operation result array of each asset.
-     *     The result array is in one-to-one correspondence with the input **assetUri** array.
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
-     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The context is empty;
-     *     <br>2. Asset uri array size is empty or bigger than 500.
-     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
-     *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
-     *     <br>3. The IPC request timed out.
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    static deleteLocalAssetsAndGetUris(context: Context, assetUris: string[]): Promise<Array<AssetUriResult>>;
-
-    /**
-     * Recovers the assets corresponding to the specified URI string array from the trash in batches and returns the
-     * operation result of each asset. After the operation is successful, the asset is recovered from the trash to the
-     * normal state, and **resultUri** is the new URI of the recovered asset. If the operation fails, **isSuccess** is
-     * **false**, and **resultUri** is an empty string. This API uses a promise to return the result.
-     *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO
-     * @param { Context } context - Context of the ability instance.
-     * @param { string[] } assetUris - Array of URIs of the assets to be recovered from the trash. The array can
-     *     contain a maximum of 500 elements.
-     * @returns { Promise<Array<AssetUriResult>> } Promise used to return the operation result array of each asset.
-     *     The result array is in one-to-one correspondence with the input **assetUri** array.
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
-     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The context is empty;
-     *     <br>2. Asset uri array size is empty or bigger than 500.
-     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
-     *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
-     *     <br>3. The IPC request timed out.
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    static recoverAssetsAndGetUris(context: Context, assetUris: string[]): Promise<Array<AssetUriResult>>;
 
     /**
      * Deletes cloud media assets to the trash in batches. This API uses a promise to return the result.
@@ -13871,13 +13956,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The context is empty;
+     *     <br>1. The context is empty.
      *     <br>2. Asset uri array size is empty or bigger than 500 .
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
-     *     <br>3. The IPC request timed out;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 22 dynamic
@@ -13906,13 +13991,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The context is empty;
+     *     <br>1. The context is empty.
      *     <br>2. Asset uri array size is empty or bigger than 500 .
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
-     *     <br>3. The IPC request timed out;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @stagemodelonly
@@ -13963,7 +14048,7 @@ declare namespace photoAccessHelper {
      * @param { boolean } hiddenState - Hidden status of the asset.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>The asset is not exist;
+     *     <br>The asset is not exist.
      * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
@@ -13979,14 +14064,13 @@ declare namespace photoAccessHelper {
     /**
      * set title by filemanger.
      *
-     * @param { string } name - asset name to set.
-     *     <br> Should not contain extensions.
-     *     The file name contains 1 to 255 characters.
-     *     Invalid English characters, including:  \ / : * ? " ' ` < > | { } [ ] can contain a period(.), but cannot start with a period(.).
-     *     The name of the document management directory must be unique.
+     * @param { string } name - Indicates the name of an asset to be modified. <br>Value range: 1-255<br>Do not
+     * contain the extension name. The file name contains 1 to 255 characters. Invalid English characters,
+     * including:\ /: *? "'`< > | {} [] can contain a period(.), but cannot start with a period(.). The name of the
+     * document management directory must be unique.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>The asset is not exist;
+     *     <br>The asset is not exist.
      * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
@@ -13998,6 +14082,106 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     setTitleByFile(name: string): void;
+
+    /**
+     * Delete local media assets(photos or videos) to the recycle bin in batches and return the operation result of each
+     * asset. Use Promise asynchronous callbacks.
+     *
+     * > **Note: * *
+     * >
+     * > - An asset that exists only on the local device is directly deleted to the recycle bin. After the operation
+     * > is successful, resultUri is the new URI of the asset in the recycle bin.
+     * >
+     * > - Do not process assets that exist only in the cloud. In the operation result, isSuccess is false and
+     * > resultUri is an empty string.
+     * >
+     * > - For assets stored on both the local device and the cloud, only cloud assets are retained after the
+     * > interface is called. Local assets are stored in the recycle bin. After the operation is successful, resultUri
+     * > is the new URI of the local asset in the recycle bin.
+     *
+     * @permission ohos.permission.WRITE_IMAGEVIDEO
+     * @param { Context } context - Context of the transferred capability instance.
+     * @param { string[] } assetUris - URI array of images or videos to be deleted. The number of elements in the
+     *     array cannot exceed 500.
+     * @returns { Promise<Array<AssetUriResult>> }Promise object, which returns the operation result array of each
+     *     asset. The result array corresponds to the input parameter assetUris array.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
+     *     <br>1. The context is empty.
+     *     <br>2. Asset uri array size is empty or bigger than 500.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     Possible causes:
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    static deleteLocalAssetsAndGetUris(context: Context, assetUris: string[]): Promise<Array<AssetUriResult>>;
+
+    /**
+     * Recover assets corresponding to the specified URI string array from the recycle bin in batches and return the
+     * operation result of each asset. After the operation is successful, the asset is restored from the recycle bin to
+     * the normal state,
+     * resultUri is the new URI of the restored asset. If the operation fails, isSuccess is false and resultUri is an
+     * empty string. Use Promise asynchronous callbacks.
+     *
+     * @permission ohos.permission.WRITE_IMAGEVIDEO
+     * @param { Context } context - Context of the transferred capability instance.
+     * @param { string[] } assetUris - Uri array of assets to be restored from the recycle bin. The number of
+     *     elements in the array cannot exceed 500.
+     * @returns { Promise<Array<AssetUriResult>> }Promise object, which returns the operation result array of each
+     *     asset. The result array corresponds to the input parameter assetUris array.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
+     *     <br>1. The context is empty.
+     *     <br>2. Asset uri array size is empty or bigger than 500.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     Possible causes:
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    static recoverAssetsAndGetUris(context: Context, assetUris: string[]): Promise<Array<AssetUriResult>>;
+
+    /**
+     * Performs operations on asset attributes based on the entered operation. Description of the parameter in
+     * operation: attr is an attribute. type indicates the operation to be performed. values is the transferred
+     * parameter. Set asset attributes based on attr, type, and values.
+     *
+     * @permission ohos.permission.WRITE_IMAGEVIDEO
+     * @param { AssetOperation } operation - Actions and parameters performed for asset attributes.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
+     *     <br>1. The attr of operation is not supported;
+     *     <br>2. The type of operation is not supported;
+     *     <br>3. The values of operation is incorrect;
+     *     <br>4. The length exceeds the limit.
+     * @throws { BusinessError } 23800201 -  Unsupported operation. Possible causes:
+     *     <br>The attr of operation does not match the type of operation.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     <br>Possible causes:
+     *     <br>1. Database corrupted;
+     *     <br>2. The file system is abnormal;
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    operateAttribute(operation: AssetOperation): void;
   }
 
   /**
@@ -14017,7 +14201,8 @@ declare namespace photoAccessHelper {
      * of **MediaChangeRequest**.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @stagemodelonly
      * @since 23 dynamic&static
      */
@@ -14027,7 +14212,7 @@ declare namespace photoAccessHelper {
      * Constructor.
      *
      * @param { Array<PhotoAsset> } assets - Assets to change.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi [since 11 - 24]
      * @publicapi [since 26.0.0]
@@ -14040,7 +14225,7 @@ declare namespace photoAccessHelper {
      * Favorites or unfavorites this file asset.
      *
      * @param { boolean } favoriteState - Whether to favorite the file asset. **true** to favorite, **false** otherwise.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi [since 11 - 24]
      * @publicapi [since 26.0.0]
@@ -14055,10 +14240,10 @@ declare namespace photoAccessHelper {
      * @param { boolean } hiddenState - Whether to hide the file. **true** to hide, **false** otherwise.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14072,10 +14257,10 @@ declare namespace photoAccessHelper {
      * @param { string } userComment - Comment information to set, which cannot exceed 420 characters.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14090,10 +14275,10 @@ declare namespace photoAccessHelper {
      *     **false** otherwise.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 18 dynamic
@@ -14124,16 +14309,16 @@ declare namespace photoAccessHelper {
      *
      * @param { Album } album - Album to change.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The constructor was not called with the new keyword;
+     *     <br>1. The constructor was not called with the new keyword.
      *     <br>2. The album to be modified is invalid, the passed Album is not a valid instance obtained from
-     *     photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>3. System memory insufficient, please retry;
+     *     photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>3. System memory insufficient, please retry.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
      * @since 23 static
@@ -14158,10 +14343,10 @@ declare namespace photoAccessHelper {
      * @returns { MediaAlbumChangeRequest } MediaAlbumChangeRequest instance created.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14177,13 +14362,13 @@ declare namespace photoAccessHelper {
      *     if the operation fails, returns null.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -14202,10 +14387,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14227,9 +14412,9 @@ declare namespace photoAccessHelper {
      *     <br>This operation is not supported for this album type.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
-     *     <br>3. The IPC request timed out;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 19 dynamic
@@ -14252,14 +14437,14 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 -  The scenario parameter verification fails. Possible causes:
-     *     <br>1. The context is empty;
-     *     <br>2. Album array size is bigger than 500;
+     *     <br>1. The context is empty.
+     *     <br>2. Album array size is bigger than 500.
      *     <br>3. This operation is not supported for this album type.
      * @throws { BusinessError } 23800301  - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1.Database corrupted;
-     *     <br>2.The file system is abnormal;
-     *     <br>3.The IPC request timed out;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 22 dynamic
@@ -14278,16 +14463,16 @@ declare namespace photoAccessHelper {
      *
      * @returns { Album } Album obtained.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The album to be modified is invalid, the Album passed to the MediaAlbumChangeRequest constructor
-     *     is not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>2. System memory insufficient, please retry;
-     *     <br>3. IPC timeout, please retry;
+     *     is not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>2. System memory insufficient, please retry.
+     *     <br>3. IPC timeout, please retry.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
      */
@@ -14299,8 +14484,8 @@ declare namespace photoAccessHelper {
      * @returns { Album | null } - Returns the album, if the operation fails, returns null
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 23 static
@@ -14313,10 +14498,10 @@ declare namespace photoAccessHelper {
      * @param { string } coverUri - URI of the file to be set as the album cover.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14339,18 +14524,18 @@ declare namespace photoAccessHelper {
      *
      * @param { string } name - Album name to set.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The name parameter is invalid, please check if the name meets the naming rules (non-empty, within
-     *     length limit, no illegal characters);
+     *     length limit, no illegal characters).
      *     <br>2. The album to be modified is invalid, the Album passed to the MediaAlbumChangeRequest constructor is
-     *     not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum();
+     *     not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum().
      *     <br>3. The album type does not support setAlbumName, only user source albums, highlights, smart portrait
-     *     albums and group photos support this operation;
+     *     albums and group photos support this operation.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
      * @since 23 static
@@ -14362,18 +14547,18 @@ declare namespace photoAccessHelper {
      *
      * @param { Array<PhotoAsset> } assets - Array of assets to add.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The assets array contains assets that were already added in a previous addAssets operation, please
-     *     remove duplicates;
+     *     remove duplicates.
      *     <br>2. The album to be modified is invalid, the Album passed to the MediaAlbumChangeRequest constructor is
-     *     not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum();
+     *     not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum().
      *     <br>3. The album type does not support addAssets, only user albums and highlight albums support
-     *     this operation;
+     *     this operation.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 14000016 - Operation type not support. Possible causes:
      *     <br>Duplicate asset in addAssets, the asset was already added in a previous addAssets operation.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -14387,16 +14572,16 @@ declare namespace photoAccessHelper {
      *
      * @param { Array<PhotoAsset> } assets - Array of assets to remove.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The album to be modified is invalid, the Album passed to the MediaAlbumChangeRequest constructor
-     *     is not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum();
-     *     <br>2. The album type does not support removeAssets, only user albums support this operation;
-     *     <br>3. The assets array contains elements that are not valid PhotoAsset objects;
+     *     is not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum().
+     *     <br>2. The album type does not support removeAssets, only user albums support this operation.
+     *     <br>3. The assets array contains elements that are not valid PhotoAsset objects.
      *     <br>4. System internal error, possible causes:
-     *     (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @throws { BusinessError } 14000016 - Operation type not support. Possible causes:
      *     <br>Duplicate asset in removeAssets, the asset was already removed in a previous removeAssets operation.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -14412,11 +14597,11 @@ declare namespace photoAccessHelper {
      * @param { Album } targetAlbum - Album to which the assets are to be moved.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000011 - System inner fail.
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14434,10 +14619,10 @@ declare namespace photoAccessHelper {
      *     <br>This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 19 dynamic
@@ -14451,11 +14636,11 @@ declare namespace photoAccessHelper {
      * @param { Array<PhotoAsset> } assets - Assets to recover.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000011 - System inner fail.
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14468,13 +14653,13 @@ declare namespace photoAccessHelper {
      *
      * @param { Array<string> } assetUris - Array of URIs of the assets to recover.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 13900020 - Invalid argument
+     * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 19 dynamic
@@ -14493,11 +14678,11 @@ declare namespace photoAccessHelper {
      * @param { Array<PhotoAsset> } assets - Assets to be permanently deleted.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000011 - System inner fail.
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14515,13 +14700,13 @@ declare namespace photoAccessHelper {
      *
      * @param { Array<string> } assetUris - Array of URIs of the assets to be permanently deleted.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 13900020 - Invalid argument
+     * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 19 dynamic
@@ -14534,10 +14719,10 @@ declare namespace photoAccessHelper {
      *
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14546,20 +14731,20 @@ declare namespace photoAccessHelper {
     setIsMe(): void;
 
     /**
-     * Sets the display level of the portrait album.
-     * Starting from API version 26.1.0, this API also supports setting the display level of pet albums.
+     * Sets the display level of the portrait album. Starting with API version 26.1.0, you can also set the display
+     * level of pet albums.
      *
-     * @param { int } displayLevel - Display level to set for a portrait album or pet album. The options are as follows:
-     *     <br>**0**: unfavorite this album.
-     *     <br>**1**: set this album to appear on the first screen.
-     *     <br>**2**: set this album to appear on the More screen.
-     *     <br>**3**: set this album to appear on the Favorites screen.
+     * @param { int } displayLevel - Set the display level of portrait albums or pet albums,
+     * <br>0: Remove the album from favorites.
+     * <br>1: Set the album as the first face.
+     * <br>2: Set the album as a more interface.
+     * <br>3: Set the album as the favorites page.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14568,18 +14753,17 @@ declare namespace photoAccessHelper {
     setDisplayLevel(displayLevel: int): void;
 
     /**
-     * Removes assets from this portrait album or group photo album.
-     * Starting from API version 26.1.0, this API also supports removing images from pet albums, human-pet group photo
-     * albums, and pet group photo albums.
+     * Removes the specified picture from the portrait album or photo album. Starting with API version 26.1.0, you can
+     * also remove specified images from pet albums, person and pet photo albums, and pet and pet photo albums.
      *
      * @param { Array<PhotoAsset> } assets - Assets to remove.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000011 - System inner fail.
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14588,17 +14772,16 @@ declare namespace photoAccessHelper {
     dismissAssets(assets: Array<PhotoAsset>): void;
 
     /**
-     * Merges two portrait albums.
-     * Starting from API version 26.1.0, this API also supports merging two pet albums.
+     * Merge two portrait albums. As of API version 26.1.0, two pet albums can also be combined.
      *
      * @param { Album } target - Album generated after the merge. The album must be renamed.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
-     * @throws { BusinessError } 14000016 - Operation Not Support
+     * @throws { BusinessError } 14000011 - System inner fail.
+     * @throws { BusinessError } 14000016 - Operation Not Support.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14612,10 +14795,10 @@ declare namespace photoAccessHelper {
      * @param { Album } album - Target album. To place this album to the end, set **album** to null.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 11 dynamic
@@ -14624,16 +14807,15 @@ declare namespace photoAccessHelper {
     placeBefore(album: Album): void;
 
     /**
-     * Removes this group photo album.
-     * Starting from API version 26.1.0, this API also supports deleting human-pet group photo albums, 
-     * and pet group photo albums.
-     * 
+     * Delete the photo album. Starting with API version 26.1.0, you can also delete person and pet photo albums, pet
+     * and pet photo albums.
+     *
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -14664,7 +14846,7 @@ declare namespace photoAccessHelper {
      * @param { boolean } isInherited - Whether all child files or directories under an album inherit this setting.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>The ablum is not exist;
+     *     <br>The album is not exist.
      * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
@@ -14684,14 +14866,14 @@ declare namespace photoAccessHelper {
      *     <br>Value range:1-255
      *     <br>Album name parameter specifications:
      *     The album name contains 1 to 255 characters.
-     *     It must not contain the following invalid characters:
+     *     Invalid English characters, including:
      *     \ /: *? "'`< > | {} []
      *     It is not allowed to name only. or..
      *     English characters are case insensitive.
      *     The album name must be unique.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>The album is not exist;
+     *     <br>The album is not exist.
      * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
@@ -14714,9 +14896,9 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The attr of operation is invalid;
-     *     <br>2. The type of operation is invalid;
-     *     <br>3. The values of operation is incorrect;
+     *     <br>1. The attr of operation is invalid.
+     *     <br>2. The type of operation is invalid.
+     *     <br>3. The values of operation is incorrect.
      *     <br>4. This operation is not supported for this album type.
      * @throws { BusinessError } 23800201 - Unsupported operation type. It is recommended to check the logs.
      *     Possible causes:
@@ -14745,14 +14927,14 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The input album is not a source album or a user album;
-     *     <br>2. The type of the input album does not match that of the current album;
-     *     <br>3. The current album is not hidden;
+     *     <br>1. The input album is not a source album or a user album.
+     *     <br>2. The type of the input album does not match that of the current album.
+     *     <br>3. The current album is not hidden.
      *     <br>4. The input album is not allowed to be absorbed.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15137,10 +15319,9 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @stagemodelonly
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     public setShareCoverUri(owner: string, coverUri: string): void;
-
 
     /**
      * reset the cover of share album.
@@ -15155,7 +15336,7 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @stagemodelonly
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     public resetShareCoverUri(owner: string): void;
 
@@ -15615,12 +15796,12 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -15640,12 +15821,12 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -15664,12 +15845,12 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - System inner fail. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -15683,10 +15864,10 @@ declare namespace photoAccessHelper {
      *
      * @returns { string } URI of the moving photo obtained.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - System inner fail
+     * @throws { BusinessError } 14000011 - System inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 12 dynamic
@@ -15699,8 +15880,8 @@ declare namespace photoAccessHelper {
      * @returns { string | null } Returns uri of the moving photo, if the operation fails, returns null
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -15720,8 +15901,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the
      *     logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15954,8 +16135,8 @@ declare namespace photoAccessHelper {
      * @param { Album } album - **Highlights** album.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15974,13 +16155,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16032,8 +16213,8 @@ declare namespace photoAccessHelper {
      *     <br>The input parameter is not within the valid range.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16056,8 +16237,8 @@ declare namespace photoAccessHelper {
      *     <br>The input parameter is not within the valid range.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16091,8 +16272,8 @@ declare namespace photoAccessHelper {
      *     <br>The input parameter is not within the valid range.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16115,8 +16296,8 @@ declare namespace photoAccessHelper {
      *     <br>The input parameter is not within the valid range.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16142,8 +16323,8 @@ declare namespace photoAccessHelper {
      * @param { Album } album - **Highlights** album.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16165,13 +16346,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16196,8 +16377,8 @@ declare namespace photoAccessHelper {
      * @param { Album } album - **Highlights** album.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16215,13 +16396,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16240,8 +16421,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16267,10 +16448,10 @@ declare namespace photoAccessHelper {
      * @param { Album } album - **Highlights** album.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 12 dynamic
@@ -16288,79 +16469,16 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 12 dynamic
      * @since 23 static
      */
     getHighlightAlbumInfo(type: HighlightAlbumInfoType): Promise<string>;
-
-    /**
-     * Obtains cover information for the specified highlight albums in a batch. This API uses a promise.
-     *
-     * > **NOTE**
-     * >
-     * > - Only COVER_INFO is supported. It returns the cover information for the specified highlight albums.
-     * >   Passing PLAY_INFO or ALBUM_INFO results in error 23800151.
-     * >
-     * > - Each row in the returned [ResultSet]{@link photoAccessHelper.ResultSet} contains cover information for
-     * >   one highlight album in the uris array. Use [goToNextRow]{@link photoAccessHelper.ResultSet#goToNextRow}
-     * >   to iterate through the rows and [getValue]{@link photoAccessHelper.ResultSet#getValue} to read values
-     * >   by column index.
-     * >
-     * > - The result rows may appear in a different order from the uris array. Use the album_id column to match
-     * >   each row to its URI.
-     * >
-     * > - For COVER_INFO, the ResultSet columns appear in the following order:
-     * >   Album ID (album_id), highlight dataset ID (ai_album_id),
-     * >   highlight subtitle (sub_title), highlight category (cluster_type),
-     * >   highlight subcategory (cluster_sub_type), clustering dimension (cluster_condition),
-     * >   earliest capture time (min_date_added), latest capture time (max_date_added),
-     * >   generation or update time (generate_time), highlight version (highlight_version),
-     * >   placeholder for extended information (remarks), highlight status (highlight_status),
-     * >   aspect ratio (ratio), background image (background), foreground image (foreground),
-     * >   decorative text (wordart), whether the cover is obscured (is_covered),
-     * >   decorative text color (color), blur radius (radius), saturation (saturation),
-     * >   brightness (brightness), background color type (background_color_type),
-     * >   whether a shadow is applied (shadow_level), horizontal title scale (title_scale_x),
-     * >   vertical title scale (title_scale_y), title area width (title_rect_width),
-     * >   title area height (title_rect_height), horizontal background scale (background_scale_x),
-     * >   vertical background scale (background_scale_y), background area width (background_rect_width),
-     * >   background area height (background_rect_height), layout index (layout_index),
-     * >   cover algorithm version (cover_algo_version), cover key (cover_key), status (status),
-     * >   whether muted (is_muted), whether favorited (is_favorite), highlight theme (theme),
-     * >   pinned display time (pin_time), and whether the user has set a subtitle (use_subtitle).
-     * >   Column value types are determined by the actual database schema.
-     *
-     * @permission ohos.permission.READ_IMAGEVIDEO
-     * @param { Context } context - Context of the ability instance.
-     * @param { HighlightAlbumInfoType } type - Type of highlight album information to obtain.
-     * @param { string[] } uris - URIs of the highlight albums to query. The array can contain up to 100 URIs.
-     * @returns { Promise<ResultSet> } Promise used to return the query results.
-     *     Each row contains information for one highlight album.
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
-     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The uri format is incorrect;
-     *     <br>2. The number of uris exceeds the 100 limit;
-     *     <br>3. The context is invalid;
-     *     <br>4. The type is not supported.
-     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
-     *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
-     *     <br>3. The IPC request timed out.
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    static getHighlightAlbumInfos(context: Context, type: HighlightAlbumInfoType, uris: string[]): Promise<ResultSet>;
 
     /**
      * Obtains the ArrayBuffer for caching the specified asset.
@@ -16372,12 +16490,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. Possible causes:
-     *     <br>1. The database is corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. The database is corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16397,10 +16515,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 12 dynamic
@@ -16427,13 +16545,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16454,13 +16572,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16468,6 +16586,70 @@ declare namespace photoAccessHelper {
      * @since 23 static
      */
     static deleteHighlightAlbums(context: Context, albums: Array<Album>): Promise<int>;
+
+    /**
+     * This interface is used to obtain the cover information of the album list at a specified time in batches. Use
+     * Promise asynchronous callbacks.
+     *
+     * > **Note: * *
+     * >
+     * > - Currently, only type Cover_INFO is supported. The cover information of the album at each moment is
+     * > returned. If type is set to PLAY_INFO or ALBUM_INFO, the 23800151 error is reported.
+     * >
+     * > - Each row of [ResultSet]{@link photoAccessHelper.ResultSet} returned corresponds to the cover information of
+     * > an album at a moment in the uris array.
+     * > Applications can use [goToNextRow]{@link photoAccessHelper.ResultSet#goToNextRow} to traverse and
+     * > [getValue]{@link photoAccessHelper.ResultSet#getValue} to obtain values by column index.
+     * >
+     * > - The row sequence of ResultSet is different from that of uris. The caller needs to match the URI based on
+     * > the column value(album_id).
+     * >
+     * > - ResultSet columns corresponding to the Cover_INFO type: album ID(album_id) and moment data set ID(
+     * > ai_album_id).
+     * > Time subtitle (sub_title), time category (cluster_type),
+     * > Time subcategory(cluster_sub_type), cluster dimension(cluster_condition), and earliest shooting time(
+     * > min_date_added)
+     * > Latest shooting time (max_date_added), generation time/update time (generate_time),
+     * > Moment version (highlight_version), extended information placeholder (remarks), moment status (highlight_status)
+     * > aspect ratio(ratio), background image(background), foreground image(foreground), wordart(wordart), occlusion(
+     * > is_covered),
+     * > WordArt color(color), blur radius(radius), saturation(saturation), brightness(brightness), background color
+     * > type(background_color_type),
+     * > Shadow (shadow_level), title horizontal axis scaling (title_scale_x), title vertical axis scaling (title_scale_y),
+     * > Title area width(title_rect_width), title area height(title_rect_height), background horizontal axis scaling(
+     * > background_scale_x),
+     * > Background vertical axis scaling (background_scale_y), background area width (background_rect_width),
+     * > Background area height(background_rect_height), layout index(layout_index), cover algorithm version(
+     * > cover_algo_version)
+     * > cover key (cover_key), status (status), muted (is_muted), or favorite (is_favorite).
+     * > Time theme (theme), pin_time (pin_time), and subtitle (use_subtitle)
+     * > The column value type is subject to the actual database schema.
+     *
+     * @permission ohos.permission.READ_IMAGEVIDEO
+     * @param { Context } context - Context of the transferred capability instance.
+     * @param { HighlightAlbumInfoType } type - Type of the time album information to be obtained.
+     * @param { string[] } uris - Time album URI list to be obtained. The array contains a maximum of 100 elements.
+     * @returns { Promise<ResultSet> }Promise object, which returns the query result set. Each line corresponds to
+     *     the information about an album at a time.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
+     *     <br>1. The uri format is incorrect.
+     *     <br>2. The number of uris exceeds the 100 limit.
+     *     <br>3. The context is invalid.
+     *     <br>4. The type is not supported.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     Possible causes:
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    static getHighlightAlbumInfos(context: Context, type: HighlightAlbumInfoType, uris: string[]): Promise<ResultSet>;
   }
 
   /**
@@ -16628,10 +16810,10 @@ declare namespace photoAccessHelper {
      * @returns { CloudEnhancement } A cloud enhancement instance.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -16644,13 +16826,13 @@ declare namespace photoAccessHelper {
      * @returns { CloudEnhancement | null } Returns cloud enhancement instance, if the operation fails, returns null
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -16669,10 +16851,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -16691,10 +16873,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -16719,10 +16901,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 18 dynamic
@@ -16745,10 +16927,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -16764,7 +16946,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -16784,10 +16966,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -16803,7 +16985,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -16822,10 +17004,10 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 14000011 - Internal system error
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 13 dynamic
@@ -16847,8 +17029,8 @@ declare namespace photoAccessHelper {
      *     The photoAsset does not support local AI enhancement.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     1. The database is corrupted;
-     *     2. The file system is abnormal;
+     *     1. The database is corrupted.
+     *     2. The file system is abnormal.
      *     3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17045,6 +17227,64 @@ declare namespace photoAccessHelper {
   }
 
   /**
+   * Indicates the enumeration of cloud media asset operation scenarios.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum CloudMediaScene {
+    /**
+     * Processes the cloud media assets of the current user in the common cloud album scenario.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    NORMAL = 0,
+    /**
+     * In the shared album scenario, cloud media assets in the shared album are processed.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    SHARED = 1
+  }
+
+  /**
+   * Cloud media asset scenario information.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface CloudMediaSceneInfo {
+    /**
+     * Scenario type of cloud media assets.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    sceneType: CloudMediaScene;
+    /**
+     * Account ID of the owner of the shared album. This parameter is valid only when sceneType is set to Shared.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    owner: string;
+  }
+
+  /**
    * Describes the details of a cloud media asset download task. It is the return value of the API used by applications
    * to obtain the cloud asset download task status.
    *
@@ -17168,13 +17408,13 @@ declare namespace photoAccessHelper {
      * @returns { CloudMediaAssetManager } CloudMediaAssetManager instance.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17190,13 +17430,13 @@ declare namespace photoAccessHelper {
      *     if the operation fails, returns null
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17213,13 +17453,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17227,6 +17467,33 @@ declare namespace photoAccessHelper {
      * @since 23 static
      */
     startDownloadCloudMedia(downloadType: CloudMediaDownloadType): Promise<void>;
+
+    /**
+     * This interface is used to start or resume a cloud media asset download task. You can specify the download
+     * scenario and shared album parameters. When sceneType is set to NORMAL, the current user's cloud media assets are
+     * downloaded. The behavior is the same as that when scene is not transferred, and the owner parameter does not take
+     * effect. If the value of sceneType is Shared, the cloud media assets of the owner specified by the owner are
+     * downloaded.
+     *
+     * @permission ohos.permission.CLOUDFILE_SYNC_MANAGER
+     * @param { CloudMediaDownloadType } downloadType - Download mode of cloud media assets.
+     * @param { CloudMediaSceneInfo } scene - Cloud media asset scenario information, which is used to specify the
+     *     scenario type and shared album parameters.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     <br>Possible causes:
+     *     <br>1. Database corrupted;
+     *     <br>2. The file system is abnormal;
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    startDownloadCloudMedia(downloadType: CloudMediaDownloadType, scene: CloudMediaSceneInfo): Promise<void>;
 
     /**
      * Suspends a task that downloads cloud media assets.
@@ -17238,8 +17505,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17247,6 +17514,32 @@ declare namespace photoAccessHelper {
      * @since 23 static
      */
     pauseDownloadCloudMedia(): Promise<void>;
+
+    /**
+     * This interface is used to suspend a cloud-based media asset download task. You can specify the download scenario
+     * and shared album parameters. When sceneType is set to NORMAL, the current user's cloud media asset download task
+     * is suspended. The behavior is the same as that when scene is not transferred, and the owner parameter does not
+     * take effect. When the value of sceneType is Shared, the cloud media asset download task of the owner specified by
+     * the owner is suspended.
+     *
+     * @permission ohos.permission.CLOUDFILE_SYNC_MANAGER
+     * @param { CloudMediaSceneInfo } scene - Cloud media asset scenario information, which is used to specify the
+     *     scenario type and shared album parameters.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     <br>Possible causes:
+     *     <br>1. Database corrupted;
+     *     <br>2. The file system is abnormal;
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    pauseDownloadCloudMedia(scene: CloudMediaSceneInfo): Promise<void>;
 
     /**
      * Cancels a task that downloads cloud media assets.
@@ -17259,7 +17552,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted; 2
-     *     <br>. The file system is abnormal;
+     *     <br>. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17267,6 +17560,32 @@ declare namespace photoAccessHelper {
      * @since 23 static
      */
     cancelDownloadCloudMedia(): Promise<void>;
+
+    /**
+     * This interface is used to cancel a cloud-based media asset download task. The download scenario and shared album
+     * parameters can be specified. When sceneType is set to NORMAL, the current user's cloud media asset download task
+     * is canceled. The behavior is the same as that when scene is not transferred, and the owner parameter does not
+     * take effect. When sceneType is set to Shared, the cloud media asset download task of the owner specified by the
+     * owner is canceled.
+     *
+     * @permission ohos.permission.CLOUDFILE_SYNC_MANAGER
+     * @param { CloudMediaSceneInfo } scene - Cloud media asset scenario information, which is used to specify the
+     *     scenario type and shared album parameters.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     <br>Possible causes:
+     *     <br>1. Database corrupted;
+     *     <br>2. The file system is abnormal;
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    cancelDownloadCloudMedia(scene: CloudMediaSceneInfo): Promise<void>;
 
     /**
      * Deletes local metadata and files of cloud media assets.
@@ -17278,13 +17597,13 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17303,8 +17622,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 14000011 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17312,6 +17631,33 @@ declare namespace photoAccessHelper {
      * @since 23 static
      */
     getCloudMediaAssetStatus(): Promise<CloudMediaAssetStatus>;
+
+    /**
+     * This interface is used to query the status of media asset download tasks on the cloud. The download scenario and
+     * shared album parameters can be specified. When sceneType is set to NORMAL, the status of the cloud media asset
+     * download task of the current user is queried. The behavior is the same as that when scene is not transferred, and
+     * the owner parameter does not take effect. When sceneType is set to Shared, this interface queries the status of
+     * the cloud media asset download task of the owner specified by the owner.
+     *
+     * @permission ohos.permission.READ_IMAGEVIDEO
+     * @param { CloudMediaSceneInfo } scene - Cloud media asset scenario information, which is used to specify the
+     *     scenario type and shared album parameters.
+     * @returns { Promise<CloudMediaAssetStatus> }Promise object, which returns the status of the cloud media asset
+     *     download task.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     <br>Possible causes:
+     *     <br>1. Database corrupted;
+     *     <br>2. The file system is abnormal;
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getCloudMediaAssetStatus(scene: CloudMediaSceneInfo): Promise<CloudMediaAssetStatus>;
 
     /**
      * Starts a batch download for the specified cloud media assets. This API uses a promise to return the result.
@@ -17325,12 +17671,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. The assetUris array is empty;
+     *     <br>1. The assetUris array is empty.
      *     <br>2. The assetUris array size is bigger than 500.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17354,8 +17700,8 @@ declare namespace photoAccessHelper {
      *     The assetUris array size is bigger than 500.
      * @throws { BusinessError } 23800301  -  Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17379,8 +17725,8 @@ declare namespace photoAccessHelper {
      *     The assetUris array size is bigger than 500.
      * @throws { BusinessError } 23800301  -  Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17404,8 +17750,8 @@ declare namespace photoAccessHelper {
      *     The assetUris array size is bigger than 500.
      * @throws { BusinessError } 23800301  -  Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17425,8 +17771,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301  -  Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17446,8 +17792,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301  -  Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17467,8 +17813,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301  -  Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17489,8 +17835,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301  -  Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17719,7 +18065,7 @@ declare namespace photoAccessHelper {
   }
 
   /**
-   * Provides APIs for custom user behavior recording for Gallery.
+   *   Provides APIs for custom user behavior recording for Gallery.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
@@ -17733,7 +18079,7 @@ declare namespace photoAccessHelper {
      * @param { Context } context - Context of the ability instance.
      * @returns { PhotoAssetCustomRecordManager } Custom user behavior recording instance.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 23800107 - Context is invalid
+     * @throws { BusinessError } 23800107 - Context is invalid.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 20 dynamic
@@ -17747,7 +18093,7 @@ declare namespace photoAccessHelper {
      * @returns { PhotoAssetCustomRecordManager | null} Returns media asset custom record manager instance
      *     if operation fails, return null.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 23800107 - Context is invalid
+     * @throws { BusinessError } 23800107 - Context is invalid.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 23 static
@@ -17765,8 +18111,8 @@ declare namespace photoAccessHelper {
      *     <br>2. The transferred record already exists. 3. The number of transferred records exceeds 200.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17785,8 +18131,8 @@ declare namespace photoAccessHelper {
      *     The filter criteria or fetchColumns that are not supported by options are transferred.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17807,8 +18153,8 @@ declare namespace photoAccessHelper {
      *     <br>2. The number of transferred records exceeds 200.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17826,8 +18172,8 @@ declare namespace photoAccessHelper {
      *     <br>The filter criteria or fetchColumns that are not supported by options are transferred.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17849,8 +18195,8 @@ declare namespace photoAccessHelper {
      *     <br>1. The ids list is empty. 2. The number of ids lists exceeds 500.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17873,8 +18219,8 @@ declare namespace photoAccessHelper {
      *     <br>2. The number of ids lists exceeds 500.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -17894,7 +18240,7 @@ declare namespace photoAccessHelper {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 13900020 - Invalid argument
+   * @throws { BusinessError } 13900020 - Invalid argument.
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
    * @StageModelOnly
@@ -17952,13 +18298,13 @@ declare namespace photoAccessHelper {
    */
   export class ContextRecoveryInfo {
     /**
-     * URI of the album in the media library when the user selects an image and exits.
-     *
-     * - If the user selects from all images, **albumUri** is a fixed **"allPhotos"** string.
-     * - If the user exits after selecting from search results, text recommendations, or avatar recommendations, the
-     * next restoration is not supported, and the returned **albumUri** is an empty string.
-     *
-     * The default value is an empty string.
+     * Album information when a user exits after selecting a picture. albumUri: URI of the album in the media library. -
+     * albumUri is a fixed "allPhotos" string when last selected in all pictures. - When a user chooses to exit from the
+     * search result, text recommendation, or avatar recommendation, the next scene cannot be resumed. In this case, the
+     * albumUri returned by the Picker is an empty character string. In API version 26.1.0 and later versions, if the
+     * [isShareAlbumSupported]{@link BaseSelectOptions.isShareAlbumSupported} function is enabled and the shared album
+     * is exited, this field is left blank, and the URI of the shared album is carried by the
+     * [shareAlbumUri]{@link shareAlbumUri} field. The default value is an empty string.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -17966,6 +18312,18 @@ declare namespace photoAccessHelper {
      * @since 26.0.0 static
      */
     albumUri: string;
+
+    /**
+     * URI of the shared album that the user is browsing when the user logs out. shareAlbumUri: URI of the album in the
+     * media library. If the shared album selection function is enabled and the shared album is in the shared album when
+     * exiting, this parameter is assigned a value. Otherwise, this parameter is left blank.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    shareAlbumUri?: string;
 
     /**
      * Time of the top-left image in the grid interface when the user last selected an image.
@@ -18067,6 +18425,36 @@ declare namespace photoAccessHelper {
   }
 
   /**
+   * URI of the asset selected by the user.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  export declare class AssetUri {
+    /**
+     * Owner type of an asset.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    type: AssetType;
+
+    /**
+     * The URI of the asset.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    uri: string;
+  }
+
+  /**
    * Defines the type of value in a KV pair. The type varies with the parameter function.
    *
    * @unionmember { int } Integer.
@@ -18152,8 +18540,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes: position invalid.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -18168,8 +18556,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -18184,8 +18572,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -18200,8 +18588,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -18219,8 +18607,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes: columnIndex invalid.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -18234,8 +18622,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -18726,12 +19114,12 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 13900020 - Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -18755,8 +19143,8 @@ declare namespace photoAccessHelper {
      *     <br>2. The searchSuggestionTypes error.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -18778,7 +19166,7 @@ declare namespace photoAccessHelper {
      *     <br>1. Invalid input data format.
      *     <br>2. The length of **queryString** or **param** in **SearchQuery** exceeds 16KB.
      * @throws { BusinessError } 23800301 - Internal system error. Possible causes:
-     *     <br>1. IPC timeout;
+     *     <br>1. IPC timeout.
      *     <br>2. System exception.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -19191,6 +19579,88 @@ declare namespace photoAccessHelper {
   }
 
   /**
+   * Represents an enumeration of asset attributes.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum AssetAttribute {
+    /**
+     * Asset source application information. The UPDATE operation of AssetOperationType is supported. In this case, the
+     * value of AssetOperation can be a string of two characters. The first character string is the package name of the
+     * application, and the second character string is the name of the application. The length of each character string
+     * cannot exceed 500 bytes(calculated based on the number of UTF-8 bytes).
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    SOURCE_APP_NAME_ATTR = 'source_app_info'
+  }
+
+  /**
+   * Operation enumeration of asset attributes.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum AssetOperationType {
+    /**
+     * Updates an asset attribute.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    UPDATE = 'update'
+  }
+
+  /**
+   * Asset operation information.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface AssetOperation {
+    /**
+     * Set the attribute type of the asset.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    attr: AssetAttribute;
+    /**
+     * Operation type for setting asset attributes.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    type: AssetOperationType;
+    /**
+     * Sets the string parameter of the asset property. The usage and meaning of values are determined by
+     * AssetAttribute.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    values: string[];
+  }
+
+  /**
    * Album attribute info.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -19564,7 +20034,8 @@ declare namespace photoAccessHelper {
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @atomicservice
-   * @since 26.0.1 dynamic&static
+   * @since 26.0.1 dynamic
+   * @since 26.1.0 static
    */
   export enum PickerColorMode {
     /**
@@ -19573,7 +20044,8 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.0.1 dynamic
+     * @since 26.1.0 static
      */
     AUTO = 0,
 
@@ -19583,7 +20055,8 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.0.1 dynamic
+     * @since 26.1.0 static
      */
     LIGHT = 1,
 
@@ -19593,9 +20066,41 @@ declare namespace photoAccessHelper {
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.0.1 dynamic
+     * @since 26.1.0 static
      */
     DARK = 2
+  }
+
+  /**
+   * Enumerate the ownership type of the asset that can be selected, and explicitly distinguish shared album assets from
+   * common album assets.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  export declare enum AssetType {
+    /**
+     * The asset belongs to a common album.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    DEFAULT = 0,
+
+    /**
+     * The asset belongs to a shared album. Shared assets of the AssetType.SHARE type are read-only for applications.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SHARE = 1
   }
 
   /**
@@ -19786,7 +20291,7 @@ declare namespace photoAccessHelper {
      *
      * @param { string } uri - Input uri.
      * @returns { boolean } Whether the asset specified by the uri is a single file moving photo,
-     *     return true if yes, and false otherwise.
+     *     return true if yes, and false otherwise..
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
      *     <br>1. The uri is invalid.
      *     <br>2. The uri can not be opened.
@@ -19804,7 +20309,7 @@ declare namespace photoAccessHelper {
      * @param { string } outVideoParentFolder - Video output parent folder.
      * @returns { string[] } Returns the path to pictures and videos
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. SingleFileMovingPhotoUri, outImageParentFolder, outVideoParentFolder are empty or can not open.
+     *     <br>1. SingleFileMovingPhotoUri、outImageParentFolder、outVideoParentFolder are empty or can not open.
      *     <br>2. When saving generated files, a naming conflict occurs after more than 10 attempts.
      * @throws { BusinessError } 23800109 - Incorrect file format.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -19824,7 +20329,7 @@ declare namespace photoAccessHelper {
      * @param { string } outParentFolder - Output single file moving photo parent folder.
      * @returns { string } Returns the single file moving photo path.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. imageUri, videoUri and outParentFolder are empty or can not open.
+     *     <br>1. ImageUri、videoUri and outParentFolder are empty or can not open.
      *     <br>2. The image and video formats do not satisfy jpeg/jpg/heic/heif+mp4.
      *     <br>3. When saving generated files, a naming conflict occurs after more than 10 attempts.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -19847,6 +20352,119 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     static getVideoOffset(singleFileMovingPhotoUri: string): int;
+  }
+
+  /**
+   * Asset URI operation result information.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface AssetUriResult {
+    /**
+     * URI of the original asset corresponding to the operation.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    readonly originalUri: string;
+
+    /**
+     * Asset URI corresponding to the operation result. If the operation fails, the value is an empty string.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    readonly resultUri: string;
+
+    /**
+     * Indicates whether the operation is successful. The value true indicates success, and the value false indicates
+     * failure. In the case of failure, resultUri is an empty string.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    readonly isSuccess: boolean;
+  }
+
+  /**
+   * App adaptation to dynamic photos longer than 4s in the video.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface LivePhoto4dCapability {
+    /**
+     * Transcoding configuration for dynamic photos whose video duration exceeds 4s. false: The same application
+     * requires different transcoding compatible copies in different scenarios. Compatible copies are generated by
+     * scenario. Specifically, when transcoding is triggered in a scenario, whether the existing compatible copy
+     * completely matches the scenario is determined. If yes, the compatible copy is directly used. If not, the
+     * compatible copy is regenerated. true: The same application requires different transcoding compatible copies in
+     * different scenarios. Compatible copies are generated by scenario. Specifically, when transcoding is triggered in
+     * a scenario, as long as a compatible copy generated by the application exists, the application is directly used
+     * and does not continue to generate a new copy.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isGlobalActive: boolean;
+
+    /**
+     * Indicates whether the app supports dynamic photos whose video length exceeds 4s. The value true indicates that
+     * the data is supported and does not need to be truncated. false: not supported. Transcoding and truncation are
+     * required.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    supportedLivePhoto4d: boolean;
+  }
+
+  /**
+   * Configuration for generating a compatible transcoding file.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface TemporaryCompatibleConfig {
+    /**
+     * Indicates whether the HEIF needs to transcode when a transcoding compatible file is generated. The value true
+     * indicates that transcoding is required. The value false indicates that transcoding is not required.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    assetCompatible: boolean;
+
+    /**
+     * Transcoding configuration of dynamic photos whose video length exceeds 4s when a transcoding compatible file is
+     * generated. The value true indicates that transcoding is required. The value false indicates that transcoding is
+     * not required.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    supportedLivePhoto4d: boolean;
   }
 }
 
