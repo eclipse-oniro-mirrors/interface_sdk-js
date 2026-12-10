@@ -4334,8 +4334,9 @@ declare namespace window {
    * @param { WindowSnapshotConfiguration } config - Configuration for obtaining the window screenshot.
    * @returns { Promise<Array<image.PixelMap | undefined>> } Promise used to return an array of PixelMap objects of the
    *     screenshots, representing the screenshots, in the order of the provided window ID array. If a window ID is
-   *     valid but the corresponding main window cannot be found, undefined is returned.
+   *     valid but the corresponding main window cannot be found, error code 401 is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
+   * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
    *     capabilities.
    * @throws { BusinessError } 1300003 - This window manager service works abnormally.
