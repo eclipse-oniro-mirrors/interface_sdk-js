@@ -2897,6 +2897,10 @@ declare namespace cryptoFramework {
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported. [since 26.1.0]
      * @throws { BusinessError } 17620001 - Memory operation failed.
      * @throws { BusinessError } 17620002 - Failed to obtain the native object or convert parameters.
      * @throws { BusinessError } 17630001 - Crypto operation error.
@@ -4122,7 +4126,7 @@ declare namespace cryptoFramework {
      *
      * <br>Currently, only PSS_SALT_LEN in RSA, USER_ID in SM2, and ML_DSA_DETERMINISTIC, ML_DSA_MU, and ML_DSA_CONTEXT in
      * ML-DSA are supported.
-     * 
+     *
      * @param { SignSpecItem } itemType - Indicates the specified parameter type.
      * @param { int | Uint8Array | boolean } itemValue - Value of the signing parameter to set. For details about the
      *     parameters, see SignSpecItem.
@@ -4687,7 +4691,7 @@ declare namespace cryptoFramework {
      *
      * <br>Currently, only PSS_SALT_LEN in RSA, USER_ID in SM2, and ML_DSA_DETERMINISTIC, ML_DSA_MU and ML_DSA_CONTEXT in
      * ML-DSA are supported.
-     * 
+     *
      * <br>The parameters for signature verification must be the same as those for signing.
      *
      * @param { SignSpecItem } itemType - Indicates the specified parameter type.
@@ -6717,7 +6721,8 @@ declare namespace cryptoFramework {
      * @param { AsyncCallback<PriKey> } callback - Callback used to return the result. If the asymmetric key is
      *     successfully obtained, **err** is **undefined** and **data** is the private key generated. Otherwise,
      *     **err** is an error object.
-     * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes: <br>Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
      * @throws { BusinessError } 17620001 - Memory operation failed.
      * @throws { BusinessError } 17630001 - Crypto operation error.
      * @syscap SystemCapability.Security.CryptoFramework [since 10 - 11]
