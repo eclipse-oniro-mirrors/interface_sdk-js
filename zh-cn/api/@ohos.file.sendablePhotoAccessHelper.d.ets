@@ -339,7 +339,9 @@ declare namespace sendablePhotoAccessHelper {
      *     [PhotoKeys]{@link @ohos.file.photoAccessHelper:photoAccessHelper.PhotoKeys}.TITLE的值。title的参数规格为：
      *     <br>- 不应包含扩展名。
      *     <br>- 文件名字符串长度的取值范围为[1, 255]（资产文件名为标题+扩展名）。
-     *     <br>- 不允许出现的非法英文字符，包括：. \ / : * ? " ' ` < > | { } [ ]
+     *     <br>- 不允许出现的非法英文字符。
+     *     <br>- API版本26.1.0开始，非法字符包括：\ / : * ? " ' ` < > | { } [ ]；允许包含英文句点（.），但不允许以英文句点（.）作为首字符。
+     *     <br>- API版本26.1.0之前，非法字符包括：. \ / : * ? " ' ` < > | { } [ ]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
