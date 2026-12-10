@@ -297,16 +297,16 @@ export default class EnterpriseAdminExtensionAbility {
   onMarketAppInstallResult(bundleName: string, result: common.InstallationResult): void;
 
   /**
-   * 企业内部应用静默安装结果回调，由
+   * In-house应用静默安装结果回调，由
    * [bundleManager.installInhouseApp]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApp}
-   * 创建的安装任务执行结束时回调，回调中包含应用包名和安装结果。与上报应用市场应用安装结果的
+   * 创建的安装任务执行结束时回调，回调中包含应用包名、账号ID和安装结果。与上报应用市场应用安装结果的
    * [onMarketAppInstallResult]{@link EnterpriseAdminExtensionAbility#onMarketAppInstallResult}不同，本回调专门
-   * 上报企业内部应用的安装结果，两者按安装类型分别触发。
+   * 上报In-house应用的安装结果，两者按安装类型分别触发。
    *
    * @param { string } bundleName - 已安装应用的包名，取自安装清单中的app.bundleName字段。
-   * @param { number } accountId - 本次安装结果回调携带的账号ID。
-   * @param { common.InstallationResult } installationResult - 企业内部应用的安装结果。其中result为安装任务
-   *     上报的状态原值，0表示应用安装成功，非0表示安装失败。
+   * @param { number } accountId - 本次安装结果回调携带的账号ID。取值范围：大于等于0。
+   * @param { common.InstallationResult } installationResult - In-house应用的安装结果。其中result为安装任务
+   *     上报的状态原值，0表示应用安装成功，非0表示安装失败；message为安装结果消息。
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0

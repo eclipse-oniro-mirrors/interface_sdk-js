@@ -686,7 +686,7 @@ declare namespace bundleManager {
   }
 
   /**
-   * 企业内部应用的模块信息。
+   * In-house应用的模块信息。
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
@@ -703,7 +703,7 @@ declare namespace bundleManager {
     name: string;
 
     /**
-     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，可以通过file.fs的[openSync]{@link @ohos.file.fs:openSync}接口获取。取值应≥0，且在调用本接口期间保持有效。
+     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，可以通过file.fs的[openSync]{@link @ohos.file.fs:openSync}接口获取。取值应大于等于0。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -713,7 +713,7 @@ declare namespace bundleManager {
   }
 
   /**
-   * 待安装的企业内部应用信息。
+   * In-house应用的安装信息。
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
@@ -721,9 +721,8 @@ declare namespace bundleManager {
    */
   interface InhouseAppInfo {
     /**
-     * 待安装应用的安装清单，JSON5对象格式，由开发者按企业自有应用发布平台约定的格式自行组装。MDM Kit不解析
-     * 清单内容，也不校验清单大小，而是将其转换为JSON字符串后按原样透传。待安装应用的包名取自清单内部的
-     * app.bundleName字段。
+     * 待安装应用的安装清单，JSON5对象格式，由开发者按企业自有应用发布平台约定的格式自行组装。待安装应用的包名
+     * 取自清单内部的app.bundleName字段。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -732,10 +731,9 @@ declare namespace bundleManager {
     manifest: Record<string, Object>;
 
     /**
-     * 待安装应用的模块离线包体文件，需按模块在安装清单中出现的顺序排列。该参数的三种写法语义互不等价：
-     * **不提供该字段**表示不带离线包，模块包体文件从安装清单中的下载链接获取；**传入空数组**表示显式声明
-     * 模块列表为空，该场景与不提供该字段按不同情况处理；**传入非空数组**表示从文件描述符读取模块包体文件，
-     * 忽略安装清单中的下载链接。
+     * 待安装应用的模块离线包体文件。该字段的三种写法语义互不等价：**不传入该字段**表示不带离线包，模块包体
+     * 文件从安装清单中的下载链接获取；**传入空数组**表示显式声明模块列表为空，与不传入该字段按不同情况处理；
+     * **传入非空数组**表示从文件描述符读取模块包体文件，忽略安装清单中的下载链接。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2243,14 +2241,14 @@ declare namespace bundleManager {
   function installMarketApps(admin: Want, bundleNames: Array<string>): void;
 
   /**
-   * 为指定用户安装企业内部应用。企业内部应用指未上架应用市场的企业应用。
+   * 为指定用户安装In-house应用。使用Promise异步回调。
    *
    * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
-   * @param { InhouseAppInfo } appInfo - 待安装的企业内部应用信息。
+   * @param { InhouseAppInfo } appInfo - 待安装的In-house应用信息。
    * @param { number } accountId - 用户ID，取值范围：大于等于0。
    *     <br> accountId可以通过@ohos.account.osAccount中的
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()}等接口来获取。
-   * @returns { Promise<void> } 无返回结果的Promise对象。当包卸载失败时抛出错误对象。
+   * @returns { Promise<void> } 无返回结果的Promise对象。当应用程序包安装失败时，抛出错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:

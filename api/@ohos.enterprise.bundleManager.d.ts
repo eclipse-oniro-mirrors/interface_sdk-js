@@ -718,7 +718,7 @@ declare namespace bundleManager {
   }
 
   /**
-   * Information about a module of an inhouse application.
+   * Information about a module of an in-house application.
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
@@ -738,8 +738,7 @@ declare namespace bundleManager {
     /**
      * File descriptor of the module package file, which is obtained by the caller by opening the package file in
      * the read-only mode in its own sandbox, and can be obtained via the
-     * [openSync]{@link @ohos.file.fs:openSync} API of file.fs. The value must be greater than or equal to 0, and
-     * the file descriptor must remain valid until this API is called.
+     * [openSync]{@link @ohos.file.fs:openSync} API of file.fs. The value must be greater than or equal to 0.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -749,7 +748,7 @@ declare namespace bundleManager {
   }
 
   /**
-   * Information about the inhouse application to be installed.
+   * Installation information of an in-house application.
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
@@ -758,9 +757,8 @@ declare namespace bundleManager {
   interface InhouseAppInfo {
     /**
      * Installation manifest of the application, in the JSON5 object format, which is assembled by the developer
-     * according to the format defined by the enterprise's own application publishing platform. MDM Kit does not
-     * parse the content of the manifest and does not check its size. It converts the object to a JSON string and
-     * transmits the string as it is. The bundle name of the application to install is taken from the
+     * according to the format defined by the enterprise's own application publishing platform. The bundle name of
+     * the application to install is taken from the
      * **app.bundleName** field inside the manifest.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
@@ -770,13 +768,12 @@ declare namespace bundleManager {
     manifest: Record<string, Object>;
 
     /**
-     * Offline package files of the application to be installed, arranged in the order in which the modules appear
-     * in the installation manifest. The states of this parameter are not equivalent to each other:
-     * **not specified** means no offline package is provided, and the module package files are obtained from the
-     * download URLs in the manifest; **an empty array** means an explicitly empty module list is transmitted to
-     * the installation task, which the task handles differently from the case where this parameter is not
-     * specified; **a non-empty array** means the module package files are read from the file descriptors, and the
-     * download URLs in the manifest are ignored.
+     * Offline package files of the application to be installed. The states of this field are not equivalent to
+     * each other: **not specified** means no offline package is provided, and the module package files are
+     * obtained from the download URLs in the manifest; **an empty array** means an explicitly empty module list
+     * is transmitted to the installation task, which the task handles differently from the case where this field
+     * is not specified; **a non-empty array** means the module package files are read from the file descriptors,
+     * and the download URLs in the manifest are ignored.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2365,17 +2362,16 @@ declare namespace bundleManager {
   function installMarketApps(admin: Want, bundleNames: Array<string>): void;
 
   /**
-   * Installs an inhouse application for a specified user. An inhouse application is an enterprise application that
-   * is not published on an application market.
+   * Installs an in-house application for a specified user. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
-   * @param { InhouseAppInfo } appInfo - Information about the inhouse application to be installed.
+   * @param { InhouseAppInfo } appInfo - Information about the in-house application to be installed.
    * @param { number } accountId - User ID, which must be greater than or equal to 0.
    *     <br> You can call
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()} or other
    *     APIs of **@ohos.account.osAccount** to obtain the user ID.
-   * @returns { Promise<void> } Promise that returns no value. An error object will be thrown if the application fails
-   *     to be uninstalled.
+   * @returns { Promise<void> } Promise that returns no value. An error object will be thrown if the application
+   *     fails to be installed.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
