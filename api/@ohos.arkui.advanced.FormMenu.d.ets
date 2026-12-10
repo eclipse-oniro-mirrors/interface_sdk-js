@@ -15,6 +15,8 @@
 
 /**
  * @file Defines the form menu
+ * This file is deprecated. Use @ohos.app.form.formProvider:formProvider.openFormManager
+ * to open the form manager view of forms belonging to the current bundle.
  * @kit ArkUI
  */
 
@@ -33,6 +35,8 @@ import { Builder, MenuItemOptions } from '@ohos.arkui.component';
  * @atomicservice
  * @since 12 dynamic
  * @since 23 static
+ * @deprecated since 26.1.0
+ * @useinstead @ohos.app.form.formProvider:formProvider.openFormManager
  */
 export interface FormMenuItemStyle {
   /**
@@ -42,6 +46,8 @@ export interface FormMenuItemStyle {
    * @atomicservice
    * @since 12 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
+   * @useinstead @ohos.app.form.formProvider:formProvider.openFormManager
    */
   options?: MenuItemOptions;
 }
@@ -54,6 +60,8 @@ export interface FormMenuItemStyle {
  * @atomicservice
  * @since 12 dynamic
  * @since 23 static
+ * @deprecated since 26.1.0
+ * @useinstead @ohos.app.form.formProvider:formProvider.openFormManager
  */
 export interface AddFormOptions {
   /**
@@ -63,6 +71,8 @@ export interface AddFormOptions {
    * @atomicservice
    * @since 12 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
+   * @useinstead @ohos.app.form.formProvider:formProvider.openFormManager
    */
   formBindingData?: formBindingData.FormBindingData;
 
@@ -73,6 +83,8 @@ export interface AddFormOptions {
    * @atomicservice
    * @since 12 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
+   * @useinstead @ohos.app.form.formProvider:formProvider.openFormManager
    */
   callback?: AsyncCallback<string>;
 
@@ -83,6 +95,8 @@ export interface AddFormOptions {
    * @atomicservice
    * @since 12 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
+   * @useinstead @ohos.app.form.formProvider:formProvider.openFormManager
    */
   style?: FormMenuItemStyle;
 }
@@ -98,6 +112,8 @@ export interface AddFormOptions {
  * @atomicservice
  * @since 12 dynamic
  * @since 23 static
+ * @deprecated since 26.1.0
+ * @useinstead @ohos.app.form.formProvider:formProvider.openFormManager
  */
 @Builder
 export declare function AddFormMenuItem(
