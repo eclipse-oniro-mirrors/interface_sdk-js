@@ -24802,6 +24802,8 @@ declare class CommonMethod<T> {
    * 
    * > **说明：**
    * >
+   * > - 仅支持两个不同的AnimatableRectShape对象之间切换时执行过渡动画。AnimatableRectShape对象与其他形状对象之间切换，或在同一AnimatableRectShape对象内参数更新，均不支持过渡动画。
+   * >
    * > - 不同的形状支持的属性范围不同，路径是一种形状，除此之外还有椭圆、矩形等形状。
    * >
    * > - 路径的形状不支持设置宽度和高度。具体形状支持的属性参考具体[形状]{@link @ohos.arkui.shape}的文档。
