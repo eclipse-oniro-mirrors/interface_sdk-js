@@ -2042,6 +2042,36 @@ declare namespace http {
     offDataReceive(callback?: Callback<ArrayBuffer>): void;
 
     /**
+     * 订阅HTTP响应元数据事件。
+     *
+     * > **说明：**
+     * >
+     * > 当客户端收到完整的响应头时触发，回调携带当前响应状态码和响应头，早于首个dataReceive事件。
+     * > 存在1xx响应（例如103 Early Hints）或自动重定向时，会按接收顺序分别通知各次响应的状态码和响应头。
+     * > 缓存命中时，仅通知缓存响应的状态码和响应头。
+     *
+     * @param { Callback<HttpResponseMetadata> } callback - 回调函数，返回HTTP响应元数据。
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onMetadataReceive(callback: Callback<HttpResponseMetadata>): void;
+
+    /**
+     * 取消订阅HTTP响应元数据事件。
+     *
+     * > **说明：**
+     * >
+     * > 传入[onMetadataReceive]{@link @ohos.net.http:http.HttpRequest.onMetadataReceive}中使用的callback时，取消该callback对应的订阅；未传入callback时，取消全部HTTP响应元数据事件订阅。
+     *
+     * @param { Callback<HttpResponseMetadata> } [callback] - 要取消的回调函数。不填时取消全部metadataReceive订阅。
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offMetadataReceive(callback?: Callback<HttpResponseMetadata>): void;
+
+    /**
      * 订阅HTTP流式响应数据接收完毕事件。
      *
      * @param { "dataEnd" } type - 订阅的事件类型，'dataEnd'。
@@ -2820,6 +2850,33 @@ declare namespace http {
      * @since 23 static
      */
     ARRAY_BUFFER = 2
+  }
+
+  /**
+   * HTTP响应元数据，包含响应状态码和响应头，不包含响应体。
+   *
+   * @syscap SystemCapability.Communication.NetStack
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface HttpResponseMetadata {
+    /**
+     * 当前响应状态码。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    responseCode: ResponseCode | int;
+
+    /**
+     * 当前完整响应头。响应头名称均为小写；多个Set-Cookie使用`\r\n`拼接为一个字符串；解析后值为空的响应头字段不返回。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    header: Record<string, string>;
   }
 
   /**
