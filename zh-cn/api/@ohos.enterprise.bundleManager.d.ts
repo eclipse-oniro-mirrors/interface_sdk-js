@@ -703,8 +703,7 @@ declare namespace bundleManager {
     name: string;
 
     /**
-     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，例如调用**@ohos.file.fs**的
-     * **openSync**。取值应≥0，且在调用本接口期间保持有效。
+     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，可以通过file.fs的[openSync]{@link @ohos.file.fs:openSync}接口获取。取值应≥0，且在调用本接口期间保持有效。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly

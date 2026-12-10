@@ -737,8 +737,9 @@ declare namespace bundleManager {
 
     /**
      * File descriptor of the module package file, which is obtained by the caller by opening the package file in
-     * the read-only mode in its own sandbox, for example, by calling **openSync** of **@ohos.file.fs**. The value
-     * must be greater than or equal to 0, and the file descriptor must remain valid until this API is called.
+     * the read-only mode in its own sandbox, and can be obtained via the
+     * [openSync]{@link @ohos.file.fs:openSync} API of file.fs. The value must be greater than or equal to 0, and
+     * the file descriptor must remain valid until this API is called.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
