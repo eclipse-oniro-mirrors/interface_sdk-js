@@ -12825,7 +12825,6 @@ declare namespace audio {
      * is offline, the system will automatically select another recording device. If the preferred device goes online
      * during operation, you can switch to the preferred device for recording. The caller can also use [AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}
      * to query the device in use.
-     * /interface/sdk-js/api/@ohos.multimedia.audio.d.ts
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
