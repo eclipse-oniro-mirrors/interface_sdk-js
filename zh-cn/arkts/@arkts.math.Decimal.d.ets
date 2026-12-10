@@ -242,9 +242,6 @@ declare class Decimal {
    * Decimal的构造函数。
    *
    * @param { Value } n - 构造Decimal时的初始值。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -307,9 +304,6 @@ declare class Decimal {
    * @param { Value } min - 限制的最小值。包含该值。
    * @param { Value } max - 限制的最大值。包含该值。
    * @returns { Decimal } 返回符合范围内的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200001 - The value of `min` is out of range.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -324,9 +318,6 @@ declare class Decimal {
    *
    * @param { Value } n - 加法运算的加数。
    * @returns { Decimal } 返回加法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -340,9 +331,6 @@ declare class Decimal {
    *
    * @param { Value } n - 减法运算的减数。
    * @returns { Decimal } 返回减法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -356,9 +344,6 @@ declare class Decimal {
    *
    * @param { Value } n - 乘法运算的乘数。
    * @returns { Decimal } 返回乘法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -372,9 +357,6 @@ declare class Decimal {
    *
    * @param { Value } n - 除法运算的除数。
    * @returns { Decimal } 返回除法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -388,9 +370,6 @@ declare class Decimal {
    *
    * @param { Value } n - 模运算的除数。
    * @returns { Decimal } 返回模运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -428,9 +407,6 @@ declare class Decimal {
    *
    * @param { Value } n - 幂运算的指数值。
    * @returns { Decimal } 返回幂运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -458,9 +434,6 @@ declare class Decimal {
    *
    * @param { Value } n - 对数计算的底数值。
    * @returns { Decimal } 返回对数运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -638,9 +611,6 @@ declare class Decimal {
    *
    * @param { Value } n - 待比较的值。
    * @returns { double } 返回该Decimal与n的比较结果。<br>1:该Decimal大于比较值。<br>-1:该Decimal小于比较值。<br>0:该Decimal等于比较值。<br>NaN:该Decimal与比较值有一个值为NaN。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -654,9 +624,6 @@ declare class Decimal {
    *
    * @param { Value } n - 待比较的值。
    * @returns { boolean } true表示该Decimal与比较值相等，false表示该Decimal与比较值不相等。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -670,9 +637,6 @@ declare class Decimal {
    *
    * @param { Value } n - 待比较的值。
    * @returns { boolean } true表示该Decimal大于比较值，false表示该Decimal小于等于比较值。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -686,9 +650,6 @@ declare class Decimal {
    *
    * @param { Value } n - 待比较的值。
    * @returns { boolean } true表示该Decimal大于等于比较值，false表示该Decimal小于比较值。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -702,9 +663,6 @@ declare class Decimal {
    *
    * @param { Value } n - 待比较的值。
    * @returns { boolean } true表示该Decimal小于比较值，false表示该Decimal大于等于比较值。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -718,9 +676,6 @@ declare class Decimal {
    *
    * @param { Value } n - 待比较的值。
    * @returns { boolean } true表示该Decimal小于等于比较值，false表示该Decimal大于比较值。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -806,9 +761,6 @@ declare class Decimal {
    *
    * @param { Value } n - 除法的除数值。
    * @returns { Decimal } 返回一个Decimal对象，其值是将此Decimal的值除以n值的整数部分。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1098,9 +1050,6 @@ declare class Decimal {
    *
    * @param { Value } maxDenominator - 分母的最大值。包含该值。
    * @returns { Decimal[] } 返回一个Decimal数组，该数组长度固定为2，其值表示为具有整数分子和整数分母的简单分数。且分子在前，分母在后。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1114,9 +1063,6 @@ declare class Decimal {
    *
    * @param { Value } n - 参考的指定值。
    * @returns { Decimal } 返回一个Decimal对象，为最接近原值的指定值的倍数值。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1131,9 +1077,6 @@ declare class Decimal {
    * @param { Value } n - 参考的指定值。
    * @param { Rounding } rounding 转换时使用的舍入模式。取值范围为0到8的整数。
    * @returns { Decimal } 返回一个Decimal对象，为最接近原值的指定值的倍数值。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200001 - The value of `rounding` is out of range.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1304,9 +1247,6 @@ declare class Decimal {
    *
    * @param { Value } n - 取绝对值的参数。
    * @returns { Decimal } 返回一个值为参数n的绝对值的Decimal。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1320,9 +1260,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要舍入的值。
    * @returns { Decimal } 返回舍入之后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1336,9 +1273,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要舍入的值。
    * @returns { Decimal } 返回舍入之后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1352,9 +1286,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要截断的值。
    * @returns { Decimal } 返回截断之后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1370,9 +1301,6 @@ declare class Decimal {
    * @param { Value } min - 限制的最小值。包含该值。
    * @param { Value } max - 限制的最大值。包含该值。
    * @returns { Decimal } 返回符合范围的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200001 - The value of `min` is out of range.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1388,9 +1316,6 @@ declare class Decimal {
    * @param { Value } x - 加法的一个加数。
    * @param { Value } y - 加法的另一个加数。
    * @returns { Decimal } 返回加法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1406,9 +1331,6 @@ declare class Decimal {
    *
    * @param { Value[] } n - 加数的序列。
    * @returns { Decimal } 返回加法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1423,9 +1345,6 @@ declare class Decimal {
    * @param { Value } x - 减法的被减数。
    * @param { Value } y - 减法的减数。
    * @returns { Decimal } 返回减法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1440,9 +1359,6 @@ declare class Decimal {
    * @param { Value } x - 乘法的被乘数。
    * @param { Value } y - 乘法的乘数。
    * @returns { Decimal } 返回乘法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1457,9 +1373,6 @@ declare class Decimal {
    * @param { Value } x - 除法的被除数。
    * @param { Value } y - 除法的除数。
    * @returns { Decimal } 返回除法运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1474,9 +1387,6 @@ declare class Decimal {
    * @param { Value } x - 模运算的被除数。
    * @param { Value } y - 模运算的除数。
    * @returns { Decimal } 返回模运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1490,9 +1400,6 @@ declare class Decimal {
    *
    * @param { Value } n - 取平方根的值。
    * @returns { Decimal } 返回平方根运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1506,9 +1413,6 @@ declare class Decimal {
    *
    * @param { Value } n - 取立方根的值。
    * @returns { Decimal } 返回立方根运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1523,9 +1427,6 @@ declare class Decimal {
    * @param { Value } base {double | string | Decimal} 幂运算的底数的值。
    * @param { Value } exponent {double | string | Decimal} 幂运算的指数值。
    * @returns { Decimal } 返回幂运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1540,9 +1441,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要求自然指数的值。
    * @returns { Decimal } 返回自然指数运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1558,9 +1456,6 @@ declare class Decimal {
    * @param { Value } n - 对数运算的真数。
    * @param { Value } base - 对数运算的底数。
    * @returns { Decimal } 返回对数运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1575,9 +1470,6 @@ declare class Decimal {
    *
    * @param { Value } n - 对数运算的真数。
    * @returns { Decimal } 返回自然对数运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1592,9 +1484,6 @@ declare class Decimal {
    *
    * @param { Value } n - 对数运算的真数。
    * @returns { Decimal } 返回以2为底的对数运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1609,9 +1498,6 @@ declare class Decimal {
    *
    * @param { Value } n - 对数运算的真数。
    * @returns { Decimal } 返回以10为底的对数运算后的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1626,9 +1512,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 以弧度为单位的值。
    * @returns { Decimal } 返回n的余弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1642,9 +1525,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 以弧度为单位的值。
    * @returns { Decimal } 返回n的正弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1658,9 +1538,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 以弧度为单位的值。
    * @returns { Decimal } 返回n的正切值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1674,9 +1551,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 需要求双曲函数的数值。
    * @returns { Decimal } 返回n的双曲余弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1690,9 +1564,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要求的双曲正弦值的值。
    * @returns { Decimal } 返回n的双曲正弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1706,9 +1577,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 需要求双曲函数的数值。
    * @returns { Decimal } 返回n的双曲正切值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1722,9 +1590,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要求反余弦值的值。
    * @returns { Decimal } 返回n的反余弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1739,9 +1604,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要求反正弦值的值。
    * @returns { Decimal } 返回n的反正弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1756,9 +1618,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要求反正切值的值。
    * @returns { Decimal } 返回n的反正切值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1773,9 +1632,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要求反双曲余弦值的值。
    * @returns { Decimal } 返回n的反双曲余弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1790,9 +1646,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 需要求反双曲函数的数值。
    * @returns { Decimal } 返回n的反双曲正弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1807,9 +1660,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 需要求反双曲函数的数值。
    * @returns { Decimal } 返回n的反双曲正切值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1825,9 +1675,6 @@ declare class Decimal {
    * @param { Value } y {double | string | Decimal} y坐标值，用于计算y/x的反正切值并确定象限。
    * @param { Value } x {double | string | Decimal} x坐标值，用于计算y/x的反正切值并确定象限。
    * @returns { Decimal } 返回-π到π范围内的"y/x"反正切值对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1842,9 +1689,6 @@ declare class Decimal {
    *
    * @param { Value[] } n - 需要求平方和的序列。
    * @returns { Decimal } 返回值为所有参数平方和的平方根的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1858,9 +1702,6 @@ declare class Decimal {
    *
    * @param { Value[] } n - 需要求最大值的序列。
    * @returns { Decimal } 返回所有参数中的最大值的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1874,9 +1715,6 @@ declare class Decimal {
    *
    * @param { Value[] } n - 需要求最小值的序列。
    * @returns { Decimal } 返回所有参数中的最小值的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1904,9 +1742,6 @@ declare class Decimal {
    * @param { Value } significantDigits {number} 随机值保留的有效数字。取值范围为[0, 1e9]的整数。[since 12 - 17]
    * @param { double } significantDigits 随机值保留的有效数字。取值范围为[0, 1e9]的整数。[since 18]
    * @returns { Decimal } 大于等于0小于1的随机值的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200061 - Crypto unavailable.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1926,9 +1761,6 @@ declare class Decimal {
    * @param { Value } n - 需要判断的值。
    * @returns { Decimal } 参数的符号判断结果 [since 12 - 17]
    * @returns { double } 参数的符号判断结果 [since 18]
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1942,9 +1774,6 @@ declare class Decimal {
    *
    * @param { Value } n - 需要舍入的值。
    * @returns { Decimal } 返回舍入之后的整数对应的Decimal对象实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1967,9 +1796,6 @@ declare class Decimal {
    *     crypto     {boolean}
    *     defaults   {true}
    * @returns { void }
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200001 - The value of `DecimalConfig.properties` is out of range.
    * @throws { BusinessError } 10200061 - Crypto unavailable.
    * @syscap SystemCapability.Utils.Lang

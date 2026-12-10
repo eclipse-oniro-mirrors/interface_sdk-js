@@ -241,9 +241,6 @@ declare class Decimal {
    * Return a new Decimal whose value is the absolute value of this Decimal.
    *
    * @param { Value } n {double | string | Decimal}
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -309,9 +306,6 @@ declare class Decimal {
    * @param { Value } min {double | string | Decimal}
    * @param { Value } max {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200001 - The value of `min` is out of range.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -327,9 +321,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -344,9 +335,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -361,9 +349,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -378,9 +363,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -395,9 +377,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal }the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -438,9 +417,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -471,9 +447,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -661,9 +634,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { double } the number type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -677,9 +647,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { boolean } the boolean type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -693,9 +660,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { boolean } the boolean type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -710,9 +674,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { boolean } the boolean type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -726,9 +687,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { boolean } the boolean type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -742,9 +700,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { boolean } the boolean type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -831,9 +786,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1130,9 +1082,6 @@ declare class Decimal {
    *
    * @param { Value } maxDenominator {double | string | Decimal}
    * @returns { Decimal[] } the Decimal[] type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1146,9 +1095,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1164,9 +1110,6 @@ declare class Decimal {
    * @param { Value } n {double | string | Decimal}
    * @param { Rounding } rounding Rounding mode. Integer, 0 to 8 inclusive.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200001 - The value of `rounding` is out of range.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1345,9 +1288,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1361,9 +1301,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1377,9 +1314,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1393,9 +1327,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1411,9 +1342,6 @@ declare class Decimal {
    * @param { Value } min {double | string | Decimal}
    * @param { Value } max {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200001 - The value of `min` is out of range.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1430,9 +1358,6 @@ declare class Decimal {
    * @param { Value } x {double | string | Decimal}
    * @param { Value } y {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1449,9 +1374,6 @@ declare class Decimal {
    *
    * @param { Value[] } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1467,9 +1389,6 @@ declare class Decimal {
    * @param { Value } x {double | string | Decimal}
    * @param { Value } y {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1485,9 +1404,6 @@ declare class Decimal {
    * @param { Value } x {double | string | Decimal}
    * @param { Value } y {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1503,9 +1419,6 @@ declare class Decimal {
    * @param { Value } x {double | string | Decimal}
    * @param { Value } y {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1521,9 +1434,6 @@ declare class Decimal {
    * @param { Value } x {double | string | Decimal}
    * @param { Value } y {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1538,9 +1448,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1555,9 +1462,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1573,9 +1477,6 @@ declare class Decimal {
    * @param { Value } base {double | string | Decimal} The base.
    * @param { Value } exponent {double | string | Decimal} The exponent.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1591,9 +1492,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1610,9 +1508,6 @@ declare class Decimal {
    * @param { Value } n {double | string | Decimal}
    * @param { Value } base {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1628,9 +1523,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1646,9 +1538,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1664,9 +1553,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1682,9 +1568,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1699,9 +1582,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1716,9 +1596,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1733,9 +1610,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1750,9 +1624,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1767,9 +1638,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1783,9 +1651,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1801,9 +1666,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1819,9 +1681,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1837,9 +1696,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1855,9 +1711,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1873,9 +1726,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1892,9 +1742,6 @@ declare class Decimal {
    * @param { Value } y {double | string | Decimal} The y-coordinate.
    * @param { Value } x {double | string | Decimal} The x-coordinate.
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1910,9 +1757,6 @@ declare class Decimal {
    *
    * @param { Value[] } n {double | string | Decimal} Decimal
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1926,9 +1770,6 @@ declare class Decimal {
    *
    * @param { Value[] } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1942,9 +1783,6 @@ declare class Decimal {
    *
    * @param { Value[] } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1973,9 +1811,6 @@ declare class Decimal {
    * @param { Value } significantDigits {number} Significant digits. Integer, 0 to MAX_DIGITS inclusive. [since 12 - 17]
    * @param { double } significantDigits Significant digits. Integer, 0 to MAX_DIGITS inclusive. [since 18]
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200061 - Crypto unavailable.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -1996,9 +1831,6 @@ declare class Decimal {
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type [since 12 - 17]
    * @returns { double } the Decimal type [since 18]
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -2012,9 +1844,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -2037,9 +1866,6 @@ declare class Decimal {
    *     crypto     {boolean}
    *     defaults   {true}
    * @returns { void }
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1. Incorrect parameter types;
-   *     2. Parameter verification failed.
    * @throws { BusinessError } 10200001 - The value of `DecimalConfig.properties` is out of range.
    * @throws { BusinessError } 10200061 - Crypto unavailable.
    * @syscap SystemCapability.Utils.Lang
