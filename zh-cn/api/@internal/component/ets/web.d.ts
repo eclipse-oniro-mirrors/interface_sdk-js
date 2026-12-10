@@ -1579,7 +1579,7 @@ declare enum WebContextMenuItemId {
 declare interface WebContextMenuOptions {
   /**
    * 上下文菜单项是否可用。
-   * 默认值：默认值：false。
+   * 默认值：false。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -6601,7 +6601,7 @@ declare interface MonitoredBlankScreenEventInfo {
 /**
  * 监测到白屏并完成根因归因时触发此回调。
  *
- * @param { MonitoredBlankScreenEventInfo } event - 监测到白屏并完成归因时的详细信息。
+ * @param { MonitoredBlankScreenEventInfo } event - 监测到白屏并完成根因归因时的详细信息。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.1 dynamic
@@ -9231,7 +9231,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   blankScreenDetectionConfig(detectConfig: BlankScreenDetectionConfig): WebAttribute;
 
   /**
-   * 设置是否开启白屏监控。开启白屏监控后，监测到白屏时会触发回调onMonitoredBlankScreen。
+   * 设置是否开启白屏监控。开启白屏监控后，监测到白屏并完成根因归因时会触发回调onMonitoredBlankScreen。当属性没有显式调用时，默认关闭白屏监控。
    *
    * @param { boolean } enable - 是否开启白屏监控。true表示开启，false表示关闭。
    * @returns { WebAttribute }
@@ -9906,9 +9906,9 @@ declare interface EmbedOptions {
    */
   supportCssDisplayChange?: boolean;
   /**
-   * 同层渲染组件是否支持CSS变换旋转和倾斜。
+   * 同层渲染组件是否支持CSS transform中的rotate和skew属性（rotate用于围绕定点旋转元素，skew用于倾斜元素）。
    *
-   * 该属性仅在enableNatvieEmbedMode开关打开时生效，不支持动态修改。
+   * 该属性仅在enableNativeEmbedMode开关打开时生效，不支持动态修改。
    *
    * 设置为**true**时，同层渲染组件可以正确处理CSS变换旋转/倾斜。
    *

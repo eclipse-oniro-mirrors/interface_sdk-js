@@ -1694,7 +1694,7 @@ declare enum WebContextMenuItemId {
 declare interface WebContextMenuOptions {
   /**
    * Whether the context menu item is enabled.
-   * Default value: Default value: false.
+   * Default value: false.
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -10156,7 +10156,8 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
 
   /**
    * Enables or disables the blank screen monitor. When the monitor is enabled, the onMonitoredBlankScreen callback
-   * will be triggered after blank screen is monitored.
+   * will be triggered after a blank screen is monitored and root cause attribution is complete. When this attribute
+   * is not explicitly called, the blank screen monitor is disabled by default.
    *
    * @param { boolean } enable - Whether to enable the blank screen monitor. The value **true** means to enable the
    *     monitor, and **false** means to disable it.
