@@ -170,6 +170,10 @@ declare namespace defaultAppManager {
    * 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型获取默认应用信息。使用
    * callback异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - 要查询的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -222,6 +226,10 @@ declare namespace defaultAppManager {
    * 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型获取默认应用信息。使用Promise
    * 异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - 要查询的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -249,6 +257,10 @@ declare namespace defaultAppManager {
    * 以同步方法根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型获取默认应用信息，使用
    * BundleInfo返回结果。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - 要查询的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -277,6 +289,10 @@ declare namespace defaultAppManager {
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型设置默认应用。使用callback异
    * 步回调。
    * 将应用设置为默认浏览器时，目标应用必须已被授予ohos.permission.DEFAULT_WEB_BROWSER权限，否则返回错误码18000001。 [since 26.0.1]
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户设置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要设置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -337,6 +353,10 @@ declare namespace defaultAppManager {
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型设置默认应用。使用Promise异步
    * 回调。
    * 将应用设置为默认浏览器时，目标应用必须已被授予ohos.permission.DEFAULT_WEB_BROWSER权限，否则返回错误码18000001。 [since 26.0.1]
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户设置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要设置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -367,6 +387,10 @@ declare namespace defaultAppManager {
    * 以同步方法根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型设置默认应用。
    * 将应用设置为默认浏览器时，目标应用必须已被授予ohos.permission.DEFAULT_WEB_BROWSER权限，否则返回错误码18000001。 [since 26.0.1]
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户设置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要设置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -427,6 +451,10 @@ declare namespace defaultAppManager {
    * 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型重置默认应用。使用callback异
    * 步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户重置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要重置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -477,6 +505,10 @@ declare namespace defaultAppManager {
    * 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型重置默认应用。使用Promise异步
    * 回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户重置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要重置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -502,6 +534,10 @@ declare namespace defaultAppManager {
   /**
    * 以同步方法根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型重置默认应用。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户重置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要重置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者

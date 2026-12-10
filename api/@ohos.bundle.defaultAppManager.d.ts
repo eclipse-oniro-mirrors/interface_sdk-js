@@ -181,6 +181,8 @@ declare namespace defaultAppManager {
    * media type format (either specified by **type** or **subtype**), or a
    * [uniform data type]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor}. This API uses an asynchronous
    * callback to return the result.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
@@ -238,6 +240,8 @@ declare namespace defaultAppManager {
    * media type format (either specified by **type** or **subtype**), or a
    * [uniform data type]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor}. This API uses a promise to
    * return the result.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
@@ -267,6 +271,8 @@ declare namespace defaultAppManager {
    * media type format (either specified by **type** or **subtype**), or a
    * [uniform data type]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor}. This API returns the result
    * synchronously.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
@@ -298,6 +304,8 @@ declare namespace defaultAppManager {
    * callback to return the result.
    * To set an application as the default browser, the target application must have been granted the
    * ohos.permission.DEFAULT_WEB_BROWSER permission. Otherwise, error 18000001 is returned. [since 26.0.1]
+   * To set the default application for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
@@ -363,6 +371,8 @@ declare namespace defaultAppManager {
    * return the result.
    * To set an application as the default browser, the target application must have been granted the
    * ohos.permission.DEFAULT_WEB_BROWSER permission. Otherwise, error 18000001 is returned. [since 26.0.1]
+   * To set the default application for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
@@ -397,6 +407,8 @@ declare namespace defaultAppManager {
    * synchronously.
    * To set an application as the default browser, the target application must have been granted the
    * ohos.permission.DEFAULT_WEB_BROWSER permission. Otherwise, error 18000001 is returned. [since 26.0.1]
+   * To set the default application for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
@@ -462,6 +474,8 @@ declare namespace defaultAppManager {
    * with the media type format (either specified by **type** or **subtype**), or a
    * [uniform data type]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor}. This API uses an asynchronous
    * callback to return the result.
+   * To reset the default application for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
@@ -515,6 +529,8 @@ declare namespace defaultAppManager {
    * type format (either specified by **type** or **subtype**), or a
    * [uniform data type]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor}. This API uses a promise to
    * return the result.
+   * To reset the default application for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
@@ -543,6 +559,8 @@ declare namespace defaultAppManager {
    * type format (either specified by **type** or **subtype**), or a
    * [uniform data type]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor}. This API returns the result
    * synchronously.
+   * To reset the default application for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - Type of the target application. It must be set to a value defined by
