@@ -1454,8 +1454,8 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000009 - An ability cannot be started or stopped in Wukong mode.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
-   * @throws { BusinessError } 16000074 - The caller does not exist.
-   * @throws { BusinessError } 16000075 - BackToCaller is not supported.
+   * @throws { BusinessError } 16000074 - The caller application does not exist.
+   * @throws { BusinessError } 16000075 - Current application does not support back to caller application.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @atomicservice
@@ -1493,8 +1493,8 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error. Possible causes: 1.Connect to system service failed;
    *     2.System service failed to communicate with dependency module.
-   * @throws { BusinessError } 16000074 - The caller does not exist.
-   * @throws { BusinessError } 16000075 - BackToCaller is not supported.
+   * @throws { BusinessError } 16000074 - The caller application does not exist.
+   * @throws { BusinessError } 16000075 - Current application does not support back to caller application.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @atomicservice
