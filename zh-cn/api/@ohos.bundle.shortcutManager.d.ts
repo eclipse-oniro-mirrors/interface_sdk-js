@@ -33,6 +33,10 @@ import { ShortcutInfo as _ShortcutInfo, ShortcutWant as _ShortcutWant, Parameter
 declare namespace shortcutManager {
   /**
    * 增加指定用户的快捷方式信息。使用Promise异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户添加快捷方式时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.MANAGE_SHORTCUTS
    * @param { ShortcutInfo } shortcutInfo - 快捷方式信息。
@@ -103,6 +107,10 @@ declare namespace shortcutManager {
 
   /**
    * 查询指定用户的所有快捷方式信息。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.MANAGE_SHORTCUTS
    * @param { int } userId - 被查询的用户ID。可以通过
@@ -223,6 +231,10 @@ declare namespace shortcutManager {
 
   /**
    * 查询指定用户下指定UIAbility的快捷方式信息。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or
    *     (ohos.permission.GET_BUNDLE_INFO_PRIVILEGED and ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS)

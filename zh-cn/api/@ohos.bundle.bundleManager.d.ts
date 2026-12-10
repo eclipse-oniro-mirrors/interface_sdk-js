@@ -1891,6 +1891,10 @@ declare namespace bundleManager {
    * 根据给定的bundleName、appFlags和userId获取ApplicationInfo。使用callback异步回调。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - 表示要查询的应用Bundle名称。
@@ -1919,6 +1923,10 @@ declare namespace bundleManager {
    * 根据给定的bundleName、appFlags和userId获取ApplicationInfo。使用Promise异步回调。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - 表示要查询的应用Bundle名称。
@@ -1962,6 +1970,10 @@ declare namespace bundleManager {
 
   /**
    * 根据给定的bundleFlags和userId获取系统中所有的BundleInfo。使用callback异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_INSTALLED_BUNDLE_LIST
    * @param { int } bundleFlags - 指定返回的BundleInfo所包含的信息。
@@ -1984,6 +1996,10 @@ declare namespace bundleManager {
 
   /**
    * 根据给定的bundleFlags和userId获取系统中所有的BundleInfo。使用Promise异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_INSTALLED_BUNDLE_LIST
    * @param { int } bundleFlags - 指定返回的BundleInfo所包含的信息。
@@ -2042,6 +2058,10 @@ declare namespace bundleManager {
 
   /**
    * 根据给定的appFlags和userId获取系统中所有的ApplicationInfo。使用callback异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_INSTALLED_BUNDLE_LIST
    * @param { int } appFlags - 指定返回的ApplicationInfo所包含的信息，具体取值及不同含义参考
@@ -2066,6 +2086,10 @@ declare namespace bundleManager {
 
   /**
    * 根据给定的appFlags和userId获取系统中所有的ApplicationInfo。使用Promise异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_INSTALLED_BUNDLE_LIST
    * @param { int } appFlags - 指定返回的ApplicationInfo所包含的信息，具体取值及不同含义参考
@@ -2304,6 +2328,10 @@ declare namespace bundleManager {
    * 根据给定的want、extensionAbilityType、extensionAbilityFlags和userId获取一个或多个ExtensionAbilityInfo。使用callback异步回调。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { Want } want - 表示包含要查询的应用Bundle名称的Want。
@@ -2335,6 +2363,10 @@ declare namespace bundleManager {
    * 根据给定的want、extensionAbilityType、extensionAbilityFlags和userId获取ExtensionAbilityInfo。使用Promise异步回调。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { Want } want - 表示包含要查询的应用Bundle名称的Want。
@@ -2365,6 +2397,10 @@ declare namespace bundleManager {
    * 以同步方法根据给定的want、extensionAbilityType、extensionAbilityFlags和userId获取ExtensionAbilityInfo。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { Want } want - 表示包含要查询的应用Bundle名称的Want。
@@ -2396,6 +2432,10 @@ declare namespace bundleManager {
    * 根据给定的want、extensionAbilityType、extensionAbilityFlags和userId获取ExtensionAbilityInfo，使用同步方式返回结果。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { Want } want - 表示包含要查询的应用Bundle名称的Want。
@@ -2427,6 +2467,10 @@ declare namespace bundleManager {
    * 根据给定的extensionAbilityType、extensionAbilityFlags和userId获取ExtensionAbilityInfo。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } extensionAbilityType - 表示自定义extensionAbility的类型。
@@ -3471,6 +3515,10 @@ declare namespace bundleManager {
    * 以同步方法根据给定的bundleName、applicationFlags和userId获取ApplicationInfo。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - 表示应用程序的bundleName。
@@ -3726,6 +3774,10 @@ declare namespace bundleManager {
    * 获取指定bundleName和userId的provision配置文件信息。使用callback异步回调。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 指定应用的bundleName。
@@ -3751,6 +3803,10 @@ declare namespace bundleManager {
    * 根据bundleName和userId获取应用的provision配置文件信息。使用Promise异步回调。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 指定的bundleName。
@@ -3775,6 +3831,10 @@ declare namespace bundleManager {
    * 以同步方法根据bundleName和userId获取应用的provision配置文件信息并返回结果。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 指定的bundleName。
@@ -3906,6 +3966,10 @@ declare namespace bundleManager {
    * 以同步的方法根据给定的profileType、bundleName和moduleName查询相应配置文件的JSON字符串。
    *
    * 获取调用方自己的配置文件时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { ProfileType } profileType - 表示要查询的配置文件类型。
@@ -4358,6 +4422,10 @@ declare namespace bundleManager {
    * 根据bundleName、分身索引、[bundleFlags]{@link bundleManager.BundleFlag}以及用户ID查询主应用或分身应用或沙箱应用的BundleInfo。使用Promise异步回调。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 表示要查询的应用Bundle名称。
@@ -4387,6 +4455,10 @@ declare namespace bundleManager {
    * 根据bundleName、[bundleFlags]{@link bundleManager.BundleFlag}以及用户ID查询主应用和分身应用的BundleInfo列表。使用Promise异步回调。
    *
    * 获取调用方自身的信息时不需要权限。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 表示要查询的应用Bundle名称。
@@ -4464,6 +4536,10 @@ declare namespace bundleManager {
 
   /**
    * 根据给定的hostBundleName和userId获取所有的PluginBundleInfo。使用Promise异步回调。接口调用失败时可能返回空数组，需校验返回值后使用。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } hostBundleName - 表示安装插件的应用包名。
@@ -4557,6 +4633,10 @@ declare namespace bundleManager {
 
   /**
    * 恢复指定用户下指定应用或分身应用的备份数据。使用Promise异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户恢复备份数据时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.RECOVER_BUNDLE
    * @param { string } bundleName - 要恢复备份的应用包名。
@@ -4579,6 +4659,10 @@ declare namespace bundleManager {
 
   /**
    * 删除指定用户下指定应用或分身应用的备份数据。使用Promise异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户删除备份数据时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.CLEAN_APPLICATION_DATA
    * @param { string } bundleName - 要删除备份的应用包名。

@@ -1967,6 +1967,9 @@ declare namespace bundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - Bundle name.
    * @param { int } appFlags - Information contained in the returned ApplicationInfo. For details about the values and
@@ -1995,6 +1998,9 @@ declare namespace bundleManager {
    * promise to return the result.
    *
    * No permission is required for obtaining the caller's own information.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - Bundle name.
@@ -2041,6 +2047,8 @@ declare namespace bundleManager {
   /**
    * Obtains all the bundle information in the system based on the given bundle flags and user ID. This API uses an
    * asynchronous callback to return the result.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_INSTALLED_BUNDLE_LIST
    * @param { int } bundleFlags - Type of the bundle information to obtain.
@@ -2064,6 +2072,8 @@ declare namespace bundleManager {
   /**
    * Obtains all the bundle information in the system based on the given bundle flags and user ID. This API uses a
    * promise to return the result.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_INSTALLED_BUNDLE_LIST
    * @param { int } bundleFlags - Type of the bundle information to obtain.
@@ -2125,6 +2135,8 @@ declare namespace bundleManager {
   /**
    * Obtains all the application information in the system based on the given application flags and user ID. This API
    * uses an asynchronous callback to return the result.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_INSTALLED_BUNDLE_LIST
    * @param { int } appFlags - Information contained in the returned ApplicationInfo. For details about the values and
@@ -2150,6 +2162,8 @@ declare namespace bundleManager {
   /**
    * Obtains all the application information in the system based on the given application flags and user ID. This API
    * uses a promise to return the result.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_INSTALLED_BUNDLE_LIST
    * @param { int } appFlags - Information contained in the returned ApplicationInfo. For details about the values and
@@ -2407,6 +2421,9 @@ declare namespace bundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { Want } want - Want containing the bundle name to query.
    * @param { ExtensionAbilityType } extensionAbilityType - Type of the ExtensionAbility.
@@ -2439,6 +2456,9 @@ declare namespace bundleManager {
    * and user ID. This API uses a promise to return the result.
    *
    * No permission is required for obtaining the caller's own information.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { Want } want - Want containing the bundle name to query.
@@ -2473,6 +2493,9 @@ declare namespace bundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { Want } want - Want containing the bundle name to query.
    * @param { ExtensionAbilityType } extensionAbilityType - Type of the ExtensionAbility.
@@ -2506,6 +2529,9 @@ declare namespace bundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { Want } want - Want containing the bundle name to query.
    * @param { string } extensionAbilityType - Type of the custom ExtensionAbility.
@@ -2538,6 +2564,9 @@ declare namespace bundleManager {
    * ID.
    *
    * No permission is required for obtaining the caller's own information.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } extensionAbilityType - Type of the custom ExtensionAbility.
@@ -3647,6 +3676,9 @@ declare namespace bundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - Bundle name.
    * @param { int } applicationFlags - Information contained in the ApplicationInfo object to be returned. For details
@@ -3952,6 +3984,9 @@ declare namespace bundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
    * @param { int } userId - User ID, which can be obtained by calling
@@ -3978,6 +4013,9 @@ declare namespace bundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
    * @param { int } userId - User ID, which can be obtained by calling
@@ -4002,6 +4040,9 @@ declare namespace bundleManager {
    * synchronously.
    *
    * No permission is required for obtaining the caller's own information.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
@@ -4099,6 +4140,9 @@ declare namespace bundleManager {
    * returns the result synchronously.
    *
    * No permission is required for obtaining the caller's own profile.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { ProfileType } profileType - Type of the profile.
@@ -4591,6 +4635,9 @@ declare namespace bundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
    * @param { int } appIndex - Application index, used to identify different application instances. The value is an
@@ -4621,6 +4668,9 @@ declare namespace bundleManager {
    * [bundleFlags]{@link bundleManager.BundleFlag}, and user ID. This API uses a promise to return the result.
    *
    * No permission is required for obtaining the caller's own information.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
@@ -4701,6 +4751,8 @@ declare namespace bundleManager {
   /**
    * Obtains all PluginBundleInfo based on the given hostBundleName and userId. This API uses a promise to return the
    * result. An empty array may be returned if the API call fails. Verify the return value before using it.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } hostBundleName - Bundle name of the target application.
@@ -4822,6 +4874,8 @@ declare namespace bundleManager {
   /**
    * Restores the backup data for a specified application or application clone under a specified user. This API uses a
    * promise to return the result.
+   * To restore backup data for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.RECOVER_BUNDLE
    * @param { string } bundleName - Bundle name of the application.
@@ -4846,6 +4900,8 @@ declare namespace bundleManager {
   /**
    * Deletes the backup data for a specified application or application clone under a specified user. This API uses a
    * promise to return the result.
+   * To delete backup data for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.CLEAN_APPLICATION_DATA
    * @param { string } bundleName - Bundle name of the application.
