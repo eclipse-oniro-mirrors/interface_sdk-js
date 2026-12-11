@@ -17849,12 +17849,13 @@ declare namespace photoAccessHelper {
      */
     AI_SEARCH_TOOL_TYPE = 14,
     /**
-     * Pet orientation tool type.
+     * Pet face orientation detection type. used to detect an orientation of a pet's face in an asset, and a detection
+     * result may be used to obtain a picture asset in which the pet's face faces are facing.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @stagemodelonly
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     PET_ORIENTATION_TOOL_TYPE = 15
   }
