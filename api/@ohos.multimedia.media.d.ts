@@ -3362,7 +3362,10 @@ declare namespace media {
      *     for DASH/HLS network stream video track switching.<br>HLS network stream video is supported since API version
      *     24. [since 26.0.0]
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - The parameter check failed. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @stagemodelonly
@@ -3380,7 +3383,10 @@ declare namespace media {
      *     [MediaDescription]{@link @ohos.multimedia.media:media.MediaDescription} by calling
      *     [getTrackDescription]{@link media.AVPlayer.getTrackDescription()}.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - The parameter check failed. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice
@@ -3412,8 +3418,10 @@ declare namespace media {
      * @param { MediaSource } src - Source of the streaming media to pre-download.
      * @param { PlaybackStrategy } strategy - strategy for playing the pre-downloaded streaming media.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice
@@ -3459,7 +3467,10 @@ declare namespace media {
      *     default value is the remaining bytes from the offset in the file. An invalid value causes a failure to parse
      *     subtitle assets. The default value is **0**. Unit:Byte.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - The parameter check failed. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice
@@ -3474,7 +3485,10 @@ declare namespace media {
      *
      * @param { string } url - Address of the external subtitle file.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - The parameter check failed. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice
@@ -3567,8 +3581,10 @@ declare namespace media {
      *
      * @param { PlaybackStrategy } strategy - Playback strategy.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Incorrect parameter types. 2. Parameter
-     *     verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice
@@ -3590,7 +3606,10 @@ declare namespace media {
      *     , video playback strategies are also supported. This parameter specifies whether to disable or enable the
      *     video image. **true** to disable, false otherwise.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - The parameter check failed. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice
@@ -3626,7 +3645,10 @@ declare namespace media {
      * @param { SeekMode } [mode] - Seek mode, which can be **SeekMode.SEEK_PREV_SYNC** or **SeekMode.SEEK_CLOSEST**.<br
      *     >The default value is **SeekMode.SEEK_PREV_SYNC**.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - The parameter check failed. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice
@@ -4255,8 +4277,10 @@ declare namespace media {
      * @param { drm.MediaKeySession } mediaKeySession - Decryption session.
      * @param { boolean } secureVideoPath - Secure video channel. **true** if a secure video channel is selected,
      *     **false** otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice [since 12]
      * @since 11 dynamic
@@ -4760,9 +4784,15 @@ declare namespace media {
      * @param { 'error' } type - Event type, which is **'error'** in this case. This event can be triggered by both user
      *     operations and the system.
      * @param { ErrorCallback } callback - Callback used to return the error code ID and error message.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 401 - The parameter check failed.
-     * @throws { BusinessError } 801 - Capability not supported.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes: 
+     *                                 1. The hardware does not support the capability; 
+     *                                 2. The chip does not support the capability; 
+     *                                 3. A dependent service feature is not supported.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error. [since 9 - 13]
@@ -4815,8 +4845,10 @@ declare namespace media {
      *     this case.
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - Callback used to return the output device
      *     descriptor of the current audio stream and the change reason.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice [since 12]
      * @since 11 dynamic
@@ -4833,8 +4865,10 @@ declare namespace media {
      *     descriptor of the current audio stream and the change reason. If this parameter is specified, only the
      *     specified callback is unregistered. Otherwise, all callbacks associated with the
      *     **audioOutputDeviceChangeWithInfo** event will be unregistered.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @atomicservice [since 12]
      * @since 11 dynamic
@@ -5176,9 +5210,15 @@ declare namespace media {
      * Register listens for playback error events.
      *
      * @param { ErrorCallback } callback - Callback used to listen for the playback error event.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 401 - The parameter check failed.
-     * @throws { BusinessError } 801 - Capability not supported.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes: 
+     *                                 1. The hardware does not support the capability; 
+     *                                 2. The chip does not support the capability; 
+     *                                 3. A dependent service feature is not supported.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400104 - Time out.
@@ -5210,8 +5250,10 @@ declare namespace media {
      * connected or disconnected by referring to Responding to Audio Output Device Changes.
      *
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - Callback used to listen device change event.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @since 23 static
      */
@@ -5460,8 +5502,10 @@ declare namespace media {
      *
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } [callback] - Callback used to return the output device
      *     descriptor of the current audio stream and the change reason.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @since 23 static
      */
