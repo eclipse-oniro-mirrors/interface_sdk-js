@@ -11659,7 +11659,7 @@ declare namespace media {
      *
      * @param { AVScreenCaptureRecordConfig } config - Screen capture parameters to set.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes: 
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 
      *     1. Mandatory parameters are left unspecified.
      *     2. Incorrect parameter types.
      *     3. Parameter verification failed. Return by promise.
