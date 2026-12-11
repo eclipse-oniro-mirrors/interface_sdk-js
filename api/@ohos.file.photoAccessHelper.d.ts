@@ -17849,14 +17849,14 @@ declare namespace photoAccessHelper {
      */
     AI_SEARCH_TOOL_TYPE = 14,
     /**
-     * Pet face orientation tool type.
+     * Pet orientation tool type.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.0.1 dynamic&static
      */
-    PET_FACE_ORIENTATION_TOOL_TYPE = 15
+    PET_ORIENTATION_TOOL_TYPE = 15
   }
 
   /**

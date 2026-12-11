@@ -16963,14 +16963,14 @@ declare namespace photoAccessHelper {
      */
     AI_SEARCH_TOOL_TYPE = 14,
     /**
-     * 宠物面部朝向识别工具类型。
+     * 宠物朝向识别工具类型。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @stagemodelonly
      * @since 26.0.1 dynamic&static
      */
-    PET_FACE_ORIENTATION_TOOL_TYPE = 15
+    PET_ORIENTATION_TOOL_TYPE = 15
   }
 
   /**
