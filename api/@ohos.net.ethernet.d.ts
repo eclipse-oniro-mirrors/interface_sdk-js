@@ -215,18 +215,20 @@ declare namespace ethernet {
   function getAllActiveIfaces(): Promise<Array<string>>;
 
   /**
-   * Registers the observer for NIC hot swap events. This API uses an asynchronous callback to return the result.
+   * Registers a listener for network card hot-swap events. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
    * @param { 'interfaceStateChange' } type - Event type. The value is **interfaceStateChange**.
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the
-   *     result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - Callback used to return the result. [since 11]
+   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 -
+   *     10]
+   * @param { Callback<InterfaceStateInfo> } callback - Callback invoked to return the Ethernet card status information.
+   *     [since 11]
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 10 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 10 dynamic
    */
   function on(type: 'interfaceStateChange', callback: Callback<InterfaceStateInfo>): void;
@@ -235,29 +237,32 @@ declare namespace ethernet {
    * Register a callback for the ethernet interface active state change.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } callback - Including iface Indicates the ethernet interface,
-   *     and active Indicates whether the interface is active.
+   * @param { Callback<InterfaceStateInfo> } callback - Including iface Indicates the ethernet interface, and active
+   *     Indicates whether the interface is active.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 26.0.1 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 26.0.1 static
    */
   function onInterfaceStateChange(callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * Unregisters the observer for NIC hot swap events. This API uses an asynchronous callback to return the result.
+   * Unregisters the listener for network card hot-swap events. This API uses an asynchronous callback to return the
+   * result.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
    * @param { 'interfaceStateChange' } type - Event type. The value is **interfaceStateChange**.
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the
-   *     result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - Callback used to return the result. [since 11]
+   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 - 10]
+   * @param { Callback<InterfaceStateInfo> } callback - Callback invoked to return the Ethernet card status information.
+   *     [since 11]
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 10 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 10 dynamic
    */
   function off(type: 'interfaceStateChange', callback?: Callback<InterfaceStateInfo>): void;
@@ -266,12 +271,13 @@ declare namespace ethernet {
    * Unregister a callback from the ethernet interface active state change.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } [callback] - Including iface Indicates the ethernet interface,
-   *     and active Indicates whether the interface is active.
+   * @param { Callback<InterfaceStateInfo> } [callback] - Including iface Indicates the ethernet interface, and active
+   *     Indicates whether the interface is active.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 26.0.1 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 26.0.1 static
    */
   function offInterfaceStateChange(callback?: Callback<InterfaceStateInfo>): void;
