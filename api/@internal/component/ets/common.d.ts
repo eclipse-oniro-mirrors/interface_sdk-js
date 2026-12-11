@@ -9139,7 +9139,6 @@ declare enum LayoutSafeAreaType {
 /**
  * Define the edges for expanding the safe area in layout.
  *
- * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
