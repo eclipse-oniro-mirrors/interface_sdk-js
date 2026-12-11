@@ -1408,6 +1408,10 @@ declare namespace volumeManager {
    * @permission ohos.permission.GET_STORAGE_VOLUME_INFO
    * @returns { Promise<Array<LocalDiskInfo>> } Promise used to return the local disk hardware information list.
    * @throws { BusinessError } 201 - Permission verification failed.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 13600001 - IPC error.
    * @syscap SystemCapability.FileManagement.StorageService.Volume
    * @stagemodelonly
@@ -1424,6 +1428,10 @@ declare namespace volumeManager {
    * @returns { Promise<int> } Promise used to return the power cycle count of the disk.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 13600001 - IPC error.
    * @throws { BusinessError } 13600002 - The file system is not supported.
    * @throws { BusinessError } 13600008 - The object does not exist.
@@ -1442,6 +1450,10 @@ declare namespace volumeManager {
    * @returns { Promise<int> } Promise used to return the power-on hours of the disk.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 13600001 - IPC error.
    * @throws { BusinessError } 13600002 - The file system is not supported.
    * @throws { BusinessError } 13600008 - The object does not exist.
