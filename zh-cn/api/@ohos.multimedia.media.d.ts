@@ -11364,7 +11364,7 @@ declare namespace media {
      * frameHeight（视频高度）等。详细配置说明请参考{@link AVScreenCaptureRecordConfig}。文件（通常是MP4）需要先由开发者创建，
      * 并赋予写权限，再将文件fd传给此参数。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes: 
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 
      *     1. Mandatory parameters are left unspecified.
      *     2. Incorrect parameter types.
      *     3. Parameter verification failed. Return by promise.
