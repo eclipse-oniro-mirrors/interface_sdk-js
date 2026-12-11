@@ -391,6 +391,8 @@ export default interface DataShareResultSet {
    * of the result set to the row following the last fetched row.
    *
    * @param { int } maxCount - Indicates the maximum number of rows to obtain.
+   * @param { int } position - Indicates the starting position to obtain data. It must be a non-negative integer.
+   *                            If not specified, data is obtained starting from the current row.
    * @returns { Promise<ValuesBucket[]> } Returns the values of all columns of the specified rows.
    * @throws { BusinessError } 202 - Not System Application.
    * @throws { BusinessError } 15600000 - Internal error. Possible causes: System error.
@@ -400,9 +402,9 @@ export default interface DataShareResultSet {
    * @syscap SystemCapability.DistributedDataManager.DataShare.Core
    * @systemapi
    * @stagemodelonly
-   * @since 26.0.0 dynamic&static
+   * @since 26.1.0 dynamic&static
    */
-  getRows(maxCount: int): Promise<ValuesBucket[]>;
+  getRows(maxCount: int, position?: int): Promise<ValuesBucket[]>;
 
   /**
    * Obtains the values of all columns in the current row.
@@ -415,7 +417,7 @@ export default interface DataShareResultSet {
    * @syscap SystemCapability.DistributedDataManager.DataShare.Core
    * @systemapi
    * @stagemodelonly
-   * @since 26.0.0 dynamic&static
+   * @since 26.1.0 dynamic&static
    */
   getRow(): ValuesBucket;
 }
