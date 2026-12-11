@@ -6076,6 +6076,8 @@ declare namespace photoAccessHelper {
     processedCount: int;
     /**
      * Error code. The value is 0 while running or when completed successfully.
+     * In a FAILED event, typical error codes are 23800305 (rebuild failed, such as insufficient space or import failure)
+     * and 23800307 (local recovery sources are unavailable).
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -6106,7 +6108,8 @@ declare namespace photoAccessHelper {
     /**
      * Requests a rebuild of a damaged media database from local recovery sources.
      * Subscribe to rebuild progress events before calling to observe completion or failure.
-     * With a pending completion and no active task, the API clears the completion before admission.
+     * With a pending completion and no active task, the pending completion is cleared only after the new request is
+     * accepted; rejected requests preserve the pending completion until clearRebuildInfo is called.
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { RebuildOptions } [options] - Reserved options. Defaults to an empty object.
@@ -6203,6 +6206,7 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
+     * @throws { BusinessError } 23800310 - Failed to read the rebuild state or unregister the callback.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 26.1.0 dynamic
@@ -6218,6 +6222,7 @@ declare namespace photoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
+     * @throws { BusinessError } 23800310 - Failed to read the rebuild state or unregister the callback.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 26.1.0 static

@@ -5989,6 +5989,7 @@ declare namespace photoAccessHelper {
     processedCount: int;
     /**
      * 错误码。重建进行中或成功完成时为0。
+     * 在FAILED终态事件中，常见错误码包括23800305（重建失败，如空间不足或导入失败）和23800307（本地恢复源不可用）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -6019,7 +6020,7 @@ declare namespace photoAccessHelper {
     /**
      * 请求基于本地恢复源重建损坏的媒体库数据库。
      * 建议调用前先订阅重建进度事件，以接收最终成功或失败结果。
-     * 无活动任务但存在待确认结果时，先清除该结果，再执行重建准入校验。
+     * 无活动任务但存在待确认结果时，仅在新一轮重建准入通过并受理后清除旧结果；被拒绝的请求会保留待确认结果，直至调用clearRebuildInfo清除。
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { RebuildOptions } [options] - 预留选项，默认值为空对象。
@@ -6109,6 +6110,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
      * @throws { BusinessError } 23800151 - 场景参数校验失败。
+     * @throws { BusinessError } 23800310 - 读取重建状态或取消订阅失败。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 26.1.0 dynamic
@@ -6123,6 +6125,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
      * @throws { BusinessError } 23800151 - 场景参数校验失败。
+     * @throws { BusinessError } 23800310 - 读取重建状态或取消订阅失败。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @since 26.1.0 static
