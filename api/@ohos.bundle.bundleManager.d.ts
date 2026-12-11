@@ -2832,8 +2832,9 @@ declare namespace bundleManager {
    *     <br>The value **0** means to clear the cache of the main application. A value greater than 0 means to clear the
    *     cache data of the application clone.
    * @returns { Promise<long> } Promise that returns the size of the cleared cache, in bytes.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 17700001 - The specified bundleName is not found.
    * @throws { BusinessError } 17700030 - The specified bundle does not support clearing of cache files.
    * @throws { BusinessError } 17700061 - AppIndex not in valid range.
@@ -2851,8 +2852,9 @@ declare namespace bundleManager {
    *
    * @permission ohos.permission.REMOVE_CACHE_FILES
    * @returns { Promise<long> } Promise that returns the size of the cleared cache, in bytes.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 17700101 - Bundle manager service exception.
    * @throws { BusinessError } 17700102 - The cache cleaning task is in progress. Please try again later.
    * @syscap SystemCapability.BundleManager.BundleFramework.Core
