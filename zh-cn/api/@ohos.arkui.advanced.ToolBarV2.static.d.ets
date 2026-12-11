@@ -601,7 +601,7 @@ export declare struct ToolBarV2 {
   toolBarList: ToolBarV2Item[];
   /**
    * 定义ToolBarV2激活项的索引，默认值为-1，即无工具栏子项为激活态。
-   * 取值范围：[-1,4]。仅用于ToolBarV2Item组成的普通工具栏。
+   * 取值范围：[-1,4]。仅用于ToolBarV2Item组成的普通工具栏，对子项为AdvancedToolBarV2Item的高级工具栏无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
