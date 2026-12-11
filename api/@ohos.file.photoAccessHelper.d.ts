@@ -5989,7 +5989,7 @@ declare namespace photoAccessHelper {
      */
     COMPLETED = 4,
     /**
-     * The rebuild failed. This terminal state is delivered only by the rebuildProgress event.
+     * The rebuild failed. This terminal state is delivered only through rebuild progress events.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -6167,7 +6167,6 @@ declare namespace photoAccessHelper {
      * Subscribes to media database rebuild progress and terminal events.
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @param { 'rebuildProgress' } type - Event type. The value is fixed at **'rebuildProgress'**.
      * @param { Callback<RebuildProgressInfo> } callback - Callback invoked when rebuild progress is reported.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -6176,23 +6175,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - Failed to read the rebuild state.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
-     * @since 26.1.0 dynamic
-     */
-    on(type: 'rebuildProgress', callback: Callback<RebuildProgressInfo>): void;
-
-    /**
-     * Subscribes to media database rebuild progress and terminal events.
-     *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @param { Callback<RebuildProgressInfo> } callback - Callback invoked when rebuild progress is reported.
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
-     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
-     * @throws { BusinessError } 23800310 - Failed to read the rebuild state.
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @since 26.1.0 static
+     * @since 26.1.0 dynamic&static
      */
     onRebuildProgress(callback: Callback<RebuildProgressInfo>): void;
 
@@ -6200,7 +6183,6 @@ declare namespace photoAccessHelper {
      * Unsubscribes from media database rebuild progress events.
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @param { 'rebuildProgress' } type - Event type. The value is fixed at **'rebuildProgress'**.
      * @param { Callback<RebuildProgressInfo> } [callback] - Callback to remove. Omit to remove all listeners.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -6209,23 +6191,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - Failed to read the rebuild state or unregister the callback.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
-     * @since 26.1.0 dynamic
-     */
-    off(type: 'rebuildProgress', callback?: Callback<RebuildProgressInfo>): void;
-
-    /**
-     * Unsubscribes from media database rebuild progress events.
-     *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @param { Callback<RebuildProgressInfo> } [callback] - Callback to remove. Omit to remove all listeners.
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
-     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
-     * @throws { BusinessError } 23800310 - Failed to read the rebuild state or unregister the callback.
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @since 26.1.0 static
+     * @since 26.1.0 dynamic&static
      */
     offRebuildProgress(callback?: Callback<RebuildProgressInfo>): void;
     /**

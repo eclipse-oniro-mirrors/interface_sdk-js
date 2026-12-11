@@ -5902,7 +5902,7 @@ declare namespace photoAccessHelper {
      */
     COMPLETED = 4,
     /**
-     * 重建失败。该终态仅通过rebuildProgress事件上报。
+     * 重建失败。该终态仅通过重建进度事件上报。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -6074,7 +6074,6 @@ declare namespace photoAccessHelper {
      * 订阅媒体库数据库重建进度和终态事件。
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @param { 'rebuildProgress' } type - 事件类型，固定为**'rebuildProgress'**。
      * @param { Callback<RebuildProgressInfo> } callback - 重建进度上报回调。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
@@ -6082,22 +6081,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - 读取重建状态失败。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
-     * @since 26.1.0 dynamic
-     */
-    on(type: 'rebuildProgress', callback: Callback<RebuildProgressInfo>): void;
-
-    /**
-     * 订阅媒体库数据库重建进度和终态事件。
-     *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @param { Callback<RebuildProgressInfo> } callback - 重建进度上报回调。
-     * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
-     * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
-     * @throws { BusinessError } 23800151 - 场景参数校验失败。
-     * @throws { BusinessError } 23800310 - 读取重建状态失败。
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @since 26.1.0 static
+     * @since 26.1.0 dynamic&static
      */
     onRebuildProgress(callback: Callback<RebuildProgressInfo>): void;
 
@@ -6105,7 +6089,6 @@ declare namespace photoAccessHelper {
      * 取消订阅媒体库数据库重建进度事件。
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @param { 'rebuildProgress' } type - 事件类型，固定为**'rebuildProgress'**。
      * @param { Callback<RebuildProgressInfo> } [callback] - 待取消的回调；省略时取消当前进程全部监听。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
@@ -6113,22 +6096,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - 读取重建状态或取消订阅失败。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
-     * @since 26.1.0 dynamic
-     */
-    off(type: 'rebuildProgress', callback?: Callback<RebuildProgressInfo>): void;
-
-    /**
-     * 取消订阅媒体库数据库重建进度事件。
-     *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @param { Callback<RebuildProgressInfo> } [callback] - 待取消的回调；省略时取消当前进程全部监听。
-     * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
-     * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
-     * @throws { BusinessError } 23800151 - 场景参数校验失败。
-     * @throws { BusinessError } 23800310 - 读取重建状态或取消订阅失败。
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @systemapi
-     * @since 26.1.0 static
+     * @since 26.1.0 dynamic&static
      */
     offRebuildProgress(callback?: Callback<RebuildProgressInfo>): void;
     /**
