@@ -22,11 +22,15 @@ import { Callback } from './@ohos.base';
 import window from './@ohos.window';
 /**
  * The **uiExtension** module provides APIs for the
- * [EmbeddedUIExtensionAbility](docroot://application-models/embeddeduiextensionability.md) (or
+ * [EmbeddedUIExtensionAbility](docroot://application-models/embeddeduiextensionability.md)(or
  * [UIExtensionAbility]{@link @ohos.app.ability.UIExtensionAbility:UIExtensionAbility}) to obtain the host application
  * window information or the information about the corresponding
- * [EmbeddedComponent]{@link EmbeddedComponent}<!--Del--> (or
- * [UIExtensionComponent]{@link UIExtensionComponent})<!--DelEnd--> component.
+ * [EmbeddedComponent]{@link @global:EmbeddedComponent}<!--Del--> (or UIExtensionComponent)<!--DelEnd--> component.
+ * 
+ * > **NOTE**
+ * >
+ * > The initial APIs of this module are supported since API version 12. Updates will be marked with a superscript to
+ * > indicate their earliest API version.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -217,25 +221,27 @@ declare namespace uiExtension {
 
     /**
      * Sets whether to hide non-secure windows. This API uses a promise to return the result.
-     *
+     * 
      * > **NOTE**
      * >
      * > - A non-secure window refers to any window that may obstruct the
-     * > [EmbeddedComponent]{@link EmbeddedComponent} or
-     * > [UIExtensionComponent]{@link UIExtensionComponent}, such as global floating windows
-     * > , host subwindows, and dialog box windows created by the host application (excluding windows of these types
-     * > created by system applications).
+     * > [EmbeddedComponent]{@link @global:EmbeddedComponent}(or
+     * > **UIExtensionComponent**) component, such as global floating windows, host subwindows, and dialog box windows
+     * > created by the host window
+     * > (excluding windows of these types created by system applications).
      * >
-     * > - When using the **EmbeddedComponent** or **UIExtensionComponent** to display sensitive information, call this
-     * > API to hide non-secure windows and prevent information obstruction. Hidden non-secure windows will reappear
-     * > when the **EmbeddedComponent** or **UIExtensionComponent** is hidden or destroyed.
+     * > - When using the **EmbeddedComponent**(or **UIExtensionComponent**) component to display sensitive operation
+     * > prompts, you can choose to hide non-secure windows to protect the prompts from being obscured. When the
+     * > **EmbeddedComponent**(or
+     * > **UIExtensionComponent**) component is not displayed or is destroyed, the non-secure windows will be displayed
+     * > again.
      * >
-     * > - On PCs/2-in-1 devices, global floating windows within non-secure windows remain visible when
-     * > **hideNonSecureWindows(true)** is called.
+     * > - For PCs/2-in-1 devices, when **hideNonSecureWindows(true)** is called, global floating windows within the
+     * > non-secure windows are not hidden.
      *
      * @permission ohos.permission.ALLOW_SHOW_NON_SECURE_WINDOWS
-     * @param { boolean } shouldHide - Whether to hide non-secure windows. The value **true** means to hide non-secure
-     *     windows, and **false** means the opposite.
+     * @param { boolean } shouldHide - Whether to hide non-secure windows. The value **true** means to hide
+     *     non-secure windows, and **false** means the opposite.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:

@@ -5479,22 +5479,6 @@ declare namespace wifiManager {
   function getWifiCapability(capability: WifiCapability): boolean;
 
   /**
-   * Get special Wi-Fi info
-   *
-   * @permission ohos.permission.GET_WIFI_INFO
-   * @returns { SpecialWifiInfo } Returns the special Wi-Fi info.
-   * @throws { BusinessError } 201 - Permission verification failed.
-   *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 2501000 - The Wi-Fi service is not started properly, or there is an Wi-Fi service error.
-   * @syscap SystemCapability.Communication.WiFi.STA
-   * @systemapi Hide this for inner system use.
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  function getSpecialWifiInfo(): SpecialWifiInfo;
-
-  /**
    * Query whether Wi-Fi is available
    *
    * @returns { boolean } Returns {@code true} if the Wi-Fi is available, returns {@code false} otherwise.

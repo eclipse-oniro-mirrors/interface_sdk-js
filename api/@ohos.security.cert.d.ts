@@ -828,11 +828,6 @@ declare namespace cert {
     /**
      * Obtains the X.509 certificate serial number.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 10. Use
-     * > [X509Cert.getCertSerialNumber()]{@link cert.X509Cert.getCertSerialNumber} instead.
-     *
      * @returns { number } X.509 certificate serial number obtained.
      * @syscap SystemCapability.Security.Cert
      * @since 9 dynamiconly
@@ -1509,11 +1504,6 @@ declare namespace cert {
   /**
    * Provides APIs for operating on a revoked certificate entry in a CRL.
    *
-   * > **NOTE**
-   * >
-   * > This API is supported since API version 9 and deprecated since API version 11. Use
-   * > [X509CRLEntry()]{@link cert.X509CRLEntry} instead.
-   *
    * @syscap SystemCapability.Security.Cert
    * @since 9 dynamiconly
    * @deprecated since 11
@@ -1523,11 +1513,6 @@ declare namespace cert {
     /**
      * Obtains the serialized data of this revoked certificate entry. This API uses an asynchronous callback to return the
      * result.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRLEntry.getEncoded()]{@link cert.X509CRLEntry.getEncoded(callback: AsyncCallback<EncodingBlob>)} instead.
      *
      * @param { AsyncCallback<EncodingBlob> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined**, and **data** is the serialized data of the revoked certificate entry
@@ -1551,11 +1536,6 @@ declare namespace cert {
     /**
      * Obtains the serialized data of this revoked certificate entry. This API uses a promise to return the result.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRLEntry.getEncoded()]{@link cert.X509CRLEntry.getEncoded()} instead.
-     *
      * @returns { Promise<EncodingBlob> } Promise used to return the serialized data of the revoked certificate entry
      *     obtained.
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
@@ -1577,11 +1557,6 @@ declare namespace cert {
     /**
      * Obtains the serial number of this revoked certificate.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRLEntry.getSerialNumber()]{@link cert.X509CRLEntry.getSerialNumber} instead.
-     *
      * @returns { number } Serial number of the revoked certificate obtained.
      * @syscap SystemCapability.Security.Cert
      * @since 9 dynamiconly
@@ -1592,11 +1567,6 @@ declare namespace cert {
 
     /**
      * Obtains the issuer name of the revoked certificate.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRLEntry.getCertIssuer()]{@link cert.X509CRLEntry.getCertIssuer()} instead.
      *
      * @returns { DataBlob } Issuer name of the revoked certificate obtained.
      * @throws { BusinessError } 801 - This operation is not supported.
@@ -1614,11 +1584,6 @@ declare namespace cert {
 
     /**
      * Obtains the certificate's revocation date.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRLEntry.getRevocationDate()]{@link cert.X509CRLEntry.getRevocationDate} instead.
      *
      * @returns { string } Certificate revocation date,  in an ASN.1 time format, specifically UTCTime or
      *     GeneralizedTime.
@@ -1883,11 +1848,6 @@ declare namespace cert {
   /**
    * Provides APIs for X.509 CRL operations.
    *
-   * > **NOTE**
-   * >
-   * > This API is supported since API version 9 and deprecated since API version 11. Use [X509CRL()]{@link cert.X509CRL}
-   * > instead.
-   *
    * @syscap SystemCapability.Security.Cert
    * @since 9 dynamiconly
    * @deprecated since 11
@@ -1896,11 +1856,6 @@ declare namespace cert {
   interface X509Crl {
     /**
      * Checks whether an X.509 certificate is revoked.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.isRevoked()]{@link cert.X509CRL.isRevoked} instead.
      *
      * @param { X509Cert } cert - X.509 certificate to check.
      * @returns { boolean } Whether the certificate is revoked. The value **true** indicates that the certificate is
@@ -1919,11 +1874,6 @@ declare namespace cert {
     /**
      * Obtains the CRL type.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getType()]{@link cert.X509CRL.getType} instead.
-     *
      * @returns { string } CRL type obtained.
      * @syscap SystemCapability.Security.Cert
      * @since 9 dynamiconly
@@ -1934,11 +1884,6 @@ declare namespace cert {
 
     /**
      * Obtains the serialized X.509 CRL data. This API uses an asynchronous callback to return the result.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getEncoded()]{@link cert.X509CRL.getEncoded(callback: AsyncCallback<EncodingBlob>)} instead.
      *
      * @param { AsyncCallback<EncodingBlob> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined**, and **data** is the serialized X.509 CRL data obtained. Otherwise,
@@ -1962,11 +1907,6 @@ declare namespace cert {
     /**
      * Obtains the serialized X.509 CRL data. This API uses a promise to return the result.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getEncoded()]{@link cert.X509CRL.getEncoded()} instead.
-     *
      * @returns { Promise<EncodingBlob> } Promise used to return the serialized X.509 CRL data obtained.
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
@@ -1988,12 +1928,6 @@ declare namespace cert {
      * Verifies the signature of the X.509 CRL. The RSA algorithm is supported. This API uses an asynchronous callback
      * to return the result.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.verify()]{@link cert.X509CRL.verify(key: cryptoFramework.PubKey, callback: AsyncCallback<void>)}
-     * > instead.
-     *
      * @param { cryptoFramework.PubKey } key - Public key used for signature verification.
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**. Otherwise, **err** is an error object.
@@ -2013,11 +1947,6 @@ declare namespace cert {
      * Verifies the signature of the X.509 CRL. The RSA algorithm is supported. This API uses a promise to return the
      * result.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.verify()]{@link cert.X509CRL.verify(key: cryptoFramework.PubKey)} instead.
-     *
      * @param { cryptoFramework.PubKey } key - Public key used for signature verification.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
@@ -2035,11 +1964,6 @@ declare namespace cert {
     /**
      * Obtains the version of the X.509 CRL.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getVersion()]{@link cert.X509CRL.getVersion} instead.
-     *
      * @returns { number } Version of the X.509 CRL obtained.
      * @syscap SystemCapability.Security.Cert
      * @since 9 dynamiconly
@@ -2050,11 +1974,6 @@ declare namespace cert {
 
     /**
      * Obtains the issuer of the X.509 CRL.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getIssuerName()]{@link cert.X509CRL.getIssuerName()} instead.
      *
      * @returns { DataBlob } Issuer of the X.509 CRL obtained.
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -2072,11 +1991,6 @@ declare namespace cert {
 
     /**
      * Obtains the last update date of this X.509 CRL.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getLastUpdate()]{@link cert.X509CRL.getLastUpdate} instead.
      *
      * @returns { string } Last update date of the X.509 CRL, in an ASN.1 time format, specifically UTCTime or
      *     GeneralizedTime.
@@ -2096,11 +2010,6 @@ declare namespace cert {
     /**
      * Obtains the next update date of this CRL.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getNextUpdate()]{@link cert.X509CRL.getNextUpdate} instead.
-     *
      * @returns { string } Next update date of the CRL, in an ASN.1 time format, specifically UTCTime or
      *     GeneralizedTime.
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -2119,11 +2028,6 @@ declare namespace cert {
     /**
      * Obtains the revoked certificate entry from the X.509 CRL based on the specified serial number of the certificate.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getRevokedCert()]{@link cert.X509CRL.getRevokedCert} instead.
-     *
      * @param { number } serialNumber - Serial number of the certificate.
      * @returns { X509CrlEntry } Revoked certificate entry obtained.
      * @throws { BusinessError } 401 - [Sync] Invalid parameters. Possible causes:
@@ -2141,11 +2045,6 @@ declare namespace cert {
 
     /**
      * Obtains the revoked certificate entry from the X.509 CRL based on the specified certificate.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getRevokedCertWithCert()]{@link cert.X509CRL.getRevokedCertWithCert} instead.
      *
      * @param { X509Cert } cert - Certificate based on which the revoked certificate is obtained.
      * @returns { X509CrlEntry } Revoked certificate entry obtained.
@@ -2166,12 +2065,6 @@ declare namespace cert {
      * Obtains all the revoked certificate entries from the X.509 CRL. This API uses an asynchronous callback to return
      * the result.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getRevokedCerts()]{@link cert.X509CRL.getRevokedCerts(callback: AsyncCallback<Array<X509CRLEntry>>)}
-     * > instead.
-     *
      * @param { AsyncCallback<Array<X509CrlEntry>> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined**, and **data** is the revoked certificate entries obtained. Otherwise,
      *     **err** is an error object.
@@ -2190,11 +2083,6 @@ declare namespace cert {
     /**
      * Obtains all the revoked certificate entries from the X.509 CRL. This API uses a promise to return the result.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getRevokedCerts()]{@link cert.X509CRL.getRevokedCerts()} instead.
-     *
      * @returns { Promise<Array<X509CrlEntry>> } Promise used to return the revoked certificate entries obtained.
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
@@ -2210,11 +2098,6 @@ declare namespace cert {
 
     /**
      * Obtains the DER-encoded CRL information, that is, **tbsCertList** from this CRL.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getTBSInfo()]{@link cert.X509CRL.getTBSInfo} instead.
      *
      * @returns { DataBlob } **tbsCertList** information obtained.
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -2233,11 +2116,6 @@ declare namespace cert {
     /**
      * Obtains the signature data of the X.509 CRL.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getSignature()]{@link cert.X509CRL.getSignature} instead.
-     *
      * @returns { DataBlob } Signature data of the X.509 CRL obtained.
      * @throws { BusinessError } 19020001 - Memory malloc failed.
      * @throws { BusinessError } 19020002 - Runtime error. Possible causes:
@@ -2254,11 +2132,6 @@ declare namespace cert {
 
     /**
      * Obtains the signature algorithm of the X.509 CRL.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getSignatureAlgName()]{@link cert.X509CRL.getSignatureAlgName} instead.
      *
      * @returns { string } Signature algorithm name of the X.509 CRL obtained.
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -2277,11 +2150,6 @@ declare namespace cert {
     /**
      * Obtains the OID of the X.509 CRL signature algorithm. OIDs are allocated by the ISO.
      *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getSignatureAlgOid()]{@link cert.X509CRL.getSignatureAlgOid} instead.
-     *
      * @returns { string } OID of the X.509 CRL signature algorithm obtained.
      * @throws { BusinessError } 19020001 - Memory malloc failed.
      * @throws { BusinessError } 19020002 - Runtime error. Possible causes:
@@ -2298,11 +2166,6 @@ declare namespace cert {
 
     /**
      * Obtains the parameters of the X.509 CRL signature algorithm.
-     *
-     * > **NOTE**
-     * >
-     * > This API is supported since API version 9 and deprecated since API version 11. Use
-     * > [X509CRL.getSignatureAlgParams()]{@link cert.X509CRL.getSignatureAlgParams} instead.
      *
      * @returns { DataBlob } Parameters of the X.509 CRL signature algorithm obtained.
      * @throws { BusinessError } 801 - This operation is not supported.
@@ -2323,11 +2186,6 @@ declare namespace cert {
   /**
    * Creates an **X509Crl** instance. This API uses an asynchronous callback to return the result.
    *
-   * > **NOTE**
-   * >
-   * > This API is supported since API version 9 and deprecated since API version 11. Use
-   * > [cert.createX509CRL()]{@link cert.createX509CRL(inStream: EncodingBlob, callback: AsyncCallback<X509CRL>)} instead.
-   *
    * @param { EncodingBlob } inStream - Serialized CRL data.
    * @param { AsyncCallback<X509Crl> } callback - Callback used to return the result. If the operation is successful,
    *     **err** is **undefined**, and **data** is the **X509Crl** instance created. Otherwise, **err** is an error
@@ -2347,11 +2205,6 @@ declare namespace cert {
 
   /**
    * Creates an **X509Crl** instance. This API uses a promise to return the result.
-   *
-   * > **NOTE**
-   * >
-   * > This API is supported since API version 9 and deprecated since API version 11. Use
-   * > [cert.createX509CRL()]{@link cert.createX509CRL(inStream: EncodingBlob)} instead.
    *
    * @param { EncodingBlob } inStream - Serialized CRL data.
    * @returns { Promise<X509Crl> } Promise used to return the **X509Crl** instance created.

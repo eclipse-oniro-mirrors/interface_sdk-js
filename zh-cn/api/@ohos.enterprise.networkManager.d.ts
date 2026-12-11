@@ -21,6 +21,7 @@
 import type { AsyncCallback } from './@ohos.base';
 import type Want from './@ohos.app.ability.Want';
 import type connection from './@ohos.net.connection';
+import common from './@ohos.enterprise.common';
 
 /**
  * 本模块提供设备网络管理能力，包括查询设备IP地址、MAC地址信息、管理网络接口状态、配置网络全局代理、管理防火墙规则和域名过滤规则、控制移动数据网络、管理APN配置、配置以太网网络等。适用于企业IT管理员对设备网络进行集中管理和安全管
@@ -1716,6 +1717,55 @@ declare namespace networkManager {
    * @since 26.1.0
    */
   function getSharedList(): Array<PathSharedData>;
+
+  /**
+   * 获取网络接口状态。该接口适用于企业网络管理场景，例如
+   * 查询当前网络接口状态、审计网络连接状态以及排查网络
+   * 问题。帮助企业掌握设备网络连接情况，便于对网络资源
+   * 进行集中管理。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
+   * @param { string } interfaceName - Network interface name.
+   * @returns { Promise<common.NetworkInterfaceState> } Promise used to return the network interface state.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201080 - The network interface does not exist.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getNetworkInterfaceState(interfaceName: string): Promise<common.NetworkInterfaceState>;
+
+  /**
+   * 设置网络接口状态。该接口适用于企业网络管理场景，例如
+   * 启用或禁用指定网络接口、实现网络访问控制以及优化网络
+   * 资源分配。帮助企业集中管理网络连接，确保网络访问
+   * 符合企业安全策略。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
+   * @param { string } interfaceName - Network interface name.
+   * @param { common.NetworkInterfaceState } interfaceState - Network interface state to set.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201080 - The network interface does not exist.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function setNetworkInterfaceState(interfaceName: string, interfaceState: common.NetworkInterfaceState): Promise<void>;
 }
 
 export default networkManager;

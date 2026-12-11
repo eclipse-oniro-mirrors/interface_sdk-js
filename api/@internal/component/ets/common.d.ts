@@ -5464,7 +5464,7 @@ declare interface LocalizedVerticalAlignParam {
  */
 declare interface LocalizedAlignRuleOptions {
   /**
-   * Left alignment with left-to-right scripts and right alignment with right-to-left scripts in the horizontal 
+   * Left alignment with left-to-right scripts and right alignment with right-to-left scripts in the horizontal
    * direction.
    *
    * @type { ?LocalizedHorizontalAlignParam }
@@ -5477,7 +5477,7 @@ declare interface LocalizedAlignRuleOptions {
   start?: LocalizedHorizontalAlignParam;
 
   /**
-   * Right alignment with left-to-right scripts and left alignment with right-to-left scripts in the horizontal 
+   * Right alignment with left-to-right scripts and left alignment with right-to-left scripts in the horizontal
    * direction.
    *
    * @type { ?LocalizedHorizontalAlignParam }
@@ -5504,7 +5504,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Top alignment in the vertical direction.
    *
-   * @type { ?LocalizedHorizontalAlignParam }
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -5516,7 +5516,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Bottom alignment in the vertical direction.
    *
-   * @type { ?LocalizedHorizontalAlignParam }
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -5528,6 +5528,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Center alignment in the vertical direction.
    *
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -13706,6 +13707,18 @@ declare enum SheetType {
    * @since 20 dynamic
    */
   CONTENT_COVER = 4,
+
+  /**
+   * Large-size centered dialog box. The default size of the dialog box is 85% of the window width and height. If the
+   * current window width is less than 600vp, it switches to the bottom style, that is, consistent with BOTTOM.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  CENTER_LARGE = 5
 }
 
 /**
@@ -25725,6 +25738,10 @@ declare class CommonMethod<T> {
    * this API supports the **AnimatableRectShape** type.
    * 
    * > **NOTE**
+   * >
+   * > - Transition animations are supported only when switching between two different AnimatableRectShape objects.
+   * > Switching between an AnimatableRectShape object and other shape objects, or parameter updates within the same
+   * > AnimatableRectShape object, do not support transition animations.
    * >
    * > - Different shapes support different ranges of attributes. A path is one type of shape, along with others like
    * > ellipses and rectangles.

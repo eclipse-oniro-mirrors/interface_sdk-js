@@ -67,14 +67,51 @@ declare namespace userAccessCtrl {
    *     <br>2. Incorrect parameter types.
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 12500002 - General operation error.
+   * @throws { BusinessError } 12500008 - The parameter is out of range.
    * @throws { BusinessError } 12500015 - AuthToken integrity check failed.
    * @throws { BusinessError } 12500016 - AuthToken has expired.
+   * @throws { BusinessError } 12500019 - The credential bound to the token is deleted.
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @systemapi Hide this for inner system use.
    * @since 18 dynamic
    * @since 23 static
    */
   function verifyAuthToken(authToken: Uint8Array, allowableDuration: int): Promise<AuthToken>;
+
+  /**
+   * Redeem the timed authentication token to obtain the real-time authentication token. Use Promise asynchronous
+   * callbacks. Redemption succeeds only when the integrity of the timing authentication token is verified, the current
+   * time is within the redemption window, and the credentials bound to the token are still valid. The validity period
+   * of the redeemed authentication token is determined by the system policy and cannot exceed schedule.validEndTime.
+   * This interface can be invoked multiple times in a redemption window. The token returned for each redemption has
+   * different issuing time and takes effect independently. The redeemed token can be verified by
+   * [verifyAuthToken]{@link userAccessCtrl.verifyAuthToken}.
+   *
+   * @permission ohos.permission.USE_USER_ACCESS_MANAGER
+   * @param { Uint8Array } challenge - The challenge value bound to the token redeemed. The value cannot be empty
+   *     and cannot exceed 32 bytes.
+   * @param { Uint8Array } scheduledAuthToken - Timed authentication token to be redeemed. The maximum length is
+   *     1024 bytes, which is returned after the user is authenticated. The token contains credential information for
+   *     user identity authentication, which is used for subsequent security operation verification.
+   * @returns { Promise<Uint8Array> }Promise object, which returns the authentication token obtained after
+   *     redemption. [verifyAuthToken]{@link userAccessCtrl.verifyAuthToken} can be transferred for verification.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 12500002 - General operation error.
+   * @throws { BusinessError } 12500008 - The parameter is out of range.
+   * @throws { BusinessError } 12500015 - AuthToken integrity check failed.
+   * @throws { BusinessError } 12500016 - AuthToken has expired.
+   * @throws { BusinessError } 12500018 - Current time is not within any schedule window.
+   * @throws { BusinessError } 12500019 - The credential bound to the token is deleted.
+   * @throws { BusinessError } 12500020 - The caller of the redemption is different from the caller that performed
+   *     the token authentication.
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function redeemScheduledAuthToken(challenge: Uint8Array, scheduledAuthToken: Uint8Array): Promise<Uint8Array>;
 
   /**
    * Defines the authentication token data. It indicates the parsed **AuthToken** data returned after the verification
@@ -185,6 +222,16 @@ declare namespace userAccessCtrl {
      * @since 23 static
      */
     credentialId?: bigint;
+
+    /**
+     * Redemption schedule for the timed authentication token statement.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    schedules?: userAuth.TokenRedemptionSchedule[];
   }
 
   /**
@@ -227,7 +274,18 @@ declare namespace userAccessCtrl {
      * @since 18 dynamic
      * @since 23 static
      */
-    TOKEN_TYPE_COAUTH = 2
+    TOKEN_TYPE_COAUTH = 2,
+
+    /**
+     * Timed authentication token. Redeemable for real-time authentication tokens within the claimed redemption schedule
+     * window.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    TOKEN_TYPE_SCHEDULED_AUTH = 3
   }
 }
 

@@ -8296,6 +8296,33 @@ declare namespace audio {
   }
 
   /**
+   * 音效文件类型枚举。
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum AudioEffectFileType {
+    /**
+     * 定制化HRTF文件类型。
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_HRTF_FILE = 0,
+    /**
+     * 定制化XML文件类型。
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_XML_FILE = 1
+  }
+
+  /**
    * 空间音频管理。在使用AudioSpatializationManager的接口前，需要使用
    * [getSpatializationManager]{@link @ohos.multimedia.audio:audio.AudioManager.getSpatializationManager}获取
    * AudioSpatializationManager实例。
@@ -9018,6 +9045,31 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     downloadPersonalizedHRTF(hrtfDescriptor: AudioHRTFAnonymousDescriptor): Promise<void>;
+
+    /**
+     * 通过文件描述符下载音效文件到系统内。
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } fd - 音效文件描述符。
+     * @param { long } length - 整个音效文件大小，单位为字节，最大允许10MB的文件。
+     * @param { AudioEffectFileType } fileType - 音效文件类型。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 6800101 - Parameter verification failed, The parameter value is invalid.
+     * @throws { BusinessError } 6800105 - Processing timeout. Task takes too long.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
+     * @syscap SystemCapability.Multimedia.Audio.Spatialization
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    downloadAudioEffectFile(fd: int, length: long, fileType: AudioEffectFileType): Promise<void>;
 
     /**
      * 获取当前空间音频源类型。同步返回结果。
@@ -12398,9 +12450,13 @@ declare namespace audio {
      */
     SOURCE_TYPE_MIC = 0,
     /**
-     * 语音识别源。
+     * 语音识别录音的音频源。
      *
-     * SystemCapability.Multimedia.Audio.Core
+     * 本类型的录音策略优先考虑时延。在使用无线耳机的情况，系统优先选择本机麦克风作为录音设备，
+     * 推荐用于语音输入法、语音翻译等单次语音识别的半双工（Half Duplex）场景。
+     * 从API版本26.1.0开始，对于AI语音助手等连续语音对话的全双工（Full Duplex）场景，
+     * 更推荐使用{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}，
+     * 其录音设备选择策略优先跟随输出设备，有更佳的回声消除效果。
      *
      * @syscap SystemCapability.Multimedia.Audio.Core
      * @crossplatform [since 12]
@@ -12529,7 +12585,23 @@ declare namespace audio {
      * @stagemodelonly
      * @since 23 dynamic&static
      */
-    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19
+    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19,
+
+    /**
+     * AI对话录音的音频源。
+     *
+     * 同为语音类型的{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}，
+     * 录音策略优先考虑时延。在使用无线耳机的情况，系统优先选择本机麦克风作为录音设备，推荐用于语音输入法、
+     * 语音翻译等单次语音识别的半双工（Half Duplex）场景。
+     * 而本AI对话类型的录音策略优先考虑语音对话交互体验，录音设备选择优先跟随输出设备，以保障回声消除的效果，
+     * 推荐用于AI语音助手等AI连续对话的全双工（Full Duplex）场景。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SOURCE_TYPE_AI_CONVERSATION = 23
   }
 
   /**
@@ -12702,18 +12774,13 @@ declare namespace audio {
 
     /**
      * 当前音频采集器的偏好输入设备。
-     *
-     * 此设备必须为输入设备，并且capturerInfo的source type必须为[SOURCE_TYPE_VOICE_RECOGNITION](arkts-apis-audio-e.md#sourcetype8)或
-     * [SOURCE_TYPE_VOICE_TRANSCRIPTION](#sourcetype8)。否则，此参数将会被忽略。
-     *
-     * 1. 当调用者未指定偏好设备时，系统会自动选择一个设备。
-     * 2. 当调用者指定了偏好设备创建语音识别或者语音转写流时：
-     *
-     * （1）设备在线，当前audiocapturer会使用偏好设备；如果运行过程中，偏好设备下线，系统会自动选择一个录音设备。
-     *
-     * （2）设备不在线，当前audiocapturer会自动选择一个录音设备；如果运行过程中，偏好设备上线，系统会自动切换到偏好设备上。
-     *
-     * 3. 调用者可以通过[getCurrentAudioCapturerChangeInfo](arkts-apis-audio-AudioCapturer.md#getcurrentaudiocapturerchangeinfo11)查询当前实际使用的录音设备。
+     * 偏好设备必须为输入设备，且音频采集器的录音源类型必须为[SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}
+     * 或[SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION}，否则此参数将被忽略。
+     * 在API26.1.0版本，新增支持[SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}录音源类型。
+     * 若调用者未指定设备，系统会自动为音频采集器选择录音设备。当调用者指定偏好设备创建录音流时：
+     * 1. 若设备在线，当前音频采集器可使用该设备录音；若运行过程中偏好设备离线，系统会自动选择一个其他录音设备。
+     * 2. 若设备离线，系统会自动选择一个其他录音设备；若运行过程中偏好设备上线，可以切换到该偏好设备进行录音。
+     * 调用者还可通过[AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}查询当前正在使用的设备。
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
@@ -12812,18 +12879,16 @@ declare namespace audio {
     processedStreamInfo?: AudioStreamInfo;
 
     /**
-     * 当前音频采集器的偏好输入设备。对于该设备有以下要求：
-     *
-     * - 此设备必须为输入设备，并且**capturerInfo**中的源类型必须为[SOURCE_TYPE_VOICE_RECOGNITION](arkts-apis-audio-e.md#sourcetype8)、
-     * [SOURCE_TYPE_VOICE_TRANSCRIPTION](#sourcetype8)或[SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT](#sourcetype8)，否则此参数将被忽略。
-     * - 如果用户未指定设备，系统会按当前音频路由策略自动选择可用输入设备。
-     * - 当用户指定偏好设备时：
-     *
-     * 1. 如果偏好设备在线，当前音频采集器使用该设备录音；如果录音过程中该设备离线，系统会按当前音频路由策略自动选择其他可用输入设备。
-     * 2. 如果偏好设备离线，系统会按当前音频路由策略自动选择其他可用输入设备；如果录音过程中该设备上线，系统会自动切换到偏好设备。
-     *
-     * - 用户可通过[getCurrentAudioCapturerChangeInfo](arkts-apis-audio-AudioCapturer.md#getcurrentaudiocapturerchangeinfo11)
-     * 查询当前实际使用的设备。
+     * 当前音频采集器的偏好输入设备。
+     * 偏好设备必须为输入设备，且音频采集器的录音源类型必须为[SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}、
+     * [SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION}或
+     * [SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT}，
+     * 否则此参数将被忽略。在API26.1.0版本，新增支持
+     * [SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}录音源类型。
+     * 若调用者未指定设备，系统会自动为音频采集器选择录音设备。当调用者指定偏好设备创建录音流时：
+     * 1. 若设备在线，当前音频采集器可使用该设备录音；若运行过程中偏好设备离线，系统会自动选择一个其他录音设备。
+     * 2. 若设备离线，系统会自动选择一个其他录音设备；若运行过程中偏好设备上线，可以切换到该偏好设备进行录音。
+     * 调用者还可通过[AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}查询当前正在使用的设备。
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi

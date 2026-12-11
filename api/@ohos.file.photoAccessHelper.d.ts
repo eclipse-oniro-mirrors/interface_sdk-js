@@ -3021,6 +3021,34 @@ declare namespace photoAccessHelper {
      * @since 26.0.0 static
      */
     createTemporaryCompatibleDuplicate(): Promise<void>;
+    /**
+     * If a third-party app does not support the HEIF/HEIC image encoding format, high-pixel images, or dynamic photos
+     * whose video length exceeds 4s, this API is used to generate a compatible copy supported by the app. Use Promise
+     * asynchronous callbacks.
+     *
+     * @permission ohos.permission.WRITE_IMAGEVIDEO
+     * @param {TemporaryCompatibleConfig} compatibleConfig - Configuration information for creating a compatible
+     *     copy. This parameter is optional.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - Scene parameters validate failed, possible causes:
+     *     <br>1. The original file does not exist locally in PhotoAsset;
+     *     <br>2. The original file format is not within the supported range;
+     *     <br>3. The original file is a temporary file or is being edited;
+     *     <br>4. This operation is not supported for assets in shared albums.
+     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the
+     *     logs.Possible causes:
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @FaAndStageModel
+     * @since 26.1.0 dynamic&static
+     */
+    createTemporaryCompatibleDuplicate(compatibleConfig: TemporaryCompatibleConfig): Promise<void>;
 
     /**
      * Open the file and cache it in the gallery sandbox when streaming video from the cloud.
@@ -3105,7 +3133,9 @@ declare namespace photoAccessHelper {
      *
      * - A valid file name must include a base name and a supported image or video extension.
      * - The file name length ranges from 1 to 255.
-     * - The base name must not contain any invalid characters, which are:.. \ / : * ? " ' ` < > | { } [ ]
+     * - The base name must not contain any invalid characters.
+     * - API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed, but a period (.) cannot be used as the first character.
+     * - Before API26.1.0, illegal characters include: . \ / : * ? " ' ` < > | { } [ ]
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @crossplatform [since 12]
@@ -9806,6 +9836,29 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     verifyPhotoAssetUris(uris: string[]): Map<string, boolean>;
+
+    /**
+     * This interface is used to obtain the adaptation status of a specified application to dynamic photos whose video
+     * duration exceeds 4s.
+     *
+     * @permission ohos.permission.READ_IMAGEVIDEO
+     * @param { string } bundleName - Specifies the name of the application package.
+     * @returns { Promise<LivePhoto4dCapability> }Promise object that returns ${LivePhoto4dCapability}.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 23800151 - The bundleName is invalid, such as null, undefined and empty.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     Possible causes:
+     *     <br>1. Database corrupted;
+     *     <br>2. The file system is abnormal;
+     *     <br>3. The IPC request timed out.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getLivePhoto4dCapability(bundleName: string): Promise<LivePhoto4dCapability>;
   }
 
   /**
@@ -11415,11 +11468,13 @@ declare namespace photoAccessHelper {
      */
     preferredCompatibleMode?: PreferredCompatibleMode;
 
-    /**
-     * Font color of the text displayed in the picker grid and search pages,
-     * such as recommended bubble content, categories and time labels in search.
-     * The value is an 8-digit hexadecimal color code. If the value is an invalid
-     * color format, the default font color is used and no error is thrown.
+   /**
+     * The font color of the text displayed on the picture selector page and the search page. For example, the text
+     * color of the recommendation tag on the image selector page, and the bubble content, category, and time tag
+     * recommended in the search. The value is an 8-digit hexadecimal color code(#AARRGGBB). The first 2 bits indicate
+     * transparency and the last 6 bits indicate the RGB color value. * * Note: * * This format is different from the
+     * CSS standard #RRGGBBAA format, in which alpha is the last two digits. For example, #FFFFFFFF indicates that white
+     * is opaque. "#80FF0000" indicates translucent red.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
@@ -14621,7 +14676,9 @@ declare namespace photoAccessHelper {
 
     /**
      * Removes this group photo album.
-     *
+     * Starting from API version 26.1.0, this API also supports deleting human-pet group photo albums, 
+     * and pet group photo albums.
+     * 
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
@@ -19841,6 +19898,78 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 dynamic&static
      */
     static getVideoOffset(singleFileMovingPhotoUri: string): int;
+  }
+  
+  /**
+   * App adaptation to dynamic photos longer than 4s in the video.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface LivePhoto4dCapability {
+    /**
+     * Transcoding configuration for dynamic photos whose video duration exceeds 4s. false: The same application
+     * requires different transcoding compatible copies in different scenarios. Compatible copies are generated by
+     * scenario. Specifically, when transcoding is triggered in a scenario, whether the existing compatible copy
+     * completely matches the scenario is determined. If yes, the compatible copy is directly used. If not, the
+     * compatible copy is regenerated. true: The same application requires different transcoding compatible copies in
+     * different scenarios. Compatible copies are generated by scenario. Specifically, when transcoding is triggered in
+     * a scenario, as long as a compatible copy generated by the application exists, the application is directly used
+     * and does not continue to generate a new copy.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isGlobalActive: boolean;
+ 
+    /**
+     * Indicates whether the app supports dynamic photos whose video length exceeds 4s. The value true indicates that
+     * the data is supported and does not need to be truncated. false: not supported. Transcoding and truncation are
+     * required.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    supportedLivePhoto4d: boolean;
+  }
+ 
+  /**
+   * Configuration for generating a compatible transcoding file.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface TemporaryCompatibleConfig {
+    /**
+     * Indicates whether the HEIF needs to transcode when a transcoding compatible file is generated. The value true
+     * indicates that transcoding is required. The value false indicates that transcoding is not required.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    assetCompatible: boolean;
+ 
+    /**
+     * Transcoding configuration of dynamic photos whose video length exceeds 4s when a transcoding compatible file is
+     * generated. The value true indicates that transcoding is required. The value false indicates that transcoding is
+     * not required.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    supportedLivePhoto4d: boolean;
   }
 }
 

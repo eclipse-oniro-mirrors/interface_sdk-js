@@ -7291,7 +7291,15 @@ export declare enum SheetType {
      * @stagemodelonly
      * @since 23 static
      */
-    CONTENT_COVER = 4
+    CONTENT_COVER = 4,
+    /**
+     * 居中的大尺寸弹窗。此时弹窗的默认尺寸为窗口宽高的85%。如果当前窗口宽度小于600vp，则切换为底部样式，即和BOTTOM保持一致。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    CENTER_LARGE = 5
 }
 /**
  * 半模态的显示层级模式。
@@ -14322,7 +14330,9 @@ export declare interface CommonMethod {
      * 
      * > **说明：**  
      * >
-     * > 形状中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}属性对clipShape接口不生效。
+     * > - 仅支持两个不同的AnimatableRectShape对象之间切换时执行过渡动画。AnimatableRectShape对象与其他形状对象之间切换，或在同一AnimatableRectShape对象内参数更新，均不支持过渡动画。
+     * >
+     * > - 形状中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}属性对clipShape接口不生效。
      *
      * @param { AnimatableRectShape | undefined } value - 组件将被裁剪成的形状。被裁剪区域仍会对绑定的手势事件保持响应。
      *     <br/>设置为undefined时，恢复为不添加形状裁剪。
@@ -15206,6 +15216,16 @@ export declare interface CommonMethod {
      * @since 26.0.0 staticonly
      */
     default debugLine(sourceLine: string, moduleName?: string): this;
+    /**
+     * 通知组件已完成属性设置。
+     * 
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.0.1 staticonly
+     * @unpublished
+     */
+    default applyAttributesFinish(): void;
     /**
      * 设置组件智慧手势响应行为配置。
      *

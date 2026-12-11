@@ -1694,7 +1694,7 @@ declare enum WebContextMenuItemId {
 declare interface WebContextMenuOptions {
   /**
    * Whether the context menu item is enabled.
-   * Default value: Default value: false.
+   * Default value: false.
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -3960,14 +3960,14 @@ declare class WebResourceResponse {
    *
    * > **NOTE**
    * >
-   * > - In resource request interception scenarios, call setResponseData(), setResponseEncoding(), setResponseMimeType(
-   * > ), setResponseHeader(), setResponseCode(), setReasonMessage(), and other methods first to set the response
-   * > attributes. Finally, call setResponseIsReady(true) to trigger resource return.
+   * > - In resource request interception scenarios, call setResponseData(), setResponseBody(), setResponseEncoding(),
+   * > setResponseMimeType(), setResponseHeader(), setResponseCode(), and setReasonMessage() to set the response
+   * > attributes first. Finally, call setResponseIsReady(true) to trigger resource return.
    * >
-   * > - Asynchronous data scenario: Call setResponseIsReady(false) first. After the data is ready, call setResponseData
-   * > () and other setting methods, and finally call setResponseIsReady(true) to trigger resource return.
+   * > - Asynchronous data scenario: call setResponseIsReady(false) first, then call setResponseData() and other
+   * > setting methods after the data is ready, and finally call setResponseIsReady(true) to trigger the resource return.
    * >
-   * > - If the calling sequence is incorrect, XMLHttpRequest synchronous requests may be blocked.
+   * > - If the call sequence is not set correctly, XMLHttpRequest synchronous requests may be blocked.
    *
    * @param { boolean } IsReady - Whether the resource response data is ready.
    *     <br>The value **true** indicates that the resource response data is ready, and **false** indicates the
@@ -8338,19 +8338,27 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
 
   /**
    * Triggered when the **Web** component is about to access a URL. This API is used to block the URL and return the
-   * response data. The **onInterceptRequest** API can intercept all redirection requests and return response data, but
-   * cannot access POST request body content and obtain buffer data. In this scenario, use
-   * [WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler} based on service requirements.
+   * response data.
+   *
+   * > **NOTE**
+   * >
+   * > - When **onInterceptRequest** returns a custom response, you must set the MIME type through
+   * > [setResponseMimeType]{@link WebResourceResponse#setResponseMimeType}. If you do not want to set the MIME type,
+   * > use [WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler} instead.
+   * >
+   * > - The **onInterceptRequest** API can intercept all redirection requests and return response data, but
+   * > cannot access POST request body content and obtain buffer data. In this scenario, use
+   * > [WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler} based on service requirements.
    *
    * @param { function } callback - Callback invoked when the **Web** component is about to load a URL.
-   *     <br>The return value is [WebResourceResponse]{@link ./web}. If response data is returned, the data is loaded
-   *     based on the response data. If no response data is returned, null is returned, indicating that the data is
-   *     loaded in the original mode. [since 9 - 11]
+   *     <br>The return value is [WebResourceResponse]{@link WebResourceResponse}. If response data is returned,
+   *     the data is loaded based on the response data. If no response data is returned, null is returned, indicating
+   *     that the data is loaded in the original mode. [since 9 - 11]
    * @param { Callback<OnInterceptRequestEvent, WebResourceResponse> } callback - Callback invoked when the **Web**
    *     component is about to load a URL.
-   *     <br>The return value is [WebResourceResponse]{@link ./web}. If response data is returned, the data is loaded
-   *     based on the response data. If no response data is returned, null is returned, indicating that the data is
-   *     loaded in the original mode. [since 12]
+   *     <br>The return value is [WebResourceResponse]{@link WebResourceResponse}. If response data is returned,
+   *     the data is loaded based on the response data. If no response data is returned, null is returned, indicating
+   *     that the data is loaded in the original mode. [since 12]
    * @returns { WebAttribute } If the response value is null, the Web will continue to load the resources.
    *     Otherwise, the response value will be used
    * @syscap SystemCapability.Web.Webview.Core
@@ -8472,10 +8480,10 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * >
    * > The change of the partial scrolling position cannot trigger this callback.
    * >
-   * > To determine whether a page is globally scrolled, print **window.pagYOffset** or **window.pagXOffset** before and
+   * > To determine whether a page is globally scrolled, print **window.pageYOffset** or **window.pageXOffset** before and
    * > after scrolling.
    * >
-   * > If the web page is scrolled globally, the value of **window.pagYOffset** or **window.pagXOffset** changes after
+   * > If the web page is scrolled globally, the value of **window.pageYOffset** or **window.pageXOffset** changes after
    * > the web page is scrolled. Otherwise, the value does not change.
    *
    * @param { function } callback - Callback triggered when the page is scrolled to a specified position. [since 9 - 11]
@@ -9099,6 +9107,24 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   /**
    * Triggered when the **Web** component is about to access a URL. This API is used to determine whether to block the
    * access.
+   *
+   * > **NOTE**
+   * >
+   * > - The **onLoadIntercept** callback is triggered synchronously before page navigation. The current navigation is
+   * > suspended until the callback returns.
+   * >
+   * > - Do not directly call APIs that trigger new navigation (such as
+   * > [refresh()]{@link @ohos.web.webview:webview.WebviewController#refresh},
+   * > [loadUrl()]{@link @ohos.web.webview:webview.WebviewController#loadUrl}, and
+   * > [setCustomUserAgent()]{@link @ohos.web.webview:webview.WebviewController#setCustomUserAgent}) in the callback.
+   * > Otherwise, callback re-entrance or navigation state disorder may occur.
+   * >
+   * > - To reload the page after interception, delay the call through asynchronous methods such as
+   * > [setTimeout()]{@link @global:setTimeout} after the callback returns.
+   * >
+   * > - **onLoadIntercept** cannot obtain the complete headers. To obtain the complete headers, use
+   * > [onInterceptRequest]{@link WebAttribute#onInterceptRequest} or
+   * > [onRequestStart]{@link @ohos.web.webview:webview.WebSchemeHandler#onRequestStart} of WebSchemeHandler.
    *
    * @param { function } callback - Callback triggered when a navigation (including iframe navigation) occurs, allowing
    *     the application to approve or cancel it.
@@ -10130,7 +10156,8 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
 
   /**
    * Enables or disables the blank screen monitor. When the monitor is enabled, the onMonitoredBlankScreen callback
-   * will be triggered after blank screen is monitored.
+   * will be triggered after a blank screen is monitored and root cause attribution is complete. When this attribute
+   * is not explicitly called, the blank screen monitor is disabled by default.
    *
    * @param { boolean } enable - Whether to enable the blank screen monitor. The value **true** means to enable the
    *     monitor, and **false** means to disable it.

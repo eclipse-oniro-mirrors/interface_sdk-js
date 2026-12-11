@@ -522,7 +522,6 @@ export default class EnterpriseAdminExtensionAbility {
    */
   onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void;
 
-
   /**
    * Callback for the notification received event. This callback is triggered when a notification is published,
    * and is triggered again each time a live view notification is updated.
@@ -537,4 +536,20 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onNotificationReceived(notificationInfo: common.NotificationInfo): void;
+
+  /**
+   * Callback for network interface state change events.
+   * Called when the state of a network interface changes, such as when the interface is up or down.
+   *
+   * You should register the **MANAGED_EVENT_INTERFACE_STATE_CHANGE** event through the
+   * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}
+   * API.
+   *
+   * @param { string } interfaceName - Name of the network interface whose state has changed, for example, "eth0" or "wlan0".
+   * @param { common.NetworkInterfaceState } state - New state of the network interface. Common values are UP (0) and DOWN (1).
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void;
 }

@@ -354,6 +354,10 @@ declare namespace utils {
        * resulting promise with a BusinessError instance if the lock is not acquired before timeout exceeds.
        * The error message, in this case, will contain the held and waited locks information and possible deadlock
        * warnings.
+       * When isAvailable in {@link AsyncLockOptions} is true and the lock is already held by another task at the
+       * time of the call, the request will not enter the waiting queue. Instead, lockAsync immediately returns a
+       * rejected promise carrying the error message "The lock is acquired" (this behavior is independent of
+       * whether a timeout value is set), rather than the BusinessError instance described above.
        *
        * @param { AsyncLockCallback<T> } callback - function to call when the lock gets acquired.
        * @param { AsyncLockMode } mode - mode of the lock operation.
@@ -604,8 +608,12 @@ declare namespace utils {
        * Waits for the ConditionVariable to be notified, or until the specified time limit is reached.
        *
        * @param { number } timeout  - The maximum time to wait.
-       *     The value should be an integer.
+       *     The value should be a non-negative integer. If decimals are passed in, they will be
+       *     truncated toward zero.
        *     <br>Unit: ms.
+       *     The value range is [0, 2147483647]. If the value exceeds the int32 range, it overflows and wraps
+       *     around. Negative inputs and values wrapped around to negative numbers are both converted to 0;
+       *     if the wrapped value is non-negative, the wrapped value is used.
        * @returns { Promise<void> } A promise that will be resolved once the ConditionVariable is notified or
        *     the
        *     specified time limit is reached.

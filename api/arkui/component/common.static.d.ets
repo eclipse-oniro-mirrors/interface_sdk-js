@@ -6940,7 +6940,16 @@ export declare enum SheetType {
      * @stagemodelonly
      * @since 23 static
      */
-    CONTENT_COVER = 4
+    CONTENT_COVER = 4,
+    /**
+     * Defines large-size centered sheet type. The default size is 85% of the window width and height. If the current
+     * window width is less than 600vp, it switches to the bottom style, that is, consistent with BOTTOM.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    CENTER_LARGE = 5
 }
 /**
  * Define the display mode of the sheet.
@@ -13115,7 +13124,11 @@ export declare interface CommonMethod {
     *
     * > **NOTE**
     * >
-    * > The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
+    * > - Transition animations are supported only when switching between two different AnimatableRectShape objects.
+    * > Switching between an AnimatableRectShape object and other shape objects, or parameter updates within the same
+    * > AnimatableRectShape object, do not support transition animations.
+    * >
+    * > - The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
     *
     * @param { AnimatableRectShape | undefined } value - Shape that the component will be clipped into. The clipped area remains responsive to bound gesture events.
     *     <br>When set to **undefined**, the shape clip is removed.
@@ -14003,7 +14016,7 @@ export declare interface CommonMethod {
      */
     default debugLine(sourceLine: string, moduleName?: string): this;
     /**
-     * Notify the component is fiished setting up its attributes.
+     * Notify the component is finished setting up its attributes.
      * 
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full

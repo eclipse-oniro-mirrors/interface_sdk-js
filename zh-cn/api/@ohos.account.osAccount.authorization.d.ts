@@ -134,7 +134,22 @@ declare namespace authorization {
      * @stagemodelonly
      * @since 26.0.1 dynamic&static
      */
-    PRIVILEGE_OPERATE_RAW_NET_PACKETS = 'ohos.privilege.operate_raw_net_packets'
+    PRIVILEGE_OPERATE_RAW_NET_PACKETS = 'ohos.privilege.operate_raw_net_packets',
+
+    /**
+     * 监控原始蓝牙报文的特权。
+     *
+     * 授权后，允许应用直接监听本机蓝牙数据包的收发，包括读取蓝牙端点数据、监控蓝牙总线流量。
+     * 该能力可用于蓝牙抓包、协议分析和性能测试。
+     *
+     * > **说明**
+     * > 该特权允许应用读取本机全部蓝牙设备的通信数据，请谨慎授权。
+     *
+     * @syscap SystemCapability.Account.OsAccount
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PRIVILEGE_MONITOR_RAW_BLUETOOTH_PACKETS = 'ohos.privilege.monitor_raw_bluetooth_packets'
   }
 
   /**

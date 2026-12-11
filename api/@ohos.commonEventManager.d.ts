@@ -3306,9 +3306,6 @@ declare namespace commonEventManager {
      *
      * This is a protected common event and can be sent only by the system.
      *
-     * To subscribe to this common event, your application must have the ohos.permission.RECEIVE_SMS permission.(This 
-     * permission is available only for system applications.)
-     *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi
      * @since 20 dynamic

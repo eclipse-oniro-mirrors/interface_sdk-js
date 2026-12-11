@@ -13464,6 +13464,17 @@ declare enum SheetType {
    * @since 20 dynamic
    */
   CONTENT_COVER = 4,
+
+  /**
+   * 居中的大尺寸弹窗。此时弹窗的默认尺寸为窗口宽高的85%。如果当前窗口宽度小于600vp，则切换为底部样式，即和BOTTOM保持一致。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  CENTER_LARGE = 5
 }
 
 /**
@@ -21983,7 +21994,7 @@ declare class CommonMethod<T> {
 
   /**
    * 当开启朗读类辅助应用（如屏幕朗读器）且手指触摸在组件区域，同时该组件及子组件全部没有被无障碍悬浮识别为可聚焦时，会触发该回调，并通过回调参数返回该触摸事件对应的TouchEvent。仅支持手指触摸。
-   * 不支持触摸位置位于以下组件区域内的场景，包括UIExtension、Web<!--Del-->、FormComponent<!--DelEnd-->、XComponent，以及与第三方UI框架对接的场景。在上述场景下，该回调接口无法生效。
+   * 不支持触摸位置位于以下组件区域内的场景，包括[UIExtension]{@link @global:UIExtension}、[Web]{@link @global:Web}<!--Del-->、[FormComponent]{@link @global:FormComponent}<!--DelEnd-->、[XComponent]{@link @global:XComponent}，以及与第三方UI框架对接的场景。在上述场景下，该回调接口无法生效。
    * 组件无法被无障碍悬浮识别为可聚焦的主要原因包括，组件的无障碍重要性accessibilityLevel为"no"或者"no-hide-descendants"；
    * 组件无文本且未配置无障碍文本accessibilityText，同时不支持点击或长按操作。
    *
@@ -24790,6 +24801,8 @@ declare class CommonMethod<T> {
    * 相比，新增了对AnimatableRectShape类型的支持。
    * 
    * > **说明：**
+   * >
+   * > - 仅支持两个不同的AnimatableRectShape对象之间切换时执行过渡动画。AnimatableRectShape对象与其他形状对象之间切换，或在同一AnimatableRectShape对象内参数更新，均不支持过渡动画。
    * >
    * > - 不同的形状支持的属性范围不同，路径是一种形状，除此之外还有椭圆、矩形等形状。
    * >

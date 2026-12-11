@@ -649,6 +649,15 @@ declare namespace restrictions {
     NOTIFICATION_CENTER = 60,
 
     /**
+     * 健康使用设备。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    PARENT_CONTROL = 61,
+
+    /**
      * 智慧多窗应用栏。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager

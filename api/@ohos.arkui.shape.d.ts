@@ -416,7 +416,7 @@ export declare class RectShape extends BaseShape<RectShape> {
    *
    * @param { number | string | Array<number | string> } radius - Corner radius of the rectangle shape. Only the first
    *     four elements of the array are accepted, which represent the corner radii of the top-left, top-right, bottom-
-   *     left, and bottom-right corners of the rectangle, respectively.
+   *     right, and bottom-left corners of the rectangle, respectively.
    *     <br>If the type is number, the value range is
    *     [0, +∞); if the type is string, the value is specified by [Length]{@link Length}.
    *     <br>Unit: vp
@@ -509,7 +509,7 @@ export declare class AnimatableRectShape extends BaseShape<AnimatableRectShape> 
    *
    * @param { number | string | Array<number | string> } radius - Corner radius of the rectangle shape. Only the first
    *     four elements of the array are accepted, which represent the corner radii of the top-left, top-right,
-   *     bottom-left, and bottom-right corners of the rectangle, respectively.
+   *     bottom-right, and bottom-left corners of the rectangle, respectively.
    *     <br>If the type is number, the value range is
    *     [0, +∞); if the type is string, the value is specified by [Length]{@link Length}.
    *     <br>Unit: vp

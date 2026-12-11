@@ -126,17 +126,18 @@ declare namespace statistics {
   function getIfaceTxBytes(nic: string): Promise<long>;
 
   /**
-   * Obtains the total downlink traffic (in bytes) of the NIC corresponding to the currently connected cellular network
-   * from the last startup to the time when this API is called. This API uses an asynchronous callback to return the
-   * result.
+   * Obtains the total downlink traffic(in bytes) of the cellular network from the last startup to the time when this
+   * API is called. This API uses an asynchronous callback to return the result.
    *
    * > **NOTE**
    * >
-   * > It is recommended to call this API when the cellular network is in the connected state.
-   * > Otherwise, error code 2103012 will be thrown.
+   * > - In versions earlier than API version 26.1.0, call this API when the cellular network is connected. Otherwise,
+   * > error code 2103012 will be returned.
+   * > - Since API version 26.1.0, this API can be called to query the consumed cellular network traffic even when the
+   * > cellular network is not connected.
    *
-   * @param { AsyncCallback<long> } callback - Callback used to return the result. If the traffic data is successfully
-   *     obtained, **error** is **undefined**; otherwise, it is an error object.
+   * @param { AsyncCallback<long> } callback - Callback used to return the result. If the traffic data is
+   *     successfully obtained, **err** is **undefined**; otherwise, it is an error object.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
@@ -149,16 +150,18 @@ declare namespace statistics {
   function getCellularRxBytes(callback: AsyncCallback<long>): void;
 
   /**
-   * Obtains the total downlink traffic (in bytes) of the NIC corresponding to the currently connected cellular network
-   * from the last startup to the time when this API is called. This API uses a promise to return the result.
+   * Obtains the total downlink traffic(in bytes) of the cellular network from the last startup to the time when this
+   * API is called. This API uses a promise to return the result.
    *
    * > **NOTE**
    * >
-   * > It is recommended to call this API when the cellular network is in the connected state.
-   * > Otherwise, error code 2103012 will be thrown.
+   * > - In versions earlier than API version 26.1.0, call this API when the cellular network is connected. Otherwise,
+   * > error code 2103012 will be returned.
+   * > - Since API version 26.1.0, this API can be called to query the consumed cellular network traffic even when the
+   * > cellular network is not connected.
    *
-   * @returns { Promise<long> } Promise used to return the total downlink traffic of the specified network card from the
-   *     last boot to the time of interface call (in bytes).
+   * @returns { Promise<long> } Promise used to return the total downlink traffic(in bytes) of the cellular network
+   *     from the last startup to the time when this API is called.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
@@ -171,17 +174,18 @@ declare namespace statistics {
   function getCellularRxBytes(): Promise<long>;
 
   /**
-   * Obtains the total uplink traffic (in bytes) of the NIC corresponding to the currently connected cellular network
-   * from the last startup to the time when this API is called. This API uses an asynchronous callback to return the
-   * result.
+   * Obtains the total uplink traffic(in bytes) of the cellular network from the last startup to the time when this API
+   * is called. This API uses an asynchronous callback to return the result.
    *
    * > **NOTE**
    * >
-   * > It is recommended to call this API when the cellular network is in the connected state.
-   * > Otherwise, error code 2103012 will be thrown.
+   * > - In versions earlier than API version 26.1.0, call this API when the cellular network is connected. Otherwise,
+   * > error code 2103012 will be returned.
+   * > - Since API version 26.1.0, this API can be called to query the consumed cellular network traffic even when the
+   * > cellular network is not connected.
    *
-   * @param { AsyncCallback<long> } callback - Callback used to return the result. If the traffic data is successfully
-   *     obtained, **error** is **undefined**; otherwise, it is an error object.
+   * @param { AsyncCallback<long> } callback - Callback used to return the result. If the traffic data is
+   *     successfully obtained, **err** is **undefined**; otherwise, it is an error object.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
@@ -194,16 +198,18 @@ declare namespace statistics {
   function getCellularTxBytes(callback: AsyncCallback<long>): void;
 
   /**
-   * Obtains the total uplink traffic (in bytes) of the NIC corresponding to the currently connected cellular network
-   * from the last startup to the time when this API is called. This API uses a promise to return the result.
+   * Obtains the total uplink traffic(in bytes) of the cellular network from the last startup to the time when this API
+   * is called. This API uses a promise to return the result.
    *
    * > **NOTE**
    * >
-   * > It is recommended to call this API when the cellular network is in the connected state.
-   * > Otherwise, error code 2103012 will be thrown.
+   * > - In versions earlier than API version 26.1.0, call this API when the cellular network is connected. Otherwise,
+   * > error code 2103012 will be returned.
+   * > - Since API version 26.1.0, this API can be called to query the consumed cellular network traffic even when the
+   * > cellular network is not connected.
    *
-   * @returns { Promise<long> } Promise used to return the total uplink traffic consumed on the cellular network from
-   *     the last boot to now (in bytes).
+   * @returns { Promise<long> } Promise used to return the total uplink traffic(in bytes) of the cellular network
+   *     from the last startup to the current time.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @throws { BusinessError } 2103005 - Failed to read the system map.
@@ -742,6 +748,92 @@ declare namespace statistics {
    * @since 26.0.1 static
    */
   function updateIfacesStats(iface: string, start: int, end: int, stats: NetStatsInfo): Promise<void>;
+
+  /**
+   * Obtains, by network type, the total downlink traffic (in bytes) of a specified application,
+   * counted from the latest system startup to the time when this API is called.
+   * This API uses a promise to return the result.
+   *
+   * > **NOTE**
+   * >
+   * > - Currently, only the downlink traffic of cellular and Wi-Fi networks can be obtained.
+   * >   The returned object always contains the keys corresponding to the cellular and Wi-Fi
+   * >   network types, and the value is 0 when no traffic is generated on the corresponding
+   * >   network type.
+   * > - The cellular traffic of multi-SIM devices is aggregated into the key corresponding to
+   * >   the cellular network.
+   * > - The sum of the traffic of all network types may be different from the value returned by
+   * >   [getUidRxBytes()]{@link @ohos.net.statistics:statistics.getUidRxBytes}, because the latter
+   * >   counts the traffic of all network types (such as Ethernet). Due to the difference in
+   * >   kernel statistics, a slight deviation may exist between the two values.
+   * > - The ohos.permission.GET_NETWORK_STATS permission is required only when the value of uid
+   * >   is different from the UID of the caller. In other words, the permission is required only
+   * >   when querying the traffic of another application.
+   *
+   * @permission ohos.permission.GET_NETWORK_STATS
+   * @param { int } uid - UID of the application to query. The ohos.permission.GET_NETWORK_STATS permission is required
+   *     for querying the traffic of another application.
+   * @returns { Promise<NetBytesByBearType> } Promise used to return the downlink traffic (in bytes) by network type.
+   * @throws { BusinessError } 201 - Permission verification failed. 
+   *     The application does not have the permission required to call this API.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getUidRxBytesByBearType(uid: int): Promise<NetBytesByBearType>;
+
+  /**
+   * Obtains, by network type, the total uplink traffic (in bytes) of a specified application,
+   * counted from the latest system startup to the time when this API is called.
+   * This API uses a promise to return the result.
+   *
+   * > **NOTE**
+   * >
+   * > - Currently, only the uplink traffic of cellular and Wi-Fi networks can be obtained.
+   * >   The returned object always contains the keys corresponding to the cellular and Wi-Fi
+   * >   network types, and the value is 0 when no traffic is generated on the corresponding
+   * >   network type.
+   * > - The cellular traffic of multi-SIM devices is aggregated into the key corresponding to
+   * >   the cellular network.
+   * > - The sum of the traffic of all network types may be different from the value returned by
+   * >   [getUidTxBytes()]{@link @ohos.net.statistics:statistics.getUidTxBytes}, because the latter
+   * >   counts the traffic of all network types (such as Ethernet). Due to the difference in
+   * >   kernel statistics, a slight deviation may exist between the two values.
+   * > - The ohos.permission.GET_NETWORK_STATS permission is required only when the value of uid
+   * >   is different from the UID of the caller. In other words, the permission is required only
+   * >   when querying the traffic of another application.
+   *
+   * @permission ohos.permission.GET_NETWORK_STATS
+   * @param { int } uid - UID of the application to query. The ohos.permission.GET_NETWORK_STATS permission is required for
+   *     querying the traffic of another application.
+   * @returns { Promise<NetBytesByBearType> } Promise used to return the uplink traffic (in bytes) by network type.
+   * @throws { BusinessError } 201 - Permission verification failed. 
+   *     The application does not have the permission required to call this API.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getUidTxBytesByBearType(uid: int): Promise<NetBytesByBearType>;
+
+  /**
+   * A collection of traffic, with the network type as the key.
+   *
+   * > **NOTE**
+   * >
+   * > - The keys currently can only be BEARER_CELLULAR (cellular network) and
+   * >   BEARER_WIFI (Wi-Fi network), and the value is 0 when no traffic is generated on the
+   * >   corresponding network type.
+   * > - Keys for other network types (such as Ethernet) are not returned currently.
+   *
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+   export type NetBytesByBearType = Record<NetBearType, long>;
 
   /**
    * Defines the parameters for querying historical traffic of an NIC.

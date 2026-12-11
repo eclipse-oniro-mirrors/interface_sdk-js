@@ -822,11 +822,6 @@ declare namespace cert {
     /**
      * 表示获取X.509证书序列号。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本10开始废弃，建议使用
-     * > [X509Cert.getCertSerialNumber()]{@link cert.X509Cert.getCertSerialNumber}替代。
-     *
      * @returns { number } 表示X.509证书序列号。
      * @syscap SystemCapability.Security.Cert
      * @since 9 dynamiconly
@@ -1493,10 +1488,6 @@ declare namespace cert {
   /**
    * 证书吊销条目。
    *
-   * > **说明：**
-   * >
-   * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry()]{@link cert.X509CRLEntry}替代。
-   *
    * @syscap SystemCapability.Security.Cert
    * @since 9 dynamiconly
    * @deprecated since 11
@@ -1505,11 +1496,6 @@ declare namespace cert {
   interface X509CrlEntry {
     /**
      * 表示获取证书吊销条目的序列化数据。使用Callback异步回调。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRLEntry.getEncoded()]{@link cert.X509CRLEntry.getEncoded(callback: AsyncCallback<EncodingBlob>)}替代。
      *
      * @param { AsyncCallback<EncodingBlob> } callback - 回调函数。当获取证书吊销条目序列化数据成功时，err为undefined，
      *     data为获取到的证书吊销条目序列化数据；否则为错误对象。
@@ -1532,10 +1518,6 @@ declare namespace cert {
     /**
      * 表示获取证书吊销条目的序列化数据。使用Promise方式返回结果。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getEncoded()]{@link cert.X509CRLEntry.getEncoded()}替代。
-     *
      * @returns { Promise<EncodingBlob> } Promise对象，返回证书吊销条目的序列化数据。
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
@@ -1556,11 +1538,6 @@ declare namespace cert {
     /**
      * 表示获取被吊销的证书的序列号。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRLEntry.getSerialNumber()]{@link cert.X509CRLEntry.getSerialNumber}替代。
-     *
      * @returns { number } 表示被吊销的证书的序列号。
      * @syscap SystemCapability.Security.Cert
      * @since 9 dynamiconly
@@ -1571,11 +1548,6 @@ declare namespace cert {
 
     /**
      * 表示获取被吊销的证书的颁发者名称。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRLEntry.getCertIssuer()]{@link cert.X509CRLEntry.getCertIssuer()}替代。
      *
      * @returns { DataBlob } 被吊销的证书的颁发者名称。
      * @throws { BusinessError } 801 - This operation is not supported.
@@ -1593,11 +1565,6 @@ declare namespace cert {
 
     /**
      * 获取证书的吊销日期。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRLEntry.getRevocationDate()]{@link cert.X509CRLEntry.getRevocationDate}替代。
      *
      * @returns { string } 表示证书被吊销的日期，日期采用ASN.1 UTCTime或GeneralizedTime格式。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -1860,10 +1827,6 @@ declare namespace cert {
   /**
    * 提供用于X.509证书吊销列表操作的API。
    *
-   * > **说明：**
-   * >
-   * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL()]{@link cert.X509CRL}替代。
-   *
    * @syscap SystemCapability.Security.Cert
    * @since 9 dynamiconly
    * @deprecated since 11
@@ -1872,10 +1835,6 @@ declare namespace cert {
   interface X509Crl {
     /**
      * 表示检查证书是否吊销。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.isRevoked()]{@link cert.X509CRL.isRevoked}替代。
      *
      * @param { X509Cert } cert - 表示被检查的证书对象。
      * @returns { boolean } 表示证书吊销状态，true表示已吊销，false表示未吊销。
@@ -1893,10 +1852,6 @@ declare namespace cert {
     /**
      * 表示获取证书吊销列表类型。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getType()]{@link cert.X509CRL.getType}替代。
-     *
      * @returns { string } 表示证书吊销列表类型。
      * @syscap SystemCapability.Security.Cert
      * @since 9 dynamiconly
@@ -1907,11 +1862,6 @@ declare namespace cert {
 
     /**
      * 表示获取X.509证书吊销列表的序列化数据。使用Callback异步回调。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.getEncoded()]{@link cert.X509CRL.getEncoded(callback: AsyncCallback<EncodingBlob>)}替代。
      *
      * @param { AsyncCallback<EncodingBlob> } callback - 回调函数。当获取X.509证书吊销列表序列化数据成功时，err为undefined，
      *     data为获取到的X.509证书吊销列表序列化数据；否则为错误对象。
@@ -1934,10 +1884,6 @@ declare namespace cert {
     /**
      * 表示获取X.509证书吊销列表的序列化数据。使用Promise方式返回结果。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getEncoded()]{@link cert.X509CRL.getEncoded()}替代。
-     *
      * @returns { Promise<EncodingBlob> } Promise对象，返回X.509证书吊销列表的序列化数据。
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
@@ -1958,11 +1904,6 @@ declare namespace cert {
     /**
      * 表示对X.509证书吊销列表进行验签。使用Callback异步回调。验签支持RSA算法。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.verify()]{@link cert.X509CRL.verify(key: cryptoFramework.PubKey, callback: AsyncCallback<void>)}替代。
-     *
      * @param { cryptoFramework.PubKey } key - 表示用于验签的公钥对象。
      * @param { AsyncCallback<void> } callback - 回调函数。当验签成功时，err为undefined，否则为错误对象。
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
@@ -1979,11 +1920,6 @@ declare namespace cert {
 
     /**
      * 表示对X.509证书吊销列表进行验签。使用Promise方式返回结果。验签支持RSA算法。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.verify()]{@link cert.X509CRL.verify(key: cryptoFramework.PubKey)}替代。
      *
      * @param { cryptoFramework.PubKey } key - 表示用于验签的公钥对象。
      * @returns { Promise<void> } Promise对象，无返回结果。
@@ -2002,10 +1938,6 @@ declare namespace cert {
     /**
      * 表示获取X.509证书吊销列表的版本号。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getVersion()]{@link cert.X509CRL.getVersion}替代。
-     *
      * @returns { number } 表示获取X.509证书吊销列表的版本号。
      * @syscap SystemCapability.Security.Cert
      * @since 9 dynamiconly
@@ -2016,10 +1948,6 @@ declare namespace cert {
 
     /**
      * 表示获取X.509证书吊销列表颁发者名称。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getIssuerName()]{@link cert.X509CRL.getIssuerName()}替代。
      *
      * @returns { DataBlob } 表示X.509证书吊销列表颁发者名称。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -2038,10 +1966,6 @@ declare namespace cert {
     /**
      * 表示获取X.509证书吊销列表最后一次更新日期。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getLastUpdate()]{@link cert.X509CRL.getLastUpdate}替代。
-     *
      * @returns { string } 表示X.509证书吊销列表最后一次更新日期，日期采用ASN.1 UTCTime或GeneralizedTime格式。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
      * @throws { BusinessError } 19020002 - Runtime error. Possible causes:
@@ -2059,10 +1983,6 @@ declare namespace cert {
     /**
      * 表示获取证书吊销列表下一次更新的日期。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getNextUpdate()]{@link cert.X509CRL.getNextUpdate}替代。
-     *
      * @returns { string } 表示X.509证书吊销列表下一次更新的日期，日期采用ASN.1 UTCTime或GeneralizedTime格式。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
      * @throws { BusinessError } 19020002 - Runtime error. Possible causes:
@@ -2079,10 +1999,6 @@ declare namespace cert {
 
     /**
      * 表示通过指定证书序列号获取证书吊销条目。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCert()]{@link cert.X509CRL.getRevokedCert}替代。
      *
      * @param { number } serialNumber - 表示证书序列号。
      * @returns { X509CrlEntry } 表示证书吊销条目。
@@ -2102,11 +2018,6 @@ declare namespace cert {
     /**
      * 表示通过指定证书对象获取证书吊销条目。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.getRevokedCertWithCert()]{@link cert.X509CRL.getRevokedCertWithCert}替代。
-     *
      * @param { X509Cert } cert - 表示证书对象。
      * @returns { X509CrlEntry } 表示证书吊销条目。
      * @throws { BusinessError } 401 - [Sync] Invalid parameters. Possible causes:
@@ -2125,11 +2036,6 @@ declare namespace cert {
     /**
      * 表示获取证书吊销条目列表。使用Callback异步回调。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.getRevokedCerts()]{@link cert.X509CRL.getRevokedCerts(callback: AsyncCallback<Array<X509CRLEntry>>)}替代。
-     *
      * @param { AsyncCallback<Array<X509CrlEntry>> } callback - 回调函数。当获取证书吊销条目列表成功时，err为undefined，
      *     data为获取到的证书吊销条目列表；否则为错误对象。
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
@@ -2147,10 +2053,6 @@ declare namespace cert {
     /**
      * 表示获取证书吊销条目列表。使用Promise方式返回结果。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCerts()]{@link cert.X509CRL.getRevokedCerts()}替代。
-     *
      * @returns { Promise<Array<X509CrlEntry>> } Promise对象，返回证书吊销条目列表。
      * @throws { BusinessError } 401 - [Sync/Async] Invalid parameters. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
@@ -2166,10 +2068,6 @@ declare namespace cert {
 
     /**
      * 表示获取证书吊销列表的tbsCertList信息。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getTBSInfo()]{@link cert.X509CRL.getTBSInfo}替代。
      *
      * @returns { DataBlob } 表示证书吊销列表的tbsCertList信息。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -2188,11 +2086,6 @@ declare namespace cert {
     /**
      * 表示获取X.509证书吊销列表的签名数据。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.getSignature()]{@link cert.X509CRL.getSignature}替代。
-     *
      * @returns { DataBlob } 表示X.509证书吊销列表的签名数据。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
      * @throws { BusinessError } 19020002 - Runtime error. Possible causes:
@@ -2209,11 +2102,6 @@ declare namespace cert {
 
     /**
      * 表示获取X.509证书吊销列表签名的算法名称。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.getSignatureAlgName()]{@link cert.X509CRL.getSignatureAlgName}替代。
      *
      * @returns { string } 表示X.509证书吊销列表签名的算法名。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -2232,11 +2120,6 @@ declare namespace cert {
     /**
      * 表示获取X.509证书吊销列表签名算法的对象标识符OID（Object Identifier）。OID是由国际标准化组织（ISO）的名称注册机构分配。
      *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.getSignatureAlgOid()]{@link cert.X509CRL.getSignatureAlgOid}替代。
-     *
      * @returns { string } 表示X.509证书吊销列表签名算法的对象标识符OID。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
      * @throws { BusinessError } 19020002 - Runtime error. Possible causes:
@@ -2253,11 +2136,6 @@ declare namespace cert {
 
     /**
      * 表示获取X.509证书吊销列表签名的算法参数。
-     *
-     * > **说明：**
-     * >
-     * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-     * > [X509CRL.getSignatureAlgParams()]{@link cert.X509CRL.getSignatureAlgParams}替代。
      *
      * @returns { DataBlob } 表示X.509证书吊销列表签名的算法参数。
      * @throws { BusinessError } 801 - This operation is not supported.
@@ -2278,11 +2156,6 @@ declare namespace cert {
   /**
    * 表示创建X.509证书吊销列表对象。使用Callback异步回调。
    *
-   * > **说明：**
-   * >
-   * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-   * > [cert.createX509CRL()]{@link cert.createX509CRL(inStream: EncodingBlob, callback: AsyncCallback<X509CRL>)}替代。
-   *
    * @param { EncodingBlob } inStream - 表示证书吊销列表序列化数据。
    * @param { AsyncCallback<X509Crl> } callback - 回调函数。当创建X.509证书吊销列表对象成功时，err为undefined，data为获取到的
    *     X509Crl实例；否则为错误对象。
@@ -2301,11 +2174,6 @@ declare namespace cert {
 
   /**
    * 表示创建X.509证书吊销列表对象。使用Promise方式返回结果。
-   *
-   * > **说明：**
-   * >
-   * > 从API版本9开始支持，从API版本11开始废弃，建议使用
-   * > [cert.createX509CRL()]{@link cert.createX509CRL(inStream: EncodingBlob)}替代。
    *
    * @param { EncodingBlob } inStream - 表示证书吊销列表序列化数据。
    * @returns { Promise<X509Crl> } Promise对象，返回创建的X509Crl实例。
@@ -5703,7 +5571,7 @@ declare namespace cert {
      * > **说明：**
      * >
      * > 自签名证书不能作为签名者。
-     * 
+     *
      * @param { X509Cert } cert - 指定X.509证书。
      * @param { PrivateKeyInfo } keyInfo - 指定私钥信息。
      * @param { CmsSignerConfig } config - 指定签名者选项。

@@ -6904,7 +6904,9 @@ declare namespace camera {
    * Enumerates the scene features.
    *
    * @syscap SystemCapability.Multimedia.Camera.Core
-   * @systemapi
+   * @systemapi [since 12 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @atomicservice [since 26.1.0]
    * @since 12 dynamic
    * @since 23 static
    */
@@ -6932,11 +6934,12 @@ declare namespace camera {
     TRIPOD_DETECTION = 1,
 
     /**
-     * Scene for long exposure photography.
-     * This is a system API.
+     * Long exposure scene.
      *
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 13 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 13 dynamic
      * @since 23 static
      */
@@ -6947,7 +6950,9 @@ declare namespace camera {
    * Describes the scene feature detection result.
    *
    * @syscap SystemCapability.Multimedia.Camera.Core
-   * @systemapi
+   * @systemapi [since 12 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @atomicservice [since 26.1.0]
    * @since 12 dynamic
    * @since 23 static
    */
@@ -6956,7 +6961,9 @@ declare namespace camera {
      * Scene feature type.
      *
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 12 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 12 dynamic
      * @since 23 static
      */
@@ -6966,7 +6973,9 @@ declare namespace camera {
      * Whether the specified scene feature is detected. **true** if detected, **false** otherwise.
      *
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 12 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 12 dynamic
      * @since 23 static
      */
@@ -7052,7 +7061,9 @@ declare namespace camera {
    * Provides the scene detection and query capabilities.
    *
    * @syscap SystemCapability.Multimedia.Camera.Core
-   * @systemapi
+   * @systemapi [since 12 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @atomicservice [since 26.1.0]
    * @since 12 dynamic
    * @since 23 static
    */
@@ -7063,10 +7074,12 @@ declare namespace camera {
      * @param { SceneFeatureType } type - Scene feature.
      * @returns { boolean } Check result for the support of the scene feature. **true** if supported, **false**
      *     otherwise.
-     * @throws { BusinessError } 202 - Not System Application, only throw in session usage.
+     * @throws { BusinessError } 202 - Not System Application, only throw in session usage. [since 12 - 26.0.1]
      * @throws { BusinessError } 7400101 - Parameter missing or parameter type incorrect.
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 12 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 12 dynamic
      * @since 23 static
      */
@@ -7074,10 +7087,16 @@ declare namespace camera {
   }
 
   /**
-   * Provides the scene detection capability. It inherits from [SceneDetectionQuery]{@link camera.SceneDetectionQuery}.
+   * Camera scenario detection means that after a corresponding scenario is identified, the corresponding scenario
+   * information may be obtained through a listening interface, and the application enables function enhancement for the
+   * scenario as required. For example, after detecting a dark light enhancement scenario, the system returns the
+   * scenario information to the application. When this enhancement is enabled, the camera lengthens the exposure time
+   * to improve low-light shooting. Inherits (SceneDetectionQuery}{@link camera.SceneDetectionQuery}.
    *
    * @syscap SystemCapability.Multimedia.Camera.Core
-   * @systemapi
+   * @systemapi [since 12 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @atomicservice [since 26.1.0]
    * @since 12 dynamic
    * @since 23 static
    */
@@ -7097,6 +7116,28 @@ declare namespace camera {
      * @since 23 static
      */
     enableSceneFeature(type: SceneFeatureType, enabled: boolean): void;
+
+    /**
+     * Enables or disables a scene feature. This interface must be invoked after the corresponding scenario
+     * detection callback result [SceneFeatureDetectionResult]
+     * {@link @ohos.multimedia.camera:camera.SceneFeatureDetectionResult} is received.
+     *
+     * @param { SceneFeatureType } type - Specifies the feature to be enable or disable.
+     * @param { boolean } enable - The value true indicates that the specified feature is enabled, and the value
+     * false indicates that the specified feature is disabled.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 7400103 - Session not config.
+     * @throws { BusinessError } 7400115 - Parameter out of the range. The type value is invalid. Check the
+     *     SceneFeatureType enum for valid values.
+     * @syscap SystemCapability.Multimedia.Camera.Core
+     * @stagemodelonly
+     * @atomicservice [since 26.1.0]
+     * @since 26.1.0 dynamic&static
+     */
+    setSceneFeatureEnabled(type: SceneFeatureType, enable: boolean): void;
   }
 
   /**
@@ -7259,28 +7300,27 @@ declare namespace camera {
   }
 
   /**
-   * 
-   * It implements a photo session, which provides operations on the flash, exposure, white balance, focus, zoom, color 
-   * space, macro mode, manual exposure, manual focus, manual ISO setting, optical image stabilization (OIS), and 
-   * aperture.
-   * 
-   * **PhotoSession** is provided for the default photo mode. It is used to take standard photos. It supports multiple 
-   * photo formats and resolutions, which are suitable for most daily photo capture scenarios.
-   * 
+   * The photo session is inherited from [Session]{@link @ohos.multimedia.camera:camera.Session} and is mainly used to
+   * output high-quality photos. When using this session, you need to add camera input
+   * [CameraInput]{@link @ohos.multimedia.camera:camera.CameraInput} and photo output
+   * [PhotoOutput]{@link @ohos.multimedia.camera:camera.PhotoOutput}.
+   *
    * @extends Session, Flash, AutoExposure, Focus, Zoom, ColorManagement [since 11 - 12]
    * @extends Session, Flash, AutoExposure, Focus, Zoom, ColorManagement, AutoDeviceSwitch [since 13 - 18]
    * @extends Session, Flash, AutoExposure, Focus, Zoom, ColorManagement, AutoDeviceSwitch, Macro [since 19 - 19]
    * @extends Session, Flash, AutoExposure, WhiteBalance, Focus, Zoom, ColorManagement, AutoDeviceSwitch,
    *     Macro [since 20 - 23]
    * @extends Session, Flash, AutoExposure, WhiteBalance, Focus, Zoom, ColorManagement, AutoDeviceSwitch,
-   *     Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture [since 24]
+   *     Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture [since 24 - 26.0.1]
+   * @extends Session, Flash, AutoExposure, WhiteBalance, Focus, Zoom, ColorManagement, AutoDeviceSwitch,
+   *     Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture, SceneDetection [since 26.1.0]
    * @syscap SystemCapability.Multimedia.Camera.Core
    * @atomicservice [since 19]
    * @since 11 dynamic
    * @since 23 static
    */
   interface PhotoSession extends Session, Flash, AutoExposure, WhiteBalance, Focus, Zoom, ColorManagement,
-      AutoDeviceSwitch, Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture {
+      AutoDeviceSwitch, Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture, SceneDetection {
     /**
      * Checks whether this session supports a preconfigured resolution.
      *
@@ -7537,9 +7577,13 @@ declare namespace camera {
      *
      * @param { SceneFeatureType } featureType - Feature type.
      * @param { AsyncCallback<SceneFeatureDetectionResult> } callback - Callback used to get the detection result.
-     * @throws { BusinessError } 202 - Not System Application.
+     * @throws { BusinessError } 202 - Permission verification failed.
+     *     A non-system application calls a system API.[since 23 - 26.0.1]
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 23 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
+     * @since 26.1.0 dynamic
      * @since 23 static
      */
     onFeatureDetection(featureType: SceneFeatureType, callback: AsyncCallback<SceneFeatureDetectionResult>): void;
@@ -7566,9 +7610,13 @@ declare namespace camera {
      *
      * @param { SceneFeatureType } featureType - Feature type.
      * @param { AsyncCallback<SceneFeatureDetectionResult> } [callback] - Callback used to get the detection result.
-     * @throws { BusinessError } 202 - Not System Application.
+     * @throws { BusinessError } 202 - Permission verification failed.
+     *     A non-system application calls a system API.[since 23 - 26.0.1]
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 23 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
+     * @since 26.1.0 dynamic
      * @since 23 static
      */
     offFeatureDetection(featureType: SceneFeatureType, callback?: AsyncCallback<SceneFeatureDetectionResult>): void;
@@ -14857,7 +14905,7 @@ declare namespace camera {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     isC2PASignatureSupported(): boolean;
 
@@ -14876,7 +14924,7 @@ declare namespace camera {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     configureC2PASignature(enableC2PA: boolean, config?: C2PASignatureConfig): void;
   }
@@ -15275,9 +15323,11 @@ declare namespace camera {
      * Determine whether auto frame rate is supported.
      *
      * @returns { boolean } Is auto frame rate supported.
-     * @throws { BusinessError } 202 - Not System Application.
+     * @throws { BusinessError } 202 - Not System Application. [since 18 - 26.0.1]
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 18 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 18 dynamic
      * @since 23 static
      */
@@ -15295,6 +15345,25 @@ declare namespace camera {
      * @since 23 static
      */
     enableAutoVideoFrameRate(enabled: boolean): void;
+
+    /**
+     * Enables or disables the dynamic video frame rate. After this function is enabled, the video frame rate is
+     * dynamically adjusted based on the environment. If the video frame rate is set to 60 fps, the frame rate ranges
+     * from 24 to 60; if the video frame rate is set to 30 fps, the frame rate ranges from 24 to 30, in fps.
+     *
+     * @param {boolean} enabled - The value true indicates that the specified feature is enabled, and the value
+     *     false indicates that the specified feature is disabled.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 7400103 - Session not config.
+     * @syscap SystemCapability.Multimedia.Camera.Core
+     * @stagemodelonly
+     * @atomicservice [since 26.1.0 dynamic]
+     * @since 26.1.0 dynamic&static
+     */
+    setAutoVideoFrameRateEnabled(enabled: boolean): void;
 
     /**
      * Subscribes deferred video enhancement info callback.
@@ -18276,7 +18345,7 @@ declare namespace camera {
    * @syscap SystemCapability.Multimedia.Camera.Core
    * @stagemodelonly
    * @atomicservice
-   * @since 26.0.1 dynamic&static
+   * @since 26.1.0 dynamic&static
    */
   interface C2PASignatureConfig{
     /**
@@ -18286,7 +18355,7 @@ declare namespace camera {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     authorID?: string;
 
@@ -18297,7 +18366,7 @@ declare namespace camera {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     authorName?: string;
   }

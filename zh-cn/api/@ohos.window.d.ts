@@ -4191,11 +4191,12 @@ declare namespace window {
    *
    * @permission ohos.permission.CUSTOM_SCREEN_CAPTURE
    * @param { Array<int> } windowId - 需要获取截图的主窗口ID列表。可通过
-   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}获取到主窗口windowId。当windowId为null、undefined、小于0、存
-   *     在重复值或数量超过512个时，返回错误码401；当windowId大于0但不存在对应窗口时，返回undefined。
+   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}获取全部应用的主窗口ID。也可通过
+   *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties}方法获取窗口ID。当传入的windowId数组存在以下任一情况时，返回错误码401：
+   *     windowId为null或undefined；windowId中存在重复值；windowId的数量超过512个；windowId中任一元素小于等于0；windowId中任一元素大于0但不存在对应窗口。
    * @param { WindowSnapshotConfiguration } config - 获取窗口截图时的配置信息。
    * @returns { Promise<Array<image.PixelMap | undefined>> } Promise对象。截图的PixelMap列表，按传入的窗口ID数组的顺序排列。当窗口ID合法但无法找到对应的主窗口时
-   *     ，返回undefined。
+   *     ，返回401。
    * @throws { BusinessError } 201 - Permission verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
    *     capabilities.

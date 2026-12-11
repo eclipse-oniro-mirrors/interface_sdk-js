@@ -1359,7 +1359,7 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
    * 在数组中，删除从start位置开始的deleteCount数量的元素，并插入items中的元素，返回一个包含了被删除的元素的数组。
    *
    * @param { number } start - 删除元素的起始位置，从0开始计数。
-   * @param { number } deleteCount - 删除元素的数量，取值范围大于等于0。若deleteCount超过数组剩余长度，则删除从start位置开始的所有剩余元素。
+   * @param { number | undefined } deleteCount - 删除元素的数量，取值范围大于等于0。若deleteCount超过数组剩余长度，则删除从start位置开始的所有剩余元素。
    * @param { SegmentButtonItemOptions[] } items - 从start开始要加入到数组中的元素。
    *     <br>默认值：不指定任何元素，将从数组中删除元素。
    * @returns { SegmentButtonItemOptions[] } 返回包含了被删除的元素的数组。
@@ -1369,7 +1369,7 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
    * @atomicservice [since 12]
    * @since 11 dynamic
    */
-  splice(start: number, deleteCount: number, ...items: SegmentButtonItemOptions[]): SegmentButtonItemOptions[];
+  splice(start: number, deleteCount: number | undefined, ...items: SegmentButtonItemOptions[]): SegmentButtonItemOptions[];
 
   /**
    * 创建一个SegmentButtonItemOptionsArray对象。与构造函数接受相同的参数，功能一致，可根据编码习惯选择使用。

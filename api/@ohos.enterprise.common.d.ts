@@ -580,6 +580,33 @@ declare namespace common {
   }
 
   /**
+   * Enumerates network interface states.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export enum NetworkInterfaceState {
+    /**
+     * The network interface is up and active.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    UP = 0,
+
+    /**
+     * The network interface is down and inactive.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    DOWN = 1
+  }
+
+  /**
    * Indicates the USB device configuration information.
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager

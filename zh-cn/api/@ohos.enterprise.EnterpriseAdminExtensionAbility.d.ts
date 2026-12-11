@@ -421,7 +421,6 @@ export default class EnterpriseAdminExtensionAbility {
    */
   onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void;
 
-
   /**
    * 通知接收事件回调。当系统发出通知时触发此回调；实况窗通知每次内容更新时会再次触发此回调。
    * 需要通过接口
@@ -434,4 +433,17 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onNotificationReceived(notificationInfo: common.NotificationInfo): void;
+
+  /**
+   * 网卡状态变更事件回调。在网络启用或断开
+   * 你需要注册MANAGED_EVENT_INTERFACE_STATE_CHANGE事件使用:
+   * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}
+   * API.
+   * @param { string } interfaceName - Name of the network interface whose state has changed, for example, "eth0" or "wlan0".
+   * @param { common.NetworkInterfaceState } state - New state of the network interface. Common values are UP (0) and DOWN (1).
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void;
 }

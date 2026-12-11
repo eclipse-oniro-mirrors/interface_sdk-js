@@ -305,6 +305,18 @@ declare namespace companionDeviceAuth {
      * @since 26.0.1 dynamic&static
      */
     deviceSubProfileName?: string;
+
+    /**
+     * Maximum authentication trust level supported by the device. The value can be ATL1(10000), ATL2(20000), ATL3(
+     * 30000), or ATL4(40000). The higher the level, the stronger the authentication security. If the device does not
+     * report this field, this field does not exist.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    maxAuthTrustLevel?: UserAuth.AuthTrustLevel;
   }
 
   /**
@@ -396,6 +408,17 @@ declare namespace companionDeviceAuth {
      * @since 23 dynamic&static
      */
     deviceStatus: DeviceStatus;
+    /**
+     * Indicates the highest authentication trust level that the associated device can achieve. Values are ATL1 (10000),
+     * ATL2 (20000), ATL3 (30000), or ATL4 (40000).
+     * The higher the level, the stronger the authentication security.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    authTrustLevel?: UserAuth.AuthTrustLevel;
   }
 
   /**

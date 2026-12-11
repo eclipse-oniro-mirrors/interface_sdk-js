@@ -3864,7 +3864,7 @@ declare namespace media {
      * 
      * 1. FD: fd://xx
      * 
-     * ![](docroot://reference/apis-media-kit/figures/en-us_image_url.png)
+     * ![](docroot://reference/apis-media-kit/figures/image_url.png)
      * 
      * 2. HTTP: http://xx
      * 3. HTTPS: https://xx
@@ -6933,7 +6933,7 @@ declare namespace media {
      * 
      * 1. FD: fd://xx
      * 
-     * ![](docroot://reference/apis-media-kit/figures/en-us_image_url.png)
+     * ![](docroot://reference/apis-media-kit/figures/image_url.png)
      * 
      * 2. HTTP: http://xx
      * 3. HTTPS: https://xx
@@ -9366,7 +9366,7 @@ declare namespace media {
      * 
      * 1. FD: fd://xx
      * 
-     * ![](docroot://reference/apis-media-kit/figures/en-us_image_url.png)
+     * ![](docroot://reference/apis-media-kit/figures/image_url.png)
      * 
      * 2. HTTP: http://xx
      * 3. HTTPS: https://xx
@@ -10682,6 +10682,23 @@ declare namespace media {
     sqrFactor?: int;
  
     /**
+     * Indicates whether to enable ROI encoding in the video recording scenario. This parameter takes effect only when
+     * the input buffer carries the ROI information along with the frame.
+     * <br>1. true/No value is assigned. If ROI encoding is enabled, the encoder uses the ROI information in the buffer
+     * to optimize the bit rate.
+     * <br>2.false: ROI encoding is disabled. Even if the input buffer carries ROI information, the encoder ignores the
+     * ROI data and encodes the ROI data according to the common policy.
+     * <br>Default value: true
+     *
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVRecorder
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    enableRoi?: boolean;
+
+    /**
      * Indicates whether enable B Frame. Default is disabled.
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
@@ -11642,8 +11659,10 @@ declare namespace media {
      *
      * @param { AVScreenCaptureRecordConfig } config - Screen capture parameters to set.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed. Return by promise.
+     * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes: 
+     *     1. Mandatory parameters are left unspecified.
+     *     2. Incorrect parameter types.
+     *     3. Parameter verification failed. Return by promise.
      * @throws { BusinessError } 5400103 - IO error. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVScreenCapture
@@ -12208,7 +12227,8 @@ declare namespace media {
      * @throws { BusinessError } 5400103 - IO error. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
      * @throws { BusinessError } 5400106 - Unsupported format. Returned by promise.
-     * @throws { BusinessError } 401 - The parameter check failed. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVTranscoder
      * @atomicservice [since 22]
      * @since 12 dynamic
@@ -12325,7 +12345,11 @@ declare namespace media {
      * @param { 'error' } type - Event type, which is **'error'** in this case.<br>This event is triggered when an error
      *     occurs during recording.
      * @param { ErrorCallback } callback - Callback invoked when the event is triggered.
-     * @throws { BusinessError } 401 - The parameter check failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
+     *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not
+     *     supported.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
@@ -12414,7 +12438,11 @@ declare namespace media {
      * When the application initiates multiple subscriptions to this event, the last subscription is applied.
      *
      * @param { ErrorCallback } callback - Callback invoked when the event is triggered.
-     * @throws { BusinessError } 401 - The parameter check failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
+     *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not
+     *     supported.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.

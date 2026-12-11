@@ -339,7 +339,10 @@ declare namespace sendablePhotoAccessHelper {
      *     <br>- It must not contain a file name extension.
      *     <br>- The string length ranges from 1 to 255. (The asset file name is in the format of title + file name
      *     extension.)
-     *     <br>- It must not contain any invalid characters, which are:\ / : * ? " ' ` < > | { } [ ]
+     *     <br>- Invalid English characters.
+     *     <br>- API version 26.1.0 and later versions. Invalid characters include: \ / : * ? " ' ` < > | { } [ ]; A period (.) is allowed,
+     *     but a period (.) cannot be used as the first character.
+     *     <br>- Before API26.1.0, invalid characters include: . \ / : * ? " ' ` < > | { } [ ]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;

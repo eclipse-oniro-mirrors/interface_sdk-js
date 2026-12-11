@@ -288,8 +288,12 @@ export declare struct PhotoPickerComponent {
   onUnselectableItemClicked?: UnselectableItemClickedCallback;
 
   /**
-   * Called when the picker state changes between the default state and the search state.
-   * The initial state is PickerState.DEFAULT.
+   * Callback event generated when the image selector component switches between the default state and search state.
+   * Triggering time: triggered after entering or exiting the search state. The initial state of the image selector
+   * component is [PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}. In the search
+   * state, the callback parameter is [PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH};
+   * When the home page is displayed, the callback parameter is
+   * [PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -298,9 +302,12 @@ export declare struct PhotoPickerComponent {
   onPickerStateChanged?: PickerStateChangedCallback;
 
   /**
-   * Called when the user clicks a recommendation label on the search page.
-   * The label is either a pure text label or a smart entity label.
-   * The third-party app can use the callback payload to render its own search box.
+   * Callback event generated when a user clicks a recommendation tag on the search recommendation page. After you
+   * click this button, the recommended intelligent entity can be obtained through
+   * [RecommendedLabel#smartEntity]{@link @ohos.file.PhotoPickerComponent:RecommendedLabel#smartEntity} in the
+   * callback parameter. When [search]{@link @ohos.file.PhotoPickerComponent:PickerController#search} is invoked, the
+   * intelligent entity [id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id} is transferred to perform
+   * associated search.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -546,19 +553,22 @@ export declare class PickerController {
    */
   public completed(): Promise<CompletedResult>;
 
-  /**
-   * Enter the search page of the picker.
+/**
+   * The image selector component search and recommendation page is displayed. Prerequisites: - The picture selector
+   * component has been initialized, i.e. the
+   * [onPickerControllerReady]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onPickerControllerReady}
+   * callback has been triggered. - The image selector component option isSearchSupported is set to false, that is,
+   * the search box is drawn by the application. After the interface is successfully invoked, the image selector
+   * component enters the search state and displays the search recommendation page. At the same time, the
+   * [onPickerStateChanged]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onPickerStateChanged} callback
+   * function is triggered. The parameter is
+   * [PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}.
    *
-   * Prerequisites for the call to take effect:
-   *  - The picker has been initialized (onPickerControllerReady has been invoked).
-   *  - The picker option `isSearchSupported` is set to `false`.
-   *
-   * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 23800202 - Invalid call context. That is, one of the
-   *     following conditions is met:
-   *     1. The picker is not ready (onPickerControllerReady has not been invoked).
+   * @returns { Promise<void> }Promise object. No result is returned.
+   * @throws { BusinessError } 23800202 - Invalid call context. Possible causes:<br>
+   *     1. The picker is not ready (onPickerControllerReady has not been invoked).<br>
    *     2. The search UI is rendered by the picker itself (that is, `isSearchSupported`
-   *        is set to `true`).
+   *     is set to `true`).<br>
    *     3. The picker is in the photo browsing view.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability.
@@ -571,12 +581,14 @@ export declare class PickerController {
   public enterSearchPage(): Promise<void>;
 
   /**
-   * Exit the search page and the picker returns to the default album grid.
+   * Exit the search page. The image selector component returns to the home page. Prerequisites: - The Picture
+   * Selector component is currently in search state, i.e.
+   * [PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}. After the interface is
+   * successfully invoked, the image selector component returns to the home page and triggers the
+   * [onPickerStateChanged]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onPickerStateChanged} callback
+   * function. The parameter is [PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}.
    *
-   * Prerequisites:
-   *  - The picker is currently in the search state (PickerState.SEARCH).
-   *
-   * @returns { Promise<void> } Promise that returns no value.
+   * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 23800202 - Invalid call context: the picker is not in the search state.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability.
@@ -589,12 +601,11 @@ export declare class PickerController {
   public exitSearchPage(): Promise<void>;
 
   /**
-   * Navigates back one level within the search page.
+   * Return to the previous level in the search page. Equivalent to the return operation. Prerequisites: - The Picture
+   * Selector component is currently in search state, i.e.
+   * [PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}.
    *
-   * Prerequisites:
-   *  - The picker is currently in the search state (PickerState.SEARCH).
-   *
-   * @returns { Promise<void> } Promise that returns no value.
+   * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 23800202 - Invalid call context: the picker is not in the search state.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability.
@@ -607,17 +618,15 @@ export declare class PickerController {
   public navigateBackInSearchPage(): Promise<void>;
 
   /**
-   * Invoke the picker search capability with the given search information.
-   * The picker shows the search result page and the onPickerStateChanged callback
-   * is invoked with PickerState.SEARCH if the picker was not already in the search state.
+   * Triggers the image selector component search based on the specified search information. The search result page is
+   * displayed in the Picker. Prerequisites: - The Picture Selector component is currently in search state, i.e.
+   * [PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}. If the image selector component
+   * is in the default state, call
+   * [enterSearchPage]{@link @ohos.file.PhotoPickerComponent:PickerController#enterSearchPage} to enter the search
+   * state. - The search information [searchInfo]{@link @ohos.file.PhotoPickerComponent:SearchInfo} is not empty.
    *
-   * Prerequisites:
-   *  - The picker is currently in the search state (PickerState.SEARCH).
-   *    If the picker is in the default state, call enterSearchPage first.
-   *  - At least one of `searchInfo.text` and `searchInfo.smartEntityIds` is non-empty.
-   *
-   * @param { SearchInfo } searchInfo - The search information.
-   * @returns { Promise<void> } Promise that returns no value.
+   * @param { SearchInfo } searchInfo - Search information, including the search text and intelligent entity ID list.
+   * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 23800151 - Scene parameter check failed: empty search info or invalid entity id.
    * @throws { BusinessError } 23800202 - Invalid call context: the picker is not in the search state.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -975,6 +984,28 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
    * @since 26.0.1 static
    */
   public contextRecoveryInfo?: photoAccessHelper.ContextRecoveryInfo;
+  
+  /**
+   * 是否开启宫格页的日期分组视图。
+   * 
+   * 开启后宫格中的资产按日粒度分段显示，同一开关对组件内所有相册统一生效。智能相册（除拍摄模式）宫格、搜索结果宫格、
+   * 推荐标签宫格不支持按照日粒度分段显示。
+   * 开启本视图后宫格捏合操作
+   * [gridPinchMode]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#gridPinchMode}
+   * 配置不生效。
+   * 
+   * 与排序方式的关系：配置
+   * [sortType]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#sortType}后，
+   * 按拍摄时间或添加时间排序时分组跟随刷新显示，按文件名称或文件大小排序时则不会跟随
+   * 刷新显示。
+   * 
+   * true表示开启，false表示不开启，默认值为false。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  public isDateGroupView?: boolean;    
 }
 
 /**
@@ -1259,6 +1290,20 @@ export declare class SingleLineConfig {
    * @since 26.0.0 static
    */
   public itemGap?: Length;
+
+  /**
+   * Maximum number of assets that can be displayed in single-line mode. If it is not set, or is set to a negative
+   * number, non-integer, or 0, it is deemed that there is no limit and all assets are displayed in the current order.
+   * If this parameter is set to a positive integer N, only the first N assets are displayed in the current sequence.
+   * Value range: 0 or a positive integer; The actual number of album assets to be displayed is restricted by the
+   * number of album assets. When the configuration takes effect, the search capability in the image selector is not
+   * supported because the single-line mode has a limit on the maximum number of displayed images. Default value: 0.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  public maxDisplayCount?: number;
 }
 
 /**
@@ -1565,6 +1610,18 @@ export declare class UpdatablePickerConfigs {
    * @since 26.0.1 static
    */
   public gridMargin?: Margin;
+  
+  /**
+   * 是否开启宫格页的日期分组视图，true表示开启，false表示不开启。本属性支持在Picker
+   * 组件生命周期内更新，更新后立即生效。
+   *
+   * 默认值：undefined。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  public isDateGroupView?: boolean;
 }
 
 /**
@@ -1697,8 +1754,9 @@ export declare class UnselectableItemInfo {
 }
 
 /**
- * Indicates the search information used to invoke the picker search capability.
- * At least one of `text` and `smartEntityIds` must be non-empty; otherwise an error is thrown.
+ * Search information, which is used to invoke the
+ * [search]{@link @ohos.file.PhotoPickerComponent:PickerController#search} interface to search for the image selector
+ * component.
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
@@ -1706,8 +1764,7 @@ export declare class UnselectableItemInfo {
  */
 export declare class SearchInfo {
   /**
-   * Search text typed by the user.
-   * If both `text` and `smartEntityIds` are provided, the picker searches using the combined condition.
+   * Search for text.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1716,8 +1773,10 @@ export declare class SearchInfo {
   text?: string;
 
   /**
-   * Smart entity id list obtained from the recommendation label callback.
-   * Each id is valid only within the current picker session lifecycle.
+   * Intelligent entity ID list. The ID comes from the value of
+   * [SmartEntity#id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id} returned by the recommendation tag
+   * callback [onRecommendedLabelClicked]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onRecommendedLabelClicked}.
+   * Each id is valid only for the life of the current picture selector component session.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1727,7 +1786,7 @@ export declare class SearchInfo {
 }
 
 /**
- * Indicates a smart entity in the recommendation label.
+ * Intelligent entity associated with a recommendation tag.
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
@@ -1735,8 +1794,8 @@ export declare class SearchInfo {
  */
 export declare class SmartEntity {
   /**
-   * Unique id of the entity, valid within the current picker session lifecycle.
-   * The value should be an integer.
+   * Unique ID of the recommended intelligent entity, which is valid only in the current image selector session life
+   * cycle.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1745,7 +1804,7 @@ export declare class SmartEntity {
   id: int;
 
   /**
-   * Name of the entity.
+   * Indicates the name of an IN entity.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1754,7 +1813,7 @@ export declare class SmartEntity {
   name?: string;
 
   /**
-   * Thumbnail to be displayed for the entity, for example a portrait avatar.
+   * Thumbnail corresponding to an intelligent entity, for example, a person's avatar.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1764,9 +1823,10 @@ export declare class SmartEntity {
 }
 
 /**
- * Indicates the recommendation label clicked by the user on the search page.
- * A recommendation label is either a pure text label (only `text` is provided)
- * or a smart entity label (`smartEntity` is provided). The two cases are mutually exclusive.
+ * Recommendation tag displayed on the search recommendation page. After a user clicks the tag, the tag is returned to
+ * the application through
+ * [onRecommendedLabelClicked]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onRecommendedLabelClicked}
+ * callback.
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
@@ -1774,7 +1834,8 @@ export declare class SmartEntity {
  */
 export declare class RecommendedLabel {
   /**
-   * Smart entity, applied when the label is generated by association search.
+   * Intelligent entity associated with a tag. A correlation search can be performed through the intelligent entity
+   * [id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id}.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -2251,11 +2312,11 @@ export declare enum BadgeType {
 }
 
 /**
- * Indicates the picker page state.
+ * Image selector component page status.
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
- * @since 26.0.1 static
+ * @since 26.1.0 static
  */
 export declare enum PickerState {
   /**
@@ -2263,7 +2324,7 @@ export declare enum PickerState {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   DEFAULT = 0,
 
@@ -2272,7 +2333,7 @@ export declare enum PickerState {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   SEARCH = 1
 }
@@ -2497,7 +2558,7 @@ export type PhotoBrowserZoomCallback = (scale: double) => void;
 export type UnselectableItemClickedCallback = (unselectableItemInfo: UnselectableItemInfo) => void;
 
 /**
- * The callback of onPickerStateChanged event.
+ * Callback of the image selector component status change event.
  *
  * @param { PickerState } pickerState
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -2507,7 +2568,7 @@ export type UnselectableItemClickedCallback = (unselectableItemInfo: Unselectabl
 export type PickerStateChangedCallback = (pickerState: PickerState) => void;
 
 /**
- * The callback of onRecommendedLabelClicked event.
+ * Callback of the recommendation tag click event.
  *
  * @param { RecommendedLabel } recommendedLabel
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core

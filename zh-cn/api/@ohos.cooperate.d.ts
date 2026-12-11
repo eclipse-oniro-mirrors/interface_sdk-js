@@ -857,7 +857,7 @@ declare namespace cooperate {
    * @param { string } targetNetworkId - 键鼠穿越目标设备描述符。
    * @param { int } inputDeviceId - 发起穿越操作的输入设备ID。
    * @param { CooperateOptions } [cooperateOptions] - 穿越可选控制参数，用于控制穿出点具体位置等。不设置此参数时，本接口能力
-   *     与[cooperate.activateCooperate]{@link cooperate.activateCooperate(targetNetworkId: string, inputDeviceId: int)}
+   *     与[activateCooperate]{@link cooperate.activateCooperate(targetNetworkId: string, inputDeviceId: int)}
    *     相同。
    * @returns { Promise<void> } 无返回结果的Promise对象。
    * @throws { BusinessError } 201 - Permission denied.
