@@ -60,9 +60,9 @@ declare namespace taskManager {
    *
    * @param { string } taskId - ID of the task, which is used as the attribution key for the
    * processes launched during the task execution. The value must contain 1 to 256 characters.
-   * @returns { Promise<void> } Promise that returns no value.
    * @param { TaskOptions } [taskOptions] - Task start configuration. This parameter is optional. For details about
        the field constraints, see TaskOptions.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16000301 - Task already exists.
    * @syscap SystemCapability.Ability.AgentRuntime.Core
