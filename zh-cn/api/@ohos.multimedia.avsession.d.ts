@@ -3828,6 +3828,47 @@ declare namespace avSession {
      */
     sendCustomData(data: Record<string, Object>): Promise<void>;
 
+   /**
+     * 设置是否抢占当前AVSession对象
+     * 在应用内多个模块复用一个会话时使用该接口进行抢占
+     *
+     * @param { string } [moduleName] - 抢占会话的模块名，用于通知被抢占者抢占来源。当传入为空时，moduleName为空字符串。
+     *     moduleName会在{@link @ohos.multimedia.avsession:avSession.AVSession.onOccupiedLost}注册的回调函数中，以入参的形式传入。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    occupy(moduleName?: string): Promise<void>;
+
+    /**
+     * 设置监听当前的AVSession是否被抢占。
+     * 在应用内多个模块复用一个会话时需要注册该监听。
+     *
+     * @param { Callback<string> } callback - 处理会话抢占事件的回调。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    onOccupiedLost(callback: Callback<string>): void;
+
+    /**
+     * 取消监听当前的AVSession是否被抢占。
+     * 在应用内多个模块复用一个会话时需要注册该监听。
+     *
+     * @param { Callback<string> } [callback] - 处理会话抢占事件的回调。当传入有效值时，取消对应的抢占事件监听，当传入为空时，取消当前进程所有的抢占事件监听。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    offOccupiedLost(callback?: Callback<string>): void;
+
     /**
      * 结束投播。结果通过callback异步回调方式返回。
      *
