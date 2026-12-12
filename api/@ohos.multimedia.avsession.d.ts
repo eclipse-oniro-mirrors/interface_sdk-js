@@ -1521,7 +1521,7 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { SessionToken } session Specifies the sessionId which is to be casted.
    * @param { OutputDeviceInfo } device - Specifies the device to cast.
-   * @param { ExtraInfo } [extraInfo] - Extended information about the playback. If this parameter is left blank, only 
+   * @param { ExtraInfo } [extraInfo] - Extended information about the playback. If this parameter is left blank, only
    *     the playback is performed.
    * @returns { Promise } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -5354,6 +5354,19 @@ declare namespace avSession {
     select(options?: AVCastPickerOptions): Promise<void>;
 
     /**
+     * Starting the AVCastPicker window by selecting a mode.
+     * This interface is used to start the page when the ID of the playback component is required.
+     *
+     * @param { AVCastPickerOptions } [options] - represents the options provided to the picker.
+     * @returns { Promise<int> } Promise used to return picker id. Returns a non-negative integer (>= 0) on success.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    selectForId(options?: AVCastPickerOptions): Promise<int>;
+
+    /**
      * Reset audio device to be default set by the platform which is used for communication use cases
      * including voice or video calls.
      * For example, the audio output device will be switched to earpiece for voice call and
@@ -5414,6 +5427,36 @@ declare namespace avSession {
      * @since 23 static
      */
     offPickerStateChange(callback?: Callback<AVCastPickerState>) : void;
+
+    /**
+     * Closes the AVCastPicker created by this PickerHelper instance. When the input pickerId value is valid, the
+     * corresponding AVCastPicker is closed. If this parameter is left empty, all AVCastPickers in the PickerHelper are
+     * closed. If the AVCastPicker needs to be displayed again, call the select interface to start the AVCastPicker
+     * again.
+     *
+     * @param { int } [pickerId] - picker id. When omitted or undefined, closes all created pickers.
+     *     <br>The value should be an integer.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    close(pickerId?: int) : Promise<void>;
+
+    /**
+     * Stop all AVCastPickers created by PickerHelper in this process. If the AVCastPicker needs to be displayed again,
+     * call the select interface to start the AVCastPicker again.
+     *
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @systemapi
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    static closeAll() : Promise<void>;
   }
 
   /**
