@@ -19483,7 +19483,16 @@ declare namespace photoAccessHelper {
      * @stagemodelonly
      * @since 26.0.1 dynamic&static
      */
-    AI_SEARCH_TOOL_TYPE = 14
+    AI_SEARCH_TOOL_TYPE = 14,
+    /**
+     * 宠物脸部朝向检测类型。用于检测资产中宠物脸部的朝向，检测结果可用于获取宠物脸部正面朝向的图片资产。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PET_ORIENTATION_TOOL_TYPE = 15
   }
 
   /**
