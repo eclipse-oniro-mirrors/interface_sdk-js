@@ -7744,11 +7744,8 @@ declare namespace photoAccessHelper {
      * 2. 携带asset，不携带callback时，取消该asset下所有callback监听。
      * 3. 携带asset和callback时，仅取消指定callback监听。
      *
-     * @permission ohos.permission.READ_IMAGEVIDEO
      * @param { PhotoAsset } [asset] - 取消监听资产。取消asset资产监听后,当asset发生变化时,不再通过callback返回变更信息。不携带时，取消注册过的所有单个资产监听。
      * @param { Callback<PhotoAssetChangeInfos> } [callback] - 用于取消订阅的回调。不携带时，取消asset参数下所有callback。
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
      *     <br>1. The object is not a valid instance.
      *     <br>2. The parameter type is invalid.
@@ -8181,11 +8178,8 @@ declare namespace photoAccessHelper {
      * 2. 携带album，不携带callback时，取消该album下所有callback监听。
      * 3. 携带album和callback时，仅取消指定callback监听。
      *
-     * @permission ohos.permission.READ_IMAGEVIDEO
      * @param { Album } [album] - 取消监听相册。取消监听后,有相册发生变化时,不再通过callback返回变更信息。
      * @param { Callback<AlbumChangeInfos> } [callback] - 用于取消订阅的回调。不携带时，取消album参数下所有callback。
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
      *     <br>1. One or two parameters are required.
      *     <br>2. Invalid parameter.
@@ -8919,6 +8913,7 @@ declare namespace photoAccessHelper {
      *     <br>4. Automatic renaming is not supported.
      *     <br>5. The clone task is interrupted.
      *     <br>6. This operation is not supported for assets in shared albums.
+     * @throws { BusinessError } 23800205 - Insufficient system space. [since 26.1.0]
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
@@ -9419,6 +9414,7 @@ declare namespace photoAccessHelper {
      *     <br>4. Insufficient system space.
      *     <br>5. Automatic renaming is not supported.
      *     <br>6. The clone task is interrupted.
+     * @throws { BusinessError } 23800205 - Insufficient system space. [since 26.1.0]
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
@@ -15981,6 +15977,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - Parameter error. Possible causes:
+     *     <br>The album is not a portrait album. [since 26.1.0]
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.

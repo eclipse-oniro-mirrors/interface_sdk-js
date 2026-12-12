@@ -7989,14 +7989,11 @@ declare namespace photoAccessHelper {
      *    all callback listeners of the **asset** are unregistered.
      * 3. If both **asset** and **callback** are specified, only the specified callback listener is unregistered.
      *
-     * @permission ohos.permission.READ_IMAGEVIDEO
      * @param { PhotoAsset } [asset] - Asset for which the listener is canceled. After the unregistration is complete,
      *     any change to the **asset** is no longer returned through the **callback**. If this parameter is not
      *     specified, all listeners for a single asset are unregistered.
      * @param { Callback<PhotoAssetChangeInfos> } [callback] - Callback used for the unregistration. If this parameter
      *     is not specified, all callbacks of the **asset** parameter are unregistered.
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
      *     <br>1. The object is not a valid instance.
      *     <br>2. The parameter type is invalid.
@@ -8458,13 +8455,10 @@ declare namespace photoAccessHelper {
      * 2. If **album** is specified but **callback** is not specified, all callback listeners of the album are unregistered.
      * 3. If both **album** and **callback** are specified, only the specified callback listener is unregistered.
      *
-     * @permission ohos.permission.READ_IMAGEVIDEO
      * @param { Album } [album] - Album for which the listener is unregistered. After the unregistration is complete,
      *     any change to the album is no longer returned through the callback.
      * @param { Callback<AlbumChangeInfos> } [callback] - Callback used for the unregistration. If this parameter is not
      *     specified, all callbacks of the **album** parameter are unregistered.
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
      * @throws { BusinessError } 23800151 - Invalid parameter. Possible causes:
      *     <br>1. One or two parameters are required.
      *     <br>2. Invalid parameter.
@@ -9231,6 +9225,7 @@ declare namespace photoAccessHelper {
      *     <br>4. Automatic renaming is not supported.
      *     <br>5. The clone task is interrupted.
      *     <br>6. This operation is not supported for assets in shared albums.
+     * @throws { BusinessError } 23800205 - Insufficient system space. [since 26.1.0]
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
@@ -9730,6 +9725,7 @@ declare namespace photoAccessHelper {
      *     <br>4. Insufficient system space.
      *     <br>5. Automatic renaming is not supported.
      *     <br>6. The clone task is interrupted.
+     * @throws { BusinessError } 23800205 - Insufficient system space. [since 26.1.0]
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
@@ -16378,6 +16374,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - Parameter error. Possible causes:
+     *     <br>The album is not a portrait album. [since 26.1.0]
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
