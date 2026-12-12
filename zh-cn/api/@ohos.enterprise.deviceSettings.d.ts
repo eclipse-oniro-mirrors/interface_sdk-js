@@ -1492,6 +1492,32 @@ declare namespace deviceSettings {
     KEYBOARD_MOUSE_SHARING = 9
   }
 
+  /**
+   * 扩展屏的扩展策略。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  enum ExtendPolicy {
+    /**
+     * 镜像模式。扩展屏显示与主屏相同的内容。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MIRROR = 0,
+
+    /**
+     * 扩展模式。扩展屏作为主屏的扩展显示屏使用。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    EXTEND = 1
+  }
 
   /**
    * 企业展示信息。用于设置/查询锁屏与设置首页展示的企业定制文案（企业名称）。
@@ -2169,6 +2195,40 @@ declare namespace deviceSettings {
    * @since 26.1.0
    */
   function getControlPanelQuickToggleListForAccount(accountId: number): Promise<Array<ControlPanelQuickToggleType>>;
+
+  /**
+   * 设置主屏与扩展屏之间的显示模式。
+   *
+   * 调用方必须已提前被启用为企业管理员，例如通过调用
+   * [enableAdmin]{@link @ohos.enterprise.adminManager:adminManager.enableAdmin}。该接口会自动使用
+   * 调用方自身的管理员信息。
+   *
+   * 如果 **screenId** 为 **0**，则该策略应用于所有扩展屏；否则仅应用于指定的扩展屏。该策略立即生效
+   * 且不会被持久化，设备重启后失效。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+   * @param { number } screenId - 屏幕 ID。取值为 **0** 时表示该策略应用于所有扩展屏；其他取值表示
+   *     指定的扩展屏 ID。
+   *     <br>不允许传入主屏 ID。如果传入主屏 ID 或未连接扩展屏，返回错误码 9201086。
+   *     <br>如果指定的屏幕不存在，返回错误码 9201087。
+   * @param { ExtendPolicy } extendPolicy - 扩展屏的显示模式。仅支持 **MIRROR** 和 **EXTEND**。
+   *     如果传入无效值，返回错误码 9200012。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported.
+   *     Failed to call the API due to limited device capabilities. This API is not supported on non-PC devices.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201086 - Cannot set the extension policy on the main screen, or no extended
+   *     screen is connected.
+   * @throws { BusinessError } 9201087 - Screen does not exist.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function setScreenExtendPolicy(screenId: number, extendPolicy: ExtendPolicy): void;
 }
 
 export default deviceSettings;
