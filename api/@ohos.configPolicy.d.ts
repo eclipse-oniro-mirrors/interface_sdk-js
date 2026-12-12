@@ -92,6 +92,16 @@ declare namespace configPolicy {
     SIM_2 = 12,
 
     /**
+     * Files are searched in **etc/carrier/${opkey}** at each configuration level based on the opkey of card 3.
+     *
+     * @syscap SystemCapability.Customization.ConfigPolicy
+     * @systemapi
+     * @FaAndStageModel
+     * @since 26.1.0 dynamic&static
+     */
+    SIM_3 = 13,
+
+    /**
      * In user-defined mode, configuration files are obtained based on the follow rule provided by **extra**, and the 
      * **followx_file_list.cfg** file at each configuration level is ignored.
      *
