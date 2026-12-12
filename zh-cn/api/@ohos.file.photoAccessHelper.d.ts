@@ -11181,37 +11181,6 @@ declare namespace photoAccessHelper {
     textColor?: string;
 
     /**
-     * 是否支持选择共享相册中的资产。
-     *
-     * 设置为true时，共享相册及其中的资产在选择器中可见、可选；设置为false或不设置时，不显示共享相册。
-     * 若设备或登录账号不支持共享相册，无论取值如何均不显示。共享相册资产对应用只读；开启后存量URI字段与回调
-     * （如[PhotoSelectResult]{@link photoAccessHelper.PhotoSelectResult}.photoUris、onSelect、onDeselect）不携带共享相册资产，
-     * 请使用基于[AssetUri]{@link photoAccessHelper.AssetUri}的新增字段与回调。
-     * 默认值：false。
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    isShareAlbumSupported?: boolean;
-
-    /**
-     * 待预选照片的资产URI，支持所有类型资产。
-     *
-     * 预选如类型为AssetType.SHARE共享相册资产须使用本字段。
-     * 指定本字段时，对同一资产优先生效于[preselectedUris]{@link preselectedUris}；未指定
-     * 或为空数组时，则[preselectedUris]{@link preselectedUris}生效。
-     * 默认值：[]。
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    preselectedAssetUris?: Array<AssetUri>;
-
-    /**
      * 宫格资产的排序方式。
      * 
      * 配置后资产宫格按指定排序方式呈现，优先级高于跟随系统图库相册顺序的默认表现；本字段
@@ -11815,19 +11784,6 @@ declare namespace photoAccessHelper {
      * @since 26.0.0 static
      */
     photoUris: Array<string>;
-
-    /**
-     * 返回全部所选资产的URI信息，区分不同类型资产。
-     *
-     * isMovingPhotoBadgeShown为true时，本数组与
-     * [movingPhotoBadgeStates]{@link movingPhotoBadgeStates}一一对应。
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    assetUris: Array<AssetUri>;
 
     /**
      * 返回图库选择后的媒体文件是否为原图。true表示是原图，false表示不是原图，默认值是false。
@@ -17867,18 +17823,6 @@ declare namespace photoAccessHelper {
     albumUri: string;
 
     /**
-     * 用户退出时正在浏览的共享相册的URI。
-     *
-     * shareAlbumUri对应媒体库中相册的URI。开启共享相册选择且退出时位于共享相册时为本字段赋值，否则为空。
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    shareAlbumUri?: string;
-
-    /**
      * 用户上次选择图片的宫格界面，左上角首张图片的时间。
      * 
      * - 按拍摄时间排序的相册，返回拍摄时间。
@@ -17971,36 +17915,6 @@ declare namespace photoAccessHelper {
      * @since 26.0.0 static
      */
     fileSize?: int;
-  }
-
-  /**
-   * 用户所选资产的URI信息。
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic&static
-   */
-  export declare class AssetUri {
-    /**
-     * 资产的归属类型。
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    type: AssetType;
-
-    /**
-     * 资产的URI。
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    uri: string;
   }
 
   /**
@@ -19616,36 +19530,6 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 static
      */
     DARK = 2
-  }
-
-  /**
-   * 枚举可选中资产的归属类型，显性区分共享相册资产与普通相册资产。
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic&static
-   */
-  export declare enum AssetType {
-    /**
-     * 资产属于普通相册。
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    DEFAULT = 0,
-
-    /**
-     * 资产属于共享相册。AssetType.SHARE类型的共享资产对应用只读。
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    SHARE = 1
   }
 
   /**

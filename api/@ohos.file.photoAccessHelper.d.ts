@@ -11520,35 +11520,6 @@ declare namespace photoAccessHelper {
     textColor?: string;
 
     /**
-     * Indicates whether assets in a shared album can be selected. If this parameter is set to true, the shared album
-     * and its assets are visible and optional in the selector. If this parameter is set to false or left blank, shared
-     * albums are not displayed. If the device or login account does not support album sharing, no value is displayed.
-     * Shared album assets are read-only for applications. After this function is enabled, inventory URI fields and
-     * callbacks(such as [PhotoSelectResult]{@link photoAccessHelper.PhotoSelectResult}.photoUris, onSelect, and
-     * onDeselect) do not carry shared album assets. Use new fields and callbacks based on [AssetUri]{@link
-     * photoAccessHelper.AssetUri}. Default value: false.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    isShareAlbumSupported?: boolean;
-
-    /**
-     * Asset URI of the photo to be preselected. All types of assets are supported. If the asset type is
-     * AssetType.SHARE, this field is used. When this field is specified, it takes precedence over
-     * [preselectedUris]{@link preselectedUris} for the same asset. If the array is not specified or is empty,
-     * [preselectedUris]{@link preselectedUris} takes effect. Default value: [].
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    preselectedAssetUris?: Array<AssetUri>;
-
-    /**
      * Sorting mode of Gong Ge assets. After the configuration, the asset grid is displayed in the specified sorting
      * mode. The priority is higher than that of the default sequence of the system gallery album. When this field is
      * set to undefined, no sorting mode is specified. The grids are displayed in the sequence in which the system
@@ -12156,18 +12127,6 @@ declare namespace photoAccessHelper {
      * @since 26.0.0 static
      */
     photoUris: Array<string>;
-
-    /**
-     * The URI information of all selected assets is returned, which differentiates different types of assets. When
-     * isMovingPhotoBadgeShown is set to true, this array corresponds to
-     * [movingPhotoBadgeStates]{@link movingPhotoBadgeStates}.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    assetUris: Array<AssetUri>;
 
     /**
      * Whether the selected media file is the original image. **true** if yes, **false** otherwise. The default value is
@@ -18314,18 +18273,6 @@ declare namespace photoAccessHelper {
     albumUri: string;
 
     /**
-     * URI of the shared album that the user is browsing when the user logs out. shareAlbumUri: URI of the album in the
-     * media library. If the shared album selection function is enabled and the shared album is in the shared album when
-     * exiting, this parameter is assigned a value. Otherwise, this parameter is left blank.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    shareAlbumUri?: string;
-
-    /**
      * Time of the top-left image in the grid interface when the user last selected an image.
      * - For albums sorted by capture time, the capture time is returned.
      * - For albums sorted by save time, the save time is returned. The default value is **0**.
@@ -18422,36 +18369,6 @@ declare namespace photoAccessHelper {
      * @since 26.0.0 static
      */
     fileSize?: int;
-  }
-
-  /**
-   * URI of the asset selected by the user.
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic&static
-   */
-  export declare class AssetUri {
-    /**
-     * Owner type of an asset.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    type: AssetType;
-
-    /**
-     * The URI of the asset.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    uri: string;
   }
 
   /**
@@ -20070,37 +19987,6 @@ declare namespace photoAccessHelper {
      * @since 26.1.0 static
      */
     DARK = 2
-  }
-
-  /**
-   * Enumerate the ownership type of the asset that can be selected, and explicitly distinguish shared album assets from
-   * common album assets.
-   *
-   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-   * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic&static
-   */
-  export declare enum AssetType {
-    /**
-     * The asset belongs to a common album.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    DEFAULT = 0,
-
-    /**
-     * The asset belongs to a shared album. Shared assets of the AssetType.SHARE type are read-only for applications.
-     *
-     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
-     * @stagemodelonly
-     * @atomicservice
-     * @since 26.1.0 dynamic&static
-     */
-    SHARE = 1
   }
 
   /**
