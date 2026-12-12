@@ -40,42 +40,48 @@ declare namespace ethernet {
   type HttpProxy = connection.HttpProxy;
 
   /**
-   * Obtains the information about a specified network interface. This API uses an asynchronous callback to return the
+   * Obtains the configuration of the specified network interface. This API uses an asynchronous callback to return the
    * result.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { string } iface - Network interface.
+   * @param { string } iface - Ethernet NIC name, for example, eth0. You can run the getMacAddress command to obtain
+   *     the name. Returns 2201005 when a non-Ethernet NIC or name does not exist.
    * @param { AsyncCallback<InterfaceConfiguration> } callback - Callback used to return the result. Returns information
    *     about the specified network interface.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 2200001 - Invalid parameter value.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
    * @throws { BusinessError } 2200003 - System internal error.
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 9 dynamic
    * @since 26.0.1 static
    */
   function getIfaceConfig(iface: string, callback: AsyncCallback<InterfaceConfiguration>): void;
 
   /**
-   * Obtains the information about a specified network interface. This API uses a promise to return the result.
+   * Obtains the configuration of the specified network interface. This API uses a promise to return the result.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { string } iface - Network interface.
-   * @returns { Promise<InterfaceConfiguration> } Promise used to return the result.
+   * @param { string } iface - Ethernet NIC name, for example, eth0. You can run the getMacAddress command to obtain
+   *     the name. Returns 2201005 when a non-Ethernet NIC or name does not exist.
+   * @returns { Promise<InterfaceConfiguration> } Promise used to return the interface information.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 2200001 - Invalid parameter value.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
    * @throws { BusinessError } 2200003 - System internal error.
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 9 dynamic
    * @since 26.0.1 static
    */
@@ -209,18 +215,20 @@ declare namespace ethernet {
   function getAllActiveIfaces(): Promise<Array<string>>;
 
   /**
-   * Registers the observer for NIC hot swap events. This API uses an asynchronous callback to return the result.
+   * Registers a listener for network card hot-swap events. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
    * @param { 'interfaceStateChange' } type - Event type. The value is **interfaceStateChange**.
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the
-   *     result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - Callback used to return the result. [since 11]
+   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 -
+   *     10]
+   * @param { Callback<InterfaceStateInfo> } callback - Callback invoked to return the Ethernet card status information.
+   *     [since 11]
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 10 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 10 dynamic
    */
   function on(type: 'interfaceStateChange', callback: Callback<InterfaceStateInfo>): void;
@@ -229,29 +237,32 @@ declare namespace ethernet {
    * Register a callback for the ethernet interface active state change.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } callback - Including iface Indicates the ethernet interface,
-   *     and active Indicates whether the interface is active.
+   * @param { Callback<InterfaceStateInfo> } callback - Including iface Indicates the ethernet interface, and active
+   *     Indicates whether the interface is active.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 26.0.1 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 26.0.1 static
    */
   function onInterfaceStateChange(callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * Unregisters the observer for NIC hot swap events. This API uses an asynchronous callback to return the result.
+   * Unregisters the listener for network card hot-swap events. This API uses an asynchronous callback to return the
+   * result.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
    * @param { 'interfaceStateChange' } type - Event type. The value is **interfaceStateChange**.
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the
-   *     result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - Callback used to return the result. [since 11]
+   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 - 10]
+   * @param { Callback<InterfaceStateInfo> } callback - Callback invoked to return the Ethernet card status information.
+   *     [since 11]
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 10 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 10 dynamic
    */
   function off(type: 'interfaceStateChange', callback?: Callback<InterfaceStateInfo>): void;
@@ -260,12 +271,13 @@ declare namespace ethernet {
    * Unregister a callback from the ethernet interface active state change.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } [callback] - Including iface Indicates the ethernet interface,
-   *     and active Indicates whether the interface is active.
+   * @param { Callback<InterfaceStateInfo> } [callback] - Including iface Indicates the ethernet interface, and active
+   *     Indicates whether the interface is active.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 26.0.1 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 26.0.1 static
    */
   function offInterfaceStateChange(callback?: Callback<InterfaceStateInfo>): void;
@@ -287,17 +299,19 @@ declare namespace ethernet {
   function getMacAddress(): Promise<Array<MacAddressInfo>>;
 
   /**
-   * Obtains the device information (such as the vendor name, product name, and maximum connection rate) of the local
-   * Ethernet NIC. This API uses a promise to return the result.
+   * Obtains the device information of the local Ethernet NIC.(for example, vendor name, product name, and maximum
+   * connection rate). Use Promise asynchronous callback.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
    * @returns { Promise<Array<EthernetDeviceInfos>> } Promise used to return the result. If the operation is successful,
    *     the Ethernet device information list is returned. If the operation fails, an error code is returned.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 20 - 26.0.1]
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 20 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 20 dynamic
    * @since 26.0.1 static
    */
@@ -358,7 +372,8 @@ declare namespace ethernet {
    * Defines the network configuration for the Ethernet connection.
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 9 dynamic
    * @since 26.0.1 static
    */
@@ -367,76 +382,73 @@ declare namespace ethernet {
      * Configuration mode of the Ethernet connection.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     mode: IPSetMode;
     /**
-     * Static IP address of the Ethernet connection. The value must be an IPv4 address, which is a 32-bit number
-     * displayed in dotted decimal notation and each 8-bit field ranges from 0 to 255. This parameter does not need to
-     * be configured in Dynamic Host Configuration Protocol (DHCP) mode.
+     * Static IP address. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     ipAddr: string;
 
     /**
-     * Route of the Ethernet connection. The value must be an IPv4 address, which is a 32-bit number displayed in dotted
-     * decimal notation and each 8-bit field ranges from 0 to 255. This parameter does not need to be configured in DHCP
-     * mode.
+     * Static route. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     route: string;
 
     /**
-     * Gateway of the Ethernet connection. The value must be an IPv4 address, which is a 32-bit number displayed in
-     * dotted decimal notation and each 8-bit field ranges from 0 to 255. This parameter does not need to be configured
-     * in DHCP mode.
+     * Gateway. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     gateway: string;
 
     /**
-     * Subnet mask of the Ethernet connection. The value must be an IPv4 address, which is a 32-bit number displayed in
-     * dotted decimal notation and each 8-bit field ranges from 0 to 255. This parameter does not need to be configured
-     * in DHCP mode.
+     * Subnet mask in dotted decimal notation. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     netMask: string;
 
     /**
-     * DNS server addresses of the Ethernet connection. The value must be an IPv4 address, which is a 32-bit number
-     * displayed in dotted decimal notation and each 8-bit field ranges from 0 to 255. This parameter does not need to
-     * be configured in DHCP mode. Multiple addresses are separated by commas (,).
+     * DNS server addresses. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     dnsServers: string;
 
     /**
-     * HTTP proxy of the Ethernet connection. By default, no proxy is configured.
+     * HTTP proxy of the Ethernet connection. This field is not returned when no proxy is configured.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 10 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 10 dynamic
      * @since 26.0.1 static
      */
@@ -477,7 +489,8 @@ declare namespace ethernet {
    * Defines the configuration mode of the Ethernet connection.
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 9 dynamic
    * @since 26.0.1 static
    */
@@ -486,7 +499,8 @@ declare namespace ethernet {
      * Static network configuration for an Ethernet connection.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -496,7 +510,8 @@ declare namespace ethernet {
      * Dynamic network configuration for an Ethernet connection.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -506,7 +521,8 @@ declare namespace ethernet {
      * Static network configuration for a LAN connection.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
@@ -516,7 +532,8 @@ declare namespace ethernet {
      * Dynamic network configuration for a LAN connection.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
@@ -554,7 +571,8 @@ declare namespace ethernet {
    * Defines Ethernet device information.
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 20 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 20 dynamic
    * @since 26.0.1 static
    */
@@ -563,7 +581,8 @@ declare namespace ethernet {
      * Interface name.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -573,7 +592,8 @@ declare namespace ethernet {
      * Device name.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -583,7 +603,8 @@ declare namespace ethernet {
      * Device connection mode.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -593,7 +614,8 @@ declare namespace ethernet {
      * Vendor name.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -603,7 +625,8 @@ declare namespace ethernet {
      * Supplier ID.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -613,17 +636,19 @@ declare namespace ethernet {
      * Product name.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
     productName: string;
 
     /**
-     * Maximum connection rate.
+     * Maximum connection rate, in Mb/s.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -635,7 +660,8 @@ declare namespace ethernet {
    * Enumerates Ethernet device connection modes.
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 20 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 20 dynamic
    * @since 26.0.1 static
    */
@@ -644,7 +670,8 @@ declare namespace ethernet {
      * Internal connection mode.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -654,7 +681,8 @@ declare namespace ethernet {
      * External connection mode. For example, the Ethernet device is connected through a USB.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */

@@ -102,6 +102,51 @@ declare namespace vpnExtension {
   function startVpnExtensionAbility(want: Want): Promise<void>;
 
   /**
+   * 启动VPN扩展能力，可选择启用系统代理保活。使用Promise异步返回结果。
+   *
+   * @param { Want } want - 指定要启动的VPN扩展能力。
+   * @param { boolean } [systemProxyKeepalive] - 是否启用系统代理保活。true表示启用，false表示不启用，默认值为false。
+   *     <br>- 不配置systemProxyKeepalive或配置为false时，与[vpnExtension.startVpnExtensionAbility()]
+   *     {@link @ohos.net.vpnExtension:vpnExtension.startVpnExtensionAbility(want: Want)}接口行为一致。
+   *     <br>- systemProxyKeepalive配置为true（启用保活），当应用主进程退出时，如果VPN扩展仍有已建立的VPN连接，扩展可以继续运行。
+   *     主进程退出后，如果VPN扩展已没有VPN连接，系统会停止该扩展；若主进程仍在运行时，VPN扩展的VPN连接数变为零不会触发扩展停止。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
+   * @throws { BusinessError } 2200003 - System internal error.
+   * @throws { BusinessError } 16000001 - The specified ability does not exist.
+   * @throws { BusinessError } 16000002 - Incorrect ability type.
+   * @throws { BusinessError } 16000006 - Cross-user operations are not allowed.
+   * @throws { BusinessError } 16000008 - The crowdtesting application expires.
+   * @throws { BusinessError } 16000011 - The context does not exist.
+   * @throws { BusinessError } 16000050 - Internal error.
+   * @throws { BusinessError } 16200001 - The caller has been released.
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean): Promise<void>;
+
+  /**
+   * 应用主进程重启后，重新接管本应用中仍在运行的VPN扩展能力。使用Promise异步返回结果。
+   * 
+   * > **说明：**
+   * >
+   * > 此前启动该扩展时，必须将[vpnExtension.startVpnExtensionAbility()]
+   * > {@link @ohos.net.vpnExtension:vpnExtension.startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean)}
+   * > 接口的systemProxyKeepalive参数设置为true才能调用本接口重新接管。
+   * > <br/>接管成功后，可通过返回的[VpnConnection]{@link @ohos.net.vpnExtension:vpnExtension.VpnConnection}实例管理已有VPN连接，
+   * > 例如调用[destroy()]{@link @ohos.net.vpnExtension:vpnExtension.VpnConnection.destroy()}销毁连接。接管本身不会创建VPN连接。
+   *
+   * @param { Want } want - 指定要重新接管的VPN扩展能力。
+   * @returns { Promise<VpnConnection> } Promise对象，返回用于管理已有VPN连接的VpnConnection实例。
+   * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
+   * @syscap SystemCapability.Communication.NetManager.Vpn
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function connectToVpnExtension(want: Want): Promise<VpnConnection>;
+
+  /**
    * 停止同一应用程序中的服务。使用Promise异步回调。
    *
    * @param { Want } want - 指示要停止的信息。

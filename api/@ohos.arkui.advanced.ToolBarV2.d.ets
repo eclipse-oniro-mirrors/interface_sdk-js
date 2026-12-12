@@ -2368,7 +2368,9 @@ export declare struct ToolBarV2 {
   @Param
   toolBarList: ToolBarV2Item[];
   /**
-   * Define ToolBarV2 activate item index, default is -1. Which is only used for ToolBarV2Item.
+   * Define ToolBarV2 activate item index, default is -1, which indicates no activated item.
+   * Value range: [-1, 4]. It is only used for ordinary toolbars composed of ToolBarV2Item,
+   * and does not take effect for advanced toolbars composed of AdvancedToolBarV2Item.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

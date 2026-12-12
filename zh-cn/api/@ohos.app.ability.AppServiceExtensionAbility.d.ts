@@ -37,7 +37,7 @@
  * [onDestroy()]{@link AppServiceExtensionAbility.onDestroy}生命周期回调，开发者可根据需要重写对应的回调方法。下图展示了AppServiceExtensionAbility的生命
  * 周期。
  * 
- * ![AppServiceExtensionAbility-lifecycle](docroot://application-models/figures/AppServiceExtensionAbility-lifecycle.png)
+ * ![AppServiceExtensionAbility-lifecycle](docroot://reference/apis-ability-kit/figures/AppServiceExtensionAbility-lifecycle.png)
  * 
  * - **onCreate**
  *

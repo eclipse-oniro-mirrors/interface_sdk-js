@@ -2821,6 +2821,50 @@ declare namespace bundleManager {
   function cleanAllBundleCache(): Promise<void>;
 
   /**
+   * Clears the bundle cache based on the given bundle name and application index. This API uses a promise to return the
+   * result.
+   *
+   * No permission is required when the caller clears its own cache.
+   *
+   * @permission ohos.permission.REMOVE_CACHE_FILES
+   * @param { string } bundleName - Bundle name.
+   * @param { int } appIndex - Index of the application clone.
+   *     <br>The value **0** means to clear the cache of the main application. A value greater than 0 means to clear the
+   *     cache data of the application clone.
+   * @returns { Promise<long> } Promise that returns the size of the cleared cache, in bytes.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 17700001 - The specified bundleName is not found.
+   * @throws { BusinessError } 17700030 - The specified bundle does not support clearing of cache files.
+   * @throws { BusinessError } 17700061 - AppIndex not in valid range.
+   * @throws { BusinessError } 17700101 - Bundle manager service exception.
+   * @throws { BusinessError } 17700102 - The cache cleaning task is in progress. Please try again later.
+   * @syscap SystemCapability.BundleManager.BundleFramework.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function cleanBundleCacheFilesAndGetSize(bundleName: string, appIndex: int): Promise<long>;
+
+  /**
+   * Clears the global cache. This API uses a promise to return the result.
+   *
+   * @permission ohos.permission.REMOVE_CACHE_FILES
+   * @returns { Promise<long> } Promise that returns the size of the cleared cache, in bytes.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 17700101 - Bundle manager service exception.
+   * @throws { BusinessError } 17700102 - The cache cleaning task is in progress. Please try again later.
+   * @syscap SystemCapability.BundleManager.BundleFramework.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function cleanAllBundleCacheAndGetSize(): Promise<long>;
+
+  /**
    * Enables or disables an application or an application clone. This API uses a promise to return the result.
    *
    * @permission ohos.permission.CHANGE_ABILITY_ENABLED_STATE

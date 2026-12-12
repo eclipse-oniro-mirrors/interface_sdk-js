@@ -2711,6 +2711,48 @@ declare namespace bundleManager {
   function cleanAllBundleCache(): Promise<void>;
 
   /**
+   * 根据给定的bundleName和appIndex清理BundleCache。使用Promise异步回调。
+   *
+   * 调用方清理自身缓存数据时不需要权限。
+   *
+   * @permission ohos.permission.REMOVE_CACHE_FILES
+   * @param { string } bundleName - 表示要清理其缓存数据的应用程序的bundleName。
+   * @param { int } appIndex - 表示要清理其缓存数据的应用程序的分身应用索引。
+   *     <br>appIndex为0时，表示清理主应用缓存数据。appIndex大于0时，表示清理指定分身应用缓存数据。
+   * @returns { Promise<long> } Promise对象，返回清理的大小。单位：byte。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 17700001 - The specified bundleName is not found.
+   * @throws { BusinessError } 17700030 - The specified bundle does not support clearing of cache files.
+   * @throws { BusinessError } 17700061 - AppIndex not in valid range.
+   * @throws { BusinessError } 17700101 - Bundle manager service exception.
+   * @throws { BusinessError } 17700102 - The cache cleaning task is in progress. Please try again later.
+   * @syscap SystemCapability.BundleManager.BundleFramework.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function cleanBundleCacheFilesAndGetSize(bundleName: string, appIndex: int): Promise<long>;
+
+  /**
+   * 清理全局缓存。使用Promise异步回调。
+   *
+   * @permission ohos.permission.REMOVE_CACHE_FILES
+   * @returns { Promise<long> } Promise对象，返回清理的大小。单位：byte。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 17700101 - Bundle manager service exception.
+   * @throws { BusinessError } 17700102 - The cache cleaning task is in progress. Please try again later.
+   * @syscap SystemCapability.BundleManager.BundleFramework.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function cleanAllBundleCacheAndGetSize(): Promise<long>;
+
+  /**
    * 设置指定应用或分身应用的禁用或使能状态。使用Promise异步回调。
    *
    * @permission ohos.permission.CHANGE_ABILITY_ENABLED_STATE

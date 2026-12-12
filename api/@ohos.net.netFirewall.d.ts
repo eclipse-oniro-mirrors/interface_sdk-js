@@ -280,6 +280,22 @@ declare namespace netFirewall {
   function getInterceptedRecords(userId: int, requestParam: RequestParam): Promise<InterceptedRecordPage>;
 
   /**
+   * Sets the network watermark for tcp communication.
+   *
+   * @permission ohos.permission.MANAGE_NET_FIREWALL
+   * @param { int } mark - Network water mark.
+   *     <br>The value should be an integer.
+   * @throws { BusinessError } 201 - Permission denied.
+   * @throws { BusinessError } 2100001 - Invalid parameter value.
+   * @throws { BusinessError } 2100002 - Operation failed. Cannot connect to service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.NetFirewall
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setNetworkWaterMark(mark: int): void;
+
+  /**
    * Enumerates the firewall rule directions, including inbound and outbound.
    *
    * @syscap SystemCapability.Communication.NetManager.NetFirewall
