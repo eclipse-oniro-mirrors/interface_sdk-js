@@ -52,7 +52,7 @@ import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, TouchPadEventPhase, 
 import matrix4 from '../../@ohos.matrix4';
 import { AvoidanceMode } from './select';
 import uiMaterial from '../../@ohos.arkui.uiMaterial';
-import { OnScrollFrameBeginCallback } from "./scroll";
+import { OnScrollFrameBeginCallback, ScrollAlign } from "./scroll";
 import dragController from '../../@ohos.arkui.dragController';
 import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
 /**
@@ -15299,6 +15299,56 @@ export declare enum ContentClipMode {
 }
 
 /**
+ * Defines when focus scrolling aligns the target.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum FocusScrollMode {
+    /**
+     * Aligns the focus target only when it needs scrolling to be revealed.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    WHEN_NEEDED = 0,
+
+    /**
+     * Aligns the focus target whenever focus scrolling is triggered, even if it is already visible.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    ALWAYS = 1
+}
+
+/**
+ * Defines options for scrolling to reveal a focus target.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface FocusScrollOptions {
+    /**
+     * Focus scroll mode. The default value is **FocusScrollMode.WHEN_NEEDED**.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    mode?: FocusScrollMode;
+}
+
+/**
  * CommonScrollableMethod
  *
  * @extends CommonMethod
@@ -15694,6 +15744,27 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
      * @since 26.1.0 static
      */
     default enableScrollWithKeyboard(enabled: boolean | undefined): this;
+
+    /**
+     * Sets the alignment of the target revealed by focus scrolling.
+     * Supported by List and by Scroll when it scrolls horizontally or vertically.
+     * For a ListItemGroup item, start alignment avoids the sticky header, end alignment avoids the sticky footer,
+     * and automatic alignment accounts for both.
+     * When centering as needed, sticky headers and footers affect visibility. The center is calculated using
+     * the entire content area.
+     *
+     * @param { ScrollAlign | undefined } align - Alignment of the focus reveal target. Passing **undefined**
+     *     or an invalid value resets this attribute. **ScrollAlign.AUTO** uses automatic focus reveal.
+     * @param { FocusScrollOptions | undefined } [options] - Focus scroll options. If the mode is omitted or invalid,
+     *     **FocusScrollMode.WHEN_NEEDED** is used. Both modes behave the same with **ScrollAlign.AUTO**.
+     * @returns { this } Current scrollable component.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default focusScrollAlign(align: ScrollAlign | undefined, options?: FocusScrollOptions | undefined): this;
 }
 /**
  * The actual offset by which the scrollable scrolls.
