@@ -91,3 +91,53 @@ declare interface ScrollSnapOffsetProvider {
    */
   calculateSnapOffset(velocity: number): number;
 }
+
+/**
+ * Defines when focus scrolling aligns the target.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 dynamic
+ */
+declare enum FocusScrollMode {
+  /**
+   * Aligns the focus target only when it needs scrolling to be revealed.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  WHEN_NEEDED = 0,
+
+  /**
+   * Aligns the focus target whenever focus scrolling is triggered, even if it is already visible.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  ALWAYS = 1
+}
+
+/**
+ * Defines options for scrolling to reveal a focus target.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 dynamic
+ */
+declare interface FocusScrollOptions {
+  /**
+   * Focus scroll mode. The default value is **FocusScrollMode.WHEN_NEEDED**.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  mode?: FocusScrollMode;
+}

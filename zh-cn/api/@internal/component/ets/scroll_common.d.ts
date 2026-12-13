@@ -78,3 +78,53 @@ declare interface ScrollSnapOffsetProvider {
    */
   calculateSnapOffset(velocity: number): number;
 }
+
+/**
+ * 定义走焦滚动的对齐时机。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 dynamic
+ */
+declare enum FocusScrollMode {
+  /**
+   * 仅在焦点目标需要滚动露出时，按指定方式对齐。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  WHEN_NEEDED = 0,
+
+  /**
+   * 每次触发走焦滚动时都按指定方式对齐，即使焦点目标已可见。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  ALWAYS = 1
+}
+
+/**
+ * 定义走焦滚动的选项。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 dynamic
+ */
+declare interface FocusScrollOptions {
+  /**
+   * 走焦滚动模式。默认值为 **FocusScrollMode.WHEN_NEEDED**。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  mode?: FocusScrollMode;
+}

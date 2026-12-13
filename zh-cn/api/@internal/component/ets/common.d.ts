@@ -29252,6 +29252,25 @@ declare class ScrollableCommonMethod<T> extends CommonMethod<T> {
    * @since 26.1.0 dynamic
    */
   enableScrollWithKeyboard(enabled: boolean | undefined): T;
+
+  /**
+   * 设置走焦时的对齐方式。
+   * 支持 List，以及沿横向或纵向滚动的 Scroll。
+   * 对于 ListItemGroup 内的列表项，顶部对齐避让吸顶 Header，尾部对齐避让吸底 Footer，自动对齐同时考虑两者。
+   * 按需居中时根据当前吸顶 Header 和吸底 Footer 判断可见性，居中位置以整个内容区为准。
+   *
+   * @param { ScrollAlign | undefined } align - 走焦漏出对象的对齐方式。传入 **undefined** 或无效值时重置此属性。
+   *     **ScrollAlign.AUTO** 使用自动露出规则。
+   * @param { FocusScrollOptions } [options] - 走焦滚动选项。省略滚动模式或传入无效模式时，
+   *     使用 **FocusScrollMode.WHEN_NEEDED**。采用 **ScrollAlign.AUTO** 时，两种模式的效果一致。
+   * @returns { T } 当前滚动容器组件。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  focusScrollAlign(align: ScrollAlign | undefined, options?: FocusScrollOptions): T;
 }
 
 /**

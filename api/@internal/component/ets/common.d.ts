@@ -30845,6 +30845,27 @@ declare class ScrollableCommonMethod<T> extends CommonMethod<T> {
    * @since 26.1.0 dynamic
    */
   enableScrollWithKeyboard(enabled: boolean | undefined): T;
+
+  /**
+   * Sets the alignment of the target revealed by focus scrolling.
+   * Supported by List and by Scroll when it scrolls horizontally or vertically.
+   * For a ListItemGroup item, start alignment avoids the sticky header, end alignment avoids the sticky footer,
+   * and automatic alignment accounts for both.
+   * When centering as needed, sticky headers and footers affect visibility. The center is calculated using
+   * the entire content area.
+   *
+   * @param { ScrollAlign | undefined } align - Alignment of the focus reveal target. Passing **undefined**
+   *     or an invalid value resets this attribute. **ScrollAlign.AUTO** uses automatic focus reveal.
+   * @param { FocusScrollOptions } [options] - Focus scroll options. If the mode is omitted or invalid,
+   *     **FocusScrollMode.WHEN_NEEDED** is used. Both modes behave the same with **ScrollAlign.AUTO**.
+   * @returns { T } Current scrollable component.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  focusScrollAlign(align: ScrollAlign | undefined, options?: FocusScrollOptions): T;
 }
 
 /**
