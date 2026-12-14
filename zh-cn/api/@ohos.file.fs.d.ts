@@ -3789,6 +3789,7 @@ declare interface File {
    * @throws { BusinessError } 13900042 - Unknown error
    * @throws { BusinessError } 14300002 - Invalid URI
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @since 10 dynamic
    */
   readonly path: string;
@@ -3799,6 +3800,7 @@ declare interface File {
    * @throws { BusinessError } 13900005 - I/O error
    * @throws { BusinessError } 13900042 - Unknown error
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @since 10 dynamic
    */
   readonly name: string;
@@ -5708,6 +5710,7 @@ export interface WriteOptions extends Options {
  * 可选项类型，支持listFile接口使用。
  *
  * @syscap SystemCapability.FileManagement.File.FileIO
+ * @crossplatform [since 26.1.0]
  * @atomicservice
  * @since 11 dynamic
  */
@@ -5716,6 +5719,7 @@ export interface ListFileOptions {
    * 是否递归子目录下文件名。可选，默认为false。当recursion为false时，返回当前目录下满足过滤要求的文件名及目录名。当recursion为true时，返回此目录下所有满足过滤要求的文件的相对路径（以“/”开头）。
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */
@@ -5725,6 +5729,7 @@ export interface ListFileOptions {
     * 列出文件名数量。可选，当设置0时，列出所有文件，默认为0。
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */
@@ -5734,6 +5739,7 @@ export interface ListFileOptions {
     * 文件过滤配置项。 可选，设置过滤条件。
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */
