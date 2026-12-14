@@ -13,6 +13,11 @@
  * limitations under the License.
  */
 
+/**
+ * @file Parameter for showAbility
+ * @kit AbilityKit
+ */
+
 import window from './@ohos.window';
 
 /**
