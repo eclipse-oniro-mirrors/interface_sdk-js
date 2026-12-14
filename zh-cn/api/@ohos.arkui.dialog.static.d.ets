@@ -23,7 +23,7 @@ import { ResourceStr, ResourceColor, Dimension, Offset, EdgeStyles, EdgeColors, 
     LocalizedEdgeWidths, LocalizedBorderRadiuses, BorderRadiuses, VoidCallback } from '@ohos.arkui.component';
 import { BlurStyle, ShadowOptions, ShadowStyle, HoverModeAreaType, Rectangle, TransitionEffect, KeyboardAvoidMode,
     DismissReason, BackgroundBlurStyleOptions, BackgroundEffectOptions, SystemUiMaterial, DistortionMode,
-    EdgeLightMode, WordBreak, DialogButtonStyle, DialogDisplayMode, BorderStyle } from '@ohos.arkui.component';
+    EdgeLightMode, WordBreak, DialogButtonStyle, DialogDisplayMode, BorderStyle, ColorFilter } from '@ohos.arkui.component';
 import { LevelMode, LevelOrder, ImmersiveMode } from '@ohos.promptAction';
 import { Callback } from '@ohos.base';
 import { LengthMetrics } from './arkui/Graphics';
@@ -565,6 +565,16 @@ declare namespace dialog {
      * @since 26.1.0 static
      */
     adaptToHandedness?: HandednessFollowMode;
+
+    /**
+     * 为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。
+     * 取值为[ColorFilter]对象。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    colorFilterEffect?: ColorFilter;
   }
 
   /**
