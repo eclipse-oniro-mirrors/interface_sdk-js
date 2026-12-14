@@ -6949,11 +6949,13 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+     * > - 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。默认值为AntiAliasingLevel.NONE。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
      *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
@@ -6978,11 +6980,13 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+     * > - 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。默认值为AntiAliasingLevel.NONE。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
      *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
      *     <br>2. The PixelMap format is not supported.
@@ -7072,7 +7076,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } level - 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。
+     * @param { AntiAliasingLevel } level - 采用的缩放算法。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types. 3.Parameter verification failed.
@@ -7096,7 +7101,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } level - 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。
+     * @param { AntiAliasingLevel } level - 采用的缩放算法。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types. 3.Parameter verification failed.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
@@ -7117,8 +7123,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法，默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。
-     * @returns { Promise<PixelMap> } Promise对象，返回缩放后的PixelMap；如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回未经缩放的PixelMap，其尺寸与当前PixelMap相同。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法，默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
+     * @returns { Promise<PixelMap> } Promise对象，返回缩放后的PixelMap。
+     *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回未经缩放的PixelMap，
+     *     其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时返回。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types. 3.Parameter verification failed.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
@@ -7137,8 +7146,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法，默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。
-     * @returns { PixelMap } 成功同步返回缩放后的PixelMap对象；如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回未经缩放的PixelMap，其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时抛出。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法，默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
+     * @returns { PixelMap } 成功则同步返回缩放后的PixelMap对象；
+     *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回未经缩放的PixelMap，
+     *     其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时抛出。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types. 3.Parameter verification failed.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
@@ -7156,6 +7168,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
      * > - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：
      * 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } x - 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。
      *     <br>取值为负数时，平移的效果等同于裁剪掉自图像左侧起的x列像素。
@@ -7172,7 +7185,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap size is too large.
      *     <br>2. The system is out of memory.
-     *     <br>3. The parameters cause the PixelMap size after translation to be invalid.
+     *     <br>3. The parameters cause the width or height after translation to be less than or equal to 0,
+     *     or beyond the int32 range.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7190,6 +7204,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
      * > - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：
      * 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } x - 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。
      *     <br>取值为负数时，平移的效果等同于裁剪掉自图像左侧起的x列像素。
@@ -7205,7 +7220,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap size is too large.
      *     <br>2. The system is out of memory.
-     *     <br>3. The parameters cause the PixelMap size after translation to be invalid.
+     *     <br>3. The parameters cause the width or height after translation to be less than or equal to 0,
+     *     or beyond the int32 range.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7293,10 +7309,14 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正。例如，-100°与260°效果相同。
-     * > - YUV格式：仅支持90°整数倍的旋转角。判断时会先将负角度矫正为0°到360°之间的角度，再舍弃小数部分；大于360°的角度不做矫正。
-     * 矫正后的角度如果不是90°的整数倍，则不做旋转，PixelMap的宽高保持不变，且不返回错误。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
      * > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } angle - 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。
      * @returns { Promise<void> } Promise对象，无返回结果。
@@ -7323,10 +7343,14 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正。例如，-100°与260°效果相同。
-     * > - YUV格式：仅支持90°整数倍的旋转角。判断时会先将负角度矫正为0°到360°之间的角度，再舍弃小数部分；大于360°的角度不做矫正。
-     * 矫正后的角度如果不是90°的整数倍，则不做旋转，PixelMap的宽高保持不变，且不抛出异常。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
      * > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } angle - 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
@@ -7352,9 +7376,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正。例如，-100°与260°效果相同。
-     * > - YUV格式：仅支持90°整数倍的旋转角。判断时会先将负角度矫正为0°到360°之间的角度，再舍弃小数部分；大于360°的角度不做矫正。
-     * 矫正后的角度如果不是90°的整数倍，则不做旋转，PixelMap的宽高保持不变，且不返回错误。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotate()]{@link image.PixelMap.applyRotate}代替，以获得更完善的异常处理能力。
      *
@@ -7374,9 +7401,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正。例如，-100°与260°效果相同。
-     * > - YUV格式：仅支持90°整数倍的旋转角。判断时会先将负角度矫正为0°到360°之间的角度，再舍弃小数部分；大于360°的角度不做矫正。
-     * 矫正后的角度如果不是90°的整数倍，则不做旋转，PixelMap的宽高保持不变，且不返回错误。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotate()]{@link image.PixelMap.applyRotate}代替，以获得更完善的异常处理能力。
      *
@@ -7396,9 +7426,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正。例如，-100°与260°效果相同。
-     * > - YUV格式：仅支持90°整数倍的旋转角。判断时会先将负角度矫正为0°到360°之间的角度，再舍弃小数部分；大于360°的角度不做矫正。
-     * 矫正后的角度如果不是90°的整数倍，则不做旋转，PixelMap的宽高保持不变，且不抛出异常。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotateSync()]{@link image.PixelMap.applyRotateSync}代替，以获得更完善的异常处理能力。
      *
@@ -7416,6 +7449,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
 
     /**
      * 根据指定的水平或垂直翻转条件对PixelMap进行翻转。使用Promise异步回调。
+     *
+     * > **说明：**
+     * >
+     * > 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { boolean } horizontal - 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。
      * @param { boolean } vertical - 是否进行垂直翻转。true表示进行垂直翻转，false表示不进行垂直翻转。
@@ -7439,6 +7476,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
 
     /**
      * 根据指定的水平或垂直翻转条件对PixelMap进行翻转。同步返回结果。
+     *
+     * > **说明：**
+     * >
+     * > 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { boolean } horizontal - 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。
      * @param { boolean } vertical - 是否进行垂直翻转。true表示进行垂直翻转，false表示不进行垂直翻转。
@@ -7520,6 +7561,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     /**
      * 根据指定的区域信息对PixelMap进行裁剪。使用Promise异步回调。
      *
+     * > **说明：**
+     * >
+     * > 本接口不支持被Y8格式的PixelMap调用。
+     *
      * @param { Region } region - 裁剪的区域，区域范围不能超过图片的宽高。单位：像素（px）。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
@@ -7542,6 +7587,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
 
     /**
      * 根据指定的区域信息对PixelMap进行裁剪。同步返回结果。
+     *
+     * > **说明：**
+     * >
+     * > 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { Region } region - 裁剪的区域，区域范围不能超过图片的宽高。单位：像素（px）。
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
@@ -7959,8 +8008,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { Region } region - 裁剪的区域。取值范围不能超过图片的宽和高。单位：像素（px）。
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。
-     * @returns { PixelMap } 成功同步返回裁剪并缩放后的PixelMap对象；如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回已裁剪但未经缩放的PixelMap，其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时抛出。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
+     * @returns { PixelMap } 成功则同步返回裁剪并缩放后的PixelMap对象；
+     *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回已裁剪但未经缩放的PixelMap，
+     *     其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时抛出。
      * @throws { BusinessError } 7600201 - The PixelMap has been released.
      * @throws { BusinessError } 7600204 - Invalid region.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
@@ -7981,8 +8033,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { Region } region - 裁剪的区域。取值范围不能超过图片的宽和高。单位：像素（px）。
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。
-     * @returns { Promise<PixelMap> } Promise对象，返回裁剪并缩放后的PixelMap；如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回已裁剪但未经缩放的PixelMap，其尺寸与`region`指定的裁剪区域相同。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
+     * @returns { Promise<PixelMap> } Promise对象，返回裁剪并缩放后的PixelMap。
+     *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回已裁剪但未经缩放的PixelMap，
+     *     其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时返回。
      * @throws { BusinessError } 7600201 - The PixelMap has been released.
      * @throws { BusinessError } 7600204 - Invalid region.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
