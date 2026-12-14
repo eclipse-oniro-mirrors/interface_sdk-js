@@ -854,7 +854,7 @@ declare namespace utils {
      *
      * @param { K } key - The key to add.
      * @param { V } value - The value associated with the key to add.
-     * @returns { V } The value associated with the added key or the original value
+     * @returns { V } The value associated with the added key or the value passed in
      *     if the key to add already exists.
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform [since 22]
