@@ -7237,8 +7237,8 @@ declare namespace media {
      *     **err** is **undefined**; otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API. Return by callback.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
      * @throws { BusinessError } 5400105 - Service died. Return by callback.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
@@ -7263,8 +7263,8 @@ declare namespace media {
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API. Return by promise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
@@ -7425,8 +7425,8 @@ declare namespace media {
      * @param { MetaSourceType } type - Meta source type.
      * @returns { Promise<string> } A Promise instance used to return the input surface id in string.
      * @throws { BusinessError } 202 - Called from Non-System applications. Return by promise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5400103 - IO error. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
@@ -7442,8 +7442,8 @@ declare namespace media {
      * @param { MetaSourceType } type - Meta source type.
      * @returns { Promise<string | undefined> } A Promise instance used to return the input surface id in string.
      * @throws { BusinessError } 202 - Called from Non-System applications. Return by promise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5400103 - IO error. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
@@ -7475,10 +7475,8 @@ declare namespace media {
      * @param { image.PixelMap } watermark : Watermark image.
      * @param { WatermarkConfig } config : Configures of the watermark.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
-     *     3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @systemapi
@@ -7542,8 +7540,8 @@ declare namespace media {
      * @param { int } rotation - Angle to rotate, in degrees (°), which can only be **0**, **90**, **180**, or **270**.
      *     If an invalid value is passed, error code 401 is returned.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5400103 - IO error. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
@@ -7979,8 +7977,8 @@ declare namespace media {
      * @param { Callback<audio.AudioCapturerChangeInfo> } callback - Callback used to receive the audio capturer
      *     configuration after change. The callback parameter is **audio.AudioCapturerChangeInfo**, which indicates the
      *     audio capturer configuration after change.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @since 11 dynamic
      */
@@ -8042,8 +8040,8 @@ declare namespace media {
      *     **err**, which is an object of the **BusinessError** type and contains the error code and error message.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
      *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
      * @throws { BusinessError } 5400101 - No memory.
@@ -8127,8 +8125,8 @@ declare namespace media {
      *
      * @param { Callback<audio.AudioCapturerChangeInfo> } callback - Callback used to return the entire configuration
      *     information about the audio capturer.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @since 23 static
      */
@@ -8175,8 +8173,8 @@ declare namespace media {
      * @param { ErrorCallback } callback - Callback invoked when the event is triggered.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
      *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
      * @throws { BusinessError } 5400101 - No memory.
