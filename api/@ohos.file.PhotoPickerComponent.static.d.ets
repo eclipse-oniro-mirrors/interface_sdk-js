@@ -1622,6 +1622,15 @@ export declare class UpdatablePickerConfigs {
    * @since 26.1.0 static
    */
   public isDateGroupView?: boolean;
+
+  /**
+   * Sorting mode of Gong Ge assets. Default value: undefined.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  public sortType?: photoAccessHelper.SortType;
 }
 
 /**
