@@ -88,9 +88,9 @@ declare namespace displaySync {
      * @param { ExpectedFrameRateRange } rateRange - Sets the expected frame rate range of DisplaySync, which contains
      *                                               three fields: expected, min, and max, in frames per second (fps).
      *                                               The fields must be non-negative integers, with a value range of
-     *                                               [0, the maximum frame rate of the device], and must satisfy
-     *                                               min <= expected <= max. If the value is out of the valid range,
-     *                                               error code 401 is thrown.
+     *                                               [0, the maximum frame rate of the device], must satisfy
+     *                                               min <= expected <= max, and must not all be 0. If the value is out
+     *                                               of the valid range, error code 401 is thrown.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified.
      *                                 2. Incorrect parameter types.

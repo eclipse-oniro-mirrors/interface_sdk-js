@@ -77,7 +77,8 @@ declare namespace displaySync {
      * 未调用该方法时将跟随应用当前运行的帧率。建议在调用start前设置，以便立即生效；调用start之后设置也可生效但可能存在延迟。
      * 
      * @param { ExpectedFrameRateRange } rateRange - 设置DisplaySync期望的帧率范围，包含expected、min和max三个字段，单位为帧/秒（fps），
-     *                                               字段需为非负整数，取值范围为[0, 设备最大帧率]，且满足min <= expected <= max。超出有效范围时会抛出401错误码。
+     *                                               字段需为非负整数，取值范围为[0, 设备最大帧率]，需满足min <= expected <= max，且三个值不能同时为0。
+     *                                               超出有效范围时会抛出401错误码。
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified.
      *                                 2. Incorrect parameters types.
@@ -95,7 +96,8 @@ declare namespace displaySync {
      * 字段需为非负整数，取值范围为[0, 设备最大帧率]，且满足min <= expected <= max。超出有效范围时参数校验失败。
      * 
      * @param { 'frame' } type - 设置回调的类型（只能是'frame'类型）。
-     * @param { Callback<IntervalInfo> } callback - 订阅帧变化的回调函数。IntervalInfo包含timestamp（当前帧到达时间）和targetTimestamp（下一帧预期到达时间）两个属性，单位均为纳秒。
+     * @param { Callback<IntervalInfo> } callback - 订阅帧变化的回调函数。IntervalInfo包含timestamp（当前帧到达时间）和
+     *                                              targetTimestamp（下一帧预期到达时间）两个属性，单位均为纳秒。
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @atomicservice [since 26.0.1]
      * @since 11 dynamic
