@@ -292,8 +292,10 @@ declare namespace sensor {
    * @param { Callback<OrientationResponse> } callback - callback orientation data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -307,8 +309,10 @@ declare namespace sensor {
    * @param { Callback<ColorResponse> } callback - callback color data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -325,8 +329,10 @@ declare namespace sensor {
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -344,8 +350,10 @@ declare namespace sensor {
    *     <br> {@code Options}.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -362,8 +370,10 @@ declare namespace sensor {
    *     <br> {@code Options}.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -377,8 +387,10 @@ declare namespace sensor {
    * @param { Callback<LightResponse> } callback - callback ambient light data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -392,8 +404,10 @@ declare namespace sensor {
    * @param { Callback<AmbientTemperatureResponse> } callback - callback ambient temperature data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -407,8 +421,10 @@ declare namespace sensor {
    * @param { Callback<BarometerResponse> } callback - callback barometer data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -422,8 +438,10 @@ declare namespace sensor {
    * @param { Callback<GravityResponse> } callback - callback gravity data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -440,8 +458,10 @@ declare namespace sensor {
    *     <br> {@code Options}.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -458,8 +478,10 @@ declare namespace sensor {
    *     <br> {@code Options}.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -473,8 +495,10 @@ declare namespace sensor {
    * @param { Callback<HallResponse> } callback - callback hall data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -491,8 +515,10 @@ declare namespace sensor {
    *     <br> {@code Options}.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -506,8 +532,10 @@ declare namespace sensor {
    * @param { Callback<HumidityResponse> } callback - callback humidity data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -524,8 +552,10 @@ declare namespace sensor {
    *     <br> {@code Options}.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -539,8 +569,10 @@ declare namespace sensor {
    * @param { Callback<MagneticFieldResponse> } callback - callback magnetic field data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -554,8 +586,10 @@ declare namespace sensor {
    * @param { Callback<MagneticFieldUncalibratedResponse> } callback - callback uncalibrated magnetic field data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -572,8 +606,10 @@ declare namespace sensor {
    *     <br> {@code Options}.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -590,8 +626,10 @@ declare namespace sensor {
    *     <br> {@code Options}.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -605,8 +643,10 @@ declare namespace sensor {
    * @param { Callback<ProximityResponse> } callback - callback proximity data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -620,8 +660,10 @@ declare namespace sensor {
    * @param { Callback<RotationVectorResponse> } callback - callback rotation vector data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -635,8 +677,10 @@ declare namespace sensor {
    * @param { Callback<SignificantMotionResponse> } callback - callback significant motion data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -650,8 +694,10 @@ declare namespace sensor {
    * @param { Callback<WearDetectionResponse> } callback - callback wear detection data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -665,8 +711,10 @@ declare namespace sensor {
    * @param { Callback<FusionPressureResponse> } callback - callback fusion pressure percent data.
    * @param { Options } [options] - Optional parameters specifying the interval at which sensor data is reported,
    *     <br> {@code Options}.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -678,8 +726,10 @@ declare namespace sensor {
    * Subscribe to orientation sensor data once, {@code SensorId.ORIENTATION}.
    *
    * @param { Callback<OrientationResponse> } callback - callback orientation data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -694,8 +744,10 @@ declare namespace sensor {
    * @param { Callback<AccelerometerResponse> } callback - callback accelerometer data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -710,8 +762,10 @@ declare namespace sensor {
    * @param { Callback<AccelerometerUncalibratedResponse> } callback - callback uncalibrated accelerometer data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -723,8 +777,10 @@ declare namespace sensor {
    * Subscribe to ambient light sensor data once, {@code SensorId.AMBIENT_LIGHT}.
    *
    * @param { Callback<LightResponse> } callback - callback ambient light data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -736,8 +792,10 @@ declare namespace sensor {
    * Subscribe to ambient temperature sensor data once, {@code SensorId.AMBIENT_TEMPERATURE}.
    *
    * @param { Callback<AmbientTemperatureResponse> } callback - callback ambient temperature data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -749,8 +807,10 @@ declare namespace sensor {
    * Subscribe to barometer sensor data once, {@code SensorId.BAROMETER}.
    *
    * @param { Callback<BarometerResponse> } callback - callback barometer data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -762,8 +822,10 @@ declare namespace sensor {
    * Subscribe to gravity sensor data once, {@code SensorId.GRAVITY}.
    *
    * @param { Callback<GravityResponse> } callback - callback gravity data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -778,8 +840,10 @@ declare namespace sensor {
    * @param { Callback<GyroscopeResponse> } callback - callback gyroscope data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -794,8 +858,10 @@ declare namespace sensor {
    * @param { Callback<GyroscopeUncalibratedResponse> } callback - callback uncalibrated gyroscope data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -807,8 +873,10 @@ declare namespace sensor {
    * Subscribe to hall sensor data once, {@code SensorId.HALL}.
    *
    * @param { Callback<HallResponse> } callback - callback hall data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -823,8 +891,10 @@ declare namespace sensor {
    * @param { Callback<HeartRateResponse> } callback - callback heart rate data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -836,8 +906,10 @@ declare namespace sensor {
    * Subscribe to humidity sensor data once, {@code SensorId.HUMIDITY}.
    *
    * @param { Callback<HumidityResponse> } callback - callback humidity data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -852,8 +924,10 @@ declare namespace sensor {
    * @param { Callback<LinearAccelerometerResponse> } callback - callback linear accelerometer data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -865,8 +939,10 @@ declare namespace sensor {
    * Subscribe to magnetic field sensor data once, {@code SensorId.MAGNETIC_FIELD}.
    *
    * @param { Callback<MagneticFieldResponse> } callback - callback magnetic field data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -878,8 +954,10 @@ declare namespace sensor {
    * Subscribe to uncalibrated magnetic field sensor data once, {@code SensorId.MAGNETIC_FIELD_UNCALIBRATED}.
    *
    * @param { Callback<MagneticFieldUncalibratedResponse> } callback - callback uncalibrated magnetic field data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -894,8 +972,10 @@ declare namespace sensor {
    * @param { Callback<PedometerResponse> } callback - callback pedometer data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -910,8 +990,10 @@ declare namespace sensor {
    * @param { Callback<PedometerDetectionResponse> } callback - callback pedometer detection data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -923,8 +1005,10 @@ declare namespace sensor {
    * Subscribe to proximity sensor data once, {@code SensorId.PROXIMITY}.
    *
    * @param { Callback<ProximityResponse> } callback - callback proximity data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -936,8 +1020,10 @@ declare namespace sensor {
    * Subscribe to rotation vector sensor data once, {@code SensorId.ROTATION_VECTOR}.
    *
    * @param { Callback<RotationVectorResponse> } callback - callback rotation vector data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -949,8 +1035,10 @@ declare namespace sensor {
    * Subscribe to significant motion sensor data once, {@code SensorId.SIGNIFICANT_MOTION}.
    *
    * @param { Callback<SignificantMotionResponse> } callback - callback significant motion data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -962,8 +1050,10 @@ declare namespace sensor {
    * Subscribe to wear detection sensor data once, {@code SensorId.WEAR_DETECTION}.
    *
    * @param { Callback<WearDetectionResponse> } callback - callback wear detection data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -976,8 +1066,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<OrientationResponse> } [callback] - callback orientation data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -990,8 +1082,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<ColorResponse> } [callback] - callback color data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
@@ -1006,8 +1100,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<SarResponse> } [callback] - callback sar data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
@@ -1025,8 +1121,10 @@ declare namespace sensor {
    * @param { Callback<AccelerometerResponse> } [callback] - callback accelerometer data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1042,8 +1140,10 @@ declare namespace sensor {
    * @param { Callback<AccelerometerUncalibratedResponse> } [callback] - callback uncalibrated accelerometer data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1056,8 +1156,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<LightResponse> } [callback] - callback ambient light data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1070,8 +1172,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<AmbientTemperatureResponse> } [callback] - callback ambient temperature data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1084,8 +1188,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<BarometerResponse> } [callback] - callback barometer data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1098,8 +1204,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<GravityResponse> } [callback] - callback gravity data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1115,8 +1223,10 @@ declare namespace sensor {
    * @param { Callback<GyroscopeResponse> } [callback] - callback gyroscope data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1132,8 +1242,10 @@ declare namespace sensor {
    * @param { Callback<GyroscopeUncalibratedResponse> } [callback] - callback uncalibrated gyroscope data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1146,8 +1258,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<HallResponse> } [callback] - callback hall data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1163,8 +1277,10 @@ declare namespace sensor {
    * @param { Callback<HeartRateResponse> } [callback] - callback heart rate data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1177,8 +1293,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<HumidityResponse> } [callback] - callback humidity data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1194,8 +1312,10 @@ declare namespace sensor {
    * @param { Callback<LinearAccelerometerResponse> } [callback] - callback linear accelerometer data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1208,8 +1328,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<MagneticFieldResponse> } [callback] - callback magnetic field data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1222,8 +1344,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<MagneticFieldUncalibratedResponse> } [callback] - callback uncalibrated magnetic field data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1239,8 +1363,10 @@ declare namespace sensor {
    * @param { Callback<PedometerResponse> } [callback] - callback pedometer data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1256,8 +1382,10 @@ declare namespace sensor {
    * @param { Callback<PedometerDetectionResponse> } [callback] - callback pedometer detection data.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     <br> required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1270,8 +1398,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<ProximityResponse> } [callback] - callback proximity data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1284,8 +1414,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<RotationVectorResponse> } [callback] - callback rotation vector data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1298,8 +1430,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<SignificantMotionResponse> } [callback] - callback significant motion data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1312,8 +1446,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<WearDetectionResponse> } [callback] - callback wear detection data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
@@ -1326,8 +1462,10 @@ declare namespace sensor {
    *
    * @param { SensorInfoParam } [sensorInfoParam] - Parameters of sensor on the device.
    * @param { Callback<FusionPressureResponse> } [callback] - callback fusion pressure percent data.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14500101 - Service exception. Possible causes: 1. Sensor hdf service exception;
    *     <br> 2. Sensor service ipc exception;3. Sensor data channel exception.
    * @syscap SystemCapability.Sensors.Sensor
