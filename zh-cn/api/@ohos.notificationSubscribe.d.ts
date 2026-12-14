@@ -577,6 +577,34 @@ declare namespace notificationSubscribe {
   function distributeOperation(hashcode: string, operationInfo?: OperationInfo): Promise<void>;
 
   /**
+   * 触发用户向应用程序进行回复。使用Promise异步回调。
+   *
+   * @permission ohos.permission.NOTIFICATION_CONTROLLER
+   * @param { string } operationName - 操作名称。当前仅支持**com.ohos.liveview.userReply**。
+   * @param { string } hashcode - 通知唯一ID。 即
+   *     [onConsume]{@link ./notification/notificationSubscriber:NotificationSubscriber.onConsume}回调所接收的
+   *     [SubscribeCallbackData]{@link ./notification/notificationSubscriber:SubscribeCallbackData}对象中，
+   *     [NotificationRequest]{@link ./notification/notificationRequest:NotificationRequest}对象的唯一ID。
+   * @param { OperationInfo } operationInfo - 操作信息。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 1600001 - Internal error. Possible causes: 1. The notification service is stopping or
+   *     running out of memory. 2. The time service is unavailable, so the timeout for the reply could not be scheduled.
+   * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
+   * @throws { BusinessError } 1600003 - Failed to connect to the service.
+   * @throws { BusinessError } 1600007 - The notification does not exist.
+   * @throws { BusinessError } 1600010 - Reply operation failed.
+   * @throws { BusinessError } 1600021 - Reply operation timed out.
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function triggerUserReply(operationName: string, hashcode: string, operationInfo: OperationInfo): Promise<void>;
+
+  /**
    * [跨设备协同](docroot://notification/notification-glossary.md#cross-device-collaboration跨设备协同)操作信息。
    *
    * @syscap SystemCapability.Notification.Notification
