@@ -173,8 +173,7 @@ declare namespace remoteDevice {
    * @atomicservice [since 26.1.0]
    * @since 26.0.0 dynamic
    * @since 26.0.1 static
-   * @see [offPairingStateChange]{@link remoteDevice.offPairingStateChange(callback?: Callback<PairingStateParam>):
-   *     void}
+   * @see [offPairingStateChange]{@link remoteDevice.offPairingStateChange(callback?: Callback<PairingStateParam>): void}
    *     取消订阅配对状态变化事件。
    */
   function onPairingStateChange(callback: Callback<PairingStateParam>): void;
@@ -221,8 +220,7 @@ declare namespace remoteDevice {
    * @atomicservice [since 26.1.0]
    * @since 26.0.0 dynamic
    * @since 26.0.1 static
-   * @see [offConnectionStateChange]{@link remoteDevice.offConnectionStateChange(callback?:
-   *     Callback<ConnectionStateParam>): void}
+   * @see [offConnectionStateChange]{@link remoteDevice.offConnectionStateChange(callback?: Callback<ConnectionStateParam>): void}
    *     取消订阅连接状态变化事件。
    */
   function onConnectionStateChange(callback: Callback<ConnectionStateParam>): void;
@@ -244,8 +242,7 @@ declare namespace remoteDevice {
    * @atomicservice [since 26.1.0]
    * @since 26.0.0 dynamic
    * @since 26.0.1 static
-   * @see [onConnectionStateChange]{@link remoteDevice.onConnectionStateChange(callback:
-   *     Callback<ConnectionStateParam>): void}
+   * @see [onConnectionStateChange]{@link remoteDevice.onConnectionStateChange(callback: Callback<ConnectionStateParam>): void}
    *     订阅连接状态变化事件。
    */
   function offConnectionStateChange(callback?: Callback<ConnectionStateParam>): void;
@@ -486,8 +483,8 @@ declare namespace remoteDevice {
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
-     * @see [disableAutoConnect]{@link remoteDevice.RemoteDevice.disableAutoConnect(): Promise<void>}取消自动连接
-     * 的使能。
+     * @see [disableAutoConnect]{@link remoteDevice.RemoteDevice.disableAutoConnect(): Promise<void>}
+     *     取消自动连接的使能。
      */
     enableAutoConnect(): Promise<void>;
 
@@ -508,7 +505,8 @@ declare namespace remoteDevice {
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
-     * @see [enableAutoConnect]{@link remoteDevice.RemoteDevice.enableAutoConnect(): Promise<void>}使能自动连接。
+     * @see [enableAutoConnect]{@link remoteDevice.RemoteDevice.enableAutoConnect(): Promise<void>}
+     *     使能自动连接。
      */
     disableAutoConnect(): Promise<void>;
 
@@ -919,7 +917,7 @@ declare namespace remoteDevice {
      */
     NO_PASSKEY_CONFIRMATION = 0,
     /**
-     * 表示通行码鉴权方式，用户需在一端设备输入另一端设备显示的配对码。
+     * 表示通行码鉴权方式，用户需在一端设备输入另一端设备显示的配对通行码。
      *
      * @syscap SystemCapability.Communication.NearLink.Base
      * @stagemodelonly

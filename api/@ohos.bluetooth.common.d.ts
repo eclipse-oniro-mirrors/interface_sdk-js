@@ -14,102 +14,112 @@
  */
 
 /**
- * @file
+ * @file Bluetooth Common Module
  * @kit ConnectivityKit
  */
 
 /**
- * Provide common Bluetooth interfaces and types.
+ * This module provides Bluetooth common APIs and parameter types. The first batch of APIs allow applications to specify
+ * the MAC address and address type of the target device when calling
+ * [connection.pairDevice]{@link @ohos.bluetooth.connection:connection.pairDevice(deviceId: string, callback: AsyncCallback<void>)}.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @since 21 dynamic
- * @since 26.0.1 static
+ * @since 26.1.0 static
  */
 declare namespace common {
   /**
-   * Describe the type of Bluetooth address.
+   * Defines the address information of a Bluetooth device, including the address and address type.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 21 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   export interface BluetoothAddress {
     /**
-     * The string of the Bluetooth address.
+     * Address of the Bluetooth device, for example, XX:XX:XX:XX:XX:XX.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 21 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     address: string;
     /**
-     * The type of the Bluetooth address.
+     * Address type, which can be the actual or virtual MAC address of the Bluetooth device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 21 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     addressType: BluetoothAddressType;
     /**
-     * Address type defined by the Bluetooth Core Specification.
-     * It is used only when the {@link BluetoothAddress#addressType} is {@link BluetoothAddressType#REAL}.
+     * Bluetooth device address type defined by the Bluetooth protocol, which can be **Public** or **Random**. For
+     * details about the default value, see the related API description. If no value is passed, the default address type
+     * of the system is used.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     rawAddressType?: BluetoothRawAddressType;
   }
 
   /**
-   * Enum for the type of Bluetooth address.
+   * Enumerates the Bluetooth device address types defined by the Bluetooth subsystem. The actual MAC address of a
+   * Bluetooth device is private information. During device discovery, the Bluetooth subsystem assigns a virtual MAC
+   * address to each Bluetooth device and saves the mapping between the virtual MAC address and the actual MAC address.
+   * For details about the address types, see
+   * [Bluetooth Device Address Type](docroot://connectivity/bluetooth/bluetooth-overview.md#bluetooth-device-address-type).
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 21 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   export enum BluetoothAddressType {
     /**
-     * virtual address.
+     * Virtual MAC address.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 21 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     VIRTUAL = 1,
     /**
-     * real address.
+     * Actual MAC address.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 21 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     REAL = 2
   }
 
   /**
-   * Enum for the type of Bluetooth raw address.
-   * The enum is used only when the {@link BluetoothAddress#addressType} is {@link BluetoothAddressType#REAL}.
+   * Enumerates the Bluetooth device address types defined by the Bluetooth protocol. For details about the address
+   * types, see
+   * [Bluetooth Device Address Type](docroot://connectivity/bluetooth/bluetooth-overview.md#bluetooth-device-address-type).
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 23 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   export enum BluetoothRawAddressType {
     /**
-     * Public address type defined by the Bluetooth Core Specification.
+     * Public device address type, which is allocated by the IEEE and is globally unique. The address remains unchanged
+     * permanently.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     PUBLIC = 0,
     /**
-     * Random address type defined by the Bluetooth Core Specification.
+     * Random device address type, which is randomly generated and includes sub-types such as static random address and
+     * private random address. The address may change periodically.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 23 dynamic
-     * @since 26.0.1 static
+     * @since 26.1.0 static
      */
     RANDOM = 1
   }
