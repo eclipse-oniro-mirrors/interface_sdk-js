@@ -51,6 +51,7 @@ update only the links in this index.
 | ArkTS static type API rules | `.static.d.ets`, ArkTS static/dynamic decisions, or static SDK concerns | Prerequisite: `arkts-static-spec` → [AGENTS-arkts-static-types.md](./docs/AGENTS-arkts-static-types.md) |
 | Device support and behavior differences | device support, device removal, or per-device behavior | [AGENTS-device-models.md](./docs/AGENTS-device-models.md) |
 | Build pipeline & SDK packaging internals | working on `build/ohos/sdk` scripts, GN-gen flow, interface-source split, or SDK artifact layout | [build-tools/AGENTS.md](./build-tools/AGENTS.md) |
+| API common contract integration | generating, validating, or consuming cross-language API contracts or `counterpart` fields | Prerequisite: `ohos-design-api-common-contract` skill → [AGENTS-api-common-contract.md](./docs/AGENTS-api-common-contract.md) | (docs(api): add API common contract knowledge entry)
 
 The ArkTS metadata guide dynamically links to:
 
