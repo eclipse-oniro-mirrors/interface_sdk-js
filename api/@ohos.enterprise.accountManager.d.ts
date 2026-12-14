@@ -543,7 +543,7 @@ declare namespace accountManager {
    * Connects to an AppServiceExtensionAbility across OS accounts. This API connects to the
    * AppServiceExtensionAbility running in the specified OS account through the MDM service.
    *
-   * @permission ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
+   * @permission ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
    * @param { Want } want - Want information for connecting to the AppServiceExtensionAbility.
    * @param { ConnectCallback } callback - Callback for receiving connection state changes.
    * @param { number } accountId - OS account ID.
@@ -576,16 +576,12 @@ declare namespace accountManager {
   /**
    * Disconnects from an AppServiceExtensionAbility.
    *
-   * @permission ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
+   * @permission ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
    * @param { number } connectionId - Connection ID returned by
    *     connectAppServiceExtensionAbilityByOsAccount.
    * @returns { Promise<void> } Indicates whether the disconnection is successful.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     <br>1. The hardware does not support the capability.
-   *     <br>2. The chip does not support the capability.
-   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200016 - Service timeout.
