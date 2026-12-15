@@ -185,7 +185,7 @@ flowchart TD
 | `build_dynamic_sdk_interop` | `out/<产品>/sdk-interface/dynamic-interop` | `ets/dynamic/build-tools/interop` | 依赖收尾 |
 | `build_static_declaration_sdk_interop` | `out/<产品>/sdk-interface/static-interop/declaration` | `ets/static/build-tools/interop/declaration` | 依赖收尾 |
 | `build_static_bridge_sdk_interop` | `out/<产品>/sdk-interface/static-interop/bridge` | `ets/static/build-tools/interop/bridge` | 依赖收尾 |
-| `build_dynamic_sdk_predefined_interop` | `interface/sdk-js/build-tools/interop/dynamic/api/@ohos.lang.interop.d.ets` | `ets/dynamic/build-tools/interop/api` | 零脚本 |
+| `build_dynamic_sdk_predefined_interop` | `interface/sdk-js/build-tools/interop/dynamic/api/@ohos.lang.interop.d.ats` | `ets/dynamic/build-tools/interop/api` | 零脚本 |
 | `build_static_predefined_declaration_sdk_interop` | `interface/sdk-js/build-tools/interop/static/declaration/api/*` | `ets/static/build-tools/interop/declaration/api` | 零脚本 |
 | `build_static_predefined_bridge_sdk_interop` | `interface/sdk-js/build-tools/interop/static/bridge/api/@ohos.lang.interop.ts` | `ets/static/build-tools/interop/bridge/api` | 零脚本 |
 
