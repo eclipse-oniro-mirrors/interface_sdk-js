@@ -10053,7 +10053,7 @@ declare namespace media {
      */
     profile: VideoRecorderProfile;
     /**
-     * 视频输出URL：fd://xx&nbsp;(fd&nbsp;number)<br/>![](figures/image-url.png)
+     * 视频输出URL：fd://xx&nbsp;(fd&nbsp;number)<br/>![](docroot://reference/apis-media-kit/figures/image_url.png)
      *
      * @syscap SystemCapability.Multimedia.Media.VideoRecorder
      * @systemapi
