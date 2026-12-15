@@ -72,7 +72,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_NORMAL,
+    ASSET_NORMAL = 1,
 
     /**
      * 表示资产需要插入到云端。
@@ -82,7 +82,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_INSERT,
+    ASSET_INSERT = 2,
 
     /**
      * 表示资产需要更新到云端。
@@ -92,7 +92,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_UPDATE,
+    ASSET_UPDATE = 3,
 
     /**
      * 表示资产需要在云端删除。
@@ -102,7 +102,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_DELETE,
+    ASSET_DELETE = 4,
 
     /**
      * 表示资产状态异常。
@@ -112,7 +112,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_ABNORMAL,
+    ASSET_ABNORMAL = 5,
 
     /**
      * 表示资产正在下载到本地设备。
@@ -122,7 +122,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_DOWNLOADING,
+    ASSET_DOWNLOADING = 6,
 
     /**
      * 表示资产待下载。
@@ -131,7 +131,7 @@ declare namespace relationalStore {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    ASSET_TO_DOWNLOAD
+    ASSET_TO_DOWNLOAD = 7
   }
 
   /**
@@ -1336,7 +1336,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_TIME_FIRST,
+    SYNC_MODE_TIME_FIRST = 4,
 
     /**
      * 表示数据从本地设备同步到云端。
@@ -1345,7 +1345,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_NATIVE_FIRST,
+    SYNC_MODE_NATIVE_FIRST = 5,
 
     /**
      * 表示数据从云端同步到本地设备。
@@ -1354,7 +1354,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_CLOUD_FIRST
+    SYNC_MODE_CLOUD_FIRST = 6
   }
 
   /**
