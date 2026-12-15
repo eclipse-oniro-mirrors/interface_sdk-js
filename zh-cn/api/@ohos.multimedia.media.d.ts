@@ -3966,7 +3966,7 @@ declare namespace media {
      *
      * @param { drm.MediaKeySession } mediaKeySession - 解密会话
      * @param { boolean } secureVideoPath - 安全视频通路，true表示选择安全视频通路，false表示选择非安全视频通路
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4407,7 +4407,7 @@ declare namespace media {
      * @param { 'error' } type - 错误事件回调类型，支持的事件：'error'，用户操作和系统都会触发此事件。
      * @param { ErrorCallback } callback - 错误事件回调方法，使用播放器的过程中发生错误，会提供错误码ID和错误信息。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4461,7 +4461,7 @@ declare namespace media {
      *
      * @param { 'audioOutputDeviceChangeWithInfo' } type - 事件回调类型，支持的事件为：'audioOutputDeviceChangeWithInfo'。
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - 回调函数，返回当前音频流的输出设备描述信息及变化原因。
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4477,7 +4477,7 @@ declare namespace media {
      * @param { 'audioOutputDeviceChangeWithInfo' } type - 事件回调类型，支持的事件为：'audioOutputDeviceChangeWithInfo'。
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - 回调函数，返回当前音频流的输出设备描述信息及变化原因。如果填写该参数，仅取消注册此回调方法，否
      *     则取消注册audioOutputDeviceChangeWithInfo事件的所有回调方法。
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4790,7 +4790,7 @@ declare namespace media {
      *
      * @param { ErrorCallback } callback - Callback used to listen for the playback error event.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4829,7 +4829,7 @@ declare namespace media {
      * 连接或断开连接时通过参考“响应音频输出设备更改”来实现播放器行为。
      *
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - 用于监听设备更改事件的回调。
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -5082,7 +5082,7 @@ declare namespace media {
      *
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } [callback] - 回调用于返回
      *     当前音频流的输出设备描述符和更改原因。
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
