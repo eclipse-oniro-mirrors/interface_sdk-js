@@ -215,69 +215,83 @@ declare namespace ethernet {
   function getAllActiveIfaces(): Promise<Array<string>>;
 
   /**
-   * Registers a listener for network card hot-swap events. This API uses an asynchronous callback to return the result.
+   * Registers the event of listening on the status change of the Ethernet adapter. This event is triggered when an
+   * Ethernet card is added, removed, or the link activation status changes. After the listener is registered, the
+   * system does not receive the notification of the current network adapter status immediately. The callback is
+   * triggered only when the network adapter status changes. If the same callback function is invoked repeatedly, the
+   * callback function takes effect only once, and no repeated notification is received. To register multiple listeners,
+   * use different callback functions. Each callback function receives event notifications.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { 'interfaceStateChange' } type - Event type. The value is **interfaceStateChange**.
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 -
-   *     10]
+   * @param { 'interfaceStateChange' } type - Type of the subscribed event. 'interfaceStateChange': Registers the
+   *     event for listening on the status change of the Ethernet adapter.
+   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback function, which is used to return
+   *     the result. [since 10 - 10]
    * @param { Callback<InterfaceStateInfo> } callback - Callback invoked to return the Ethernet card status information.
    *     [since 11]
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
-   * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
    * @systemapi [since 10 - 26.0.1]
    * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 10 dynamic
    */
   function on(type: 'interfaceStateChange', callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * Register a callback for the ethernet interface active state change.
+   * Registers the event for listening on the status change of the Ethernet adapter. This event is triggered when an
+   * Ethernet card is connected, removed, or the link activation status changes. After the listener is registered, the
+   * system does not receive the notification of the current network adapter status immediately. The callback is
+   * triggered only when the network adapter status changes. The same callback function repeatedly invokes
+   * onInterfaceStateChange only once, and no repeated notification is received. To register multiple listeners, use
+   * different callback functions. Each callback function receives event notifications.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } callback - Including iface Indicates the ethernet interface, and active
-   *     Indicates whether the interface is active.
+   * @param { Callback<InterfaceStateInfo> } callback - Callback function, which returns the status information of
+   *     the Ethernet adapter.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
    * @systemapi [since 26.0.1 - 26.0.1]
    * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 26.0.1 static
    */
   function onInterfaceStateChange(callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * Unregisters the listener for network card hot-swap events. This API uses an asynchronous callback to return the
-   * result.
+   * Deregisters the event of monitoring the status change of the Ethernet adapter.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { 'interfaceStateChange' } type - Event type. The value is **interfaceStateChange**.
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - Callback invoked to return the Ethernet card status information.
-   *     [since 11]
+   * @param { 'interfaceStateChange' } type - Indicates the type of the unsubscription event.
+   *     'interfaceStateChange': deregisters the event of listening on the status change of the Ethernet adapter.
+   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback function, which is used to return
+   *     the result. [since 10 - 10]
+   * @param { Callback<InterfaceStateInfo> } callback - Callback function. You can specify the incoming callback to
+   *     cancel the corresponding subscription, or do not specify the callback to cancel all subscriptions. [since 11]
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
-   * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
    * @systemapi [since 10 - 26.0.1]
    * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 10 dynamic
    */
   function off(type: 'interfaceStateChange', callback?: Callback<InterfaceStateInfo>): void;
 
   /**
-   * Unregister a callback from the ethernet interface active state change.
+   * Deregisters the event of listening to the status change of the Ethernet adapter.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } [callback] - Including iface Indicates the ethernet interface, and active
-   *     Indicates whether the interface is active.
+   * @param { Callback<InterfaceStateInfo> } [callback] - Callback function. You can specify the incoming callback
+   *     to cancel the corresponding subscription, or do not specify the callback to cancel all subscriptions.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
    * @systemapi [since 26.0.1 - 26.0.1]
    * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 26.0.1 static
    */
   function offInterfaceStateChange(callback?: Callback<InterfaceStateInfo>): void;
@@ -459,7 +473,9 @@ declare namespace ethernet {
    * Listens for status changes of an Ethernet NIC.
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 11 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 11 dynamic
    * @since 26.0.1 static
    */
@@ -468,17 +484,19 @@ declare namespace ethernet {
      * Name of the Ethernet NIC.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
     iface: string;
     /**
-     * Whether the Ethernet NIC is activated. The value **true** indicates that the Ethernet NIC is activated, and the
-     * value **false** indicates the opposite.
+     * Indicates whether the Ethernet card is activated. true: activated; false: deactivated. This field indicates only
+     * the link status. It does not indicate that an IP address has been configured for the network adapter.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
