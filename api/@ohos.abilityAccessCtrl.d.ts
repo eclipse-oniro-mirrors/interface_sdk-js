@@ -641,7 +641,7 @@ declare namespace abilityAccessCtrl {
      * @throws { BusinessError } 12100003 - The specified permission does not exist.
      * @throws { BusinessError } 12100006 - Operation not allowed. The toggle status of the specified permission
      *     has already been set by
-     *     [setPermissionRequestToggleStatus]{@link abilityAccessCtrl.AtManager.setPermissionRequestToggleStatus(permissionName: Permissions, status: PermissionRequestToggleStatus, subProfileId: int)}. [since 26.0.1]
+     *     [setPermissionRequestToggleStatus()]{@link abilityAccessCtrl.AtManager.setPermissionRequestToggleStatus(permissionName: Permissions, status: PermissionRequestToggleStatus, subProfileId: int)}. [since 26.0.1]
      * @throws { BusinessError } 12100007 - Service exception.
      * @throws { BusinessError } 12100009 - Common inner error. A database error occurs.
      * @syscap SystemCapability.Security.AccessToken
@@ -674,7 +674,7 @@ declare namespace abilityAccessCtrl {
      *     permission is not a user_grant permission, the status value is invalid, or the specified subProfileId does
      *     not exist for the current user.
      * @throws { BusinessError } 12100003 - The specified permission does not exist.
-     * @throws { BusinessError } 12100006 - Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionRequestToggleStatus]{@link abilityAccessCtrl.AtManager.setPermissionRequestToggleStatus(permissionName: Permissions, status: PermissionRequestToggleStatus, subProfileId: int)}.
+     * @throws { BusinessError } 12100006 - Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionRequestToggleStatus()]{@link abilityAccessCtrl.AtManager.setPermissionRequestToggleStatus(permissionName: Permissions, status: PermissionRequestToggleStatus, subProfileId: int)}.
      * @throws { BusinessError } 12100007 - Service exception.
      * @throws { BusinessError } 12100009 - Common inner error. A database error occurs.
      * @syscap SystemCapability.Security.AccessToken
@@ -702,7 +702,7 @@ declare namespace abilityAccessCtrl {
      * @throws { BusinessError } 12100001 - Invalid parameter. The permissionName exceeds 256 characters, or the
      *     specified permission is not a user_grant permission.
      * @throws { BusinessError } 12100003 - The specified permission does not exist.
-     * @throws { BusinessError } 12100004 - This API must be used together with [setPermissionRequestToggleStatus]{@link abilityAccessCtrl.AtManager.setPermissionRequestToggleStatus(permissionName: Permissions, status: PermissionRequestToggleStatus)}. [since 26.0.1]
+     * @throws { BusinessError } 12100004 - This API must be used together with [setPermissionRequestToggleStatus()]{@link abilityAccessCtrl.AtManager.setPermissionRequestToggleStatus(permissionName: Permissions, status: PermissionRequestToggleStatus)}. [since 26.0.1]
      * @throws { BusinessError } 12100007 - Service exception.
      * @syscap SystemCapability.Security.AccessToken
      * @systemapi
@@ -1093,7 +1093,7 @@ declare namespace abilityAccessCtrl {
      *     functions associated with permissionList will be deleted in batch.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
-     * @throws { BusinessError } 12100004 - The API is not used in pair with 'on'.
+     * @throws { BusinessError } 12100004 - The API is not used in pair with 'on()'.
      * @throws { BusinessError } 12100007 - Service exception.
      * @syscap SystemCapability.Security.AccessToken
      * @FaAndStageModel
@@ -1129,7 +1129,7 @@ declare namespace abilityAccessCtrl {
      * @param { Callback<PermissionStateChangeInfo> } [callback] - Callback function. Callback for unsubscribing from
      *     the status change event of the specified permission names. If this parameter is not passed, all callback
      *     functions associated with permissionList will be deleted in batch.
-     * @throws { BusinessError } 12100004 - The API is not used in pair with 'on'.
+     * @throws { BusinessError } 12100004 - The API is not used in pair with 'onSelfPermissionStateChange()'.
      * @throws { BusinessError } 12100007 - Service exception.
      * @syscap SystemCapability.Security.AccessToken
      * @stagemodelonly
