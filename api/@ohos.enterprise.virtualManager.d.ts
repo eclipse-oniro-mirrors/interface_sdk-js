@@ -230,7 +230,7 @@ declare namespace virtualManager {
 
 
   /**
-   * Adds applications to the running blocklist. After being added, applications in the blocklist cannot run normally.
+   * Adds applications to the running blocklist. After being added, applications in the blocklist cannot run.
    * For example, an enterprise can add non-enterprise or unauthorized applications to the running blocklist to prevent
    * them from running on enterprise devices.
    *
