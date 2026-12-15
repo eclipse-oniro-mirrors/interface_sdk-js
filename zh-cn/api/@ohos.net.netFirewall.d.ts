@@ -255,6 +255,24 @@ declare namespace netFirewall {
   function getInterceptedRecords(userId: int, requestParam: RequestParam): Promise<InterceptedRecordPage>;
 
   /**
+   * 设置tcp通信的网络水印。
+   *
+   * **所需权限**:ohos.permission.MANAGE_NET_FIREWALL
+   *
+   * @permission ohos.permission.MANAGE_NET_FIREWALL
+   * @param { int } mark - 网络水印。
+   *     <br>取值限定为整数。
+   * @throws { BusinessError } 201 - Permission denied.
+   * @throws { BusinessError } 2100001 - Invalid parameter value.
+   * @throws { BusinessError } 2100002 - Operation failed. Cannot connect to service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.NetFirewall
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setNetworkWaterMark(mark: int): void;
+
+  /**
    * 枚举类型，防火墙规则方向，包含入站、出站。
    *
    * @syscap SystemCapability.Communication.NetManager.NetFirewall

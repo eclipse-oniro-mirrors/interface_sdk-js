@@ -458,7 +458,7 @@ declare namespace accountManager {
   /**
    * 跨系统账号连接AppServiceExtensionAbility。该接口通过MDM服务连接运行在指定系统账号下的AppServiceExtensionAbility。
    *
-   * @permission ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
+   * @permission ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
    * @param { Want } want - 连接AppServiceExtensionAbility的Want信息。
    * @param { ConnectCallback } callback - 用于接收连接状态变化的回调。
    * @param { number } accountId - 系统账号ID。
@@ -490,15 +490,11 @@ declare namespace accountManager {
   /**
    * 断开与AppServiceExtensionAbility的连接。
    *
-   * @permission ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
+   * @permission ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
    * @param { number } connectionId - 连接ID，由connectAppServiceExtensionAbilityByOsAccount接口返回。
    * @returns { Promise<void> } 表示断开连接是否成功。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     <br>1. The hardware does not support the capability.
-   *     <br>2. The chip does not support the capability.
-   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200016 - Service timeout.

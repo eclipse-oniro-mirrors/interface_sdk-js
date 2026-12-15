@@ -851,7 +851,7 @@ declare namespace utils {
      *
      * @param { K } key - 要添加的键。
      * @param { V } value - 与要添加的键关联的值。
-     * @returns { V } 返回与添加的键关联的值。
+     * @returns { V } 返回与添加的键关联的值；若要添加的键已存在，则返回传入的value值。
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform [since 22]
      * @atomicservice

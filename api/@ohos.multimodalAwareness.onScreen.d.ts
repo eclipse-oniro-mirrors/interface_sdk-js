@@ -753,6 +753,222 @@ declare namespace onScreen {
   }
 
   /**
+   * Enumerates the live streaming data item names.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenPageItemName {
+    /**
+     * Live streaming data item.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    LIVE = 0,
+  }
+
+  /**
+   * Enumerates the live streaming data item types.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenPageItemType {
+    /**
+     * Onscreen scenario data item.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    ONSCREEN_SCENARIO = 0,
+  }
+
+  /**
+   * Enumerates the live streaming status.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenLiveStatus {
+    /**
+     * Live streaming starts.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    START = 0,
+    /**
+     * Live streaming stops.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    STOP = 1,
+    /**
+     * Live streaming pauses.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PAUSE = 2,
+    /**
+     * Live streaming resumes.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    RESUME = 3,
+  }
+
+  /**
+   * Provides live streaming data item information.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageItemInfo {
+    /**
+     * Data item name.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemName: OnscreenPageItemName;
+    /**
+     * Data item type.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemType: OnscreenPageItemType;
+    /**
+     * Live streaming status.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    liveStatus: OnscreenLiveStatus;
+  }
+
+  /**
+   * Wraps a live streaming data item in a live streaming page.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageItem {
+    /**
+     * Data item information.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemInfo: OnscreenPageItemInfo;
+  }
+
+  /**
+   * Provides live streaming page information.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageInfo {
+    /**
+     * Application bundle name.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bundleName: string;
+    /**
+     * Application name.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    appName: string;
+    /**
+     * Applet ID, for example, the ID of a WeChat or Alipay mini program. If this parameter is not set, the page is
+     * not a mini-program page.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    miniProgramId?: string;
+    /**
+     * Name of a third-party mini program. If this parameter is not set, the page is not a mini-program page.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    miniProgramName?: string;
+    /**
+     * Application session ID.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    sessionId: long;
+    /**
+     * Data item information, which contains at least 1 and at most 50 live streaming data items.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    items: OnscreenPageItem[];
+  }
+
+  /**
+   * Provides the page information entry to update, which consists of the unique key of the page information
+   * returned by declarePageInfo and the new page information.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageInfoEntry {
+    /**
+     * Unique key of the page information returned by declarePageInfo.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    key: string;
+    /**
+     * Page information.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    info: OnscreenPageInfo;
+  }
+
+  /**
    * Enables proactive awareness on screen content and subscribes to a screen awareness result.
    *
    * @permission ohos.permission.GET_SCREEN_CONTENT [since 23 - 24]
@@ -991,5 +1207,39 @@ declare namespace onScreen {
    * @since 23 dynamic&static
    */
   function offReadingScreenPermissionListener(callback?: Callback<ReadingScreenPermissionStatus>): void;
+
+  /**
+   * Declares the current live streaming page status.
+   *
+   * @param { OnscreenPageInfo } info - Page information.
+   * @returns { Promise<string> } Promise used to return the system-generated unique key of the page information.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function declarePageInfo(info: OnscreenPageInfo): Promise<string>;
+
+  /**
+   * Updates the current live streaming page status.
+   *
+   * @param { OnscreenPageInfoEntry[] } infoList - Page information entry list. Each entry consists of the unique key
+   *     <br> of the page information returned by declarePageInfo and the new page information. The list contains
+   *     <br> 1 to 50 entries.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function updatePageInfo(infoList: OnscreenPageInfoEntry[]): Promise<void>;
 }
 export default onScreen;

@@ -308,6 +308,7 @@ export declare interface Configuration {
     /**
      * Set colorMode.
      *
+     * @type { string }
      * @readonly
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -317,6 +318,7 @@ export declare interface Configuration {
     /**
      * Set fontScale.
      *
+     * @type { double }
      * @readonly
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -14795,6 +14797,7 @@ export declare interface CaretOffset {
     /**
      * Get the index of the CaretOffset
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14803,6 +14806,7 @@ export declare interface CaretOffset {
     /**
      * Get the x of the relative position.
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14811,6 +14815,7 @@ export declare interface CaretOffset {
     /**
      * Get the y of the relative position.
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14828,6 +14833,7 @@ export declare interface TextContentControllerOptions {
     /**
      * the offset that add a text at.
      *
+     * @type { ?int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static

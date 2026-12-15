@@ -778,110 +778,6 @@ export class ToolBarController {
 }
 
 /**
- * 工具栏初始位置参数，指定创建时的停靠区域、方向和状态。
- *
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @crossplatform
- * @atomicservice
- * @since 26.1.0 dynamic
- */
-export interface ToolBarInitialParams {
-  /**
-   * 工具栏初始停靠的区域。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  dockArea: DockArea;
-  /**
-   * 工具栏初始停靠方向。默认与吸附的边保持方向一致。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  direction?: Axis;
-  /**
-   * 工具栏初始状态。默认值：{@link ToolBarState.FLOATING}。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  state?: ToolBarState;
-}
-
-/**
- * 用于工具栏拖拽、吸附以及状态回调的合集。
- *
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @crossplatform
- * @atomicservice
- * @since 26.1.0 dynamic
- */
-export class ToolBarCallbacks {
-  /**
-   * 工具栏停靠到新区域时的回调。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  onDock?: ToolBarDockCallback;
-  /**
-   * 用户开始拖拽工具栏时的回调。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  onDragStart?: ToolBarDragStateCallback;
-  /**
-   * 拖拽过程中的回调，返回X/Y轴偏移量，单位为vp。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  onDrag?: ToolBarDragOffsetCallback;
-  /**
-   * 用户结束拖拽时的回调。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  onDragEnd?: ToolBarDragStateCallback;
-  /**
-   * 工具栏状态变化时的回调。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  onStateChange?: ToolBarStateCallback;
-}
-
-/**
  * 工具栏显隐控制器。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1013,6 +909,110 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    * @since 26.1.0 dynamic
    */
   constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold?: LengthMetrics);
+}
+
+/**
+ * 工具栏初始位置参数，指定创建时的停靠区域、方向和状态。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export interface ToolBarInitialParams {
+  /**
+   * 工具栏初始停靠的区域。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  dockArea: DockArea;
+  /**
+   * 工具栏初始停靠方向。默认与吸附的边保持方向一致。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  direction?: Axis;
+  /**
+   * 工具栏初始状态。默认值：{@link ToolBarState.FLOATING}。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  state?: ToolBarState;
+}
+
+/**
+ * 用于工具栏拖拽、吸附以及状态回调的合集。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export class ToolBarCallbacks {
+  /**
+   * 工具栏停靠到新区域时的回调。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onDock?: ToolBarDockCallback;
+  /**
+   * 用户开始拖拽工具栏时的回调。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onDragStart?: ToolBarDragStateCallback;
+  /**
+   * 拖拽过程中的回调，返回X/Y轴偏移量，单位为vp。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onDrag?: ToolBarDragOffsetCallback;
+  /**
+   * 用户结束拖拽时的回调。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onDragEnd?: ToolBarDragStateCallback;
+  /**
+   * 工具栏状态变化时的回调。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onStateChange?: ToolBarStateCallback;
 }
 
 /**

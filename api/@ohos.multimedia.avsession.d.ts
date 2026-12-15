@@ -1521,7 +1521,7 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { SessionToken } session Specifies the sessionId which is to be casted.
    * @param { OutputDeviceInfo } device - Specifies the device to cast.
-   * @param { ExtraInfo } [extraInfo] - Extended information about the playback. If this parameter is left blank, only 
+   * @param { ExtraInfo } [extraInfo] - Extended information about the playback. If this parameter is left blank, only
    *     the playback is performed.
    * @returns { Promise } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -3830,6 +3830,51 @@ declare namespace avSession {
     sendCustomData(data: Record<string, Object>): Promise<void>;
 
     /**
+     * This interface is used to set whether to preempt the current AVSession object. When multiple modules in an
+     * application multiplex a session, this interface is used to preempt the current AVSession object.
+     *
+     * @param { string } [moduleName] - Name of the module that preempts the session, which is used to notify the
+     *     preempted party of the preemption source. If this parameter is left blank, the moduleName parameter is an
+     *     empty string. moduleName is transferred as an input parameter in the callback function registered by
+     *     {@link @ohos.multimedia.avsession:avSession.AVSession.onOccupiedLost}.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    occupy(moduleName?: string): Promise<void>;
+
+    /**
+     * Sets whether the current AVSession is preempted. When multiple modules in an application share a session, the LI
+     * needs to be registered.
+     *
+     * @param { Callback<string> } callback - Callback for processing session preemption events.
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    onOccupiedLost(callback: Callback<string>): void;
+
+    /**
+     * Cancel the listening on whether the current AVSession is preempted. When multiple modules in an application share
+     * a session, the LI needs to be registered.
+     *
+     * @param { Callback<string> } [callback] - Callback for processing session preemption events. When a valid
+     *     value is transferred, the corresponding preemption event listening is canceled. When the input value is
+     *     empty, all preemption event listening of the current process is canceled.
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    offOccupiedLost(callback?: Callback<string>): void;
+
+    /**
      * Stop current cast and disconnect device connection.
      *
      * @param { AsyncCallback<void> } callback A callback instance used to return when cast stopped completed.
@@ -5354,6 +5399,19 @@ declare namespace avSession {
     select(options?: AVCastPickerOptions): Promise<void>;
 
     /**
+     * Starting the AVCastPicker window by selecting a mode.
+     * This interface is used to start the page when the ID of the playback component is required.
+     *
+     * @param { AVCastPickerOptions } [options] - represents the options provided to the picker.
+     * @returns { Promise<int> } Promise used to return picker id. Returns a non-negative integer (>= 0) on success.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    selectForId(options?: AVCastPickerOptions): Promise<int>;
+
+    /**
      * Reset audio device to be default set by the platform which is used for communication use cases
      * including voice or video calls.
      * For example, the audio output device will be switched to earpiece for voice call and
@@ -5414,6 +5472,36 @@ declare namespace avSession {
      * @since 23 static
      */
     offPickerStateChange(callback?: Callback<AVCastPickerState>) : void;
+
+    /**
+     * Closes the AVCastPicker created by this PickerHelper instance. When the input pickerId value is valid, the
+     * corresponding AVCastPicker is closed. If this parameter is left empty, all AVCastPickers in the PickerHelper are
+     * closed. If the AVCastPicker needs to be displayed again, call the select interface to start the AVCastPicker
+     * again.
+     *
+     * @param { int } [pickerId] - picker id. When omitted or undefined, closes all created pickers.
+     *     <br>The value should be an integer.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    close(pickerId?: int) : Promise<void>;
+
+    /**
+     * Stop all AVCastPickers created by PickerHelper in this process. If the AVCastPicker needs to be displayed again,
+     * call the select interface to start the AVCastPicker again.
+     *
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @systemapi
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    static closeAll() : Promise<void>;
   }
 
   /**

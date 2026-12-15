@@ -1315,11 +1315,9 @@ declare namespace privacyManager {
      */
     enhancedIdentity?: string;
     /**
-     * Identity identifier of the target application. Only valid when permissionName is
-     * ohos.permission.AUTOMATION_CONTROL, indicating the target application being controlled in an
-     * automation control scenario. A value of 0 indicates a normal permission record (non-automation control).
-     * The value should be an integer.
-     * <br>Default value: 0.
+     * Identity identifier of the target application under automated control. Valid only when querying
+     * automated control records; for non-automated control records, the value is 0. Must be an integer.
+     * Default value: 0.
      *
      * @syscap SystemCapability.Security.AccessToken
      * @systemapi
@@ -1328,11 +1326,9 @@ declare namespace privacyManager {
      */
     targetTokenId?: int;
     /**
-     * Bundle name of the target application. Only valid when permissionName is
-     * ohos.permission.AUTOMATION_CONTROL, indicating the bundle name of the target application being
-     * controlled in an automation control scenario. An empty string indicates a normal permission
-     * record (non-automation control).
-     * <br>Default value: "".
+     * Bundle name of the target application under automated control. Valid only when querying
+     * automated control records; for non-automated control records, the value is an empty string.
+     * Default value: empty string.
      *
      * @syscap SystemCapability.Security.AccessToken
      * @systemapi

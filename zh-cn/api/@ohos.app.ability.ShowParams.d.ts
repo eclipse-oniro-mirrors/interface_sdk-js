@@ -14,17 +14,17 @@
  */
 
 /**
- * @file
+ * @file showAbility的参数
  * @kit AbilityKit
  */
 
 import window from './@ohos.window';
 
 /**
- * ShowParams可以用作用于显示UIAability的API的输入参数(例如，
+ * ShowParams可以用作用于显示UIAbility的API的输入参数(例如，
  * [showAbility()]{@link ./application/UIAbilityContext:UIAbilityContext#showAbility(params: ShowParams)}
- * )，用于指定目标UIAability的显示参数，包括但不限于窗口获得焦点
- * 其中启动了目标UIAability。
+ * )，用于指定目标UIAbility的显示参数，包括但不限于窗口获得焦点
+ * 其中启动了目标UIAbility。
  *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @stagemodelonly

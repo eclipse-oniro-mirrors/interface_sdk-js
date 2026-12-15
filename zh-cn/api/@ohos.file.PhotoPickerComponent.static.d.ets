@@ -279,19 +279,23 @@ export declare struct PhotoPickerComponent {
   onUnselectableItemClicked?: UnselectableItemClickedCallback;
 
   /**
-   * 当选择器状态在默认状态和搜索状态之间更改时调用。
-   * 初始状态为PickerState.DEFAULT。
+   * 图片选择器组件在默认状态与搜索状态之间切换时产生的回调事件。
+   * 触发时机：进入或退出搜索状态后触发。图片选择器组件初始状态为
+   * [PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}；进入搜索状态时，
+   * 回调参数为[PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}；返回首页宫格界面时，
+   * 回调参数为[PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @since 26.1.0 static
    */
   onPickerStateChanged?: PickerStateChangedCallback;
-
+ 
   /**
-   * 当用户点击搜索页面的推荐标签时调用。
-   * 标签可以是纯文本标签，也可以是智能实体标签。
-   * 第三方应用可以使用回调payload渲染自己的搜索框。
+   * 用户在搜索推荐页面点击推荐标签时产生的回调事件。
+   * 点击后，可通过回调参数中的[RecommendedLabel#smartEntity]{@link @ohos.file.PhotoPickerComponent:RecommendedLabel#smartEntity}
+   * 获取推荐的智能实体，在调用[search]{@link @ohos.file.PhotoPickerComponent:PickerController#search}时通过传入
+   * 智能实体[id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id}执行关联搜索。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -500,19 +504,22 @@ export declare class PickerController {
   public completed(): Promise<CompletedResult>;
 
   /**
-   * 进入Picker的搜索页面。
+   * 进入图片选择器组件搜索推荐页面。
    *
-   * 呼叫生效的前提条件：
-   * -picker已经初始化（onPickerControllerReady已经被调用）。
-   * -选择器选项`isSearchSupported`设置为`false`，以便选择器
-   * 依赖于第三方应用程序来提供搜索入口点。
+   * **说明：**
+   * - 图片选择器组件已完成初始化，即[onPickerControllerReady]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onPickerControllerReady}
+   * 回调已被触发。
+   * - 图片选择器组件选项isSearchSupported设置为false，即搜索框由应用自绘。
    *
-   * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 23800202 - Invalid call context. That is, one of the
-   *     following conditions is met:
-   *     1. The picker is not ready (onPickerControllerReady has not been invoked).
+   * 调用成功后，图片选择器组件进入搜索状态并显示搜索推荐页面，同时触发
+   * [onPickerStateChanged]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onPickerStateChanged}回调，
+   * 参数为[PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}。
+   *
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 23800202 - Invalid call context. Possible causes:<br>
+   *     1. The picker is not ready (onPickerControllerReady has not been invoked).<br>
    *     2. The search UI is rendered by the picker itself (that is, `isSearchSupported`
-   *        is set to `true`).
+   *     is set to `true`).<br>
    *     3. The picker is in the photo browsing view.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability.
@@ -523,14 +530,18 @@ export declare class PickerController {
    * @since 26.1.0 static
    */
   public enterSearchPage(): Promise<void>;
-
+ 
   /**
-   * 退出搜索页面，选择器返回默认相册网格。
+   * 退出搜索页面，图片选择器组件返回首页宫格界面。
    *
-   * 前提条件：
-   * -选择器当前处于搜索状态（PickerState.SEARCH）。
+   * **说明：**
+   * - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}。
    *
-   * @returns { Promise<void> } Promise that returns no value.
+   * 调用成功后，图片选择器组件返回首页宫格界面，同时触发
+   * [onPickerStateChanged]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onPickerStateChanged}回调，
+   * 参数为[PickerState.DEFAULT]{@link @ohos.file.PhotoPickerComponent:PickerState.DEFAULT}。
+   *
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 23800202 - Invalid call context: the picker is not in the search state.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability.
@@ -541,17 +552,14 @@ export declare class PickerController {
    * @since 26.1.0 static
    */
   public exitSearchPage(): Promise<void>;
-
+ 
   /**
-   * 在搜索页面中返回一层。
-   * 第一个调用从搜索结果页面返回到搜索推荐页面。
-   * 并且随后的调用从搜索推荐页面返回到默认的
-   * 相册网格（相当于exitSearch）。
+   * 在搜索页面中返回上一级。等同于返回操作。
    *
-   * 前提条件：
-   * -选择器当前处于搜索状态（PickerState.SEARCH）。
+   * **说明：**
+   * - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}。
    *
-   * @returns { Promise<void> } Promise that returns no value.
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 23800202 - Invalid call context: the picker is not in the search state.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability.
@@ -562,19 +570,18 @@ export declare class PickerController {
    * @since 26.1.0 static
    */
   public navigateBackInSearchPage(): Promise<void>;
-
+ 
   /**
-   * 使用给定的搜索信息调用选择器搜索功能。
-   * picker显示搜索结果页面和onPickerStateChanged回调
-   * 如果选择器尚未处于搜索状态，则使用PickerState.SEARCH调用。
+   * 根据给定搜索信息触发图片选择器组件搜索，Picker内显示搜索结果页面。
    *
-   * 前提条件：
-   * -选择器当前处于搜索状态（PickerState.SEARCH）。
-   * 如果picker处于默认状态，则先调用enterSearch。
-   * -`searchInfo.text`和`searchInfo.smartEntityIds`至少有一个为非空。
+   * **说明：**
+   * - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH]{@link @ohos.file.PhotoPickerComponent:PickerState.SEARCH}。
+   * 若图片选择器组件处于默认状态，需先调用[enterSearchPage]{@link @ohos.file.PhotoPickerComponent:PickerController#enterSearchPage}
+   * 进入搜索状态。
+   * - 搜索信息[searchInfo]{@link @ohos.file.PhotoPickerComponent:SearchInfo}不为空。
    *
-   * @param { SearchInfo } searchInfo - 搜索信息。
-   * @returns { Promise<void> } Promise that returns no value.
+   * @param { SearchInfo } searchInfo - 搜索信息，包含搜索文本与智能实体ID列表。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 23800151 - Scene parameter check failed: empty search info or invalid entity id.
    * @throws { BusinessError } 23800202 - Invalid call context: the picker is not in the search state.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -604,7 +611,7 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
    *
    * **注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。
    *
-   * 示例：'#FFFFFFFF'表示白色不透明背景；'#80FF0000'表示半透明红色背景。
+   * 示例：“#FFFFFFFF”表示白色不透明背景；“#80FF0000”表示半透明红色背景。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -619,7 +626,7 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
    *
    * **注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。
    *
-   * 示例：'#FFFFFFFF'表示白色不透明背景；'#80FF0000'表示半透明红色背景。
+   * 示例：“#FFFFFFFF”表示白色不透明背景；“#80FF0000”表示半透明红色背景。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -643,7 +650,7 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
    *
    * **注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。
    *
-   * 示例：'#FFFFFFFF'表示白色不透明背景；'#80FF0000'表示半透明红色背景。（该能力从API version 19开始支持，API version 19之前系统默认为白色）。
+   * 示例：“#FFFFFFFF”表示白色不透明背景；“#80FF0000”表示半透明红色背景。（该能力从API version 19开始支持，API version 19之前系统默认为白色）。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1348,7 +1355,7 @@ export declare class UpdatablePickerConfigs {
   /**
    * 图片选择器组件宫格页面背景色。格式为8位十六进制颜色代码。前2位表示透明度，后6位表示RGB颜色值。
    *
-   * 示例：'#FFFFFFFF'表示白色不透明背景。
+   * 示例：“#FFFFFFFF”表示白色不透明背景。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
@@ -1579,8 +1586,7 @@ export declare class UnselectableItemInfo {
 }
 
 /**
- * 用于调用picker搜索能力的搜索信息。
- * `text`和`smartEntityIds`中至少有一个必须为非空，否则将抛出错误。
+ *搜索信息，用于调用[search]{@link @ohos.file.PhotoPickerComponent:PickerController#search}接口执行图片选择器组件搜索。
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
@@ -1588,28 +1594,28 @@ export declare class UnselectableItemInfo {
  */
 export declare class SearchInfo {
   /**
-   * 用户键入的搜索文本。
-   * 如果同时提供了`text`和`smartEntityIds`，则选择器将使用组合条件进行搜索。
-   *
+     * 搜索文本。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @since 26.1.0 static
    */
   text?: string;
-
+ 
   /**
-   * 从推荐标签回调中获取的智能实体id列表。
-   * 每个id仅在当前picker会话生命周期内有效。
-   *
+     * 智能实体ID列表，ID来源于推荐标签回调[onRecommendedLabelClicked]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onRecommendedLabelClicked}返回的
+     * [SmartEntity#id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id}。
+     * 每个ID仅在当前图片选择器组件会话生命周期内有效。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @since 26.1.0 static
    */
   smartEntityIds?: Array<int>;
 }
-
+ 
 /**
- * 推荐标签中的智能实体。
+ * 推荐标签关联的智能实体。
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
@@ -1617,38 +1623,37 @@ export declare class SearchInfo {
  */
 export declare class SmartEntity {
   /**
-   * 实体的唯一id，在当前picker会话生命周期内有效。
-   * 取值限定为整数。
-   *
+     * 推荐的智能实体唯一id，仅在当前图片选择器组件会话生命周期内有效。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @since 26.1.0 static
    */
   id: int;
-
+ 
   /**
-   * 实体名称。
-   *
+     * 智能实体名称。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @since 26.1.0 static
    */
   name?: string;
-
+ 
   /**
-   * 要为实体显示的缩略图，例如肖像头像。
-   *
+     * 智能实体对应的缩略图，例如人物头像。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @since 26.1.0 static
    */
   thumbnail?: image.PixelMap;
 }
-
+ 
 /**
- * 用户在搜索页面点击的推荐标签。
- * 推荐标签要么是纯文本标签（只提供`text`）
- * 或智能实体标签（提供了`smartEntity`）。这两种情况是互斥的。
+ * 搜索推荐页面展示的推荐标签，用户点击后通过
+ * [onRecommendedLabelClicked]{@link @ohos.file.PhotoPickerComponent:PhotoPickerComponent#onRecommendedLabelClicked}
+ * 回调返回给应用。
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
@@ -1656,8 +1661,9 @@ export declare class SmartEntity {
  */
 export declare class RecommendedLabel {
   /**
-   * 智能实体，关联搜索生成标签时应用。
-   *
+     * 标签关联的智能实体。
+     * 可通过智能实体[id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id}执行关联搜索。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @since 26.1.0 static
@@ -2122,28 +2128,28 @@ export declare enum BadgeType {
 }
 
 /**
- * 选择器页面状态。
+ * 表示图片选择器组件页面状态的枚举。
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
- * @since 26.0.1 static
+ * @since 26.1.0 static
  */
 export declare enum PickerState {
   /**
-   * 默认的相册浏览状态。
-   *
+     * 默认的相册浏览状态。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   DEFAULT = 0,
 
   /**
-   * 搜索状态，包括搜索推荐页面和搜索结果页面。
-   *
+     * 搜索状态，包括搜索推荐页面和搜索结果页面。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   SEARCH = 1
 }
@@ -2365,7 +2371,7 @@ export type PhotoBrowserZoomCallback = (scale: double) => void;
 export type UnselectableItemClickedCallback = (unselectableItemInfo: UnselectableItemInfo) => void;
 
 /**
- * onPickerStateChanged事件的回调。
+ * 图片选择器组件状态变化事件的回调。
  *
  * @param { PickerState } pickerState
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -2373,9 +2379,9 @@ export type UnselectableItemClickedCallback = (unselectableItemInfo: Unselectabl
  * @since 26.1.0 static
  */
 export type PickerStateChangedCallback = (pickerState: PickerState) => void;
-
+ 
 /**
- * onRequestLabelClicked事件的回调。
+ * 推荐标签点击事件的回调。
  *
  * @param { RecommendedLabel } recommendedLabel
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
