@@ -3734,7 +3734,10 @@ declare namespace media {
      * @param { int } height - Target height of the output video after super resolution. The value range is [320-1080],
      *     in px.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5410003 - Super-resolution not supported. Return by promise.
      * @throws { BusinessError } 5410004 - Missing enable super-resolution feature in {@link PlaybackStrategy}.
@@ -4277,7 +4280,7 @@ declare namespace media {
      * @param { drm.MediaKeySession } mediaKeySession - Decryption session.
      * @param { boolean } secureVideoPath - Secure video channel. **true** if a secure video channel is selected,
      *     **false** otherwise.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4785,7 +4788,7 @@ declare namespace media {
      *     operations and the system.
      * @param { ErrorCallback } callback - Callback used to return the error code ID and error message.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4845,7 +4848,7 @@ declare namespace media {
      *     this case.
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - Callback used to return the output device
      *     descriptor of the current audio stream and the change reason.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4865,7 +4868,7 @@ declare namespace media {
      *     descriptor of the current audio stream and the change reason. If this parameter is specified, only the
      *     specified callback is unregistered. Otherwise, all callbacks associated with the
      *     **audioOutputDeviceChangeWithInfo** event will be unregistered.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -5211,7 +5214,7 @@ declare namespace media {
      *
      * @param { ErrorCallback } callback - Callback used to listen for the playback error event.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -5250,7 +5253,7 @@ declare namespace media {
      * connected or disconnected by referring to Responding to Audio Output Device Changes.
      *
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - Callback used to listen device change event.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -5502,7 +5505,7 @@ declare namespace media {
      *
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } [callback] - Callback used to return the output device
      *     descriptor of the current audio stream and the change reason.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
