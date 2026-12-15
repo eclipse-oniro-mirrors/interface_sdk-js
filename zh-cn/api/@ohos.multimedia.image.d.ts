@@ -6964,8 +6964,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -6994,8 +6995,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7183,7 +7185,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
-     *     <br>1. The resulting PixelMap size is too large.
+     *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
      *     <br>3. The parameters cause the width or height after translation to be less than or equal to 0,
      *     or beyond the int32 range.
@@ -7218,7 +7220,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
-     *     <br>1. The resulting PixelMap size is too large.
+     *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
      *     <br>3. The parameters cause the width or height after translation to be less than or equal to 0,
      *     or beyond the int32 range.
@@ -7312,9 +7314,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
      *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
      * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
-     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
-     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
-     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
      * > - 本接口不支持被Y8格式的PixelMap调用。
      *
@@ -7327,8 +7329,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7346,9 +7349,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
      *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
      * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。
-     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
-     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
-     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
      * > - 本接口不支持被Y8格式的PixelMap调用。
      *
@@ -7360,8 +7363,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7379,9 +7383,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
      *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
      * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
-     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
-     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
-     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotate()]{@link image.PixelMap.applyRotate}代替，以获得更完善的异常处理能力。
      *
@@ -7404,9 +7408,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
      *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
      * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
-     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
-     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
-     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotate()]{@link image.PixelMap.applyRotate}代替，以获得更完善的异常处理能力。
      *
@@ -7429,9 +7433,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
      *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
      * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。
-     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
-     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
-     *     入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotateSync()]{@link image.PixelMap.applyRotateSync}代替，以获得更完善的异常处理能力。
      *
@@ -7565,15 +7569,17 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * >
      * > 本接口不支持被Y8格式的PixelMap调用。
      *
-     * @param { Region } region - 裁剪的区域，区域范围不能超过图片的宽高。单位：像素（px）。
+     * @param { Region } region - 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。
+     *     <br>YUV格式下，区域的宽高必须大于等于2×2。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
      *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
      *     <br>2. The PixelMap format is not supported.
+     *     <br>3. The PixelMap is in ASTC format and the specified region is invalid or out of range.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600204 - The specified region is invalid or out of range.
+     * @throws { BusinessError } 7600204 - The specified region is invalid or out of the range of the current PixelMap.
      * @throws { BusinessError } 7600301 - Failed to allocate memory.
      *     Possible causes: 1. Failed to process pixel data. 2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -7592,14 +7598,16 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * >
      * > 本接口不支持被Y8格式的PixelMap调用。
      *
-     * @param { Region } region - 裁剪的区域，区域范围不能超过图片的宽高。单位：像素（px）。
+     * @param { Region } region - 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。
+     *     <br>YUV格式下，区域的宽高必须大于等于2×2。
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
      *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
      *     <br>2. The PixelMap format is not supported.
+     *     <br>3. The PixelMap is in ASTC format and the specified region is invalid or out of range.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600204 - The specified region is invalid or out of range.
+     * @throws { BusinessError } 7600204 - The specified region is invalid or out of the range of the current PixelMap.
      * @throws { BusinessError } 7600301 - Failed to allocate memory.
      *     Possible causes: 1. Failed to process pixel data. 2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
