@@ -28,7 +28,7 @@ import common from './@ohos.enterprise.common';
  * @since 26.1.0
  */
 declare namespace virtualManager {
-    /**
+  /**
    * Adds applications to the uninstallation blocklist. After being added, the applications in the blocklist cannot be
    * uninstalled. For example, an enterprise can add necessary enterprise applications to the uninstallation blocklist
    * to prevent them from being uninstalled by mistake, ensuring the security of enterprise device management.
