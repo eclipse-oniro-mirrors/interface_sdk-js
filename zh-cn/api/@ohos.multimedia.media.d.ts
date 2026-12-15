@@ -3447,7 +3447,10 @@ declare namespace media {
      * @param { int } width - 超分算法的目标输出视频宽度，取值范围为[320-1920]，单位为像素。
      * @param { int } height - 超分算法的目标输出视频高度，取值范围为[320-1080]，单位为像素。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5410003 - Super-resolution not supported. Return by promise.
      * @throws { BusinessError } 5410004 - Missing enable super-resolution feature in {@link PlaybackStrategy}.

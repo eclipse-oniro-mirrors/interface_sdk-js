@@ -3734,7 +3734,10 @@ declare namespace media {
      * @param { int } height - Target height of the output video after super resolution. The value range is [320-1080],
      *     in px.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5410003 - Super-resolution not supported. Return by promise.
      * @throws { BusinessError } 5410004 - Missing enable super-resolution feature in {@link PlaybackStrategy}.
