@@ -2128,28 +2128,28 @@ export declare enum BadgeType {
 }
 
 /**
- * 选择器页面状态。
+ * 表示图片选择器组件页面状态的枚举。
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
- * @since 26.0.1 static
+ * @since 26.1.0 static
  */
 export declare enum PickerState {
   /**
-   * 默认的相册浏览状态。
-   *
+     * 默认的相册浏览状态。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   DEFAULT = 0,
 
   /**
-   * 搜索状态，包括搜索推荐页面和搜索结果页面。
-   *
+     * 搜索状态，包括搜索推荐页面和搜索结果页面。
+     *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   SEARCH = 1
 }
