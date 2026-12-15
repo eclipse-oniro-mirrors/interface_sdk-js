@@ -2096,10 +2096,11 @@ export declare interface TabsAttribute extends CommonMethod {
   default sidebarResizable(value: boolean | undefined): this;
  
   /**
-   * This callback is triggered when the display status of the sidebar tabbar changes. This callback is triggered only
-   * when the sidebar stepless drag function is enabled.
+   * This callback is triggered when the sidebar TabBar display status changes. This callback is triggered only when
+   * the sidebar stepless drag function is enabled.
    *
-   * @param { Callback<TabsSidebarStatus> | undefined } callback - Sidebar status change callback.
+   * @param { Callback<TabsSidebarStatus> | undefined } callback - Sidebar status change callback. If this
+   *     parameter is set to undefined, this callback is not triggered when the tabbar status changes.
    * @returns { TabsAttribute }- Properties of the tab.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
