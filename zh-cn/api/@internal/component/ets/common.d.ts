@@ -25947,7 +25947,7 @@ declare class CommonMethod<T> {
    *
    * @param { AttributeModifier<T> } modifier - 在当前组件上，动态设置属性方法，支持使用if/else语法。
    *     <br>modifier: 属性修改器，开发者需要自定义class实现AttributeModifier接口。
-   * @returns { T } Current component.
+   * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
