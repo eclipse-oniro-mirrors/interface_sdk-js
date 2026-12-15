@@ -4277,6 +4277,7 @@ declare interface File {
    * @throws { BusinessError } 13900042 - Unknown error
    * @throws { BusinessError } 14300002 - Invalid URI
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @since 10 dynamic
    */
   readonly path: string;
@@ -4287,6 +4288,7 @@ declare interface File {
    * @throws { BusinessError } 13900005 - I/O error
    * @throws { BusinessError } 13900042 - Unknown error
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @since 10 dynamic
    */
   readonly name: string;
@@ -6343,6 +6345,7 @@ export interface WriteOptions extends Options {
  * Defines the options used in <b>listFile()</b>.
  *
  * @syscap SystemCapability.FileManagement.File.FileIO
+ * @crossplatform [since 26.1.0]
  * @atomicservice
  * @since 11 dynamic
  */
@@ -6354,6 +6357,7 @@ export interface ListFileOptions {
    * that meet the specified conditions in the current directory are returned.
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */
@@ -6364,6 +6368,7 @@ export interface ListFileOptions {
    * files.
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */
@@ -6373,6 +6378,7 @@ export interface ListFileOptions {
    * File filtering configuration. This parameter is optional. It specifies the file filtering conditions.
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */
