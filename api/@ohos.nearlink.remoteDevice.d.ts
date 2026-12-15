@@ -486,21 +486,20 @@ declare namespace remoteDevice {
     disconnect(): Promise<void>;
 
     /**
-     * Enables automatic connection of the remote device. This API uses a promise to return the result.
-     *
-     * After this API is enabled, the system automatically initiates a connection when the remote device is
-     * connectable. After the connection is disconnected, the system automatically reconnects until
-     * [disableAutoConnect]{@link remoteDevice.RemoteDevice.disableAutoConnect} is called.
-     *
-     * The remote device must have been paired with the local device before this API is called. Unlike the one-off
-     * connection request initiated by [connect]{@link remoteDevice.RemoteDevice.connect}, this API only needs to be
-     * called once for the same remote device. Repeated calls have no additional effect. Connection state changes are
-     * reported through [onConnectionStateChange]{@link remoteDevice.onConnectionStateChange}.
+     * Enables automatic connection of the remote device. Use Promise asynchronous callbacks. After this function is
+     * enabled, the system automatically initiates a connection when the remote device can be connected. After the
+     * connection is disconnected, the system automatically initiates a reconnection until
+     * [remoteDevice.disableAutoConnect]{@link remoteDevice.RemoteDevice.disableAutoConnect} is invoked. Before calling
+     * this API, ensure that the remote device has paired with the local device. Different from the one-off connection
+     * request initiated by [remoteDevice.connect]{@link remoteDevice.RemoteDevice.connect}, this API needs to be
+     * invoked only once for the same remote device. Repeated invocation does not produce additional effects. Connection
+     * status changes are reported through
+     * [remoteDevice.onConnectionStateChange]{@link remoteDevice.onConnectionStateChange}.
      *
      * > **NOTE**
      * >
-     * > After the caller application exits or NearLink is disabled, the enablement becomes invalid and needs to be
-     * > enabled again. The promise returned by this API indicates the enablement result, not the connection result.
+     * > After the caller application exits or NearLink is disabled, the function is disabled and needs to be enabled
+     * > again. The promise of this API is used to return the enabling result instead of the connection result.
      *
      * @permission ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
      * @returns { Promise<void> } Promise object. No result is returned.
@@ -520,12 +519,11 @@ declare namespace remoteDevice {
     enableAutoConnect(): Promise<void>;
 
     /**
-     * Disables the automatic connection function of the remote device. This API uses a promise to return the result.
-     *
-     * Only subsequent automatic connection and automatic reconnection are canceled. Established connections are not
-     * disconnected. This API does not terminate a connection that is being established. If automatic connection is
-     * not enabled, this API has no effect. To disconnect the current connection, use
-     * [disconnect]{@link remoteDevice.RemoteDevice.disconnect}.
+     * Disables the automatic connection function of the remote device. Use Promise asynchronous callbacks. Only the
+     * subsequent automatic connection and automatic reconnection are canceled. The established connections are not
+     * disconnected. This interface does not terminate the connection that is being established. When automatic
+     * connection is disabled, this interface has no effect. To disconnect the current connection, use
+     * [remoteDevice.disconnect]{@link remoteDevice.RemoteDevice.disconnect}.
      *
      * @permission ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
      * @returns { Promise<void> } Promise object. No result is returned.
@@ -957,8 +955,8 @@ declare namespace remoteDevice {
      */
     NO_PASSKEY_CONFIRMATION = 0,
     /**
-     * Pairing type with passcode authentication. Users need to enter the pairing code displayed on one device into the
-     * other device.
+     * Indicates the passcode authentication mode. You need to enter the pairing passcode displayed on the other device
+     * on one device.
      *
      * @syscap SystemCapability.Communication.NearLink.Base
      * @stagemodelonly

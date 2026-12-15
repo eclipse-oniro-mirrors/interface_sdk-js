@@ -14,7 +14,7 @@
  */
 
 /**
- * @file Bluetooth a2dp module
+ * @file Bluetooth A2DP Module
  * @kit ConnectivityKit
  */
 
@@ -22,7 +22,9 @@ import type { AsyncCallback } from './@ohos.base';
 import type baseProfile from './@ohos.bluetooth.baseProfile';
 
 /**
- * Provides methods to accessing bluetooth audio related capabilities.
+ * The **a2dp** module provides Bluetooth media audio capabilities based on the Advanced Audio Distribution Profile (
+ * [A2DP](docroot://connectivity/bluetooth/terminology.md#a2dp)), such as obtaining the media playback status and
+ * connection status.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @crossplatform [since 13]
@@ -31,7 +33,8 @@ import type baseProfile from './@ohos.bluetooth.baseProfile';
  */
 declare namespace a2dp {
   /**
-   * Base interface of profile.
+   * **BaseProfile** class, which provides public capabilities such as obtaining the connection status and listening for
+   * connection status changes.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 10 dynamic
@@ -40,9 +43,11 @@ declare namespace a2dp {
   type BaseProfile = baseProfile.BaseProfile;
 
   /**
-   * create the instance of a2dp profile.
+   * Creates an [A2DP Source](docroot://connectivity/bluetooth/terminology.md#a2dp-source) instance. Through this
+   * instance, you can use the methods provided by the local device when it functions as the A2DP Source device, such as
+   * obtaining the audio playback state based on the Bluetooth protocol between the local device and other devices.
    *
-   * @returns { A2dpSourceProfile } Returns the instance of profile.
+   * @returns { A2dpSourceProfile } **A2dpSourceProfile** instance.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -55,9 +60,10 @@ declare namespace a2dp {
   function createA2dpSrcProfile(): A2dpSourceProfile;
 
   /**
-   * Create the instance of a2dp sink profile.
+   * Creates an [A2DP Sink](docroot://connectivity/bluetooth/terminology.md#a2dp-sink) instance. Through this instance,
+   * you can call the methods required when the local device functions as an A2DP Sink device.
    *
-   * @returns { A2dpSinkProfile } Returns the instance of profile.
+   * @returns { A2dpSinkProfile } **A2dpSinkProfile** instance.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -70,7 +76,14 @@ declare namespace a2dp {
   function createA2dpSnkProfile(): A2dpSinkProfile;
 
   /**
-   * Manager a2dp source profile.
+   * Represents the [A2DP Source](docroot://connectivity/bluetooth/terminology.md#a2dp-source) role in A2DP.
+   *
+   * <br>- The **A2dpSourceProfile** class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can use
+   * the APIs in its parent class.
+   * <br>- Before using the APIs of this class, you need to construct an **A2dpSourceProfile** instance by calling
+   * [createA2dpSrcProfile]{@link a2dp.createA2dpSrcProfile}.
+   * <br>- The counterpart of the A2DP Source role is the
+   * [A2DP Sink](docroot://connectivity/bluetooth/terminology.md#a2dp-sink) role.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @crossplatform [since 13]
@@ -79,10 +92,10 @@ declare namespace a2dp {
    */
   interface A2dpSourceProfile extends BaseProfile {
     /**
-     * Initiate an A2DP connection to a remote device.
+     * Connects to an A2DP device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -106,10 +119,10 @@ declare namespace a2dp {
     connect(deviceId: string): void;
 
     /**
-     * Disconnect the A2DP connection with the remote device.
+     * Disconnects from an A2DP device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -133,11 +146,16 @@ declare namespace a2dp {
     disconnect(deviceId: string): void;
 
     /**
-     * Obtains the playing state of device.
+     * Obtains the media audio playback status between the local and peer devices. For example, in a music player app,
+     * this API can be used to check whether Bluetooth audio is being played, so that the play/pause button status on
+     * the UI can be updated accordingly.
+     *
+     * <br>- Starting from API version 21, this API can be used to obtain the media audio playback status by using the
+     * actual MAC address of the peer device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { PlayingState } Returns the playing state.
+     * @param { string } deviceId - Address of the peer device, for example, **XX:XX:XX:XX:XX:XX**.
+     * @returns { PlayingState } Bluetooth media audio playback status.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -159,11 +177,12 @@ declare namespace a2dp {
     getPlayingState(deviceId: string): PlayingState;
 
     /**
-     * Checks whether the device supports absolute volume.
+     * Checks whether a device supports the absolute volume capability. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<boolean> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the device
+     *     supports absolute volume, and the value **false** indicates the opposite.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -186,11 +205,14 @@ declare namespace a2dp {
     isAbsoluteVolumeSupported(deviceId: string): Promise<boolean>;
 
     /**
-     * Checks whether the device supports absolute volume.
+     * Checks whether a device supports the absolute volume capability. This API uses an asynchronous callback to return
+     * the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AsyncCallback<boolean> } callback - Callback used to listen for the pairing request event.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AsyncCallback<boolean> } callback - Callback used to return the result. If the operation is successful,
+     *     **err** is **undefined** and **data** is the result indicating the support for absolute volume. If the
+     *     operation fails, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -213,11 +235,15 @@ declare namespace a2dp {
     isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>): void;
 
     /**
-     * Checks whether the absolute volume is enabled.
+     * Checks whether the absolute volume capability is enabled for a device. Before using this API, use
+     * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)}
+     * to check whether the device supports the absolute volume capability. This API uses a promise to return the
+     * result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<boolean> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the absolute
+     *     volume capability is enabled, and the value **false** indicates the opposite.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -240,11 +266,16 @@ declare namespace a2dp {
     isAbsoluteVolumeEnabled(deviceId: string): Promise<boolean>;
 
     /**
-     * Checks whether the absolute volume is enabled.
+     * Checks whether the absolute volume capability is enabled for a device. Before using this API, use
+     * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)}
+     * to check whether the device supports the absolute volume capability. This API uses an asynchronous callback to
+     * return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AsyncCallback<boolean> } callback - the callback result.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AsyncCallback<boolean> } callback - Callback used to return the result. If the operation is successful,
+     *     **err** is **undefined** and **data** is the result indicating whether the absolute volume capability is
+     *     enabled. If the operation fails, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -267,11 +298,14 @@ declare namespace a2dp {
     isAbsoluteVolumeEnabled(deviceId: string, callback: AsyncCallback<boolean>): void;
 
     /**
-     * Turn on the absolute volume switch.
+     * Enables the absolute volume capability for a device. Before using this API, use
+     * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)}
+     * to check whether the device supports the absolute volume capability. This API uses a promise to return the
+     * result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -294,11 +328,15 @@ declare namespace a2dp {
     enableAbsoluteVolume(deviceId: string): Promise<void>;
 
     /**
-     * Turn on the absolute volume switch..
+     * Enables the absolute volume capability for a device. Before using this API, use
+     * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)}
+     * to check whether the device supports the absolute volume capability. This API uses an asynchronous callback to
+     * return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AsyncCallback<void> } callback - the callback result.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+     *     **err** is **undefined**. Otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -321,11 +359,14 @@ declare namespace a2dp {
     enableAbsoluteVolume(deviceId: string, callback: AsyncCallback<void>): void;
 
     /**
-     * Turn off the absolute volume switch.
+     * Disables the absolute volume capability for a device. Before using this API, use
+     * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)}
+     * to check whether the device supports the absolute volume capability. This API uses a promise to return the
+     * result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -348,11 +389,15 @@ declare namespace a2dp {
     disableAbsoluteVolume(deviceId: string): Promise<void>;
 
     /**
-     * Turn off the absolute volume switch..
+     * Disables the absolute volume capability for a device. Before using this API, use
+     * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)}
+     * to check whether the device supports the absolute volume capability. This API uses an asynchronous callback to
+     * return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AsyncCallback<void> } callback - the callback result.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+     *     **err** is **undefined**. Otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -375,11 +420,11 @@ declare namespace a2dp {
     disableAbsoluteVolume(deviceId: string, callback: AsyncCallback<void>): void;
 
     /**
-     * Get the full codec capabilities negotiated between the active device and the local device.
+     * Obtains the full list of codecs supported by the device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { CodecInfoList[] } Returns the CodecInfoList.
+     * @param { string } deviceId - Address of the peer device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { CodecInfoList[] } Full list of codecs supported by the device.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -399,11 +444,11 @@ declare namespace a2dp {
     getCurrentFullCodecInfo(deviceId: string): CodecInfoList[];
 
     /**
-     * Get codec information.
+     * Obtains the current codec information.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { CodecInfo } Returns the CodecInfo.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { CodecInfo } Codec information obtained.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -426,11 +471,11 @@ declare namespace a2dp {
     getCurrentCodecInfo(deviceId: string): CodecInfo;
 
     /**
-     * Set codec information.
+     * Sets the current codec information.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { CodecInfo } codecInfo - Indicates the CodecInfo.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { CodecInfo } codecInfo - Codec information to set.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -453,12 +498,13 @@ declare namespace a2dp {
     setCurrentCodecInfo(deviceId: string, codecInfo: CodecInfo): void;
 
     /**
-     * Restriction devices to play music within {@code duration} milliseconds of connection.
+     * Disables auto play of music for the specified duration after a device is connected. This API uses a promise to
+     * return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { int } duration - Restricted duration <milliseconds>. Valid range is from 3000ms to 20000ms.
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { int } duration - Interception duration, in milliseconds. The value range is [3000, 20000].
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -481,11 +527,11 @@ declare namespace a2dp {
     disableAutoPlay(deviceId: string, duration: int): Promise<void>;
 
     /**
-     * Allow devices to automatically play music when connected.
+     * Enables auto play of music after a device is connected. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -508,12 +554,11 @@ declare namespace a2dp {
     enableAutoPlay(deviceId: string): Promise<void>;
 
     /**
-     * Obtains the duration for which automatic playback is disabled.
+     * Obtains the auto-play disabled duration or auto play switch. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<int> } Returns the duration <milliseconds>;
-     *     If returns { @code -1 } means allow devices automatic play music when connected.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<int> } Promise used to return the interception duration, in milliseconds. If -1 is returned, the device is allowed to automatically play music after being connected.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -537,7 +582,14 @@ declare namespace a2dp {
   }
 
   /**
-   * Manage a2dp sink profile.
+   * Represents the [A2DP Sink](docroot://connectivity/bluetooth/terminology.md#a2dp-sink) role in A2DP.
+   *
+   * <br>- The **A2dpSinkProfile** class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can use the
+   * APIs in its parent class.
+   * <br>- Before using the APIs of this class, you need to construct an **A2dpSinkProfile** instance by calling
+   * [createA2dpSnkProfile]{@link @ohos.bluetooth.a2dp:a2dp.createA2dpSnkProfile}.
+   * <br>- The counterpart of the A2DP Sink role is the
+   * [A2DP Source](docroot://connectivity/bluetooth/terminology.md#a2dp-source) role.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -546,10 +598,10 @@ declare namespace a2dp {
    */
   interface A2dpSinkProfile extends BaseProfile {
     /**
-     * Initiate an a2dp sink connection to a remote device.
+     * Connects to the A2DP Sink service of a remote device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -563,7 +615,7 @@ declare namespace a2dp {
      *     Detailed error messages can be used to assist in locating the problem.
      * @throws { BusinessError } 2904000 - The a2dp sink service is not running.
      * @throws { BusinessError } 2904002 - The connection is rejected due to the connection policy.
-     *      For example connection limit restrictions.
+     *     For example connection limit restrictions.
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
      * @stagemodelonly
@@ -573,10 +625,10 @@ declare namespace a2dp {
     connect(deviceId: string): void;
 
     /**
-     * Disconnect the a2dp sink connection with the remote device.
+     * Disconnects the A2DP Sink connection of a remote device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -598,11 +650,11 @@ declare namespace a2dp {
     disconnect(deviceId: string): void;
 
     /**
-     * Obtain the playing state of device.
+     * Obtains the playback state of a device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { PlayingState } Returns the playing state.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { PlayingState } Playback state.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -625,7 +677,7 @@ declare namespace a2dp {
   }
 
   /**
-   * Describes the codec information.
+   * Defines the codec used by the Bluetooth media audio.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -633,7 +685,7 @@ declare namespace a2dp {
    */
   interface CodecInfo {
     /**
-     * codec type
+     * Codec type. The default value is **CODEC_TYPE_SBC**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -641,7 +693,7 @@ declare namespace a2dp {
      */
     codecType: CodecType;
     /**
-     * codec bits per sample.
+     * Bit depth of each sampling point. The default value is **CODEC_BITS_PER_SAMPLE_NONE**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -649,7 +701,7 @@ declare namespace a2dp {
      */
     codecBitsPerSample: CodecBitsPerSample;
     /**
-     * codec channel mode.
+     * Channel mode of the codec. The default value is **CODEC_CHANNEL_MODE_NONE**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -657,7 +709,7 @@ declare namespace a2dp {
      */
     codecChannelMode: CodecChannelMode;
     /**
-     * codec sample rate.
+     * Sampling rate of the codec. The default value is **CODEC_SAMPLE_RATE_NONE**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -665,7 +717,7 @@ declare namespace a2dp {
      */
     codecSampleRate: CodecSampleRate;
     /**
-     * codec bit rate.
+     * Bit rate of the codec. The default value is **CODEC_BIT_RATE_ABR**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -673,7 +725,7 @@ declare namespace a2dp {
      */
     codecBitRate?: CodecBitRate;
     /**
-     * codec frame length.
+     * Frame length of the codec. The default value is **CODEC_FRAME_LENGTH_10MS**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -683,7 +735,9 @@ declare namespace a2dp {
   }
 
   /**
-   * Describes the codec information.
+   * Defines the capabilities supported by the Bluetooth media audio codec. The bit depth, channel mode, sampling rate,
+   * bit rate, and frame length supported by different codecs are related to the capabilities of the audio receiver
+   * device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 19 dynamic
@@ -691,7 +745,7 @@ declare namespace a2dp {
    */
   interface CodecInfoList {
     /**
-     * codec type
+     * Codec type.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -699,7 +753,7 @@ declare namespace a2dp {
      */
     codecType: CodecType;
     /**
-     * codec bits per sample list.
+     * Bit depth capability set supported by the codec.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -707,7 +761,7 @@ declare namespace a2dp {
      */
     codecBitsPerSampleArray: CodecBitsPerSample[];
     /**
-     * codec channel mode list.
+     * Audio channel mode capabilities supported by the codec.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -715,7 +769,7 @@ declare namespace a2dp {
      */
     codecChannelModeArray: CodecChannelMode[];
     /**
-     * codec sample rate list.
+     * Sampling rate capabilities supported by the codec.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -723,7 +777,7 @@ declare namespace a2dp {
      */
     codecSampleRateArray: CodecSampleRate[];
     /**
-     * codec bit rate list.
+     * Bit rate capabilities supported by the codec.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -731,7 +785,7 @@ declare namespace a2dp {
      */
     codecBitRateArray: CodecBitRate[];
     /**
-     * codec frame length list.
+     * Frame length capabilities supported by the codec.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -741,7 +795,7 @@ declare namespace a2dp {
   }
 
   /**
-   * The enum of a2dp playing state.
+   * Enumerates the Bluetooth media audio playback states.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 10 dynamic
@@ -749,7 +803,7 @@ declare namespace a2dp {
    */
   enum PlayingState {
     /**
-     * Not playing.
+     * Media audio is not played.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -757,7 +811,7 @@ declare namespace a2dp {
      */
     STATE_NOT_PLAYING = 0,
     /**
-     * Playing.
+     * Media audio is being played.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -767,7 +821,7 @@ declare namespace a2dp {
   }
 
   /**
-   * Describes the codec type.
+   * Enumerates the Bluetooth media audio codec types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -775,7 +829,7 @@ declare namespace a2dp {
    */
   enum CodecType {
     /**
-     * invalid codec type.
+     * Codec type unknown.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -783,7 +837,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_INVALID = -1,
     /**
-     * SBC - Sub-band coding.
+     * SBC - Sub-band Coding.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -799,7 +853,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_AAC = 1,
     /**
-     * L2HC.
+     * L2HC - Low Latency High-definition Codec.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -807,7 +861,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_L2HC = 2,
     /**
-     * L2HCST.
+     * L2HCST - Low Latency High-definition Codec Standard.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 13 dynamic
@@ -815,7 +869,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_L2HCST = 3,
     /**
-     * LDAC.
+     * LDAC - Low Delay Audio Codec.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 13 dynamic
@@ -825,7 +879,9 @@ declare namespace a2dp {
   }
 
   /**
-   * Describes the codec channel mode.
+   * Enumerates the audio channel modes of Bluetooth media audio codec. A channel mode indicates the number of
+   * independent spatial signal paths during audio playback. It affects the stereo effect and spatial positioning of the
+   * audio.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -833,7 +889,7 @@ declare namespace a2dp {
    */
   enum CodecChannelMode {
     /**
-     * Codec channel mode none.
+     * Channel unknown.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -841,7 +897,7 @@ declare namespace a2dp {
      */
     CODEC_CHANNEL_MODE_NONE = 0,
     /**
-     * Codec channel mode MONO.
+     * Mono.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -849,7 +905,7 @@ declare namespace a2dp {
      */
     CODEC_CHANNEL_MODE_MONO = 1,
     /**
-     * Codec channel mode STEREO.
+     * Stereo.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -859,7 +915,9 @@ declare namespace a2dp {
   }
 
   /**
-   * Describes the codec bits per sample.
+   * Enumerates the bit depths of the Bluetooth media codec. A bit depth indicates the number of bits used by the
+   * Bluetooth audio signal in the digital representation, in units of bit. It determines the dynamic range and
+   * precision that can be represented by each sampling point.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -867,7 +925,7 @@ declare namespace a2dp {
    */
   enum CodecBitsPerSample {
     /**
-     * Codec bits per sample none.
+     * Bit depth unknown.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -875,7 +933,7 @@ declare namespace a2dp {
      */
     CODEC_BITS_PER_SAMPLE_NONE = 0,
     /**
-     * Codec 16 bits per sample.
+     * 16bit
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -883,7 +941,7 @@ declare namespace a2dp {
      */
     CODEC_BITS_PER_SAMPLE_16 = 1,
     /**
-     * Codec 24 bits per sample.
+     * 24bit
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -891,7 +949,7 @@ declare namespace a2dp {
      */
     CODEC_BITS_PER_SAMPLE_24 = 2,
     /**
-     * Codec 32 bits per sample.
+     * 32bit
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -901,7 +959,9 @@ declare namespace a2dp {
   }
 
   /**
-   * Describes the codec sample rate.
+   * Enumerates the sampling rates of the Bluetooth media audio codec. A sampling rate indicates the number of times
+   * that Bluetooth audio is sampled per second, in units of Hz. It affects the audio quality and transmission
+   * efficiency.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -909,7 +969,7 @@ declare namespace a2dp {
    */
   enum CodecSampleRate {
     /**
-     * Codec sample rate none.
+     * Sampling rate unknown.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -917,7 +977,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_NONE = 0,
     /**
-     * Codec sample rate 44.1k.
+     * 44.1kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -925,7 +985,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_44100 = 1,
     /**
-     * Codec sample rate 48k.
+     * 48kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -933,7 +993,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_48000 = 2,
     /**
-     * Codec sample rate 88.2k.
+     * 88.2kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -941,7 +1001,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_88200 = 3,
     /**
-     * Codec sample rate 96k.
+     * 96kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -949,7 +1009,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_96000 = 4,
     /**
-     * Codec sample rate 176.4k.
+     * 176.4kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -957,7 +1017,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_176400 = 5,
     /**
-     * Codec sample rate 192k.
+     * 192kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -967,7 +1027,8 @@ declare namespace a2dp {
   }
 
   /**
-   * Describes the codec bit rate.
+   * Enumerates the bit rates of the Bluetooth media audio codec. A bit rate indicates the amount of audio data
+   * transmitted per unit time, in units of kbit/s. The bit rate affects the audio quality and transmission bandwidth.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 19 dynamic
@@ -975,7 +1036,7 @@ declare namespace a2dp {
    */
   enum CodecBitRate {
     /**
-     * Codec bit rate 96k.
+     * 96kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -983,7 +1044,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_96000 = 0,
     /**
-     * Codec bit rate 128k.
+     * 128kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -991,7 +1052,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_128000 = 1,
     /**
-     * Codec bit rate 192k.
+     * 192kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -999,7 +1060,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_192000 = 2,
     /**
-     * Codec bit rate 256k.
+     * 256kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1007,7 +1068,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_256000 = 3,
     /**
-     * Codec bit rate 320k.
+     * 320kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1015,7 +1076,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_320000 = 4,
     /**
-     * Codec bit rate 480k.
+     * 480kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1023,7 +1084,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_480000 = 5,
     /**
-     * Codec bit rate 640k.
+     * 640kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1031,7 +1092,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_640000 = 6,
     /**
-     * Codec bit rate 960k.
+     * 960kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1039,7 +1100,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_960000 = 7,
     /**
-     * Codec bit rate adaptive bitrate streaming.
+     * Adaptive bit rate (automatically adjusted based on Bluetooth link quality).
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1047,7 +1108,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_ABR = 8,
     /**
-     * Codec bit rate 1.5M.
+     * 1500kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 21 dynamic
@@ -1055,7 +1116,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_1500000 = 9,
     /**
-     * Codec bit rate 2.3M.
+     * 2300kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 21 dynamic
@@ -1065,7 +1126,8 @@ declare namespace a2dp {
   }
 
   /**
-   * Describes the codec frame length.
+   * Enumerates frame lengths of the Bluetooth media audio codec. A frame length indicates the playback duration of an
+   * audio frame, in ms. The frame length affects the audio transmission delay and efficiency.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 19 dynamic
@@ -1073,7 +1135,7 @@ declare namespace a2dp {
    */
   enum CodecFrameLength {
     /**
-     * Codec frame length 5ms.
+     * 5 ms
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1081,7 +1143,7 @@ declare namespace a2dp {
      */
     CODEC_FRAME_LENGTH_5MS = 0,
     /**
-     * Codec frame length 10ms.
+     * 10 ms
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic

@@ -20,9 +20,7 @@
 
 import type { AsyncCallback, Callback } from './@ohos.base';
 import type constant from './@ohos.bluetooth.constant';
-/*** if arkts dynamic */
 import type common from './@ohos.bluetooth.common';
-/*** endif */
 
 /**
  * connection模块提供了蓝牙设备的配对、连接、状态查询、设备扫描发现、扫描模式设置、电量信息获取及事件订阅等能力，适用于需要在应用中实现蓝牙设备发现、配对、连接和信息查询的场景。
@@ -109,10 +107,10 @@ declare namespace connection {
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { ProfileId } [profileId] - 表示Profile协议的枚举值。如果携带ProfileId，则返回指定Profile协议的连接状态。如果未携带ProfileId，则检查所有支持的Profile
    *     连接状态，按如下优先级顺序检查并返回：
-   *     存在已连接的Profile协议，则返回[STATE_CONNECTED]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState}。
-   *     存在正在连接的Profile协议，则返回[STATE_CONNECTING]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState}。
-   *     存在正在断连的Profile协议，则返回[STATE_DISCONNECTING]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState}。
-   *     以上条件均不满足，则返回[STATE_DISCONNECTED]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState}。
+   *     <br>- 存在已连接的Profile协议，则返回[STATE_CONNECTED]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState}。
+   *     <br>- 存在正在连接的Profile协议，则返回[STATE_CONNECTING]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState}。
+   *     <br>- 存在正在断连的Profile协议，则返回[STATE_DISCONNECTING]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState}。
+   *     <br>- 以上条件均不满足，则返回[STATE_DISCONNECTED]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState}。
    * @returns { ProfileConnectionState } Profile协议的连接状态。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -133,14 +131,14 @@ declare namespace connection {
   function getProfileConnectionState(profileId?: ProfileId): ProfileConnectionState;
 
   /**
-   * 主动发起与对端蓝牙设备的配对流程。使用Callback异步回调。
+   * 主动发起与对端蓝牙设备的配对流程。使用callback异步回调。
    *
-   * 若开发者不知道目标设备的[地址类型]{@link @ohos.bluetooth.common:common.BluetoothAddressType}，建议调用此接口发起配对。
-   * 蓝牙配对状态通过[on('bondStateChange')]{@link connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
+   * <br>- 若开发者不知道目标设备的[地址类型]{@link @ohos.bluetooth.common:common.BluetoothAddressType}，建议调用此接口发起配对。
+   * <br>- 蓝牙配对状态通过[on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
    * 的回调结果获取。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 需要配对的对端蓝牙设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 需要配对的对端蓝牙设备地址，例如："11:22:33:44:55:66"。
    * @param { AsyncCallback<void> } callback - 回调函数。当配对成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -167,13 +165,13 @@ declare namespace connection {
   /**
    * 主动发起与对端蓝牙设备的配对流程。使用Promise异步回调。
    *
-   * 若开发者不知道目标设备的[地址类型]{@link @ohos.bluetooth.common:common.BluetoothAddressType}，建议调用此接口发起配对。
-   * 蓝牙配对状态通过[on('bondStateChange')]{@link connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
+   * <br>- 若开发者不知道目标设备的[地址类型]{@link @ohos.bluetooth.common:common.BluetoothAddressType}，建议调用此接口发起配对。
+   * <br>- 蓝牙配对状态通过[on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
    * 的回调结果获取。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 需要配对的对端蓝牙设备地址，例如："XX:XX:XX:XX:XX:XX"。
-   * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+   * @param { string } deviceId - 需要配对的对端蓝牙设备地址，例如："11:22:33:44:55:66"。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -199,8 +197,8 @@ declare namespace connection {
   /**
    * 主动发起与对端蓝牙设备的配对流程。使用Promise异步回调。
    *
-   * 若开发者已知目标设备的MAC地址及[地址类型]{@link @ohos.bluetooth.common:common.BluetoothAddressType}，建议调用此接口发起配对。
-   * 蓝牙配对状态通过[on('bondStateChange')]{@link connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
+   * <br>- 若开发者已知目标设备的MAC地址及[地址类型]{@link @ohos.bluetooth.common:common.BluetoothAddressType}，建议调用此接口发起配对。
+   * <br>- 蓝牙配对状态通过[on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
    * 的回调结果获取。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -224,13 +222,14 @@ declare namespace connection {
   function pairDevice(deviceId: BluetoothAddress): Promise<void>;
 
   /**
-   * 向可信的远端设备发起蓝牙配对。通过非蓝牙扫描的方式（例如NFC等）获取到外设的地址，可以通过该接口发起配对。使用Callback异步回调。蓝牙配对状态通过on('bondStateChange')的回调结果获取。
+   * 向可信的远端设备发起蓝牙配对。通过非蓝牙扫描的方式（例如NFC等）获取到外设的地址，可以通过该接口发起配对。使用callback异步回调。蓝牙配对状态通过
+   * [on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}的回调结果获取。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - 表示配对的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示配对的远端设备地址，例如："11:22:33:44:55:66"。
    * @param { BluetoothTransport } transport - 表示在配对远端设备时使用的传输方式。
-   *     若明确使用传统蓝牙（BR/EDR）或者低功耗蓝牙（BLE）方式，则传入TRANSPORT_BR_EDR或TRANSPORT_LE。
-   *     若不确定使用哪种传输方式，则传入TRANSPORT_DUAL<sup>20+</sup>或TRANSPORT_UNKNOWN<sup>20+</sup>，蓝牙子系统会决策传输方式。
+   *     <br>- 若明确使用传统蓝牙（BR/EDR）或者低功耗蓝牙（BLE）方式，则传入TRANSPORT_BR_EDR或TRANSPORT_LE。
+   *     <br>- 若不确定使用哪种传输方式，则传入TRANSPORT_DUAL<sup>20+</sup>或TRANSPORT_UNKNOWN<sup>20+</sup>，蓝牙子系统会决策传输方式。
    * @param { AsyncCallback<void> } callback - 回调函数。当发起配对成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -255,13 +254,14 @@ declare namespace connection {
   function pairCredibleDevice(deviceId: string, transport: BluetoothTransport, callback: AsyncCallback<void>): void;
 
   /**
-   * 向可信的远端设备发起蓝牙配对。通过非蓝牙扫描的方式（例如NFC等）获取到外设的地址，可以通过该接口发起配对。使用Promise异步回调。蓝牙配对状态通过on('bondStateChange')的回调结果获取。
+   * 向可信的远端设备发起蓝牙配对。通过非蓝牙扫描的方式（例如NFC等）获取到外设的地址，可以通过该接口发起配对。使用Promise异步回调。蓝牙配对状态通过
+   * [on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}的回调结果获取。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - 表示配对的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示配对的远端设备地址，例如："11:22:33:44:55:66"。
    * @param { BluetoothTransport } transport - 表示在配对远端设备时使用的传输方式。
-   *     若明确使用传统蓝牙（BR/EDR）或者低功耗蓝牙（BLE）方式，则传入TRANSPORT_BR_EDR或TRANSPORT_LE。
-   *     若不确定使用哪种传输方式，则传入TRANSPORT_DUAL<sup>20+</sup>或TRANSPORT_UNKNOWN<sup>20+</sup>，蓝牙子系统会决策传输方式。
+   *     <br>- 若明确使用传统蓝牙（BR/EDR）或者低功耗蓝牙（BLE）方式，则传入TRANSPORT_BR_EDR或TRANSPORT_LE。
+   *     <br>- 若不确定使用哪种传输方式，则传入TRANSPORT_DUAL<sup>20+</sup>或TRANSPORT_UNKNOWN<sup>20+</sup>，蓝牙子系统会决策传输方式。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -286,23 +286,23 @@ declare namespace connection {
   function pairCredibleDevice(deviceId: string, transport: BluetoothTransport): Promise<void>;
 
   /**
-   * 通过带外（Out of Band, OOB）通信机制发起与对端蓝牙设备的配对流程。本接口所需的OobData可通过
+   * 通过带外（Out of Band, [OOB](docroot://connectivity/bluetooth/terminology.md#oob)）通信机制发起与对端蓝牙设备的配对流程。本接口所需的OobData可通过
    * [generateLocalOobData]{@link connection.generateLocalOobData}生成本机OOB数据并经带外通道传输至本端后使用。使用Promise异步回调。
    *
-   * 蓝牙配对状态通过[on('bondStateChange')]{@link connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
+   * <br>- 蓝牙配对状态通过[on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
    * 的回调结果获取。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { BluetoothTransport } transport - 表示在配对对端设备时使用的传输方式。
-   *     若使用传统蓝牙（BR/EDR），则传入TRANSPORT_BR_EDR。若使用低功耗蓝牙（BLE），则传入TRANSPORT_LE。不支持其他
+   *     <br>- 若使用传统蓝牙（BR/EDR），则传入TRANSPORT_BR_EDR。若使用低功耗蓝牙（BLE），则传入TRANSPORT_LE。不支持其他
    *     [BluetoothTransport]{@link connection.BluetoothTransport}类型。
    * @param { OobData | null } p192Data - 配对过程中使用的OOB数据。P-192指一种椭圆曲线算法，其密钥长度为192位，在蓝牙4.1及以前的传统配对方案中广泛使用。
-   *     若不使用该值，需传入null。
-   *     p192Data与p256Data需至少传入一个有效值，若两者同时传入，则p256Data生效，p192Data不生效。
+   *     <br>- 若不使用该值，需传入null。
+   *     <br>- p192Data与p256Data需至少传入一个有效值，若两者同时传入，则p256Data生效，p192Data不生效。
    * @param { OobData | null } p256Data - 配对过程中使用的OOB数据。P-256指一种椭圆曲线算法，其密钥长度为256位，自蓝牙4.2开始成为安全连接的核心基础。基于P-256的OOB数据相比基于P
    *     -192的OOB数据具有更强的抗攻击能力与保密性。若非必须兼容蓝牙4.1或更早版本的旧设备，推荐使用p256Data。
-   *     若不使用该值，需传入null。
-   *     p192Data与p256Data需至少传入一个有效值，若两者同时传入，则p256Data生效，p192Data不生效。
+   *     <br>- 若不使用该值，需传入null。
+   *     <br>- p192Data与p256Data需至少传入一个有效值，若两者同时传入，则p256Data生效，p192Data不生效。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -326,14 +326,14 @@ declare namespace connection {
    * 使用带外机制开始与特定的远程蓝牙设备配对。
    * 该函数为异步函数，通过监听bondStateChange事件获取配对状态。
    * 如果没有使用p192Data和p256Data，函数调用将失败。
-   * 如果同时使用p192Data和p256Data，则以p256Data生效。
+   * 如果同时使用p192Data和p256Data，则以p256Data生效。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { string } deviceId - 设备ID。例如，“11:22:33:AA:BB:FF”。
    * @param { BluetoothTransport } transport - 指示远程蓝牙设备的传输。
    * @param { OobData } [p192Data] - 带外数据(P192)。
    * @param { OobData } [p256Data] - 带外数据(P256)。
-   * @returns { Promise<void> } 不会返回任何值的Promise。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -353,7 +353,7 @@ declare namespace connection {
     p256Data?: OobData): Promise<void>;
 
   /**
-   * 删除已配对的对端设备。使用Callback异步回调。
+   * 删除已配对的对端设备。使用callback异步回调。
    *
    * API版本26.1.0及以上，第三方应用调用本接口时，删除配对前会弹出系统确认对话框，只有在用户确认对话框后，
    * 配对才会被移除。
@@ -363,8 +363,7 @@ declare namespace connection {
    * @param { AsyncCallback<void> } callback - 回调函数。当删除已配对设备成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 202 - Permission verification failed.
-   *     A non-system application calls a system API. [since 10 - 26.0.1]
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 10 - 26.0.1]
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
@@ -425,12 +424,12 @@ declare namespace connection {
   function cancelPairedDevice(deviceId: string): Promise<void>;
 
   /**
-   * 取消当前应用发起的与对端设备的配对。使用Callback异步回调。
+   * 取消当前应用发起的与对端设备的配对。使用callback异步回调。
    *
    * 本接口用于取消正在进行的配对流程，对端设备未处于配对中时调用本接口会失败。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示要取消配对的对端设备MAC地址，由12个十六进制字符和5个冒号（:）组成，例如：“11:22:33:AA:BB:FF”。
+   * @param { string } deviceId - 表示要取消配对的对端设备MAC地址，由12个十六进制字符和5个冒号（:）组成，例如："11:22:33:AA:BB:FF"。
    * @param { AsyncCallback<void> } callback - 回调函数。当取消配对成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -465,7 +464,7 @@ declare namespace connection {
    * 本接口用于取消正在进行的配对流程，对端设备未处于配对中时调用本接口会失败。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示要取消配对的对端设备MAC地址，由12个十六进制字符和5个冒号（:）组成，例如：“11:22:33:AA:BB:FF”。
+   * @param { string } deviceId - 表示要取消配对的对端设备MAC地址，由12个十六进制字符和5个冒号（:）组成，例如："11:22:33:AA:BB:FF"。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -497,10 +496,10 @@ declare namespace connection {
   /**
    * 获取对端蓝牙设备的名称。
    *
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取设备名称。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取设备名称。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备的地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备的地址，例如："11:22:33:44:55:66"。
    * @returns { string } 以字符串格式返回设备名称。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -526,13 +525,13 @@ declare namespace connection {
   /**
    * 获取对端蓝牙设备的名称，其中alias为可选参数。
    *
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取设备名称。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取设备名称。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备的地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备的地址，例如："11:22:33:44:55:66"。
    * @param { boolean } [alias] - 表示是否获取对端蓝牙设备别名。
-   *     如果携带alias，则根据alias判断是否获取对端蓝牙设备别名：true表示获取对端蓝牙设备别名，false表示获取对端蓝牙设备原始名称。
-   *     如果未携带alias，则默认值为true，返回对端蓝牙设备别名。
+   *     <br>- 如果携带alias，则根据alias判断是否获取对端蓝牙设备别名：true表示获取对端蓝牙设备别名，false表示获取对端蓝牙设备原始名称。
+   *     <br>- 如果未携带alias，则默认值为true，返回对端蓝牙设备别名。
    * @returns { string } 以字符串格式返回设备名称。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -558,11 +557,10 @@ declare namespace connection {
   /**
    * 获取对端蓝牙设备的类别。
    *
-   * 从API version 18开始，此接口不再校验ohos.permission.ACCESS_BLUETOOTH权限。
    * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取设备类别信息。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 10 - 17]
-   * @param { string } deviceId - 表示对端设备的地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备的地址，例如："11:22:33:44:55:66"。
    * @returns { DeviceClass } 对端设备的类别。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 10 - 17]
@@ -588,9 +586,9 @@ declare namespace connection {
   /**
    * 获取对端蓝牙设备的传输类型。
    *
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取设备的传输类型。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取设备的传输类型。
    *
-   * @param { string } deviceId - 表示对端设备的地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备的地址，例如："11:22:33:44:55:66"。
    * @returns { BluetoothTransport } 对端设备的传输类型。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
@@ -632,11 +630,11 @@ declare namespace connection {
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @returns { Array<string> } 已配对蓝牙设备的地址集合。
-   *     基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
-   *     已配对的地址不会变更。
-   *     若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
-   *     若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
-   *     若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方
+   *     <br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
+   *     <br>- 已配对的地址不会变更。
+   *     <br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
+   *     <br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
+   *     <br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方
    *     法。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -659,10 +657,10 @@ declare namespace connection {
   /**
    * 获取对端蓝牙设备的配对状态信息。
    *
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取配对状态信息。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取配对状态信息。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备的地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备的地址，例如："11:22:33:44:55:66"。
    * @returns { BondState } 表示设备的蓝牙配对状态。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -685,11 +683,11 @@ declare namespace connection {
   /**
    * 收到对端蓝牙设备的配对请求事件后，确认请求结果。
    *
-   * 对端蓝牙的配对请求通过[on('pinRequired')]{@link connection.on(type: 'pinRequired', callback: Callback<PinRequiredParam>)}的回调
+   * <br>- 对端蓝牙的配对请求通过[on('pinRequired')]{@link connection.on(type: 'pinRequired', callback: Callback<PinRequiredParam>)}的回调
    * 结果获取。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备地址，例如："11:22:33:44:55:66"。
    * @param { boolean } accept - 是否接受对端设备的配对请求。true表示接受，false表示不接受。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -712,10 +710,10 @@ declare namespace connection {
   function setDevicePairingConfirmation(deviceId: string, accept: boolean): void;
 
   /**
-   * 蓝牙配对时，弹框提示用户输入个人身份识别码（Personal identification number，PIN），调用此接口设置PIN码，完成蓝牙配对。使用Callback异步回调。
+   * 蓝牙配对时，弹框提示用户输入个人身份识别码（Personal identification number，PIN），调用此接口设置PIN码，完成蓝牙配对。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备MAC地址，例如："11:22:33:44:55:66"。
    * @param { string } code - 用户输入的PIN码，该字符串的字符个数范围为(0, 16]，例如："12345"。
    * @param { AsyncCallback<void> } callback - 回调函数，当设置PinCode成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -742,9 +740,9 @@ declare namespace connection {
    * 蓝牙配对时，弹框提示用户输入PIN码，调用此接口设置PIN码，完成蓝牙配对。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备MAC地址，例如："11:22:33:44:55:66"。
    * @param { string } code - 用户输入的PIN码，该字符串的字符个数范围为(0, 16]，例如："12345"。
-   * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -768,7 +766,9 @@ declare namespace connection {
   /**
    * 设置本机蓝牙设备名称，不能设置为空字符串。如果设为空字符串会失败。
    *
-   * 从API version 10开始支持，从API version 12开始废弃，不再提供替代接口。
+   * > **说明：**
+   *
+   * > 从API version 10开始支持，但出于安全与敏感信息等考虑，此接口从API version 12开始废弃，不再提供替代接口。若需要修改本机蓝牙设备名称，可在系统设置中进行修改。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { string } name - 需要设置的蓝牙名称，名称长度范围：(0, 248]，单位：Byte。
@@ -794,7 +794,7 @@ declare namespace connection {
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { ScanMode } mode - 蓝牙扫描模式。当扫描模式为SCAN_MODE_GENERAL_DISCOVERABLE时，超出duration持续时间（不为0），扫描模式会重新设置为
    *     SCAN_MODE_CONNECTABLE。
-   * @param { int } duration - 设备可被发现的持续时间，取值范围：[0, +∞)，单位：ms。设置为0则表示持续可发现。
+   * @param { int } duration - 设备可被发现的持续时间，单位：ms。设置为0则表示持续可发现。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -836,17 +836,17 @@ declare namespace connection {
   /**
    * 开启蓝牙扫描，发现对端蓝牙设备。
    *
-   * 该接口支持发现传统蓝牙设备和低功耗蓝牙设备，整个蓝牙扫描过程大约持续12s。
-   * 扫描结果可通过API version 10开始支持的
+   * <br>- 该接口支持发现传统蓝牙设备和低功耗蓝牙设备，整个蓝牙扫描过程大约持续12s。
+   * <br>- 扫描结果可通过API version 10开始支持的
    * [connection.on('bluetoothDeviceFind')]{@link connection.on(type: 'bluetoothDeviceFind', callback: Callback<Array<string>>)}
    * 或者API version 18开始支持的
    * [connection.on('discoveryResult')]{@link connection.on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>)}
    * 的回调函数获取到。推荐使用
    * [connection.on('discoveryResult')]{@link connection.on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>)}
    * ，该方式可以获取到更多设备信息。
-   * 若在扫描过程中，请勿重复调用该方法（可使用[connection.isBluetoothDiscovering]{@link connection.isBluetoothDiscovering}判断蓝牙当前是否处于扫描过程中）
+   * <br>- 若在扫描过程中，请勿重复调用该方法（可使用[connection.isBluetoothDiscovering]{@link connection.isBluetoothDiscovering}判断蓝牙当前是否处于扫描过程中）
    * 。
-   * 调用[connection.stopBluetoothDiscovery]{@link connection.stopBluetoothDiscovery}可以停止该方法开启的扫描流程，扫描停止后，才能开启下一次蓝牙扫描。
+   * <br>- 调用[connection.stopBluetoothDiscovery]{@link connection.stopBluetoothDiscovery}可以停止该方法开启的扫描流程，扫描停止后，才能开启下一次蓝牙扫描。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -870,9 +870,9 @@ declare namespace connection {
   /**
    * 关闭蓝牙扫描。
    *
-   * 关闭的扫描是由[connection.startBluetoothDiscovery]{@link connection.startBluetoothDiscovery}触发的。
-   * 当应用不再需要扫描设备时，需主动调用该方法关闭扫描。
-   * 若不在扫描过程中，请勿重复调用该方法（可使用[connection.isBluetoothDiscovering]{@link connection.isBluetoothDiscovering}判断蓝牙当前是否处于扫描过程中
+   * <br>- 关闭的扫描是由[connection.startBluetoothDiscovery]{@link connection.startBluetoothDiscovery}触发的。
+   * <br>- 当应用不再需要扫描设备时，需主动调用该方法关闭扫描。
+   * <br>- 若不在扫描过程中，请勿重复调用该方法（可使用[connection.isBluetoothDiscovering]{@link connection.isBluetoothDiscovering}判断蓝牙当前是否处于扫描过程中
    * ）。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -917,7 +917,7 @@ declare namespace connection {
   function isBluetoothDiscovering(): boolean;
 
   /**
-   * 获取本地设备的profile UUID。使用Callback异步回调。
+   * 获取本地设备的profile UUID。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { AsyncCallback<Array<ProfileUuids>> } callback - 回调函数。当获取UUID成功，err为undefined，否则为错误对象。
@@ -943,7 +943,7 @@ declare namespace connection {
    * 获取本地设备的profile UUID。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @returns { Promise<Array<ProfileUuids>> } Promise对象，返回本地设备的ProfileUuids数组。
+   * @returns { Promise<Array<ProfileUuids>> } Promise对象，返回本端设备的ProfileUuids数组。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -963,14 +963,14 @@ declare namespace connection {
   function getLocalProfileUuids(): Promise<Array<ProfileUuids>>;
 
   /**
-   * 获取对端蓝牙设备的Profile协议能力，通过UUID区分。使用Callback异步回调。
+   * 获取对端蓝牙设备的Profile协议能力，通过UUID区分。使用callback异步回调。
    *
-   * 建议仅对已配对的设备调用该方法。
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取Profile协议能力。
+   * <br>- 建议仅对已配对的设备调用该方法。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取Profile协议能力。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-   * @param { AsyncCallback<Array<ProfileUuids>> } callback - 回调函数。当获取UUID成功，err为undefined，获取到的是Profile协议能力集合；否则为错误对象。
+   * @param { string } deviceId - 表示对端设备地址，例如："11:22:33:44:55:66"。
+   * @param { AsyncCallback<Array<ProfileUuids>> } callback - 回调函数。当获取UUID成功，err为undefined，data为获取到的Profile协议能力集合；否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -999,11 +999,11 @@ declare namespace connection {
   /**
    * 获取对端蓝牙设备的Profile协议能力，通过UUID区分。使用Promise异步回调。
    *
-   * 建议仅对已配对的设备调用该方法。
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取Profile协议能力。
+   * <br>- 建议仅对已配对的设备调用该方法。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取Profile协议能力。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备地址，例如："11:22:33:44:55:66"。
    * @returns { Promise<Array<ProfileUuids>> } Promise对象，返回支持的Profile协议能力集合。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1031,19 +1031,19 @@ declare namespace connection {
   function getRemoteProfileUuids(deviceId: string): Promise<Array<ProfileUuids>>;
 
   /**
-   * 连接对端设备支持的Profile（只包括A2DP、HFP和HID）。使用Callback异步回调。
+   * 连接对端设备所支持的Profile（包括A2DP、HFP、HID和PAN），蓝牙子系统会识别对端设备支持的Profile类型。使用callback异步回调。
    *
-   * API版本26.0.0之前，需先调用[connection.pairDevice]{@link connection.pairDevice}发起配对，且仅允许在每次发起配对后30秒内调用此接口一次。
-   * 从API版本26.0.0开始，针对A2DP和HFP，调用接口无时间限制，可以在调用[connection.pairDevice]{@link connection.pairDevice}发起配对后任意时间内进行调用。针对
+   * <br>- API版本26.0.0之前，需先调用[connection.pairDevice]{@link connection.pairDevice}发起配对，且仅允许在每次发起配对后30秒内调用此接口一次。
+   * <br>- 从API版本26.0.0开始，针对A2DP和HFP，调用接口无时间限制，可以在调用[connection.pairDevice]{@link connection.pairDevice}发起配对后任意时间内进行调用。针对
    * HID，仍需在每次发起配对后30秒内调用此接口。
-   * 当配对成功后，建议先调用[getRemoteProfileUuids]{@link connection.getRemoteProfileUuids}主动查询目标设备支持的Profile能力。若存在应用需要的能力，才调用此接
+   * <br>- 当配对成功后，建议先调用[getRemoteProfileUuids]{@link connection.getRemoteProfileUuids}主动查询目标设备支持的Profile能力。若存在应用需要的能力，才调用此接
    * 口。
-   * 需要与接口[connection.disconnectAllowedProfiles]{@link connection.disconnectAllowedProfiles}配合使用。
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址进行Profile连接。
+   * <br>- 需要与接口[connection.disconnectAllowedProfiles]{@link connection.disconnectAllowedProfiles}配合使用。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址进行Profile连接。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH [since 11 - 15]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 16]
-   * @param { string } deviceId - 表示需要连接的对端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示需要连接的对端设备MAC地址，例如："11:22:33:44:55:66"。
    * @param { AsyncCallback<void> } callback - 回调函数。当发起连接成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1070,20 +1070,20 @@ declare namespace connection {
   function connectAllowedProfiles(deviceId: string, callback: AsyncCallback<void>): void;
 
   /**
-   * 连接对端设备支持的Profile（只包括A2DP、HFP和HID）。使用Promise异步回调。
+   * 连接对端设备所支持的Profile（包括A2DP、HFP、HID和PAN），蓝牙子系统会识别对端设备支持的Profile类型。使用Promise异步回调。
    *
-   * API版本26.0.0之前，需先调用[connection.pairDevice]{@link connection.pairDevice}发起配对，且仅允许在每次发起配对后30秒内调用此接口一次。
-   * 从API版本26.0.0开始，针对A2DP和HFP，调用接口无时间限制，可以在调用[connection.pairDevice]{@link connection.pairDevice}发起配对后任意时间内进行调用。针对
+   * <br>- API版本26.0.0之前，需先调用[connection.pairDevice]{@link connection.pairDevice}发起配对，且仅允许在每次发起配对后30秒内调用此接口一次。
+   * <br>- 从API版本26.0.0开始，针对A2DP和HFP，调用接口无时间限制，可以在调用[connection.pairDevice]{@link connection.pairDevice}发起配对后任意时间内进行调用。针对
    * HID，仍需在每次发起配对后30秒内调用此接口。
-   * 当配对成功后，建议先调用[getRemoteProfileUuids]{@link connection.getRemoteProfileUuids}主动查询目标设备支持的Profile能力。若存在应用需要的能力，才调用此接
+   * <br>- 当配对成功后，建议先调用[getRemoteProfileUuids]{@link connection.getRemoteProfileUuids}主动查询目标设备支持的Profile能力。若存在应用需要的能力，才调用此接
    * 口。
-   * 需要与接口[connection.disconnectAllowedProfiles]{@link connection.disconnectAllowedProfiles}配合使用。
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址进行Profile连接。
+   * <br>- 需要与接口[connection.disconnectAllowedProfiles]{@link connection.disconnectAllowedProfiles}配合使用。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址进行Profile连接。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH [since 11 - 15]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 16]
-   * @param { string } deviceId - 表示需要连接的对端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
-   * @returns { Promise<void> } Promise对象。无返回结果。
+   * @param { string } deviceId - 表示需要连接的对端设备MAC地址，例如："11:22:33:44:55:66"。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -1109,10 +1109,10 @@ declare namespace connection {
   function connectAllowedProfiles(deviceId: string): Promise<void>;
 
   /**
-   * 断开远端设备所有连接的profiles。使用Callback异步回调。
+   * 断开远端设备所有连接的profiles。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - 表示断开的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示断开的远端设备地址，例如："11:22:33:44:55:66"。
    * @param { AsyncCallback<void> } callback - 回调函数。当发起断开成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1139,12 +1139,12 @@ declare namespace connection {
   /**
    * 获取对端蓝牙设备的电量信息。使用Promise异步回调。
    *
-   * 对端蓝牙设备的电量信息变更通过[on('batteryChange')]{@link connection.on(type: 'batteryChange', callback: Callback<BatteryInfo>)}
+   * <br>- 对端蓝牙设备的电量信息变更通过[on('batteryChange')]{@link connection.on(type: 'batteryChange', callback: Callback<BatteryInfo>)}
    * 的回调结果获取。
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取电量信息。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取电量信息。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端蓝牙设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端蓝牙设备的MAC地址，例如："11:22:33:44:55:66"。
    * @returns { Promise<BatteryInfo> } Promise对象，返回电量信息对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1162,10 +1162,10 @@ declare namespace connection {
   function getRemoteDeviceBatteryInfo(deviceId: string): Promise<BatteryInfo>;
 
   /**
-   * 获取对端蓝牙设备的Product ID。从API version 16开始不再校验ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH权限。
+   * 获取对端蓝牙设备的Product ID。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH [since 11 - 15]
-   * @param { string } deviceId - 表示远程设备的地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示远程设备的地址，例如："11:22:33:44:55:66"。
    * @returns { string } 以字符串格式返回设备Product ID。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 11 - 15]
@@ -1190,14 +1190,16 @@ declare namespace connection {
   function getRemoteProductId(deviceId: string): string;
 
   /**
-   * 断开对端设备支持的Profile（只包括A2DP和HFP）。
+   * 断开对端设备支持的Profile。使用Promise异步回调。
    *
-   * 需要与接口[connection.connectAllowedProfiles]{@link connection.connectAllowedProfiles}配合使用。
+   * <br>- 非系统应用调用该接口需要与接口[connection.connectAllowedProfiles]{@link connection.connectAllowedProfiles}配合使用，直接调用该接口会抛出错误码2900099。
+   * 非系统应用调用该接口仅允许断开A2DP和HFP两类Profile，其他Profile涉及系统应用功能，仅限系统应用操作。
+   * <br>- 系统应用可直接调用该接口，断开当前连接的全部Profile，包括A2DP，HFP，HID，PAN等。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH [since 11 - 24]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 26.0.0]
-   * @param { string } deviceId - 表示需要断开连接的对端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
-   * @returns { Promise<void> } Promise对象。无返回结果。
+   * @param { string } deviceId - 表示需要断开连接的对端设备MAC地址，例如："11:22:33:44:55:66"。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -1225,13 +1227,13 @@ declare namespace connection {
   /**
    * 设置对端蓝牙设备的名称，不能设置为空字符串。如果设为空字符串会失败。使用Promise异步回调。
    *
-   * 建议仅对已配对的设备调用该方法。
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址进行名称设置。
+   * <br>- 建议仅对已配对的设备调用该方法。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址进行名称设置。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示对端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备MAC地址，例如："11:22:33:44:55:66"。
    * @param { string } name - 修改对端设备名称，名称长度范围：(0, 64]，单位：Byte。
-   * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -1252,9 +1254,9 @@ declare namespace connection {
    * 设置蓝牙远端设备自定义类型，适用于蓝牙设置或设备管理应用中按设备类型（如汽车、耳机、助听器等）进行分类展示或差异化处理的场景。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 表示远端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示远端设备MAC地址，例如："11:22:33:44:55:66"。
    * @param { DeviceType } type - 表示设备类型。
-   * @returns { Promise<void> } 以Promise形式返回设置蓝牙远端设备类型的结果，设置失败时返回错误码信息。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -1275,8 +1277,8 @@ declare namespace connection {
    * 获取通过setRemoteDeviceType设置的蓝牙远端设备自定义类型。使用Promise异步回调。从API version 18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 12 - 17]
-   * @param { string } deviceId - 表示远端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
-   * @returns { Promise<DeviceType> } 以Promise形式返回获取蓝牙远端设备类型的结果，返回值为设备类型。
+   * @param { string } deviceId - 表示远端设备MAC地址，例如："11:22:33:44:55:66"。
+   * @returns { Promise<DeviceType> } Promise对象，返回设备类型。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 12 - 17]
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -1326,9 +1328,9 @@ declare namespace connection {
   /**
    * 获取对端蓝牙设备最近一次连接的时间点。使用Promise异步回调。
    *
-   * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取最近一次连接时间。
+   * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取最近一次连接时间。
    *
-   * @param { string } deviceId - 表示对端设备MAC地址。例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示对端设备MAC地址。例如："11:22:33:44:55:66"。
    * @returns { Promise<long> } Promise对象，返回对端蓝牙设备最近一次连接的时间点，格式为秒级的UNIX时间戳。
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
@@ -1353,7 +1355,7 @@ declare namespace connection {
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
    * @param { TrustedPairedDevices } trustedPairedDevices - 表示云设备列表。
-   * @returns { Promise<void> } 以Promise形式返回设置云设备的结果。设置失败时返回错误码信息。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1377,12 +1379,12 @@ declare namespace connection {
   function updateCloudBluetoothDevice(trustedPairedDevices: TrustedPairedDevices): Promise<void>;
 
   /**
-   * 获取本机的带外（Out of Band, OOB）通信数据。生成的OOB数据经带外通道传输至对端设备后，对端设备可通过
+   * 获取本机的带外（Out of Band, [OOB](docroot://connectivity/bluetooth/terminology.md#oob)）通信数据。生成的OOB数据经带外通道传输至对端设备后，对端设备可通过
    * [pairDeviceOutOfBand]{@link connection.pairDeviceOutOfBand}使用该数据发起配对流程。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { BluetoothTransport } transport - 表示在配对对端设备时使用的传输方式。
-   *     若使用传统蓝牙（BR/EDR），则传入TRANSPORT_BR_EDR。若使用低功耗蓝牙（BLE），则传入TRANSPORT_LE。不支持其他
+   *     <br>- 若使用传统蓝牙（BR/EDR），则传入TRANSPORT_BR_EDR。若使用低功耗蓝牙（BLE），则传入TRANSPORT_LE。不支持其他
    *     [BluetoothTransport]{@link connection.BluetoothTransport}类型。
    * @returns { Promise<OobData> } Promise对象，返回本机的OOB数据。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -1403,7 +1405,8 @@ declare namespace connection {
   function generateLocalOobData(transport: BluetoothTransport): Promise<OobData>;
 
   /**
-   * 根据已配对设备实际MAC地址的哈希值获取对应的虚拟MAC地址。
+   * 根据已配对设备[实际MAC地址](docroot://connectivity/bluetooth/bluetooth-overview.md#蓝牙设备地址类型)的哈希值获取对应的
+   * [虚拟MAC地址](docroot://connectivity/bluetooth/bluetooth-overview.md#蓝牙设备地址类型)。
    *
    * 当[HashAlgorithmType]{@link connection.HashAlgorithmType}为HASH_ALGORITHM_SHA256时，应使用大写实际MAC地址通过SHA256算法生成对应的哈希值（十六进制
    * 64位），取后32位作为输入，哈希值字母不区分大小写。
@@ -1411,7 +1414,7 @@ declare namespace connection {
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { HashAlgorithmType } algorithmType - 哈希算法类型。
    * @param { string } hashValue - 哈希值，例如："c10b57deb2e1aafd255596e0d4fd6789"。
-   * @returns { string } 返回与哈希值相对应的设备虚拟MAC地址，例如："XX:XX:XX:XX:XX:XX"，返回地址为大写。
+   * @returns { string } 返回与哈希值相对应的设备虚拟MAC地址，例如："11:22:33:44:55:66"，返回地址为大写。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1433,7 +1436,7 @@ declare namespace connection {
   /**
    * 把车钥匙执行开卡、删卡操作的事件通知蓝牙，以便蓝牙模块记录相应的维测（DFX）数据用于后续问题定位。
    *
-   * @param { string } deviceId - 表示远端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 表示远端设备MAC地址，例如："11:22:33:44:55:66"。
    * @param { CarKeyActionType } action - 表示车钥匙执行的操作，例如开卡、删卡。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1470,16 +1473,13 @@ declare namespace connection {
   function getCarKeyDfxData(): string;
 
   /**
-   * 根据配对远端设备的真实BR地址，获取配对远端设备的真实BLE地址。
+   * 根据已配对的对端设备的实际BR地址，获取该设备的实际BLE地址。
    *
-   * 该接口用于识别配对中同一双模设备的BR表项和BLE表项。
-   * 设备列表。输入brMac是配对的远程设备的真实BR地址，返回值是
-   * 同一远端设备的真实BLE地址。
+   * 当双模设备的BR地址与BLE地址不同时，该设备会在已配对列表中呈现为BR和BLE两个条目，本接口用于识别这两个条目是否属于同一设备。参数brMac是某个已配对远程设备的实际BR地址，返回值则是同一远程设备的实际BLE地址。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } brMac - 配对的远端设备的真实BR地址。例如：
-   *     “11:22:33:AA:BB:FF”。
-   * @returns { string } 返回远端设备的真实BLE地址。例如，“11:22:33:AA:BB:FF”。
+   * @param { string } brMac - 表示已配对的对端设备的实际BR地址，例如"11:22:33:44:55:66"。
+   * @returns { string } 表示对端设备的实际BLE地址，例如"11:22:33:44:55:66"。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1500,11 +1500,11 @@ declare namespace connection {
   function getBleMacByBrMac(brMac: string): string;
 
   /**
-   * 订阅蓝牙设备扫描结果上报事件。使用Callback异步回调。
+   * 订阅蓝牙设备扫描结果上报事件。使用callback异步回调。
    *
-   * 可扫描到的设备类型包括传统蓝牙设备和低功耗蓝牙设备。
-   * 该上报方式只支持获取设备地址信息。
-   * 推荐使用API version 18开始支持的
+   * <br>- 可扫描到的设备类型包括传统蓝牙设备和低功耗蓝牙设备。
+   * <br>- 该上报方式只支持获取设备地址信息。
+   * <br>- 推荐使用API version 18开始支持的
    * [connection.on('discoveryResult')]{@link connection.on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>)}
    * 扫描上报方式，可获取到更多设备信息，包括设备地址、设备信号强度、设备名称和设备类型。
    *
@@ -1512,11 +1512,11 @@ declare namespace connection {
    * @param { 'bluetoothDeviceFind' } type - 事件回调类型，支持的事件为'bluetoothDeviceFind'，表示蓝牙设备扫描结果上报事件。当调用
    *     [connection.startBluetoothDiscovery]{@link connection.startBluetoothDiscovery}后，开始设备扫描，若扫描到设备，触发该事件。
    * @param { Callback<Array<string>> } callback - 指定订阅的回调函数，会携带扫描到的设备地址集合。
-   *     基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
-   *     已配对的地址不会变更。
-   *     若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
-   *     若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
-   *     若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方
+   *     <br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
+   *     <br>- 已配对的地址不会变更。
+   *     <br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
+   *     <br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
+   *     <br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方
    *     法。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1534,7 +1534,7 @@ declare namespace connection {
   function on(type: 'bluetoothDeviceFind', callback: Callback<Array<string>>): void;
 
   /**
-   * 订阅发现远程蓝牙设备时上报的事件。
+   * 订阅发现远程蓝牙设备时上报的事件。使用callback异步回调。
    * 如果应用有ohos.permission.GET_BLUETOOTH_PEERS_MAC，则对端设备地址类型为真实地址。
    * 否则，对端设备地址类型为virtual。
    *
@@ -1553,14 +1553,13 @@ declare namespace connection {
    * @since 23 static
    */
   function onBluetoothDeviceFind(callback: Callback<Array<string>>): void;
-
   /**
    * 取消订阅蓝牙设备扫描结果上报事件。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'bluetoothDeviceFind' } type - 事件回调类型，支持的事件为'bluetoothDeviceFind'，表示蓝牙设备扫描结果上报事件。
    * @param { Callback<Array<string>> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与
+   *     <br>若传参，则需与
    *     [connection.on('bluetoothDeviceFind')]{@link connection.on(type: 'bluetoothDeviceFind', callback: Callback<Array<string>>)}
    *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -1579,10 +1578,10 @@ declare namespace connection {
   function off(type: 'bluetoothDeviceFind', callback?: Callback<Array<string>>): void;
 
   /**
-   * Unsubscribe the event reported when a remote Bluetooth device is discovered.
+   * 取消订阅蓝牙设备扫描结果上报事件。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<Array<string>> } [callback] - Callback used to listen for the discovering event.
+   * @param { Callback<Array<string>> } [callback] - 指定取消订阅的回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1597,10 +1596,10 @@ declare namespace connection {
   function offBluetoothDeviceFind(callback?: Callback<Array<string>>): void;
 
   /**
-   * 订阅蓝牙设备扫描结果上报事件。使用Callback异步回调。
+   * 订阅蓝牙设备扫描结果上报事件。使用callback异步回调。
    *
-   * 可扫描到的设备类型包括传统蓝牙设备和低功耗蓝牙设备。
-   * 该上报方式支持获取设备地址、设备信号强度、设备名称和设备类型。
+   * <br>- 可扫描到的设备类型包括传统蓝牙设备和低功耗蓝牙设备。
+   * <br>- 该上报方式支持获取设备地址、设备信号强度、设备名称和设备类型。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC [since 12 - 17]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 18]
@@ -1623,10 +1622,10 @@ declare namespace connection {
   function on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>): void;
 
   /**
-   * Subscribe the event reported when a remote Bluetooth device is discovered.
+   * 订阅发现远程蓝牙设备时上报的事件。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<Array<DiscoveryResult>> } callback - Callback used to listen for the discovering event.
+   * @param { Callback<Array<DiscoveryResult>> } callback - 指定订阅的回调函数，会携带扫描结果的集合。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1639,7 +1638,6 @@ declare namespace connection {
    * @since 23 static
    */
   function onDiscoveryResult(callback: Callback<Array<DiscoveryResult>>): void;
-
   /**
    * 取消订阅蓝牙设备扫描结果上报事件。
    *
@@ -1647,7 +1645,7 @@ declare namespace connection {
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 18]
    * @param { 'discoveryResult' } type - 事件回调类型，支持的事件为'discoveryResult'，表示蓝牙设备扫描结果上报事件。
    * @param { Callback<Array<DiscoveryResult>> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与
+   *     <br>若传参，则需与
    *     [connection.on('discoveryResult')]{@link connection.on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>)}
    *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -1666,10 +1664,10 @@ declare namespace connection {
   function off(type: 'discoveryResult', callback?: Callback<Array<DiscoveryResult>>): void;
 
   /**
-   * Unsubscribe the event reported when a remote Bluetooth device is discovered.
+   * 取消订阅发现远程蓝牙设备时上报的事件。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<Array<DiscoveryResult>> } [callback] - Callback used to listen for the discovering event.
+   * @param { Callback<Array<DiscoveryResult>> } [callback] - 指定取消订阅的回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1684,11 +1682,11 @@ declare namespace connection {
   function offDiscoveryResult(callback?: Callback<Array<DiscoveryResult>>): void;
 
   /**
-   * 订阅蓝牙配对状态变化事件。使用Callback异步回调。
+   * 订阅蓝牙配对状态变化事件。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'bondStateChange' } type - 事件回调类型，支持的事件为'bondStateChange'，表示蓝牙配对状态变化事件。
-   *     当调用[connection.pairDevice]{@link connection.pairDevice}发起主动配对，或者本机设备收到其他设备的配对请求时，触发该事件。
+   *     <br>当调用[connection.pairDevice]{@link connection.pairDevice}发起主动配对，或者本机设备收到其他设备的配对请求时，触发该事件。
    * @param { Callback<BondStateParam> } callback - 指定订阅的回调函数，会携带配对状态结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1705,7 +1703,7 @@ declare namespace connection {
   function on(type: 'bondStateChange', callback: Callback<BondStateParam>): void;
 
   /**
-   * 订阅绑定远端蓝牙设备上报的事件。
+   * 订阅绑定远端蓝牙设备上报的事件。使用callback异步回调。
    * 如果应用有ohos.permission.GET_BLUETOOTH_PEERS_MAC，则对端设备地址类型为真实地址。
    * 否则，对端设备地址类型为virtual。
    *
@@ -1724,15 +1722,14 @@ declare namespace connection {
    * @since 23 static
    */
   function onBondStateChange(callback: Callback<BondStateParam>): void;
-
   /**
    * 取消订阅蓝牙配对状态变化事件。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'bondStateChange' } type - 事件回调类型，支持的事件为'bondStateChange'，表示蓝牙配对状态变化事件。
    * @param { Callback<BondStateParam> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与
-   *     [connection.on('bondStateChange')]{@link connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
+   *     <br>若传参，则需与
+   *     [connection.on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}
    *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1749,10 +1746,10 @@ declare namespace connection {
   function off(type: 'bondStateChange', callback?: Callback<BondStateParam>): void;
 
   /**
-   * Unsubscribe the event reported when a remote Bluetooth device is bonded.
+   * 取消订阅蓝牙配对状态变化事件。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<BondStateParam> } [callback] - Callback used to listen for the bond state event.
+   * @param { Callback<BondStateParam> } [callback] - 指定取消订阅的回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1768,7 +1765,7 @@ declare namespace connection {
   function offBondStateChange(callback?: Callback<BondStateParam>): void;
 
   /**
-   * 订阅配对请求事件。使用Callback异步回调。
+   * 订阅配对请求事件。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'pinRequired' } type - 事件回调类型，支持的事件为'pinRequired'，表示配对请求事件。当调用
@@ -1789,10 +1786,10 @@ declare namespace connection {
   function on(type: 'pinRequired', callback: Callback<PinRequiredParam>): void;
 
   /**
-   * Subscribe the event of a pairing request from a remote Bluetooth device.
+   * 订阅配对请求事件。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<PinRequiredParam> } callback - Callback used to listen for the pairing request event.
+   * @param { Callback<PinRequiredParam> } callback - 指定订阅的回调函数，会携带配对请求。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1805,14 +1802,13 @@ declare namespace connection {
    * @since 23 static
    */
   function onPinRequired(callback: Callback<PinRequiredParam>): void;
-
   /**
    * 取消订阅配对请求事件。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'pinRequired' } type - 事件回调类型，支持的事件为'pinRequired'，表示配对请求事件。
    * @param { Callback<PinRequiredParam> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与
+   *     <br>若传参，则需与
    *     [connection.on('pinRequired')]{@link connection.on(type: 'pinRequired', callback: Callback<PinRequiredParam>)}中
    *     的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -1829,10 +1825,10 @@ declare namespace connection {
   function off(type: 'pinRequired', callback?: Callback<PinRequiredParam>): void;
 
   /**
-   * Unsubscribe the event of a pairing request from a remote Bluetooth device.
+   * 取消订阅配对请求事件。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<PinRequiredParam> } [callback] - Callback used to listen for the pairing request event.
+   * @param { Callback<PinRequiredParam> } [callback] - 指定取消订阅的回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1847,7 +1843,7 @@ declare namespace connection {
   function offPinRequired(callback?: Callback<PinRequiredParam>): void;
 
   /**
-   * 订阅对端设备的电量信息变化事件。使用Callback异步回调。
+   * 订阅对端设备的电量信息变化事件。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'batteryChange' } type - 事件回调类型，支持的事件为'batteryChange'，表示对端设备的电量信息变化事件。当该设备通知电量变化时，会触发该事件。
@@ -1862,10 +1858,10 @@ declare namespace connection {
   function on(type: 'batteryChange', callback: Callback<BatteryInfo>): void;
 
   /**
-   * Subscribe the event of battery state changed from a remote device.
+   * 订阅对端设备的电量信息变化事件。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<BatteryInfo> } callback - Callback used to listen.
+   * @param { Callback<BatteryInfo> } callback - 指定订阅的回调函数，返回电量信息。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 2900099 - Operation failed.
@@ -1881,7 +1877,7 @@ declare namespace connection {
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'batteryChange' } type - 事件回调类型，支持的事件为'batteryChange'，表示对端设备的电量信息变化事件。
    * @param { Callback<BatteryInfo> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与
+   *     <br>若传参，则需与
    *     [connection.on('batteryChange')]{@link connection.on(type: 'batteryChange', callback: Callback<BatteryInfo>)}中的
    *     回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -1894,10 +1890,10 @@ declare namespace connection {
   function off(type: 'batteryChange', callback?: Callback<BatteryInfo>): void;
 
   /**
-   * Unsubscribe the event of battery state changed from a remote device.
+   * 取消订阅对端设备的电量信息变化事件。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<BatteryInfo> } [callback] - Callback used to listen.
+   * @param { Callback<BatteryInfo> } [callback] - 指定取消订阅的回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 2900099 - Operation failed.
@@ -1908,7 +1904,7 @@ declare namespace connection {
   function offBatteryChange(callback?: Callback<BatteryInfo>): void;
 
   /**
-   * 订阅蓝牙扫描模式变更事件。使用Callback异步回调。当调用[setBluetoothScanMode]{@link connection.setBluetoothScanMode}更改当前蓝牙扫描模式后，如订阅此事件，则会收到
+   * 订阅蓝牙扫描模式变更事件。使用callback异步回调。当调用[setBluetoothScanMode]{@link connection.setBluetoothScanMode}更改当前蓝牙扫描模式后，如订阅此事件，则会收到
    * 携带最新扫描模式的回调函数。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -1932,7 +1928,7 @@ declare namespace connection {
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<ScanMode> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与[connection.onScanModeChange]{@link connection.onScanModeChange(callback: Callback<ScanMode>)}中的回调函数
+   *     <br>若传参，则需与[connection.onScanModeChange]{@link connection.onScanModeChange(callback: Callback<ScanMode>)}中的回调函数
    *     一致；若无传参，则取消订阅所有蓝牙扫描模式变更的回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1949,7 +1945,7 @@ declare namespace connection {
   function offScanModeChange(callback?: Callback<ScanMode>): void;
 
   /**
-   * 订阅蓝牙ACL链路连接状态变化事件。当触发蓝牙ACL链路连接或断开时，如订阅此事件，则会收到携带对应设备的地址与连接状态的回调函数。
+   * 订阅蓝牙ACL链路连接状态变化事件。使用callback异步回调。当触发蓝牙ACL链路连接或断开时，如订阅此事件，则会收到携带对应设备的地址与连接状态的回调函数。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<AclStateResult> } callback - 回调函数，返回蓝牙ACL链路连接状态
@@ -1973,7 +1969,7 @@ declare namespace connection {
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<AclStateResult> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与[connection.onAclStateChange]{@link connection.onAclStateChange(callback: Callback<AclStateResult>)}
+   *     <br>若传参，则需与[connection.onAclStateChange]{@link connection.onAclStateChange(callback: Callback<AclStateResult>)}
    *     中的回调函数一致；若无传参，则取消订阅所有蓝牙ACL连接状态变更的回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -2071,7 +2067,7 @@ declare namespace connection {
      */
     pinCode: string;
     /**
-     * 表示要配对的设备类型。<br/
+     * 表示要配对的设备类型。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2298,7 +2294,7 @@ declare namespace connection {
    */
   enum PinType {
     /**
-     * 用户需要输入对端设备上显示的PIN码。<br/
+     * 用户需要输入对端设备上显示的PIN码。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2308,7 +2304,7 @@ declare namespace connection {
      */
     PIN_TYPE_ENTER_PIN_CODE = 0,
     /**
-     * 用户需要输入对端设备上显示的PASSKEY。<br/
+     * 用户需要输入对端设备上显示的PASSKEY。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2318,7 +2314,7 @@ declare namespace connection {
      */
     PIN_TYPE_ENTER_PASSKEY = 1,
     /**
-     * 用户需要确认本地设备上显示的PASSKEY。<br/
+     * 用户需要确认本地设备上显示的PASSKEY。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2328,7 +2324,7 @@ declare namespace connection {
      */
     PIN_TYPE_CONFIRM_PASSKEY = 2,
     /**
-     * 无PASSKEY，用户需要接受或拒绝配对请求。<br/
+     * 无PASSKEY，用户需要接受或拒绝配对请求。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2338,7 +2334,7 @@ declare namespace connection {
      */
     PIN_TYPE_NO_PASSKEY_CONSENT = 3,
     /**
-     * 本地设备显示PASSKEY，用户需要在对端设备上输入该PASSKEY。<br/
+     * 本地设备显示PASSKEY，用户需要在对端设备上输入该PASSKEY。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2348,7 +2344,7 @@ declare namespace connection {
      */
     PIN_TYPE_NOTIFY_PASSKEY = 4,
     /**
-     * bluetooth 2.0设备，用户需要输入对端设备上显示的PIN码。<br/
+     * bluetooth 2.0设备，用户需要输入对端设备上显示的PIN码。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2358,7 +2354,7 @@ declare namespace connection {
      */
     PIN_TYPE_DISPLAY_PIN_CODE = 5,
     /**
-     * 用户需要接受或拒绝OOB配对请求。<br/
+     * 用户需要接受或拒绝OOB配对请求。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2368,7 +2364,7 @@ declare namespace connection {
      */
     PIN_TYPE_OOB_CONSENT = 6,
     /**
-     * 用户需要输入对端设备上显示的16位PIN码。<br/
+     * 用户需要输入对端设备上显示的16位PIN码。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2392,11 +2388,13 @@ declare namespace connection {
   interface DiscoveryResult {
     /**
      * 扫描到的设备地址。
+     *
      * 基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
-     * 已配对的地址不会变更。
-     * 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
-     * 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
-     * 若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方法。
+     *
+     * <br>- 已配对的地址不会变更。
+     * <br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
+     * <br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
+     * <br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方法。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 12 - 17]
@@ -2440,7 +2438,11 @@ declare namespace connection {
      */
     deviceClass: DeviceClass;
     /**
-     * 发现设备的传输方式。
+     * 扫描到的设备的传输类型。
+     *
+     * 默认为TRANSPORT_UNKNOWN。
+     *
+     * **起始版本**：26.1.0
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2471,7 +2473,7 @@ declare namespace connection {
      */
     deviceId: string;
     /**
-     * 表示设备的电量值，单位：%。取值范围：0-100，表示电量百分比；如果该值为-1，表示没有电量信息。
+     * 表示设备的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2480,7 +2482,7 @@ declare namespace connection {
      */
     batteryLevel: int;
     /**
-     * 若是蓝牙耳机设备类型，表示左侧耳机的电量值，单位：%。取值范围：0-100，表示电量百分比；如果该值为-1，表示没有电量信息。
+     * 若是蓝牙耳机设备类型，表示左侧耳机的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2498,7 +2500,7 @@ declare namespace connection {
      */
     leftEarChargeState: DeviceChargeState;
     /**
-     * 若是蓝牙耳机设备类型，表示右侧耳机的电量值，单位：%。取值范围：0-100，表示电量百分比；如果该值为-1，表示没有电量信息。
+     * 若是蓝牙耳机设备类型，表示右侧耳机的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2516,7 +2518,7 @@ declare namespace connection {
      */
     rightEarChargeState: DeviceChargeState;
     /**
-     * 若是蓝牙耳机设备类型，表示耳机仓的电量值，单位：%。取值范围：0-100，表示电量百分比；如果该值为-1，表示没有电量信息。
+     * 若是蓝牙耳机设备类型，表示耳机仓的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2593,7 +2595,7 @@ declare namespace connection {
    */
   enum DeviceType {
     /**
-     * 默认设备类型，与原类型一致。<br/
+     * 默认设备类型，与原类型一致。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2603,7 +2605,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_DEFAULT = 0,
     /**
-     * 汽车。<br/
+     * 汽车。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2613,7 +2615,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_CAR = 1,
     /**
-     * 耳机。<br/
+     * 耳机。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2623,7 +2625,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_HEADSET = 2,
     /**
-     * 助听器<br/
+     * 助听器。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2633,7 +2635,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_HEARING = 3,
     /**
-     * 眼镜。<br/
+     * 眼镜。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2643,7 +2645,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_GLASSES = 4,
     /**
-     * 手表。<br/
+     * 手表。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2653,7 +2655,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_WATCH = 5,
     /**
-     * 音响。<br/
+     * 音响。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2663,7 +2665,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_SPEAKER = 6,
     /**
-     * 其他设备。<br/
+     * 其他设备。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2742,7 +2744,7 @@ declare namespace connection {
    */
   interface ControlDeviceActionParams {
     /**
-     * 表示要控制的设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * 表示要控制的设备地址，例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2942,7 +2944,6 @@ declare namespace connection {
     /**
      * 表示云设备列表。
      *
-     * @type { Array<TrustedPairedDevice> }
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
      * @stagemodelonly
@@ -2983,7 +2984,7 @@ declare namespace connection {
      */
     deviceType: string;
     /**
-     * 表示左侧耳机的充电状态。
+     * 表示设备识别码。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3137,7 +3138,7 @@ declare namespace connection {
     /**
      * 蓝牙设备的地址信息。
      *
-     * 在使用OobData时，[BluetoothAddress]{@link @ohos.bluetooth.common:common.BluetoothAddress}中的address、addressType和
+     * <br>- 在使用OobData时，[BluetoothAddress]{@link @ohos.bluetooth.common:common.BluetoothAddress}中的address、addressType和
      * rawAddressType均为必选参数，且addressType必须设置为REAL。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
@@ -3189,7 +3190,7 @@ declare namespace connection {
     deviceRole?: DeviceRole;
   }
   /**
-   * 枚举，蓝牙设备在连接过程中的角色。
+   * 枚举，蓝牙设备在连接过程中的[角色](docroot://connectivity/bluetooth/bluetooth-overview.md#设备角色)。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -3304,7 +3305,7 @@ declare namespace connection {
    */
   interface AclStateResult {
     /**
-     * 表示对端设备的地址，例如："XX:XX:XX:XX:XX:XX"。
+     * 表示对端设备的地址，例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
