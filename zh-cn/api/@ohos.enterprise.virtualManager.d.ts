@@ -27,7 +27,7 @@ import common from './@ohos.enterprise.common';
  * @stagemodelonly
  * @since 26.1.0
  */
-declare namespace virtualManager { 
+declare namespace virtualManager {
   /**
    * 将应用添加至应用卸载禁止名单。添加后，名单中的应用无法被卸载。例如，企业可将必要的企业应用添加至卸载禁止名单，
    * 防止其被误卸载，保障企业设备管理的安全。
