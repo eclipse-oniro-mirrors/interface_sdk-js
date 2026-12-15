@@ -29,6 +29,140 @@ import common from './@ohos.enterprise.common';
  */
 declare namespace virtualManager {
   /**
+   * Adds applications to the installation allowlist. After being added, only applications on the allowlist can be
+   * installed. For example, an enterprise can add only approved enterprise applications to the installation allowlist
+   * to ensure that only authorized applications are installed on enterprise devices.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { Array<string> } packageNames - Names of the applications to be added to the installation allowlist.
+   * @param { number } accountId - User account ID.
+   *     <br>The value must be greater than or equal to 0.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200010 - A conflict policy has been configured.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function addAllowedInstallApps(packageNames: Array<string>, accountId: number): void;
+
+  /**
+   * Removes applications from the installation allowlist. After being removed, the restriction that only applications
+   * on the allowlist can be installed is lifted. For example, when an enterprise no longer needs to restrict
+   * application installation, it can remove applications from the allowlist.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { Array<string> } packageNames - Names of the applications to be removed from the installation allowlist.
+   * @param { number } accountId - User account ID.
+   *     <br>The value must be greater than or equal to 0.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit. 
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function removeAllowedInstallApps(packageNames: Array<string>, accountId: number): void;
+
+  /**
+   * Obtains the installation allowlist.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { number } accountId - User account ID.
+   *     <br>The value must be greater than or equal to 0.
+   * @param { common.QueryPolicy } [queryPolicy] - Query policy.
+   * @returns { Array<string> } Names of the applications in the installation allowlist.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getAllowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array<string>;
+
+  /**
+   * Adds applications to the installation blocklist. After being added, applications in the blocklist cannot be
+   * installed. For example, an enterprise can add non-enterprise or unauthorized applications to the installation
+   * blocklist to prevent them from being installed on enterprise devices.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { Array<string> } packageNames - Names of the applications to be added to the installation blocklist.
+   * @param { number } accountId - User account ID.
+   *     <br>The value must be greater than or equal to 0.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200010 - A conflict policy has been configured.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function addDisallowedInstallApps(packageNames: Array<string>, accountId: number): void;
+
+  /**
+   * Removes applications from the installation blocklist. After being removed, applications can be installed normally.
+   * For example, when an enterprise no longer needs to prevent certain applications from being installed, it can
+   * remove them from the blocklist.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { Array<string> } packageNames - Names of the applications to be removed from the installation blocklist.
+   * @param { number } accountId - User account ID.
+   *     <br>The value must be greater than or equal to 0.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.   
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function removeDisallowedInstallApps(packageNames: Array<string>, accountId: number): void;
+
+  /**
+   * Obtains the installation blocklist.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { number } accountId - User account ID.
+   *     <br>The value must be greater than or equal to 0.
+   * @param { common.QueryPolicy } [queryPolicy] - Query policy.
+   * @returns { Array<string> } Names of the applications in the installation blocklist.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getDisallowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array<string>;
+
+  /**
    * Adds applications to the running blocklist. After being added, applications in the blocklist cannot run.
    * For example, an enterprise can add non-enterprise or unauthorized applications to the running blocklist to prevent
    * them from running on enterprise devices.
@@ -51,7 +185,7 @@ declare namespace virtualManager {
   function addDisallowedRunningApps(packageNames: Array<string>, accountId: number): void;
 
   /**
-   * Removes applications from the running blocklist. After being removed, applications can run normally.
+   * Removes applications from the running blocklist. After being removed, applications can run         .
    * For example, an enterprise can remove applications that no longer need to be blocked from the running blocklist.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
