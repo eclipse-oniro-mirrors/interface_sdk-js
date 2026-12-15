@@ -218,7 +218,7 @@ declare namespace promptAction {
      * For details, see the description of **bottom**.<br>
      * **NOTE**<br>
      * The figure below shows the position of the toast in different alignment modes.<br>
-     * ![en-us_image_0001](figures/toast_alignment.PNG)<br>
+     * ![en-us_image_0001](docroot://reference/apis-arkui/figures/toast_alignment.PNG)<br>
      * The text display of the toast is always left-aligned; other alignment modes are not supported.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
