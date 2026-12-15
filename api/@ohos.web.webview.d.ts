@@ -3911,6 +3911,10 @@ declare namespace webview {
      *     <br>The maximum length is 128.
      *     <br>Must not contain a path separator.
      *     <br>This value cannot be null.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed. The suffix only supports letters and digits with length 1 to 128.
+     * @throws { BusinessError } 17100025 - Engine already initialized. The suffix must be set before the web engine is initialized.
+     * @throws { BusinessError } 17100026 - Data directory suffix has already been set. Only one suffix can be set per process.
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
