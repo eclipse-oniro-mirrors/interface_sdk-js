@@ -158,6 +158,69 @@ declare namespace virtualManager {
   function getDisallowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array<string>;
 
   /**
+   * 将应用添加至应用卸载禁止名单。添加后，名单中的应用无法被卸载。例如，企业可将必要的企业应用添加至卸载禁止名单，
+   * 防止其被误卸载，保障企业设备管理的安全。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { Array<string> } packageNames - 待添加至禁止名单的应用包名数组。
+   * @param { number } accountId - 用户账号ID，取值需大于等于0。
+   *     <br>取值应≥0。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function addDisallowedUninstallApps(packageNames: Array<string>, accountId: number): void;
+
+  /**
+   * 将应用从应用卸载禁止名单中移除。移除后，应用可正常卸载。例如，当企业不再需要保护某些应用时，可将其从禁止名单中移除，
+   * 以允许正常卸载。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { Array<string> } packageNames - 待从禁止名单中移除的应用包名数组。
+   * @param { number } accountId - 用户账号ID，取值需大于等于0。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function removeDisallowedUninstallApps(packageNames: Array<string>, accountId: number): void;
+
+  /**
+   * 获取应用卸载禁止名单。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { number } accountId - 用户账号ID，取值需大于等于0。
+   *     <br>取值应≥0。
+   * @param { common.QueryPolicy } [queryPolicy] - 查询策略。
+   * @returns { Array<string> } 返回卸载禁止名单中的应用包名。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getDisallowedUninstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array<string>;
+
+  /**
    * 将应用添加至运行禁止名单。添加后，名单中的应用无法运行。例如，企业可将非企业应用或未授权应用添加至运行禁止名单，
    * 防止其在企业设备上运行。
    *

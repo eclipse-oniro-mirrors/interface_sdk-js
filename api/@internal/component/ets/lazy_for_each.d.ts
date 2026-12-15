@@ -1065,6 +1065,13 @@ declare interface IDataSource {
  * [clearCache]{@link LazyForEachController#clearCache} to clear the child components prebuilt by the **LazyForEach**
  * component as needed.
  *
+ * > **NOTE**
+ * >
+ * > 1. The controller is bound only when **LazyForEach** is created and does not support dynamic modification.
+ * > 2. A controller can control only one **LazyForEach** component. If the controller is bound to another
+ * > **LazyForEach**, the previous binding automatically becomes invalid, and the controller controls only the last
+ * > bound component.
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

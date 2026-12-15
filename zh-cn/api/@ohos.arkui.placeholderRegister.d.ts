@@ -95,8 +95,8 @@ export class PlaceholderRegister {
    *
    * @param { string } id - 占位模板的id，scrollPlaceholder的PlaceholderProvider通过该id引用模板。
    * @param { WrappedBuilder<[]> } builder - 经wrapBuilder包装后的全局无参占位builder，不接受裸builder函数。
-   * @throws { BusinessError } 100031 - Registration rejected: the builder is not marked with
-   *     **@Builder({ isPlaceholder: true })**. The ID is not registered.
+   * @throws { BusinessError } 100031 - Registration rejected:
+   *     the builder is not marked with @Builder({ isPlaceholder: true }). The ID is not registered.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

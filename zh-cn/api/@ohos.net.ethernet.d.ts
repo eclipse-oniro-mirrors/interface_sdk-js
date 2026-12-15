@@ -203,65 +203,71 @@ declare namespace ethernet {
   function getAllActiveIfaces(): Promise<Array<string>>;
 
   /**
-   * 注册网卡热插拔事件。使用callback异步回调。
+   * 注册监听以太网卡状态变化的事件。
+   *
+   * 该事件在以太网卡接入、移除或链路激活状态变化时触发。注册监听后不会立即收到当前网卡状态的通知，只有状态发生变化时才会触发回调。
+   * 同一个回调函数重复调用on只会生效一次，不会收到重复通知；如需注册多个监听，请使用不同的回调函数，各回调函数都会收到事件通知。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { 'interfaceStateChange' } type - 订阅的事件类型，'interfaceStateChange'。
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 -
-   *     10]
+   * @param { 'interfaceStateChange' } type - 订阅的事件类型。'interfaceStateChange'：注册监听以太网卡状态变化的事件。
+   * @param { Callback<{ iface: string, active: boolean }> } callback - 回调函数，用于返回结果。 [since 10 - 10]
    * @param { Callback<InterfaceStateInfo> } callback - 回调函数，返回以太网卡状态信息。 [since 11]
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
-   * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
    * @systemapi [since 10 - 26.0.1]
    * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 10 dynamic
    */
   function on(type: 'interfaceStateChange', callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注册以太网接口激活状态变化回调。
+   * 注册监听以太网卡状态变化的事件。
+   *
+   * 该事件在以太网卡接入、移除或链路激活状态变化时触发。注册监听后不会立即收到当前网卡状态的通知，只有状态发生变化时才会触发回调。
+   * 同一个回调函数重复调用onInterfaceStateChange只会生效一次，不会收到重复通知；如需注册多个监听，请使用不同的回调函数，各回调函数都会收到事件通知。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } callback - 回调函数，包含iface表示以太网接口，active表示接口是否激活。
+   * @param { Callback<InterfaceStateInfo> } callback - 回调函数，返回以太网卡状态信息。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
    * @systemapi [since 26.0.1 - 26.0.1]
    * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 26.0.1 static
    */
   function onInterfaceStateChange(callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注销网卡热插拔事件。使用callback异步回调。
+   * 注销监听以太网卡状态变化的事件。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { 'interfaceStateChange' } type - 订阅的事件类型，'interfaceStateChange'。
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the result. [since 10 -
-   *     10]
-   * @param { Callback<InterfaceStateInfo> } callback - 回调函数，返回以太网卡状态信息。 [since 11]
+   * @param { 'interfaceStateChange' } type - 取消订阅的事件类型。'interfaceStateChange'：注销监听以太网卡状态变化的事件。
+   * @param { Callback<{ iface: string, active: boolean }> } callback - 回调函数，用于返回结果。 [since 10 - 10]
+   * @param { Callback<InterfaceStateInfo> } callback - 回调函数。可以指定传入callback取消对应的订阅，也可以不指定callback注销所有订阅。 [since 11]
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
-   * @throws { BusinessError } 401 - Parameter error.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
    * @systemapi [since 10 - 26.0.1]
    * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 10 dynamic
    */
   function off(type: 'interfaceStateChange', callback?: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注销以太网接口激活状态变化回调。
+   * 注销监听以太网卡状态变化的事件。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } [callback] - 回调函数，包含iface表示以太网接口，active表示接口是否激活。
+   * @param { Callback<InterfaceStateInfo> } [callback] - 回调函数。可以指定传入callback取消对应的订阅，也可以不指定callback注销所有订阅。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
    * @systemapi [since 26.0.1 - 26.0.1]
    * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 26.0.1 static
    */
   function offInterfaceStateChange(callback?: Callback<InterfaceStateInfo>): void;
@@ -439,7 +445,9 @@ declare namespace ethernet {
    * 监听以太网卡状态变化。
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 11 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 11 dynamic
    * @since 26.0.1 static
    */
@@ -448,16 +456,18 @@ declare namespace ethernet {
      * 以太网卡名称。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
     iface: string;
     /**
-     * 以太网卡是否处于激活状态。true表示激活，false表示未激活。
+     * 以太网卡是否处于激活状态。true表示激活，false表示未激活。该字段仅反映链路状态，不代表网卡已配置IP地址。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
