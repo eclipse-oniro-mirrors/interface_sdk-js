@@ -1481,6 +1481,18 @@ export declare class UpdatablePickerConfigs {
    * @since 26.0.0 dynamic
    */
   gridMargin?: Margin;
+
+  /**
+   * 宫格资产的排序方式。
+   *
+   * 默认值：undefined。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  sortType?: photoAccessHelper.SortType;
 }
 
 /**
