@@ -376,6 +376,35 @@ declare namespace adminManager {
    * @since 9
    */
   function enableAdmin(admin: Want, enterpriseInfo: EnterpriseInfo, type: AdminType, userId?: number): Promise<void>;
+  /**
+   * Enables a device administrator application with custom parameters. The super device administrator application can
+   * be enabled only for the first user (u100). This API uses a promise to return the result.
+   *
+   * @permission ohos.permission.MANAGE_ENTERPRISE_DEVICE_ADMIN
+   * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
+   *     EnterpriseAdminExtensionAbility and the bundle name of the application.
+   * @param { EnterpriseInfo } enterpriseInfo - Enterprise information of the device administrator application.
+   * @param { AdminType } type - Type of the device administrator application to enable.
+   * @param { number } [accountId] - Account ID, which must be greater than or equal to 0.
+   *     <br> - If **accountId** is passed in, this API applies to the specified account.
+   *     <br> - If **accountId** is not passed in, this API applies to the current account.
+   * @param { Record<string, string> } [parameters] - Custom parameters. The key **byodKeepAlive** specifies whether
+   *     the BYOD device administrator process can keep alive, auto start, and be exempted from freezing. If the value
+   *     is **true** and **type** is **ADMIN_TYPE_BYOD**, these capabilities are granted when the administrator is
+   *     enabled.
+   * @returns { Promise<void> } Promise that returns no value. If the operation fails, an error object will be thrown.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 9200003 - The administrator ability component is invalid.
+   * @throws { BusinessError } 9200004 - Failed to activate the administrator application of the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function enableAdmin(admin: Want, enterpriseInfo: EnterpriseInfo, type: AdminType, accountId?: number, parameters?: Record<string, string>): Promise<void>;
 
   /**
    * Disables a common device administrator application for the current user. This API uses an asynchronous callback to
@@ -1039,11 +1068,14 @@ declare namespace adminManager {
    *     type is supported.
    * @param { common.Context } context - Context information of the administrator application.
    * @param { Record<string, string> } parameters - Custom parameters. The key value must contain **activateId** and may
-   *     optionally include **customizedInfo** and **localDeactivationPolicy**.
+   *     optionally include **customizedInfo**, **localDeactivationPolicy**, and **byodKeepAlive**.
    *     <br>- **activateId**: project activation ID.
    *     <br>- **customizedInfo**: enterprise-defined information.
    *     <br>- **localDeactivationPolicy**: local deactivation delay (unit: hour). This parameter is supported since API
    *     version 22.
+   *     <br>- **byodKeepAlive**: whether the BYOD device administrator process can keep alive, auto start, and be
+   *     exempted from freezing. The value **true** grants these capabilities when the administrator is enabled.
+   *     This parameter is supported since API version 26.1.0.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;

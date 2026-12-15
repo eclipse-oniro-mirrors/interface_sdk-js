@@ -365,6 +365,31 @@ declare namespace adminManager {
    * @since 9
    */
   function enableAdmin(admin: Want, enterpriseInfo: EnterpriseInfo, type: AdminType, userId?: number): Promise<void>;
+  /**
+   * 激活当前/指定账号下指定的设备管理应用，可传入自定义参数，其中超级管理应用仅能在首用户（u100）下被激活。使用Promise异步回调。
+   *
+   * @permission ohos.permission.MANAGE_ENTERPRISE_DEVICE_ADMIN
+   * @param { Want } admin - 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。
+   * @param { EnterpriseInfo } enterpriseInfo - 设备管理应用的企业信息。
+   * @param { AdminType } type - 激活的设备管理应用类型。
+   * @param { number } [accountId] - 账号ID，取值范围：大于等于0。
+   *     <br> - 调用接口时，若传入accountId，表示指定账号。
+   *     <br> - 调用接口时，若未传入accountId，表示当前账号。
+   * @param { Record<string, string> } [parameters] - 自定义参数。键**byodKeepAlive**表示BYOD设备管理应用进程是否允许保活、
+   *     自启动和防冻结。取值为**true**且**type**为**ADMIN_TYPE_BYOD**时，激活管理员后授予上述能力。
+   * @returns { Promise<void> } 无返回结果的Promise对象。当激活设备管理应用失败时，会抛出错误对象。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 9200003 - The administrator ability component is invalid.
+   * @throws { BusinessError } 9200004 - Failed to activate the administrator application of the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function enableAdmin(admin: Want, enterpriseInfo: EnterpriseInfo, type: AdminType, accountId?: number, parameters?: Record<string, string>): Promise<void>;
 
   /**
    * 将当前用户下指定的普通设备管理应用解除激活。使用callback异步回调。
@@ -943,8 +968,9 @@ declare namespace adminManager {
    * @param { AdminType } type - 激活的设备管理应用类型，仅支持ADMIN_TYPE_BYOD类型。
    * @param { common.Context } context - 管理应用的上下文信息。
    * @param { Record<string, string> } parameters - 自定义参数信息，其中Key值必须包含："activateId"，可以包含"customizedInfo"、"
-   *     localDeactivationPolicy"。<br/>- activateId：项目激活ID。<br/>- customizedInfo：企业自定义信息。<br/>- localDeactivationPolicy：
-   *     从API version 22开始支持，本地延迟取消激活时间（单位：小时）。
+   *     localDeactivationPolicy"、"byodKeepAlive"。<br/>- activateId：项目激活ID。<br/>- customizedInfo：企业自定义信息。<br/>- localDeactivationPolicy：
+   *     从API version 22开始支持，本地延迟取消激活时间（单位：小时）。<br/>- byodKeepAlive：从API version 26.1.0开始支持，
+   *     BYOD设备管理应用进程是否允许保活、自启动和防冻结。取值为"true"时，激活管理员后授予上述能力。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
