@@ -2334,6 +2334,20 @@ declare namespace commonEventManager {
     COMMON_EVENT_DISK_VOLUME_STATE_CHANGE = 'usual.event.data.DISK_VOLUME_STATE_CHANGE',
 
     /**
+     * Indicates the public event that the status of an external storage device changes.
+     *
+     * This public event is sent when the status of an external storage device changes(for example, the external storage
+     * device is inserted, removed, mounted, or detached).
+     *
+     * To subscribe to this event, your app must have the ohos.permission.GET_STORAGE_VOLUME_INFO permission.
+     *
+     * @syscap SystemCapability.Notification.CommonEvent
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    COMMON_EVENT_EXTERNAL_STORAGE_STATE_CHANGE = 'usual.event.data.EXTERNAL_STORAGE_STATE_CHANGE',
+
+    /**
      * (Reserved, not supported yet) Indicates that an external storage device was ejected.
      *
      * To subscribe to this common event, your application must have the **ohos.permission.STORAGE_MANAGER** permission.
