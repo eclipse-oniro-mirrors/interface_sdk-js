@@ -252,7 +252,7 @@ declare namespace virtualManager {
   function addDisallowedRunningApps(packageNames: Array<string>, accountId: number): void;
 
   /**
-   * Removes applications from the running blocklist. After being removed, applications can run         .
+   * Removes applications from the running blocklist. After being removed, applications can run normally.
    * For example, an enterprise can remove applications that no longer need to be blocked from the running blocklist.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
