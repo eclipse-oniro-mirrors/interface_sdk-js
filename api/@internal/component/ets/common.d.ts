@@ -1859,7 +1859,8 @@ declare interface IMonitorValue<T> {
  * For details, see
  * [\@SyncMonitor Decorator: Synchronous Listening for Value Changes of the State Variables](docroot://ui/state-management/arkts-new-syncmonitor.md).
  *
- * @throws { BusinessError } 130001 - The path is invalid.
+ * @throws { BusinessError } 130001 - @SyncMonitor failed to initialize, path type not valid, path(s) must be of type
+ *     string
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
