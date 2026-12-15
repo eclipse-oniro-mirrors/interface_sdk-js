@@ -2176,7 +2176,7 @@ export declare enum BadgeType {
 }
 
 /**
- * 选择器页面状态。
+ * 表示图片选择器组件页面状态的枚举。
  *
  * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
  * @stagemodelonly
