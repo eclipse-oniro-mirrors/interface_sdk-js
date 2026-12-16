@@ -208,4 +208,14 @@ export interface Configuration {
    * @since 23 static
    */
   locale?: Intl.Locale;
+
+  /**
+   * 表示品牌色是否发生过变化。true表示品牌色曾经发生过变化，false表示品牌色未发生变化。
+   *
+   * @syscap SystemCapability.Ability.AbilityBase
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  hasBrandColorChanged?: boolean;
 }

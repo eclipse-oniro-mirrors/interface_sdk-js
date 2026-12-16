@@ -28,7 +28,7 @@ import { Callback, BlurStyle, CommonMethod, LayoutSafeAreaType, LayoutSafeAreaEd
   BackgroundBlurStyleOptions, PixelMap, Bindable, AttributeModifier } from './common';
 import { Builder, CustomBuilder, CustomBuilderT, PageMapBuilder } from './builder';
 import { Length, ResourceStr, ResourceColor, Dimension, VoidCallback } from './units';
-import { TitleHeight } from './enums';
+import { TitleHeight, VibrancyMode } from './enums';
 import { SymbolGlyphModifier } from '../../arkui/SymbolGlyphModifier';
 import { NavDestinationContext, NavDestinationMode } from './navDestination';
 import { ComponentBuilder } from './builder';
@@ -275,7 +275,7 @@ export declare interface NavigationMenuItem {
    * @stagemodelonly
    * @crossplatform
    * @since 26.1.0 static
-   * /
+   */
   materialColor?: ResourceColor;
 
   /**
@@ -1500,6 +1500,18 @@ export declare interface NavigationTitleOptions {
    * @since 26.0.0 static
    */
   systemMaterial?: uiMaterial.Material;
+
+  /**
+   * Vibrancy mode of the text and icons in the title bar.
+   *
+   * Default value: **VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  vibrancyMode?: VibrancyMode;
 }
 
 /**

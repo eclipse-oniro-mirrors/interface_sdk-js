@@ -209,7 +209,7 @@ declare namespace promptAction {
          * <br/>默认值：undefined，当未设置alignment且存在导航条或软键盘时，Toast会自动根据导航条或软键盘位置进行调整，可参考bottom的说明。
          * <br>**说明：** 
          * <br/>不同alignment下，Toast位置对齐效果，如下图所示。
-         * <br/>![zh-cn_image_0001](figures/toast_alignment.PNG)<br/>Toast的文本显示默认自左向右，不支持其他对齐方式。
+         * <br/>![zh-cn_image_0001](docroot://reference/apis-arkui/figures/toast_alignment.PNG)<br/>Toast的文本显示默认自左向右，不支持其他对齐方式。
          *
          * @syscap SystemCapability.ArkUI.ArkUI.Full
          * @stagemodelonly
@@ -1645,6 +1645,18 @@ declare namespace promptAction {
          * @since 18 dynamic
          */
         backgroundBlurStyle?: BlurStyle;
+
+        /**
+         * 为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。
+         * 取值为[ColorFilter]对象。
+         *
+         * @syscap SystemCapability.ArkUI.ArkUI.Full
+         * @stagemodelonly
+         * @crossplatform
+         * @atomicservice
+         * @since 26.1.0 dynamic
+         */
+        colorFilterEffect?: ColorFilter;
     }
     /**
      * 操作菜单的响应结果。

@@ -132,6 +132,16 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_UNSPECIFIED: int;
 
   /**
+   * Enter键没有特定的行为。固定为1。
+   * 取值限定为整数。
+   *
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  const ENTER_KEY_TYPE_NONE: int;
+
+  /**
    * “前往”功能键。
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -211,6 +221,16 @@ declare namespace inputMethodEngine {
    * @since 23 static
    */
   const PATTERN_TEXT: int;
+
+  /**
+   * 多行编辑框。固定为1。
+   * 取值限定为整数。
+   *
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  const PATTERN_MULTILINE: int;
 
   /**
    * 数字编辑框。
@@ -594,6 +614,7 @@ declare namespace inputMethodEngine {
    * @returns { boolean } 是否消费该按键事件：返回true表示消费此事件，系统不再向下传递该事件；返回false表示不消费此事件，系统将继续处理该事件。
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
+   * @since 26.1.0 dynamic
    */
   export type InputKeyEventCallback = (event: InputKeyEvent) => boolean;
 
@@ -605,6 +626,7 @@ declare namespace inputMethodEngine {
    * @param { double } height - height为光标的高度值，单位为px。
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
+   * @since 26.1.0 dynamic
    */
   export type CursorContextChangeCallback = (x: double, y: double, height: double) => void;
 
@@ -617,6 +639,7 @@ declare namespace inputMethodEngine {
    * @param { int } newEnd - newEnd为变化后被选中文本的终止下标。
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
+   * @since 26.1.0 dynamic
    */
   export type SelectionChangeCallback = (oldBegin: int, oldEnd: int, newBegin: int, newEnd: int) => void;
 
@@ -3683,14 +3706,20 @@ declare namespace inputMethodEngine {
     /**
      * 将输入法应用的面板状态改变为其他[PanelFlag]{@link inputMethodEngine.PanelFlag}形态，仅对
      * [SOFT_KEYBOARD]{@link inputMethodEngine.PanelType}生效。
+     * <br>
+     * <br> > **注意**
+     * <br> >
+     * <br> > 当目标flag为26.1.0版本新增的FLAG_DETACHED时，仅限SOFT_KEYBOARD类型面板调用，其他类型面板调用时将返回错误码12800027。
      *
      * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
+     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
      * @param { PanelFlag } flag - 目标面板状态类型。
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @throws { BusinessError } 12800013 - window manager service error.
+     * @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes:
+     *     <br>1. Panel's type is not SOFT_KEYBOARD and the target flag is FLAG_DETACHED. [since 26.1.0]
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
      * @since 23 static
@@ -4097,17 +4126,17 @@ declare namespace inputMethodEngine {
     setKeepScreenOn(isKeepScreenOn: boolean): Promise<void>;
 
     /**
-     * 获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮或固定）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+     * 获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
      *
      * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
+     *     请等待先前操作完成后再重试。 @staticonly
      * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
+     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
      * @param { number } displayId - 输入法键盘所在屏幕的displayId，可通过[getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}获取
      * @returns { Promise<SystemPanelInsets> } Promise对象。输入法键盘与系统面板的偏移区域。
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes:
-     *     1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED or FLG_FLOATING.
+     *     1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED, FLG_FLOATING or FLAG_DETACHED.
      * @throws { BusinessError } 12800022 - invalid displayId.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -4116,17 +4145,17 @@ declare namespace inputMethodEngine {
     getSystemPanelCurrentInsets(displayId: number): Promise<SystemPanelInsets>;
 
     /**
-     * 获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮或固定）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+     * 获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
      *
      * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
+     *     请等待先前操作完成后再重试。 @staticonly
      * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
+     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
      * @param { long } displayId - 输入法键盘所在屏幕的displayId，可通过[getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}获取
      * @returns { Promise<SystemPanelInsets | null> } Promise对象。输入法键盘与系统面板的偏移区域。
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes:
-     *     1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED or FLG_FLOATING.
+     *     1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED, FLG_FLOATING or FLAG_DETACHED.
      * @throws { BusinessError } 12800022 - invalid displayId.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -5219,6 +5248,508 @@ declare namespace inputMethodEngine {
      */
     CUSTOM = 3
   }
+
+  /**
+   * 定义代理输入法注册选项。
+   *
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface RegisterOptions {
+    /**
+     * 要代理的编辑框模式范围。每个元素必须是 PATTERN_* 常量之一，例如 [PATTERN_TEXT]{@link inputMethodEngine.PATTERN_TEXT} 或
+     * [PATTERN_NUMBER]{@link inputMethodEngine.PATTERN_NUMBER}。如果未指定此参数，则所有编辑框模式都会被代理。此参数不能为空数组。如果任何元素不是有效的
+     * PATTERN_* 常量，将抛出 401 参数错误。
+     * 默认值：缺省行为：代理所有类型的编辑框。
+     *
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    inputPatternTypes?: Array<int>;
+  }
+
+  /**
+   * 注册代理输入法。当同进程内的编辑框获焦、触发输入法绑定，且匹配**RegisterOptions**中指定的选项时，该代理输入法激活。
+   *
+   * @param { RegisterOptions } [options] - 注册代理输入方法的选项。
+   *     如果未指定，则代理所有编辑框模式。
+   *     如果再次调用并传入不同的选项，新选项将生效（后设置的覆盖先设置的）。
+   *     <br>默认值：缺省行为：代理所有编辑框。
+   * @returns { Promise<void> } 返回无值的 Promise
+   * @throws { BusinessError } 12800027 - The caller is not a focused application.
+   * @throws { BusinessError } 12800028 - The input method extension is not allowed.
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function registerInAppProxyIme(options?: RegisterOptions): Promise<void>;
+
+  /**
+   * 取消由 [registerInAppProxyIme]{@link inputMethodEngine.registerInAppProxyIme} 注册的代理输入法。此 API 具有幂等性：即使未注册任何代理，它也会返回
+   * 成功。
+   *
+   * @returns { Promise<void> } 返回无值的 Promise。
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function unregisterInAppProxyIme(): Promise<void>;
+
+  /**
+   * 获取一个[ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility}实例。
+   * 调用者不能是输入法扩展；
+   * <br>
+   * <br>作为代理输入法的调用者可以使用获得的实例订阅输入开始事件等。
+   *
+   * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility**实例。
+   * @throws { BusinessError } 12800028 - The input method extension is not allowed.
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getProxyInputMethodAbility(): ProxyInputMethodAbility | null;
+
+  /**
+   * 获取一个[ProxyKeyboardDelegate]{@link inputMethodEngine.ProxyKeyboardDelegate}实例。
+   * 调用者不能是输入法扩展；
+   * <br>
+   * <br>作为代理输入法的调用者可以使用实例订阅一个物理键盘事件，文本选择改变事件，以及更多。
+   *
+   * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate**实例。
+   * @throws { BusinessError } 12800028 - The input method extension is not allowed.
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getProxyKeyboardDelegate(): ProxyKeyboardDelegate | null;
+
+  /**
+   * 为代理输入法提供“inputStart”的回调。
+   *
+   * @param { ProxyTextInputClient } inputClient - 代理文本输入客户端。
+   * @param { ProxyKeyboardController } keyboardController - 代理键盘控制器。
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export type ProxyInputStartCallback = (inputClient: ProxyTextInputClient, keyboardController: ProxyKeyboardController) => void;
+
+  /**
+   * 在以下API示例中，您必须首先使用[onInputStart]{@link inputMethodEngine.ProxyInputMethodAbility.onInputStart}获取
+   * **ProxyTextInputClient**实例，然后使用获取的实例调用API。
+   *
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ProxyTextInputClient {
+    /**
+     * 发送功能键。该接口使用promise返回结果。
+     *
+     * @param { int } action - 功能键动作。
+     *     <br>取值限定为整数。
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    sendKeyFunction(action: int): Promise<void>;
+
+    /**
+     * 删除光标前的定长文本。该接口使用promise返回结果。
+     *
+     * @param { int } length - 文本长度，不能小于0。
+     *     <br>取值限定为整数。
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    deleteForward(length: int): Promise<void>;
+
+    /**
+     * 删除光标后的定长文本。该接口使用promise返回结果。
+     *
+     * @param { int } length - 文本长度，不能小于0。
+     *     <br>取值限定为整数。
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    deleteBackward(length: int): Promise<void>;
+
+    /**
+     * 插入文本。该接口使用promise返回结果。
+     *
+     * @param { string } text - 要插入的文本。
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    insertText(text: string): Promise<void>;
+
+    /**
+     * 获取光标前特定长度的文本。该接口使用promise返回结果。
+     *
+     * @param { int } length - 文本长度，不能小于0。
+     *     <br>取值限定为整数。
+     * @returns { Promise<string> } Promise用于返回光标前指定长度的文本。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getForward(length: int): Promise<string>;
+
+    /**
+     * 获取光标后特定长度的文本。该接口使用promise返回结果。
+     *
+     * @param { int } length - 文本长度，不能小于0。
+     *     <br>取值限定为整数。
+     * @returns { Promise<string> } Promise用于返回光标后特定长度的文本。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getBackward(length: int): Promise<string>;
+
+    /**
+     * 获取编辑框的属性。该接口使用promise返回结果。
+     *
+     * @returns { Promise<EditorAttribute> } Promise用于返回编辑框的属性。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getEditorAttribute(): Promise<EditorAttribute>;
+
+    /**
+     * 移动光标。该接口使用promise返回结果。
+     *
+     * @param { Direction } direction - 光标移动的方向。
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    moveCursor(direction: Direction): Promise<void>;
+
+    /**
+     * 根据指定的范围选择文本。该接口使用promise返回结果。
+     *
+     * @param { Range } range - 所选文本的范围。
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    selectByRange(range: Range): Promise<void>;
+
+    /**
+     * 根据光标移动方向选择文本。该接口使用promise返回结果。
+     *
+     * @param { Movement } movement - 选中文本时光标移动的方向。
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    selectByMovement(movement: Movement): Promise<void>;
+
+    /**
+     * 获取光标所在文本的索引。该接口使用promise返回结果。
+     *
+     * @returns { Promise<int> } Promise用于返回结果。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getTextIndexAtCursor(): Promise<int>;
+
+    /**
+     * 发送扩展编辑操作。该接口使用promise返回结果。
+     *
+     * @param { ExtendAction } action - 要发送的扩展编辑操作。
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    sendExtendAction(action: ExtendAction): Promise<void>;
+  }
+
+  /**
+   * 您必须首先使用[onInputStart]{@link inputMethodEngine.ProxyInputMethodAbility.onInputStart}获取一个
+   * **ProxyKeyboardController**实例，然后使用该实例调用以下接口。
+   *
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ProxyKeyboardController {
+    /**
+     * 通知框架自定义键盘已被隐藏。当用户点击上的隐藏按钮时
+     * 自定义键盘时，应用程序调用此接口通知编辑框自定义键盘已隐藏。
+     *
+     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @throws { BusinessError } 12800003 - input method client error. Possible causes:
+     *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
+     *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    hideSelf(): Promise<void>;
+  }
+
+  /**
+   * 在以下API示例中，您必须首先使用[getProxyInputMethodAbility]{@link inputMethodEngine.getProxyInputMethodAbility}来获取一个
+   * **ProxyInputMethodAbility**实例，然后使用获取到的实例调用接口。
+   *
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ProxyInputMethodAbility {
+    /**
+     * 订阅“inputStart”事件。
+     *
+     * @param { ProxyInputStartCallback } callback - 当编辑框请求代理输入时调用的回调方法。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onInputStart(callback: ProxyInputStartCallback): void;
+
+    /**
+     * 取消订阅“inputStart”事件。
+     *
+     * @param { ProxyInputStartCallback } [callback] - 可选，当编辑框请求
+     *     代理输入法。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offInputStart(callback?: ProxyInputStartCallback): void;
+
+    /**
+     * 订阅'键盘显示'事件。
+     *
+     * @param { Callback<void> } callback - 显示代理键盘时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onKeyboardShow(callback: Callback<void>): void;
+
+    /**
+     * 取消订阅'键盘显示'事件。
+     *
+     * @param { Callback<void> } [callback] - 可选，当显示代理键盘时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offKeyboardShow(callback?: Callback<void>): void;
+
+    /**
+     * 订阅“键盘隐藏”事件。
+     *
+     * @param { Callback<void> } callback - 隐藏代理键盘时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onKeyboardHide(callback: Callback<void>): void;
+
+    /**
+     * 取消订阅“键盘隐藏”事件。
+     *
+     * @param { Callback<void> } [callback] - 可选，当代理键盘隐藏时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offKeyboardHide(callback?: Callback<void>): void;
+
+    /**
+     * 订阅“unregister”事件。当框架被动地取消注册代理输入法（例如，当超过注册限制时）。
+     * 收到此回调后，如果应用当前处于焦点状态，需要继续使用代理输入法，它应该立即再次调用registerInAppProxyIme；
+     * 如果没有聚焦，它应该在重新获得聚焦时重新注册。
+     *
+     * @param { Callback<void> } callback - 代理输入法被动注销时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onUnregister(callback: Callback<void>): void;
+
+    /**
+     * 取消订阅“unregister”事件。
+     *
+     * @param { Callback<void> } [callback] - 可选，代理输入法被动注销时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offUnregister(callback?: Callback<void>): void;
+  }
+
+  /**
+   * 在以下API示例中，您必须首先使用[getProxyKeyboardDelegate]{@link inputMethodEngine.getProxyKeyboardDelegate}获取一个
+   * **ProxyKeyboardDelegate**实例，然后使用获取到的实例调用接口。
+   *
+   * @syscap SystemCapability.MiscServices.InputMethodFramework
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ProxyKeyboardDelegate {
+    /**
+     * 订阅关键事件。
+     *
+     * @param { InputKeyEventCallback } callback - 当关键事件发生时调用的回调。
+     *     如果key是事件订阅者处理的，那么回调应该是return true，否则返回false。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onKeyEvent(callback: InputKeyEventCallback): void;
+    /**
+     * 取消订阅关键事件。
+     *
+     * @param { InputKeyEventCallback } [callback] - 可选，当关键事件发生时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offKeyEvent(callback?: InputKeyEventCallback): void;
+
+    /**
+     * 订阅游标上下文更改。
+     *
+     * @param { CursorContextChangeCallback } callback - 当游标信息发生变化时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onCursorContextChange(callback: CursorContextChangeCallback): void;
+    /**
+     * 取消订阅游标上下文更改。
+     *
+     * @param { CursorContextChangeCallback } [callback] - 可选，当游标信息时调用的回调
+     *     改变。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offCursorContextChange(callback?: CursorContextChangeCallback): void;
+
+    /**
+     * 订阅选择更改。
+     *
+     * @param { SelectionChangeCallback } callback - 文本选择更改时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onSelectionChange(callback: SelectionChangeCallback): void;
+    /**
+     * 取消订阅选择更改。
+     *
+     * @param { SelectionChangeCallback } [callback] - 可选，当文本选择更改时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offSelectionChange(callback?: SelectionChangeCallback): void;
+
+    /**
+     * 订阅文本更改。
+     *
+     * @param { Callback<string> } callback - 文本更改时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onTextChange(callback: Callback<string>): void;
+    /**
+     * 取消订阅文本更改。
+     *
+     * @param { Callback<string> } [callback] - 可选，当文本更改时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offTextChange(callback?: Callback<string>): void;
+
+    /**
+     * 订阅输入文本属性更改。
+     *
+     * @param { Callback<EditorAttribute> } callback - 编辑器属性更改时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onEditorAttributeChanged(callback: Callback<EditorAttribute>): void;
+    /**
+     * 取消订阅输入文本属性更改。
+     *
+     * @param { Callback<EditorAttribute> } [callback] - 可选，当编辑器的属性更改时调用的回调。
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offEditorAttributeChanged(callback?: Callback<EditorAttribute>): void;
+  }
+
   /**
    * 枚举预上屏文本的下划线样式。
    *
@@ -5286,6 +5817,7 @@ declare namespace inputMethodEngine {
      * @since 26.1.0 dynamic&static
      */
     underlineColor?: int;
+  }
 }
 
 export default inputMethodEngine;

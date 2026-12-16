@@ -456,6 +456,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
@@ -481,6 +483,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
@@ -507,6 +511,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
@@ -810,6 +816,9 @@ declare namespace installer {
     /**
      * Destroys an app clone or a CLI sandbox app. This API uses a promise to return the result.
      *
+     * To destroy app clones or CLI sandbox apps for other local accounts, the permission
+     * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+     * 
      * @permission ohos.permission.UNINSTALL_CLONE_BUNDLE
      * @param { string } bundleName - Bundle name of the app clone or CLI sandbox app to be deleted.
      * @param { number } appIndex - Index of the app clone or CLI sandbox app to be deleted. Value range: [1, 5] and
@@ -891,6 +900,9 @@ declare namespace installer {
      * > This API does not support installing apps whose
      * > [appDistributionType]{@link ./bundleManager/ApplicationInfo:ApplicationInfo} is enterprise, enterprise_mdm, or
      * > enterprise_normal.
+     * 
+     * To install applications for other local accounts, the permission
+     * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
      *
      * @permission ohos.permission.INSTALL_BUNDLE
      * @param { string } bundleName - Bundle name of the application to install.

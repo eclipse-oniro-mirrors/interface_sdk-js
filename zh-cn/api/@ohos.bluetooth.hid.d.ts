@@ -20,12 +20,10 @@
 
 import type baseProfile from './@ohos.bluetooth.baseProfile';
 import { Callback } from './@ohos.base';
-/*** if arkts dynamic */
 import type common from './@ohos.bluetooth.common';
-/*** endif */
 
 /**
- * 本模块提供基于人机接口协议（Human Interface Device Profile，HID）技术的蓝牙人机交互能力，支
+ * 本模块提供基于人机接口协议（Human Interface Device Profile，[HID](docroot://connectivity/bluetooth/terminology.md#hid)）技术的蓝牙人机交互能力，支
  * 持获取连接状态等方法。
  *
  * 当本端设备被注册为HID设备的角色时，可以使用[HidDeviceProfile]{@link hid.HidDeviceProfile}相关接口，且仅支持与传统蓝牙类型设备连接和交互。
@@ -55,12 +53,12 @@ declare namespace hid {
   type BluetoothAddress = common.BluetoothAddress;
 
   /**
-   * 创建蓝牙HID Host实例。通过该实例可使用本端作为HID Host的接口，如：获取和其他设备间的蓝牙HID
+   * 创建蓝牙[HID Host](docroot://connectivity/bluetooth/terminology.md#hid-host)实例。通过该实例可使用本端作为HID Host的接口，如：获取和其他设备间的蓝牙HID
    * 连接状态。
    *
    * @returns { HidHostProfile } 返回HID Host实例。
-   *     该类继承于[BaseProfile]{@link hid.BaseProfile}，因此可以使用其父类中的方法。
-   *     和该实例角色相对应的是HID Device角色。
+   *     <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   *     <br>- 和该实例角色相对应的是[HID Device](docroot://connectivity/bluetooth/terminology.md#hid-device)角色。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -84,7 +82,7 @@ declare namespace hid {
      * 连接设备的HidHost服务。使用场景：当应用需要与蓝牙键盘、鼠标、游戏手柄等HID外设建立连接并进行输入交互时，调用此接口发起HID Host连接。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -111,7 +109,7 @@ declare namespace hid {
      * 断开连接设备的HidHost服务。使用场景：当HID设备不再使用、需要切换至其他HID设备、或需要释放蓝牙HID连接资源时，调用此接口断开当前HID Host连接。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -136,12 +134,12 @@ declare namespace hid {
   }
 
   /**
-   * 创建蓝牙HID Device实例。通过该实例可使用本端作为HID Device的接口，如：获取和其他设备间
+   * 创建蓝牙[HID Device](docroot://connectivity/bluetooth/terminology.md#hid-device)实例。通过该实例可使用本端作为HID Device的接口，如：获取和其他设备间
    * 的蓝牙HID连接状态。
    *
    * @returns { HidDeviceProfile } 返回HID Device实例。
-   *     该类继承于[BaseProfile]{@link hid.BaseProfile}，因此可以使用其父类中的方法。
-   *     和该实例角色相对应的是HID Host角色。
+   *     <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   *     <br>- 和该实例角色相对应的是[HID Host](docroot://connectivity/bluetooth/terminology.md#hid-host)角色。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -154,13 +152,13 @@ declare namespace hid {
   function createHidDeviceProfile(): HidDeviceProfile;
 
   /**
-   * 该实例表示蓝牙HID通信中的HID Device角色。
+   * 该实例表示蓝牙HID通信中的[HID Device](docroot://connectivity/bluetooth/terminology.md#hid-device)角色。
    *
-   * 该类继承于[BaseProfile]{@link hid.BaseProfile}，因此可以使用其父类中的方法。
-   * 使用该类的方法前，需通过[createHidDeviceProfile]{@link hid.createHidDeviceProfile}方法构造该类的实例。
-   * 通过该实例可以操作设备端的行为，如注册HID设备（[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}），发送报告（
+   * <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   * <br>- 使用该类的方法前，需通过[createHidDeviceProfile]{@link hid.createHidDeviceProfile}方法构造该类的实例。
+   * <br>- 通过该实例可以操作设备端的行为，如注册HID设备（[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}），发送报告（
    * [sendReport]{@link hid.HidDeviceProfile.sendReport}）等。
-   * 和该实例角色相对应的是HID Host。
+   * <br>- 和该实例角色相对应的是[HID Host](docroot://connectivity/bluetooth/terminology.md#hid-host)。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -171,11 +169,11 @@ declare namespace hid {
     /**
      * 应用注册HID设备能力，以便与HID主机（如电脑、手机）进行通信。使用callback异步回调。
      *
-     * 当应用调用该接口并注册成功后，可以通过调用[connect]{@link hid.HidDeviceProfile.connect}接口连接HID主机。
-     * 同一时间仅允许一个应用成功注册HID设备能力，同一应用重复注册将失败，注册成功后其他应用注册也将失败。
-     * 当应用不再需要HID设备能力时，需要主动调用[unregisterHidDevice]{@link hid.HidDeviceProfile.unregisterHidDevice}接口解除注册HID设备能力。
-     * 调用该接口时，应用必须处于前台，否则无法注册成功。
-     * 应用注册成功之后，若切换到后台，HID设备会自动解除注册，注册状态变化将通过回调上报给上层应用。
+     * <br>- 当应用调用该接口并注册成功后，可以通过调用[connect]{@link hid.HidDeviceProfile.connect}接口连接HID主机。
+     * <br>- 同一时间仅允许一个应用成功注册HID设备能力，同一应用重复注册将失败，注册成功后其他应用注册也将失败。
+     * <br>- 当应用不再需要HID设备能力时，需要主动调用[unregisterHidDevice]{@link hid.HidDeviceProfile.unregisterHidDevice}接口解除注册HID设备能力。
+     * <br>- 调用该接口时，应用必须处于前台，否则无法注册成功。
+     * <br>- 应用注册成功之后，若切换到后台，HID设备会自动解除注册，注册状态变化将通过回调上报给上层应用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { HidDeviceSdp } sdp - HID设备的服务能力记录，定义了设备类型、描述符等具体信息。
@@ -202,7 +200,7 @@ declare namespace hid {
     /**
      * 解除注册本端作为HID设备的能力，并释放所有相关资源。
      *
-     * 若调用该接口前，本端已通过调用[connect]{@link hid.HidDeviceProfile.connect}建立与HID主机的连接，调用后本端与HID主机的连接会被断开。
+     * <br>- 若调用该接口前，本端已通过调用[connect]{@link hid.HidDeviceProfile.connect}建立与HID主机的连接，调用后本端与HID主机的连接会被断开。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -223,15 +221,15 @@ declare namespace hid {
     /**
      * 向指定的HID主机发起连接。
      *
-     * 调用该接口前需要先调用[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}完成HID设备能力注册。
-     * 可通过订阅
-     * [on('connectionStateChange')](docroot://reference/apis-connectivity-kit/js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)
+     * <br>- 调用该接口前需要先调用[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}完成HID设备能力注册。
+     * <br>- 可通过订阅
+     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
      * 事件来感知连接是否成功。
-     * 当不需要连接时需调用[disconnect]{@link hid.HidDeviceProfile.disconnect}断开连接。此外，调用
+     * <br>- 当不需要连接时需调用[disconnect]{@link hid.HidDeviceProfile.disconnect}断开连接。此外，调用
      * [unregisterHidDevice]{@link hid.HidDeviceProfile.unregisterHidDevice}解除注册也会断开已有的HID主机连接。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { BluetoothAddress } deviceId -  需要连接的对端蓝牙设备地址信息，HID设备中不涉及rawAddressType，无需给定该参数。
+     * @param { BluetoothAddress } deviceId - 需要连接的对端蓝牙设备地址信息，HID设备中不涉及rawAddressType，无需给定该参数。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -252,7 +250,7 @@ declare namespace hid {
     /**
      * 断开与当前HID主机的连接，并释放相关的资源。
      *
-     * 调用成功后不影响当前HID设备的注册状态，应用仍处于已注册状态，可以再次调用[connect]{@link hid.HidDeviceProfile.connect}连接新的HID主机。
+     * <br>- 调用成功后不影响当前HID设备的注册状态，应用仍处于已注册状态，可以再次调用[connect]{@link hid.HidDeviceProfile.connect}连接新的HID主机。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -274,9 +272,9 @@ declare namespace hid {
     /**
      * 向已连接的HID主机发送报告数据。
      *
-     * 调用该接口前必须已调用[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}完成注册，并通过
+     * <br>- 调用该接口前必须已调用[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}完成注册，并通过
      * [connect]{@link hid.HidDeviceProfile.connect}建立与HID主机的连接。
-     * 报告数据的长度和内容必须与HID设备注册时通过[HidDeviceSdp]{@link hid.HidDeviceSdp}所定义的规范保持一致，否则HID主机将无法正确解析。
+     * <br>- 报告数据的长度和内容必须与HID设备注册时通过[HidDeviceSdp]{@link hid.HidDeviceSdp}所定义的规范保持一致，否则HID主机将无法正确解析。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { int } id - 对应HID设备注册时通过[HidDeviceSdp]{@link hid.HidDeviceSdp}提供的描述符中定义的报告ID，用于标识报告类型，对于不带ID的简单设备，此参数应设置为
@@ -302,9 +300,9 @@ declare namespace hid {
     /**
      * 回复已连接HID主机的特定请求。
      *
-     * 调用该接口前必须已调用[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}完成注册，并通过
+     * <br>- 调用该接口前必须已调用[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}完成注册，并通过
      * [connect]{@link hid.HidDeviceProfile.connect}建立与HID主机的连接。
-     * 通过订阅[onGetReport]{@link hid.HidDeviceProfile.onGetReport(callback: Callback<GetReportData>)}应用可以接收主机的请求。
+     * <br>- 通过订阅[onGetReport]{@link hid.HidDeviceProfile.onGetReport(callback: Callback<GetReportData>)}应用可以接收主机的请求。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { ReportType } type - 回复的报告类型，应与
@@ -334,7 +332,7 @@ declare namespace hid {
      * [onGetReport]{@link hid.HidDeviceProfile.onGetReport(callback: Callback<GetReportData>)}或
      * [onSetReport]{@link hid.HidDeviceProfile.onSetReport(callback: Callback<SetReportData>)}回调后，当数据不符合预期时进行错误回复。
      *
-     * 调用该接口前必须已调用[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}完成注册，并通过
+     * <br>- 调用该接口前必须已调用[registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice}完成注册，并通过
      * [connect]{@link hid.HidDeviceProfile.connect}建立与HID主机的连接。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -357,7 +355,7 @@ declare namespace hid {
     reportError(error: ErrorReason): void;
 
     /**
-     * 订阅HID主机向HID设备发送的GET_REPORT传输请求事件，使用callback异步回调。收到回调后可以通过调
+     * 订阅HID主机向HID设备发送的[GET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)传输请求事件，使用callback异步回调。收到回调后可以通过调
      * 用接口[replyReport]{@link hid.HidDeviceProfile.replyReport}进行回复。当收到的数据不符合预期时，可以通过调用接口
      * [reportError]{@link hid.HidDeviceProfile.reportError}进行回复。
      *
@@ -377,7 +375,7 @@ declare namespace hid {
     onGetReport(callback: Callback<GetReportData>): void;
 
     /**
-     * 取消订阅主机向HID设备发出的GET_REPORT传输请求事件的回调。使用callback异步回调。
+     * 取消订阅主机向HID设备发出的[GET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)传输请求事件的回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<GetReportData> } [callback] - 指定取消订阅的回调函数通知。若传参，则需与
@@ -397,7 +395,7 @@ declare namespace hid {
     offGetReport(callback?: Callback<GetReportData>): void;
 
     /**
-     * 订阅HID主机向HID设备发送的SET_REPORT传输请求事件，使用callback异步回调。当收到的数据不符合预
+     * 订阅HID主机向HID设备发送的[SET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)传输请求事件，使用callback异步回调。当收到的数据不符合预
      * 期时，可以通过调用接口[reportError]{@link hid.HidDeviceProfile.reportError}进行回复。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -416,7 +414,7 @@ declare namespace hid {
     onSetReport(callback: Callback<SetReportData>): void;
 
     /**
-     * 取消订阅主机向HID设备发出的SET_REPORT传输请求事件的回调。使用callback异步回调。
+     * 取消订阅主机向HID设备发出的[SET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)传输请求事件的回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<SetReportData> } [callback] - 指定取消订阅的回调函数通知。若传参，则需与
@@ -454,7 +452,7 @@ declare namespace hid {
     onInterruptDataReceived(callback: Callback<InterruptData>): void;
 
     /**
-     * 取消订阅主机通过中断传输通道发送数据事件的回调。使用callback异步回调。
+     * 取消订阅主机通过中断传输通道发送数据事件的回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<InterruptData> } [callback] - 指定取消订阅的回调函数通知。若传参，则需与
@@ -474,7 +472,7 @@ declare namespace hid {
     offInterruptDataReceived(callback?: Callback<InterruptData>): void;
 
     /**
-     * 订阅HID主机向HID设备发送的SET_PROTOCOL请求事件，使用callback异步回调。
+     * 订阅HID主机向HID设备发送的[SET_PROTOCOL](docroot://connectivity/bluetooth/terminology.md#hid)请求事件，使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<ProtocolData> } callback - 回调函数。返回收到的协议数据。
@@ -492,7 +490,7 @@ declare namespace hid {
     onSetProtocol(callback: Callback<ProtocolData>): void;
 
     /**
-     * 取消订阅主机向HID设备发送的SET_PROTOCOL请求事件的回调。使用callback异步回调。
+     * 取消订阅主机向HID设备发送的[SET_PROTOCOL](docroot://connectivity/bluetooth/terminology.md#hid)请求事件的回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<ProtocolData> } [callback] - 指定取消订阅的回调函数通知。若传参，则需与
@@ -530,7 +528,7 @@ declare namespace hid {
     onVirtualCableUnplug(callback: Callback<void>): void;
 
     /**
-     * 取消订阅主机断开HID虚拟链路事件的回调。使用callback异步回调。
+     * 取消订阅主机断开HID虚拟链路事件的回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<void> } [callback] - 指定取消订阅的回调函数通知。若传参，则需与
@@ -551,8 +549,8 @@ declare namespace hid {
   }
 
   /**
-   * 描述HID设备在服务发现协议（SDP）中的服务注册配置。该结构定义了HID设备的身份标识、能力描述和协议特征，是HID主机发现、识别和连接
-   * HID设备的关键参数。
+   * 描述HID设备在服务发现协议（[SDP](docroot://connectivity/bluetooth/terminology.md#sdp)）中的服务注册配置。该结构定义了HID设备的身份标识、能力描述和协议特征，是HID主
+   * 机发现、识别和连接HID设备的关键参数。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -597,7 +595,7 @@ declare namespace hid {
      */
     subclass: Subclass;
     /**
-     * 用于标识蓝牙HID设备功能定义的描述符。描述符会为每个支持的报告分配一个唯一的ID， 并详细定义该ID下报告的长度、结构与各字段含义。填写时需要遵循USB HID规范。
+     * 用于标识蓝牙HID设备功能定义的描述符。描述符会为每个支持的报告分配一个唯一的ID， 并详细定义该ID下报告的长度、结构与各字段含义。填写时需要遵循[USB HID](https://www.usb.org/hid)规范。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -644,7 +642,7 @@ declare namespace hid {
      */
     tokenBucketSize?: int;
     /**
-     * 最大传输速率限制，取值范围[0, +∞)，单位为Byte/s，默认为0，表示没有传输速率限制。
+     * 最大传输速率限制，单位为Byte/s。默认为0，表示没有传输速率限制。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -673,9 +671,8 @@ declare namespace hid {
   }
 
   /**
-   * 描述HID主机向HID设备发送的GET_REPORT传输请求事件的信息。
+   * 描述HID主机向HID设备发送的[GET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)传输请求事件的信息。
    *
-   * @typedef GetReportData
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
    * @since 23 dynamic
@@ -713,7 +710,7 @@ declare namespace hid {
   }
 
   /**
-   * 描述HID主机向HID设备发送的SET_REPORT传输请求事件的信息。
+   * 描述HID主机向HID设备发送的[SET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)传输请求事件的信息。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -905,6 +902,12 @@ declare namespace hid {
   /**
    * 枚举，报告类型。
    *
+   * | 名称                | 值| 说明                    |
+   * | --------------------| --| -----------------------|
+   * | REPORT_TYPE_INPUT   | 1 | 输入报告，表示由本端向HID主机发送的数据。|
+   * | REPORT_TYPE_OUTPUT  | 2 | 输出报告，表示HID主机向本端发送的数据。  |
+   * | REPORT_TYPE_FEATURE | 3 | 特征报告，表示双向传输的配置数据。       |
+   *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
    * @since 23 dynamic
@@ -943,6 +946,12 @@ declare namespace hid {
   /**
    * 枚举，描述HID设备与主机之间连接的服务类型。
    *
+   * | 名称                 | 值| 说明              |
+   * | --------------------| --| ----------------- |
+   * | SERVICE_NO_TRAFFIC  | 0 | 低功耗模式，仅维持连接，不传输应用数据，功耗最低。   |
+   * | SERVICE_BEST_EFFORT | 1 | 高速模式，传输速率最快，但是数据包可能丢失或乱序，适用于对延迟敏感但对丢包不敏感的场景。   |
+   * | SERVICE_GUARANTEED  | 2 | 可靠模式，传输速度稍慢，但是保证数据正确送达，适用于文件传输等场景。   |
+   *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
    * @since 23 dynamic
@@ -980,6 +989,15 @@ declare namespace hid {
 
   /**
    * 枚举，描述错误原因。
+   *
+   * | 名称                   | 值 | 说明                  |
+   * | -----------------------| --| --------------------- |
+   * | RSP_SUCCESS            | 0 | 成功无异常。           |
+   * | RSP_NOT_READY          | 1 | 设备未准备好处理请求。建议主机稍后重试。  |
+   * | RSP_INVALID_REPORT_ID  | 2 | 无效的报告ID。建议主机确认当前支持的ID列表，并使用正确的ID重发消息。         |
+   * | RSP_UNSUPPORTED_REQ    | 3 | 当前请求不支持，建议主机检查当前请求类型或报告类型是否在当前协议模式下被本端支持。       |
+   * | RSP_INVALID_PARAM      | 4 | 无效参数。建议主机检查请求中的参数是否超出本端声明的范围或不符合报告描述符的定义。             |
+   * | RSP_UNKNOWN            |14 | 未知错误原因。建议主机记录错误上下文并重试。         |
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly

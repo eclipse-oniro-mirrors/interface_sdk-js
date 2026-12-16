@@ -6288,6 +6288,75 @@ declare namespace audio {
      * @since 24 dynamic&static
      */
     setAudioSessionBehavior(behavior: int): void;
+
+    /**
+     * Enables or disables the system fade-in effect of an application when the system audio focus is paused and the
+     * playback resumes.
+     *
+     * When the audio stream is paused due to focus preemption and resumes playback after focus is restored, the system
+     * fade-in effect causes the volume to gradient from 0 to the target volume.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This MPI must be called before {@link AudioSessionManager.activateAudioSession}. This MPI takes effect only
+     * > for audio streams after the AudioSession is activated.
+     * > - This interface takes effect only when the app is interrupted. It is used to control the fade-in effect of the
+     * > app. After the app is disabled, the fade-in effect will not be generated when the app resumes playback.
+     * > - If {@link AudioRenderer.setSystemFadeInEnabled} and this interface are invoked at the same time, the setting
+     * > of {@link AudioRenderer.setSystemFadeInEnabled} takes effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-in effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-in feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-in effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     The internal AudioSession object does not exist.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeInEnabled(enabled: boolean): void;
+
+    /**
+     * Enables or disables the system fade-out effect of an application when the system audio focus is interrupted or
+     * the audio stream is paused.
+     *
+     * When the audio focus is interrupted, the system fades the volume from the current value to 0 before pausing or
+     * stopping the audio stream.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This MPI must be called before {@link AudioSessionManager.activateAudioSession}. This MPI takes effect only
+     * > for audio streams after the AudioSession is activated.
+     * > - This interface takes effect only when the app is the interrupter. It is used to control the fade-out effect
+     * > of the interrupted party. Even if the interrupted party does not disable the fade effect itself, the fade
+     * > effect does not occur when it is disabled.
+     * > - If {@link AudioRenderer.setSystemFadeOutEnabled} and this interface are invoked at the same time, the setting
+     * > of {@link AudioRenderer.setSystemFadeOutEnabled} takes effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-out effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-out feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-out effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     The internal AudioSession object does not exist.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeOutEnabled(enabled: boolean): void;
   }
 
   /**
@@ -7256,6 +7325,17 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     factoryResetVolumeParameters(): Promise<void>;
+
+    /**
+     * Obtains the volume percentage set by the system for the current application. The value ranges from 0 to 100.
+     * {@link getAppVolumePercentage} returns the volume set by the application itself,
+     * while this API returns the volume set for the application via the system volume bar.
+     * @returns { int } Volume percentage set by the system for the application. The value ranges from 0 to 100.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getAppVolumePercentageSetByUser(): int;
   }
 
   /**
@@ -8158,6 +8238,33 @@ declare namespace audio {
   }
 
   /**
+   * File type for audio effect.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum AudioEffectFileType {
+    /**
+     * Customization HRTF file type.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_HRTF_FILE = 0,
+    /**
+     * Customization XML file type.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_XML_FILE = 1
+  }
+
+  /**
    * Implements audio spatialization management.
    * @typedef AudioSpatializationManager
    * This interface implements spatial audio management.
@@ -8899,6 +9006,31 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     downloadPersonalizedHRTF(hrtfDescriptor: AudioHRTFAnonymousDescriptor): Promise<void>;
+
+    /**
+     * Downloads the audio effect file to the system through the file descriptor.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } fd - File descriptor of the audio effect file.
+     * @param { long } length - Size of the entire audio effect file, in bytes. The maximum allowed file size is 10 MB.
+     * @param { AudioEffectFileType } fileType - Type of the audio effect file.
+     * @returns { Promise<void> } Promise used to return the result.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 6800101 - Parameter verification failed, The parameter value is invalid.
+     * @throws { BusinessError } 6800105 - Processing timeout. Task takes too long.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
+     * @syscap SystemCapability.Multimedia.Audio.Spatialization
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    downloadAudioEffectFile(fd: int, length: long, fileType: AudioEffectFileType): Promise<void>;
   }
 
   /**
@@ -12434,6 +12566,75 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     standby(on: boolean): Promise<void>;
+
+    /**
+     * Enables or disables the system fade-in effect of the audio stream when the system audio focus is paused and the
+     * playback resumes.
+     *
+     * When the audio stream is paused due to focus preemption and resumes playback after focus is restored, the system
+     * fade-in effect causes the volume to gradient from 0 to the target volume.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This interface must be called before {@link AudioRenderer.start}.
+     * > - This interface takes effect only when the audio stream is interrupted. It is used to control the fade-in
+     * > effect of the audio stream. After the interface is disabled, the fade-in effect is not generated when the audio
+     * > stream is resumed.
+     * > - If this interface and {@link AudioSessionManager.setSystemFadeInEnabled} are invoked at the same time, the
+     * > settings of this interface take effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-in effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-in feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-in effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     <br>1. The current audio stream is running;
+     *     <br>2. The current stream type does not support the fade-in effect.
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeInEnabled(enabled: boolean): void;
+
+    /**
+     * Enables or disables the system fade-out effect of the audio stream when the system audio focus is interrupted or
+     * the audio stream is paused.
+     *
+     * When the audio focus is interrupted, the system fade effect will cause the volume to fade from the current value
+     * to 0.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * > - This interface must be called before {@link AudioRenderer.start}.
+     * > - This API takes effect only when the audio stream is interrupted. It is used to control the fade-out effect of
+     * > the interrupted party. After the function is disabled, the fade-out effect is not generated on the interrupted
+     * > party.
+     * > - If this interface and {@link AudioSessionManager.setSystemFadeOutEnabled} are invoked at the same time, the
+     * > settings of this interface take effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-out effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-out feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-out effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     <br>1. The current audio stream is running;
+     *     <br>2. The current stream type does not support the fade-out effect.
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeOutEnabled(enabled: boolean): void;
   }
 
   /**
@@ -12466,7 +12667,13 @@ declare namespace audio {
      */
     SOURCE_TYPE_MIC = 0,
     /**
-     * Voice recognition source.
+     * Audio source of the speech recognition recording. This type of recording policy preferentially considers the
+     * delay. When a wireless headset is used, the system preferentially selects the local microphone as the recording
+     * device. It is recommended that the microphone be used in half duplex scenarios for single speech recognition,
+     * such as voice input and voice translation. Since API version 26.1.0,
+     * {@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION} is recommended for full duplex
+     * scenarios of continuous voice conversations, such as AI voice assistants. The recording device selection policy
+     * is preferentially based on the output device, which has better echo cancellation effect.
      *
      * @syscap SystemCapability.Multimedia.Audio.Core
      * @crossplatform [since 12]
@@ -12572,7 +12779,24 @@ declare namespace audio {
      * @stagemodelonly
      * @since 23 dynamic&static
      */
-    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19
+    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19,
+
+    /**
+     * Audio source of the AI conversation recording. For
+     * {@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION} of the same voice type, delay is
+     * considered first in the recording policy. When a wireless headset is used, the system preferentially selects the
+     * local microphone as the recording device. It is recommended that the microphone be used in half duplex scenarios
+     * for single speech recognition, such as voice input and voice translation. The recording policy of the AI dialog
+     * type preferentially considers the voice dialog interaction experience. The recording device preferentially
+     * follows the output device to ensure the echo cancellation effect. It is recommended that the recording policy be
+     * used in full duplex scenarios of continuous AI dialogs, such as the AI voice assistant.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SOURCE_TYPE_AI_CONVERSATION = 23
   }
 
   /**
@@ -12728,19 +12952,17 @@ declare namespace audio {
      */
     playbackCaptureConfig?: AudioPlaybackCaptureConfig;
     /**
-     * Perfered input device for this audio capturer. The preferredInputDevice must be an input device, and
-     * the source type in {@link captureInfo} must be {@link SourceType#SOURCE_TYPE_RECONGITION} or
-     * {@link SourceType#SOURCE_TYPE_VOICE_TRANSCRIPTION}, otherwise this parameter will be ignored.
-     * If the user does not specify a device, the system automatically selects the recording device for
-     * the audio capturer. When the user specifies a prefer device to
-     * create a recongition or transcription recording,
-     *
-     * 1) If the prefer device is online, the current audiocapturer may use the preferred device for
-     * recording; if the prefer device goes offline during operation, the system automatically selects
-     * a recording device.
-     * 2) If the prefer device is offline, the system automatically selects a recording device;
-     * if the prefer device comes online during operation, it may switch to the prefer device for recording.
-     * Users can query the device which is in use by {@link AudioCapturer#getCurrentAudioCapturerChangeInfo}.
+     * Indicates the preferred input device of the current audio collector. The preference device must be an input
+     * device, and the recording source type of the audio collector must be [SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}
+     * or [SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION}.
+     * Otherwise, this parameter is ignored. In API 26.1.0, the [SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}
+     * recording source type is supported. If the caller does not specify a device, the system automatically selects a
+     * recording device for the audio collector. When the caller specifies a preferred device to create a recording
+     * stream: 1. If the device is online, the current audio collector can use the device to record. If the preferred
+     * device is offline during operation, the system automatically selects another recording device. 2. If the device
+     * is offline, the system will automatically select another recording device. If the preferred device goes online
+     * during operation, you can switch to the preferred device for recording. The caller can also use [AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}
+     * to query the device in use.
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
@@ -12834,20 +13056,17 @@ declare namespace audio {
      */
     capturerInfo: AudioCapturerInfo;
     /**
-     * Prefered input device for this audio capturer.
-     * The preferred device must be an input device, and the source type in
-     * {@link captureInfo} must be {@link SourceType#SOURCE_TYPE_VOICE_RECOGNITION},
-     * {@link SourceType#SOURCE_TYPE_VOICE_TRANSCRIPTION} or {@link SourceType#SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT},
-     * otherwise this parameter will be ignored.
-     * If the user does not specify a device, the system will automatically select the recording device for
-     * the audio capturer.
-     * When the user specifies a preferred device:
-     * 1) If the preferred device is online, the current audio capturer may use the preferred device for
-     * recording. If the preferred device becomes offline during recording, the system will select
-     * another device.
-     * 2) If the preferred device is offline, the system will select a recording device.
-     * If the preferred device becomes online during recording, it may switch to the preferred device.
-     * The user can query the selected device by {@link AudioCapturer#getCurrentAudioCapturerChangeInfo}.
+     * Indicates the preferred input device of the current audio collector. The preferred device must be an input
+     * device, and the recording source type of the audio collector must be [SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}, [SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION},
+     * or [SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT}.
+     * Otherwise, this parameter is ignored. In API 26.1.0, the [SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}
+     * recording source type is supported. If the caller does not specify a device, the system automatically selects a
+     * recording device for the audio collector. When the caller specifies a preferred device to create a recording
+     * stream: 1. If the device is online, the current audio collector can use the device to record. If the preferred
+     * device is offline during operation, the system automatically selects another recording device. 2. If the device
+     * is offline, the system will automatically select another recording device. If the preferred device goes online
+     * during operation, you can switch to the preferred device for recording. The caller can also use [AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}
+     * to query the device in use.
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi

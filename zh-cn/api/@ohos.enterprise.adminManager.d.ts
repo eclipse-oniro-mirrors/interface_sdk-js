@@ -243,6 +243,15 @@ declare namespace adminManager {
     MANAGED_EVENT_POLICIES_CHANGED = 11,
 
     /**
+     * 网卡接口状态变化事件。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MANAGED_EVENT_INTERFACE_STATE_CHANGE = 12,
+
+    /**
      * 密码认证失败事件。
      *
      * **起始版本**：26.1.0
@@ -1115,6 +1124,55 @@ declare namespace adminManager {
    * @since 26.1.0
    */
   function unsubscribeSmsEvent(): void;
+
+  /**
+   * 订阅监听通知到达事件
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function subscribeNotificationEvent(): void;
+
+  /**
+   * 取消订阅监听通知到达事件
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function unsubscribeNotificationEvent(): void;
+
+  /**
+   * 解除激活当前设备管理应用并卸载自身。
+   * 卸载前会清除该应用下发的全部设备管理策略，应用分身随主应用一并卸载。
+   *
+   * @permission ohos.permission.ENTERPRISE_DEACTIVATE_DEVICE_ADMIN
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200005 - Failed to deactivate the administrator application of the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200027 - Failed to uninstall the device management application.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function uninstallSelf(): Promise<void>;
 
   /**
    * 企业管理员应用信息

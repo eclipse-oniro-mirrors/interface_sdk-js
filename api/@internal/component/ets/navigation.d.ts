@@ -2141,6 +2141,18 @@ declare interface NavigationTitleOptions {
    * @since 26.0.0 dynamic
    */
   systemMaterial?: Material;
+
+  /**
+   * Vibrancy mode of the text and icons in the title bar.
+   *
+   * Default value: **VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  vibrancyMode?: VibrancyMode;
 }
 
 /**

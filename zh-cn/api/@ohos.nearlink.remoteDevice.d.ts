@@ -173,8 +173,7 @@ declare namespace remoteDevice {
    * @atomicservice [since 26.1.0]
    * @since 26.0.0 dynamic
    * @since 26.0.1 static
-   * @see [offPairingStateChange]{@link remoteDevice.offPairingStateChange(callback?: Callback<PairingStateParam>):
-   *     void}
+   * @see [offPairingStateChange]{@link remoteDevice.offPairingStateChange(callback?: Callback<PairingStateParam>): void}
    *     取消订阅配对状态变化事件。
    */
   function onPairingStateChange(callback: Callback<PairingStateParam>): void;
@@ -221,8 +220,7 @@ declare namespace remoteDevice {
    * @atomicservice [since 26.1.0]
    * @since 26.0.0 dynamic
    * @since 26.0.1 static
-   * @see [offConnectionStateChange]{@link remoteDevice.offConnectionStateChange(callback?:
-   *     Callback<ConnectionStateParam>): void}
+   * @see [offConnectionStateChange]{@link remoteDevice.offConnectionStateChange(callback?: Callback<ConnectionStateParam>): void}
    *     取消订阅连接状态变化事件。
    */
   function onConnectionStateChange(callback: Callback<ConnectionStateParam>): void;
@@ -244,8 +242,7 @@ declare namespace remoteDevice {
    * @atomicservice [since 26.1.0]
    * @since 26.0.0 dynamic
    * @since 26.0.1 static
-   * @see [onConnectionStateChange]{@link remoteDevice.onConnectionStateChange(callback:
-   *     Callback<ConnectionStateParam>): void}
+   * @see [onConnectionStateChange]{@link remoteDevice.onConnectionStateChange(callback: Callback<ConnectionStateParam>): void}
    *     订阅连接状态变化事件。
    */
   function offConnectionStateChange(callback?: Callback<ConnectionStateParam>): void;
@@ -461,6 +458,57 @@ declare namespace remoteDevice {
      * @since 26.0.1 static
      */
     disconnect(): Promise<void>;
+
+    /**
+     * 使能远端设备的自动连接。使用Promise异步回调。使能后，远端设备可连接时，系统自动发起连接；连接断开后，
+     * 系统自动发起重连，直至调用[remoteDevice.disableAutoConnect]{@link remoteDevice.RemoteDevice.disableAutoConnect}。
+     *
+     * 调用本接口前，远端设备必须已与本端设备配对。与[remoteDevice.connect]{@link remoteDevice.RemoteDevice.connect}
+     * 发起的一次性连接请求不同，本接口对同一远端设备只需调用一次，重复调用不产生额外效果。连接状态变化通过
+     * [remoteDevice.onConnectionStateChange]{@link remoteDevice.onConnectionStateChange}上报。
+     *
+     * > **注意**：
+     * >
+     * > 调用方应用退出或星闪关闭后使能失效，需重新使能。本接口的Promise用于返回使能结果，而非连接结果。
+     *
+     * @permission ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 36100003 - NearLink disabled.
+     * @throws { BusinessError } 36100099 - Operation failed. Possible causes: The remote device is not paired
+     *     with the local device.
+     * @syscap SystemCapability.Communication.NearLink.Base
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     * @see [disableAutoConnect]{@link remoteDevice.RemoteDevice.disableAutoConnect(): Promise<void>}
+     *     取消自动连接的使能。
+     */
+    enableAutoConnect(): Promise<void>;
+
+    /**
+     * 取消远端设备自动连接的使能。使用Promise异步回调。仅取消后续的自动连接与自动重连，不会断开已建立的连接。
+     *
+     * 本接口不会终止正在建立的连接；自动连接未使能时，本接口无效果。如需断开当前连接，请使用
+     * [remoteDevice.disconnect]{@link remoteDevice.RemoteDevice.disconnect}。
+     *
+     * @permission ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 36100003 - NearLink disabled.
+     * @throws { BusinessError } 36100099 - Operation failed.
+     * @syscap SystemCapability.Communication.NearLink.Base
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     * @see [enableAutoConnect]{@link remoteDevice.RemoteDevice.enableAutoConnect(): Promise<void>}
+     *     使能自动连接。
+     */
+    disableAutoConnect(): Promise<void>;
 
     /**
      * 获取和远端设备的配对状态。
@@ -869,7 +917,7 @@ declare namespace remoteDevice {
      */
     NO_PASSKEY_CONFIRMATION = 0,
     /**
-     * 表示通行码鉴权方式，用户需在一端设备输入另一端设备显示的配对码。
+     * 表示通行码鉴权方式，用户需在一端设备输入另一端设备显示的配对通行码。
      *
      * @syscap SystemCapability.Communication.NearLink.Base
      * @stagemodelonly

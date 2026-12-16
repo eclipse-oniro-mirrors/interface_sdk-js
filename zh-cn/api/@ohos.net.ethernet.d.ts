@@ -39,40 +39,44 @@ declare namespace ethernet {
   type HttpProxy = connection.HttpProxy;
 
   /**
-   * 获取指定网络接口信息，使用callback异步回调。
+   * 获取指定网络接口信息。使用callback异步回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { string } iface - 指定网络接口。
+   * @param { string } iface - 以太网网卡名称，如"eth0"，可通过getMacAddress获取。非以太网网卡或名称不存在时返回2201005。
    * @param { AsyncCallback<InterfaceConfiguration> } callback - 回调函数。返回指定网络接口信息。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 2200001 - Invalid parameter value.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
    * @throws { BusinessError } 2200003 - System internal error.
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 9 dynamic
    * @since 26.0.1 static
    */
   function getIfaceConfig(iface: string, callback: AsyncCallback<InterfaceConfiguration>): void;
 
   /**
-   * 获取指定网络接口信息，使用Promise异步回调。
+   * 获取指定网络接口信息。使用Promise异步回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { string } iface - 指定网络接口。
-   * @returns { Promise<InterfaceConfiguration> } 以Promise形式返回接口信息。
+   * @param { string } iface - 以太网网卡名称，如"eth0"，可通过getMacAddress获取。非以太网网卡或名称不存在时返回2201005。
+   * @returns { Promise<InterfaceConfiguration> } Promise对象，返回接口信息。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 2200001 - Invalid parameter value.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
    * @throws { BusinessError } 2200003 - System internal error.
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 9 dynamic
    * @since 26.0.1 static
    */
@@ -199,63 +203,71 @@ declare namespace ethernet {
   function getAllActiveIfaces(): Promise<Array<string>>;
 
   /**
-   * 注册网卡热插拔事件，使用callback异步回调。
+   * 注册监听以太网卡状态变化的事件。
+   *
+   * 该事件在以太网卡接入、移除或链路激活状态变化时触发。注册监听后不会立即收到当前网卡状态的通知，只有状态发生变化时才会触发回调。
+   * 同一个回调函数重复调用on只会生效一次，不会收到重复通知；如需注册多个监听，请使用不同的回调函数，各回调函数都会收到事件通知。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { 'interfaceStateChange' } type - 订阅的事件类型，'interfaceStateChange'。
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the
-   *     result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - 回调函数。返回以太网卡状态信息。 [since 11]
+   * @param { 'interfaceStateChange' } type - 订阅的事件类型。'interfaceStateChange'：注册监听以太网卡状态变化的事件。
+   * @param { Callback<{ iface: string, active: boolean }> } callback - 回调函数，用于返回结果。 [since 10 - 10]
+   * @param { Callback<InterfaceStateInfo> } callback - 回调函数，返回以太网卡状态信息。 [since 11]
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
-   * @throws { BusinessError } 401 - Parameter error.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 10 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 10 dynamic
    */
   function on(type: 'interfaceStateChange', callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注册以太网接口激活状态变化的回调。
+   * 注册监听以太网卡状态变化的事件。
+   *
+   * 该事件在以太网卡接入、移除或链路激活状态变化时触发。注册监听后不会立即收到当前网卡状态的通知，只有状态发生变化时才会触发回调。
+   * 同一个回调函数重复调用onInterfaceStateChange只会生效一次，不会收到重复通知；如需注册多个监听，请使用不同的回调函数，各回调函数都会收到事件通知。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } callback - 入参iface表示以太网接口，
-   *     active表示接口是否激活。
+   * @param { Callback<InterfaceStateInfo> } callback - 回调函数，返回以太网卡状态信息。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 26.0.1 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 26.0.1 static
    */
   function onInterfaceStateChange(callback: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注销网卡热插拔事件，使用callback异步回调。
+   * 注销监听以太网卡状态变化的事件。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { 'interfaceStateChange' } type - 订阅的事件类型，'interfaceStateChange'。
-   * @param { Callback<{ iface: string, active: boolean }> } callback - Callback used to return the
-   *     result. [since 10 - 10]
-   * @param { Callback<InterfaceStateInfo> } callback - 回调函数。返回以太网卡状态信息。 [since 11]
+   * @param { 'interfaceStateChange' } type - 取消订阅的事件类型。'interfaceStateChange'：注销监听以太网卡状态变化的事件。
+   * @param { Callback<{ iface: string, active: boolean }> } callback - 回调函数，用于返回结果。 [since 10 - 10]
+   * @param { Callback<InterfaceStateInfo> } callback - 回调函数。可以指定传入callback取消对应的订阅，也可以不指定callback注销所有订阅。 [since 11]
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
-   * @throws { BusinessError } 401 - Parameter error.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 10 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 10 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 10 dynamic
    */
   function off(type: 'interfaceStateChange', callback?: Callback<InterfaceStateInfo>): void;
 
   /**
-   * 注销以太网接口激活状态变化的回调。
+   * 注销监听以太网卡状态变化的事件。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { Callback<InterfaceStateInfo> } [callback] - 入参iface表示以太网接口，
-   *     active表示接口是否激活。
+   * @param { Callback<InterfaceStateInfo> } [callback] - 回调函数。可以指定传入callback取消对应的订阅，也可以不指定callback注销所有订阅。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 26.0.1 - 26.0.1]
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 26.0.1 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 26.0.1 static
    */
   function offInterfaceStateChange(callback?: Callback<InterfaceStateInfo>): void;
@@ -275,15 +287,17 @@ declare namespace ethernet {
   function getMacAddress(): Promise<Array<MacAddressInfo>>;
 
   /**
-   * 获取本机以太网卡的设备信息（如供应商名称、产品名称、最大连接速率等）使用Promise异步回调。
+   * 获取本机以太网网卡的设备信息（如供应商名称、产品名称、最大连接速率等）。使用Promise异步回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
    * @returns { Promise<Array<EthernetDeviceInfos>> } Promise对象，返回本次执行结果。成功返回以太网设备信息列表，失败返回对应错误码。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 20 - 26.0.1]
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 20 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 20 dynamic
    * @since 26.0.1 static
    */
@@ -344,7 +358,8 @@ declare namespace ethernet {
    * 以太网连接配置网络信息。
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 9 dynamic
    * @since 26.0.1 static
    */
@@ -353,66 +368,73 @@ declare namespace ethernet {
      * 以太网连接配置模式。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     mode: IPSetMode;
     /**
-     * 以太网连接静态配置ip信息，地址值范围：0-255.0-255.0-255.0-255（DHCP模式无需配置）。
+     * 静态IP地址。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     ipAddr: string;
 
     /**
-     * 以太网连接静态配置路由信息，地址值范围：0-255.0-255.0-255.0-255（DHCP模式无需配置）。
+     * 静态路由。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     route: string;
 
     /**
-     * 以太网连接配置网关信息，地址值范围：0-255.0-255.0-255.0-255（DHCP模式无需配置）。
+     * 网关。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     gateway: string;
 
     /**
-     * 以太网连接配置子网掩码，地址值范围：0-255.0-255.0-255.0-255（DHCP模式无需配置）。
+     * 子网掩码（点分十进制）。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     netMask: string;
 
     /**
-     * 以太网连接配置dns服务地址，地址值范围：0-255.0-255.0-255.0-255（DHCP模式无需配置）多地址间用“,”隔开。
+     * DNS服务器地址。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
     dnsServers: string;
 
     /**
-     * 以太网连接代理配置信息，默认情况下不配置任何代理信息。
+     * HTTP代理配置。未配置代理时不返回该字段。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 10 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 10 dynamic
      * @since 26.0.1 static
      */
@@ -423,7 +445,9 @@ declare namespace ethernet {
    * 监听以太网卡状态变化。
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 11 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @stagemodelonly
    * @since 11 dynamic
    * @since 26.0.1 static
    */
@@ -432,16 +456,18 @@ declare namespace ethernet {
      * 以太网卡名称。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
     iface: string;
     /**
-     * 以太网卡是否处于激活状态。true表示激活，false表示未激活。
+     * 以太网卡是否处于激活状态。true表示激活，false表示未激活。该字段仅反映链路状态，不代表网卡已配置IP地址。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
@@ -452,7 +478,8 @@ declare namespace ethernet {
    * 以太网连接模式。
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 9 dynamic
    * @since 26.0.1 static
    */
@@ -461,7 +488,8 @@ declare namespace ethernet {
      * 以太网连接静态配置网络信息。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -471,7 +499,8 @@ declare namespace ethernet {
      * 以太网连接动态配置网络信息。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -481,7 +510,8 @@ declare namespace ethernet {
      * LAN连接静态配置网络信息。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
@@ -491,7 +521,8 @@ declare namespace ethernet {
      * LAN连接动态配置网络信息。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 11 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 11 dynamic
      * @since 26.0.1 static
      */
@@ -529,16 +560,18 @@ declare namespace ethernet {
    * 以太网设备信息。
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 20 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 20 dynamic
    * @since 26.0.1 static
    */
   export interface EthernetDeviceInfos {
     /**
-     * 网络接口名。
+     * 网卡名称。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -548,7 +581,8 @@ declare namespace ethernet {
      * 设备名称。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -558,7 +592,8 @@ declare namespace ethernet {
      * 设备连接模式。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -568,7 +603,8 @@ declare namespace ethernet {
      * 供应商名称。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -578,7 +614,8 @@ declare namespace ethernet {
      * 供应商标识号。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -588,17 +625,19 @@ declare namespace ethernet {
      * 产品名称。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
     productName: string;
 
     /**
-     * 最大连接速率。
+     * 最大连接速率，单位为 Mb/s。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -610,7 +649,8 @@ declare namespace ethernet {
    * 以太网设备连接模式。
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 20 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 20 dynamic
    * @since 26.0.1 static
    */
@@ -619,7 +659,8 @@ declare namespace ethernet {
      * 以太网设备为内置连接模式。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */
@@ -629,7 +670,8 @@ declare namespace ethernet {
      * 以太网设备为外接连接模式。例如，以太网设备通过USB连接。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 20 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 20 dynamic
      * @since 26.0.1 static
      */

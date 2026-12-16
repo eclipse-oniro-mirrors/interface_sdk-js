@@ -1182,7 +1182,7 @@ declare namespace webview {
     /**
      * 清除被JavaScript存储API使用的所有存储数据，这包括Web SQL数据库和HTML5支持的Web存储API。
      *
-     * @param { boolean } incognito - true表示删除所有隐私模式下内存中的web数据，false表示删除正常非隐私模式下被JavaScript存储API使用的所有存储数据，这包括Web SQL数据库和
+     * @param { boolean } incognito - 是否删除隐私模式下内存中的Web数据。true表示删除所有隐私模式下内存中的Web数据，false表示删除正常非隐私模式下被JavaScript存储API使用的所有存储数据，这包括Web SQL数据库和
      *     HTML5支持的Web存储API。
      *     <br>默认值：false。
      *     <br>传入undefined或null时为false。 [since 11]
@@ -1346,6 +1346,31 @@ declare namespace webview {
 
   /**
    * Web组件数据库管理对象。
+   *
+   * ## 概述
+   *
+   * WebDataBase是Web组件提供的数据库管理类，用于管理Web组件中的HTTP身份验证凭据，包括凭据的保存、查询、判断和删除操作。适用于需要自动管理Web应用HTTP身份验证凭据的场景，能够解决用户频繁输入用户名密码的问题，提升用户体验并减少重复操作。
+   *
+   * ### 基本概念
+   *
+   * - **HTTP身份验证凭据**：包含用户名和密码的认证信息，用于访问受保护的HTTP资源。
+   * - **主机和认证域**：凭据应用的目标主机和认证域。
+   * - **同步方法**：WebDataBase提供的所有方法均为同步方法，调用后立即返回结果。
+   *
+   * ### 关键设计
+   *
+   * WebDataBase采用静态类设计：
+   * 1. 提供静态方法管理HTTP身份验证凭据。
+   * 2. 支持凭据的保存、查询和删除操作。
+   * 3. 所有方法都需要先加载Web组件才能使用。
+   *
+   * ### 主要方法
+   * | 方法名 | 说明 |
+   * |--------|------|
+   * | [getHttpAuthCredentials](#gethttpauthcredentials) | 检索给定主机和域的HTTP身份验证凭据。用于在需要重新登录或验证用户身份时获取已保存的凭据信息，例如应用重启后自动填充登录表单、访问需要身份验证的受保护网页等场景。 |
+   * | [saveHttpAuthCredentials](#savehttpauthcredentials) | 保存给定主机和域的HTTP身份验证凭据。用于用户首次成功登录后保存凭据，以便下次访问相同网站时能够自动登录或无需重复输入认证信息，提升用户体验。 |
+   * | [existHttpAuthCredentials](#existhttpauthcredentials) | 判断是否存在任何已保存的HTTP身份验证凭据。用于在应用启动时检查是否已保存凭据以决定是否显示登录页面，或在用户访问受保护资源前判断是否需要重新认证。 |
+   * | [deleteHttpAuthCredentials](#deletehttpauthcredentials) | 清除所有已保存的HTTP身份验证凭据。用于用户退出登录、切换账户或清除应用数据时删除所有凭据信息，保护用户隐私和账户安全。 |
    *
    * > **说明：**
    * >
@@ -1661,7 +1686,7 @@ declare namespace webview {
     /**
      * 获取所有cookie，使用Promise异步回调。
      *
-     * @param { boolean } incognito - {@code true} Gets all cookies in incognito context; {@code false} otherwise.
+     * @param { boolean } incognito - true表示获取隐私模式下webview的所有cookies，false表示正常非隐私模式下的所有cookies。
      * @returns { Promise<Array<WebHttpCookie>> } Promise对象，用于获取所有cookie及其对应的字段值。
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 dynamic
@@ -2213,9 +2238,9 @@ declare namespace webview {
      * > - 该接口仅适用于调用后会初始化CookieManager的接口，比如本类WebCookieManager的其他接口。调用本接口设置为true后，再调用适用的接口，会在初始化CookieManager时跳过初始化
      * > ArkWeb内核，后续需自行初始化ArkWeb内核。
      * >
-     * > - 从API版本26.0.1开始，调用本接口设置为true后，WebCookieManager的接口支持在异步线程使用。
+     * > - 从API版本26.0.1开始，调用本接口设置为true后，WebCookieManager的接口支持在非UI线程使用。
      *
-     * @param { boolean } lazy - Controls whether to delay the initialization of the web engine.
+     * @param { boolean } lazy - 是否延后初始化ArkWeb内核，true：延后，false：不延后。
      * @syscap SystemCapability.Web.Webview.Core
      * @since 22 dynamic
      */
@@ -3675,6 +3700,34 @@ declare namespace webview {
     static isActiveWebEngineEvergreen(): boolean;
 
     /**
+     * 设置当前进程WebEngine的数据目录后缀。
+     * 
+     * 设置的后缀会被追加到数据目录路径上，以实现不同进程间的数据隔离。若未调用本接口，则不使用后缀，
+     * 当前进程WebEngine使用默认数据目录。本接口必须在WebEngine初始化之前调用。
+     *
+     * @param { string } suffix - 数据目录后缀。
+     *     <br>最大长度为128。
+     *     <br>不能包含路径分隔符。
+     *     <br>该值不能为空。
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    static setDataDirectorySuffix(suffix: string): void;
+
+    /**
+     * 获取当前进程的数据目录后缀。
+     * 
+     * 若未设置数据目录后缀，则返回空字符串。
+     *
+     * @returns { string } 当前的数据目录后缀，未设置时返回空字符串。
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic
+     */
+    static getDataDirectorySuffix(): string;
+
+    /**
      * 在Web组件初始化之前，通过此接口加载Web引擎的动态库文件，以提高启动性能。自动预连接历史访问过的高频网站。
      * 
      * > **说明：**
@@ -4691,10 +4744,6 @@ declare namespace webview {
 
     /**
      * 清除应用内所有Webview(含隐私模式)产生的资源缓存。
-     * 
-     * > **说明：**
-     * >
-     * > 可以通过在data/app/el2/100/base/\<applicationPackageName\>/cache/web/目录下查看Webview的缓存。
      *
      * @param { boolean } clearRom - 设置为true时同时清除ROM和RAM中的缓存，设置为false时只清除RAM中的缓存。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
@@ -5462,7 +5511,7 @@ declare namespace webview {
     clearWebSchemeHandler(): void;
 
     /**
-     * 为当前应用的所有Web组件设置用于拦截ServiceWorker的WebSchemeHandler。
+     * 为当前应用的所有Web组件设置WebSchemeHandler，用于拦截ServiceWorker中指定scheme的请求。
      *
      * @param { string } scheme - 要拦截的协议。
      * @param { WebSchemeHandler } handler - 拦截此协议的拦截器。
@@ -5843,6 +5892,18 @@ declare namespace webview {
     /**
      * 设置Web的URL白名单，只有白名单内的URL才能允许加载/跳转，否则将拦截并弹出告警页。
      *
+     * **白名单json格式参数**
+     *
+     * | 字段 | 参数类型 | 必填 | 参数描述 |
+     * | ---- | ---- | ---- | ---- |
+     * | scheme | string | 否 | 可选参数，不设置即不匹配该项，支持协议：http、https。 |
+     * | host | string | 是 | 必选参数，精准匹配，即URL的host字段和规则字段完全一致才会放行，
+     * 可允许同一host多条规则同时生效。 |
+     * | port | number | 否 | 可选字段，不设置即不匹配该项。 |
+     * | path | string | 否 | 可选字段，不设置即不匹配该项，匹配方式为前缀匹配，
+     * 以"pathA/pathB/pathC"为例：pathA/pathB/pathC三级目录下全部允许访问，
+     * 其中pathC必须是完整的目录名或者文件名，不允许部分匹配。 |
+     *
      * @param { string } urlTrustList - URL白名单列表，使用json格式配置，最大支持10MB。<br/>白名单设置接口为覆盖方式，多次调用接口时，以最后一次设置为准。<br/>当本参数为空字符串
      *     时，表示取消白名单，放行所有URL的访问。
      *     <br/>json格式示例：
@@ -5873,6 +5934,31 @@ declare namespace webview {
 
     /**
      * 设置Web的URL白名单，只有白名单内的URL才能允许加载/跳转，否则将拦截并弹出告警页。扩展了对Opaque Origin URL以及通配符规则的控制能力。
+     *
+     * **白名单json格式参数**
+     *
+     * | 字段 | 参数类型 | 必填 | 参数描述 |
+     * | ---- | ---- | ---- | ---- |
+     * | scheme | string | 否 | 可选参数，不设置即不匹配该项，支持协议：http、https。 |
+     * | host | string | 是 | 必选参数。<br/>当supportWildcard为false时，精准匹配，即URL的host字段和规则字段
+     * 完全一致才会放行，可允许同一host多条规则同时生效。<br/>当supportWildcard为true时，允许使用通配符\*
+     * 进行任意字符串匹配，匹配规则如下：<br/>1. host以“.”进行分段。<br/>2. 一个通配符\*只能匹配一个段。
+     * 例如`www.*.com`只能匹配`www.example.com`，不能匹配`www.example1.example2.com`。<br/>3. 可以使用
+     * 多个通配符匹配多个段。例如`www.*.*`，可以匹配`www.example.com`，不能匹配
+     * `www.example1.example2.com`。<br/>4. 通配符只能单独使用，不支持连续多个\*或者与其他的字符串一起使用，
+     * 例如`**.example.com`，或者`*ww.example.com`是不支持的。<br/>5. 通配符不能用在IP地址的匹配上。
+     * 例如`127.0.0.*`无法匹配`127.0.0.1`。<br/>6. 如果是非ASCII的host（例如中文域名等），需要提前进行
+     * IDN转换。 |
+     * | port | number | 否 | 可选字段，不设置即不匹配该项。 |
+     * | path | string | 否 | 可选字段，不设置即不匹配该项。<br/>当supportWildcard为false时，匹配方式为前缀匹配，
+     * 以`pathA/pathB/pathC`为例：`pathA/pathB/pathC`三级目录下全部允许访问，其中pathC必须是完整的目录名
+     * 或者文件名，不支持部分匹配。<br/>当supportWildcard为true时，允许使用通配符\*进行任意字符串匹配，
+     * 匹配规则如下：<br/>1. path以“/”进行分段。<br/>2. 如果通配符\*不是最后一段，那只能匹配一个段。
+     * 例如`pathA/*\/pathD`，只能匹配`pathA/pathB/pathD`，不能匹配`pathA/pathB/pathC/pathD`。<br/>3.
+     * 如果通配符\*是最后一段，则可以匹配后续的多个段。例如`pathA/*`，可以匹配`pathA/pathB`，也可以匹配
+     * `pathA/pathB/pathC`；也可以匹配文件类例如`pathA/xxx.txt`。<br/>4. 通配符只能单独使用，不支持多个\*
+     * 或者与其他的字符串一起使用，例如`**\/pathA/pathB`，或者`path*\/pathB/pathC`是不支持的。<br/>5.
+     * 规则中URL部分需要做URL-encoded转换。 |
      *
      * @param { string } urlTrustList - URL白名单列表，使用json格式配置，最大支持10MB。<br/>白名单设置接口为覆盖方式，多次调用接口时，以最后一次设置为准。<br/>当本参数为空字符串
      *     时，表示取消白名单，放行所有URL的访问。
@@ -5989,7 +6075,6 @@ declare namespace webview {
      * >
      * > - 可通过[errorPageEvent.request.isMainFrame()]{@link WebResourceRequest#isMainFrame}判断错误来源是mainframe还是subframe，以便在
      * > onOverrideErrorPage回调中分别设置对应的自定义错误页。
-     * > 26.0.0
      *
      * @param { boolean } enable - 表示是否启用mainframe错误页功能。true表示启用，false表示不启用。启用后mainframe加载出错将展示错误页。
      * @param { boolean } includeSubframe - 表示是否同时启用subframe错误页功能。true表示启用，false表示不启用。启用后subframe加载出错也将展示错误页。仅在enable为
@@ -6016,8 +6101,6 @@ declare namespace webview {
 
     /**
      * 查询是否启用了subframe错误页功能。
-     * 
-     * 26.0.0
      *
      * @returns { boolean } 返回是否启用subframe错误页功能。
      *     <br>- true：已启用subframe错误页功能（即enable和includeSubframe均为true）；
@@ -6237,7 +6320,7 @@ declare namespace webview {
      * > - 持久缓存容量：默认大小为30MB（约30页），可以通过接口[setBlanklessLoadingCacheCapacity]{@link webview.WebviewController#setBlanklessLoadingCacheCapacity}设置缓存容量，具体见该接口说明。
      * > 超过容量时根据LRU（Least Recently Used，淘汰不常用缓存的策略）机制更新缓存。自动清理超过7天的持久缓存数据，缓存清除后第三次加载页面开始有优化效果。
      * >
-     * > - 如果发现快照相似度（即[BlanklessInfo]{@link webview.WebviewController#BlanklessInfo}极低，请确认key值是否传递正确。
+     * > - 如果发现快照相似度（即[BlanklessInfo]{@link webview.WebviewController#BlanklessInfo}中的similarity）极低，请确认key值是否传递正确。
      * >
      * > - 调用本接口后，将启用页面加载快照检测及生成过渡帧计算，会产生一定的资源开销。
      * >
@@ -6458,7 +6541,6 @@ declare namespace webview {
      * > - 当命令无法分发或无结果返回时，Promise可能返回空字符串。
      * >
      * > - 返回值非空时为JSON字符串，应用可通过`JSON.parse`解析后使用。
-     * > 26.0.0
      *
      * @param { string } command - JSON格式的命令参数。不同命令的参数格式不同，查询类命令请参见
      *     [AIPageCommand](docroot://reference/apis-arkweb/arkts-apis-webview-AIPageCommand.md)，交互类命令请参见
@@ -6506,6 +6588,8 @@ declare namespace webview {
      * > **说明：**
      * >
      * > - 本接口返回当前Web组件实际生效的页面缩放倍率。该倍率可能由本Controller通过{@link setZoomFactor}设置，也可能在[zoomControlAccess]{@link WebAttribute#zoomControlAccess}开启时由用户通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板调整，还可能受其他同Host Web组件的缩放操作影响，因此不一定等于本Controller上次设置的值。
+     * >
+     * > - 当设置的倍率已生效且未被其他操作改变时，由于内部浮点换算，查询值可能与设置后预期的倍率存在小于`0.001`的数值差异。例如，设置为`5`时可能查询到`4.999999999999999`，不影响页面缩放效果。
      * >
      * > - 浏览器实例尚未创建时，**getZoomFactor**返回默认值**1.0**，不会返回尚待应用的设置值。
      *
@@ -6747,20 +6831,16 @@ declare namespace webview {
     static removeVisitedLinksSince(date: Date): Promise<void>;
   
     /**
-     * 设置 NavigationThrottle，用于在多个阶段拦截导航请求。
-     *
-     * NavigationThrottle 提供四个导航阶段的回调：`willStartRequest`、`willRedirectRequest`、
-     * `willProcessResponse`、`willFailRequest`。每个回调可返回 PROCEED、CANCEL 或 DEFER。
-     * 返回 DEFER 时，导航暂停，直到调用 DeferThrottleCallback 的`proceed()`或`cancel()`。
+     * 设置NavigationThrottle，在四个导航阶段拦截Web组件的导航请求，由应用决策放行、取消或挂起。
      *
      * > **说明**
      * >
-     * > - 调用本接口会替换之前设置的 NavigationThrottle，原 throttle 不再被调用。
-     * > - 本接口不影响{@link onOverrideUrlLoading}。两者同时设置时，
-     * > 先调用{@link onOverrideUrlLoading}，再调用 NavigationThrottle 回调。
+     * > - 每个WebviewController至多一个生效的NavigationThrottle，重复调用本接口会替换旧实例，被替换的实例不再收到回调。
+     * > - 本接口不影响{@link onOverrideUrlLoading}。两者同时设置时，先回调{@link onOverrideUrlLoading}。
+     * >   其返回**true**（应用接管）时，本次导航不再触发NavigationThrottle回调。
+     * > - 需在WebviewController关联Web组件后调用，否则抛出错误码17100001。
      *
-     * @param { NavigationThrottle } throttle - 用于拦截导航的 NavigationThrottle 实例。
-     *     传入**undefined**或**null**清除当前 NavigationThrottle。
+     * @param { NavigationThrottle } throttle - 导航拦截器实例。传入`undefined`或`null`时清除当前设置的NavigationThrottle，清除后导航行为与未注册时一致。
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -8026,10 +8106,10 @@ declare namespace webview {
     /**
      * 给当前的Response设置头信息。
      *
-     * @param { string } name - 头部（header）的名称，指定要设置的HTTP响应头字段名。常见值包括'Content-Type'（内容类型）、'Authorization'（授权信息）、'Cache-
-     *     Control'（缓存控制）等。
-     * @param { string } value - 头部（header）的值，指定HTTP响应头字段的具体内容。需要与name参数对应的头部字段匹配，如name为'Content-Type'时，value可以是'text/
-     *     html; charset=utf-8'。
+     * @param { string } name - 头部（header）的名称，指定要设置的HTTP响应头字段名。常见值包括'Content-Type'（内容类型）、'Authorization'（授权信息）、
+     *     'Cache-Control'（缓存控制）等。
+     * @param { string } value - 头部（header）的值，指定HTTP响应头字段的具体内容。需要与name参数对应的头部字段匹配，如name为'Content-Type'时，value可以是
+     *     'text/html; charset=utf-8'。
      * @param { boolean } overwrite - 如果为true，将覆盖现有的头部，否则不覆盖。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
@@ -9610,7 +9690,7 @@ declare namespace webview {
    */
   enum NavigationThrottleAction {  
     /**
-     * 允许导航继续。当回调未实现或返回无效值时，默认使用此动作。
+     * 允许导航继续。当回调未实现或返回无效值时，默认使用该动作。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9619,7 +9699,7 @@ declare namespace webview {
     PROCEED = 0,
  
     /**
-     * 取消导航。当导航应被阻止时使用。
+     * 取消导航。需要拦截导航时使用该动作。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9628,7 +9708,7 @@ declare namespace webview {
     CANCEL = 1,
  
     /**
-     * 暂缓决策。导航暂停，直到在{@link DeferThrottleCallback}上调用`proceed()`或`cancel()`。
+     * 挂起决策。导航暂停，直到在{@link DeferThrottleCallback}上调用`proceed()`或`cancel()`。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9638,12 +9718,15 @@ declare namespace webview {
   }
 
   /**
-   * 传递给{@link NavigationThrottle}回调的导航信息。不同字段在不同回调阶段有效：
-   * - **willStartRequest**：url、isMainFrame、hasUserGesture、pageTransition、requestMethod、isRendererInitiated 有效。
-   * - **willRedirectRequest**：url（重定向目标）、isMainFrame、hasUserGesture、isRedirect、pageTransition、
-   *   requestMethod、isRendererInitiated 有效。
-   * - **willProcessResponse**：url、isMainFrame、statusCode、mimeType、contentDisposition 有效。
-   * - **willFailRequest**：url、isMainFrame、errorCode、errorDescription 有效。
+   * NavigationInfo定义{@link NavigationThrottle}回调收到的导航信息，仅包含导航元数据（URL、页面跳转值、帧信息、重定向状态、
+   * 请求方法、HTTP头、错误信息）。各阶段赋值或更新部分字段，其余字段沿用之前阶段的取值，此前未赋值时取表中的默认值。
+   *
+   * | 回调阶段 | 本阶段赋值或更新的字段 | 其余字段尚未赋值时的默认值 |
+   * | --- | --- | --- |
+   * | `willStartRequest` | `url`、`isMainFrame`、`hasUserGesture`、`pageTransition`、`requestMethod`、`isRendererInitiated` | `isRedirect`为`false`，`statusCode`为`0`，`errorCode`为`NET_OK`，`mimeType`、`contentDisposition`和`errorDescription`为空字符串。 |
+   * | `willRedirectRequest` | `url`（重定向目标）、`isMainFrame`、`hasUserGesture`、`isRedirect`（`true`）、`pageTransition`、`requestMethod`、`isRendererInitiated`、`statusCode`（3xx值） | `errorCode`为`NET_OK`，`mimeType`、`contentDisposition`和`errorDescription`为空字符串。 |
+   * | `willProcessResponse` | `url`、`isMainFrame`、`statusCode`、`mimeType`、`contentDisposition` | `hasUserGesture`、`isRedirect`和`isRendererInitiated`为`false`，`pageTransition`为`0`，`errorCode`为`NET_OK`，`requestMethod`和`errorDescription`为空字符串。 |
+   * | `willFailRequest` | `url`、`isMainFrame`、`errorCode`、`errorDescription` | `hasUserGesture`、`isRedirect`和`isRendererInitiated`为`false`，`pageTransition`和`statusCode`为`0`，`requestMethod`、`mimeType`和`contentDisposition`为空字符串。 |
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -9651,7 +9734,7 @@ declare namespace webview {
    */
   interface NavigationInfo {
     /**
-     * 导航请求的URL。
+     * 导航请求的URL。在willRedirectRequest阶段为重定向目标URL；在willFailRequest阶段为失败导航的URL。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9660,7 +9743,7 @@ declare namespace webview {
     url: string;
  
     /**
-     * 是否为主帧导航。
+     * 导航是否发生在主框架。为false时表示子框架（iframe）导航，主框架文档不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9669,7 +9752,8 @@ declare namespace webview {
     isMainFrame: boolean;
  
     /**
-     * 导航是否由用户手势触发。
+     * 导航是否由用户手势（触摸、点击等真实手势）触发。通过JavaScript修改`location.href`等程序化跳转时为`false`。
+     * 在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9678,7 +9762,7 @@ declare namespace webview {
     hasUserGesture: boolean;
 
     /**
-     * 是否为服务端重定向。仅在 willRedirectRequest 中有效。
+     * 导航是否处于服务端重定向链中。在`willRedirectRequest`阶段首次有效，后续阶段保持不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9688,7 +9772,7 @@ declare namespace webview {
 
     /**
      * 页面跳转值，由[PageTransition]{@link webview.PageTransition}中定义的核心类型与修饰标志按位或得到。
-     * 可使用掩码常量（`CORE_MASK`、`QUALIFIER_MASK`、`IS_REDIRECT_MASK`）进行拆解。
+     * 可使用掩码常量（`CORE_MASK`、`QUALIFIER_MASK`）进行拆解。在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9697,8 +9781,7 @@ declare namespace webview {
     pageTransition: number;
  
     /**
-     * 导航请求的 HTTP 方法，如`GET`、`POST`。
-     * 在 willStartRequest 阶段首次有效；在 willRedirectRequest 阶段可能更新（如重定向可能改变方法）；后续阶段保持不变。
+     * 导航请求的HTTP方法，如`GET`、`POST`。在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9718,7 +9801,8 @@ declare namespace webview {
     isRendererInitiated: boolean;
  
     /**
-     * 响应的HTTP状态码，有效范围【100,599】。仅在willProcessResponse中有效。
+     * 响应的HTTP状态码，取值范围[100, 599]。在`willRedirectRequest`阶段为3xx重定向状态码（301/302/307/308），
+     * 在`willProcessResponse`阶段为最终响应状态码。其余阶段保持之前阶段的取值，此前未赋值时为`0`。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9727,7 +9811,8 @@ declare namespace webview {
     statusCode: number;
  
     /**
-     * 响应的MIME（多用途Internet邮件扩展）类型。仅在willProcessResponse中有效。
+     * 响应的MIME类型（多用途互联网邮件扩展类型），如`text/html`、`application/json`。
+     * 仅在`willProcessResponse`阶段有效，可用于下载类响应的判断。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9736,7 +9821,7 @@ declare namespace webview {
     mimeType: string;
  
     /**
-     * 响应的Content-Disposition头。仅在willProcessResponse中有效。
+     * 响应的Content-Disposition头，如attachment。仅在willProcessResponse阶段有效，可用于下载类响应的判断。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9745,7 +9830,7 @@ declare namespace webview {
     contentDisposition: string;
  
     /**
-     * 网络错误码。仅在 willFailRequest 中有效。详情参见[WebNetErrorList]{@link @ohos.web.netErrorList:WebNetErrorList}。
+     * 网络错误码。仅在willFailRequest阶段有效，其余阶段为NET_OK。详情参见[WebNetErrorList]{@link @ohos.web.netErrorList:WebNetErrorList}。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9754,7 +9839,7 @@ declare namespace webview {
     errorCode: WebNetErrorList;
  
     /**
-     * 错误描述。仅在willFailRequest中有效。
+     * 错误描述。仅在willFailRequest阶段有效且非空，如net::ERR_INTERNET_DISCONNECTED，其余阶段为''。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9764,10 +9849,16 @@ declare namespace webview {
   }
 
   /**
-   * 为返回 DEFER 的{@link NavigationThrottle}回调提供异步决策能力。
+   * DeferThrottleCallback是{@link NavigationThrottle}回调返回{@link NavigationThrottleAction}.DEFER后使用的异步决策句柄，
+   * 作为四阶段回调的第二个参数传入。回调返回DEFER时导航挂起，应用可调用`proceed()`恢复导航或`cancel()`取消导航，
+   * 适用于弹窗确认、云端校验等长耗时决策场景。
    *
-   * 当 NavigationThrottle 回调返回{@link NavigationThrottleAction}.DEFER 时，导航暂停。NavigationThrottle 回调方法的第二个
-   * 参数为 DeferThrottleCallback。调用`proceed()`恢复导航，或调用`cancel()`取消导航。
+   * > **说明**
+   * >
+   * > - 仅回调返回DEFER后调用有效；未处于DEFER状态时调用被安全忽略，不抛出异常。
+   * > - 同一DeferThrottleCallback仅首次调用生效，后续调用被安全忽略。
+   * > - DEFER无内置超时，导航持续挂起直至应用调用proceed()/cancel()或Web组件销毁。
+   * > - Web组件销毁后句柄失效，调用被安全忽略，不会产生崩溃。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -9775,7 +9866,7 @@ declare namespace webview {
    */
   interface DeferThrottleCallback {  
     /**
-     * 恢复暂缓的导航。重复调用，或在`cancel()`之后调用，均无效。
+     * 恢复被挂起的导航。恢复后导航从挂起点继续，最终结果与回调同步返回PROCEED一致。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9784,7 +9875,7 @@ declare namespace webview {
     proceed(): void;
  
     /**
-     * 取消暂缓的导航。重复调用，或在`proceed()`之后调用，均无效。
+     * 取消被挂起的导航。取消后本次导航终止，页面保持当前文档，最终结果与回调同步返回CANCEL一致。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -9794,15 +9885,35 @@ declare namespace webview {
   }
 
   /**
-   * 在多个阶段拦截导航请求的接口。
+   * NavigationThrottle是ArkWeb提供的导航拦截器接口。应用实现该接口并通过
+   * {@link WebviewController#setNavigationThrottle}方法注册后，Web组件的导航会在四个阶段回调应用，
+   * 由应用决定放行、取消或挂起导航，可用于外跳管控、重定向检测、下载拦截、自定义错误页等场景。
    *
-   * 通过{@link WebviewController#setNavigationThrottle}为 Web 组件设置 NavigationThrottle。每个回调接收一个
-   * {@link NavigationInfo}和一个{@link DeferThrottleCallback}，并返回一个{@link NavigationThrottleAction}。
+   * 四个阶段回调与Chromium导航管线的阶段对齐。
+   *
+   * | 回调 | 触发时机 | NavigationInfo有效字段 |
+   * | --- | --- | --- |
+   * | `willStartRequest` | 导航请求即将开始，如点击链接、修改`location.href`。 | `url`、`isMainFrame`、`hasUserGesture`、`pageTransition`、`requestMethod`、`isRendererInitiated` |
+   * | `willRedirectRequest` | 导航被服务端重定向（301/302/307/308）。 | `url`（重定向目标）、`isMainFrame`、`hasUserGesture`、`isRedirect`、`pageTransition`、`requestMethod`、`isRendererInitiated`、`statusCode` |
+   * | `willProcessResponse` | 导航收到服务端响应头。 | `url`、`isMainFrame`、`statusCode`、`mimeType`、`contentDisposition` |
+   * | `willFailRequest` | 导航失败，如网络断开或证书错误。 | `url`、`isMainFrame`、`errorCode`、`errorDescription` |
+   *
+   * `hasUserGesture`、`pageTransition`、`requestMethod`和`isRendererInitiated`在`willStartRequest`阶段赋值，
+   * `willRedirectRequest`及之后阶段保持不变。
+   *
+   * 每个回调接收一个{@link NavigationInfo}和一个{@link DeferThrottleCallback}，并返回一个
+   * {@link NavigationThrottleAction}：
+   * - 返回`PROCEED`：允许导航继续，行为与未注册拦截器时一致。
+   * - 返回`CANCEL`：取消本次导航，页面保持当前文档。
+   * - 返回`DEFER`：挂起导航，应用稍后通过{@link DeferThrottleCallback}异步恢复或取消。
+   *   在`willFailRequest`中返回`DEFER`时按`PROCEED`处理。
    *
    * > **说明**
    * >
-   * > - 回调未实现或返回无效值（如 undefined）时，默认使用 PROCEED。
-   * > - 回调返回 DEFER 时导航暂停，使用{@link DeferThrottleCallback}异步恢复或取消。
+   * > - 每个WebviewController至多注册一个生效的NavigationThrottle，重复调用setNavigationThrottle()会替换旧实例。
+   * > - 若回调未实现或返回无效值（如`undefined`），默认按`PROCEED`处理。
+   * > - 回调在应用进程内同步调用，应用应快速返回；长耗时决策请返回`DEFER`。
+   * > - same-document导航（如hash变更）不触发任何回调。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -9810,11 +9921,11 @@ declare namespace webview {
    */
   interface NavigationThrottle {  
     /**
-     * 导航请求即将开始时调用。
+     * 导航请求即将开始时回调。
      *
      * @param { NavigationInfo } info - 导航信息。
-     * @param { DeferThrottleCallback } callback - 用于异步决策的 DeferThrottleCallback，返回 DEFER 时使用。
-     * @returns { NavigationThrottleAction } 要执行的动作。
+     * @param { DeferThrottleCallback } callback - 异步决策句柄。回调返回DEFER时，通过该句柄恢复或取消导航。
+     * @returns { NavigationThrottleAction } 对本次导航执行的动作。
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9822,11 +9933,11 @@ declare namespace webview {
     willStartRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction;
  
     /**
-     * 导航被服务端重定向时调用。
+     * 导航被服务端重定向时回调。
      *
-     * @param { NavigationInfo } info - 导航信息。**url**字段是重定向目标。
-     * @param { DeferThrottleCallback } callback - 用于异步决策的 DeferThrottleCallback，返回 DEFER 时使用。
-     * @returns { NavigationThrottleAction } 要执行的动作。
+     * @param { NavigationInfo } info - 导航信息。url字段为重定向目标URL，isRedirect为true，statusCode为3xx状态码。
+     * @param { DeferThrottleCallback } callback - 异步决策句柄。回调返回DEFER时，通过该句柄恢复或取消导航。
+     * @returns { NavigationThrottleAction } 对本次导航执行的动作。
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9834,11 +9945,11 @@ declare namespace webview {
     willRedirectRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction;
  
     /**
-     * 收到导航的服务端响应时调用。
+     * 导航收到服务端响应头时回调。
      *
-     * @param { NavigationInfo } info - 导航信息。**statusCode**、**mimeType**、**contentDisposition**有效。
-     * @param { DeferThrottleCallback } callback - 用于异步决策的 DeferThrottleCallback，返回 DEFER 时使用。
-     * @returns { NavigationThrottleAction } 要执行的动作。
+     * @param { NavigationInfo } info - 导航信息。statusCode、mimeType、contentDisposition为本次响应的有效值。
+     * @param { DeferThrottleCallback } callback - 异步决策句柄。回调返回DEFER时，通过该句柄恢复或取消导航。
+     * @returns { NavigationThrottleAction } 对本次导航执行的动作。
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9846,11 +9957,12 @@ declare namespace webview {
     willProcessResponse(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction;
  
     /**
-     * 导航失败时调用。
+     * 导航失败时回调。
      *
-     * @param { NavigationInfo } info - 导航信息。**errorCode**和**errorDescription**有效。
-     * @param { DeferThrottleCallback } callback - 用于异步决策的 DeferThrottleCallback，返回 DEFER 时使用。
-     * @returns { NavigationThrottleAction } 要执行的动作。
+     * @param { NavigationInfo } info - 导航信息。errorCode、errorDescription为本次失败的有效值。
+     * @param { DeferThrottleCallback } callback - 异步决策句柄。本回调返回DEFER时按PROCEED处理（失败导航无挂起语义），该句柄不生效。
+     * @returns { NavigationThrottleAction } 对本次导航执行的动作。返回CANCEL时抑制系统默认错误页，应用可自行展示自定义错误页；
+     *     返回PROCEED时按系统默认失败行为处理。
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic

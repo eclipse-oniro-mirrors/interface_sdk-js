@@ -580,6 +580,33 @@ declare namespace common {
   }
 
   /**
+   * Enumerates network interface states.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export enum NetworkInterfaceState {
+    /**
+     * The network interface is up and active.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    UP = 0,
+
+    /**
+     * The network interface is down and inactive.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    DOWN = 1
+  }
+
+  /**
    * Indicates the USB device configuration information.
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
@@ -865,6 +892,89 @@ declare namespace common {
      * @since 26.1.0
      */
     configs: Array<USBConfigurationInfo>;
+  }
+
+  /**
+   * Notification type.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export enum SlotType {
+    /**
+     * Normal notification. Notifications that are not live view notifications use this value, including notifications whose slot type is not declared by the publishing application.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    NORMAL = 0,
+
+    /**
+     * Live view notification.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    LIVE_VIEW = 1
+  }
+
+
+  /**
+   * Notification information.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export interface NotificationInfo {
+    /**
+     * Unique identifier.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    hashCode: string;
+
+    /**
+     * Application bundle name.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    bundleName: string;
+
+    /**
+     * Application clone index.
+     * The value must be greater than or equal to 0.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    appIndex: number;
+
+    /**
+     * Application name.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    appName: string;
+
+    /**
+     * Notification type.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    slotType: SlotType;
   }
 }
 

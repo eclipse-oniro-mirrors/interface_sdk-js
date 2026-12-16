@@ -469,6 +469,17 @@ interface WaterFlowInterface {
 }
 
 /**
+ * 瀑布流子组件占位信息的提供函数。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare type PlaceholderProvider = import('../api/@ohos.arkui.placeholderRegister').PlaceholderProvider;
+
+/**
  * 除支持[通用属性]{@link CommonMethod}和[滚动组件通用属性]{@link ScrollableCommonMethod}外，还
  * 支持以下属性：
  *
@@ -494,7 +505,8 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
    * 支持的单位包括px、vp、%或有效数字，默认单位为vp，使用方法参见
    * [示例2](docroot://reference/apis-arkui/arkui-ts/ts-container-waterflow.md#示例2自动计算列数)。
    *
-   * 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如columnsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算列数时，应使用repeat(auto-fill, track-size)。
+   * 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如columnsTemplate('100vp 100vp')）。
+   * 需要按固定vp尺寸自动计算列数时，应使用repeat(auto-fill, track-size)。
    *
    * 设置为'0fr'时，该列的列宽为0，该列FlowItem不显示。设置为其他非法值时，按固定1列处理。
    *
@@ -559,7 +571,8 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
    * 可使用rowsTemplate('repeat(auto-fill,track-size)')根据给定的行高track-size自动计算行数，其中repeat、auto-fill为关键字，track-size为可设置的高度，支持的
    * 单位包括px、vp、%或有效数字，默认单位为vp。
    *
-   * 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如rowsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算行数时，应使用repeat(auto-fill, track-size)。
+   * 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如rowsTemplate('100vp 100vp')）。
+   * 需要按固定vp尺寸自动计算行数时，应使用repeat(auto-fill, track-size)。
    *
    * 设置为'0fr'时，该行的行高为0，该行FlowItem不显示。设置为其他非法值时，按固定1行处理。
    *
@@ -751,11 +764,17 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
   supportEmptyBranchInLazyLoading(supported: boolean | undefined): WaterFlowAttribute;
 
   /**
-   * 设置**WaterFlow**组件的头部。头部显示在主轴起始位置，参与瀑布流的总大小、可滚动边界和基于索引的滚动。
-   * 头部大小变化时，总大小和可滚动范围会相应更新。
+   * 设置WaterFlow组件的头部组件。头部组件显示在瀑布流主轴起始位置，计入瀑布流内容总大小和可滚动范围。
+   * 头部组件大小变化时，内容总大小和可滚动范围会相应更新。
    *
-   * @param { CustomBuilder | ComponentContent | undefined } builder - **WaterFlow**组件的头部。
-   *     <br>默认值：**undefined**。
+   * > **说明：**
+   * >
+   * > 目前仅支持纵向瀑布流，即[layoutDirection]{@link WaterFlowAttribute#layoutDirection}设置为FlexDirection.Column（默认值）或
+   * > FlexDirection.ColumnReverse时生效；横向布局（FlexDirection.Row或FlexDirection.RowReverse）时，头部组件不显示。
+   *
+   * @param { CustomBuilder | ComponentContent | undefined } builder - 头部组件构造函数。
+   *     <br>默认值：undefined，不显示头部组件。
+   *     <br>取值为undefined时，如果已有头部组件，也会被移除。
    * @returns { WaterFlowAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -766,14 +785,23 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
   header(builder: CustomBuilder | ComponentContent | undefined): WaterFlowAttribute;
 
   /**
-   * 设置**WaterFlow**组件的尾部。尾部显示在主轴末尾位置，参与瀑布流的总大小、可滚动边界和基于索引的滚动。
-   * 尾部大小变化时，总大小和可滚动范围会相应更新。
+   * 设置WaterFlow组件的尾部组件。尾部组件显示在瀑布流主轴末尾位置，计入瀑布流内容总大小和可滚动范围。
+   * 尾部组件大小变化时，内容总大小和可滚动范围会相应更新。
    *
-   * 本属性与[WaterFlowOptions]{@link WaterFlowOptions}中的**footer**和**footerContent**相互独立：
-   * 现有**footer**、**footerContent**和**sections**能力及其优先级不受本属性影响。
+   * 本属性优先级高于[WaterFlowOptions]{@link WaterFlowOptions}中的footer和footerContent：同时设置时，以本属性设置的尾部组件为准，
+   * 通过footer和footerContent设置的尾部组件不生效。
    *
-   * @param { CustomBuilder | ComponentContent | undefined } builder - **WaterFlow**组件的尾部。
-   *     <br>默认值：**undefined**。
+   * > **说明：**
+   * >
+   * > - 目前仅支持纵向瀑布流，即[layoutDirection]{@link WaterFlowAttribute#layoutDirection}设置为FlexDirection.Column（默认值）或
+   * >   FlexDirection.ColumnReverse时生效；横向布局（FlexDirection.Row或FlexDirection.RowReverse）时，通过本属性设置的尾部组件不显示。
+   * > - [WaterFlowOptions]{@link WaterFlowOptions}中的footer和footerContent不受上述方向限制，横向瀑布流中设置的尾部组件仍可显示；
+   * >   若同时设置了本属性，则本属性优先级更高，footer和footerContent不生效，此时横向瀑布流中尾部组件不显示。
+   * > - 使用分组混合布局时，也可以通过本属性设置尾部组件。
+   *
+   * @param { CustomBuilder | ComponentContent | undefined } builder - 尾部组件构造函数。
+   *     <br>默认值：undefined，不显示尾部组件。
+   *     <br>取值为undefined时，如果已有尾部组件，也会被移除。
    * @returns { WaterFlowAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -784,12 +812,20 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
   footer(builder: CustomBuilder | ComponentContent | undefined): WaterFlowAttribute;
 
   /**
-   * 设置滚动过程中，通过[header]{@link WaterFlowAttribute#header}设置的头部是否固定在视口起始位置，
-   * 以及通过[footer]{@link WaterFlowAttribute#footer}设置的尾部是否固定在视口末尾位置。
-   * 仅在已设置头部或尾部时，本属性才生效。
+   * 设置滚动过程中，通过[header]{@link WaterFlowAttribute#header}设置的头部是否吸附在滚动父容器视口的起始位置，
+   * 以及通过[footer]{@link WaterFlowAttribute#footer}设置的尾部是否吸附在滚动父容器视口的末尾位置。
+   * 仅在已设置头部或尾部组件时，本属性生效。
    *
-   * @param { StickyStyle } style - 头部和尾部组件的吸顶吸底样式。
-   *     <br>默认值：**StickyStyle.None**。
+   * > **说明：**
+   * >
+   * > - 吸附相对于WaterFlow向上查找到的第一个滚动父容器生效，该滚动父容器须为Scroll、List、可滚动的Grid或WaterFlow等合法的
+   * >   纵向滚动容器；中间的非滚动容器（如Column）不影响查找，若向上查找到的第一个滚动容器为其他类型（非法），本属性不生效。
+   * > - 通过[WaterFlowOptions]{@link WaterFlowOptions}中的footer或footerContent设置的尾部组件不受本属性影响，不参与吸底。
+   *
+   * @param { StickyStyle } style - 头部组件和尾部组件的吸附模式。可设置为StickyStyle.Header（头部组件吸顶）、
+   *     StickyStyle.Footer（尾部组件吸底）或StickyStyle.BOTH（同时支持头部组件吸顶和尾部组件吸底），
+   *     设置StickyStyle.Header | StickyStyle.Footer也可以达到同时支持头部组件吸顶和尾部组件吸底的效果。
+   *     <br>默认值：StickyStyle.None，不启用吸附效果。
    * @returns { WaterFlowAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -871,6 +907,26 @@ declare class WaterFlowAttribute extends ScrollableCommonMethod<WaterFlowAttribu
    * @since 11 dynamic
    */
   onScrollIndex(event: (first: number, last: number) => void): WaterFlowAttribute;
+
+  /**
+   * 设置WaterFlow组件的滚动占位提供者。当框架预测在剩余帧预算内创建下一个瀑布流子组件会导致丢帧时，先为该项显示占位组件，真实瀑布流子组件在UI线程分帧创建，以减少快速滚动时的丢帧。
+   *
+   * 占位提供者在UI线程滚动过程中同步调用，须为纯计算，入参为即将创建的瀑布流子组件索引。返回的占位信息中，id为通过[getPlaceholderRegister()]{@link @ohos.arkui.UIContext#getPlaceholderRegister}.register注册的占位模板ID，size为占位的建议尺寸。
+   *
+   * <br>**说明：**</br>
+   * 1. 未设置此属性时，关闭滚动占位，WaterFlow保持既有行为，并且不会影响syncLoad的行为。
+   * 2. 占位模板须为全局、无参、只读静态渲染的@Builder({ isPlaceholder: true })函数。
+   * 3. 真实瀑布流子组件创建完成后，在[FlowItem]{@link @global:FlowItem}的正常布局约束下重新布局并替换占位，同时保持滚动锚点。
+   *
+   * @param { PlaceholderProvider } [provider] - 瀑布流子组件的占位提供者。返回undefined表示该瀑布流子组件不需要占位；返回的id为空、未注册时，使用系统默认占位，且滚动不中断。
+   * @returns { WaterFlowAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  scrollPlaceholder(provider?: PlaceholderProvider): WaterFlowAttribute;
 }
 
 /**

@@ -20,7 +20,7 @@
  * 
  * > **NOTE**
  * >
- * > The APIs of this module can be used only in [JsUnit](docroot://application-test/unittest-guidelines.md).
+ * > The APIs of this module can be used only in <!--RP1-->[JsUnit](docroot://application-test/unittest-guidelines.md)<!--RP1End-->.
  *
  * @file
  * @kit TestKit

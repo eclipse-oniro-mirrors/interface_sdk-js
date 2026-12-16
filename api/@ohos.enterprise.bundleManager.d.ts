@@ -2475,6 +2475,32 @@ declare namespace bundleManager {
    * @since 26.1.0
    */
   function getDefaultApplicationBundleName(type: DefaultApplicationType, accountId: number): string;
+
+  /**
+   * Install an existing app for a specified user.
+   *
+   * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+   * @param { string } bundleName - Name of the bundle to install.
+   * @param { number } accountId - Account ID, which must be greater than or equal to 0.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9201015 - The application is not installed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201002 - Failed to install the application.
+   * @throws { BusinessError } 9201023 - Failed to install the HAP because enterprise device management disallows the
+   *     installation.
+   * @throws { BusinessError } 9201083 - Failed to verify the installation package distribution type.
+   * @throws { BusinessError } 9201085 - Failed to install the HAP duo to target account constraints.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function installExistedApp(bundleName: string, accountId: number): Promise<void>;
 }
 
 export default bundleManager;

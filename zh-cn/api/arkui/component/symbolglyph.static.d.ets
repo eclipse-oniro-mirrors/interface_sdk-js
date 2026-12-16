@@ -19,7 +19,7 @@
  */
 import { Resource } from '../../global/resource';
 import { ResourceColor, ResourceStr, ColorMetrics } from "./units";
-import { FontWeight } from "./enums";
+import { FontWeight, VibrancyMode } from "./enums";
 import { CommonMethod, AttributeModifier, ShadowOptions } from "./common";
 import { Builder, ComponentBuilder, CustomBuilder, CustomBuilderT } from './builder';
 import { ShaderStyle, FontWeightConfigs } from "./textCommon";
@@ -666,6 +666,18 @@ export declare interface SymbolGlyphAttribute extends CommonMethod {
    * @since 26.0.1 staticonly
    */
   default setSymbolGlyphOptions(value?: Resource): this;
+
+  /**
+   * 设置图标的提亮压暗模式。
+   *
+   * @param { VibrancyMode | undefined } mode - 图标的提亮压暗模式，undefined表示不生效提亮或压暗。
+   * @returns { SymbolGlyphAttribute } 返回SymbolGlyphAttribute的实例。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default vibrancyMode(mode: VibrancyMode | undefined): this;
 }
 
 /**

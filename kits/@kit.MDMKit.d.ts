@@ -37,12 +37,14 @@ import securityManager from '@ohos.enterprise.securityManager';
 import systemManager from '@ohos.enterprise.systemManager';
 import telephonyManager from '@ohos.enterprise.telephonyManager';
 import usbManager from '@ohos.enterprise.usbManager';
+import virtualManager from '@ohos.enterprise.virtualManager';
 import wifiManager from '@ohos.enterprise.wifiManager';
 
 export {
   EnterpriseAdminExtensionAbility, accountManager, adminManager, applicationManager, bluetoothManager, browser,
   bundleManager, common, dateTimeManager, deviceControl, deviceInfo, deviceSettings, locationManager,
-  networkManager, restrictions, securityManager, systemManager, telephonyManager, usbManager, wifiManager
+  networkManager, restrictions, securityManager, systemManager, telephonyManager, usbManager, virtualManager,
+  wifiManager
 };
 
 /*** if arkts static */

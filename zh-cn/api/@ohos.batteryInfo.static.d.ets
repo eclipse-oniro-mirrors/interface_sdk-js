@@ -78,7 +78,7 @@ declare namespace batteryInfo {
   function batterySOC(): int;
 
   /**
-   * 表示当前设备电池的充电状态。
+   * 表示当前设备电池的充电状态。返回枚举值以外的值表示获取当前设备电池的充电状态失败。
    *
    * @returns { BatteryChargeState } 返回当前设备电池的充电状态。
    * @syscap SystemCapability.PowerManager.BatteryManager.Core
@@ -87,7 +87,7 @@ declare namespace batteryInfo {
   function chargingStatus(): BatteryChargeState;
 
   /**
-   * 表示当前设备电池的健康状态。
+   * 表示当前设备电池的健康状态。返回枚举值以外的值表示获取当前设备电池的健康状态失败。
    *
    * @returns { BatteryHealthState } 返回当前设备电池的健康状态。
    * @syscap SystemCapability.PowerManager.BatteryManager.Core
@@ -96,7 +96,7 @@ declare namespace batteryInfo {
   function healthStatus(): BatteryHealthState;
 
   /**
-   * 表示当前设备连接的充电器类型。
+   * 表示当前设备连接的充电器类型。返回枚举值以外的值表示获取当前设备连接的充电器类型失败。
    *
    * @returns { BatteryPluggedType } 返回当前设备连接的充电器类型。
    * @syscap SystemCapability.PowerManager.BatteryManager.Core
@@ -132,7 +132,7 @@ declare namespace batteryInfo {
   function batteryTemperature(): int;
 
   /**
-   * 表示当前设备是否支持电池以及电池是否在位。true表示设备支持电池且电池在位，false表示设备不支持电池或电池不在位，默认为false。
+   * 表示当前设备是否支持电池以及电池是否在位。true表示设备支持电池且电池在位，false表示设备不支持电池或电池不在位。
    *
    * @returns { boolean } 返回true表示支持电池或电池在位，返回false表示不支持电池或电池不在位。
    * @syscap SystemCapability.PowerManager.BatteryManager.Core

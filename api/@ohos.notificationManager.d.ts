@@ -4463,6 +4463,75 @@ declare namespace notificationManager {
   function getActiveNotification(hashCode: string): Promise<NotificationRequest>;
 
   /**
+   * Sets the notification reminder method switch for the notification type of the specified application.
+   * This API uses a promise to return the result.
+   *
+   * @permission ohos.permission.NOTIFICATION_CONTROLLER
+   * @param { BundleOption } bundle - Bundle information of the application.
+   * @param { long } slotFlags - Notification reminder method switch.
+   *     <br>- Bit 0: sound alert. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 1: locking the screen. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 2: banner. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 3: turning on the screen. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 4: vibration. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 5: notification icon in the status bar. The value **0** means to disable the feature, and **1** means
+   *     the opposite.
+   * @param { NotificationType } notificationType - Notification type.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 1600001 - Internal error. Possible cause: 1.IPC communication failed.
+   *     2.Memory operation error. 3.Database operation failed.
+   * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
+   * @throws { BusinessError } 1600003 - Failed to connect to the service.
+   * @throws { BusinessError } 17700001 - The specified bundle name was not found.
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setSlotFlagsByBundle(bundle: BundleOption, slotFlags: long, notificationType: NotificationType): Promise<void>;
+
+  /**
+   * Obtains the reminder method switch of a notification type in the specified application.
+   * This API uses a promise to return the result.
+   *
+   * @permission ohos.permission.NOTIFICATION_CONTROLLER
+   * @param { BundleOption } bundle - Bundle information of the application.
+   * @param { NotificationType } notificationType - Notification type.
+   * @returns { Promise<long> } Promise used to return the notification reminder method switch.
+   *     <br>- Bit 0: sound alert. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 1: locking the screen. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 2: banner. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 3: turning on the screen. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 4: vibration. The value **0** means to disable the feature, and **1** means the opposite.
+   *     <br>- Bit 5: notification icon in the status bar. The value **0** means to disable the feature, and **1** means
+   *     the opposite.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 1600001 - Internal error. Possible cause: 1.IPC communication failed.
+   *     2.Memory operation error. 3.Database operation failed.
+   * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
+   * @throws { BusinessError } 1600003 - Failed to connect to the service.
+   * @throws { BusinessError } 17700001 - The specified bundle name was not found.
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getSlotFlagsByBundle(bundle: BundleOption, notificationType: NotificationType): Promise<long>;
+
+  /**
    * Describes the switch state of notifications.
    *
    * @syscap SystemCapability.Notification.Notification
@@ -4857,6 +4926,7 @@ declare namespace notificationManager {
      * @systemapi
      * @since 12 dynamic
      * @since 23 static
+     * @deprecated since 26.1.0
      */
     EMERGENCY_INFORMATION = 10,
 
@@ -5770,6 +5840,36 @@ declare namespace notificationManager {
      * @since 23 static
      */
     RINGTONE_TYPE_NONE = 3,
+  }
+
+  /**
+   * Describes the notification type.
+   *
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum NotificationType {  
+    /**
+     * Normal notification.
+     *
+     * @syscap SystemCapability.Notification.Notification
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    NOTIFICATION = 0,
+
+    /**
+     * Priority notification.
+     *
+     * @syscap SystemCapability.Notification.Notification
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PRIORITY_NOTIFICATION = 1
   }
 
   /**

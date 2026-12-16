@@ -1626,11 +1626,111 @@ declare namespace connection {
   function queryProbeResult(destination: string, duration: int): Promise<ProbeResultInfo>;
 
   /**
-   * Renew ip address.
+   * Subscribes to changes in the current application's HTTP proxy.
+   *
+   * > **NOTE**
+   * >
+   * > - The callback is invoked immediately after registration with the current application proxy configuration. If no
+   * > application proxy is configured, an empty proxy is returned.
+   * > - After [setAppHttpProxy]{@link connection.setAppHttpProxy} is called, the callback is invoked when the proxy
+   * > address, port, or bypass list changes.
+   * > - Multiple different callbacks can be registered.
+   * > - The callback provides only **host**, **port**, and **exclusionList**, without the proxy username or password.
+   * > - If the same callback is registered again, only the first registration takes effect, and the immediate callback
+   * > is not invoked again.
+   *
+   * @param { Callback<HttpProxy> } callback - Callback used to return the current application proxy information.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAppHttpProxy(callback: Callback<HttpProxy>): void;
+ 
+  /**
+   * Unsubscribes from changes in the current application's HTTP proxy.
+   *
+   * @param { Callback<HttpProxy> } [callback] - Callback passed to
+   *     [onAppHttpProxy]{@link connection.onAppHttpProxy}. If specified, only its subscription is canceled. If omitted
+   *     or explicitly set to **undefined**, all application proxy callbacks registered by the current application are
+   *     canceled. Default value: undefined.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAppHttpProxy(callback?: Callback<HttpProxy>): void;
+ 
+  /**
+   * Subscribes to changes in the current default HTTP proxy. The application proxy takes precedence over the global
+   * proxy, according to the same selection rules as [getDefaultHttpProxy]{@link connection.getDefaultHttpProxy}.
+   *
+   * > **NOTE**
+   * >
+   * > - The callback is invoked immediately after registration with the current effective proxy. If no proxy is
+   * > effective, an empty proxy is returned. If the proxy cannot be queried at registration time, the immediate
+   * > callback is not invoked.
+   * > - The callback is invoked when the default proxy address, port, or bypass list changes.
+   * > - Multiple different callbacks can be registered.
+   * > - The callback provides only **host**, **port**, and **exclusionList**, without the proxy username or password.
+   * > - If the same callback is registered again, only the first registration takes effect, and the immediate callback
+   * > is not invoked again.
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { Callback<HttpProxy> } callback - Callback used to return the current effective default proxy information.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onDefaultHttpProxy(callback: Callback<HttpProxy>): void;
+ 
+  /**
+   * Unsubscribes from changes in the current default HTTP proxy for this application.
+   *
+   * > **NOTE**
+   * >
+   * > If unsubscription fails due to insufficient permissions, the original callback remains active. Try again after
+   * > obtaining the required permission.
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { Callback<HttpProxy> } [callback] - Callback passed to
+   *     [onDefaultHttpProxy]{@link connection.onDefaultHttpProxy}. If specified, only its subscription is canceled. If
+   *     omitted or explicitly set to **undefined**, all default proxy callbacks registered by the current application
+   *     are canceled. Default value: undefined.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offDefaultHttpProxy(callback?: Callback<HttpProxy>): void;
+
+ /**
+   * Re-apply for the IP address of the specified network from the DHCP server.
+   *
+   * > **Note: * *
+   * >
+   * > - Currently, only Wi-Fi and Ethernet networks are supported. The error code 2100001 is returned when this API is
+   * > invoked on other types of networks.
+   * > - The error code 2100003 is returned when the network corresponding to the handle does not exist or is
+   * > disconnected.
+   * > - If the interface is invoked successfully, the renewal request has been delivered. The IP address update result
+   * > needs to be monitored by the network status change, for example, [on('netAvailable')]{@link @ohos.net.connection:connection.NetConnection.on(type: 'netAvailable', callback: Callback<NetHandle>)}
+   * > or query
+   * > [getConnectionProperties()]{@link @ohos.net.connection:connection.getConnectionProperties(netHandle: NetHandle)}
+   * > again to obtain the value. If the value returned by the interface does not indicate that the renewal is complete.
+   * > - During IP address update, the terminal re-requests an IP address from the DHCP server, and the DHCP server may
+   * > assign a new IP address.
+   * > and interrupt existing connections on the network. Do not call this API when the persistent connection service is
+   * > running.
+   * > - This interface triggers an IPv4 address update at the same time. An IPv6 address update is triggered when an
+   * > IPv6 link is established on the network.
+   *
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
    * @param { NetHandle } netHandle - Network handle.
-   * @throws { BusinessError } 201 - Permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 2100001 - Invalid parameter value.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
@@ -1638,6 +1738,7 @@ declare namespace connection {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
+
   function renewDhcp(netHandle: NetHandle): void;
 
   /**

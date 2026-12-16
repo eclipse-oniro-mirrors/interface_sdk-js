@@ -88,6 +88,16 @@ declare namespace configPolicy {
     SIM_2 = 12,
 
     /**
+     * 跟随卡3模式，会根据卡3的opkey在各配置层级下的etc/carrier/${opkey}下查找文件。
+     *
+     * @syscap SystemCapability.Customization.ConfigPolicy
+     * @systemapi
+     * @FaAndStageModel
+     * @since 26.1.0 dynamic&static
+     */
+    SIM_3 = 13,
+
+    /**
      * 用户自定义模式，会根据入参extra提供的跟随规则进行配置文件获取，忽略各配置层级下的followx_file_list.cfg文件。
      *
      * @syscap SystemCapability.Customization.ConfigPolicy

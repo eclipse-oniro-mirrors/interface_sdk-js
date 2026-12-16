@@ -529,7 +529,10 @@ declare class GridAttribute extends ScrollableCommonMethod<GridAttribute> {
    * In auto-fit and auto-stretch modes, only a valid column width value is supported for **track-size**. Additionally,
    * in auto-stretch mode, **track-size** only supports units such as px, vp, and valid numbers, but does not support
    * percentage (%). The auto-fill mode supports one or more valid column widths, for example, columnsTemplate('repeat(
-   * auto-fill, 20)') or columnsTemplate('repeat(auto-fill, 20 80px)').
+   * auto-fill, 20)') or columnsTemplate('repeat(auto-fill, 20 80px)'). Each item in a non-repeat template string can
+   * only be in the following formats: number+fr, number+px, and number+%. Vp is not supported, for example,
+   * columnsTemplate('100vp 100vp'). When you need to automatically calculate the number of columns based on a fixed vp
+   * size, use repeat(auto-fill, track-size).
    *
    * For details about the effect, see
    * [Example 8]{@link @global:Grid}.
@@ -596,7 +599,10 @@ declare class GridAttribute extends ScrollableCommonMethod<GridAttribute> {
    * In auto-fit and auto-stretch modes, only a valid row height value is supported for **track-size**. Additionally, in
    * auto-stretch mode, **track-size** only supports units such as px, vp, and valid numbers, but does not support
    * percentage (%). The auto-fill mode supports one or more valid row heights, for example, rowsTemplate('repeat(auto-
-   * fill, 20)') or rowsTemplate('repeat(auto-fill, 20 80px)').
+   * fill, 20)') or rowsTemplate('repeat(auto-fill, 20 80px)'). Each item in a non-repeat template string can only be
+   * in the following formats: Number+fr, Number+px, and Number+%. Vp is not supported, for example, rowsTemplate(
+   * '100vp 100vp'). When you need to automatically calculate the number of rows based on a fixed vp size, use repeat(
+   * auto-fill, track-size).
    *
    * If this attribute is set to **'0fr'**, the row height is 0, and grid item in the row is not displayed. If this
    * attribute is set to any other invalid value, the grid item is displayed as one row.

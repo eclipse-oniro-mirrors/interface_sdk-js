@@ -106,6 +106,62 @@ declare namespace vpnExtension {
   function startVpnExtensionAbility(want: Want): Promise<void>;
 
   /**
+   * Enables the VPN extension ability, with the option to enable system proxy keepalive. This API uses a promise
+   * to return the result.
+   *
+   * @param { Want } want - Information identifying the VPN extension ability to start.
+   * @param { boolean } [systemProxyKeepalive] - Whether to enable system proxy keepalive. `true` means to enable
+   *     it, `false` means not to enable it, and the default value is `false`.
+   *     <br>- If `systemProxyKeepalive` is not configured or is set to `false`, the behavior is the same as that
+   *     of [vpnExtension.startVpnExtensionAbility()]
+   *     {@link @ohos.net.vpnExtension:vpnExtension.startVpnExtensionAbility(want: Want)}.
+   *     <br>- If `systemProxyKeepalive` is set to `true` (keepalive enabled), the extension can continue to run
+   *     when the app's main process exits, provided that established VPN connections still exist. If no VPN
+   *     connection exists after the main process exits, the system stops the extension. When the main process is
+   *     still running, the extension is not stopped even if the number of VPN connections drops to zero.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
+   * @throws { BusinessError } 2200003 - System internal error.
+   * @throws { BusinessError } 16000001 - The specified ability does not exist.
+   * @throws { BusinessError } 16000002 - Incorrect ability type.
+   * @throws { BusinessError } 16000006 - Cross-user operations are not allowed.
+   * @throws { BusinessError } 16000008 - The crowdtesting application expires.
+   * @throws { BusinessError } 16000011 - The context does not exist.
+   * @throws { BusinessError } 16000050 - Internal error.
+   * @throws { BusinessError } 16200001 - The caller has been released.
+   * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean): Promise<void>;
+
+  /**
+   * Takes over a VPN extension ability of this application that is still running after the app's main process
+   * restarts. This API uses a promise to return the result.
+   *
+   * > **NOTE**
+   * >
+   * > To call this API, the extension must have been started with the `systemProxyKeepalive` parameter of
+   * > [vpnExtension.startVpnExtensionAbility()]
+   * > {@link @ohos.net.vpnExtension:vpnExtension.startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean)}
+   * > set to `true`.
+   * > <br/>After the takeover succeeds, you can use the returned
+   * > [VpnConnection]{@link @ohos.net.vpnExtension:vpnExtension.VpnConnection} instance to manage existing VPN
+   * > connections, for example, calling [destroy()]
+   * > {@link @ohos.net.vpnExtension:vpnExtension.VpnConnection.destroy()} to destroy a connection. The takeover
+   * > itself does not create VPN connections.
+   *
+   * @param { Want } want - Information identifying the VPN extension ability to take over.
+   * @returns { Promise<VpnConnection> } Promise that returns a VpnConnection instance for managing existing VPN
+   *     connections.
+   * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
+   * @syscap SystemCapability.Communication.NetManager.Vpn
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function connectToVpnExtension(want: Want): Promise<VpnConnection>;
+
+  /**
    * Stops the VPN extension ability. This API uses a promise to return the result.
    *
    * @param { Want } want - Want information.
@@ -295,6 +351,41 @@ declare namespace vpnExtension {
     create(config: VpnConfig): Promise<int>;
 
     /**
+     * Update connected VPN network configuration online. Use Promise asynchronous callbacks.
+     *
+     * > **Note: * *
+     * >
+     * > - This API can update only the VPNs that are connected and created by the current caller process. The VPN
+     * > cannot be updated after being disconnected or destroyed. After the VPN creation process is restarted, the VPN
+     * > creation process needs to be invoked again.
+     * > [create]{@link @ohos.net.vpnExtension:vpnExtension.VpnConnection.create(config: VpnConfig)}Create a VPN.
+     * > - Parameters that can be updated online include addresses, routes, dnsAddresses, searchDomains, mtu,
+     * > isIPv4Accepted, isIPv6Accepted, trustedApplications, and
+     * > blockedApplications. Other parameters cannot be updated online. The addresses parameter contains at least one
+     * > valid address. The current VPN address is completely replaced each time the interface is invoked. Replace the
+     * > original values of the transferred parameters and retain the original values of the parameters that are not
+     * > transferred,
+     * > If an empty array is input, the corresponding configuration is cleared.
+     * > - To use the multi-VPN capability of the system, you need to specify the vpnId parameter, which must be the
+     * > same as the vpnId used for creating the target VPN. This parameter is used to locate the VPN to be updated. In
+     * > the single-VPN scenario, the vpnId parameter does not need to be transferred.
+     * > - If the interface fails to be invoked, only part of the VPN configuration may be updated in some scenarios,
+     * > which may cause the VPN function to be abnormal. In this case, disconnect and reconnect to the VPN.
+     * 
+     * 
+     * @param { VpnConfig } config - Specifies the VPN configuration to be updated online.
+     * @returns {Promise<int> } Promise object. If 0 is returned, the configuration is updated successfully. If the
+     *  configuration fails to be updated, the corresponding error code is returned.
+     * @throws { BusinessError } 2200001 - Invalid parameter value.
+     * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
+     * @throws { BusinessError } 2200003 - System internal error.
+     * @syscap SystemCapability.Communication.NetManager.Vpn
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    updateVpnConfig(config: VpnConfig): Promise<int>;
+
+    /**
      * Generates a unique VPN ID. This API uses a promise to return the result.
      *
      * To use the multi-VPN capability of the system, you need to call this API to generate a VPN ID and configure it in
@@ -333,13 +424,25 @@ declare namespace vpnExtension {
     protect(socketFd: int): Promise<void>;
 
     /**
-     * Protects sockets against a VPN connection. The data sent through sockets is directly transmitted over the
-     * physical network and therefore the traffic does not traverse through the VPN. This API returns the result
-     * synchronously.
+     * Protect the socket from VPN connections, and data sent through the socket will be sent and received directly over
+     * the physical network, so its traffic will not be forwarded through the VPN.
+     * The value is returned in synchronous mode.
      *
-     * @param { int } socketFd - Socket file descriptor. It can be obtained through
-     *     [getSocketFd]{@link @ohos.net.socket:socket.TCPSocket.getSocketFd()}.
-     *     <br>The value should be an integer.
+     * > **Note: * *
+     * >
+     * > - This interface is invoked synchronously and completes service verification in the current thread. You are not
+     * > advised to invoke a large number of socketFds in serial mode in the UI main thread loop.
+     * > In batch scenarios, the asynchronous [protect]{@link vpnExtension.VpnConnection.protect()} interface or batch
+     * > processing can be used.
+     * > - This interface takes effect only for the input socketFD and needs to be invoked after the socket connection
+     * > is established. A new connection derived from the socket needs to invoke this interface again.
+     * > - When the interface throws the 2203004 error code, it indicates that the fwmark(firewall mark) fails to be
+     * > set, and the traffic of the socket is still forwarded according to the VPN rule.
+     * > Ensure that the socket is valid and try again, or use the asynchronous protect interface instead.
+     *
+     * @param { int } socketFd - Specifies the socketfd to be protected. The file descriptor is obtained through
+     * [getSocketFd]{@link @ohos.net.socket:socket.TCPSocket.getSocketFd()},
+     * <br>The value must be an integer.
      * @throws { BusinessError } 2200001 - Invalid parameter value.
      * @throws { BusinessError } 2200002 - Operation failed. Cannot connect to service.
      * @throws { BusinessError } 2200003 - System internal error.

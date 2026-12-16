@@ -40,7 +40,7 @@ declare namespace conversation {
    */
   interface DeviceNodeInfo {
     /**
-     * 设备的networkId，在分布式网络中唯一标识一台设备，用于发送数据时的设备寻址。与UDID互为替代，发送数据时可任选其一。
+     * 设备的networkId，在分布式网络中唯一标识一台设备，用于发送数据时的设备寻址。可能随网络拓扑变化而改变，建议实时获取后使用。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi
@@ -80,8 +80,8 @@ declare namespace conversation {
     nearby: boolean;
 
     /**
-     * 设备的UDID，唯一标识一台设备，用于发送数据时的设备寻址。与networkId不同，UDID为设备的永久唯一标识，
-     * 不随网络拓扑变化而改变，两者互为替代，发送数据时可任选其一。
+     * 设备的UDID，唯一标识一台设备，用于发送数据时的设备寻址。UDID是设备的永久唯一标识，不随网络拓扑变化而改变。
+     * 配置了`ohos.permission.sec.ACCESS_UDID`权限时，该字段才有效，否则为空字符串。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi
@@ -106,10 +106,10 @@ declare namespace conversation {
   type DataCallback = (deviceId: string, msg: ArrayBuffer) => void;
 
   /**
-   * 获取历史可信设备列表。典型使用场景包括：跨设备数据发送前查询可用目标设备。
+   * 获取可信设备列表。典型使用场景包括：跨设备数据发送前查询可用目标设备。
    *
-   * @permission ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
-   * @returns { DeviceNodeInfo[] } 获取到的设备信息列表。
+   * @permission 必选权限ohos.permission.DISTRIBUTED_DATASYNC，可选权限ohos.permission.sec.ACCESS_UDID。
+   * @returns { DeviceNodeInfo[] } 获取到的设备信息列表。配置了`ohos.permission.sec.ACCESS_UDID`权限时，返回的设备信息中的udid字段才有效，否则为空字符串。
    * @throws { BusinessError } 201 - Permission denied. The application does not have the required permission to
    *     access distributed data.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -126,10 +126,11 @@ declare namespace conversation {
    * 向目标设备发送会话数据。目标设备须为同一账号下的可信设备。以目标设备的networkId或UDID进行设备寻址，数据发送至目标设备上
    * 与指定Bundle名和Ability名匹配的已注册监听应用。典型使用场景包括：跨设备协同指令发送。
    *
-   * @permission ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
+   * @permission ohos.permission.DISTRIBUTED_DATASYNC
    * @param { string } deviceId - 目标设备的networkId或UDID。可通过调用
-   *     [getTrustedDevices()]{@link conversation.getTrustedDevices}获取。networkId、UDID的长度都应为64字节。
-   *     传入无效值时返回错误码401。
+   *     [getTrustedDevices()]{@link conversation.getTrustedDevices}获取。传入UDID时可支持更广泛的跨设备消息传输
+   *     场景，传入networkId时可满足基础的消息传输需求，建议优先传入UDID。
+   *     networkId、UDID的长度都应为64字节。传入无效值时返回错误码401。
    * @param { string } bundleName - 数据发送目标Bundle名，Bundle名长度范围为1-127字节，需与目标设备上通过
    *     [registerConversationListener]{@link conversation.registerConversationListener}注册会话监听的应用Bundle名一致。
    *     不满足此要求时，数据将无法送达目标应用。传入无效或空值时返回错误码401。
@@ -170,7 +171,7 @@ declare namespace conversation {
    * **配对调用**：需与注销监听器[unregisterConversationListener]{@link conversation.unregisterConversationListener}配对
    * 使用，不再需要接收消息时应调用注销监听器以释放资源，未注销会导致资源持续占用。
    *
-   * @permission ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
+   * @permission ohos.permission.DISTRIBUTED_DATASYNC
    * @param { string } bundleName - 接收数据的Bundle名，Bundle名长度范围为1-127字节，需与本应用的Bundle名一致。
    *     不满足此要求时，监听器无法正确接收数据。传入无效或空值时返回错误码401。
    * @param { string } abilityName - 接收数据的Ability名，Ability名长度范围为1-127字节，需与本应用中的Ability名一致。
@@ -201,7 +202,7 @@ declare namespace conversation {
    * 重复注册会覆盖之前的监听器，注销后将移除当前生效的监听器。调用此接口后，应用将不再接收对应Bundle名和Ability名的会话数据。
    * 如果之前未注册过指定Bundle名和Ability名的监听器，此接口同样返回成功。
    *
-   * @permission ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
+   * @permission ohos.permission.DISTRIBUTED_DATASYNC
    * @param { string } bundleName - 要取消监听的Bundle名，Bundle名长度范围为1-127字节，需与注册监听时使用的Bundle名一致。
    *     传入无效或空值时返回错误码401。
    * @param { string } abilityName - 要取消监听的Ability名，Ability名长度范围为1-127字节，需与注册监听时使用的Ability名一致。

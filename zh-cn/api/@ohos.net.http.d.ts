@@ -152,6 +152,27 @@ declare namespace http {
     usingCache?: boolean;
 
     /**
+     * 是否启用证书吊销状态校验。默认值为false。
+     * 
+     * 设置为false时不校验证书吊销状态。
+     * 
+     * 设置为true时，在TLS握手阶段通过证书吊销列表（Certificate Revocation List, CRL）或在线证书状态协议（Online Certificate Status Protocol, OCSP）
+     * 校验证书是否被吊销；
+     * 
+     * 若证书已被吊销或无法获取OCSP/CRL导致吊销状态无法确定，则中断本次请求并返回错误码2300060。
+     * 
+     * 启用后会强制新建连接并禁用TLS会话复用，可能增加请求延迟。
+     * 
+     * 命中缓存、remoteValidation设置为'skip'或通过validationCallback接管证书校验时，该字段不生效。
+     * 
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    enableCertRevocationCheck?: boolean;
+
+    /**
      * HTTP/HTTPS请求并发优先级，值越大优先级越高，范围[1,1000]，默认为1，超出范围将设置为默认值。
      *
      * @syscap SystemCapability.Communication.NetStack
@@ -531,6 +552,68 @@ declare namespace http {
      * @since 26.0.1 static
      */
     body?: string | Object | ArrayBuffer;
+
+    /**
+     * 自动跟随301、302或303重定向时，是否将POST请求转换为GET请求。该参数仅对POST请求生效。
+     * 默认值：false。
+     *
+     * - true：转换为GET请求并丢弃请求体。使用拦截器时，还会移除Content-Type和Content-Length请求头。
+     * - false：不转换请求方法，并保留请求体。
+     * - 收到307、308或其他3xx响应时，将保留原请求方法和请求体，不受该参数影响。
+     * - 该参数依据method字段判断请求是否为POST请求。使用customMethod字段自定义POST请求时，需同时将method字段设置为POST。
+     * - 该参数仅在自动跟随重定向时生效。
+     * - 当maxRedirects设置为0（关闭自动重定向），或重定向次数达到上限时，在接收到所有3xx响应时，不会转换请求方法，并返回错误码2300047。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    followRedirectPostToGet?: boolean;
+
+    /**
+     * 是否校验SSL服务端主机名。
+     * 设置为true需要校验SSL服务端主机名，设置为false时将完全忽略主机名校验。
+     * 默认值：true。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    sslServerHostnameVerification?: boolean;
+
+    /**
+     * 低速阈值。单位为字节/秒（byte/s），默认不设置该字段，此时不启用低速检测。需与lowSpeedTime同时设置为大于0的整数才生效。
+     * 在一次HTTP传输中，若传输速率持续低于该值且持续时间超过lowSpeedTime，则中断本次请求，并返回2300028（Operation timeout）错误码。
+     *
+     * 该检测使用整段传输的平均速率（上传与下载合并计算），不按方向独立判定；平均速率恢复到阈值以上后，低速计时重置。
+     * 该超时与readTimeout相互独立，任一条件满足时即触发超时。
+     *
+     * 取值范围：[1, 2147483647]。
+     *
+     * @type { ?int }
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    lowSpeedLimit?: int;
+
+    /**
+     * 低速持续时间阈值。单位为毫秒（ms），默认不设置该字段，此时不启用低速检测。需与lowSpeedLimit同时设置为大于0的整数才生效。
+     * 底层按秒向上取整，例如1~1000ms按1秒处理，1001~2000ms按2秒处理，依此类推。传输速率持续低于lowSpeedLimit且持续时间超过该值后，中断本次请求，
+     * 并返回2300028（Operation timeout）错误码。该超时与readTimeout相互独立，任一条件满足时即触发超时。
+     *
+     * 取值范围：[1, 2147483647]。
+     *
+     * @type { ?int }
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    lowSpeedTime?: int;
   }
 
   /**
@@ -1959,6 +2042,36 @@ declare namespace http {
     offDataReceive(callback?: Callback<ArrayBuffer>): void;
 
     /**
+     * 订阅HTTP响应元数据事件。
+     *
+     * > **说明：**
+     * >
+     * > 当客户端收到完整的响应头时触发，回调携带当前响应状态码和响应头，早于首个dataReceive事件。
+     * > 存在1xx响应（例如103 Early Hints）或自动重定向时，会按接收顺序分别通知各次响应的状态码和响应头。
+     * > 缓存命中时，仅通知缓存响应的状态码和响应头。
+     *
+     * @param { Callback<HttpResponseMetadata> } callback - 回调函数，返回HTTP响应元数据。
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onMetadataReceive(callback: Callback<HttpResponseMetadata>): void;
+
+    /**
+     * 取消订阅HTTP响应元数据事件。
+     *
+     * > **说明：**
+     * >
+     * > 传入[onMetadataReceive]{@link @ohos.net.http:http.HttpRequest.onMetadataReceive}中使用的callback时，取消该callback对应的订阅；未传入callback时，取消全部HTTP响应元数据事件订阅。
+     *
+     * @param { Callback<HttpResponseMetadata> } [callback] - 要取消的回调函数。不填时取消全部metadataReceive订阅。
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offMetadataReceive(callback?: Callback<HttpResponseMetadata>): void;
+
+    /**
      * 订阅HTTP流式响应数据接收完毕事件。
      *
      * @param { "dataEnd" } type - 订阅的事件类型，'dataEnd'。
@@ -2740,6 +2853,33 @@ declare namespace http {
   }
 
   /**
+   * HTTP响应元数据，包含响应状态码和响应头，不包含响应体。
+   *
+   * @syscap SystemCapability.Communication.NetStack
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface HttpResponseMetadata {
+    /**
+     * 当前响应状态码。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    responseCode: ResponseCode | int;
+
+    /**
+     * 当前完整响应头。响应头名称均为小写；多个Set-Cookie使用`\r\n`拼接为一个字符串；解析后值为空的响应头字段不返回。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    header: Record<string, string>;
+  }
+
+  /**
    * request方法回调函数的返回值类型。
    *
    * @syscap SystemCapability.Communication.NetStack
@@ -2956,6 +3096,30 @@ declare namespace http {
      */
     redirectCount: int;
 
+    /**
+     * request请求过程中实际发送的总字节数，包括请求行、请求头和请求体。仅统计本次请求（重定向各跳合并计算为一次请求），不包含连接复用期间其他请求的数据量。
+     * 在重定向场景下为各跳请求字节数之和。当未发生实际网络传输（如缓存命中、拦截器短路）或无法获取时，返回0。
+     *
+     * 取值范围：[0, 9223372036854775807]，单位为Byte。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    sentTotalBytes?: long;
+
+    /**
+     * request请求过程中实际接收的总字节数，包括状态行、响应头和响应体。仅统计本次请求（重定向各跳合并计算为一次请求），不包含连接复用期间其他请求的数据量。
+     * 其中响应体按实际传输字节统计：压缩传输时为压缩后的字节数，不按解压后的响应体大小统计；分块传输时为去除分块编码开销后的响应体字节数。
+     * 在重定向场景下为各跳响应头字节数之和加最后一跳响应体字节数。当未发生实际网络传输（如缓存命中、拦截器短路）或无法获取时，返回0。
+     *
+     * 取值范围：[0, 9223372036854775807]，单位为Byte。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    receivedTotalBytes?: long;
   }
 
   /**

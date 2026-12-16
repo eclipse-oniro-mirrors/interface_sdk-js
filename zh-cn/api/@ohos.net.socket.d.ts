@@ -113,6 +113,7 @@ declare namespace socket {
    * @throws { BusinessError } 2300002 - System internal error.
    * @throws { BusinessError } 2303601 - Invalid socket FD.
    * @throws { BusinessError } 2303602 - Socket is not connected.
+   * @throws { BusinessError } 2303603 - SSL server hostname verification failed. [since 26.1.0]
    * @syscap SystemCapability.Communication.NetStack
    * @crossplatform [since 24]
    * @since 12 dynamic
@@ -3258,8 +3259,15 @@ declare namespace socket {
      * secureOptions内的ca在API11及之前的版本为必填项，需填入服务端的ca证书(用于认证校验服务端的数字证书)，证书内容以"-----BEGIN CERTIFICATE-----"开头，以"-----END
      * CERTIFICATE-----"结尾，自API12开始，为非必填项。
      *
+     * > **注意：**
+     * >
+     * > 仅在设置certAlias时，需要申请ohos.permission.ACCESS_CERT_MANAGER权限。接口返回错误码201表示应用未具备所需的证书管理权限。
+     * > 若未申请ohos.permission.ACCESS_CERT_MANAGER权限，使用certAlias时，会返回错误码201。
+     *
      * @param { TLSConnectOptions } options - TLSSocket连接所需要的参数。
      * @param { AsyncCallback<void> } callback - 回调函数，成功无返回，失败返回错误码、错误信息。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API. [since 26.1.0]
      * @throws { BusinessError } 401 - Parameter error.
      * @throws { BusinessError } 2303104 - Interrupted system call.
      * @throws { BusinessError } 2303109 - Bad file number.
@@ -3283,6 +3291,9 @@ declare namespace socket {
      * @throws { BusinessError } 2301211 - Socks5 failed to receive the message. [since 18]
      * @throws { BusinessError } 2301212 - Socks5 serialization error. [since 18]
      * @throws { BusinessError } 2301213 - Socks5 deserialization error. [since 18]
+     * @throws { BusinessError } 2303604 - Certificate alias not found or the certificate is unavailable. [since 26.1.0]
+     * @throws { BusinessError } 2303605 - Certificate manager service error. [since 26.1.0]
+     * @throws { BusinessError } 2303606 - Access to the private key of the alias is denied. [since 26.1.0]
      * @syscap SystemCapability.Communication.NetStack
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -3295,8 +3306,15 @@ declare namespace socket {
      * 注意options入参下secureOptions内的ca在API11及之前的版本为必填项，需填入服务端的ca证书(用于认证校验服务端的数字证书)，证书内容以"-----BEGIN CERTIFICATE-----"开头，以"
      * -----END CERTIFICATE-----"结尾，自API12开始，为非必填项。
      *
+     * > **注意：**
+     * >
+     * > 仅在设置certAlias时，需要申请ohos.permission.ACCESS_CERT_MANAGER权限。接口返回错误码201表示应用未具备所需的证书管理权限。
+     * > 若未申请ohos.permission.ACCESS_CERT_MANAGER权限，使用certAlias时，会返回错误码201。
+     *
      * @param { TLSConnectOptions } options - 连接所需要的参数。
      * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API. [since 26.1.0]
      * @throws { BusinessError } 401 - Parameter error.
      * @throws { BusinessError } 2303104 - Interrupted system call.
      * @throws { BusinessError } 2303109 - Bad file number.
@@ -3320,6 +3338,9 @@ declare namespace socket {
      * @throws { BusinessError } 2301211 - Socks5 failed to receive the message. [since 18]
      * @throws { BusinessError } 2301212 - Socks5 serialization error. [since 18]
      * @throws { BusinessError } 2301213 - Socks5 deserialization error. [since 18]
+     * @throws { BusinessError } 2303604 - Certificate alias not found or the certificate is unavailable. [since 26.1.0]
+     * @throws { BusinessError } 2303605 - Certificate manager service error. [since 26.1.0]
+     * @throws { BusinessError } 2303606 - Access to the private key of the alias is denied. [since 26.1.0]
      * @syscap SystemCapability.Communication.NetStack
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -3400,6 +3421,9 @@ declare namespace socket {
 
   /**
    * TLS安全相关操作。当本地证书cert和私钥key不为空时，开启双向验证模式。cert和key其中一项为空时，开启单向验证模式。
+   *
+   * 上述规则仅适用于未设置certAlias的情况。设置certAlias后，系统使用该证书密钥别名对应的客户端证书和私钥，忽略cert、key和password配置项。
+   * 客户端仅在服务端请求客户端证书时进行身份验证。
    *
    * @syscap SystemCapability.Communication.NetStack
    * @crossplatform [since 10]
@@ -3503,7 +3527,27 @@ declare namespace socket {
      */
     isBidirectionalAuthentication?: boolean;
 
-
+    /**
+     * 证书密钥别名，默认值为undefined。长度为1～256字节，仅支持ASCII字符0x20～0x7E，
+     * 传入空字符串、纯空格等非法值时会导致参数校验失败。
+     * <br/>- 设置后，系统通过[系统证书管理模块]{@link @ohos.security.certManager:certificateManager}获取当前应用的
+     * 客户端证书，并使用其私钥完成TLS握手签名，私钥不导出给应用。
+     * <br/>- 优先级高于cert、key和password：未设置（或为undefined）时沿用三者原有配置；设置后三者被忽略。
+     * 此时若别名不存在、对应证书不可用或无对应私钥的使用权限，会连接失败并返回错误，但不会回退到三者原有配置。
+     * <br/>- 仅用于[TLSSocket.connect()]{@link @ohos.net.socket:socket.TLSSocket.connect(options: TLSConnectOptions)}，
+     * 不支持[TLSSocketServer.listen()]{@link @ohos.net.socket:socket.TLSSocketServer.listen(options: TLSConnectOptions)}，
+     * 否则会抛参数错误。
+     * <br/>- 别名对应当前应用的应用证书凭据，区分大小写，保留前后空格。
+     * <br/>- isBidirectionalAuthentication的取值不影响本参数生效。客户端凭据在连接建立时按本参数查找加载，
+     * 连接建立后修改本属性或更新凭据均不影响当次连接；如需生效，请关闭当前连接并创建新的TLSSocket连接。
+     *
+     * @permission ohos.permission.ACCESS_CERT_MANAGER
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    certAlias?: string;
   }
 
   /**
@@ -3575,7 +3619,36 @@ declare namespace socket {
      */
     timeout?: int;
 
+    /**
+     * 是否校验SSL服务端主机名。
+     * <br/>设置为true时，客户端会校验服务端证书中的主机名与实际访问的主机名是否一致。
+     * 校验依据：serverName参数有效时，以该域名进行校验；未设置或无效时，以address参数中的域名或IP地址进行校验。
+     * <br/>设置为false时将完全忽略主机名校验。
+     * <br/>默认值为false。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    sslServerHostnameVerification?: boolean;
 
+    /**
+     * TLS握手时的SNI（Server Name Indication）服务名称，仅支持域名，用于IP直连场景下显式指定SNI，供服务端选择相应的证书。
+     * <br/>- 设置后，TLS握手使用本参数作为SNI发送给服务端，系统也会按该域名查找用于验证服务端证书的可信CA配置。
+     * <br/>- 未设置时，address为域名则使用该域名作为SNI，address为IP地址则不携带SNI。
+     * <br/>- 本参数不会开启主机名校验，也不改变实际连接的目标地址。
+     * <br/>- 本参数在调用
+     * [TLSSocket.connect()]{@link @ohos.net.socket:socket.TLSSocket.connect(options: TLSConnectOptions)}时读取并生效。
+     * 连接建立后修改该参数不会影响当前连接。若要使修改生效，需关闭当前连接后重新调用TLSSocket.connect()。
+     * <br/>- 取值非法（如IP地址、非法域名、超过253字节）时忽略该参数，按未设置处理。最大长度为253字节。默认值为undefined。
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    serverName?: string;
   }
 
   /**

@@ -162,24 +162,6 @@ declare namespace behaviorAwareness {
      */
     APP_EXIT = 'appExit',
     /**
-     * 单次使用应用。
-     *
-     * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    APP_USAGE_SINGLE = 'appUsageSingle',
-    /**
-     * 当日使用应用。
-     *
-     * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    APP_USAGE_DAILY = 'appUsageDaily',
-    /**
      * 关闭闹钟。
      *
      * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
@@ -968,26 +950,6 @@ declare namespace behaviorAwareness {
      */
     appId?: string;
     /**
-     * 单次使用时长阈值。
-     * 单位：min。取值限定为整数。默认值：空。
-     *
-     * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    durationThreshold?: int;
-    /**
-     * 日使用时长阈值（应用时长事件）。
-     * 单位：min。取值应为[0,1440]内的整数。默认值：空。
-     *
-     * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    dailyDurationThreshold?: int;
-    /**
      * 电池阈值。
      * 单位：%。取值应为[0,100]内的整数。默认值：空。
      *
@@ -1427,7 +1389,7 @@ declare namespace behaviorAwareness {
    * 如果传入回调，则仅取消与该回调匹配的订阅；如果不传回调，则取消当前包名下的所有订阅。
    *
    * @param { Callback<PerceptionEvent<BehaviorAwarenessPayload>> } [callback] - 用于返回感知事件的回调。用于清除所有订阅的感知事件。
-   *     <br>默认值：不传则取消当前包名下的所有订阅。
+   *     <br>默认值：空。不传则取消当前包名下的所有订阅。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:

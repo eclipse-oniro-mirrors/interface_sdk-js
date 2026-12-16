@@ -221,11 +221,8 @@ declare namespace insightIntentDriver {
     context?: Context;
 
     /**
-     * 与本次执行绑定的取消信号。设置本字段后，系统将其与本次执行绑定，
-     * 此后调用方可通过
+     * 与本次执行绑定的取消信号。设置本字段后，系统将其与本次执行绑定，此后调用方可通过
      * [CancellationSignal.cancel]{@link insightIntentDriver.CancellationSignal.cancel}取消在途执行。
-     * 仅当意图声明了可取消能力（意图定义的**cancellable**字段）时该信号才生效：
-     * 对未声明该能力的意图传入信号将在提交时以401拒绝（fail fast，不派发）。
      * 不设置本字段时，本次执行不绑定取消信号，保持既有行为：不可被调用方主动取消，
      * 但仍会被系统侧取消（超时、资源约束）。
      *
@@ -414,6 +411,7 @@ declare namespace insightIntentDriver {
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16000137 - Cross-device execution failed due to a connection error. [since 26.0.0]
    * @throws { BusinessError } 16000138 - Device disconnected during cross-device intent execution. [since 26.0.0]
+   * @throws { BusinessError } 16000139 - The intent execution was cancelled. [since 26.1.0]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly
@@ -451,6 +449,7 @@ declare namespace insightIntentDriver {
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16000137 - Cross-device execution failed due to a connection error. [since 26.0.0]
    * @throws { BusinessError } 16000138 - Device disconnected during cross-device intent execution. [since 26.0.0]
+   * @throws { BusinessError } 16000139 - The intent execution was cancelled. [since 26.1.0]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly
@@ -460,17 +459,11 @@ declare namespace insightIntentDriver {
   function execute(param: ExecuteParam): Promise<insightIntent.ExecuteResult>;
 
   /**
-   * 取消信号，用于取消在途的意图执行。调用方创建实例后，通过
+   * 取消信号，用于主动取消正在执行中的意图。调用方创建实例后，通过
    * [ExecuteParam.cancellationSignal]{@link insightIntentDriver.ExecuteParam.cancellationSignal}传入
-   * [execute]{@link insightIntentDriver.execute}，此后可调用cancel()取消该执行。
-   * 仅当意图声明了可取消能力（意图定义的**cancellable**字段）时才会建立取消链路：
-   * 对未声明该能力的意图传入本signal将在提交时以401拒绝。
-   *
-   * - cancel()幂等（仅首次调用生效），返回void且不抛错：当绑定的执行不存在或已结束时，cancel()为静默no-op，
-   *   最终结果一律经execute()的Promise收敛（取消收敛后以16000139拒绝）。
-   * - 一个signal同一时刻至多绑定一个在途执行；绑定执行收敛后，signal可复用于后续的execute()。
-   * - signal一旦取消则永久保持取消状态。向execute()传入已取消的signal会立即以16000139拒绝，不派发执行（fail fast）。
-   * - 系统侧取消（超时、资源约束）不会置位本signal；调用方通过execute()的Promise拒绝感知此类取消。
+   * insightIntentDriver.execute，即可在后续调用cancel()方法取消该次执行。
+   * cancel()方法具有幂等性（仅首次调用生效），返回void且不会抛出异常。若绑定的执行任务不存在或已结束，调用cancel()将执行静默
+   * 空操作(no-op)；最终执行结果一律通过execute()返回的Promise收敛（取消完成后，Promise会以错误码16000139拒绝）。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -490,10 +483,10 @@ declare namespace insightIntentDriver {
     constructor();
 
     /**
-     * 取消与本信号绑定的在途意图执行（若存在）。
-     *
-     * 本方法立即置位本地取消标志（isCancelled()立刻返回true，无需等待IPC往返），随后向系统提交取消请求，
-     * 系统执行与超时完全相同的取消链路。本方法在请求提交后即返回：不等待实现方完成清理。
+     * 取消与当前信号绑定的执行中意图（若存在）。
+     * 调用本方法会立即置位本地取消标志（无需等待IPC往返，调用后isCancelled()会立刻返回true），随后向系统提交取消请求，系统将沿用
+     * 与超时相同的取消链路进行处理。
+     * 本方法在取消请求提交后即可返回，不会阻塞等待实现方完成资源清理。
      *
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -1087,18 +1080,13 @@ declare namespace insightIntentDriver {
     readonly permissions?: string[];
 
     /**
-     * 意图是否声明了可取消能力：即意图定义（配置文件意图的
-     * [insight_intent.json配置文件]
-     * (docroot://application-models/insight-intent-config-development.md#description-of-the-insight_intentjson-file)
-     * 的**cancellable**字段，或装饰器意图的装饰器信息）中的**cancellable**字段。仅声明了该能力的意图才会纳入取消链路：
-     * 其执行可被调用方（通过[ExecuteParam.cancellationSignal]{@link insightIntentDriver.ExecuteParam.cancellationSignal}）
-     * 和系统（超时、资源约束）取消。调用方可在向[execute]{@link insightIntentDriver.execute}传入取消信号前查询本字段：
-     * 对未声明该能力的意图传入信号，将在调用点同步以401拒绝，执行不会被分发到实现方。
+     * 标识当前意图是否声明了可取消能力，默认值为**false**。该能力由意图定义中的**cancellable**字段指定（对应配置文件意图的
+     * [insight_intent.json配置文件](docroot://application-models/insight-intent-config-development.md#description-of-the-insight_intentjson-file)
+     * 或装饰器意图的装饰器配置信息）。
+     * 仅当该字段设置为**true**时，意图才会接入系统取消链路，其执行过程可被调用方（通过
+     * [ExecuteParam.cancellationSignal]{@link insightIntentDriver.ExecuteParam.cancellationSignal}）或系统（如超时、资源约束）取消。
+     * 存量意图配置无需迁移修改，未显式声明该字段（或显式设置为**false**）的意图将保持原有不可取消的默认行为。
      *
-     * 缺省值为**false**。在存量意图定义中新增本字段是向后兼容的：
-     * 未声明本字段（或声明为**false**）的意图行为与之前完全一致，存量配置无需迁移即保持有效。
-     *
-     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Ability.AbilityRuntime.Core
      * @systemapi
      * @stagemodelonly

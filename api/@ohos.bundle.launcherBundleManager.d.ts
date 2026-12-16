@@ -37,6 +37,9 @@ declare namespace launcherBundleManager {
    * Obtains the [launcher ability information]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} based on
    * the given bundle name and user ID. This API uses an asynchronous callback to return the result.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
    * @param { int } userId - ID of the user to query, which can be obtained by calling
@@ -62,6 +65,9 @@ declare namespace launcherBundleManager {
   /**
    * Obtains the [launcher ability information]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} based on
    * the given bundle name and user ID. This API uses a promise to return the result.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
@@ -107,6 +113,9 @@ declare namespace launcherBundleManager {
    * Obtains the [launcher ability information]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} of all
    * applications based on the given user ID. This API uses an asynchronous callback to return the result.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { int } userId - ID of the user to query, which can be obtained by
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId(callback: AsyncCallback<int>)}.
@@ -130,6 +139,9 @@ declare namespace launcherBundleManager {
   /**
    * Obtains the [launcher ability information]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} of all
    * applications based on the given user ID. This API uses a promise to return the result.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { int } userId - ID of the user to query, which can be obtained by
@@ -233,6 +245,9 @@ declare namespace launcherBundleManager {
    * [getShortcutInfoByAppIndex]{@link launcherBundleManager.getShortcutInfoByAppIndex}.
    *
    * No permission is required for obtaining the caller's own information.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - Bundle name.

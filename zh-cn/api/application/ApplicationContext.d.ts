@@ -337,7 +337,7 @@ declare class ApplicationContext extends Context {
    *     如果传入了定义的观察者，则该观察者的侦听器将未注册。
    *     如果没有传入值，则当前进程注册的所有监听器都将被取消注册。
    * @throws { BusinessError } 16000050 - Connect to system server failed.
-   * @throws { BusinessError } 16300004 - If the observer does not exist
+   * @throws { BusinessError } 16300004 - The observer does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
@@ -510,6 +510,7 @@ declare class ApplicationContext extends Context {
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
+   * @atomicservice [since 26.1.0]
    * @since 11 dynamic
    * @since 23 static
    */
@@ -533,6 +534,7 @@ declare class ApplicationContext extends Context {
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
+   * @atomicservice [since 26.1.0]
    * @since 11 dynamic
    * @since 23 static
    */
@@ -657,7 +659,6 @@ declare class ApplicationContext extends Context {
    * @param { boolean } enableAnimation - 设置字体类型时是否使用动画，true表示使用动画，false表示不使用动画。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
-   * @crossplatform
    * @since 26.1.0 dynamic&static
    */
   setFont(font: string, enableAnimation: boolean): void;

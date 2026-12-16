@@ -58,6 +58,7 @@ import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
 /**
  * Define the ratio of characters entered by the the percentage of InputCounterOptions.
  *
+ * @interface InputCounterOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -81,6 +82,7 @@ export declare interface InputCounterOptions {
      * <br>If the value is <em>undefined</em>, the character counter is displayed, but this parameter has no effect.
      * </p>
      *
+     * @type { ?double }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -99,6 +101,7 @@ export declare interface InputCounterOptions {
      * <br>The value true (default) means to highlight the text box border and character counter subscript in red.
      * </p>
      *
+     * @type { ?boolean }
      * @default true
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -108,6 +111,7 @@ export declare interface InputCounterOptions {
     /**
      * It is the color of counter when textField hasn't wanted to exceed the maximum character count.
      * 
+     * @type { ?ColorMetrics }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 24 static
@@ -117,6 +121,7 @@ export declare interface InputCounterOptions {
     /**
      * It is the color of counter when textField wants to exceed the maximum character count.
      * 
+     * @type { ?ColorMetrics }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 24 static
@@ -126,6 +131,7 @@ export declare interface InputCounterOptions {
 /**
  * Defines the options of decoration.
  *
+ * @interface TextDecorationOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -134,6 +140,7 @@ export declare interface TextDecorationOptions {
     /**
      * The decoration type.
      *
+     * @type { TextDecorationType | undefined }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -142,6 +149,7 @@ export declare interface TextDecorationOptions {
     /**
      * Sets the color of decoration.
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -150,6 +158,7 @@ export declare interface TextDecorationOptions {
     /**
      * The style value of decoration.
      *
+     * @type { ?TextDecorationStyle }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -158,6 +167,7 @@ export declare interface TextDecorationOptions {
     /**
      * The scale value of decoration thickness.
      *
+     * @type { ?double }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 26.0.0 static
@@ -308,6 +318,7 @@ export declare interface Configuration {
     /**
      * Set colorMode.
      *
+     * @type { string }
      * @readonly
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -317,6 +328,7 @@ export declare interface Configuration {
     /**
      * Set fontScale.
      *
+     * @type { double }
      * @readonly
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -3804,6 +3816,7 @@ export declare interface ForegroundEffectOptions {
 /**
  * Provide an interface for the text style of picker
  *
+ * @interface PickerTextStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -3812,6 +3825,7 @@ export declare interface PickerTextStyle {
     /**
      * Font color.
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3820,6 +3834,7 @@ export declare interface PickerTextStyle {
     /**
      * Text style.
      *
+     * @type { ?Font }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -6940,7 +6955,16 @@ export declare enum SheetType {
      * @stagemodelonly
      * @since 23 static
      */
-    CONTENT_COVER = 4
+    CONTENT_COVER = 4,
+    /**
+     * Defines large-size centered sheet type. The default size is 85% of the window width and height. If the current
+     * window width is less than 600vp, it switches to the bottom style, that is, consistent with BOTTOM.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    CENTER_LARGE = 5
 }
 /**
  * Define the display mode of the sheet.
@@ -13115,7 +13139,11 @@ export declare interface CommonMethod {
     *
     * > **NOTE**
     * >
-    * > The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
+    * > - Transition animations are supported only when switching between two different AnimatableRectShape objects.
+    * > Switching between an AnimatableRectShape object and other shape objects, or parameter updates within the same
+    * > AnimatableRectShape object, do not support transition animations.
+    * >
+    * > - The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
     *
     * @param { AnimatableRectShape | undefined } value - Shape that the component will be clipped into. The clipped area remains responsive to bound gesture events.
     *     <br>When set to **undefined**, the shape clip is removed.
@@ -14003,7 +14031,7 @@ export declare interface CommonMethod {
      */
     default debugLine(sourceLine: string, moduleName?: string): this;
     /**
-     * Notify the component is fiished setting up its attributes.
+     * Notify the component is finished setting up its attributes.
      * 
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -14774,6 +14802,7 @@ export declare type AreaChangeCallback = (oldValue: Area, newValue: Area) => voi
 /**
  * CaretOffset info.
  *
+ * @interface CaretOffset
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -14782,6 +14811,7 @@ export declare interface CaretOffset {
     /**
      * Get the index of the CaretOffset
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14790,6 +14820,7 @@ export declare interface CaretOffset {
     /**
      * Get the x of the relative position.
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14798,6 +14829,7 @@ export declare interface CaretOffset {
     /**
      * Get the y of the relative position.
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14807,6 +14839,7 @@ export declare interface CaretOffset {
 /**
  * Defines the span options of TextContentController.
  *
+ * @interface TextContentControllerOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -14815,6 +14848,7 @@ export declare interface TextContentControllerOptions {
     /**
      * the offset that add a text at.
      *
+     * @type { ?int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -15094,10 +15128,49 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
      */
     default edgeEffect(edgeEffect: EdgeEffect | undefined, options?: EdgeEffectOptions): this;
     /**
-     * Called when setting whether to enable fading Edge effect.
+     * Sets whether to enable the edge fade effect and the edge fade length.
      *
-     * @param { boolean | undefined } enabled - Whether to turn on the edge fade effect
-     * @param { FadingEdgeOptions } [options] - The options of fadingEdge.
+     * > **NOTE**
+     * >
+     * > - fadingEdge is implemented by setting the [overlay]{@link CommonMethod#overlay} and
+     * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)} attributes (the parameter
+     * >   values are BlendMode.SRC_OVER and BlendApplyType.OFFSCREEN). When fadingEdge takes effect, the .overlay() and
+     * >   .blendMode() attributes of the original component are overwritten. As a result, the interfaces of the current
+     * >   component and its subcomponents that require screenshots cannot be captured correctly. The following
+     * >   interfaces require screen capture: [blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)},
+     * >   [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)},
+     * >   [brightness]{@link CommonMethod#brightness(value: number)}, [visualEffect]{@link CommonMethod#visualEffect},
+     * >   [grayscale]{@link CommonMethod#grayscale(value: number)}, [saturate]{@link CommonMethod#saturate(value: number)},
+     * >   [contrast]{@link CommonMethod#contrast(value: number)}, and
+     * >   [invert]{@link CommonMethod#invert(value: number | InvertOptions)},
+     * >   [sepia]{@link CommonMethod#sepia(value: number)},
+     * >   [hueRotate]{@link CommonMethod#hueRotate(value: number | string)},
+     * >   [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)},
+     * >   [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)},
+     * >   [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)},
+     * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)},
+     * >   [backgroundBrightness]{@link CommonMethod#backgroundBrightness(params: BackgroundBrightnessOptions)}.
+     * >
+     * > - When fadingEdge takes effect, you are advised not to set the [background]{@link CommonMethod#background}
+     * >   attributes on the component where the fadingEdge attribute is set. Otherwise, the faded display effect will
+     * >   be affected.
+     * >
+     * > - When fadingEdge takes effect, you are advised not to set [systemMaterial]{@link CommonMethod#systemMaterial}
+     * >   attributes on the component whose fadingEdge attribute is set and its subcomponents. Otherwise, the display
+     * >   effect of system materials will be affected, and the material effect will be inconsistent with the expected
+     * >   effect.
+     * >
+     * > - When fadingEdge is in effect, the component that sets the fadingEdge attribute will crop to the boundary, so
+     * >   setting the [clip]{@link CommonMethod#clip(value: boolean)} property to false or setting the show parameter
+     * >   of the cachedCount property to true is not recommended.
+     *
+     * @param { boolean | undefined } enabled - Indicates whether to enable the edge fade effect. If this parameter
+     *     is set to true, the edge fade effect is enabled. If this parameter is set to false, the edge fade effect is
+     *     disabled. <br/>Default value: false
+     * @param { FadingEdgeOptions } [options] - Edge fade parameter object. You can use this object to define the
+     *     edge fade effect properties, such as setting the fade length. <br/>If this parameter is set to a value
+     *     smaller than 0, undefined, or not set, the default value is used. The default length is 32 vp. <br/>If the
+     *     length exceeds half of the container height, the fade length is half of the container height.
      * @returns { this }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -16253,6 +16326,7 @@ export declare interface GestureModifier {
 /**
  * Defines the selection options.
  *
+ * @interface SelectionOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -16261,6 +16335,7 @@ export declare interface SelectionOptions {
     /**
      * Menu pop-up policy.
      *
+     * @type { ?MenuPolicy }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static

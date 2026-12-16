@@ -1169,6 +1169,57 @@ declare namespace policy {
   function offNetBackgroundPolicyChange(callback?: Callback<boolean>): void;
 
   /**
+   * Register the callback when the network access policy of the application changes.
+   *
+   * Apps can only listen to their own network access permission changes.
+   * A callback notification is triggered when a user changes the network access permission on the Settings > Mobile
+   * networks > Traffic Management > App Networking page. The latest network access policy of the app is returned.
+   *
+   * > **NOTE**
+   * >
+   * > - If the same callback is registered multiple times, only the last registration takes effect. If different
+   * > callbacks are registered, all callbacks are called when the event occurs.
+   * > - Registering this event does not call back the current network access policy immediately. To obtain the current
+   * > network access policy, call [getNetAccessPolicy()]{@link @ohos.net.policy:policy.getNetAccessPolicy} as required.
+   * > or [getAppNetAccessPolicy()]{@link @ohos.net.policy:policy.getAppNetAccessPolicy}.
+   *
+   *
+   * @param { Callback<NetAccessPolicy> } callback - Callback for returning results.
+   * @throws { BusinessError } 2100001 - Invalid parameter value.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAppNetAccessPolicyChange(callback: Callback<NetAccessPolicy>): void;
+
+  /**
+   * Callback when the network access policy of the deregistration application changes. After deregistration, the
+   * specified callback will no longer be invoked when the network access policy of the application changes.
+   *
+   * > **NOTE**
+   * >
+   * > If the callback parameter is specified, only the specified callback is deregistered. If the callback parameter is
+   * > not specified, all callbacks registered through
+   * > [onAppNetAccessPolicyChange()]{@link @ohos.net.policy:policy.onAppNetAccessPolicyChange} are deregistered.
+   * > If the callback to be deregistered is not registered, the operation will be ignored and no error will be thrown.
+   *
+   *
+   * @param { Callback<NetAccessPolicy> } [callback] - Callback that needs to be deregistered. If this parameter is
+   *     not specified, all callbacks registered for the specified event type are unregistered. The callback type must
+   *     be the same as the type specified in
+   *     [onAppNetAccessPolicyChange()]{@link @ohos.net.policy:policy.onAppNetAccessPolicyChange}.
+   * @throws { BusinessError } 2100001 - Invalid parameter value.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAppNetAccessPolicyChange(callback?: Callback<NetAccessPolicy>): void;
+
+  /**
    * Sets whether the current application can connect to the Wi-Fi or cellular network. You can call this API to open
    * the network access settings page of the current application and set the network access permission of the
    * application. This API uses a promise to return the result.
@@ -1182,6 +1233,52 @@ declare namespace policy {
    * @since 26.0.1 static
    */
   function showAppNetPolicySettings(context: Context): Promise<void>;
+
+  /**
+   * Sets the network access policy of this application (that is, whether the application is allowed to access
+   * the Internet over Wi-Fi and cellular networks). This API uses a promise to return the result.
+   *
+   * > **NOTE**
+   * >
+   * > - This policy takes effect together with the user settings: if the user has forbidden this application
+   * >   from using a network of the corresponding type in Settings, this application cannot use that network
+   * >   no matter how this API is set. The application can access a network only when both the user settings
+   * >   and the settings of this API allow it.
+   * > - This policy is stored only in memory and does not modify the network access policy configured by the
+   * >   user. The policy becomes invalid after the application process exits.
+   * > - A successful call of this API does not necessarily mean that the policy has taken effect. To query the
+   * >   policy that actually takes effect, call [getAppNetAccessPolicy()]{@link @ohos.net.policy:policy.getAppNetAccessPolicy}.
+   *
+   * @param { NetAccessPolicy } policy - Network access policy to be set.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setAppNetAccessPolicy(policy: NetAccessPolicy): Promise<void>;
+
+  /**
+   * Queries the network access policy that actually takes effect for this application (the combined result of the
+   * policy set by the user and the policy set by the application). This API uses a promise to return the result.
+   *
+   * > **NOTE**
+   * >
+   * > This API returns the combined network access policy that takes effect after the application calls
+   * > [setAppNetAccessPolicy()]{@link @ohos.net.policy:policy.setAppNetAccessPolicy}, while
+   * > [getNetAccessPolicy()]{@link @ohos.net.policy:policy.getNetAccessPolicy} returns the switch status on the
+   * > **Settings > Manage data usage > Data usage > Network access** screen. The results of the two APIs may differ.
+   *
+   * @returns { Promise<NetAccessPolicy> } Promise used to return the network access policy that actually takes
+   *     effect for the application.
+   * @throws { BusinessError } 2100002 - Failed to connect to the service.
+   * @throws { BusinessError } 2100003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getAppNetAccessPolicy(): Promise<NetAccessPolicy>;
 
   /**
    * Enumerates the background network policies.

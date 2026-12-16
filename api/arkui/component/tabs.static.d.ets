@@ -21,7 +21,7 @@
  */
 
 import { BackgroundBlurStyleOptions, BackgroundEffectOptions, BlurStyle, Callback, CommonMethod, TranslateOptions, DividerStyle, Bindable, ShouldBuiltInRecognizerParallelWithCallback } from './common';
-import { EdgeEffect, PageFlipMode, Curve } from "./enums";
+import { EdgeEffect, PageFlipMode, Curve, VibrancyMode } from "./enums";
 import { Dimension, Length, ResourceColor, ResourceStr, Position, Edges, LocalizedEdges } from "./units";
 import { ComponentContentBase } from '../ComponentContent';
 import { Builder, ComponentBuilder, CustomBuilder, CustomBuilderT } from './builder';
@@ -682,6 +682,29 @@ export interface FloatingTabBarStyle {
    * @since 26.1.0 static
    */
   offset?: Position | Edges | LocalizedEdges;
+
+  /**
+   * Vibrancy mode of the text and icons in the selected tab.
+   *
+   * Default value: **VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  vibrancyMode?: VibrancyMode;
+
+  /**
+   * Indicates whether to adaptively switch the layout of the tab icon and text with the change of the breakpoint. If
+   * this parameter is set to true, the top-down layout and horizontal layout are switched based on the breakpoint
+   * change. If this parameter is set to false, the switchover is not performed. Default value: false.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  adaptiveTabItemLayout?: boolean;
 }
 
 /**
@@ -1022,6 +1045,45 @@ export declare enum TabBarDisplayMode {
    * @since 26.1.0 static
    */
   TOP_TABBAR = 2
+}
+
+/**
+ * Indicates the enumeration of the tabbar display status. This enumeration is used for
+ * [onSidebarStatusChange]{@link TabsAttribute#onSidebarStatusChange} callback to notify developers when the sidebar
+ * switches between the hidden, collapsed, and expanded states. This parameter is valid only when the tab bar is
+ * displayed as a sidebar.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum TabsSidebarStatus {
+  /**
+   * Hidden state. The sidebar is completely folded and invisible.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  HIDDEN = 0,
+ 
+  /**
+   * Collapsed state. The sidebar is displayed with the minimum width.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  COLLAPSED = 1,
+ 
+  /**
+   * Expanded. The sidebar is displayed with a width greater than the minimum width.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  EXPANDED = 2
 }
 
 /**
@@ -2018,6 +2080,33 @@ export declare interface TabsAttribute extends CommonMethod {
    * @since 26.1.0 static
    */
   default sidebarTitleBar(value: TabsSidebarTitleBarOptions | undefined): this;
+
+  /**
+   * Enables stepless dragging of the sidebar TabBar.
+   *
+   * @param { boolean | undefined } value - Indicates whether to enable the sidebar stepless drag function. If
+   *     this parameter is set to true, stepless sidebar drag is enabled. If this parameter is set to false, the
+   *     sidebar stepless drag function is disabled. If this parameter is set to undefined, the default value false is
+   *     used.
+   * @returns { TabsAttribute }- Properties of the tab.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default sidebarResizable(value: boolean | undefined): this;
+ 
+  /**
+   * This callback is triggered when the sidebar TabBar display status changes. This callback is triggered only when
+   * the sidebar stepless drag function is enabled.
+   *
+   * @param { Callback<TabsSidebarStatus> | undefined } callback - Sidebar status change callback. If this
+   *     parameter is set to undefined, this callback is not triggered when the tabbar status changes.
+   * @returns { TabsAttribute }- Properties of the tab.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default onSidebarStatusChange(callback: Callback<TabsSidebarStatus> | undefined): this;
 }
 
 /**

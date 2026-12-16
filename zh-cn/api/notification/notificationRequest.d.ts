@@ -349,6 +349,7 @@ export interface NotificationRequest {
    * @syscap SystemCapability.Notification.Notification
    * @since 7 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
    */
   isUnremovable?: boolean;
 
@@ -603,6 +604,8 @@ export interface NotificationRequest {
 
   /**
    * 通知所属组。当不同通知的groupName相同时，这些通知将成组展示。
+   * 
+   * 建议仅社交通信、服务提醒渠道通知使用该属性。
    *
    * 大小不超过202字节，超出部分会被截断。默认为空。
    *
@@ -710,6 +713,7 @@ export interface NotificationRequest {
    * @systemapi
    * @since 8 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
    */
 
   isRemoveAllowed?: boolean;

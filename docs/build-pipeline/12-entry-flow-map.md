@@ -35,7 +35,7 @@
 | `ets/dynamic/kits` | `ohos_build_dynamic_sdk_kits` | `ohos_handle_declaration_template` | `out/<产品>/ohos_dynamic/kits` |
 | `ets/dynamic/build-tools/ets-loader/declarations` | `bundle_api` | `ohos_copy` | `out/<产品>/obj/interface/sdk-js/ohos_build_dynamic_sdk_api/bundle/bundleStatusCallback.d.ts` |
 | `ets/dynamic/build-tools/interop` | `build_dynamic_sdk_interop` | `ohos_copy` | `out/<产品>/sdk-interface/dynamic-interop`（[06-interop](./06-interop.md) declgen 产出） |
-| `ets/dynamic/build-tools/interop/api` | `build_dynamic_sdk_predefined_interop` | `ohos_copy` | 源仓 `build-tools/interop/dynamic/api/@ohos.lang.interop.d.ets` |
+| `ets/dynamic/build-tools/interop/api` | `build_dynamic_sdk_predefined_interop` | `ohos_copy` | 源仓 `build-tools/interop/dynamic/api/@ohos.lang.interop.d.ats` |
 
 ### 1.3 ets/static/*（ArkTS 1.2 静态 SDK，10 条）
 

@@ -1513,6 +1513,26 @@ declare namespace avSession {
   function startCasting(session: SessionToken, device: OutputDeviceInfo): Promise<void>;
 
   /**
+   * 对远端设备进行投播。
+   * 此接口用于支持投播时携带投播服务需要的部分扩展信息。
+   *
+   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
+   * @param { SessionToken } session - 会话令牌。SessionToken表示单个token。
+   * @param { OutputDeviceInfo } device - 设备相关信息。
+   * @param { ExtraInfo } [extraInfo] - 投播的扩展信息，传入空值时，不对本次投播事件做额外处理，仅进行基础投播。
+   * @returns { Promise } Promise对象。当命令发送成功并启动投播，无返回结果，否则返回错误对象。
+   * @throws { BusinessError } 201 - 权限校验失败，应用无权限使用该API，需要申请权限。
+   * @throws { BusinessError } 202 - 权限校验失败，非系统应用使用了系统API。
+   * @throws { BusinessError } 6600101 - 会话服务端异常。
+   * @throws { BusinessError } 6600108 - 设备连接失败。
+   * @syscap SystemCapability.Multimedia.AVSession.AVCast
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function startCasting(session: SessionToken, device: OutputDeviceInfo, extraInfo?: ExtraInfo): Promise<void>;
+
+  /**
    * 结束投播。结果通过callback异步回调方式返回。
    *
    * @param { SessionToken } session 会话令牌。SessionToken表示单个token。
@@ -3808,6 +3828,47 @@ declare namespace avSession {
      */
     sendCustomData(data: Record<string, Object>): Promise<void>;
 
+   /**
+     * 设置是否抢占当前AVSession对象
+     * 在应用内多个模块复用一个会话时使用该接口进行抢占
+     *
+     * @param { string } [moduleName] - 抢占会话的模块名，用于通知被抢占者抢占来源。当传入为空时，moduleName为空字符串。
+     *     moduleName会在{@link @ohos.multimedia.avsession:avSession.AVSession.onOccupiedLost}注册的回调函数中，以入参的形式传入。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    occupy(moduleName?: string): Promise<void>;
+
+    /**
+     * 设置监听当前的AVSession是否被抢占。
+     * 在应用内多个模块复用一个会话时需要注册该监听。
+     *
+     * @param { Callback<string> } callback - 处理会话抢占事件的回调。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    onOccupiedLost(callback: Callback<string>): void;
+
+    /**
+     * 取消监听当前的AVSession是否被抢占。
+     * 在应用内多个模块复用一个会话时需要注册该监听。
+     *
+     * @param { Callback<string> } [callback] - 处理会话抢占事件的回调。当传入有效值时，取消对应的抢占事件监听，当传入为空时，取消当前进程所有的抢占事件监听。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    offOccupiedLost(callback?: Callback<string>): void;
+
     /**
      * 结束投播。结果通过callback异步回调方式返回。
      *
@@ -5345,6 +5406,19 @@ declare namespace avSession {
     select(options?: AVCastPickerOptions): Promise<void>;
 
     /**
+     * 通过选择模式拉起AVCastPicker界面
+     * 在需要投播组件的ID时使用此接口拉起此界面
+     *
+     * @param { AVCastPickerOptions } [options] - AVCastPicker选择选项。无此参数时，以AVCastPickerOptions默认值拉起。
+     * @returns { Promise<int> } Promise对象。当命令发送成功，返回组件ID，否则返回错误对象。
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    selectForId(options?: AVCastPickerOptions): Promise<int>;
+
+    /**
      * 将应用通话设备恢复至默认设备。例如，在语音通话场景下，手机设备的通话装置将恢复为听筒。使用Promise异步回调。
      *
      * @returns { Promise<void> } Promise对象，无返回结果。
@@ -5403,6 +5477,35 @@ declare namespace avSession {
      * @since 23 static
      */
     offPickerStateChange(callback?: Callback<AVCastPickerState>) : void;
+
+    /**
+     * 关闭由本PickerHelper实例创建的AVCastPicker。
+     * 当传入pickerId为有效值时，关闭对应的AVCastPicker。当传入为空时，关闭本PickerHelper下所有的AVCastPicker。
+     * 如果需要再次显示AVCastPicker，调用select接口再次拉起即可。
+     *
+     * @param { int } [pickerId] - picker的唯一标识。
+     *     <br>取值限定为整数。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    close(pickerId?: int) : Promise<void>;
+
+    /**
+     * 关闭本进程下所有由PickerHelper创建的AVCastPicker。
+     * 如果需要再次显示AVCastPicker，调用select接口再次拉起即可。
+     *
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @systemapi
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    static closeAll() : Promise<void>;
   }
 
   /**

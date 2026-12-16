@@ -627,7 +627,9 @@ declare namespace distributedKVStore {
     backup?: boolean;
 
     /**
-     * 设置数据库是否支持跨设备自动同步。默认为false，即只支持手动同步。配置为true，即只支持在跨设备Call调用实现的多端协同中生效，其他场景无法生效。
+     * 设置数据库是否支持跨设备自动同步。默认为false，即只支持手动同步。配置为true，<!--RP1-->即只支持在
+     * [跨设备Call调用实现的多端协同](docroot://application-models/hop-multi-device-collaboration.md#using-cross-device-call)
+     * 中生效，其他场景无法生效。<!--RP1End-->
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
@@ -680,18 +682,12 @@ declare namespace distributedKVStore {
     rootDir?: string;
 
     /**
-     * KV存储是否开启dump-stack on文件删除开关，用于定位问题数据库文件被意外删除。
-     *
+     * KV存储是否开启dump-stack on文件删除开关，用于定位数据库文件被意外删除问题。
      * **true**：启用文件删除时转储堆栈功能。打开KV存储后，文件系统输出调用通过文件接口直接删除数据库文件（**db**、**wal**、**shm**）时删除操作堆栈。
-     *
      * **false**（默认）：删除文件时禁用dump-stack。
-     *
-     * 该参数只对主备数据库的**db**、**wal**、**shm**文件生效。
-     *
+     * 该参数只对数据库的**db**、**wal**、**shm**文件生效。
      * 该参数依赖于设备文件系统的dump-stack能力。如果文件系统没有支持该能力，则该参数不生效，不影响打开KV存储。
-     *
      * 此参数不持久化到元数据库，每次KV存储时都需要配置已打开。KV存储的删除、恢复、重建等常规操作，不触发调用栈输出。
-     *
      * 默认值：false。
      *
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
@@ -1693,7 +1689,7 @@ declare namespace distributedKVStore {
     /**
      * 获取Query对象的查询语句。
      *
-     * @returns { string } 返回Query对象构建的查询语句字符串，可用于查看和调试当前的查询条件。
+     * @returns { string } 返回Query对象构建的查询语句字符串，可用于查看和调试当前的查询条件。如果查询语句长度超过5120字节（Byte），将返回空字符串。
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly [staticonly]
      * @crossplatform [since 24]
@@ -2738,9 +2734,11 @@ declare namespace distributedKVStore {
     on(event: 'dataChange', type: SubscribeType, listener: Callback<ChangeNotification>): void;
 
     /**
-     * 订阅指定类型的数据变更通知。调用onDataChange订阅后，在不需要监听时必须调用offDataChange取消订阅。
+     * 订阅指定类型的数据变更通知。调用onDataChange订阅后，在不需要监听时必须调用
+     * [offDataChange]{@link distributedKVStore.SingleKVStore.offDataChange(listener?: Callback<ChangeNotification>)}
+     * 取消订阅。
      *
-     * @param { SubscribeType } type - 表示订阅的类型。.
+     * @param { SubscribeType } type - 表示订阅的类型。
      * @param { Callback<ChangeNotification> } listener - 回调函数。成功返回数据变更时通知的对象。
      * @throws { BusinessError } 15100001 - Over max limits.
      * @throws { BusinessError } 15100005 - Database or result set already closed.
@@ -2765,7 +2763,9 @@ declare namespace distributedKVStore {
     on(event: 'syncComplete', syncCallback: Callback<Array<[string, number]>>): void;
 
     /**
-     * 订阅端端同步完成事件回调通知。调用onSyncComplete订阅后，在不需要监听时必须调用offSyncComplete取消订阅。
+     * 订阅端端同步完成事件回调通知。调用onSyncComplete订阅后，在不需要监听时必须调用
+     * [offSyncComplete]{@link distributedKVStore.SingleKVStore.offSyncComplete(syncCallback?: Callback<Array<[string, int]>>)}
+     * 取消订阅。
      *
      * @param { Callback<Array<[string, int]>> } syncCallback - 回调函数。用于向调用方发送同步结果的回调。
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
@@ -2790,9 +2790,11 @@ declare namespace distributedKVStore {
     off(event: 'dataChange', listener?: Callback<ChangeNotification>): void;
 
     /**
-     * 取消订阅数据变更通知。必须先调用onDataChange订阅后，才能调用offDataChange取消订阅。
+     * 取消订阅数据变更通知。必须先调用
+     * [onDataChange]{@link distributedKVStore.SingleKVStore.onDataChange(type: SubscribeType, listener: Callback<ChangeNotification>)}
+     * 订阅后，才能调用offDataChange取消订阅。
      *
-     * @param { Callback<ChangeNotification> } 取消订阅的函数。如不设置callback，则取消所有已订阅的函数。
+     * @param { Callback<ChangeNotification> } [listener] - 取消订阅的函数。如不设置callback，则取消所有已订阅的函数。
      * @throws { BusinessError } 15100005 - Database or result set already closed.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly
@@ -2819,9 +2821,13 @@ declare namespace distributedKVStore {
     off(event: 'syncComplete', syncCallback?: Callback<Array<[string, number]>>): void;
 
     /**
-     * 取消订阅端端同步完成事件回调通知。必须先调用onSyncComplete订阅后，才能调用offSyncComplete取消订阅。
+     * 取消订阅端端同步完成事件回调通知。必须先调用
+     * [onSyncComplete]{@link distributedKVStore.SingleKVStore.onSyncComplete(syncCallback: Callback<Array<[string, int]>>)}
+     * 订阅后，才能调用offSyncComplete取消订阅。
      *
-     * @param { Callback<Array<[string, int]>> } 取消订阅的同步完成回调函数。如果该参数不填，则取消所有已订阅的同步完成回调函数。
+     * @param { Callback<Array<[string, int]>> } [syncCallback] - 取消订阅的同步完成回调函数。如果该参数不填，则取消所有已订阅的同步完成回调函数。需要注意的是：如果同一个数据库存在多个ArkTS实例（通过
+     *     [getKVStore]{@link distributedKVStore.KVManager.getKVStore<T>(storeId: string, options: Options, callback: AsyncCallback<T>)}
+     *     接口获取），且这些实例分别注册了同步完成事件回调，那么当任意一个实例调用offSyncComplete且不传入syncCallback参数（即取消该实例的所有回调）时，其他实例已订阅的同步完成回调函数也会被一并取消。
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly
      * @since 23 static
@@ -3734,10 +3740,15 @@ declare namespace distributedKVStore {
     on(event: 'distributedDataServiceDie', deathCallback: Callback<void>): void;
 
     /**
-     * 订阅服务终止事件。如果服务终止，需要重新调用onDataChange和onSyncComplete注册数据变更通知和端端同步完成事件回调通知，并且端端同步操作会返回失败。
-     * 调用onDistributedDataServiceDie订阅后，在不需要监听时必须调用offDistributedDataServiceDie取消订阅
+     * 订阅服务终止事件。如果服务终止，需要重新调用
+     * [onDataChange]{@link distributedKVStore.SingleKVStore.onDataChange(type: SubscribeType, listener: Callback<ChangeNotification>)}
+     * 和
+     * [onSyncComplete]{@link distributedKVStore.SingleKVStore.onSyncComplete(syncCallback: Callback<Array<[string, int]>>)}
+     * 注册数据变更通知和端端同步完成事件回调通知，并且端端同步操作会返回失败。调用onDistributedDataServiceDie订阅后，在不需要监听时必须调用
+     * [offDistributedDataServiceDie]{@link distributedKVStore.KVManager.offDistributedDataServiceDie(deathCallback?: Callback<void>)}
+     * 取消订阅。
      *
-     * @param { Callback<void> } deathCallback -回调函数。订阅成功，err为undefined，否则为错误对象。
+     * @param { Callback<void> } deathCallback - 回调函数。订阅成功，err为undefined，否则为错误对象。
      * @syscap SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
      * @stagemodelonly
      * @since 23 static
@@ -3760,8 +3771,9 @@ declare namespace distributedKVStore {
     off(event: 'distributedDataServiceDie', deathCallback?: Callback<void>): void;
 
     /**
-     * 取消订阅服务终止事件。必须先调用onDistributedDataServiceDie订阅后，才能调用offDistributedDataServiceDie取消订阅。
-     * 参数中的deathCallback必须是已经订阅过的deathCallback，否则会取消订阅失败。
+     * 取消订阅服务终止事件。必须先调用
+     * [onDistributedDataServiceDie]{@link distributedKVStore.KVManager.onDistributedDataServiceDie(deathCallback: Callback<void>)}
+     * 订阅后，才能调用offDistributedDataServiceDie取消订阅。参数中的deathCallback必须是已经订阅过的deathCallback，否则会取消订阅失败。
      *
      * @param { Callback<void> } [deathCallback] - 回调函数。如果该参数不填，那么会将之前订阅过的所有的deathCallback取消订阅。
      * @syscap SystemCapability.DistributedDataManager.KVStore.DistributedKVStore

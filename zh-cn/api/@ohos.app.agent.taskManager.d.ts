@@ -29,11 +29,33 @@
  */
 declare namespace taskManager {
   /**
+   * 任务启动配置。
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface TaskOptions {
+    /**
+     * 任务超时时长，单位秒。取值范围为 [1, 86400]，取值限定为整数。
+     * 不传入时，任务超时窗口取系统参数（默认600秒）。
+     *
+     * @syscap SystemCapability.Ability.AgentRuntime.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    timeout?: int;
+  }
+
+  /**
    * 以指定任务ID启动任务。任务立即激活，归因到该任务的进程由系统统一调度。
    * 任务持续存活，直至调用finishTask或系统自动结束（如任务超时、创建者进程退出）。
    * 若指定任务ID的任务已存在，该promise被拒绝。
    *
    * @param { string } taskId - 任务ID，作为任务执行期间所拉起进程的归因主键。长度范围为 1~256 个字符。
+   * @param { TaskOptions } [taskOptions] - 任务启动配置，可选，字段约束见TaskOptions。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16000301 - Task already exists.
@@ -42,7 +64,7 @@ declare namespace taskManager {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function startTask(taskId: string): Promise<void>;
+  function startTask(taskId: string, taskOptions?: TaskOptions): Promise<void>;
 
   /**
    * 以指定任务ID结束任务。撤销对归因到该任务的进程施加的资源管控，恢复进程的调度状态。

@@ -167,6 +167,24 @@ declare namespace http {
     usingCache?: boolean;
 
     /**
+     * Indicates whether to enable certificate revocation status verification. The default value is false. If this
+     * parameter is set to false, the certificate revocation status is not verified. When this parameter is set to true,
+     * in a TLS handshake phase, a certificate revocation list(Certificate Revocation List, CRL) or an online
+     * certificate status protocol (Online Certificate StatusProtocol, OCSP) is used to check whether the certificate is
+     * revoked. If the certificate has been revoked or the revocation status cannot be determined due to the failure to
+     * obtain the OCSP/CRL, the request is terminated and the error code 2300060 is returned. If this function is
+     * enabled, new connections are forcibly established and TLS session multiplexing is disabled,which may increase
+     * the request delay. This parameter does not take effect when the cache is hit, remoteValidation is set to skip, or
+     * certificate verification is taken over by validationCallback.
+     * 
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    enableCertRevocationCheck?: boolean;
+
+    /**
      * Priority of HTTP/HTTPS requests. A larger value indicates a higher priority. The value range is [1,1000], and the
      * default value is **1**. If the value is out of range, the default value will be used.
      *
@@ -595,9 +613,22 @@ declare namespace http {
     body?: string | Object | ArrayBuffer;
 
     /**
-     * Whether to convert POST method to GET when following 301/302/303 redirect responses.
+     * Whether to convert POST requests to GET requests when automatically following 301, 302, or 303 redirects. This
+     * parameter is valid only for POST requests.
      * Default value: false.
-     * 
+     *
+     * - true: Convert the request to a GET request and discard the request body. When the interceptor is used, the
+     * Content-Type and Content-Length request headers are also removed.
+     * - false: The request method is not converted and the request body is retained.
+     * - When a 307, 308, or other 3xx response is received, the original request method and request body are retained,
+     * regardless of the impact of this parameter.
+     * - This parameter determines whether a request is a POST request based on the method field. When customMethod is
+     * used to customize a POST request, set method to POST.
+     * - This parameter is valid only when automatic redirection is enabled.
+     * - When maxRedirects is set to 0 (disable automatic redirection) or the number of redirection times reaches the
+     * upper limit, the request method is not converted and error code 2300047 is returned when any 3xx response is
+     * received.
+     *
      * @syscap SystemCapability.Communication.NetStack
      * @stagemodelonly
      * @crossplatform
@@ -620,10 +651,17 @@ declare namespace http {
     sslServerHostnameVerification?: boolean;
 
     /**
-     * Low speed limit threshold in bytes per second.
-     * If the transfer speed is lower than this value for longer than lowSpeedTime,
-     * the transfer will be aborted.
-     * The value should be an integer.
+     * Low speed limit threshold in bytes per second. The default is not set, and low speed detection is disabled.
+     * The option takes effect only when both lowSpeedLimit and lowSpeedTime are set to integers greater than 0.
+     * If the transfer speed stays below this value for longer than lowSpeedTime during an HTTP transfer,
+     * the request is aborted and error 2300028 (Operation timeout) is returned.
+     *
+     * The detection uses the average speed of the entire transfer (upload and download combined), and the
+     * directions are not checked independently; the low-speed timer resets after the average speed recovers
+     * above the threshold.
+     * This timeout is independent of readTimeout; whichever condition is met first triggers the timeout.
+     *
+     * The value range is [1, 2147483647].
      *
      * @type { ?int }
      * @syscap SystemCapability.Communication.NetStack
@@ -634,10 +672,14 @@ declare namespace http {
     lowSpeedLimit?: int;
 
     /**
-     * Low speed duration threshold in milliseconds.
-     * If the transfer speed is lower than lowSpeedLimit for longer than this value,
-     * the transfer will be aborted.
-     * The value should be an integer.
+     * Low speed duration threshold in milliseconds. The default is not set, and low speed detection is disabled.
+     * The option takes effect only when both lowSpeedLimit and lowSpeedTime are set to integers greater than 0.
+     * The value is rounded up to seconds. For example, 1 to 1000 ms is treated as 1 second, and 1001 to 2000 ms
+     * is treated as 2 seconds. If the transfer speed stays below lowSpeedLimit for longer than this value,
+     * the request is aborted,and error 2300028 (Operation timeout) is returned.
+     * This timeout is independent of readTimeout; whichever condition is met first triggers the timeout.
+     *
+     * The value range is [1, 2147483647].
      *
      * @type { ?int }
      * @syscap SystemCapability.Communication.NetStack
@@ -2156,6 +2198,42 @@ declare namespace http {
     offDataReceive(callback?: Callback<ArrayBuffer>): void;
 
     /**
+     * Subscribe to the HTTP response metadata event.
+     *
+     * > **NOTE**
+     * >
+     * > The callback is triggered when the client receives the complete response header. The callback carries the
+     * > current response status code and response headers, and is invoked before the first `dataReceive` event.
+     * > When a 1xx response (for example, 103 Early Hints) or automatic redirection occurs, the status code and
+     * > response headers of each response are notified in the order they are received.
+     * > When the response is served from the cache, only the cached response status code and response headers are
+     * > notified.
+     *
+     * @param { Callback<HttpResponseMetadata> } callback - Callback used to return the HTTP response metadata.
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onMetadataReceive(callback: Callback<HttpResponseMetadata>): void;
+
+    /**
+     * Unsubscribe from the HTTP response metadata event.
+     *
+     * > **NOTE**
+     * >
+     * > If the callback used in [onMetadataReceive]{@link @ohos.net.http:http.HttpRequest.onMetadataReceive} is
+     * > passed, the subscription corresponding to the callback is canceled. If no callback is passed, all HTTP
+     * > response metadata event subscriptions are canceled.
+     *
+     * @param { Callback<HttpResponseMetadata> } [callback] - Callback to cancel. If not specified, all
+     *     `metadataReceive` subscriptions are canceled.
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offMetadataReceive(callback?: Callback<HttpResponseMetadata>): void;
+
+    /**
      * Registers an observer for events indicating completion of receiving HTTP streaming responses.
      *
      * @param { "dataEnd" } type - Event type. The value is **dataEnd**.
@@ -3212,6 +3290,34 @@ declare namespace http {
      * @since 26.1.0 dynamic&static
      */
     receivedTotalBytes?: int;
+  }
+
+  /**
+   * HTTP response metadata, including the response status code and response headers, but not the response body.
+   *
+   * @syscap SystemCapability.Communication.NetStack
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface HttpResponseMetadata {
+    /**
+     * Current response status code.
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    responseCode: ResponseCode | int;
+ 
+    /**
+     * Current complete response headers. Header names are lowercase. Multiple Set-Cookie headers are concatenated into
+     * a single string using `\r\n`. Response header fields whose parsed values are empty are not returned.
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    header: Record<string, string>;
   }
 
   /**

@@ -15,7 +15,7 @@
 
 /**
  * @file This module provides the capabilities to security guard.
- * @kit SecurityGuardKit
+ * @kit SecurityGuardSystemKit
  */
 
 import type { Callback } from '@ohos.base';
@@ -706,7 +706,7 @@ declare namespace securityGuard {
      * Callback triggered when the status of the associated client session changes.
      *
      * @param { AuthClientInfo[] } clientInfos - List of all client session information.
-     * @throws { BusinessError } 202 - Non-system application attempted to use a system API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Security.SecurityGuard
      * @systemapi Hide this for inner system use.
      * @stagemodelonly
@@ -731,7 +731,12 @@ declare namespace securityGuard {
      * @param { AuthEventInfo } event - Authorization event information.
      * @returns { Promise<AuthResult> } Promise used to return the authorization result.
      * @throws { BusinessError } 201 - Permission verification failed.
-     * @throws { BusinessError } 202 - Non-system application attempted to use a system API.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 27000001 - Internal system error.
      *     <br>The possible causes are as follows:
      *     <br>1. The inter-process IPC call fails.
@@ -747,15 +752,22 @@ declare namespace securityGuard {
 
   /**
    * Creates an **AuthProvider** session.
-   * A maximum of one **AuthProvider** instance is allowed in a process, and a maximum of 16 instances are allowed globally.
-   * After the creation succeeds, the **onClientStatusChanged** callback will be used to receive information about existing clients.
+   * A maximum of one **AuthProvider** instance is allowed in a process, and a maximum of 16 instances are allowed
+   * globally.
+   * After the creation succeeds, the **onClientStatusChanged** callback will be used to receive information about
+   * existing clients.
    *
    * @permission ohos.permission.AUTH_SERVICE_ACCESS
    * @param { AuthProviderCallback } callback - **AuthProvider** callback.
    * @param { string } serviceId - Service ID.
    * @returns { AuthProvider } **AuthProvider** instance.
    * @throws { BusinessError } 201 - Permission verification failed.
-   * @throws { BusinessError } 202 - Non-system application attempted to use a system API.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 27000001 - Internal system error.
    *     <br>The possible causes are as follows:
    *     <br>1. The inter-process IPC call fails.
@@ -764,7 +776,7 @@ declare namespace securityGuard {
    * @throws { BusinessError } 27000003 - Global provider count has reached the upper limit.
    * @syscap SystemCapability.Security.SecurityGuard
    * @systemapi Hide this for inner system use.
-   * @see [destroyAuthProvider]{@link securityAudit.destroyAuthProvider} Destroys an **AuthProvider** session.
+   * @see [destroyAuthProvider]{@link securityAudit.destroyAuthProvider} for destroying an **AuthProvider** session.
    * @stagemodelonly
    * @since 26.1.0
    */
@@ -774,16 +786,22 @@ declare namespace securityGuard {
    * Destroys an **AuthProvider** session.
    *
    * @permission ohos.permission.AUTH_SERVICE_ACCESS
-   * @param { AuthProvider } provider - **AuthProvider** instance to be destroyed. It cannot be used after being destroyed.
+   * @param { AuthProvider } provider - **AuthProvider** instance to be destroyed. It cannot be used after being
+   *     destroyed.
    * @throws { BusinessError } 201 - Permission verification failed.
-   * @throws { BusinessError } 202 - Non-system application attempted to use a system API.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 27000001 - Internal system error.
    *     <br>The possible causes are as follows:
    *     <br>1. The inter-process IPC call fails.
    *     <br>2. The system service process is faulty.
    * @syscap SystemCapability.Security.SecurityGuard
    * @systemapi Hide this for inner system use.
-   * @see [createAuthProvider]{@link securityAudit.createAuthProvider} Creates an **AuthProvider** session.
+   * @see [createAuthProvider]{@link securityAudit.createAuthProvider} for creating an **AuthProvider** session.
    * @stagemodelonly
    * @since 26.1.0
    */

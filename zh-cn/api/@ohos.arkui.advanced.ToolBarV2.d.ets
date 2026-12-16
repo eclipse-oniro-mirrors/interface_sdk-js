@@ -14,8 +14,8 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
 
 import { SymbolGlyphModifier, DividerModifier } from './@ohos.arkui.modifier';
@@ -771,7 +771,7 @@ export declare class AdvancedToolBarV2Item extends ToolBarV2Item {
   /**
    * 布局容器中工具栏项的显示优先级。
    * 值越高，显示优先级越高。
-   * 默认值：1。取值范围：[0, 10]。
+   * 默认值：1。取值范围：[0, +∞)。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -944,7 +944,7 @@ export interface AdvancedToolBarV2ItemParams extends ToolBarV2ItemOptions {
   /**
    * 布局容器中工具栏项的显示优先级。
    * 值越高，显示优先级越高。
-   * 取值范围[0, 10]。
+   * 取值范围[0, +∞)。
    * 默认值：1。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2005,6 +2005,160 @@ export declare class ToolBarV2StyleConfigs {
 }
 
 /**
+ * 工具栏区域的弹性伸缩模式。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export declare enum ToolBarV2ResizeMode {
+  /**
+   * 不启用弹性伸缩。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  NONE = 0,
+  /**
+   * 区域可伸缩的侧边全部使能弹性伸缩。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  ENABLED = 1,
+  /**
+   * 两侧都允许弹性伸缩时，优先使用起始侧。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  START_PREFERRED = 2,
+  /**
+   * 两侧都允许弹性伸缩时，优先使用结束侧。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  END_PREFERRED = 3
+}
+
+/**
+ * 工具栏弹性伸缩配置构造参数。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export interface ToolBarV2ResizeOptions {
+  /**
+   * 前导区域的伸缩配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  leading?: ToolBarV2ResizeMode;
+  /**
+   * 主区域的伸缩配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  main?: ToolBarV2ResizeMode;
+  /**
+   * 尾随区域的伸缩配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  trailing?: ToolBarV2ResizeMode;
+}
+
+/**
+ * 工具栏各区域的弹性伸缩配置。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+@ObservedV2
+export declare class ToolBarV2ResizeConfigs {
+  /**
+   * 前导区域的伸缩配置。
+   * 默认值：ToolBarV2ResizeMode.NONE。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  leading?: ToolBarV2ResizeMode;
+  /**
+   * 主区域的伸缩配置。
+   * 默认值：ToolBarV2ResizeMode.NONE。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  main?: ToolBarV2ResizeMode;
+  /**
+   * 尾随区域的伸缩配置。
+   * 默认值：ToolBarV2ResizeMode.NONE。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  @Trace
+  trailing?: ToolBarV2ResizeMode;
+  /**
+   * 构造ToolBarV2ResizeConfigs实例。
+   *
+   * @param { ToolBarV2ResizeOptions } [options] - 构造参数。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  constructor(options?: ToolBarV2ResizeOptions);
+}
+
+/**
  * ToolBarV2的高级修饰符。合并布局属性、样式配置、
  * 和溢出菜单样式到单个修饰符类中。
  *
@@ -2088,6 +2242,18 @@ export declare class AdvancedToolBarV2Modifier {
    * @since 26.1.0 dynamic
    */
   overflowMenuStyle(menuStyle: ToolBarV2OverflowMenuStyle): AdvancedToolBarV2Modifier;
+  /**
+   * 设置工具栏各区域的弹性伸缩配置。
+   *
+   * @param { ToolBarV2ResizeConfigs } configs - 弹性伸缩配置对象。
+   * @returns { AdvancedToolBarV2Modifier } 返回此高级修改器。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  resizeConfigs(configs: ToolBarV2ResizeConfigs): AdvancedToolBarV2Modifier;
 }
 
 /**
@@ -2139,8 +2305,8 @@ export declare struct ToolBarV2 {
   @Param
   toolBarList: ToolBarV2Item[];
   /**
-   * 定义ToolBarV2激活项的索引，默认值为-1。
-   * 仅用于ToolBarV2Item组成的普通工具栏。
+   * 定义ToolBarV2激活项的索引，默认值为-1，即无工具栏子项为激活态。
+   * 取值范围：[-1,4]。仅用于ToolBarV2Item组成的普通工具栏，对子项为AdvancedToolBarV2Item的高级工具栏无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

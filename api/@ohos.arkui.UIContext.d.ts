@@ -7186,9 +7186,9 @@ export class UIContext {
  * @since 11 dynamic
  */
 export const enum KeyboardAvoidMode {
-
   /**
    * Offset Type, the layout moves up.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7199,6 +7199,7 @@ export const enum KeyboardAvoidMode {
 
   /**
    * Resize Type, the layout is resized.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7209,6 +7210,7 @@ export const enum KeyboardAvoidMode {
 
   /**
    * Offset Type, the layout moves up, and this adjustment also occurs if the caret position in the text box changes.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7219,6 +7221,7 @@ export const enum KeyboardAvoidMode {
 
   /**
    * Resize Type, the layout moves up, and this adjustment also occurs if the caret position in the text box changes.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7229,6 +7232,7 @@ export const enum KeyboardAvoidMode {
 
   /**
    * None Type, the layout is not adjusted to avoid the keyboard.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7248,7 +7252,6 @@ export const enum KeyboardAvoidMode {
  * @since 26.0.0 dynamic
  */
 export const enum TextSelectionClearPolicy {
-
   /**
    * Keep the selected text when touch outside of text component.
    *
@@ -7281,7 +7284,6 @@ export const enum TextSelectionClearPolicy {
  * @since 12 dynamic
  */
 export const enum SwiperDynamicSyncSceneType {
-
   /**
    * Scene type is GESTURE.
    *
@@ -7312,7 +7314,6 @@ export const enum SwiperDynamicSyncSceneType {
  * @since 14 dynamic
  */
 export const enum MarqueeDynamicSyncSceneType {
-
   /**
    * Scene type is ANIMATION.
    *
@@ -7322,6 +7323,39 @@ export const enum MarqueeDynamicSyncSceneType {
    * @since 14 dynamic
    */
   ANIMATION = 1
+}
+
+/**
+ * Enum of CustomKeyboardContinueFeature
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 23 dynamic
+ */
+export const enum CustomKeyboardContinueFeature {
+  /**
+   * Enable custom keyboard continuation.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 23 dynamic
+   */
+  ENABLED = 0,
+
+  /**
+   * Disable custom keyboard continuation.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 23 dynamic
+   */
+  DISABLED = 1
 }
 
 /**
@@ -7630,38 +7664,4 @@ export const enum GestureListenerType {
    * @since 20 dynamic
    */
   ROTATION = 5
-}
-
-/**
- * Enum of CustomKeyboardContinueFeature
- *
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @crossplatform
- * @atomicservice
- * @since 23 dynamic
- */
-export const enum CustomKeyboardContinueFeature {
-
-  /**
-   * Enable custom keyboard continuation.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 23 dynamic
-   */
-  ENABLED = 0,
-
-  /**
-   * Disable custom keyboard continuation.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 23 dynamic
-   */
-  DISABLED = 1
 }

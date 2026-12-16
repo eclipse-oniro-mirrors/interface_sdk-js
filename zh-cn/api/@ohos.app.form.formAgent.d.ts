@@ -180,5 +180,22 @@ declare namespace formAgent {
    * @since 26.0.1 dynamiconly
    */
   function getVisibleFormRect(formId: string): Promise<formInfo.Rect>;
+
+  /**
+   * 删除所属应用的已加桌的卡片
+   *
+   * @param { Array<string> } formIds - 要把删除的卡片id列表。
+   * @returns { Promise<number> } Promise对象，返回删除成功的卡片数量
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 16500050 - Possible cause IPC connection error. Such as the remote object does not exist.
+   * @throws { BusinessError } 16501000 - Possible cause internal functional error.
+   * @throws { BusinessError } 16501001 - Some Id of the forms to be operated does not exist.
+   * @throws { BusinessError } 16501003 - Some form not belong to the current application.
+   * @syscap SystemCapability.Ability.Form
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  function requestDeleteForms(formIds: Array<string>): Promise<number>;
 }
 export default formAgent;

@@ -3944,36 +3944,6 @@ declare namespace wifiManager {
   }
   
   /**
-   * Special Wi-Fi info
-   *
-   * @syscap SystemCapability.Communication.WiFi.STA
-   * @systemapi Hide this for inner system use.
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  interface SpecialWifiInfo {  
-    /**
-     * The network ID of the connected Wi-Fi.
-     *
-     * @syscap SystemCapability.Communication.WiFi.STA
-     * @systemapi Hide this for inner system use.
-     * @stagemodelonly
-     * @since 26.0.1 dynamic&static
-     */
-    networkId: int;
- 
-    /**
-     * Whether the connected Wi-Fi is CEAIR airplane Wi-Fi.
-     *
-     * @syscap SystemCapability.Communication.WiFi.STA
-     * @systemapi Hide this for inner system use.
-     * @stagemodelonly
-     * @since 26.0.1 dynamic&static
-     */
-    isCeairPlaneWifi?: boolean;
-  }
-
-  /**
    * Describes the WAPI pre-shared key Type.
    *
    * @syscap SystemCapability.Communication.WiFi.Core
@@ -5479,22 +5449,6 @@ declare namespace wifiManager {
   function getWifiCapability(capability: WifiCapability): boolean;
 
   /**
-   * Get special Wi-Fi info
-   *
-   * @permission ohos.permission.GET_WIFI_INFO
-   * @returns { SpecialWifiInfo } Returns the special Wi-Fi info.
-   * @throws { BusinessError } 201 - Permission verification failed.
-   *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 2501000 - The Wi-Fi service is not started properly, or there is an Wi-Fi service error.
-   * @syscap SystemCapability.Communication.WiFi.STA
-   * @systemapi Hide this for inner system use.
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  function getSpecialWifiInfo(): SpecialWifiInfo;
-
-  /**
    * Query whether Wi-Fi is available
    *
    * @returns { boolean } Returns {@code true} if the Wi-Fi is available, returns {@code false} otherwise.
@@ -5643,6 +5597,7 @@ declare namespace wifiManager {
     /**
      * Registration type of the discovered Bonjour service. The value prefix is the same as
      * the serviceType input parameter in {@link addDnsSdLocalP2pService}, with ".local." appended at the end.
+     * For example, if serviceType is "_http._tcp", the value is "_http._tcp.local.".
      *
      * @syscap SystemCapability.Communication.WiFi.P2P
      * @stagemodelonly
@@ -5669,7 +5624,9 @@ declare namespace wifiManager {
    */
   interface P2pDnsSdTxtInfo {  
     /**
-     * The full domain name of the TXT record. The format is instanceName + "." + serviceType + ".local.".
+     * Full domain name of the TXT record. The format is instanceName + "." + serviceType + ".local.".
+     * For example, if instanceName is "instanceName" and serviceType is "_http._tcp", the value is
+     * "instanceName._http._tcp.local.".
      *
      * @syscap SystemCapability.Communication.WiFi.P2P
      * @stagemodelonly
@@ -5779,7 +5736,7 @@ declare namespace wifiManager {
    * Adds and registers the local P2P service description of DNS-SD (DNS service discovery) to be discovered by the peer
    * device.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { string } instanceName - Instance name, which is used for service discovery by the peer device. The value
    *     contains a maximum of 63 characters.
    * @param { string } serviceType - Service type, which is used for service discovery by the peer device. The value
@@ -5789,7 +5746,7 @@ declare namespace wifiManager {
    *     (=). The length of a single record equals to **key.length** + **value.length**, which must be less than 255
    *     bytes. It is recommended that the total length of all serialized keys and values be 200 to 400 bytes. If the
    *     length exceeds the limit of a single mDNS packet, the data may fail to be broadcast correctly or be ignored by
-   *     the peer device. There is no limit on the number of key-value pairs. For the format, see
+   *     the peer device. The number of key-value pairs cannot exceed 64. For the format, see
    *     [draft-cheshire-dnsext-dns-sd-11.txt](http://files.dns-sd.org/draft-cheshire-dnsext-dns-sd.txt).
    * @param { string } serviceName - Service name, which is used to identify the local service object. The value
    *     contains a maximum of 63 characters.
@@ -5808,7 +5765,7 @@ declare namespace wifiManager {
    * Adds and registers the local P2P service description of the UPnP (Universal Plug and Play) service to be discovered
    * by the peer device.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { string } uuid - UUID, which is in the form of a string. For details about the format, see
    *     [RFC 4122](http://www.ietf.org/rfc/rfc4122.txt). The value has a fixed length of 36 characters and cannot
    *     contain spaces, for example, **6859dede-8574-59ab-9332-123456789012**.
@@ -5820,8 +5777,8 @@ declare namespace wifiManager {
    * @param { Array<string> } services - Array of UPnP service types, which is in the form of a string. For details
    *     about the format, see
    *     [UPnP Device Architecture 1.1](http://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf). The
-   *     length of each element in the array must not exceed 512 bytes, and the array should not contain too many
-   *     elements. An example of this parameter is **urn:schemas-upnp-org:service:ContentDirectory:1**.
+   *     length of each element in the array must not exceed 512 bytes, and the number of elements in the array
+   *     cannot exceed 64. An example of this parameter is **urn:schemas-upnp-org:service:ContentDirectory:1**.
    * @param { string } serviceName - Service name used to identify the local service object. The value contains a
    *     maximum of 63 characters.
    * @throws { BusinessError } 201 - Permission denied.
@@ -5840,7 +5797,7 @@ declare namespace wifiManager {
    * [addDnsSdLocalP2pService]{@link wifiManager.addDnsSdLocalP2pService} or
    * [addUpnpLocalP2pService]{@link wifiManager.addUpnpLocalP2pService}.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { WifiP2pServiceInfo } srvInfo - Service description consistent with the registered service.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
@@ -5855,11 +5812,12 @@ declare namespace wifiManager {
   /**
    * Queries the local P2P services. This API uses a promise to return the result.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.GET_WIFI_INFO
    * @returns { Promise<Array<WifiP2pServiceInfo>> } Promise used to return the array of registered local P2P services.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
+   * @throws { BusinessError } 2801001 - Wi-Fi STA disabled.
    * @syscap SystemCapability.Communication.WiFi.P2P
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
@@ -5869,7 +5827,7 @@ declare namespace wifiManager {
   /**
    * Adds a DNS-SD service discovery request that matches DNS-SD services.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { string } [serviceType] - Service type, which is used for peer service discovery.
    *     The recommended format is "_<ServiceName>._<Protocol>", for example, "_http._tcp".
    *     Corresponds to the serviceType input parameter in {@link addDnsSdLocalP2pService}.
@@ -5890,7 +5848,7 @@ declare namespace wifiManager {
   /**
    * Adds a UPnP service discovery request that matches the specified search target.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { string } [searchTarget] - UPnP search target. If this parameter is not specified,
    *     it defaults to an empty string.<br>
    *     Examples of input parameter types: <br>
@@ -5916,7 +5874,7 @@ declare namespace wifiManager {
   /**
    * Queries the pending P2P service discovery requests. This API uses a promise to return the result.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.GET_WIFI_INFO
    * @returns { Promise<Array<WifiP2pServiceRequest>> } Promise used to return the pending service discovery
    *     request list.
    * @throws { BusinessError } 201 - Permission denied.
@@ -5933,7 +5891,7 @@ declare namespace wifiManager {
    * Removes a specified service discovery request.
    * You can obtain the list of registered service discovery requests by calling {@link getP2pServiceRequest}.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @param { WifiP2pServiceRequest } request - Service discovery request to remove.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
@@ -5948,7 +5906,7 @@ declare namespace wifiManager {
   /**
    * Removes all pending service discovery requests.
    *
-   * @permission ohos.permission.GET_WIFI_INFO_INTERNAL
+   * @permission ohos.permission.SET_WIFI_INFO
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
@@ -5965,7 +5923,7 @@ declare namespace wifiManager {
    * Use {@link addDnsSdServiceRequest} or {@link addUpnpServiceRequest} to add a service request before
    * starting discovery.
    *
-   * @permission ohos.permission.GET_WIFI_PEERS_MAC
+   * @permission ohos.permission.SET_WIFI_INFO
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.
@@ -5981,7 +5939,9 @@ declare namespace wifiManager {
    *
    * @permission ohos.permission.GET_WIFI_INFO
    * @param { Callback<P2pServiceDiscoveryInfo> } callback - Callback invoked when a service discovery
-   *     response is received from a peer device.
+   *     response is received from a peer device. If the application has the ohos.permission.GET_WIFI_PEERS_MAC
+   *     permission, deviceAddress of WifiP2pDevice in the callback is the real device address. Otherwise, it is
+   *     replaced with 00:00:00:00:00:00.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 2801000 - Operation failed.

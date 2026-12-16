@@ -116,11 +116,12 @@ export class ConnectOptions<T extends object> {
   defaultCreator?: StorageDefaultCreator<T>;
 
   /**
-   * Encryption level, ranging from EL1 to EL5 (corresponding to the value from 0 to 4). For details, see
-   * [Encryption Levels](docroot://application-models/application-context-stage.md#obtaining-and-modifying-encryption-levels).
-   * If no value is passed in, EL2 is used by default. Storage paths vary based on the encryption levels. If the input
-   * value of encryption level is not in the range of **0** to **4**, a crash occurs. When the same key uses different
-   * encryption levels, the encryption level in the first **globalConnect** call is used.
+   * Encryption level: EL1 to EL5. The value ranges from 0 to 4. For details, see [Encryption Level](
+   * docroot://application-models/application-context-stage.md# Obtaining and Modifying Encrypted Partitions). If this
+   * parameter is not transferred, the default value EL2 is used. Different encryption levels correspond to different
+   * encryption partitions, that is, different storage paths. If the input encryption level is not in the range 0 to 4,
+   * the **BusinessError** exception(140106) is thrown. If the same key uses different encryption levels, the encryption
+   * level of the first GlobalConnect takes effect.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -186,6 +187,11 @@ export declare class AppStorageV2 {
    *     **undefined** is returned.
    * @returns { T | undefined } Returns data if the creation or data acquisition from AppStorageV2 is successful;
    *     returns **undefined** otherwise.
+   * @throws { BusinessError } 140103 - The specified type is not supported.
+   * @throws { BusinessError } 140104 - The data is not stored in AppStorageV2, and the constructor used to
+   *     obtain the default value is not a valid function.
+   * @throws { BusinessError } 140107 - The default value type or the connected data type does not match the key.
+   * @throws { BusinessError } 140116 - The key is invalid; for example, the type name cannot be resolved to a valid key.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -208,6 +214,7 @@ export declare class AppStorageV2 {
    *
    * @param { string | TypeConstructorWithArgs<T> } keyOrType - Key to be removed. If a type is specified, the key to be
    *     removed is the name of that type.
+   * @throws { BusinessError } 140116 - The key is invalid: the actual type does not match the type or the string.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -374,6 +381,11 @@ export declare class PersistenceV2 extends AppStorageV2 {
    *     [ConnectOptions]{@link ConnectOptions}.
    * @returns { T | undefined } Returns the data if creation or acquisition is successful; otherwise, returns
    *     **undefined**.
+   * @throws { BusinessError } 140103 - The specified type is not supported.
+   * @throws { BusinessError } 140105 - The key has already been connected by connect.
+   * @throws { BusinessError } 140106 - The specified security level is not in the range **0** to **4**.
+   * @throws { BusinessError } 140107 - The data type does not match the key.
+   * @throws { BusinessError } 140116 - The key is invalid; for example, the key cannot be parsed as a valid key.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -411,6 +423,11 @@ export declare class PersistenceV2 extends AppStorageV2 {
    *     **defaultSubCreator**. If the return types are inconsistent, an error will be reported during compilation.
    * @returns { T | undefined } Returns the data if creation or acquisition is successful; otherwise, returns
    *     **undefined**.
+   * @throws { BusinessError } 140103 - The specified type is not supported.
+   * @throws { BusinessError } 140105 - The key has already been connected by connect.
+   * @throws { BusinessError } 140106 - The specified security level is not in the range **0** to **4**.
+   * @throws { BusinessError } 140107 - The data type does not match the key.
+   * @throws { BusinessError } 140116 - The key is invalid; for example, the key cannot be parsed as a valid key.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -431,9 +448,19 @@ export declare class PersistenceV2 extends AppStorageV2 {
    * > corresponding key.
    * >
    * > It is useless to manually persist the keys that are not in the **connect** state in the memory.
+   * >
+   * > When an error(such as serialization failure or quota exceeding) occurs during persistence, if the callback has been
+   * > registered through [notifyOnError]{@link PersistenceV2#notifyOnError}, the error passes through this callback.
+   * > Report. Developers are advised to register callbacks to detect persistence failures. Otherwise, the error is exposed
+   * > by throwing an exception or logging the error, depending on the type.
+   * >
+   * > When the input parameter is **null** or **undefined**, no exception is thrown and only a warning is reported. This
+   * > API does not take effect.
    *
    * @param { string | TypeConstructorWithArgs<T> } keyOrType - Key to be persisted. If a type is specified, the key for
    *     persistence is the name of the type.
+   * @throws { BusinessError } 140103 - The specified type is not supported.
+   * @throws { BusinessError } 140116 - The key is invalid; for example, the key cannot be parsed as a valid key.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -445,10 +472,12 @@ export declare class PersistenceV2 extends AppStorageV2 {
   /**
    * Registers a callback invoked when persistence fails.
    *
-   * @param { PersistenceErrorCallback | undefined } callback - Callback called when persistence fails. The callback
-   *     parameters include **key** (the key that caused the error), **reason** (the type of error cause, which can be
-   *     **'quota'**, **'serialization'**, or **'unknown'**), **message** (detailed error information), and **oldValue**
-   *     (optional, indicating the old data returned when deserialization fails).
+   * @param { PersistenceErrorCallback | undefined } callback - Callback function when persistence fails. The
+   *     callback parameters include key(error key value) and reason.(Error cause type. The value can be quota,
+   *     serialization, or unknown.), message(details of the error), and oldValue(Optional) Old data returned when
+   *     deserialization fails. If this interface is not invoked(or **undefined** is transferred to cancel the
+   *     registration callback), the persistence error is exposed by throwing an exception or recording an error log
+   *     based on the type. Developers are advised to register callbacks to detect persistence failures.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

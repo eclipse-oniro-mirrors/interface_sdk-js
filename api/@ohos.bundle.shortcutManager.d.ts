@@ -33,6 +33,8 @@ import { ShortcutInfo as _ShortcutInfo, ShortcutWant as _ShortcutWant, Parameter
 declare namespace shortcutManager {
   /**
    * Adds a shortcut for the given user. This API uses a promise to return the result.
+   * To add shortcuts for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.MANAGE_SHORTCUTS
    * @param { ShortcutInfo } shortcutInfo - Shortcut information.
@@ -100,6 +102,8 @@ declare namespace shortcutManager {
 
   /**
    * Obtains the information about all shortcuts of the given user.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.MANAGE_SHORTCUTS
    * @param { int } userId - ID of the user to query, which can be obtained by calling
@@ -234,6 +238,8 @@ declare namespace shortcutManager {
 
   /**
    * Queries the shortcut information of a specified UIAbility under a specified user.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or
    *     (ohos.permission.GET_BUNDLE_INFO_PRIVILEGED and ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS)

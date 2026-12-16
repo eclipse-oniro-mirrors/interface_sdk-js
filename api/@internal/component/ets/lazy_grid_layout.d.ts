@@ -297,7 +297,10 @@ declare class LazyVGridLayoutAttribute extends LazyGridLayoutAttribute<LazyVGrid
    * The **auto-fit** and **auto-stretch** modes support only one valid column width value for **track-size**, and
    * **track-size** in **auto-stretch** mode supports only px, vp, and valid numeric values, not %. The **auto-fill**
    * mode supports one or more valid column widths, for example, **columnsTemplate('repeat(auto-fill, 20)')** and
-   * **columnsTemplate('repeat(auto-fill, 20 80px)')**.
+   * **columnsTemplate('repeat(auto-fill, 20 80px)')**. In a template string that is not in repeat format, each item
+   * can only be in the following formats: Number+fr, Number+px, and Number+%. Vp(for example, columnsTemplate('100vp
+   * 100vp')) is not supported. When you need to automatically calculate the number of columns based on a fixed vp
+   * size, use repeat(auto-fill, track-size).
    *
    * For usage effects, see
    * [Example 3]{@link ./lazyvgridlayout}.

@@ -278,6 +278,16 @@ declare namespace companionDeviceAuth {
      * @since 26.0.1 dynamic&static
      */
     deviceSubProfileName?: string;
+
+    /**
+     * 设备支持的最大认证信任等级。取值为ATL1（10000）、ATL2（20000）、ATL3（30000）或ATL4（40000）。等级越高，表示认证安全性越强。设备未上报该字段时，该字段不存在。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    maxAuthTrustLevel?: UserAuth.AuthTrustLevel;
   }
 
   /**
@@ -358,6 +368,16 @@ declare namespace companionDeviceAuth {
      * @since 23 dynamic&static
      */
     deviceStatus: DeviceStatus;
+    /**
+     * 伴随设备当前能达到的最高认证可信等级。值为ATL1（10000）、ATL2（20000）、ATL3（30000）或ATL4
+     * *     （40000），等级越高表示认证安全性越强。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    authTrustLevel?: UserAuth.AuthTrustLevel;
   }
 
   /**

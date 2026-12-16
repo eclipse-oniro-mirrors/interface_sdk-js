@@ -365,6 +365,7 @@ export interface NotificationRequest {
    * @syscap SystemCapability.Notification.Notification
    * @since 7 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
    */
   isUnremovable?: boolean;
 
@@ -652,6 +653,9 @@ export interface NotificationRequest {
   /**
    * Group to which the notification belongs. When different notifications have the same **groupName**, these 
    * notifications will be displayed as a group.
+   * 
+   * It is recommended that this attribute be used only for social communication and 
+   * service reminder channel notifications.
    *
    * The size does not exceed 202 bytes, and the excess part will be truncated. The value is empty by default.
    *
@@ -768,6 +772,7 @@ export interface NotificationRequest {
    * @systemapi
    * @since 8 dynamic
    * @since 23 static
+   * @deprecated since 26.1.0
    */
 
   isRemoveAllowed?: boolean;

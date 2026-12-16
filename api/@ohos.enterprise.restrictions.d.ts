@@ -715,7 +715,16 @@ declare namespace restrictions {
      * @stagemodelonly
      * @since 26.1.0
      */
-    MULTI_WINDOW_DOCK = 62
+    MULTI_WINDOW_DOCK = 62,
+
+    /**
+     * Safe mode.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    SAFE_MODE = 63
   }
 
   /**
@@ -1539,8 +1548,6 @@ declare namespace restrictions {
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
    * @throws { BusinessError } 9200010 - A conflict policy has been configured.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
-   * @throws { BusinessError } 9200013 - The enterprise management policy has been successfully set,
-   *         but the function has not taken effect in real time.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly

@@ -420,4 +420,42 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void;
+
+  /**
+   * 通知接收事件回调。当系统发出通知时触发此回调；实况窗通知每次内容更新时会再次触发此回调。
+   * 需要通过接口
+   * [adminManager.subscribeNotificationEvent]{@link @ohos.enterprise.adminManager:adminManager.subscribeNotificationEvent}
+   * 订阅此事件。
+   *
+   * @param { common.NotificationInfo } notificationInfo - 通知信息，包含通知的唯一标识符、归属应用包名、应用索引、应用名称与通知类型。
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onNotificationReceived(notificationInfo: common.NotificationInfo): void;
+
+  /**
+   * 网卡状态变更事件回调。在网络启用或断开
+   * 你需要注册MANAGED_EVENT_INTERFACE_STATE_CHANGE事件使用:
+   * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}
+   * API.
+   * @param { string } interfaceName - Name of the network interface whose state has changed, for example, "eth0" or "wlan0".
+   * @param { common.NetworkInterfaceState } state - New state of the network interface. Common values are UP (0) and DOWN (1).
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void;
+
+  /**
+   * 使用接口virtualManager.installVirtualApp在虚拟设备上安装应用的结果回调，回调中包含应用包名、应用安装所在用户和安装结果。
+   *
+   * @param { string } bundleName - 应用包名。
+   * @param { number } accountId - 应用安装所在用户。
+   * @param { common.InstallationResult } result - 安装结果，表示应用的安装状态，包含安装成功或失败的状态信息。
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onVirtualAppInstallResult(bundleName: string, accountId: number, result: common.InstallationResult): void;
 }

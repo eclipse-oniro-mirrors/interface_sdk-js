@@ -29,13 +29,14 @@ import { WebNetErrorList } from './@ohos.web.netErrorList';
 
 /**
   * WebView模块是HarmonyOS ArkWeb框架提供的Web控制能力模块，用于在应用侧对Web组件的行为进行编程式控制。
-  * 该模块不涉及网页的显示渲染（显示能力由Web组件提供），而是聚焦于Web组件运行过程中的控制逻辑，包括
-  * 页面加载与导航、JavaScript脚本执行与双向消息通信、Cookie与存储管理、下载任务管理、网络请求拦截与自
-  * 定义响应、代理配置、地理位置权限管理、广告过滤、前进后退缓存、媒体播放托管、PDF生成等能力。
+  * 该模块不涉及网页的显示渲染（显示能力由Web组件提供），而是聚焦于Web组件运行
+  * 过程中的控制逻辑，包括页面加载与导航、JavaScript脚本执行与双向消息通信、Cookie管理、数据库管理、
+  * Web组件存储操作、下载任务管理、网络请求拦截与自定义响应、代理配置、地理位置权限管理、广告过滤、
+  * 前进后退缓存、媒体播放托管、PDF生成等能力。
   *
-  * 开发者在使用Web组件展示网页内容时，如需在应用侧对网页行为进行干预、监听或扩展（例如：向网页发送消
-  * 息、拦截特定Scheme请求并返回本地资源、管理下载流程、配置代理、控制缓存策略等），应通过本模块提供
-  * 的Controller和各类Manager/Delegate来实现。
+  * 开发者在使用Web组件展示网页内容时，如需在应用侧对网页行为进行干预、监听或扩展（例如：向网页发送
+  * 消息、拦截特定Scheme请求并返回本地资源、管理下载流程、配置代理、控制缓存策略等），应通过本模块
+  * 提供的Controller和各类Manager/Delegate来实现。
   *
   * 网页显示的能力请参考[组件描述]{@link @global:Web}。
   *
@@ -2560,6 +2561,34 @@ declare namespace webview {
     static isActiveWebEngineEvergreen(): boolean;
 
         /**
+         * 设置当前进程WebEngine的数据目录后缀。
+         * 
+         * 设置的后缀会被追加到数据目录路径上，以实现不同进程间的数据隔离。若未调用本接口，则不使用后缀，
+         * 当前进程WebEngine使用默认数据目录。本接口必须在WebEngine初始化之前调用。
+         *
+         * @param { string } suffix - 数据目录后缀。
+         *     <br>最大长度为128。
+         *     <br>不能包含路径分隔符。
+         *     <br>该值不能为空。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        static setDataDirectorySuffix(suffix: string): void;
+
+        /**
+         * 获取当前进程的数据目录后缀。
+         * 
+         * 若未设置数据目录后缀，则返回空字符串。
+         *
+         * @returns { string } 当前的数据目录后缀，未设置时返回空字符串。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        static getDataDirectorySuffix(): string;
+
+        /**
          * Checks whether the web page can go forward.
          * @returns { boolean } True if the web page can go forward else false.
          * @throws { BusinessError } 17100001 - Init error.
@@ -4762,11 +4791,11 @@ declare namespace webview {
         executeAIPageCommand(command: string): Promise<string>;
 
         /**
-         * 调用此接口设置当前网页的浏览器级缩放倍率。文字与图片同时缩放，页面重新布局（reflow）以适应Web组件宽度。
+         * 调用此接口设置当前网页的页面缩放倍率。文字与图片同时缩放，页面重新布局（reflow）以适应Web组件宽度。
          * 该接口与{@link zoom}、{@link zoomIn}、{@link zoomOut}（仅视觉缩放，不触发重新布局）以及
          * {@link textZoomRatio}（仅缩放文字）相互独立。缩放倍率仅作用于当前Web组件实例，页面内跨文档跳转后保持不变。
          *
-         * @param { double } zoomFactor - 要设置的浏览器级缩放倍率。**1**表示不缩放，小于**1**表示缩小，大于**1**表示放大。
+         * @param { double } zoomFactor - 要设置的页面缩放倍率。**1**表示不缩放，小于**1**表示缩小，大于**1**表示放大。
          *     <br>取值范围：[0.25, 5]。
          *     <br>超出该范围的值会被裁剪到边界值。
          * @throws { BusinessError } 17100001 - Init error.
@@ -4778,9 +4807,9 @@ declare namespace webview {
         setZoomFactor(zoomFactor: double): void;
 
         /**
-         * 获取当前网页的浏览器级缩放倍率。
+         * 获取当前网页的页面缩放倍率。
          *
-         * @returns { double } 当前浏览器级缩放倍率。**1**表示不缩放。
+         * @returns { double } 当前页面缩放倍率。**1**表示不缩放。
          *     <br>取值范围：[0.25, 5.0]，默认值为**1**。
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.

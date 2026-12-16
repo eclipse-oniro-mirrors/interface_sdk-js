@@ -4191,11 +4191,12 @@ declare namespace window {
    *
    * @permission ohos.permission.CUSTOM_SCREEN_CAPTURE
    * @param { Array<int> } windowId - 需要获取截图的主窗口ID列表。可通过
-   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}获取到主窗口windowId。当windowId为null、undefined、小于0、存
-   *     在重复值或数量超过512个时，返回错误码401；当windowId大于0但不存在对应窗口时，返回undefined。
+   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}获取全部应用的主窗口ID。也可通过
+   *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties}方法获取窗口ID。当传入的windowId数组存在以下任一情况时，返回错误码401：
+   *     windowId为null或undefined；windowId中存在重复值；windowId的数量超过512个；windowId中任一元素小于等于0；windowId中任一元素大于0但不存在对应窗口。
    * @param { WindowSnapshotConfiguration } config - 获取窗口截图时的配置信息。
    * @returns { Promise<Array<image.PixelMap | undefined>> } Promise对象。截图的PixelMap列表，按传入的窗口ID数组的顺序排列。当窗口ID合法但无法找到对应的主窗口时
-   *     ，返回undefined。
+   *     ，返回401。
    * @throws { BusinessError } 201 - Permission verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
    *     capabilities.
@@ -4264,6 +4265,8 @@ declare namespace window {
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 1300002 - This window state is abnormal.
+   *     Possible cause: Failed to find specified window by id.
    * @throws { BusinessError } 1300003 - This window manager service works abnormally.
    * @throws { BusinessError } 1300010 - The operation in the current window status is invalid.
    *     Possible cause: The window status is not FLOATING.
@@ -4297,6 +4300,8 @@ declare namespace window {
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 1300002 - This window state is abnormal.
+   *     Possible cause: Failed to find specified window by id.
    * @throws { BusinessError } 1300003 - This window manager service works abnormally.
    * @throws { BusinessError } 1300010 - The operation in the current window status is invalid.
    *     Possible cause: The window status is not FLOATING.
@@ -13605,7 +13610,7 @@ declare namespace window {
      */
     isModal?: boolean;
     /**
-     * 子窗口是否启用置顶属性。true表示子窗口置顶，false表示子窗口不置顶。不设置，则默认为false。 
+     * 子窗口是否启用置顶属性。true表示子窗口置顶，false表示子窗口不置顶。不设置，则默认为false。
      *
      * @syscap SystemCapability.Window.SessionManager
      * @systemapi Hide this for inner system use.
@@ -13638,7 +13643,7 @@ declare namespace window {
     windowRect?: Rect;
     /**
      * 子窗口是否支持最大化特性。true表示子窗口支持最大化，false表示子窗口不支持最大化。不设置，则默认为false。
-     * 
+     *
      * 该参数在支持并处于[自由窗口](docroot://windowmanager/window-terminology.md#自由窗口)状态的设备上可正常调用；在不支持
      * [自由窗口](docroot://windowmanager/window-terminology.md#自由窗口)状态的设备上，作为入参使用时，对应接口不生效不报错；在支持但不处于
      * [自由窗口](docroot://windowmanager/window-terminology.md#自由窗口)状态的设备上，作为入参使用时，对应接口不生效不报错，切换到
@@ -13663,7 +13668,7 @@ declare namespace window {
 
     /**
      * 子窗口是否显示描边。true表示子窗口显示描边，false表示子窗口不显示描边。不设置，则默认为false。
-     * 
+     *
      * 该参数在2in1设备、其他设备的电脑模式中可正常调用，在其他设备和其他模式中作为入参使用时，对应接口不生效不报错。
      *
      * @syscap SystemCapability.Window.SessionManager
@@ -13682,7 +13687,19 @@ declare namespace window {
      * @since 26.0.0 dynamic&static
      */
     zLevelAboveParentLoosened?: boolean;
+
+    /**
+     * 是否绑定Dock栏图标及悬停缩略图预览。
+     * 若为true，当前窗口将在Dock栏上显示其图标及悬停缩略图预览。
+     *
+     * @default false
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bindDock?: boolean;
   }
+
   /**
    * 窗口管理器。管理各个基本窗口单元，即[Window]{@link @ohos.window}实例。
    * 
@@ -14641,7 +14658,17 @@ declare namespace window {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    DESKTOP_MODE = 0
+    DESKTOP_MODE = 0,
+
+    /**
+     * 帐篷模式。当折叠屏设备折叠成倒V（"Λ"）形态放置，且窗口铺满屏幕并处于前台显示时，
+     * 窗口处于帐篷模式。
+     *
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    TENT_MODE = 1
   }
 
   /**

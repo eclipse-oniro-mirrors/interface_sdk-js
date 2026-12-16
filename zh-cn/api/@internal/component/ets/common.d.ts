@@ -13464,6 +13464,17 @@ declare enum SheetType {
    * @since 20 dynamic
    */
   CONTENT_COVER = 4,
+
+  /**
+   * 居中的大尺寸弹窗。此时弹窗的默认尺寸为窗口宽高的85%。如果当前窗口宽度小于600vp，则切换为底部样式，即和BOTTOM保持一致。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  CENTER_LARGE = 5
 }
 
 /**
@@ -21983,7 +21994,7 @@ declare class CommonMethod<T> {
 
   /**
    * 当开启朗读类辅助应用（如屏幕朗读器）且手指触摸在组件区域，同时该组件及子组件全部没有被无障碍悬浮识别为可聚焦时，会触发该回调，并通过回调参数返回该触摸事件对应的TouchEvent。仅支持手指触摸。
-   * 不支持触摸位置位于以下组件区域内的场景，包括UIExtension、Web<!--Del-->、FormComponent<!--DelEnd-->、XComponent，以及与第三方UI框架对接的场景。在上述场景下，该回调接口无法生效。
+   * 不支持触摸位置位于以下组件区域内的场景，包括[UIExtension]{@link @global:UIExtension}、[Web]{@link @global:Web}<!--Del-->、[FormComponent]{@link @global:FormComponent}<!--DelEnd-->、[XComponent]{@link @global:XComponent}，以及与第三方UI框架对接的场景。在上述场景下，该回调接口无法生效。
    * 组件无法被无障碍悬浮识别为可聚焦的主要原因包括，组件的无障碍重要性accessibilityLevel为"no"或者"no-hide-descendants"；
    * 组件无文本且未配置无障碍文本accessibilityText，同时不支持点击或长按操作。
    *
@@ -24791,6 +24802,8 @@ declare class CommonMethod<T> {
    * 
    * > **说明：**
    * >
+   * > - 仅支持两个不同的AnimatableRectShape对象之间切换时执行过渡动画。AnimatableRectShape对象与其他形状对象之间切换，或在同一AnimatableRectShape对象内参数更新，均不支持过渡动画。
+   * >
    * > - 不同的形状支持的属性范围不同，路径是一种形状，除此之外还有椭圆、矩形等形状。
    * >
    * > - 路径的形状不支持设置宽度和高度。具体形状支持的属性参考具体[形状]{@link @ohos.arkui.shape}的文档。
@@ -25934,7 +25947,7 @@ declare class CommonMethod<T> {
    *
    * @param { AttributeModifier<T> } modifier - 在当前组件上，动态设置属性方法，支持使用if/else语法。
    *     <br>modifier: 属性修改器，开发者需要自定义class实现AttributeModifier接口。
-   * @returns { T } Current component.
+   * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -28764,36 +28777,35 @@ declare class ScrollableCommonMethod<T> extends CommonMethod<T> {
    *
    * > **说明：**
    * >
-   * > fadingEdge是通过设置[overlay]{@link CommonMethod#overlay}属性和
-   * > [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}属性（参数值为BlendMode.SRC_OVER，
-   * > BlendApplyType.OFFSCREEN）实现的。当fadingEdge生效时，会覆盖原组件的.overlay()属性和.blendMode()属性，并将导致当前组件和其子组件需要截屏的接口无法截取到正确的画面。需要截
-   * > 屏的接口有：[blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)}、
-   * > [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)}、
-   * > [brightness]{@link CommonMethod#brightness(value: number)}、[visualEffect]{@link CommonMethod#visualEffect}、
-   * > [grayscale]{@link CommonMethod#grayscale(value: number)}、[saturate]{@link CommonMethod#saturate(value: number)}、
-   * > [contrast]{@link CommonMethod#contrast(value: number)}、
-   * > [invert]{@link CommonMethod#invert(value: number | InvertOptions)}、
-   * > [sepia]{@link CommonMethod#sepia(value: number)}、
-   * > [hueRotate]{@link CommonMethod#hueRotate(value: number | string)}、
-   * > [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)}、
-   * > [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)}、
-   * > [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)}、
-   * > [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}、
-   * > [backgroundBrightness]{@link CommonMethod#backgroundBrightness(params: BackgroundBrightnessOptions)}。
+   * > - fadingEdge是通过设置[overlay]{@link CommonMethod#overlay}属性和
+   * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}属性（参数值为BlendMode.SRC_OVER，
+   * >   BlendApplyType.OFFSCREEN）实现的。当fadingEdge生效时，会覆盖原组件的.overlay()属性和.blendMode()属性，并将导致当前组件和其子组件需要截屏的接口无法截取到正确的画面。需要截
+   * >   屏的接口有：[blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)}、
+   * >   [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)}、
+   * >   [brightness]{@link CommonMethod#brightness(value: number)}、[visualEffect]{@link CommonMethod#visualEffect}、
+   * >   [grayscale]{@link CommonMethod#grayscale(value: number)}、[saturate]{@link CommonMethod#saturate(value: number)}、
+   * >   [contrast]{@link CommonMethod#contrast(value: number)}、
+   * >   [invert]{@link CommonMethod#invert(value: number | InvertOptions)}、
+   * >   [sepia]{@link CommonMethod#sepia(value: number)}、
+   * >   [hueRotate]{@link CommonMethod#hueRotate(value: number | string)}、
+   * >   [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)}、
+   * >   [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)}、
+   * >   [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)}、
+   * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}、
+   * >   [backgroundBrightness]{@link CommonMethod#backgroundBrightness(params: BackgroundBrightnessOptions)}。
    * >
-   * > fadingEdge生效时，建议不在设置fadingEdge属性的组件上设置[background]{@link CommonMethod#background}相关属性，会影响渐隐的显示效果。
+   * > - fadingEdge生效时，建议不在设置fadingEdge属性的组件上设置[background]{@link CommonMethod#background}相关属性，会影响渐隐的显示效果。
    * >
-   * > fadingEdge生效时，建议不在设置fadingEdge属性的组件以及其子组件上设置[systemMaterial]{@link CommonMethod#systemMaterial}相关属性，会影响系统材质的显示效果，
-   * > 导致材质效果与预期效果不一致。
+   * > - fadingEdge生效时，建议不在设置fadingEdge属性的组件以及其子组件上设置[systemMaterial]{@link CommonMethod#systemMaterial}相关属性，会影响系统材质的显示效果，
+   * >   导致材质效果与预期效果不一致。
    * >
-   * > fadingEdge生效时，设置fadingEdge属性的组件会裁剪到边界，在该组件上设置[clip]{@link CommonMethod#clip(value: boolean)}属性为false不生效。
+   * > - fadingEdge生效时，设置fadingEdge属性的组件会裁剪到边界，所以不建议将[clip]{@link CommonMethod#clip(value: boolean)}属性设置为false，或将cachedCount属性的show参数设置为true。
    *
    * @param { Optional<boolean> } enabled - 是否开启边缘渐隐效果。设置为true时开启边缘渐隐效果，设置为false时不开启边缘渐隐效果。<br/>默认值：false
    * @param { FadingEdgeOptions } [options] - 边缘渐隐参数对象。可以通过该对象定义边缘渐隐效果属性，比如设置渐隐长度。<br/>如果设置小于0的值或undefined或者不设置则取默认值，默认长
    *     度为32vp。<br/>如果设置的长度超过容器高度的一半时，渐隐长度取容器高度的一半。
-   * @returns { T }
-   *    返回当前滚动组件。
-      * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @returns { T } 返回当前滚动组件。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice

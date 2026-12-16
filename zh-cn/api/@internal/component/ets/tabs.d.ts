@@ -917,6 +917,18 @@ interface FloatingTabBarStyle {
    * @since 26.0.0 dynamic
    */
   systemMaterial?: UIMaterial.ImmersiveMaterial;
+
+  /**
+   * 页签栏中选中页签内的文本和图标的提亮压暗模式。
+   *
+   * 默认值：**VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  vibrancyMode?: VibrancyMode;
 }
 
 /**

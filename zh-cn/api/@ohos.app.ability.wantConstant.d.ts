@@ -351,9 +351,13 @@ declare namespace wantConstant {
     APP_LAUNCH_TRUSTLIST = 'ohos.params.appLaunchTrustList',
 
     /**
-     * 表示被拉起的原子化服务的页面栈信息。仅当拉起方为UIAbilityContext，被拉起方为原子化服务时生效。
+     * 表示被拉起的原子化服务的页面栈信息，用于指定跳转的目标页面。值为string类型的页面栈信息，开发者可以通过
+     * UIAbilityContext获取当前页面栈信息并传递。
+     * 仅当拉起方为UIAbilityContext，被拉起方为原子化服务时生效。
      *
      * 例如，某原子化服务中包含首页和第2页，如果希望直接拉起原子化服务的第2页，可以在拉起原子化服务时通过该字段传递第2页的页面栈信息。
+     *
+     * **说明**：从API版本26.0.0开始，如果拉起方具有ohos.permission.START_ABILITY_TO_PAGE权限，目标方不是原子化服务也能生效。
      *
      * @syscap SystemCapability.Ability.AbilityBase
      * @atomicservice
@@ -416,8 +420,7 @@ declare namespace wantConstant {
     /**
      * 启动或连接业务扩展能力时，优先提升标志位。
      * 设置该参数后，系统将提升目标业务扩展流程的优先级。
-     * 调用方必须具有ohos.permission.PROMOTE_SERVICE_EXTENSION_PRIORITY权限，否则这
-     * 参数将被忽略。
+     * 调用方必须具有ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY权限，否则此参数将被忽略。
      *
      * @syscap SystemCapability.Ability.AbilityBase
      * @systemapi
@@ -457,7 +460,8 @@ declare namespace wantConstant {
     FLAG_AUTH_WRITE_URI_PERMISSION = 0x00000002,
 
     /**
-     * 表示该URI可被接收方持久化。目标应用可以通过[fileShare.persistPermission]{@link ./@ohos.fileshare:fileShare.persistPermission}接口进行权限持久化。
+     * 表示该URI可被接收方持久化。接收方可以通过[fileShare.persistPermission]{@link ./@ohos.fileshare:fileShare.persistPermission}接口进行权限持久化。
+     * 该字段仅在PC/2in1设备和平板上生效。
      *
      * @syscap SystemCapability.Ability.AbilityBase
      * @since 12 dynamic

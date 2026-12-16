@@ -21,6 +21,7 @@
 import type { AsyncCallback } from './@ohos.base';
 import type Want from './@ohos.app.ability.Want';
 import type connection from './@ohos.net.connection';
+import common from './@ohos.enterprise.common';
 
 /**
  * This module provides device network management capabilities, including querying IP addresses and MAC addresses,
@@ -1898,15 +1899,20 @@ declare namespace networkManager {
   function setEthernetConfig(admin: Want, networkInterface: string, config: InterfaceConfig): void;
 
   /**
-   * Clears the DNS cache for a specified network. This API uses an asynchronous callback to return the result.
+   * Clears the DNS cache of the specified network of the current user. After the DNS cache is cleared,
+   * domain names need to be resolved again when networks are accessed, and a slight delay may occur.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
-   * @param { number } netId - Network ID. The value must be greater than or equal to 100.
+   * @param { number } netId - ID of the network whose DNS cache is to be cleared. The value must be greater
+   *     than or equal to 0. You can obtain the ID from the netId field of the NetHandle object obtained from
+   *     @ohos.net.connection.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201065 - DNS cache does not exist.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
@@ -1928,6 +1934,55 @@ declare namespace networkManager {
    * @since 26.1.0
    */
   function getSharedList(): Array<PathSharedData>;
+
+  /**
+   * Obtains the network interface state. This API is suitable for enterprise network management scenarios, such as
+   * querying the current network interface status, auditing network connection states, and troubleshooting network
+   * issues. It helps enterprises understand device network connection status, facilitating centralized management of
+   * network resources.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
+   * @param { string } interfaceName - Network interface name.
+   * @returns { Promise<common.NetworkInterfaceState> } Promise used to return the network interface state.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201080 - The network interface does not exist.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getNetworkInterfaceState(interfaceName: string): Promise<common.NetworkInterfaceState>;
+
+  /**
+   * Sets the network interface state. This API is suitable for enterprise network management scenarios, such as
+   * enabling or disabling specific network interfaces, implementing network access control, and optimizing network
+   * resource allocation. It helps enterprises centrally manage network connections and ensure that network access
+   * complies with enterprise security policies.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_NETWORK
+   * @param { string } interfaceName - Network interface name.
+   * @param { common.NetworkInterfaceState } interfaceState - Network interface state to set.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201080 - The network interface does not exist.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function setNetworkInterfaceState(interfaceName: string, interfaceState: common.NetworkInterfaceState): Promise<void>;
 }
 
 export default networkManager;

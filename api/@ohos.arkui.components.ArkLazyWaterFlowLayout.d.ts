@@ -314,7 +314,10 @@ export declare class LazyVWaterFlowLayoutAttribute extends LazyWaterFlowLayoutAt
    *   The **auto-fit** mode and **auto-stretch** mode support only one valid column width value for **track-size**,
    *   and in the **auto-stretch** mode, **track-size** supports only px, vp, and valid numbers, not %.
    *   The **auto-fill** mode supports one or more valid column widths, for example,
-   *   **columnsTemplate('repeat(auto-fill, 20)')** and **columnsTemplate('repeat(auto-fill, 20 80px)')**.
+   *   **columnsTemplate('repeat(auto-fill, 20)')** and **columnsTemplate('repeat(auto-fill, 20 80px)')**. Each item
+   *   in a non-repeat template string can only be in the following formats: number+fr, number+px, and number+%.
+   *   Vp is not supported, for example, columnsTemplate('100vp 100vp'). When you need to automatically calculate the
+   *   number of columns based on a fixed vp size, use repeat(auto-fill, track-size).
    *
    * - When **value** is of the **ItemFillPolicy** type, the number of columns is determined
    *   based on the [breakpoint type](../../../ui/arkts-layout-development-grid-layout.md#breakpoints)

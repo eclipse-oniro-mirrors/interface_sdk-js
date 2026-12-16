@@ -7291,7 +7291,15 @@ export declare enum SheetType {
      * @stagemodelonly
      * @since 23 static
      */
-    CONTENT_COVER = 4
+    CONTENT_COVER = 4,
+    /**
+     * 居中的大尺寸弹窗。此时弹窗的默认尺寸为窗口宽高的85%。如果当前窗口宽度小于600vp，则切换为底部样式，即和BOTTOM保持一致。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    CENTER_LARGE = 5
 }
 /**
  * 半模态的显示层级模式。
@@ -14322,7 +14330,9 @@ export declare interface CommonMethod {
      * 
      * > **说明：**  
      * >
-     * > 形状中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}属性对clipShape接口不生效。
+     * > - 仅支持两个不同的AnimatableRectShape对象之间切换时执行过渡动画。AnimatableRectShape对象与其他形状对象之间切换，或在同一AnimatableRectShape对象内参数更新，均不支持过渡动画。
+     * >
+     * > - 形状中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}属性对clipShape接口不生效。
      *
      * @param { AnimatableRectShape | undefined } value - 组件将被裁剪成的形状。被裁剪区域仍会对绑定的手势事件保持响应。
      *     <br/>设置为undefined时，恢复为不添加形状裁剪。
@@ -15206,6 +15216,16 @@ export declare interface CommonMethod {
      * @since 26.0.0 staticonly
      */
     default debugLine(sourceLine: string, moduleName?: string): this;
+    /**
+     * 通知组件已完成属性设置。
+     * 
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.0.1 staticonly
+     * @unpublished
+     */
+    default applyAttributesFinish(): void;
     /**
      * 设置组件智慧手势响应行为配置。
      *
@@ -16336,10 +16356,37 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
      */
     default edgeEffect(edgeEffect: EdgeEffect | undefined, options?: EdgeEffectOptions): this;
     /**
-     * 设置是否开启边缘渐隐效果。
+     * 设置是否开启边缘渐隐效果及设置边缘渐隐长度。
      *
-     * @param { boolean | undefined } enabled - 是否开启边缘渐隐效果。
-     * @param { FadingEdgeOptions } [options] - 边缘渐隐参数对象。
+     * > **说明：**
+     * >
+     * > - fadingEdge是通过设置[overlay]{@link CommonMethod#overlay}属性和
+     * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}属性（参数值为BlendMode.SRC_OVER，
+     * >   BlendApplyType.OFFSCREEN）实现的。当fadingEdge生效时，会覆盖原组件的.overlay()属性和.blendMode()属性，并将导致当前组件和其子组件需要截屏的接口无法截取到正确的画面。需要截
+     * >   屏的接口有：[blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)}、
+     * >   [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)}、
+     * >   [brightness]{@link CommonMethod#brightness(value: number)}、[visualEffect]{@link CommonMethod#visualEffect}、
+     * >   [grayscale]{@link CommonMethod#grayscale(value: number)}、[saturate]{@link CommonMethod#saturate(value: number)}、
+     * >   [contrast]{@link CommonMethod#contrast(value: number)}、
+     * >   [invert]{@link CommonMethod#invert(value: number | InvertOptions)}、
+     * >   [sepia]{@link CommonMethod#sepia(value: number)}、
+     * >   [hueRotate]{@link CommonMethod#hueRotate(value: number | string)}、
+     * >   [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)}、
+     * >   [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)}、
+     * >   [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)}、
+     * >   [blendMode]{@link CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}、
+     * >   [backgroundBrightness]{@link CommonMethod#backgroundBrightness(params: BackgroundBrightnessOptions)}。
+     * >
+     * > - fadingEdge生效时，建议不在设置fadingEdge属性的组件上设置[background]{@link CommonMethod#background}相关属性，会影响渐隐的显示效果。
+     * >
+     * > - fadingEdge生效时，建议不在设置fadingEdge属性的组件以及其子组件上设置[systemMaterial]{@link CommonMethod#systemMaterial}相关属性，会影响系统材质的显示效果，
+     * >   导致材质效果与预期效果不一致。
+     * >
+     * > - fadingEdge生效时，设置fadingEdge属性的组件会裁剪到边界，所以不建议将[clip]{@link CommonMethod#clip(value: boolean)}属性设置为false，或将cachedCount属性的show参数设置为true。
+     *
+     * @param { boolean | undefined } enabled - 是否开启边缘渐隐效果。设置为true时开启边缘渐隐效果，设置为false时不开启边缘渐隐效果。<br/>默认值：false
+     * @param { FadingEdgeOptions } [options] - 边缘渐隐参数对象。可以通过该对象定义边缘渐隐效果属性，比如设置渐隐长度。<br/>如果设置小于0的值或undefined或者不设置则取默认值，默认长
+     *     度为32vp。<br/>如果设置的长度超过容器高度的一半时，渐隐长度取容器高度的一半。
      * @returns { this }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly

@@ -748,6 +748,219 @@ declare namespace onScreen {
   }
 
   /**
+   * 直播数据项名称枚举。
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenPageItemName {
+    /**
+     * 直播数据项。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    LIVE = 0,
+  }
+  /**
+   * 直播数据项类型枚举。
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenPageItemType {
+    /**
+     * 屏幕感知场景数据项。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    ONSCREEN_SCENARIO = 0,
+  }
+
+  /**
+   * 直播状态枚举。
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenLiveStatus {
+    /**
+     * 开始直播。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    START = 0,
+    /**
+     * 结束直播。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    STOP = 1,
+    /**
+     * 暂停直播。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PAUSE = 2,
+    /**
+     * 恢复直播。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    RESUME = 3,
+  }
+
+  /**
+   * 直播数据项信息。
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageItemInfo {
+    /**
+     * 数据项名称。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemName: OnscreenPageItemName;
+    /**
+     * 数据项类型。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemType: OnscreenPageItemType;
+    /**
+     * 直播状态。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    liveStatus: OnscreenLiveStatus;
+  }
+
+  /**
+   * 直播页面中数据项。
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageItem {
+    /**
+     * 数据项信息。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemInfo: OnscreenPageItemInfo;
+  }
+
+  /**
+   * 直播页面信息。
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageInfo {
+    /**
+     * 应用Bundle名称。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bundleName: string;
+    /**
+     * 应用名称。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    appName: string;
+    /**
+     * 小程序ID，例如微信或支付宝的ID。未设置表示非小程序页面。
+     * 
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    miniProgramId?: string;
+    /**
+     * 第三方小程序名称。未设置表示非小程序页面。
+     * 
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    miniProgramName?: string;
+    /**
+     * 应用会话ID。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    sessionId: long;
+    /**
+     * 数据项信息，至少包含1个直播数据项，上限50个。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    items: OnscreenPageItem[];
+  }
+
+  /**
+   * 待更新的页面信息条目，由declarePageInfo返回的页面信息唯一标识key和新的页面信息组成。
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageInfoEntry {
+    /**
+     * declarePageInfo返回的页面信息唯一标识key。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    key: string;
+    /**
+     * 页面信息。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    info: OnscreenPageInfo;
+  }
+
+  /**
    * 开启屏幕内容主动感知，并订阅屏幕感知结果。
    *
    * @permission ohos.permission.GET_SCREEN_CONTENT [since 23 - 24]
@@ -979,5 +1192,37 @@ declare namespace onScreen {
    * @since 23 dynamic&static
    */
   function offReadingScreenPermissionListener(callback?: Callback<ReadingScreenPermissionStatus>): void;
+
+  /**
+   * 声明当前直播页面状态。
+   *
+   * @param { OnscreenPageInfo } info - 页面信息。
+   * @returns { Promise<string> } Promise对象，返回系统生成的页面信息唯一标识key。
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function declarePageInfo(info: OnscreenPageInfo): Promise<string>;
+
+  /**
+   * 更新当前直播页面状态。
+   *
+   * @param { OnscreenPageInfoEntry[] } infoList - 页面信息条目列表，每个条目由declarePageInfo返回的<br>页面信息唯一标识key和新的页面信息组成，条目数量为1到50个。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function updatePageInfo(infoList: OnscreenPageInfoEntry[]): Promise<void>;
 }
 export default onScreen;

@@ -90,7 +90,7 @@ export declare enum SegmentButtonV2InteractionMode {
 export interface SegmentButtonV2ItemOptions {
 
   /**
-   * 分段按钮选项文本。
+   * 分段按钮选项文本。<br/>
    * 默认值：undefined
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -101,7 +101,7 @@ export interface SegmentButtonV2ItemOptions {
   text?: ResourceStr;
 
   /**
-   * 分段按钮选项图片类型图标。
+   * 分段按钮选项图片类型图标。<br/>
    * 默认值：undefined
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -112,7 +112,7 @@ export interface SegmentButtonV2ItemOptions {
   icon?: ResourceStr;
 
   /**
-   * 分段按钮选项的HM Symbol类型图标。
+   * 分段按钮选项图标，HM Symbol类型 。<br/>
    * 默认值：undefined
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -123,9 +123,10 @@ export interface SegmentButtonV2ItemOptions {
   symbol?: Resource;
 
   /**
-   * 分段按钮选项是否可用。
-   * 默认值：true
-   * true：可用；false：不可用。
+   * 分段按钮选项是否可用。<br/>
+   * 默认值：true<br/>
+   * true：分段按钮选项可用；false：分段按钮选项不可用。<br/>
+   * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -135,7 +136,7 @@ export interface SegmentButtonV2ItemOptions {
   enabled?: boolean;
 
   /**
-   * 分段按钮选项文本属性样式修改器。
+   * 分段按钮选项文本属性样式修改器。<br/>
    * 默认值：undefined
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -146,7 +147,7 @@ export interface SegmentButtonV2ItemOptions {
   textModifier?: TextModifier;
 
   /**
-   * 分段按钮选项图片类型图标属性的样式修改器。
+   * 分段按钮选项图片类型图标属性的样式修改器。<br/>
    * 默认值：undefined
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -157,7 +158,7 @@ export interface SegmentButtonV2ItemOptions {
   iconModifier?: ImageModifier;
 
   /**
-   * 分段按钮选项HM Symbol类型图标属性样式修改器。
+   * 分段按钮选项HM Symbol类型图标属性样式修改器。<br/>
    * 默认值：undefined
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -168,9 +169,8 @@ export interface SegmentButtonV2ItemOptions {
   symbolModifier?: SymbolGlyphModifier;
 
   /**
-   * 分段按钮选项的无障碍文本
-   * [accessibilityText]{@link CommonMethod#accessibilityText}。
-   * 默认值：""
+   * 分段按钮选项无障碍文本[accessibilityText]{@link CommonMethod#accessibilityText}。<br/>
+   * 默认值：""<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -181,9 +181,8 @@ export interface SegmentButtonV2ItemOptions {
   accessibilityText?: ResourceStr;
 
   /**
-   * 分段按钮选项的无障碍说明
-   * [accessibilityDescription]{@link CommonMethod#accessibilityDescription}。
-   * 默认值：""
+   * 分段按钮选项无障碍说明[accessibilityDescription]{@link CommonMethod#accessibilityDescription}。<br/>
+   * 默认值：""<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -194,9 +193,8 @@ export interface SegmentButtonV2ItemOptions {
   accessibilityDescription?: ResourceStr;
 
   /**
-   * 分段按钮选项的无障碍重要性
-   * [accessibilityLevel]{@link CommonMethod#accessibilityLevel}。
-   * 默认值："auto"
+   * 分段按钮选项无障碍重要性[accessibilityLevel]{@link CommonMethod#accessibilityLevel}。<br/>
+   * 默认值："auto"<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -386,8 +384,7 @@ export declare class SegmentButtonV2Item {
   /**
    * 检查分段按钮选项是否已配置文本和图标。
    *
-   * @returns { boolean }
-   选项是否有图文混合配置。
+   * @returns { boolean } 选项是否有图文混合配置。
    *     <br>true：有图文混合配置；false：无图文混合配置。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -457,8 +454,8 @@ export declare class SegmentButtonV2Items extends Array<SegmentButtonV2Item> {
 export declare struct TabSegmentButtonV2 {
 
   /**
-   * 配置分段按钮的选项集合信息。不支持设置undefined
-   *
+   * 配置分段按钮的选项集合信息。<br/>
+   * 不支持设置undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -471,9 +468,11 @@ export declare struct TabSegmentButtonV2 {
   readonly items: SegmentButtonV2Items;
 
   /**
-   * 配置分段按钮被选中的选项下标，第一项的编号为0，之后顺序增加。不支持设置undefined
+   * 配置分段按钮被选中的选项下标，第一项的编号为0，之后顺序增加。<br/>
+   * 取值范围：[0, items长度-1]<br/>
+   * 值为undefined时，不选中任何选项。传入有效数值（包括0）时，选中对应下标的选项；传入数值大于items长度-1时，
+   * 选中items长度-1项；传入数值小于0时，选中索引为0项。<br/>
    * 该成员只读，不支持更改。
-   * 取值限定为整数。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -496,7 +495,8 @@ export declare struct TabSegmentButtonV2 {
   readonly $selectedIndex?: OnSelectedIndexChange;
 
   /**
-   * 配置分段按钮选项被单击时触发的回调函数。
+   * 配置分段按钮选项被单击时触发的回调函数。回调参数为number类型，表示被单击选项的下标，第一项编号为0，之后按顺序递增。<br/>
+   * 默认值：undefined，未设置时不触发回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -507,10 +507,12 @@ export declare struct TabSegmentButtonV2 {
   readonly onItemClicked?: Callback<int>;
 
   /**
-   * 配置分段按钮选项文字大小的最小字体缩放倍数。
-   * 默认值：0
-   * **说明：**
-   * 设置的值小于0时，按值为0处理，设置的值大于1，按值为1处理，异常值默认不生效。
+   * 配置分段按钮选项文字大小的最小字体缩放倍数。<br/>
+   * 取值范围：[0, 1]<br/>
+   * 默认值：0<br/>
+   * **说明：** <br/>
+   * 设置的值小于0时，按值为0处理；设置的值大于1，按值为1处理；异常值默认不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -521,10 +523,12 @@ export declare struct TabSegmentButtonV2 {
   readonly itemMinFontScale?: double | Resource;
 
   /**
-   * 配置分段按钮选项文字大小的最大放大倍数。
-   * 默认值：1
-   * **说明：**
-   * 设置的值小于1时，按值为1处理，设置的值大于2，按值为2处理，异常值默认不生效。
+   * 配置分段按钮选项文字大小的最大字体缩放倍数。<br/>
+   * 取值范围：[1, 2]<br/>
+   * 默认值：1<br/>
+   * **说明：** <br/>
+   * 设置的值小于1时，按值为1处理；设置的值大于2，按值为2处理；异常值默认不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -535,8 +539,12 @@ export declare struct TabSegmentButtonV2 {
   readonly itemMaxFontScale?: double | Resource;
 
   /**
-   * 配置分段按钮选项之间的间隔。
-   * 默认值：`LengthMetrics。
+   * 配置分段按钮选项之间的间隔。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`LengthMetrics.vp(0)`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -547,10 +555,13 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSpace?: LengthMetrics;
 
   /**
-   * 配置分段按钮非选中选项的字体大小。
-   * 默认值：`14fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮非选中选项的字体大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`14fp`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置textModifier的fontSize属性值时，itemFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -561,10 +572,13 @@ export declare struct TabSegmentButtonV2 {
   readonly itemFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮选中项的字体大小。
-   * 默认值：`14fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮选中项的字体大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`14fp`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置textModifier的fontSize属性值时，itemSelectedFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -575,8 +589,14 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSelectedFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮选中项的字体颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中选项的字体颜色。<br/>
+   * 默认值：`$r('sys.color.font_secondary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier/fontColor属性值时，itemFontColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，
+   * 颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -587,8 +607,14 @@ export declare struct TabSegmentButtonV2 {
   readonly itemFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中项的字体颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中项的字体颜色。<br/>
+   * 默认值：`$r('sys.color.font_primary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier/fontColor属性值时，itemSelectedFontColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，
+   * 颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -599,8 +625,12 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSelectedFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮非选中选项的字体字重。
-   * 默认值：FontWeight。
+   * 配置分段按钮非选中选项的字体字重。<br/>
+   * 默认值：FontWeight.Medium<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier的fontWeight属性值时，itemFontWeight不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -611,8 +641,12 @@ export declare struct TabSegmentButtonV2 {
   readonly itemFontWeight?: FontWeight;
 
   /**
-   * 配置分段按钮选中项的字体字重。
-   * 默认值：FontWeight。
+   * 配置分段按钮选中项的字体字重。<br/>
+   * 默认值：FontWeight.Medium<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier的fontWeight属性值时，itemSelectedFontWeight不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -623,8 +657,11 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSelectedFontWeight?: FontWeight;
 
   /**
-   * 配置分段按钮选项的圆角大小。
-   * 默认值：`$r('sys。
+   * 配置分段按钮选项的圆角大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`$r('sys.float.segment_button_v2_selected_corner_radius')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -635,8 +672,10 @@ export declare struct TabSegmentButtonV2 {
   readonly itemBorderRadius?: LengthMetrics;
 
   /**
-   * 配置分段按钮选中的选项背景颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项背景颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.segment_button_v2_tab_selected_item_background'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -647,8 +686,13 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSelectedBackgroundColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项中Image类型的图标大小。
-   * 默认值：`{ width: LengthMetrics。
+   * 配置分段按钮选项中Image类型的图标大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`{ width: LengthMetrics.vp(24), height: LengthMetrics.vp(24) }`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier的width、height属性值时，itemIconSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -659,8 +703,13 @@ export declare struct TabSegmentButtonV2 {
   readonly itemIconSize?: SizeT<LengthMetrics>;
 
   /**
-   * 配置分段按钮非选中的选项图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中的选项图标颜色。<br/>
+   * 默认值：`$r('sys.color.font_secondary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier/fillColor属性值时，itemIconFillColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -671,8 +720,13 @@ export declare struct TabSegmentButtonV2 {
   readonly itemIconFillColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中的选项图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项图标颜色。<br/>
+   * 默认值：`$r('sys.color.font_primary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier/fillColor属性值时，itemSelectedIconFillColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -683,10 +737,13 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSelectedIconFillColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项中HM Symbol类型图标大小。
-   * 默认值：`20fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮选项中HM Symbol类型图标大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`20fp`<br/>
+   * **说明：**<br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置symbolModifier的fontSize属性值时，itemSymbolFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -697,8 +754,14 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSymbolFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮非选中选项HM Symbol类型图标的颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中选项HM Symbol类型图标的颜色。<br/>
+   * 默认值：`$r('sys.color.font_secondary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置symbolModifier/fontColor属性值时，itemSymbolFontColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，
+   * 颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -709,8 +772,14 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSymbolFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中选项的HM Symbol类型图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中选项的HM Symbol类型图标颜色。<br/>
+   * 默认值：`$r('sys.color.font_primary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置symbolModifier/fontColor属性值时，itemSelectedSymbolFontColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，
+   * 颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -721,8 +790,13 @@ export declare struct TabSegmentButtonV2 {
   readonly itemSelectedSymbolFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项最小高度。
-   * 默认值：只有纯文本或者纯图标选项时：`$r('sys。
+   * 配置分段按钮选项最小高度。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：<br/>
+   * 只有纯文本或者纯图标选项时：`$r('sys.float.segment_button_v2_singleline_selected_height')`；有图文混合的选项时：
+   * `$r('sys.float.segment_button_v2_doubleline_selected_height')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -733,8 +807,11 @@ export declare struct TabSegmentButtonV2 {
   readonly itemMinHeight?: LengthMetrics;
 
   /**
-   * 配置分段按钮选项内边距。
-   * 默认值：`{ top: LengthMetrics。
+   * 配置分段按钮选项内边距。<br/>
+   * 默认值：`{ top: LengthMetrics.resource($r('sys.float.padding_level2')), bottom: LengthMetrics.resource($r('sys.float.padding_level2')), 
+   * start: LengthMetrics.resource($r('sys.float.padding_level4')), end: LengthMetrics.resource($r('sys.float.padding_level4')) }`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -745,8 +822,10 @@ export declare struct TabSegmentButtonV2 {
   readonly itemPadding?: LocalizedPadding;
 
   /**
-   * 配置分段按钮选项阴影。
-   * 默认值：ShadowStyle。
+   * 配置分段按钮选项阴影。<br/>
+   * 默认值：ShadowStyle.OUTER_DEFAULT_XS<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -757,8 +836,10 @@ export declare struct TabSegmentButtonV2 {
   readonly itemShadow?: ShadowOptions | ShadowStyle;
 
   /**
-   * 配置分段按钮背板颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮背板颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.segment_button_v2_tab_button_background'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -769,8 +850,8 @@ export declare struct TabSegmentButtonV2 {
   readonly buttonBackgroundColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮背板模糊材质。
-   * 默认值：undefined
+   * 配置分段按钮背板模糊材质。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -782,8 +863,8 @@ export declare struct TabSegmentButtonV2 {
   readonly buttonBackgroundBlurStyle?: BlurStyle;
 
   /**
-   * 配置分段按钮背板模糊材质配置参数。
-   * 默认值：undefined
+   * 配置分段按钮背板模糊材质配置参数。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -795,8 +876,8 @@ export declare struct TabSegmentButtonV2 {
   readonly buttonBackgroundBlurStyleOptions?: BackgroundBlurStyleOptions;
 
   /**
-   * 配置分段按钮背板模糊配置参数。
-   * 默认值：undefined
+   * 配置分段按钮背板效果配置参数。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -808,8 +889,11 @@ export declare struct TabSegmentButtonV2 {
   readonly buttonBackgroundEffect?: BackgroundEffectOptions;
 
   /**
-   * 配置分段按钮背板的圆角大小。
-   * 默认值：`$r('sys。
+   * 配置分段按钮背板的圆角大小。<br/>
+   * 取值范围：[0, +∞) <br/>
+   * 默认值：`$r('sys.float.segment_button_v2_background_corner_radius')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -820,8 +904,12 @@ export declare struct TabSegmentButtonV2 {
   readonly buttonBorderRadius?: LengthMetrics;
 
   /**
-   * 配置分段按钮最小高度。
-   * 默认值：只有纯文本或者纯图标选项时：`$r('sys。
+   * 配置分段按钮最小高度。<br/>
+   * 取值范围：[0, +∞) <br/>
+   * 默认值：只有纯文本或者纯图标选项时：`$r('sys.float.segment_button_v2_singleline_background_height')`；
+   * 有图文混合的选项时：`$r('sys.float.segment_button_v2_doubleline_background_height')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -832,8 +920,11 @@ export declare struct TabSegmentButtonV2 {
   readonly buttonMinHeight?: LengthMetrics;
 
   /**
-   * 配置分段按钮内边距。
-   * 默认值：`$r('sys。
+   * 配置分段按钮内边距。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`$r('sys.float.padding_level1')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -844,8 +935,10 @@ export declare struct TabSegmentButtonV2 {
   readonly buttonPadding?: LengthMetrics;
 
   /**
-   * 配置分段按钮的布局方向。
-   * 默认值：Direction。
+   * 配置分段按钮的布局方向。<br/>
+   * 默认值：Direction.Auto<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -856,8 +949,12 @@ export declare struct TabSegmentButtonV2 {
   readonly languageDirection?: Direction;
 
   /**
-   * 设置组件的系统材质，不同的材质效果不同，会影响背景颜色，边框，阴影和组件的其它视觉属性
-   * 设备行为差异：根据计算能力的不同，相同材质在不同设备上的效果可能不同。
+   * 分段按钮组件的背景板的系统材质。不同系统材质包含不同的属性影响效果。传入材质后，SegmentButtonV2的动效发生改变。
+   * <br/>
+   * 分段按钮在使用系统材质时支持选中项的背景跟随手指拖拽的能力，分段按钮被选中的选项下标在跟随手指拖拽过程中保持不变、
+   * 在拖拽结束时更新。<br/>
+   * 默认值：无材质效果。 <br/>
+   * 该成员只读，不支持更改。<br/>
    *
    * @type { ?uiMaterial.Material } material - System-styled material. [since 23 - 24]
    * @syscap SystemCapability.ArkUI.ArkUI.Full [since 23]
@@ -886,9 +983,10 @@ export declare struct TabSegmentButtonV2 {
   readonly interactionMode?: SegmentButtonV2InteractionMode;
 
   /**
-   * 设置当通过变量修改selectedIndex值时，是否开启分段按钮的属性动画。
-   * true表示开启分段按钮的属性动画；未配置该属性或值为false时表示不开启分段按钮的属性动画，使用原有动画。
-   * 默认值：false。
+   * 设置当通过变量修改selectedIndex值时，是否开启分段按钮的属性动画。<br/>
+   * true表示开启分段按钮的属性动画；未配置该属性或值为false时表示不开启分段按钮的属性动画，使用原有动画。<br/>
+   * 默认值：false。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -934,8 +1032,8 @@ export declare struct TabSegmentButtonV2 {
 export declare struct CapsuleSegmentButtonV2 {
 
   /**
-   * 配置分段按钮的选项集合信息。不支持设置undefined
-   *
+   * 配置分段按钮的选项集合信息。<br/>
+   * 不支持设置undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -948,9 +1046,11 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly items: SegmentButtonV2Items;
 
   /**
-   * 配置分段按钮被选中的选项下标，第一项的编号为0，之后顺序增加。不支持设置undefined
+   * 配置分段按钮被选中的选项下标，第一项的编号为0，之后顺序增加。<br/>
+   * 取值范围：[0, items长度-1]<br/>
+   * 值为undefined时，不选中任何选项。传入有效数值（包括0）时，选中对应下标的选项；传入数值大于items长度-1时，
+   * 选中items长度-1项；传入数值小于0时，选中索引为0项。<br/>
    * 该成员只读，不支持更改。
-   * 取值限定为整数。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -973,7 +1073,8 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly $selectedIndex?: OnSelectedIndexChange;
 
   /**
-   * 配置分段按钮选项被单击时触发的回调函数。
+   * 配置分段按钮选项被单击时触发的回调函数。回调参数为number类型，表示被单击选项的下标，第一项编号为0，之后按顺序递增。<br/>
+   * 默认值：undefined，未设置时不触发回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -984,10 +1085,12 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly onItemClicked?: Callback<int>;
 
   /**
-   * 配置分段按钮选项文字大小的最小字体缩放倍数。
-   * 默认值：0
-   * **说明：**
-   * 设置的值小于0时，按值为0处理，设置的值大于1，按值为1处理，异常值默认不生效。
+   * 配置分段按钮选项文字大小的最小字体缩放倍数。<br/>
+   * 取值范围：[0, 1]<br/>
+   * 默认值：0<br/>
+   * **说明：** <br/>
+   * 设置的值小于0时，按值为0处理；设置的值大于1，按值为1处理；异常值默认不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -998,10 +1101,12 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemMinFontScale?: double | Resource;
 
   /**
-   * 配置分段按钮选项文字大小的最大放大倍数。
-   * 默认值：1
-   * **说明：**
-   * 设置的值小于1时，按值为1处理，设置的值大于2，按值为2处理，异常值默认不生效。
+   * 配置分段按钮选项文字大小的最大字体缩放倍数。<br/>
+   * 取值范围：[1, 2]<br/>
+   * 默认值：1<br/>
+   * **说明：** <br/>
+   * 设置的值小于1时，按值为1处理；设置的值大于2，按值为2处理；异常值默认不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1012,8 +1117,12 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemMaxFontScale?: double | Resource;
 
   /**
-   * 配置分段按钮选项之间的间隔。
-   * 默认值：`LengthMetrics。
+   * 配置分段按钮选项之间的间隔。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`LengthMetrics.vp(0)`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1024,8 +1133,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSpace?: LengthMetrics;
 
   /**
-   * 配置分段按钮选中项的字体颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中的选项字体颜色。<br/>
+   * 默认值：`$r('sys.color.font_secondary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier/fontColor属性值时，itemFontColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1036,8 +1150,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中项的字体颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项字体颜色。<br/>
+   * 默认值：`$r('sys.color.font_on_primary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier/fontColor属性值时，itemSelectedFontColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1048,10 +1167,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSelectedFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮非选中选项的字体大小。
-   * 默认值：`14fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮非选中的选项字体大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`14fp`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置textModifier的fontSize属性值时，itemFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1062,10 +1184,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮选中项的字体大小。
-   * 默认值：`14fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮选中的选项字体大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`14fp`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置textModifier的fontSize属性值时，itemSelectedFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1076,8 +1201,12 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSelectedFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮非选中选项的字体字重。
-   * 默认值：FontWeight。
+   * 配置分段按钮非选中的选项字体字重。<br/>
+   * 默认值：FontWeight.Medium<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier的fontWeight属性值时，itemFontWeight不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1088,8 +1217,12 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemFontWeight?: FontWeight;
 
   /**
-   * 配置分段按钮选中项的字体字重。
-   * 默认值：FontWeight。
+   * 配置分段按钮选中的选项字体字重。<br/>
+   * 默认值：FontWeight.Medium<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier的fontWeight属性值时，itemSelectedFontWeight不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1100,8 +1233,11 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSelectedFontWeight?: FontWeight;
 
   /**
-   * 配置分段按钮选项的圆角大小。
-   * 默认值：`$r('sys。
+   * 配置分段按钮选项的圆角大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`$r('sys.float.segment_button_v2_selected_corner_radius')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1112,8 +1248,10 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemBorderRadius?: LengthMetrics;
 
   /**
-   * 配置分段按钮选中的选项背景颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项背景颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.comp_background_emphasize'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1124,8 +1262,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSelectedBackgroundColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项中Image类型的图标大小。
-   * 默认值：`{ width: LengthMetrics。
+   * 配置分段按钮选项中Image类型图标大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`{ width: LengthMetrics.vp(24), height: LengthMetrics.vp(24) }`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier的width、height属性值时，itemIconSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1136,8 +1279,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemIconSize?: SizeT<LengthMetrics>;
 
   /**
-   * 配置分段按钮非选中的选项图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中的选项图标颜色。<br/>
+   * 默认值：`$r('sys.color.font_secondary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier/fillColor属性值时，itemIconFillColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1148,8 +1296,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemIconFillColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中的选项图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项图标颜色。<br/>
+   * 默认值：`$r('sys.color.font_on_primary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier/fillColor属性值时，itemSelectedIconFillColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1160,10 +1313,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSelectedIconFillColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项中HM Symbol类型图标大小。
-   * 默认值：`20fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮选项中HM Symbol类型图标大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`20fp`<br/>
+   * **说明：**<br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置symbolModifier的fontSize属性值时，itemSymbolFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1174,8 +1330,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSymbolFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮非选中选项HM Symbol类型图标的颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中的选项中HM Symbol类型图标颜色。<br/>
+   * 默认值：`$r('sys.color.font_secondary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置symbolModifier/fontColor属性值时，itemSymbolFontColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1186,8 +1347,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSymbolFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中选项的HM Symbol类型图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项中HM Symbol类型图标颜色。<br/>
+   * 默认值：`$r('sys.color.font_on_primary')`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置symbolModifier/fontColor属性值时，itemSelectedSymbolFontColor不生效。<br/>
+   * backgroundSystemMaterial设置自动反色的系统材质时，该属性使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1198,8 +1364,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemSelectedSymbolFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项最小高度。
-   * 默认值：只有纯文本或者纯图标选项时：`$r('sys。
+   * 配置分段按钮选项的最小高度。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：<br/>
+   * 只有纯文本或者纯图标选项时：`$r('sys.float.segment_button_v2_singleline_selected_height')`；有图文混合的选项时：
+   * `$r('sys.float.segment_button_v2_doubleline_selected_height')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1210,8 +1381,11 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemMinHeight?: LengthMetrics;
 
   /**
-   * 配置分段按钮选项内边距。
-   * 默认值：`{ top: LengthMetrics。
+   * 配置分段按钮选项的内边距。<br/>
+   * 默认值：`{ top: LengthMetrics.resource($r('sys.float.padding_level2')), bottom: LengthMetrics.resource($r('sys.float.padding_level2')), 
+   * start: LengthMetrics.resource($r('sys.float.padding_level4')), end: LengthMetrics.resource($r('sys.float.padding_level4')) }`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1222,8 +1396,10 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemPadding?: LocalizedPadding;
 
   /**
-   * 配置分段按钮选项阴影。
-   * 默认值：ShadowStyle。
+   * 配置分段按钮选项的阴影。<br/>
+   * 默认值：ShadowStyle.OUTER_DEFAULT_XS<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1234,8 +1410,10 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly itemShadow?: ShadowOptions | ShadowStyle;
 
   /**
-   * 配置分段按钮背板颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮背板颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.segment_button_v2_tab_button_background'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1246,8 +1424,8 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly buttonBackgroundColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮背板模糊材质。
-   * 默认值：undefined
+   * 配置分段按钮背板模糊材质。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1259,8 +1437,8 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly buttonBackgroundBlurStyle?: BlurStyle;
 
   /**
-   * 配置分段按钮背板模糊材质配置参数。
-   * 默认值：undefined
+   * 配置分段按钮背板模糊材质配置参数。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1272,8 +1450,8 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly buttonBackgroundBlurStyleOptions?: BackgroundBlurStyleOptions;
 
   /**
-   * 配置分段按钮背板模糊配置参数。
-   * 默认值：undefined
+   * 配置分段按钮背板效果配置参数。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1285,8 +1463,11 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly buttonBackgroundEffect?: BackgroundEffectOptions;
 
   /**
-   * 配置分段按钮背板的圆角大小。
-   * 默认值：`$r('sys。
+   * 配置分段按钮背板的圆角大小。<br/>
+   * 取值范围：[0, +∞) <br/>
+   * 默认值：`$r('sys.float.segment_button_v2_background_corner_radius')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1297,8 +1478,12 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly buttonBorderRadius?: LengthMetrics;
 
   /**
-   * 配置分段按钮最小高度。
-   * 默认值：只有纯文本或者纯图标选项时：`$r('sys。
+   * 配置分段按钮最小的高度。<br/>
+   * 取值范围：[0, +∞) <br/>
+   * 默认值：只有纯文本或者纯图标选项时：`$r('sys.float.segment_button_v2_singleline_background_height')`；
+   * 有图文混合的选项时：`$r('sys.float.segment_button_v2_doubleline_background_height')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1309,8 +1494,11 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly buttonMinHeight?: LengthMetrics;
 
   /**
-   * 配置分段按钮内边距。
-   * 默认值：`$r('sys。
+   * 配置分段按钮的内边距。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`$r('sys.float.padding_level1')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1321,8 +1509,10 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly buttonPadding?: LengthMetrics;
 
   /**
-   * 配置分段按钮的布局方向。
-   * 默认值：Direction。
+   * 配置分段按钮的布局方向。<br/>
+   * 默认值：Direction.Auto<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1333,8 +1523,13 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly languageDirection?: Direction;
 
   /**
-   * 设置组件的系统材质，不同的材质效果不同，会影响背景颜色，边框，阴影和组件的其它视觉属性
-   * 设备行为差异：根据计算能力的不同，相同材质在不同设备上的效果可能不同。
+   * 分段按钮组件的背景板的系统材质。不同系统材质包含不同的属性影响效果。传入材质后，SegmentButtonV2的动效发生改变。
+   * <br/>
+   * 分段按钮在使用系统材质时支持选中项的背景跟随手指拖拽的能力，分段按钮被选中的选项下标在跟随手指拖拽过程中保持不变、
+   * 在拖拽结束时更新。<br/>
+   * 默认值：无材质效果。 <br/>
+   * 该成员只读，不支持更改。<br/>
+   * **起始版本：** 26.0.0
    *
    * @type { ?uiMaterial.Material } material - System-styled material. [since 23 - 24]
    * @syscap SystemCapability.ArkUI.ArkUI.Full [since 23]
@@ -1363,9 +1558,10 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly interactionMode?: SegmentButtonV2InteractionMode;
 
   /**
-   * 设置当通过变量修改selectedIndex值时，是否开启分段按钮的属性动画。
-   * true表示开启分段按钮的属性动画；未配置该属性或值为false时表示不开启分段按钮的属性动画，使用原有动画。
-   * 默认值：false。
+   * 设置当通过变量修改selectedIndex时，是否开启分段按钮的属性动画。<br/>
+   * true表示开启分段按钮的属性动画；未配置该属性或值为false时表示不开启分段按钮的属性动画，使用原有动画。<br/>
+   * 默认值：false<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1388,7 +1584,7 @@ export declare struct CapsuleSegmentButtonV2 {
   readonly selectedVibrancyMode?: VibrancyMode;
 
   /**
-   * build函数用于构造TabSegmentButtonV2高级组件。
+   * build函数用于构造CapsuleSegmentButtonV2高级组件。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1411,8 +1607,8 @@ export declare struct CapsuleSegmentButtonV2 {
 export declare struct MultiCapsuleSegmentButtonV2 {
 
   /**
-   * 配置分段按钮的选项集合信息。不支持设置undefined
-   *
+   * 配置分段按钮的选项集合信息。<br/>
+   * 值为undefined时，不显示选项信息。<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1425,10 +1621,11 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly items: SegmentButtonV2Items;
 
   /**
-   * 配置分段按钮被选中的选项下标集合，第一项的编号为0，之后顺序增加。
-   * 不支持设置undefined
-   * **说明：**
-   * 仅支持有效的按钮编号（第一个按钮编号为0，之后按顺序累加），如没有选中项可传入空数组`[]`。
+   * 配置分段按钮被选中的选项下标集合，第一项的编号为0，之后顺序增加。<br/>
+   * 值为undefined时，不选中任何选项。<br/>
+   * **说明：**<br/>
+   * 仅支持有效的按钮编号（第一个按钮编号为0，之后按顺序累加，取值范围：[0, items长度-1]），
+   * 如没有选中项可传入空数组`[]`。传入无效编号（小于0或大于items长度-1）时，该编号不选中对应选项。<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1452,7 +1649,8 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly $selectedIndexes?: OnSelectedIndexesChange;
 
   /**
-   * 配置分段按钮选项被单击时触发的回调函数。
+   * 配置分段按钮选项被单击时触发的回调函数。回调参数为number类型，表示被单击选项的下标，第一项编号为0，之后按顺序递增。<br/>
+   * 默认值：undefined，未设置时不触发回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1463,10 +1661,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly onItemClicked?: Callback<int>;
 
   /**
-   * 配置分段按钮选项文字大小的最小字体缩放倍数。
-   * 默认值：0
-   * **说明：**
-   * 设置的值小于0时，按值为0处理，设置的值大于1，按值为1处理，异常值默认不生效。
+   * 配置分段按钮选项文字大小的最小字体缩放倍数。<br/>
+   * 取值范围：[0, 1]<br/>
+   * 默认值：0<br/>
+   * **说明：** <br/>
+   * 设置的最小字体缩放值小于0时，按值为0处理，设置的最小字体缩放值大于1时，按值为1处理，异常值默认不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1477,10 +1677,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemMinFontScale?: double | Resource;
 
   /**
-   * 配置分段按钮选项文字大小的最大放大倍数。
-   * 默认值：1
-   * **说明：**
-   * 设置的值小于1时，按值为1处理，设置的值大于2，按值为2处理，异常值默认不生效。
+   * 配置分段按钮选项文字大小的最大字体缩放倍数。<br/>
+   * 取值范围：[1, 2]<br/>
+   * 默认值：1<br/>
+   * **说明：** <br/>
+   * 设置的值小于1时，按值为1处理；设置的值大于2，按值为2处理；异常值默认不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1491,8 +1693,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemMaxFontScale?: double | Resource;
 
   /**
-   * 配置分段按钮选项之间的间隔。
-   * 默认值：`LengthMetrics。
+   * 配置分段按钮选项之间的间隔。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`LengthMetrics.vp(1)`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1503,8 +1709,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSpace?: LengthMetrics;
 
   /**
-   * 配置分段按钮非选中的选项字体颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中的选项字体颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.font_secondary'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier的fontColor属性值时，itemFontColor不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1515,8 +1725,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中项的字体颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项字体颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.font_on_primary'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier的fontColor属性值时，itemSelectedFontColor不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1527,10 +1741,13 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSelectedFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮非选中选项的字体大小。
-   * 默认值：`14fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮非选中的选项字体大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`14fp`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置textModifier的fontSize属性值时，itemFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1541,10 +1758,13 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮选中项的字体大小。
-   * 默认值：`14fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮选中的选项字体大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`14fp`<br/>
+   * **说明：** <br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置textModifier的fontSize属性值时，itemSelectedFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1555,8 +1775,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSelectedFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮非选中选项的字体字重。
-   * 默认值：FontWeight。
+   * 配置分段按钮非选中的选项字体字重。<br/>
+   * 默认值：FontWeight.Medium<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier的fontWeight属性值时，itemFontWeight不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1567,8 +1791,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemFontWeight?: FontWeight;
 
   /**
-   * 配置分段按钮选中项的字体字重。
-   * 默认值：FontWeight。
+   * 配置分段按钮选中的选项字体字重。<br/>
+   * 默认值：FontWeight.Medium<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置textModifier的fontWeight属性值时，itemSelectedFontWeight不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1579,8 +1807,11 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSelectedFontWeight?: FontWeight;
 
   /**
-   * 配置分段按钮选项的圆角大小。
-   * 默认值：`$r('sys。
+   * 配置分段按钮选项的圆角大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`$r('sys.float.segment_button_v2_multi_corner_radius')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1591,12 +1822,9 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemBorderRadius?: LengthMetrics;
 
   /**
-   * 配置分段按钮非选中的选项背板颜色。
-   *
-   * 默认值：`ColorMetrics.resourceColor($r('sys.color.segment_button_v2_multi_capsule_button_background'))`
-   *
-   * 值为undefined时，按默认值处理。
-   *
+   * 配置分段按钮非选中的选项背板颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.segment_button_v2_multi_capsule_button_background'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1608,10 +1836,8 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemBackgroundColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮非选中的选项背板效果。
-   *
-   * 默认值：undefined
-   *
+   * 配置分段按钮非选中的选项背板效果。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1623,10 +1849,8 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemBackgroundEffect?: BackgroundEffectOptions;
 
   /**
-   * 配置分段按钮背板模糊材质。
-   *
-   * 默认值：undefined
-   *
+   * 配置分段按钮选项的模糊材质。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1638,10 +1862,8 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemBackgroundBlurStyle?: BlurStyle;
 
   /**
-   * 配置分段按钮选项的模糊材质配置参数。
-   *
-   * 默认值：undefined
-   *
+   * 配置分段按钮选项的模糊材质配置参数。<br/>
+   * 默认值：undefined<br/>
    * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1653,8 +1875,10 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemBackgroundBlurStyleOptions?: BackgroundBlurStyleOptions;
 
   /**
-   * 配置分段按钮选中的选项背景颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项背景颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.comp_background_emphasize'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1665,8 +1889,13 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSelectedBackgroundColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项中Image类型的图标大小。
-   * 默认值：`{ width: LengthMetrics。
+   * 配置分段按钮选项中Image类型图标大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`{ width: LengthMetrics.vp(24), height: LengthMetrics.vp(24) }`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier的width、height属性值时，itemIconSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1677,8 +1906,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemIconSize?: SizeT<LengthMetrics>;
 
   /**
-   * 配置分段按钮非选中的选项图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中的选项图标颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.font_secondary'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier的fillColor属性值时，itemIconFillColor不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1689,8 +1922,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemIconFillColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中的选项图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项图标颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.font_on_primary'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置iconModifier的fillColor属性值时，itemSelectedIconFillColor不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1701,10 +1938,13 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSelectedIconFillColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项中HM Symbol类型图标大小。
-   * 默认值：`20fp`
-   * **说明：**
-   * 不支持设置百分比类型，异常值按默认值处理。
+   * 配置分段按钮选项中HM Symbol类型图标大小。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：`20fp`<br/>
+   * **说明：**<br/>
+   * 不支持设置百分比类型，异常值按默认值处理。<br/>
+   * items设置symbolModifier的fontSize属性值时，itemSymbolFontSize不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1715,8 +1955,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSymbolFontSize?: LengthMetrics;
 
   /**
-   * 配置分段按钮非选中选项HM Symbol类型图标的颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮非选中的选项中HM Symbol类型图标颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.font_secondary'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置symbolModifier的fontColor属性值时，itemSymbolFontColor不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1727,8 +1971,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSymbolFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选中选项的HM Symbol类型图标颜色。
-   * 默认值：`ColorMetrics。
+   * 配置分段按钮选中的选项中HM Symbol类型图标颜色。<br/>
+   * 默认值：`ColorMetrics.resourceColor($r('sys.color.font_on_primary'))`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
+   * items设置symbolModifier的fontColor属性值时，itemSelectedSymbolFontColor不生效。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1739,8 +1987,13 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemSelectedSymbolFontColor?: ColorMetrics;
 
   /**
-   * 配置分段按钮选项最小高度。
-   * 默认值：只有纯文本或者纯图标选项时：`$r('sys。
+   * 配置分段按钮选项的最小高度。<br/>
+   * 取值范围：[0, +∞)<br/>
+   * 默认值：<br/>
+   * 只有纯文本或者纯图标选项时：`$r('sys.float.segment_button_v2_singleline_selected_height')`；有图文混合的选项时：
+   * `$r('sys.float.segment_button_v2_doubleline_selected_height')`<br/>
+   * 超出取值范围按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1751,8 +2004,11 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemMinHeight?: LengthMetrics;
 
   /**
-   * 配置分段按钮选项内边距。
-   * 默认值：`{ top: LengthMetrics。
+   * 配置分段按钮选项的内边距。<br/>
+   * 默认值：`{ top: LengthMetrics.resource($r('sys.float.padding_level2')), bottom: LengthMetrics.resource($r('sys.float.padding_level2')), 
+   * start: LengthMetrics.resource($r('sys.float.padding_level4')), end: LengthMetrics.resource($r('sys.float.padding_level4')) }`<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1763,8 +2019,10 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly itemPadding?: LocalizedPadding;
 
   /**
-   * 配置分段按钮的布局方向。
-   * 默认值：Direction。
+   * 配置分段按钮的布局方向。<br/>
+   * 默认值：Direction.Auto<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1788,7 +2046,7 @@ export declare struct MultiCapsuleSegmentButtonV2 {
   readonly selectedVibrancyMode?: VibrancyMode;
 
   /**
-   * build函数用于构造TabSegmentButtonV2高级组件。
+   * build函数用于构造MultiCapsuleSegmentButtonV2高级组件。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

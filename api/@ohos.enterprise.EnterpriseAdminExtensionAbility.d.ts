@@ -521,4 +521,50 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void;
+
+  /**
+   * Callback for the notification received event. This callback is triggered when a notification is published,
+   * and is triggered again each time a live view notification is updated.
+   * You should subscribe to this event through the
+   * [adminManager.subscribeNotificationEvent]{@link @ohos.enterprise.adminManager:adminManager.subscribeNotificationEvent}
+   * API.
+   *
+   * @param { common.NotificationInfo } notificationInfo - Notification information, including the hash code,
+   *     the bundle name, the clone index, the name of the application that publishes this notification and the notification type.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onNotificationReceived(notificationInfo: common.NotificationInfo): void;
+
+  /**
+   * Callback for network interface state change events.
+   * Called when the state of a network interface changes, such as when the interface is up or down.
+   *
+   * You should register the **MANAGED_EVENT_INTERFACE_STATE_CHANGE** event through the
+   * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}
+   * API.
+   *
+   * @param { string } interfaceName - Name of the network interface whose state has changed, for example, "eth0" or "wlan0".
+   * @param { common.NetworkInterfaceState } state - New state of the network interface. Common values are UP (0) and DOWN (1).
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void;
+
+  /**
+   * Callback of the result of installing an application on a virtual device by using the
+   * virtualManager.installVirtualApp interface. The callback contains the application package name, installation user,
+   * and installation result.
+   *
+   * @param { string } bundleName - Application package name.
+   * @param { number } accountId - Application installation user.
+   * @param { common.InstallationResult } result - Installation result: indicates the installation status of the
+   *     application, including the installation success or failure.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onVirtualAppInstallResult(bundleName: string, accountId: number, result: common.InstallationResult): void;
 }
