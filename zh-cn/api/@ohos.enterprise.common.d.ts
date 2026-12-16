@@ -890,7 +890,7 @@ declare namespace common {
    * @stagemodelonly
    * @since 26.1.0
    */
-  export enum SlotType {
+  export enum NotificationType {
     /**
      * 普通通知。非实况窗通知均为该值，包含发布方未声明通知渠道类型的通知。
      *
@@ -963,7 +963,7 @@ declare namespace common {
      * @stagemodelonly
      * @since 26.1.0
      */
-    slotType: SlotType;
+    notificationType: NotificationType;
   }
 }
 

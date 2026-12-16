@@ -668,7 +668,7 @@ declare namespace bundleManager {
      * @stagemodelonly
      * @since 26.1.0
      */
-    readonly appUid: number;
+    readonly appUid?: number;
   }
 
   /**

@@ -389,6 +389,7 @@ export default class EnterpriseAdminExtensionAbility {
 
   /**
    * 短信接收回调。当收到短信时触发此回调。
+   *
    * @param { common.SmsReceiveInfo } smsInfo - SMS received information, including slot ID, phone number,
    *     SMS count, and content.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
@@ -439,6 +440,7 @@ export default class EnterpriseAdminExtensionAbility {
    * 你需要注册MANAGED_EVENT_INTERFACE_STATE_CHANGE事件使用:
    * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}
    * API.
+   * 
    * @param { string } interfaceName - Name of the network interface whose state has changed, for example, "eth0" or "wlan0".
    * @param { common.NetworkInterfaceState } state - New state of the network interface. Common values are UP (0) and DOWN (1).
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
