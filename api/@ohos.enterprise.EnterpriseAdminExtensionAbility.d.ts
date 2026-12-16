@@ -552,4 +552,19 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void;
+
+  /**
+   * Callback of the result of installing an application on a virtual device by using the
+   * virtualManager.installVirtualApp interface. The callback contains the application package name, installation user,
+   * and installation result.
+   *
+   * @param { string } bundleName - Application package name.
+   * @param { number } accountId - Application installation user.
+   * @param { common.InstallationResult } result - Installation result: indicates the installation status of the
+   *     application, including the installation success or failure.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onVirtualAppInstallResult(bundleName: string, accountId: number, result: common.InstallationResult): void;
 }
