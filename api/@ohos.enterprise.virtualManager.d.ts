@@ -228,7 +228,6 @@ declare namespace virtualManager {
    */
   function getDisallowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array<string>;
 
-
   /**
    * Adds applications to the running blocklist. After being added, applications in the blocklist cannot run.
    * For example, an enterprise can add non-enterprise or unauthorized applications to the running blocklist to prevent
