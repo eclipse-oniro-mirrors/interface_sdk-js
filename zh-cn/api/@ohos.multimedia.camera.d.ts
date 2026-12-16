@@ -6811,7 +6811,9 @@ declare namespace camera {
    * 枚举，场景特性。
    *
    * @syscap SystemCapability.Multimedia.Camera.Core
-   * @systemapi
+   * @systemapi [since 12 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @atomicservice [since 26.1.0]
    * @since 12 dynamic
    * @since 23 static
    */
@@ -6837,10 +6839,12 @@ declare namespace camera {
     TRIPOD_DETECTION = 1,
 
     /**
-     * 长曝光拍摄场景。
+     * 长曝光场景。
      *
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 13 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 13 dynamic
      * @since 23 static
      */
@@ -6848,29 +6852,35 @@ declare namespace camera {
   }
 
   /**
-   * 场景特性检测结果。
+   * 场景检测结果信息。
    *
    * @syscap SystemCapability.Multimedia.Camera.Core
-   * @systemapi
+   * @systemapi [since 12 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @atomicservice [since 26.1.0]
    * @since 12 dynamic
    * @since 23 static
    */
   interface SceneFeatureDetectionResult {
     /**
-     * 场景特性类型。
+     * 特性类型。
      *
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 12 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 12 dynamic
      * @since 23 static
      */
     readonly featureType: SceneFeatureType;
 
     /**
-     * 是否检测到指定的场景特性。**true**表示检测到，**false**表示未检测到。
+     * 表示是否检测到指定特性场景。true为检测到指定特性场景，false为未检测到指定特性场景。
      *
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 12 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 12 dynamic
      * @since 23 static
      */
@@ -6948,24 +6958,27 @@ declare namespace camera {
   }
 
   /**
-   * 提供场景检测与查询能力。
+   * 场景检测查询能力。
    *
    * @syscap SystemCapability.Multimedia.Camera.Core
-   * @systemapi
+   * @systemapi [since 12 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @atomicservice [since 26.1.0]
    * @since 12 dynamic
    * @since 23 static
    */
   interface SceneDetectionQuery {
     /**
-     * 检查是否支持指定的场景特性。
+     * 查询是否支持指定特性。
      *
-     * @param { SceneFeatureType } type - 场景特性。
-     * @returns { boolean } 表示是否支持该场景特性。**true**表示支持，**false**
-     *     表示不支持。
-     * @throws { BusinessError } 202 - Not System Application, only throw in session usage.
+     * @param { SceneFeatureType } type - 指定对应的场景特性。
+     * @returns { boolean } 返回是否支持指定特性，返回true为支持，返回false为不支持。
+     * @throws { BusinessError } 202 - Not System Application, only throw in session usage. [since 12 - 26.0.1]
      * @throws { BusinessError } 7400101 - Parameter missing or parameter type incorrect.
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 12 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 12 dynamic
      * @since 23 static
      */
@@ -6973,10 +6986,14 @@ declare namespace camera {
   }
 
   /**
-   * 提供场景检测能力。
+   * 相机场景检测是指在识别到对应场景后，可以通过监听接口获取对应的场景信息，由应用按需启用针对该场景的功能增强，
+   * 比如，在检测到暗光增强场景后，系统将该场景信息返回给应用，应用启用该增强特性后，相机会拉长曝光时长，
+   * 以提升暗光的拍摄效果。继承[SceneDetectionQuery]{@link camera.SceneDetectionQuery}。
    *
    * @syscap SystemCapability.Multimedia.Camera.Core
-   * @systemapi
+   * @systemapi [since 12 - 26.0.1]
+   * @publicapi [since 26.1.0]
+   * @atomicservice [since 26.1.0]
    * @since 12 dynamic
    * @since 23 static
    */
@@ -6995,6 +7012,26 @@ declare namespace camera {
      * @since 23 static
      */
     enableSceneFeature(type: SceneFeatureType, enabled: boolean): void;
+
+    /**
+     * 启用或关闭场景特性，该接口应当在收到对应场景检测回调结果[SceneFeatureDetectionResult]
+     * {@link @ohos.multimedia.camera:camera.SceneFeatureDetectionResult}之后调用。
+     *
+     * @param { SceneFeatureType } type - 指定需要开启或关闭的特性。
+     * @param { boolean } enable - true表明开启指定特性，false表明关闭指定特性。
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 7400103 - Session not config.
+     * @throws { BusinessError } 7400115 - Parameter out of the range. The type value is invalid. Check the
+     *     SceneFeatureType enum for valid values.
+     * @syscap SystemCapability.Multimedia.Camera.Core
+     * @stagemodelonly
+     * @atomicservice [since 26.1.0]
+     * @since 26.1.0 dynamic&static
+     */
+    setSceneFeatureEnabled(type: SceneFeatureType, enable: boolean): void;
   }
 
   /**
@@ -7156,25 +7193,26 @@ declare namespace camera {
   }
 
   /**
-   * 
-   * 普通拍照模式会话类，提供了对闪光灯、曝光、白平衡、对焦、变焦、色彩空间、微距、手动曝光、手动对焦、手动ISO、光学防抖及光圈的操作。
-   * 
-   * 默认的拍照模式，用于拍摄标准照片。支持多种照片格式和分辨率，适合大多数日常拍摄场景。
-   * 
+   * 拍照会话继承自[Session]{@link @ohos.multimedia.camera:camera.Session}，主要用于输出高画质效果的照片。
+   * 使用该会话时，需要添加相机输入[CameraInput]{@link @ohos.multimedia.camera:camera.CameraInput} 和拍照输出
+   * [PhotoOutput]{@link @ohos.multimedia.camera:camera.PhotoOutput}等。
+   *
    * @extends Session, Flash, AutoExposure, Focus, Zoom, ColorManagement [since 11 - 12]
    * @extends Session, Flash, AutoExposure, Focus, Zoom, ColorManagement, AutoDeviceSwitch [since 13 - 18]
    * @extends Session, Flash, AutoExposure, Focus, Zoom, ColorManagement, AutoDeviceSwitch, Macro [since 19 - 19]
    * @extends Session, Flash, AutoExposure, WhiteBalance, Focus, Zoom, ColorManagement, AutoDeviceSwitch,
    *     Macro [since 20 - 23]
    * @extends Session, Flash, AutoExposure, WhiteBalance, Focus, Zoom, ColorManagement, AutoDeviceSwitch,
-   *     Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture [since 24]
+   *     Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture [since 24 - 26.0.1]
+   * @extends Session, Flash, AutoExposure, WhiteBalance, Focus, Zoom, ColorManagement, AutoDeviceSwitch,
+   *     Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture, SceneDetection [since 26.1.0]
    * @syscap SystemCapability.Multimedia.Camera.Core
    * @atomicservice [since 19]
    * @since 11 dynamic
    * @since 23 static
    */
   interface PhotoSession extends Session, Flash, AutoExposure, WhiteBalance, Focus, Zoom, ColorManagement,
-      AutoDeviceSwitch, Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture {
+      AutoDeviceSwitch, Macro, ManualExposure, ManualFocus, ManualIso, OIS, Aperture, SceneDetection {
     /**
      * 查询当前Session是否支持指定的预配置类型。
      *
@@ -7403,13 +7441,17 @@ declare namespace camera {
     on(type: 'featureDetection', featureType: SceneFeatureType, callback: AsyncCallback<SceneFeatureDetectionResult>): void;
 
     /**
-     * 订阅特性检测结果。
+     * 监听相机特性检测状态变化。使用callback异步回调。
      *
-     * @param { SceneFeatureType } featureType - 特性类型。
-     * @param { AsyncCallback<SceneFeatureDetectionResult> } callback - 用于获取检测结果的回调。
-     * @throws { BusinessError } 202 - Not System Application.
+     * @param { SceneFeatureType } featureType - 指定类型。
+     * @param { AsyncCallback<SceneFeatureDetectionResult> } callback - 用于回调场景检测结果的回调函数。
+     * @throws { BusinessError } 202 - Permission verification failed.
+     *     A non-system application calls a system API.[since 23 - 26.0.1]
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 23 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
+     * @since 26.1.0 dynamic
      * @since 23 static
      */
     onFeatureDetection(featureType: SceneFeatureType, callback: AsyncCallback<SceneFeatureDetectionResult>): void;
@@ -7432,13 +7474,17 @@ declare namespace camera {
     off(type: 'featureDetection', featureType: SceneFeatureType, callback?: AsyncCallback<SceneFeatureDetectionResult>): void;
 
     /**
-     * 取消订阅特性检测结果。
+     * 注销监听相机特性检测状态变化。
      *
-     * @param { SceneFeatureType } featureType - 特性类型。
-     * @param { AsyncCallback<SceneFeatureDetectionResult> } [callback] - 用于获取检测结果的回调。
-     * @throws { BusinessError } 202 - Not System Application.
+     * @param { SceneFeatureType } featureType - 指定类型。
+     * @param { AsyncCallback<SceneFeatureDetectionResult> } [callback] - 用于回调场景检测结果的回调函数。
+     * @throws { BusinessError } 202 - Permission verification failed.
+     *     A non-system application calls a system API.[since 23 - 26.0.1]
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 23 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
+     * @since 26.1.0 dynamic
      * @since 23 static
      */
     offFeatureDetection(featureType: SceneFeatureType, callback?: AsyncCallback<SceneFeatureDetectionResult>): void;
@@ -14816,9 +14862,11 @@ declare namespace camera {
      * 判断是否支持自动帧率。
      *
      * @returns { boolean } 是否支持自动帧率。
-     * @throws { BusinessError } 202 - Not System Application.
+     * @throws { BusinessError } 202 - Not System Application. [since 18 - 26.0.1]
      * @syscap SystemCapability.Multimedia.Camera.Core
-     * @systemapi
+     * @systemapi [since 18 - 26.0.1]
+     * @publicapi [since 26.1.0]
+     * @atomicservice [since 26.1.0]
      * @since 18 dynamic
      * @since 23 static
      */
@@ -14836,6 +14884,25 @@ declare namespace camera {
      * @since 23 static
      */
     enableAutoVideoFrameRate(enabled: boolean): void;
+
+    /**
+     * 启用或关闭视频动态帧率。
+     *
+     * 启用后视频帧率会根据环境动态调整，若视频帧率配置为60fps，则帧率在[24,60]间变化，
+     * 若配置为30fps，则帧率在[24, 30]间变化，单位为fps。
+     *
+     * @param { boolean } enabled - true表明开启指定特性，false表明关闭指定特性。
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 7400103 - Session not config.
+     * @syscap SystemCapability.Multimedia.Camera.Core
+     * @stagemodelonly
+     * @atomicservice [since 26.1.0 dynamic]
+     * @since 26.1.0 dynamic&static
+     */
+    setAutoVideoFrameRateEnabled(enabled: boolean): void;
 
     /**
      * 订阅延迟视频增强信息回调。
