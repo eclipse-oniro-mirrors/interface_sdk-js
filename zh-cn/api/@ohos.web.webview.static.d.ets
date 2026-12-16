@@ -6231,6 +6231,7 @@ declare namespace webview {
         /**
          * 导航请求的URL。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6240,6 +6241,7 @@ declare namespace webview {
         /**
          * 是否为主帧导航。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6249,6 +6251,7 @@ declare namespace webview {
         /**
          * 导航是否由用户手势触发。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6258,6 +6261,7 @@ declare namespace webview {
         /**
          * 是否为服务端重定向。仅在 willRedirectRequest 中有效。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6268,6 +6272,7 @@ declare namespace webview {
          * 页面跳转值，由[PageTransition]{@link webview.PageTransition}中定义的核心类型与修饰标志按位或得到。
          * 可使用掩码常量（`CORE_MASK`、`QUALIFIER_MASK`、`IS_REDIRECT_MASK`）进行拆解。取值限定为整数。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6278,6 +6283,7 @@ declare namespace webview {
          * 导航请求的 HTTP 方法，如`GET`、`POST`。
          * 在 willStartRequest 阶段首次有效；在 willRedirectRequest 阶段可能更新（如重定向可能改变方法）；后续阶段保持不变。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6289,6 +6295,7 @@ declare namespace webview {
          * `false`表示由浏览器进程发起（如通过 API 调用）。
          * 在 willStartRequest 阶段首次有效；后续阶段保持不变。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6299,6 +6306,7 @@ declare namespace webview {
          * 响应的HTTP状态码，有效范围【100,599】。仅在willProcessResponse中有效。
          * 取值限定为整数。
          *
+         * @group Navigation Response Information[导航响应信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6308,6 +6316,7 @@ declare namespace webview {
         /**
          * 响应的MIME（多用途Internet邮件扩展）类型。仅在willProcessResponse中有效。
          *
+         * @group Navigation Response Information[导航响应信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6317,6 +6326,7 @@ declare namespace webview {
         /**
          * 响应的Content-Disposition头。仅在willProcessResponse中有效。
          *
+         * @group Navigation Response Information[导航响应信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6326,6 +6336,7 @@ declare namespace webview {
         /**
          * 网络错误码。仅在 willFailRequest 中有效。详情参见{@link WebNetErrorList}。
          *
+         * @group Navigation Failure Information[导航失败信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6335,6 +6346,7 @@ declare namespace webview {
         /**
          * 错误描述。仅在willFailRequest中有效。
          *
+         * @group Navigation Failure Information[导航失败信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static

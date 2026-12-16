@@ -6346,6 +6346,7 @@ declare namespace webview {
     /**
      * URL of the navigation request.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6355,6 +6356,7 @@ declare namespace webview {
     /**
      * Whether to navigate the main frame.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6364,6 +6366,7 @@ declare namespace webview {
     /**
      * Whether navigation is triggered by user gestures.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6373,6 +6376,7 @@ declare namespace webview {
     /**
      * Indicates whether redirection is performed on the server. This parameter is valid only in willRedirectRequest.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6385,6 +6389,7 @@ declare namespace webview {
      * The mask constants(`CORE_MASK`, `QUALATOR_MASK`, and `IS_REDIRECT_MASK`) can be used for disassembly. The value
      * must be an integer.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6396,6 +6401,7 @@ declare namespace webview {
      * Valid for the first time in the willStartRequest phase; It may be updated in the willRedirectRequest phase(for
      * example, redirection may change the method). The subsequent phases remain the same.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6408,6 +6414,7 @@ declare namespace webview {
      * `false` indicates that the request is initiated by a browser process (for example, through an API).
      * Valid for the first time in the willStartRequest phase; The subsequent phases remain the same.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6419,6 +6426,7 @@ declare namespace webview {
      * willProcessResponse.
      * The value must be an integer.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6429,6 +6437,7 @@ declare namespace webview {
      * MIME(Multipurpose Internet Mail Extensions) type of the response. This parameter is valid only in
      * willProcessResponse.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6438,6 +6447,7 @@ declare namespace webview {
     /**
      * Content-Disposition header of the response. This parameter is valid only in willProcessResponse.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6447,6 +6457,7 @@ declare namespace webview {
     /**
      * Network error code. This parameter is valid only in willFailRequest. For details, see {@link WebNetErrorList}.
      *
+     * @group Navigation Failure Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6456,6 +6467,7 @@ declare namespace webview {
     /**
      * Error description. This parameter is valid only in willFailRequest.
      *
+     * @group Navigation Failure Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static

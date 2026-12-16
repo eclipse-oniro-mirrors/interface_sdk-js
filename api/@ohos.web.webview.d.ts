@@ -4646,6 +4646,33 @@ declare namespace webview {
      *     <br>2. You can configure only the object-level trustlist, which takes effect for all JSBridge methods.
      *     <br>3. If method-level trustlists are configured for JSBridge method A, the intersection of object-level and
      *     method-level trustlists takes effect.
+     *     <br>4. This parameter is a JSON string in the following format:
+     *     <br>{
+     *     <br>  "javascriptProxyPermission": {
+     *     <br>    "urlPermissionList": [ // Object-level permission. If the URL matches, all methods are authorized.
+     *     <br>      {
+     *     <br>        "scheme": "https", // Exact match. Mandatory and cannot be empty. Supports resource, http, and
+     *     <br>                           // https protocols, but does not support file.
+     *     <br>        "host": "xxx.com", // Exact match. Mandatory and cannot be empty.
+     *     <br>        "port": "8080", // Exact match. Mandatory. If the value is empty, the port is not checked.
+     *     <br>        "path": "a/b/c" // Prefix match. Mandatory. If the value is empty, the path is not checked.
+     *     <br>      }
+     *     <br>    ],
+     *     <br>    "methodList": [
+     *     <br>      {
+     *     <br>        "methodName": "test", // Name of the JSBridge method.
+     *     <br>        "urlPermissionList": [ // Method-level permission.
+     *     <br>          {
+     *     <br>            "scheme": "https",
+     *     <br>            "host": "xxx.com",
+     *     <br>            "port": "",
+     *     <br>            "path": ""
+     *     <br>          }
+     *     <br>        ]
+     *     <br>      }
+     *     <br>    ]
+     *     <br>  }
+     *     <br>}
      *     <br>If **undefined** or **null** is passed, error code **401** will be thrown. [since 12]
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
@@ -10641,6 +10668,7 @@ declare namespace webview {
      * URL of the navigation request. In `willRedirectRequest`, it is the redirect target URL. In
      * `willFailRequest`, it is the URL of the failed navigation.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10652,6 +10680,7 @@ declare namespace webview {
      * [PageTransition]{@link webview.PageTransition}. Use `CORE_MASK` and `QUALIFIER_MASK` to extract the core
      * type and modifier flags. The value first becomes valid in `willStartRequest` and carries forward to later phases.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10662,6 +10691,7 @@ declare namespace webview {
      * Whether navigation occurs in the main frame. If `false`, navigation occurs in a subframe (iframe),
      * and the main frame document remains unchanged.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10673,6 +10703,7 @@ declare namespace webview {
      * programmatic navigation, such as changing `location.href` in JavaScript.
      * The value first becomes valid in `willStartRequest` and carries forward to later phases.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10683,6 +10714,7 @@ declare namespace webview {
      * Whether navigation is in a server redirect chain. The value first becomes valid in `willRedirectRequest`
      * and carries forward to later phases.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10693,6 +10725,7 @@ declare namespace webview {
      * HTTP method of the navigation request, such as `GET` and `POST`.
      * The value first becomes valid in `willStartRequest` and carries forward to later phases.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10705,6 +10738,7 @@ declare namespace webview {
      * the application calls a navigation API.
      * The value first becomes valid in `willStartRequest` and carries forward to later phases.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10716,6 +10750,7 @@ declare namespace webview {
      * code (301, 302, 307, or 308). In `willProcessResponse`, it is the final response status code. In other
      * phases, it retains its previous value and defaults to `0` if it has yet to be set.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10726,6 +10761,7 @@ declare namespace webview {
      * MIME (Multipurpose Internet Mail Extensions) type of the response, such as `text/html` or
      * `application/json`. Valid only in `willProcessResponse`. It can help identify download responses.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10736,6 +10772,7 @@ declare namespace webview {
      * Content-Disposition header of the response, such as `attachment`. Valid only in `willProcessResponse`.
      * It can help identify download responses.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10746,6 +10783,7 @@ declare namespace webview {
      * Network error code. Valid only in `willFailRequest`. In all other phases it is `NET_OK`.
      * For details, see [WebNetErrorList]{@link @ohos.web.netErrorList:WebNetErrorList}.
      *
+     * @group Navigation Failure Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -10756,6 +10794,7 @@ declare namespace webview {
      * Error description. It is valid and non-empty only in `willFailRequest`, for example
      * `net::ERR_INTERNET_DISCONNECTED`. It is an empty string in all other phases.
      *
+     * @group Navigation Failure Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
