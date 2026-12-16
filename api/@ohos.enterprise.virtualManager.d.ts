@@ -95,6 +95,30 @@ declare namespace virtualManager {
   function getDisallowedUninstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array<string>;
 
   /**
+   * Install the application on the virtual appliance. For example, an enterprise can install specified enterprise
+   * applications on virtual appliances to meet enterprise device management and testing requirements.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { Array<string> } filePaths - Application installation package file path array.
+   * @param { number } accountId - User account ID. The value must be greater than or equal to 0.
+   *     <br>The value must be greater than or equal to 0.
+   * @returns { Promise<void> }Promise object. No result is returned.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201072 - Invalid path.
+   * @throws { BusinessError } 9201088 - The virtual machine has not been started.
+   * @throws { BusinessError } 9201089 - The number of installation packages exceeds the upper limit.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function installVirtualApp(filePaths: Array<string>, accountId: number): Promise<void>;
+
+  /**
    * Adds applications to the running blocklist. After being added, applications in the blocklist cannot run.
    * For example, an enterprise can add non-enterprise or unauthorized applications to the running blocklist to prevent
    * them from running on enterprise devices.
