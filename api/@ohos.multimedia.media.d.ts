@@ -10809,7 +10809,7 @@ declare namespace media {
      */
     profile: AVRecorderProfile;
     /**
-     * Recording output URL: fd://xx (fd number) ![](docroot://reference/apis-media-kit/figures/image_url.png) This
+     * Recording output URL: fd://xx (fd number) ![](docroot://reference/apis-media-kit/figures/image-url.png) This
      * parameter is mandatory.
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
