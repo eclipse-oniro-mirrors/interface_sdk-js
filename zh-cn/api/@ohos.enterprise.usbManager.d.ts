@@ -941,11 +941,12 @@ declare namespace usbManager {
   function getExternalStorageDeviceInfos(): Array<common.ExternalStorageDeviceInfo>;
 
   /**
-   * Adds USB devices to the burn whitelist for the specified account.
+   * 为指定用户添加外置USB光驱刻录设备可用名单，单次最多添加10000条可用名单数据。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { Array<UsbDevice> } usbDevices - USB devices to add.
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
+   * @param { Array<UsbDevice> } usbDevices - 待添加的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。
+   * @param { number } accountId - 	用户ID，取值范围：大于等于0。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -962,14 +963,15 @@ declare namespace usbManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): void;
+  function addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): Promise<void>;
 
   /**
-   * Removes USB devices from the burn whitelist for the specified account.
+   * 为指定用户移除外置USB光驱刻录设备可用名单，单次最多移除10000条可用名单数据。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { Array<UsbDevice> } usbDevices - USB devices to remove.
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
+   * @param { Array<UsbDevice> } usbDevices - 待移除的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。
+   * @param { number } accountId - 用户ID，取值范围：大于等于0。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -986,15 +988,16 @@ declare namespace usbManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): void;
+  function removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): Promise<void>;
 
   /**
-   * Obtains USB devices in the burn whitelist for the specified account.
+   * 获取指定用户的外置USB光驱刻录设备可用名单。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
-   * @param { common.QueryPolicy } [policyType] - Query policy type.
-   * @returns { Array<UsbDevice> } Returns the list of USB devices.
+   * @param { number } accountId - 用户ID，取值范围：大于等于0。
+   * @param { common.QueryPolicy } [policyType] - 查询策略。通过policyType指定查询策略，默认值为common.QueryPolicy.SELF，
+   *     表示查询当前设备管理应用设置的策略；传入common.QueryPolicy.ALL时，可查询当前设备设置的策略。
+   * @returns { Promise<Array<UsbDevice>> } Promise对象，返回允许的USB设备数组。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
@@ -1005,7 +1008,7 @@ declare namespace usbManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Array<UsbDevice>;
+  function getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Promise<Array<UsbDevice>>;
 
   /**
    * 设置USB拦截使能状态。
