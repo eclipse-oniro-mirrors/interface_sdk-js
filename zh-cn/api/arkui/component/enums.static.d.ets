@@ -5498,6 +5498,51 @@ export declare enum ImmersiveStrategy {
 }
 
 /**
+ * 定义触控板事件的阶段。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum TouchPadEventPhase {
+  /**
+   * 触点开始接触。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  BEGIN = 0,
+ 
+  /**
+   * 触点移动。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  MOVE = 1,
+ 
+  /**
+   * 触点结束接触。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  END = 2,
+ 
+  /**
+   * 触点事件取消。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  CANCEL = 3
+}
+
+/**
  * 阴影不填充时的裁切方式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full

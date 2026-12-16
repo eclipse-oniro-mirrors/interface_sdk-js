@@ -48,7 +48,7 @@ import { StyledString } from "./styledString";
 import { CustomBuilder, WrappedBuilder, CustomBuilderT } from './builder';
 import { RecordData } from '../../@ohos.base';
 import curves from '../../@ohos.curves';
-import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, VibrancyMode } from './enums';
+import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, TouchPadEventPhase, VibrancyMode } from './enums';
 import matrix4 from '../../@ohos.matrix4';
 import { AvoidanceMode } from './select';
 import uiMaterial from '../../@ohos.arkui.uiMaterial';
@@ -3214,8 +3214,18 @@ export declare enum SourceType {
      * @stagemodelonly
      * @since 23 static
      */
-    JOYSTICK = 5
+    JOYSTICK = 5,
+
+    /**
+     * Raw contact input from a touchpad.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    TOUCHPAD_TOUCH = 6
 }
+
 /**
  * Defines the event tool type.
  *
@@ -5477,6 +5487,235 @@ export declare interface TouchEvent extends BaseEvent {
      */
     eventHandleId?: int;
 }
+
+/**
+ * Describes a contact in a raw touchpad event.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface TouchPadEventContact {
+    /**
+     * Unique identifier of the contact. The identifier remains unchanged from the press until the release or
+     * cancellation of the contact.
+     * The value should be an integer.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    id: int;
+    /**
+     * Phase of the contact.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    phase: TouchPadEventPhase;
+    /**
+     * X coordinate of the contact normalized to the logical coordinate range of the touchpad.
+     * Value range: [0,1].
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    positionX: double;
+    /**
+     * Y coordinate of the contact normalized to the logical coordinate range of the touchpad.
+     * Value range: [0,1].
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    positionY: double;
+}
+/**
+ * Describes a raw touchpad event. The event is independent of touch, mouse, axis, and system gesture events.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare abstract class TouchPadEvent {
+    /**
+     * Timestamp of the event, representing the interval from system startup to event occurrence.
+     * Unit: ns.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    timestamp: long;
+    /**
+     * Input source of the event.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    source: SourceType;
+    /**
+     * Input tool of the event.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    sourceTool: SourceTool;
+    /**
+     * ID of the touchpad that triggers the event.
+     * The value must be greater than or equal to 0.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceId: int;
+    /**
+     * X coordinate of the cursor in the coordinate system of the current application screen.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    displayX: double;
+    /**
+     * Y coordinate of the cursor in the coordinate system of the current application screen.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    displayY: double;
+    /**
+     * X coordinate of the cursor in the coordinate system of the current application window.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    windowX: double;
+    /**
+     * Y coordinate of the cursor in the coordinate system of the current application window.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    windowY: double;
+    /**
+     * X coordinate of the cursor in the coordinate system of the event-responsive component.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    x: double;
+    /**
+     * Y coordinate of the cursor in the coordinate system of the event-responsive component.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    y: double;
+    /**
+     * X coordinate of the cursor in the global coordinate system.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    globalDisplayX: double;
+    /**
+     * Y coordinate of the cursor in the global coordinate system.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    globalDisplayY: double;
+    /**
+     * Width of the touchpad. The unit is mm.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceWidth: double;
+    /**
+     * Height of the touchpad. The unit is mm.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceHeight: double;
+    /**
+     * All contacts reported for the event. The number of contacts depends on the hardware capability and has no fixed
+     * public upper limit.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    contacts: TouchPadEventContact[];
+    /**
+     * Contact that changed and triggered the event.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    changedContact: TouchPadEventContact;
+    /**
+     * Display area of the element that triggers the event.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    target: EventTarget;
+    /**
+     * ID of the screen where the event occurs.
+     * The value should be an integer. Default value: 0.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    targetDisplayId?: int;
+    /**
+     * Obtains the pressed status of modifier keys. The Ctrl, Alt, and Shift keys are supported.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    getModifierKeyState: ModifierKeyStateGetter;
+    /**
+     * Stops propagation of the current touchpad event in the ArkUI node event chain. This operation does not
+     * affect touch, mouse, axis, or system gesture events.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    stopPropagation(): void;
+}
+
 /**
  * The axis event triggers this method invocation.
  *
@@ -11809,6 +12048,30 @@ export declare interface CommonMethod {
      * @since 23 static
      */
     default onTouch(event: ((event: TouchEvent) => void) | undefined): this;
+    /**
+     * Invoked when a raw touchpad event is reported.
+     *
+     * @param { Callback<TouchPadEvent> | undefined } event - Callback that receives a touchpad
+     *     event. Passing undefined unregisters the callback.
+     * @returns { this } - Current component.
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default onTouchPadEvent(event: Callback<TouchPadEvent> | undefined): this;
+    /**
+     * Binds an interception callback for touchpad event hit testing. The returned HitTestMode determines the hit test
+     * behavior of the component for the current touchpad event chain and does not affect touch, mouse, axis,
+     * or system gesture event chains.
+     *
+     * @param { Callback<TouchPadEvent, HitTestMode> | undefined } callback - Callback invoked during touchpad event hit
+     *     testing. Passing undefined unregisters the callback.
+     * @returns { this } - Current component.
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default onTouchPadEventIntercept(callback: Callback<TouchPadEvent, HitTestMode> | undefined): this;
     /**
      * Keyboard input
      *

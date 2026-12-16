@@ -4920,6 +4920,17 @@ export declare class UIContext {
   static setResourceManagerCacheMaxCountForHSP(count: int): void;
 
   /**
+   * 设置应用级是否上报原始触控板事件。
+   *
+   * @param { boolean } enabled - 是否使能应用级原始触控板事件上报。true表示使能，false表示禁用。
+   *     <br>默认值：false。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  static enableTouchPadEvent(enabled: boolean): void;
+
+  /**
    * 线程安全的UI状态变量更新接口。
    *
    * @param { VoidCallback } callback - 在UI线程中执行的回调函数。
