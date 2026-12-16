@@ -8377,7 +8377,7 @@ declare enum ShadowStyle {
 }
 
 /**
- * 投影样式参数。
+ * 投影样式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -26272,7 +26272,7 @@ declare class CommonMethod<T> {
    markLayeredRender(value: boolean | undefined): T;
 
   /**
-   * 设置组件判断是否需要键盘时触发的回调。主要用于键盘接续场景，当焦点从输入框切换到其他组件时，如果切换后的组件回调函数[OnNeedSoftkeyboardCallback]{@link OnNeedSoftkeyboardCallback}的返回值设置为`true`，则表示该组件需要键盘，此时键盘将不会收起，如果返回值设置为`false`，则表示该组件不需要键盘，此时键盘将收起。
+   * 设置组件判断是否需要键盘时触发的回调。主要用于键盘接续场景。当组件获得焦点时，系统会调用该组件绑定的[OnNeedSoftkeyboardCallback]{@link OnNeedSoftkeyboardCallback}回调函数，根据返回值判断是否需要键盘：如果返回值为`true`，则表示该组件需要键盘，键盘将不会收起；如果返回值为`false`，则表示该组件不需要键盘，键盘将收起。
    *
    * 对于不能获焦的组件，本接口不生效。
    *
@@ -28445,10 +28445,10 @@ declare abstract class TextContentControllerBase {
    *
    * `deleteText`仅影响应用内部的UI表现，不影响输入法应用的内部逻辑。预上屏状态由输入法管理，应用层调用`addText`/`deleteText`会破坏输入法的状态管理，因此应避免在预上屏状态下调用`deleteText`。
    *
-   * > **说明**
-   * >
-   * > 当controller未绑定组件或绑定controller的组件被释放时，该接口不生效。
-   * > **与[deleteBackward]{@link TextContentControllerBase#deleteBackward}的差异：**
+    * > **说明：**
+    * >
+    * > 当controller未绑定组件或绑定controller的组件被释放时，该接口不生效。
+    * > **与[deleteBackward]{@link TextContentControllerBase#deleteBackward}的差异：**
    * > - deleteText支持范围删除，可删除任意指定区域的文本；deleteBackward模拟用户删除操作，删除光标前一个字符或已选中文本。
    * > - deleteText在预上屏状态下应避免调用，deleteBackward在预上屏场景下不支持使用。
    * > - 建议根据删除需求选择：需要删除指定范围文本时使用deleteText，需要删除光标前字符时使用deleteBackward。

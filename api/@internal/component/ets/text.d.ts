@@ -1109,11 +1109,12 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
   selectedBackgroundColor(color: ResourceColor): TextAttribute;
 
   /**
-   * Sets the text stroke width.
+   * Sets the text stroke width.If this API is not called, the default value 0 is used, and no stroke is
+   * applied.
    *
-   * @param { Optional<LengthMetrics> } width - Text stroke width.
-   *     When the unit of **LengthMetrics** is **px**:<br>Values < 0: solid text.<br>Values > 0: outlined text.
-   *     <br>Default value: **0** (no stroke).
+   * @param { Optional<LengthMetrics> } width - Text stroke width.When the unit attribute of the LengthMetrics
+   *     object is LengthUnit.PERCENT, the current setting does not take effect and the default value is used.
+   *     <br>Values < 0: solid text.<br>Values > 0: outlined text.
    * @returns { TextAttribute } returns the instance of the TextAttribute.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1264,7 +1265,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
    * [TextMenuItemId]{@link TextMenuItemId}.
    *
    * This feature is only effective when [CopyOptions]{@link CopyOptions} is set to **CopyOptions.LocalDevice** or
-   * **CopyOptions.CrossDevice**.
+   * **CopyOptions.CROSS_DEVICE**.
    *
    * This attribute is invalid in the cross-node selection scenario of
    * [SelectionContainer]{@link @ohos.arkui.components.SelectionContainer}. The corresponding AI menu item is not
@@ -1367,7 +1368,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
    * > sure the sum of the components' main axis sizes does not exceed the main axis size of the container, you can set
    * > [layoutWeight]{@link CommonMethod#layoutWeight} or use the [flex layout]{@link CommonMethod}.
    * >
-   * > The system's default font supports the following ligatures: Th, fb, ff, fb, ffb, ffh, ffi, ffk, ffl, fh, fi, fk,
+   * > The system's default font supports the following ligatures: Th, fb, ff, ffb, ffh, ffi, ffk, ffl, fh, fi, fk,
    * > fl, rf, rt, rv, rx, ry. These ligatures may cause unexpected effects of spans and styled strings. Disabling the
    * > ligature feature can avoid this issue.
    * >

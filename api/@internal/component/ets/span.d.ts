@@ -63,8 +63,7 @@ declare interface TextBackgroundStyle {
   borderWidth?: Dimension;
 
   /**
-   * Text background border color.
-   * Default value: **Color.Transparent**.
+   * Text background border color. The default value follows the font color.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
