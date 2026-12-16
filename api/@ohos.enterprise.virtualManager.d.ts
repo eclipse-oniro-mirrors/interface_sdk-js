@@ -101,8 +101,7 @@ declare namespace virtualManager {
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
    * @param { Array<string> } filePaths - Application installation package file path array.
    * @param { number } accountId - User account ID. The value must be greater than or equal to 0.
-   *     <br>The value must be greater than or equal to 0.
-   * @returns { Promise<void> }Promise object. No result is returned.
+   * @returns { Promise<void> } Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.

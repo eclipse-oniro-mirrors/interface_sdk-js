@@ -555,8 +555,8 @@ export default class EnterpriseAdminExtensionAbility {
 
   /**
    * Callback of the result of installing an application on a virtual device by using the
-   * virtualManager.installVirtualApp interface. The callback contains the application package name, installation user,
-   * and installation result.
+   * [virtualManager.installVirtualApp]{@link @ohos.enterprise.virtualManager:virtualManager.installVirtualApp} interface.
+   * The callback contains the application package name, installation user, and installation result.
    *
    * @param { string } bundleName - Application package name.
    * @param { number } accountId - Application installation user.

@@ -97,7 +97,6 @@ declare namespace virtualManager {
    * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
    * @param { Array<string> } filePaths - 应用安装包文件路径数组。
    * @param { number } accountId - 用户账号ID，取值需大于等于0。
-   *     <br>取值应≥0。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
