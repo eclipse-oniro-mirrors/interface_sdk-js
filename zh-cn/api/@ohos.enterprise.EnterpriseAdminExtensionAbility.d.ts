@@ -448,7 +448,8 @@ export default class EnterpriseAdminExtensionAbility {
   onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void;
 
   /**
-   * 使用接口virtualManager.installVirtualApp在虚拟设备上安装应用的结果回调，回调中包含应用包名、应用安装所在用户和安装结果。
+   * 使用接口[virtualManager.installVirtualApp]{@link @ohos.enterprise.virtualManager:virtualManager.installVirtualApp}
+   * 在虚拟设备上安装应用的结果回调，回调中包含应用包名、应用安装所在用户和安装结果。
    *
    * @param { string } bundleName - 应用包名。
    * @param { number } accountId - 应用安装所在用户。
