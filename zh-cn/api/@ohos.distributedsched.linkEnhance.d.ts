@@ -133,7 +133,7 @@ declare namespace linkEnhance {
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { 'connectionAccepted' } type - 事件回调类型，支持的事件为'connectionAccepted'，收到对端连接，触发该事件。
-     * @param { Callback<Connection> } callback - 注册的回调函数，参数为连接对象[Connection]{@link linkEnhance.Connection}
+     * @param { Callback<Connection> } callback - 注册的回调函数，参数为连接对象[Connection]{@link linkEnhance.Connection}。收到对端连接，触发该事件。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -148,8 +148,8 @@ declare namespace linkEnhance {
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { 'connectionAccepted' } type - 事件回调类型，支持的事件为'connectionAccepted'，收到对端连接，触发该事件。
-     * @param { Callback<Connection> } [callback] - 注册的回调函数，参数为连接对象[Connection]{@link linkEnhance.Connection}。 需传入对应on方法
-     *     最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
+     * @param { Callback<Connection> } [callback] - 注册的回调函数，参数为连接对象[Connection]{@link linkEnhance.Connection}。
+     *     收到对端连接，触发该事件。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -163,7 +163,7 @@ declare namespace linkEnhance {
      * 创建服务成功后，注册connectionAccepted事件的回调监听，等待对端连接。使用callback异步回调。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<Connection> } callback - 注册的回调函数，参数为连接对象[Connection]{@link linkEnhance.Connection}
+     * @param { Callback<Connection> } callback - 注册的回调函数，参数为连接对象[Connection]{@link linkEnhance.Connection}。收到对端连接，触发该事件。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -175,10 +175,10 @@ declare namespace linkEnhance {
 
     /**
      * 取消注册connectionAccepted事件的回调监听。需要在创建服务成功后调用。使用callback异步回调。
+     *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<Connection> } [callback] - 注册的回调函数，参数为连接对象[Connection]{@link linkEnhance.Connection}。 需传入对应on方法
-     *     最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
-     * 
+     * @param { Callback<Connection> } [callback] - 注册的回调函数，参数为连接对象[Connection]{@link linkEnhance.Connection}。
+     *     收到对端连接，触发该事件。需传入对应onConnectionAccepted方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -237,7 +237,7 @@ declare namespace linkEnhance {
      * 取消注册serverStopped事件的回调监听。需要在创建服务成功后调用。使用callback异步回调。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<int> } [callback] - 注册的回调函数，当底层服务异常停止时触发，int为返回的错误码。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效
+     * @param { Callback<int> } [callback] - 注册的回调函数，当底层服务异常停止时触发，int为返回的错误码。需传入对应onServerStopped方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效
      *     果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -279,7 +279,7 @@ declare namespace linkEnhance {
    */
   interface Connection {
     /**
-     * 创建Connection对象成功后，在客户端执行，向服务端设备发起连接，最大连接个数限制为10。建议先通过on('connectResult')注册回调监听，再调用本方法获取连接结果，连接成功后，可通过sendData()发送
+     * 创建Connection对象成功后，在客户端执行，向服务端设备发起连接，最大连接个数限制为10。建议先注册connectResult事件的回调监听，再调用本方法获取连接结果，连接成功后，可通过sendData()发送
      * 数据，当连接不再使用时调用disconnect() 断开连接。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -358,7 +358,7 @@ declare namespace linkEnhance {
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { 'connectResult' } type - 事件回调类型，支持的事件为'connectResult'，完成`connect()`调用，触发该事件。
-     * @param { Callback<ConnectResult> } callback - 注册的回调函数。
+     * @param { Callback<ConnectResult> } callback - 注册的回调函数。完成`connect()`调用，触发该事件。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -373,7 +373,8 @@ declare namespace linkEnhance {
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { 'connectResult' } type - 事件回调类型，支持的事件为'connectResult'，完成`connect()`调用，触发该事件。
-     * @param { Callback<ConnectResult> } [callback] - 注册的回调函数。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
+     * @param { Callback<ConnectResult> } [callback] - 注册的回调函数。完成`connect()`调用，触发该事件。
+     *     需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -384,11 +385,11 @@ declare namespace linkEnhance {
     off(type: 'connectResult', callback?: Callback<ConnectResult>): void;
 
     /**
-     * 注册connect事件的回调监听，通过回调函数获取连接结果。使用callback进行异步回调。须在调用connect()之前注册此监听，否则无法获取连接结果；使用完毕后，建议调用off('connectResult')取消监
+     * 注册connect事件的回调监听，通过回调函数获取连接结果。使用callback进行异步回调。须在调用connect()之前注册此监听，否则无法获取连接结果；使用完毕后，建议调用offConnectResult()取消监
      * 听，避免内存泄漏。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<ConnectResult> } callback - 注册的回调函数。
+     * @param { Callback<ConnectResult> } callback - 注册的回调函数。完成`connect()`调用，触发该事件。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -402,7 +403,8 @@ declare namespace linkEnhance {
      * 取消connect事件的回调监听，使用callback异步回调。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<ConnectResult> } [callback] - 注册的回调函数。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
+     * @param { Callback<ConnectResult> } [callback] - 注册的回调函数。完成`connect()`调用，触发该事件。
+     *     需传入对应onConnectResult方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -461,7 +463,8 @@ declare namespace linkEnhance {
      * 取消注册disconnected事件的回调监听。连接被动断开或底层异常断开时触发该事件，使用callback异步回调。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<int> } [callback] - 注册的回调函数，连接被动断开或底层异常断开时触发，int为返回的错误码。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
+     * @param { Callback<int> } [callback] - 注册的回调函数，连接被动断开或底层异常断开时触发，int为返回的错误码。需传入对应onDisconnected方法最后一次注册的回调函数，用于取消该回调的订阅，默
+     *     认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -477,6 +480,7 @@ declare namespace linkEnhance {
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { 'dataReceived' } type - 事件回调类型，支持的事件为'dataReceived'，收到数据时，触发该事件。
      * @param { Callback<ArrayBuffer> } callback - 回调函数，用于接收对端设备发送的数据。回调参数data为接收到的数据，类型为ArrayBuffer。
+     *     收到数据时，触发该事件。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -491,8 +495,8 @@ declare namespace linkEnhance {
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { 'dataReceived' } type - 事件回调类型，支持的事件为'dataReceived'，收到数据时，触发该事件。
-     * @param { Callback<ArrayBuffer> } [callback] - 回调函数，用于接收对端设备发送的数据。回调参数data为接收到的数据，类型为ArrayBuffer。需传入对应on方法最后一次注册的回
-     *     调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
+     * @param { Callback<ArrayBuffer> } [callback] - 回调函数，用于接收对端设备发送的数据。回调参数data为接收到的数据，类型为ArrayBuffer。
+     *     收到数据时，触发该事件。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -507,6 +511,7 @@ declare namespace linkEnhance {
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { Callback<ArrayBuffer> } callback - 回调函数，用于接收对端设备发送的数据。回调参数data为接收到的数据，类型为ArrayBuffer。
+     *     收到数据时，触发该事件。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -520,7 +525,8 @@ declare namespace linkEnhance {
      * 取消dataReceived事件的回调监听，使用callback异步回调。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<ArrayBuffer> } [callback] - 回调函数，用于接收对端设备发送的数据。回调参数data为接收到的数据，类型为ArrayBuffer。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
+     * @param { Callback<ArrayBuffer> } [callback] - 回调函数，用于接收对端设备发送的数据。回调参数data为接收到的数据，类型为ArrayBuffer。
+     *     收到数据时，触发该事件。需传入对应onDataReceived方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -532,7 +538,7 @@ declare namespace linkEnhance {
   }
 
   /**
-   * 作为客户端的设备创建连接对象。创建Connection对象后，订阅on('connectResult')，然后调用connect()方法向服务端设备发起连接，连接成功后，可通过sendData()发送数据，当连接不需要使用，可调用
+   * 作为客户端的设备创建连接对象。创建Connection对象后，订阅connectResult事件，然后调用connect()方法向服务端设备发起连接，连接成功后，可通过sendData()发送数据，当连接不需要使用，可调用
    * close()销毁连接对象释放资源。
    *
    * @permission ohos.permission.DISTRIBUTED_DATASYNC
