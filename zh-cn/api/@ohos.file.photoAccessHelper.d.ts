@@ -5735,8 +5735,8 @@ declare namespace photoAccessHelper {
      * 获取人像相册或合影相册的封面人脸标识。API版本26.1.0开始，也支持宠物相册及人和宠物合影相册、宠物和宠物合影相册，返回脸部标识。
      *
      * @permission ohos.permission.READ_IMAGEVIDEO
-     * @returns { Promise<string> } Promise对象，人像相册返回tag_id，合影相册返回group_tag，未找到返回空字符串。
-     *     <br>API版本26.1.0开始，宠物相册返回tag_id，人和宠物合影相册、宠物和宠物合影相册返回group_tag。
+     * @returns { Promise<string> } Promise对象，人像相册返回group_tag，合影相册返回group_tag，未找到返回空字符串。
+     *     <br>API版本26.1.0开始，宠物相册返回group_tag，人和宠物合影相册、宠物和宠物合影相册返回group_tag。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
