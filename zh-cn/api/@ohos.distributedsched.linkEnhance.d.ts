@@ -61,11 +61,11 @@ declare namespace linkEnhance {
 
     /**
      * 连接成功返回0，连接失败返回错误码：
-     * 
+     *
      * - 32390200：表示客户端连接超时。
      * - 32390201：表示服务端服务未启动。
      * - 32390300：表示内部错误。
-     * 
+     *
      * 更多关于错误码的详细介绍请参考[增强连接错误码](docroot://reference/apis-distributedservice-kit/errorcode-link-enhance.md)。
      *
      * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -73,7 +73,7 @@ declare namespace linkEnhance {
      * @since 20 dynamic
      * @since 23 static
      */
-    reason: int
+    reason: int;
   }
 
   /**
@@ -86,8 +86,8 @@ declare namespace linkEnhance {
    */
   interface Server {
     /**
-     * 创建服务成功后，需要调用start()开启该服务，方可被客户端连接，最大服务个数为10。服务开启后，可通过stop()停止服务，可以重新通过start()再次开启服务。服务使用完毕后，需调用close()销毁Server对象释
-     * 放资源。
+     * 创建服务成功后，需要调用start()开启该服务，方可被客户端连接，最大服务个数为10。服务开启后，可通过stop()停止服务，可以重新通过start()再次开启服务。
+     * 服务使用完毕后，需调用close()销毁Server对象释放资源。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -115,8 +115,9 @@ declare namespace linkEnhance {
     stop(): void;
 
     /**
-     * 当业务执行完毕，服务端清理资源时，调用close()方法，销毁Server对象，释放相关资源。之后如果再次与对端设备交互，需要重新创建Server对象。close()会销毁Server对象并释放资源，之后需重新创建Server
-     * 对象；stop()仅停止服务，Server对象仍可重新启动。如果还需重新启动服务，使用stop()；如果业务完全结束，使用close()。
+     * 当业务执行完毕，服务端清理资源时，调用close()方法，销毁Server对象，释放相关资源。之后如果再次与对端设备交互，需要重新创建Server对象。
+     * close()会销毁Server对象并释放资源，之后需重新创建Server对象；stop()仅停止服务，Server对象仍可重新启动。如果还需重新启动服务，
+     * 使用stop()；如果业务完全结束，使用close()。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -237,8 +238,8 @@ declare namespace linkEnhance {
      * 取消注册serverStopped事件的回调监听。需要在创建服务成功后调用。使用callback异步回调。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<int> } [callback] - 注册的回调函数，当底层服务异常停止时触发，int为返回的错误码。需传入对应onServerStopped方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效
-     *     果与传入行为一致。
+     * @param { Callback<int> } [callback] - 注册的回调函数，当底层服务异常停止时触发，int为返回的错误码。需传入对应onServerStopped方法最后一次注册的回调函数，
+     *     用于取消该回调的订阅，默认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -247,7 +248,6 @@ declare namespace linkEnhance {
      * @since 23 static
      */
     offServerStopped(callback?: Callback<int>): void;
-
   }
 
   /**
@@ -256,8 +256,8 @@ declare namespace linkEnhance {
    * @permission ohos.permission.DISTRIBUTED_DATASYNC
    * @param { string } name - 自定义的非空字符串，标识应用的服务名，最大长度255字节。超出长度限制或传入空字符串时返回错误码32390206。
    * @returns { Server } 创建成功的服务对象。
-     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-     *     required to call the API.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 801 - Capability not supported
    *     because the linkEnhance function has been trimmed. [since 26.0.0]
    * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -279,8 +279,8 @@ declare namespace linkEnhance {
    */
   interface Connection {
     /**
-     * 创建Connection对象成功后，在客户端执行，向服务端设备发起连接，最大连接个数限制为10。建议先注册connectResult事件的回调监听，再调用本方法获取连接结果，连接成功后，可通过sendData()发送
-     * 数据，当连接不再使用时调用disconnect() 断开连接。
+     * 创建Connection对象成功后，在客户端执行，向服务端设备发起连接，最大连接个数限制为10。建议先注册connectResult事件的回调监听，再调用本方法获取连接结果，连接成功后，可通过sendData()发送数据。
+     * 当连接不再使用时调用disconnect()断开连接。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -308,8 +308,8 @@ declare namespace linkEnhance {
     disconnect(): void;
 
     /**
-     * 业务执行完毕后，任意设备可调用该接口销毁connection对象，释放资源。若需再次与对端设备交互，必须重新创建connection对象并调用`connect()`发起连接。close()会销毁Connection对象并释放资
-     * 源，之后需重新创建Connection对象；disconnect()仅断开连接，Connection对象仍可重新连接。如果还需要重新连接，使用disconnect()；如果业务完全结束，使用close()。
+     * 业务执行完毕后，任意设备可调用该接口销毁connection对象，释放资源。若需再次与对端设备交互，必须重新创建connection对象并调用`connect()`发起连接。
+     * close()会销毁Connection对象并释放资源，之后需重新创建Connection对象；disconnect()仅断开连接，Connection对象仍可重新连接。如果还需要重新连接，使用disconnect()；如果业务完全结束，使用close()。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -353,8 +353,8 @@ declare namespace linkEnhance {
     sendData(data: ArrayBuffer): void;
 
     /**
-     * 注册connect事件的回调监听，通过回调函数获取连接结果。使用callback进行异步回调。须在调用connect()之前注册此监听，否则无法获取连接结果；使用完毕后，建议调用off('connectResult')取消监
-     * 听，避免内存泄漏。
+     * 注册connect事件的回调监听，通过回调函数获取连接结果。使用callback进行异步回调。须在调用connect()之前注册此监听，否则无法获取连接结果；
+     * 使用完毕后，建议调用off('connectResult')取消监听，避免内存泄漏。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { 'connectResult' } type - 事件回调类型，支持的事件为'connectResult'，完成`connect()`调用，触发该事件。
@@ -385,8 +385,8 @@ declare namespace linkEnhance {
     off(type: 'connectResult', callback?: Callback<ConnectResult>): void;
 
     /**
-     * 注册connect事件的回调监听，通过回调函数获取连接结果。使用callback进行异步回调。须在调用connect()之前注册此监听，否则无法获取连接结果；使用完毕后，建议调用offConnectResult()取消监
-     * 听，避免内存泄漏。
+     * 注册connect事件的回调监听，通过回调函数获取连接结果。使用callback进行异步回调。须在调用connect()之前注册此监听，否则无法获取连接结果；
+     * 使用完毕后，建议调用offConnectResult()取消监听，避免内存泄漏。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { Callback<ConnectResult> } callback - 注册的回调函数。完成`connect()`调用，触发该事件。
@@ -463,8 +463,8 @@ declare namespace linkEnhance {
      * 取消注册disconnected事件的回调监听。连接被动断开或底层异常断开时触发该事件，使用callback异步回调。
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<int> } [callback] - 注册的回调函数，连接被动断开或底层异常断开时触发，int为返回的错误码。需传入对应onDisconnected方法最后一次注册的回调函数，用于取消该回调的订阅，默
-     *     认缺省效果与传入行为一致。
+     * @param { Callback<int> } [callback] - 注册的回调函数，连接被动断开或底层异常断开时触发，int为返回的错误码。需传入对应onDisconnected方法最后一次注册的回调函数，
+     *     用于取消该回调的订阅，默认缺省效果与传入行为一致。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 32390206 - Invalid parameter.
@@ -538,8 +538,8 @@ declare namespace linkEnhance {
   }
 
   /**
-   * 作为客户端的设备创建连接对象。创建Connection对象后，订阅connectResult事件，然后调用connect()方法向服务端设备发起连接，连接成功后，可通过sendData()发送数据，当连接不需要使用，可调用
-   * close()销毁连接对象释放资源。
+   * 作为客户端的设备创建连接对象。创建Connection对象后，订阅connectResult事件，然后调用connect()方法向服务端设备发起连接，连接成功后，可通过sendData()发送数据。
+   * 当连接不需要使用，可调用close()销毁连接对象释放资源。
    *
    * @permission ohos.permission.DISTRIBUTED_DATASYNC
    * @param { string } deviceId - 连接的对端设备的deviceId，即对端设备的BLE MAC地址。BLE MAC的获取方法，请参考
