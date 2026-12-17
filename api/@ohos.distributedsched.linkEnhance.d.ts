@@ -21,9 +21,9 @@
 import { Callback } from './@ohos.base';
 
 /**
- * The **linkEnhance** module delivers highly efficient Bluetooth connectivity and data transmission capabilities, 
- * significantly enhancing the cross-device connection stability. By employing a multi-channel merging algorithm, it 
- * addresses issues such as unstable connections and limited number of connections of classic Bluetooth. This enhances 
+ * The **linkEnhance** module delivers highly efficient Bluetooth connectivity and data transmission capabilities,
+ * significantly enhancing the cross-device connection stability. By employing a multi-channel merging algorithm, it
+ * addresses issues such as unstable connections and limited number of connections of classic Bluetooth. This enhances
  * cross-device data transmission capabilities and improves user experience.
  *
  * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -43,7 +43,7 @@ declare namespace linkEnhance {
    */
   interface ConnectResult {
     /**
-     * ID of the peer device. If the connection is successful, the device ID of the peer device is returned. If the 
+     * ID of the peer device. If the connection is successful, the device ID of the peer device is returned. If the
      * connection fails, an empty string is returned.
      *
      * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -54,7 +54,7 @@ declare namespace linkEnhance {
     deviceId: string;
 
     /**
-     * Connection result. The value **true** indicates that the connection is successful, and the value **false** 
+     * Connection result. The value **true** indicates that the connection is successful, and the value **false**
      * indicates the opposite.
      *
      * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -65,14 +65,14 @@ declare namespace linkEnhance {
     success: boolean;
 
     /**
-     * Number indicating the result code. If the connection is successful, **0** is returned. If the connection fails, 
+     * Number indicating the result code. If the connection is successful, **0** is returned. If the connection fails,
      * an error code is returned:
-     * 
+     *
      * - 32390200: The client connection times out.
      * - 32390201: The server service is not started.
      * - 32390300: Internal error.
-     * 
-     * For details about the error codes, see 
+     *
+     * For details about the error codes, see
      * [Link Enhancement Error Codes](docroot://reference/apis-distributedservice-kit/errorcode-link-enhance.md).
      *
      * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -80,11 +80,11 @@ declare namespace linkEnhance {
      * @since 20 dynamic
      * @since 23 static
      */
-    reason: int
+    reason: int;
   }
 
   /**
-   * Represents a **Server** object, which provides methods for starting, stopping, and closing the server, and 
+   * Represents a **Server** object, which provides methods for starting, stopping, and closing the server, and
    * registering or unregistering event callbacks.
    *
    * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -94,8 +94,8 @@ declare namespace linkEnhance {
    */
   interface Server {
     /**
-     * Starts a server so that it can be connected by the client. A maximum of 10 servers are supported. After a server 
-     * is started, you can stop it by calling **stop()** and restart it by calling **start()**. After using the server, 
+     * Starts a server so that it can be connected by the client. A maximum of 10 servers are supported. After a server
+     * is started, you can stop it by calling **stop()** and restart it by calling **start()**. After using the server,
      * call **close()** to destroy the **Server** object to release resources.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -125,9 +125,9 @@ declare namespace linkEnhance {
 
     /**
      * Destroys the **Server** object to release related resources. To interact with the peer device again, create a new
-     * **Server** object. **close()** is called to destroy the **Server** object and release resources. If the call is 
-     * successful, the **Server** object needs to be re-created when it is needed again. **stop()** is called to stop 
-     * the server. If the call is successful, the **Server** object can still be restarted. If the server needs to be 
+     * **Server** object. **close()** is called to destroy the **Server** object and release resources. If the call is
+     * successful, the **Server** object needs to be re-created when it is needed again. **stop()** is called to stop
+     * the server. If the call is successful, the **Server** object can still be restarted. If the server needs to be
      * restarted, use **stop()**. If the server is no longer needed, use **close()**.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -161,7 +161,7 @@ declare namespace linkEnhance {
     on(type: 'connectionAccepted', callback: Callback<Connection>): void;
 
     /**
-     * Unregisters the callback listener for **connectionAccepted** event. This API must be called after the server is 
+     * Unregisters the callback listener for **connectionAccepted** event. This API must be called after the server is
      * successfully created. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -217,7 +217,7 @@ declare namespace linkEnhance {
     offConnectionAccepted(callback?: Callback<Connection>): void;
 
     /**
-     * Registers a callback listener for **serverStopped** events. This API uses an asynchronous callback to return the 
+     * Registers a callback listener for **serverStopped** events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -235,7 +235,7 @@ declare namespace linkEnhance {
     on(type: 'serverStopped', callback: Callback<number>): void;
 
     /**
-     * Unregisters the callback listener for **serverStopped** event. This API must be called after the server is 
+     * Unregisters the callback listener for **serverStopped** event. This API must be called after the server is
      * created successfully. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -286,12 +286,11 @@ declare namespace linkEnhance {
      * @since 23 static
      */
     offServerStopped(callback?: Callback<int>): void;
-
   }
 
   /**
    * Creates a **Server** object. After **start()** is called, the device can be connected to other devices as a server.
-   * After using the object, call **close()** to destroy the **Server** object to release resources. To use the object 
+   * After using the object, call **close()** to destroy the **Server** object to release resources. To use the object
    * again, you need to create another **Server** object.
    *
    * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -312,7 +311,7 @@ declare namespace linkEnhance {
   function createServer(name: string): Server;
 
   /**
-   * Represents a **Connection** object, which provides methods for connecting to and disconnecting from a peer device, 
+   * Represents a **Connection** object, which provides methods for connecting to and disconnecting from a peer device,
    * obtaining the device's ID, sending data, and registering or unregistering event callbacks.
    *
    * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -341,7 +340,7 @@ declare namespace linkEnhance {
     connect(): void;
 
     /**
-     * Disconnects from the peer device. The created **Connection** object remains valid after this API is called. You 
+     * Disconnects from the peer device. The created **Connection** object remains valid after this API is called. You
      * can call **connect()** to reconnect to the peer device if necessary.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -355,11 +354,11 @@ declare namespace linkEnhance {
     disconnect(): void;
 
     /**
-     * Destroys the **Connection** object to release resources. If the device needs to interact with the peer device 
-     * again, create a **Connection** object again and call **connect()** to initiate a connection. **close()** is 
-     * called to destroy the **Connection** object and release resources. If the call is successful, the **Connection** 
-     * object needs to be re-created when it is needed again. **disconnect()** is called for disconnection. If the call 
-     * is successful, the **Connection** object can still be connected. If the connection needs to be re-established, 
+     * Destroys the **Connection** object to release resources. If the device needs to interact with the peer device
+     * again, create a **Connection** object again and call **connect()** to initiate a connection. **close()** is
+     * called to destroy the **Connection** object and release resources. If the call is successful, the **Connection**
+     * object needs to be re-created when it is needed again. **disconnect()** is called for disconnection. If the call
+     * is successful, the **Connection** object can still be connected. If the connection needs to be re-established,
      * call **disconnect()**. If the service is no longer needed, call **close()**.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -373,7 +372,7 @@ declare namespace linkEnhance {
     close(): void;
 
     /**
-     * Obtains the device ID of the peer device. This API is called when the connection is established successfully 
+     * Obtains the device ID of the peer device. This API is called when the connection is established successfully
      * either by initiating a connection or accepting an incoming connection.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -389,7 +388,7 @@ declare namespace linkEnhance {
     getPeerDeviceId(): string;
 
     /**
-     * Sends data to the server after a connection is established successfully. When the server receives the connection 
+     * Sends data to the server after a connection is established successfully. When the server receives the connection
      * callback, it can also send data to the client.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -408,9 +407,9 @@ declare namespace linkEnhance {
     sendData(data: ArrayBuffer): void;
 
     /**
-     * Registers a listener for **connectResult** events. This API uses an asynchronous callback to return the result. 
-     * You must register this listener before calling **connect()**. Otherwise, the connection result cannot be 
-     * obtained. When the listener is no longer needed, you are advised to call **off('connectResult')** to unregister 
+     * Registers a listener for **connectResult** events. This API uses an asynchronous callback to return the result.
+     * You must register this listener before calling **connect()**. Otherwise, the connection result cannot be
+     * obtained. When the listener is no longer needed, you are advised to call **off('connectResult')** to unregister
      * the listener to prevent memory leak.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -497,7 +496,7 @@ declare namespace linkEnhance {
     on(type: 'disconnected', callback: Callback<number>): void;
 
     /**
-     * Unregisters the listener for **disconnected** events. This API uses an asynchronous callback to return the 
+     * Unregisters the listener for **disconnected** events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -550,7 +549,7 @@ declare namespace linkEnhance {
     offDisconnected(callback?: Callback<int>): void;
 
     /**
-     * Registers a listener for the **dataReceived** events. This API uses an asynchronous callback to return the 
+     * Registers a listener for the **dataReceived** events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
