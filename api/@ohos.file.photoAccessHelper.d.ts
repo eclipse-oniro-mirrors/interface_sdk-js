@@ -5945,6 +5945,7 @@ declare namespace photoAccessHelper {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   enum RebuildState {
@@ -5953,6 +5954,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     IDLE = 0,
@@ -5961,6 +5963,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     REBUILDING = 1,
@@ -5969,6 +5972,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     CHECKING = 2,
@@ -5977,6 +5981,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     IMPORTING = 3,
@@ -5985,6 +5990,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     COMPLETED = 4,
@@ -5993,6 +5999,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     FAILED = 5
@@ -6003,6 +6010,7 @@ declare namespace photoAccessHelper {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   interface RebuildOptions {
@@ -6013,6 +6021,7 @@ declare namespace photoAccessHelper {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   interface RebuildInfo {
@@ -6021,6 +6030,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     metaSkippedCount: int;
@@ -6029,6 +6039,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     recoveredFromScanCount: int;
@@ -6037,6 +6048,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     fieldMismatchCount: int;
@@ -6045,6 +6057,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     consistentCount: int;
@@ -6055,6 +6068,7 @@ declare namespace photoAccessHelper {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   interface RebuildProgressInfo {
@@ -6063,6 +6077,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     state: RebuildState;
@@ -6071,6 +6086,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     processedCount: int;
@@ -6081,6 +6097,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     errorCode: int;
@@ -6089,6 +6106,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     rebuildInfo?: RebuildInfo;
@@ -6107,13 +6125,14 @@ declare namespace photoAccessHelper {
 
     /**
      * Requests a rebuild of a damaged media database from local recovery sources.
+     * The promise resolves when the service accepts the request. The rebuild continues asynchronously.
      * Subscribe to rebuild progress events before calling to observe completion or failure.
      * With a pending completion and no active task, the pending completion is cleared only after the new request is
      * accepted; rejected requests preserve the pending completion until clearRebuildInfo is called.
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { RebuildOptions } [options] - Reserved options. Defaults to an empty object.
-     * @returns { Promise<void> } Promise that resolves when the request is accepted.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -6124,6 +6143,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - Failed to verify admission or initialize the rebuild state.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     rebuild(options?: RebuildOptions): Promise<void>;
@@ -6141,6 +6161,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - Failed to read the rebuild state.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     getRebuildInfo(): Promise<RebuildProgressInfo>;
@@ -6150,7 +6171,7 @@ declare namespace photoAccessHelper {
      * When no rebuild is active and no completion information exists, the call succeeds.
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @returns { Promise<void> } Promise that resolves when completion information is cleared.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -6159,6 +6180,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - Failed to clear the completion information.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     clearRebuildInfo(): Promise<void>;
@@ -6175,6 +6197,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - Failed to read the rebuild state.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onRebuildProgress(callback: Callback<RebuildProgressInfo>): void;
@@ -6191,6 +6214,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - Failed to read the rebuild state or unregister the callback.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     offRebuildProgress(callback?: Callback<RebuildProgressInfo>): void;
@@ -9163,6 +9187,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800304 - Media library is busy because database restore or rebuild is in progress.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     queryExt(sql: string): Promise<ResultSet>;

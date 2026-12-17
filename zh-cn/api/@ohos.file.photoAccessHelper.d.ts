@@ -5858,6 +5858,7 @@ declare namespace photoAccessHelper {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   enum RebuildState {
@@ -5866,6 +5867,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     IDLE = 0,
@@ -5874,6 +5876,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     REBUILDING = 1,
@@ -5882,6 +5885,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     CHECKING = 2,
@@ -5890,6 +5894,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     IMPORTING = 3,
@@ -5898,6 +5903,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     COMPLETED = 4,
@@ -5906,6 +5912,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     FAILED = 5
@@ -5916,6 +5923,7 @@ declare namespace photoAccessHelper {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   interface RebuildOptions {
@@ -5926,6 +5934,7 @@ declare namespace photoAccessHelper {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   interface RebuildInfo {
@@ -5934,6 +5943,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     metaSkippedCount: int;
@@ -5942,6 +5952,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     recoveredFromScanCount: int;
@@ -5950,6 +5961,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     fieldMismatchCount: int;
@@ -5958,6 +5970,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     consistentCount: int;
@@ -5968,6 +5981,7 @@ declare namespace photoAccessHelper {
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   interface RebuildProgressInfo {
@@ -5976,6 +5990,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     state: RebuildState;
@@ -5984,6 +5999,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     processedCount: int;
@@ -5993,6 +6009,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     errorCode: int;
@@ -6001,6 +6018,7 @@ declare namespace photoAccessHelper {
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     rebuildInfo?: RebuildInfo;
@@ -6019,12 +6037,13 @@ declare namespace photoAccessHelper {
 
     /**
      * 请求基于本地恢复源重建损坏的媒体库数据库。
+     * Promise成功返回表示媒体库已受理请求，重建任务将在后台继续执行。
      * 建议调用前先订阅重建进度事件，以接收最终成功或失败结果。
      * 无活动任务但存在待确认结果时，仅在新一轮重建准入通过并受理后清除旧结果；被拒绝的请求会保留待确认结果，直至调用clearRebuildInfo清除。
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { RebuildOptions } [options] - 预留选项，默认值为空对象。
-     * @returns { Promise<void> } Promise对象，准入通过并受理后返回。
+     * @returns { Promise<void> } Promise对象，返回void。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
      * @throws { BusinessError } 23800151 - 场景参数校验失败。
@@ -6034,6 +6053,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - 无法完成准入校验或初始化重建状态。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     rebuild(options?: RebuildOptions): Promise<void>;
@@ -6049,6 +6069,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - 读取重建状态失败。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     getRebuildInfo(): Promise<RebuildProgressInfo>;
@@ -6058,7 +6079,7 @@ declare namespace photoAccessHelper {
      * 无活动任务且无完成信息时，调用成功。
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @returns { Promise<void> } Promise对象，完成信息清除后返回。
+     * @returns { Promise<void> } Promise对象，返回void。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
      * @throws { BusinessError } 23800151 - 场景参数校验失败。
@@ -6066,6 +6087,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - 清除重建完成信息失败。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     clearRebuildInfo(): Promise<void>;
@@ -6081,6 +6103,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - 读取重建状态失败。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onRebuildProgress(callback: Callback<RebuildProgressInfo>): void;
@@ -6096,6 +6119,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800310 - 读取重建状态或取消订阅失败。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     offRebuildProgress(callback?: Callback<RebuildProgressInfo>): void;
@@ -8853,6 +8877,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800304 - 媒体库忙，数据库正在恢复或重建中。
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     queryExt(sql: string): Promise<ResultSet>;
