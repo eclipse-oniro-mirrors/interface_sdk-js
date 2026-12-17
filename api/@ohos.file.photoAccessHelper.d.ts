@@ -6156,7 +6156,7 @@ declare namespace photoAccessHelper {
      * The FAILED state is delivered only through rebuild progress events.
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @returns { Promise<RebuildProgressInfo> } Promise that returns active progress, an unacknowledged completion, or IDLE.
+     * @returns { Promise<RebuildProgressInfo> } Promise used to return progress, an unacknowledged result, or IDLE.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -9177,8 +9177,7 @@ declare namespace photoAccessHelper {
      *
      * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { string } sql - SQL statement to execute.
-     * @returns { Promise<ResultSet> } Promise used to return a **ResultSet** object. If the operation fails, an
-     *     exception is thrown.
+     * @returns { Promise<ResultSet> } Promise used to return the query result as a **ResultSet** object.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

@@ -6046,7 +6046,7 @@ declare namespace photoAccessHelper {
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { RebuildOptions } [options] - 预留选项，默认值为空对象。
-     * @returns { Promise<void> } Promise对象，返回void。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
      * @throws { BusinessError } 23800151 - 场景参数校验失败。
@@ -6082,7 +6082,7 @@ declare namespace photoAccessHelper {
      * 无活动任务且无完成信息时，调用成功。
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
-     * @returns { Promise<void> } Promise对象，返回void。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
      * @throws { BusinessError } 23800151 - 场景参数校验失败。
@@ -8870,7 +8870,7 @@ declare namespace photoAccessHelper {
      *
      * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { string } sql - 待执行的SQL查询语句。
-     * @returns { Promise<ResultSet> } Promise对象，返回查询结果集**ResultSet**；失败时抛出异常。
+     * @returns { Promise<ResultSet> } Promise对象，返回查询结果集**ResultSet**。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
      * @throws { BusinessError } 23800151 - 场景参数校验失败。
