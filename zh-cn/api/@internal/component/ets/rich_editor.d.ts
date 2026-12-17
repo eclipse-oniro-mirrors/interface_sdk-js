@@ -2830,33 +2830,34 @@ declare class RichEditorController extends RichEditorBaseController {
    * > [enableDataDetector]{@link RichEditorAttribute#enableDataDetector}、
    * > [dataDetectorConfig]{@link RichEditorAttribute#dataDetectorConfig}、
    * > [enableSelectedDataDetector]{@link RichEditorAttribute#enableSelectedDataDetector}功能不会生效。
-   * > 通用属性仅支持[size]{@link CommonMethod#size}、[padding]{@link CommonMethod#padding}、[margin]{@link CommonMethod#margin}、
-   * > [aspectRatio]{@link CommonMethod#aspectRatio}、[borderStyle]{@link CommonMethod#borderStyle}、
-   * > [borderWidth]{@link CommonMethod#borderWidth}、[borderColor]{@link CommonMethod#borderColor}、
-   * > [borderRadius]{@link CommonMethod#borderRadius(value: Length | BorderRadiuses | LocalizedBorderRadiuses)}、
-   * > [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、
-   * > [backgroundBlurStyle]{@link CommonMethod#backgroundBlurStyle(value: BlurStyle, options?: BackgroundBlurStyleOptions)}
-   * > 、[opacity]{@link CommonMethod#opacity(value: number | Resource)}、
-   * > [blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)}、
-   * > [backdropBlur]{@link CommonMethod#backdropBlur(value: number, options?: BlurOptions)}、
-   * > [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}、
-   * > [grayscale]{@link CommonMethod#grayscale(value: number)}、
-   * > [brightness]{@link CommonMethod#brightness(value: number)}、[saturate]{@link CommonMethod#saturate(value: number)}
-   * > 、[contrast]{@link CommonMethod#contrast(value: number)}、
-   * > [invert]{@link CommonMethod#invert(value: number | InvertOptions)}、
-   * > [sepia]{@link CommonMethod#sepia(value: number)}、
-   * > [hueRotate]{@link CommonMethod#hueRotate(value: number | string)}、
-   * > [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)}、
-   * > [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)}、
-   * > [clip]{@link CommonMethod#clip(value: boolean)}、[mask]{@link CommonMethod#mask(value: ProgressMask)}、
-   * > [foregroundBlurStyle]{@link CommonMethod#foregroundBlurStyle(value: BlurStyle, options?: ForegroundBlurStyleOptions)}
-   * > 、[accessibilityGroup]{@link CommonMethod#accessibilityGroup(value: boolean)}、
-   * > [accessibilityText]{@link CommonMethod#accessibilityText(value: string)}、
-   * > [accessibilityDescription]{@link CommonMethod#accessibilityDescription(value: string)}、
-   * > [accessibilityLevel]{@link CommonMethod#accessibilityLevel}、
-   * > [sphericalEffect]{@link CommonMethod#sphericalEffect(value: number)}、
-   * > [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)}、
-   * > [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)}。
+   *
+   * 通用属性仅支持[size]{@link CommonMethod#size}、[padding]{@link CommonMethod#padding}、[margin]{@link CommonMethod#margin}、
+   * [aspectRatio]{@link CommonMethod#aspectRatio}、[borderStyle]{@link CommonMethod#borderStyle}、
+   * [borderWidth]{@link CommonMethod#borderWidth}、[borderColor]{@link CommonMethod#borderColor}、
+   * [borderRadius]{@link CommonMethod#borderRadius(value: Length | BorderRadiuses | LocalizedBorderRadiuses)}、
+   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、
+   * [backgroundBlurStyle]{@link CommonMethod#backgroundBlurStyle(value: BlurStyle, options?: BackgroundBlurStyleOptions)}
+   * 、[opacity]{@link CommonMethod#opacity(value: number | Resource)}、
+   * [blur]{@link CommonMethod#blur(value: number, options?: BlurOptions)}、
+   * [backdropBlur]{@link CommonMethod#backdropBlur(value: number, options?: BlurOptions)}、
+   * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}、
+   * [grayscale]{@link CommonMethod#grayscale(value: number)}、
+   * [brightness]{@link CommonMethod#brightness(value: number)}、[saturate]{@link CommonMethod#saturate(value: number)}
+   * 、[contrast]{@link CommonMethod#contrast(value: number)}、
+   * [invert]{@link CommonMethod#invert(value: number | InvertOptions)}、
+   * [sepia]{@link CommonMethod#sepia(value: number)}、
+   * [hueRotate]{@link CommonMethod#hueRotate(value: number | string)}、
+   * [colorBlend]{@link CommonMethod#colorBlend(value: Color | string | Resource)}、
+   * [linearGradientBlur]{@link CommonMethod#linearGradientBlur(value: number, options: LinearGradientBlurOptions)}、
+   * [clip]{@link CommonMethod#clip(value: boolean)}、[mask]{@link CommonMethod#mask(value: ProgressMask)}、
+   * [foregroundBlurStyle]{@link CommonMethod#foregroundBlurStyle(value: BlurStyle, options?: ForegroundBlurStyleOptions)}
+   * 、[accessibilityGroup]{@link CommonMethod#accessibilityGroup(value: boolean)}、
+   * [accessibilityText]{@link CommonMethod#accessibilityText(value: string)}、
+   * [accessibilityDescription]{@link CommonMethod#accessibilityDescription(value: string)}、
+   * [accessibilityLevel]{@link CommonMethod#accessibilityLevel}、
+   * [sphericalEffect]{@link CommonMethod#sphericalEffect(value: number)}、
+   * [lightUpEffect]{@link CommonMethod#lightUpEffect(value: number)}、
+   * [pixelStretchEffect]{@link CommonMethod#pixelStretchEffect(options: PixelStretchEffectOptions)}。
    *
    * @param { CustomBuilder } value - 自定义布局内容，用于在RichEditor中创建BuilderSpan占位组件。
    * @param { RichEditorBuilderSpanOptions } [options] - builder选项。当需要设置builder的偏移位置或无障碍属性时传入此参数；省略时，builder添加到所有内容末尾。
@@ -2918,6 +2919,10 @@ declare class RichEditorController extends RichEditorBaseController {
    * 若只更新了一个Span的部分内容，则会根据更新部分、未更新部分将该Span拆分为多个Span。当controller未绑定组件或绑定controller的组件被释放时，该接口调用无效。
    * 
    * 使用该接口更新文本、图片或SymbolSpan样式时默认不会关闭自定义文本选择菜单。
+   *
+   * > **说明：**
+   * >
+   * > 当start大于end时为异常情况，此时start为0，end为无穷大。
    *
    * @param { RichEditorUpdateTextSpanStyleOptions | RichEditorUpdateImageSpanStyleOptions } value - 文本、图片或SymbolSpan的样式
    *     选项信息。 [since 10 - 10]

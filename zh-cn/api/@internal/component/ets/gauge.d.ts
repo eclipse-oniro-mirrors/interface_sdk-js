@@ -94,8 +94,6 @@ interface GaugeOptions {
  *
  * > **说明：**
  * >
- * > - 该组件从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
- * >
  * > - 该组件从API版本26.0.0开始支持[WithTheme]{@link @global:WithTheme}。
  * >
  * > - [startAngle]{@link GaugeAttribute#startAngle}和[endAngle]{@link GaugeAttribute#endAngle}仅决定圆弧路径范围，不影响组件大小。角度差值越小，圆
@@ -464,8 +462,6 @@ declare class GaugeAttribute extends CommonMethod<GaugeAttribute> {
  * 数据量规图表组件，用于将数据展示为环形图表。适用于展示任务完成进度、性能指标、数据占比等场景，支持自定义颜色、起止角度、指针样式、阴影效果等多种视觉配置，能够直观地呈现数据状态，提升用户对数据的理解和交互体验。
  *
  * > **说明：**
- * >
- * > - 该组件从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
  * >
  * > - 该组件从API版本26.0.0开始支持[WithTheme]{@link @global:WithTheme}。
  * >

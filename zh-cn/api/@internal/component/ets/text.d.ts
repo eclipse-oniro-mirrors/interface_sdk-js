@@ -388,8 +388,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
    * >
    * > - 与[halfLeading]{@link TextAttribute#halfLeading}同时配置时，halfLeading不生效。
    * >
-   * > - 一个段落下使用同一字号必须同时设置行高[lineHeight]{@link TextAttribute#lineHeight}或者同一个段落不同字号文本混排时才有效果差异，否则设置了该属性任意枚举值和未设置该属性都是一样的
-   * > 排版效果。属性字符串[TextStyle]{@link TextStyle}中的SuperscriptStyle上下角标样式仅在[TextVerticalAlign]{@link TextVerticalAlign}属性值为
+   * > - 同一段落中使用同一字号时，需同时设置行高[lineHeight]{@link TextAttribute#lineHeight}才会产生垂直对齐效果差异；或同一段落中不同字号文本混排时也会产生效果差异。否则，设置该属性的任意枚举值与不设置该属性的排版效果相同。属性字符串[TextStyle]{@link TextStyle}中的SuperscriptStyle上下角标样式仅在[TextVerticalAlign]{@link TextVerticalAlign}属性值为
    * > TextVerticalAlign.BASELINE时生效，其余垂直对齐方式下上下角标文本和普通文本表现一致，无上下角标效果。
    *
    * @param { Optional<TextVerticalAlign> } textVerticalAlign - 文本段落在垂直方向的对齐方式。<br/>默认值：TextVerticalAlign.BASELINE<br/>取
@@ -483,7 +482,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
    *
    * > **说明：**
    * >
-   * > 当lineHeightMultiple使用有效值和[lineHeight]{@link TextAttribute#lineHeight}或
+   * > 当lineHeightMultiple使用有效值，且与[lineHeight]{@link TextAttribute#lineHeight}或
    * > [lineSpacing]{@link TextAttribute#lineSpacing(value: LengthMetrics)}同时设置时，仅lineHeightMultiple生效。
    * > lineHeightMultiple小于0时，lineHeightMultiple不生效，使用[lineHeight]{@link TextAttribute#lineHeight}和
    * > [lineSpacing]{@link TextAttribute#lineSpacing(value: LengthMetrics)}设置行高和行间距。
@@ -855,7 +854,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
   lineBreakStrategy(strategy: LineBreakStrategy): TextAttribute;
 
   /**
-   * 长按文本内部区域弹出剪贴板后，点击剪贴板复制按钮，触发该回调。目前只有文本可以复制。
+   * 长按文本内部区域弹出剪贴板后，单击剪贴板复制按钮，触发该回调。目前只有文本可以复制。
    *
    * @param { function } callback - Callback of the listened event.
    * @returns { TextAttribute } The attribute of the text.
@@ -933,7 +932,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
   caretColor(color: ResourceColor): TextAttribute;
 
   /**
-   * 设置文本选中高亮颜色。如果未设置不透明度或设置为完全不透明，默认使用20%不透明度。未通过该接口设置时，默认文本选中高亮颜色为'#007DFF'（蓝色）。
+   * 设置文本选中高亮颜色。如果未设置不透明度或设置为完全不透明，系统默认应用20%不透明度。未通过该接口设置时，默认文本选中高亮颜色为'#007DFF'（蓝色）。
    *
    * @param { ResourceColor } color - 文本选中高亮颜色。
    * @returns { TextAttribute }
@@ -946,10 +945,11 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
   selectedBackgroundColor(color: ResourceColor): TextAttribute;
 
   /**
-   * 设置文本描边的宽度。
+   * 设置文本描边的宽度。未通过该接口设置时，默认值为0，无描边效果。
    *
-   * @param { Optional<LengthMetrics> } width - 文本描边的宽度。LengthMetrics的unit值是px时：<br>
-   *     设置值小于0，显示实心字。<br>设置值大于0，显示空心字。<br>默认值：0，表示无描边效果。
+   * @param { Optional<LengthMetrics> } width - 文本描边的宽度。
+   *     如果LengthMetrics的unit值是PERCENT，当前设置不生效，按默认值处理。<br>
+   *     若设置值小于0，显示实心字；若大于0，显示空心字。
    * @returns { TextAttribute } returns the instance of the TextAttribute.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1072,7 +1072,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
   /**
    * 设置是否对选中文本进行实体识别。该接口依赖设备底层应具有文本识别能力，否则设置不会生效。未通过该接口设置时，默认对选中文本进行实体识别。
    *
-   * 启用后可识别选区中的邮件、电话、网址、日期、地址等，并在文本选择菜单中展示对应的AI菜单项。默认启用AI菜单功能。
+   * 启用后可识别选区中的邮箱、电话号码、网址、日期、地址等，并在文本选择菜单中展示对应的AI菜单项。默认启用AI菜单功能。
    *
    * AI菜单功能启用时，在组件中选中文本后，文本选择菜单能够展示对应的AI菜单项，包括[TextMenuItemId]{@link TextMenuItemId}中的url（打开链接）、email（新建邮件）、phoneNumber（
    * 呼叫）、address（导航前往）、dateTime（新建日程）。
@@ -1166,7 +1166,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
    * > 当多个Text组件在[Row]{@link @global:Row}容器内布局且没有设置具体的布局分配信息时，Text会以Row的最大尺寸进行布局。如果需要子组件主轴累加的尺寸不超过Row容器主轴的尺寸，可以设置
    * > [layoutWeight]{@link CommonMethod#layoutWeight}或者是以[Flex]{@link CommonMethod}布局来约束子组件的主轴尺寸。
    * >
-   * > 系统默认字体支持的liga连字：Th fb ff fb ffb ffh ffi ffk ffl fh fi fk fl rf rt rv rx ry。常导致Span、属性字符串的效果不符合预期，关闭liga连字特性可以规避。
+   * > 系统默认字体支持的liga连字：Th fb ff ffb ffh ffi ffk ffl fh fi fk fl rf rt rv rx ry。常导致Span、属性字符串的效果不符合预期，关闭liga连字特性可以规避。
    * >
    * > 文字特性效果与使用的字体文件密切相关。例如，8标点挤压功能需要字体文件中字符支持"ss08"特性，否则无法压缩，在当前系统默认字体中右侧标点符号及感叹号、顿号、问号均不生效。
    *
@@ -1268,7 +1268,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
   editMenuOptions(editMenu: EditMenuOptions): TextAttribute;
 
   /**
-   * 设置文本是否垂直居中。未通过该接口设置时，默认文本不平分至行的顶部与底部。
+   * 设置文本是否垂直居中。未通过该接口设置时，默认不将行间距平分至行的顶部与底部。
    *
    * > **说明：**
    * >
@@ -1329,10 +1329,10 @@ declare class TextAttribute extends CommonMethod<TextAttribute> {
    *
    * * 多行、单行、图文混排等多种情况下均会优化行尾空格（TextAlign.Center或TextAlign.End时，优化效果明显）；
    * * 纯空格文本时，修饰线、阴影、背景色跟随空格文本显示；
-   * * 行首空格不在优化范围内，行尾文本强制换行，每行行尾空格根据组件宽度优化行尾空格。
+   * * 行首空格不在优化范围内。文本强制换行时，根据组件宽度优化每行行尾空格。
    *
    * 当纯空格文本设置优化行尾空格[optimizeTrailingSpace]{@link TextAttribute#optimizeTrailingSpace}为true时，不允许同时设置文本背景色
-   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、空格装饰线
+   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、装饰线
    * [decoration]{@link TextAttribute#decoration}和对齐[textAlign]{@link TextAttribute#textAlign}三个属性。
    *
    * @param { Optional<boolean> } optimize - 是否优化每行末尾的空格。
@@ -2018,10 +2018,22 @@ declare class TextController {
    */
   closeSelectionMenu(): void;
 
-  /**
-   * 触发绑定或更新属性字符串。
-   *
-   * @param { StyledString } value - 属性字符串。
+   /**
+    * 触发绑定或更新属性字符串。
+    *
+    * > **说明：**
+    * >
+    * > 多次调用setStyledString，会用新的入参覆盖已绑定的属性字符串，而不是叠加新的入参。
+    * >
+    * > 属性字符串通过controller绑定时，需要等待布局完成后，绑定生效。当measure和setStyledString同时使用，开发者需要通过@ohos.arkui.inspector (布局回调)判断布局完成，再绑定属性字符串。
+    * >
+    * > 在API version 14及以下版本，开发者调用TextController的setStyledString接口设置属性字符串，如果调用时TextController还未绑定对应的Text，则此次设置无效。
+    * >
+    * > 从API version 15开始，TextController会保存设置的属性字符串。当TextController已经和Text绑定，则Text会自动设置属性字符串，显示对应的样式。
+    * >
+    * > 这一区别体现在aboutToAppear中设置属性字符串，API 14及以下版本不生效，API 15及以上版本生效，推荐用法请参考创建并应用StyledString和MutableStyledString。
+    *
+    * @param { StyledString } value - 属性字符串。
    *     <br>**说明：**
    *     <br>StyledString的子类[MutableStyledString]{@link MutableStyledString}也可以作为入参值。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
