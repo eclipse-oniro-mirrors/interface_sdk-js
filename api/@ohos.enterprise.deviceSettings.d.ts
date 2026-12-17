@@ -1498,6 +1498,32 @@ declare namespace deviceSettings {
     KEYBOARD_MOUSE_SHARING = 9
   }
 
+  /**
+   * Extension policy of the extended screen.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  enum ExtendPolicy {
+    /**
+     * Mirror mode. The extended screen displays the same content as the main screen.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MIRROR = 0,
+
+    /**
+     * Extend mode. The extended screen works as an extended display of the main screen.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    EXTEND = 1
+  }
 
   /**
    * Enterprise display information. This interface is used to set or query the enterprise customized copywriting(
@@ -2316,6 +2342,42 @@ declare namespace deviceSettings {
    * @since 26.1.0
    */
   function getControlPanelQuickToggleListForAccount(accountId: number): Promise<Array<ControlPanelQuickToggleType>>;
+
+  /**
+   * Sets the display mode between the main screen and the extended screens.
+   *
+   * The caller must have been enabled as an enterprise administrator in advance, for example, by calling
+   * [enableAdmin]{@link @ohos.enterprise.adminManager:adminManager.enableAdmin}. This API uses the caller's own
+   * administrator information automatically.
+   *
+   * If **screenId** is **0**, the policy applies to all extended screens; otherwise, it applies only to the
+   * specified extended screen. The policy takes effect immediately and is not persisted; it becomes invalid
+   * after the device is restarted.
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+   * @param { number } screenId - Screen ID. The value **0** indicates that the policy applies to all extended
+   *     screens; other values indicate the ID of a specific extended screen.
+   *     <br>The main screen ID is not allowed. If the main screen ID is passed in or no extended screen is
+   *     connected, error code 9201086 is returned.
+   *     <br>If the specified screen does not exist, error code 9201087 is returned.
+   * @param { ExtendPolicy } extendPolicy - Display mode of the extended screen. Only **MIRROR** and **EXTEND**
+   *     are supported. If an invalid value is passed in, error code 9200012 is returned.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported.
+   *     Failed to call the API due to limited device capabilities. This API is not supported on non-PC devices.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201086 - Cannot set the extension policy on the main screen, or no extended
+   *     screen is connected.
+   * @throws { BusinessError } 9201087 - Screen does not exist.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function setScreenExtendPolicy(screenId: number, extendPolicy: ExtendPolicy): void;
 }
 
 export default deviceSettings;
