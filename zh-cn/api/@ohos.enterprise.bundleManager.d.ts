@@ -637,7 +637,7 @@ declare namespace bundleManager {
      * @stagemodelonly
      * @since 26.1.0
      */
-    readonly appUid: number;
+    readonly appUid?: number;
   }
 
   /**
@@ -2311,7 +2311,7 @@ declare namespace bundleManager {
   function getInstalledBundleStorageStats(admin: Want, bundleNames: Array<string>, accountId: number): Promise<Array<BundleStorageStats>>;
 
   /**
-   * 
+   * 默认应用的类型。
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
@@ -2319,7 +2319,7 @@ declare namespace bundleManager {
    */
   enum DefaultApplicationType {
     /**
-     * 
+     * 浏览器应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2328,7 +2328,7 @@ declare namespace bundleManager {
     BROWSER = 0,
 
     /**
-     * 
+     * 图片查看应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2337,7 +2337,7 @@ declare namespace bundleManager {
     IMAGE = 1,
 
     /**
-     * 
+     * 音频播放应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2346,7 +2346,7 @@ declare namespace bundleManager {
     AUDIO = 2,
 
     /**
-     * 
+     * 视频播放应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2355,7 +2355,7 @@ declare namespace bundleManager {
     VIDEO = 3,
 
     /**
-     * 
+     * PDF查看应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2364,7 +2364,7 @@ declare namespace bundleManager {
     PDF = 4,
 
     /**
-     * 
+     * Word文档查看应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2373,7 +2373,7 @@ declare namespace bundleManager {
     WORD = 5,
 
     /**
-     * 
+     * Excel文档查看应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2382,7 +2382,7 @@ declare namespace bundleManager {
     EXCEL = 6,
 
     /**
-     * 
+     * PPT文档查看应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2391,7 +2391,7 @@ declare namespace bundleManager {
     PPT = 7,
 
     /**
-     * 
+     * 电子邮件应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -2401,7 +2401,7 @@ declare namespace bundleManager {
   }
 
   /**
-   * 
+   * 设置指定类型的默认应用程序。
    *
    * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
    * @param { DefaultApplicationType } type - Type of the default application.
@@ -2422,7 +2422,7 @@ declare namespace bundleManager {
   function setDefaultApplication(type: DefaultApplicationType, bundleName: string, abilityName: string, accountId: number): void;
 
   /**
-   * 
+   * 获取指定类型的默认应用的包名。
    *
    * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
    * @param { DefaultApplicationType } type - Type of the default application.

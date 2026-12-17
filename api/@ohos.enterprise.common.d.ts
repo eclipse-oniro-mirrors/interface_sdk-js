@@ -901,7 +901,7 @@ declare namespace common {
    * @stagemodelonly
    * @since 26.1.0
    */
-  export enum SlotType {
+  export enum NotificationType {
     /**
      * Normal notification. Notifications that are not live view notifications use this value, including notifications whose slot type is not declared by the publishing application.
      *
@@ -974,7 +974,7 @@ declare namespace common {
      * @stagemodelonly
      * @since 26.1.0
      */
-    slotType: SlotType;
+    notificationType: NotificationType;
   }
 }
 
