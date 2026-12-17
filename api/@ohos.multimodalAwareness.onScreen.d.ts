@@ -753,7 +753,7 @@ declare namespace onScreen {
   }
 
   /**
-   * Enumerates the live streaming data item names.
+   * Enumerates the screen page scenarios for data donation.
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -761,7 +761,7 @@ declare namespace onScreen {
    */
   export enum OnscreenPageItemName {
     /**
-     * Live streaming data item.
+     * Live streaming scenario.
      *
      * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
      * @stagemodelonly
@@ -771,7 +771,7 @@ declare namespace onScreen {
   }
 
   /**
-   * Enumerates the live streaming data item types.
+   * Enumerates the data item types of the screen page for data donation.
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -779,7 +779,7 @@ declare namespace onScreen {
    */
   export enum OnscreenPageItemType {
     /**
-     * Onscreen scenario data item.
+     * Onscreen awareness.
      *
      * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
      * @stagemodelonly
@@ -831,7 +831,7 @@ declare namespace onScreen {
   }
 
   /**
-   * Provides live streaming data item information.
+   * Provides data donation data item information.
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -861,11 +861,11 @@ declare namespace onScreen {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    liveStatus: OnscreenLiveStatus;
+    liveStatus?: OnscreenLiveStatus;
   }
 
   /**
-   * Wraps a live streaming data item in a live streaming page.
+   * Defines the data donation content of the onscreen page.
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -883,7 +883,7 @@ declare namespace onScreen {
   }
 
   /**
-   * Provides live streaming page information.
+   * Provides onscreen page information.
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -932,7 +932,7 @@ declare namespace onScreen {
      */
     sessionId: long;
     /**
-     * Data item information, which contains at least 1 and at most 50 live streaming data items.
+     * Data item information, which contains at least 1 and at most 50 data donation data items.
      *
      * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
      * @stagemodelonly
@@ -1209,7 +1209,7 @@ declare namespace onScreen {
   function offReadingScreenPermissionListener(callback?: Callback<ReadingScreenPermissionStatus>): void;
 
   /**
-   * Declares the current live streaming page status.
+   * Declares the current page status.
    *
    * @param { OnscreenPageInfo } info - Page information.
    * @returns { Promise<string> } Promise used to return the system-generated unique key of the page information.
@@ -1225,7 +1225,7 @@ declare namespace onScreen {
   function declarePageInfo(info: OnscreenPageInfo): Promise<string>;
 
   /**
-   * Updates the current live streaming page status.
+   * Updates the current page status.
    *
    * @param { OnscreenPageInfoEntry[] } infoList - Page information entry list. Each entry consists of the unique key
    *     <br> of the page information returned by declarePageInfo and the new page information. The list contains

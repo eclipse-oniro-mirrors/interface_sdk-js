@@ -748,7 +748,7 @@ declare namespace onScreen {
   }
 
   /**
-   * 直播数据项名称枚举。
+   * 数据捐赠屏幕页面场景。
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -756,7 +756,7 @@ declare namespace onScreen {
    */
   export enum OnscreenPageItemName {
     /**
-     * 直播数据项。
+     * 直播场景。
      *
      * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
      * @stagemodelonly
@@ -765,7 +765,7 @@ declare namespace onScreen {
     LIVE = 0,
   }
   /**
-   * 直播数据项类型枚举。
+   * 数据捐赠屏幕页面数据项类型。
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -773,7 +773,7 @@ declare namespace onScreen {
    */
   export enum OnscreenPageItemType {
     /**
-     * 屏幕感知场景数据项。
+     * 屏幕感知。
      *
      * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
      * @stagemodelonly
@@ -825,7 +825,7 @@ declare namespace onScreen {
   }
 
   /**
-   * 直播数据项信息。
+   * 数据捐赠数据项信息。
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -855,11 +855,11 @@ declare namespace onScreen {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    liveStatus: OnscreenLiveStatus;
+    liveStatus?: OnscreenLiveStatus;
   }
 
   /**
-   * 直播页面中数据项。
+   * 数据捐赠屏幕页面内容。
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -877,7 +877,7 @@ declare namespace onScreen {
   }
 
   /**
-   * 直播页面信息。
+   * 屏幕页面信息。
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @stagemodelonly
@@ -925,7 +925,7 @@ declare namespace onScreen {
      */
     sessionId: long;
     /**
-     * 数据项信息，至少包含1个直播数据项，上限50个。
+     * 数据项信息，至少包含1个数据捐赠数据项，上限50个。
      *
      * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
      * @stagemodelonly
@@ -1194,7 +1194,7 @@ declare namespace onScreen {
   function offReadingScreenPermissionListener(callback?: Callback<ReadingScreenPermissionStatus>): void;
 
   /**
-   * 声明当前直播页面状态。
+   * 声明当前页面状态。
    *
    * @param { OnscreenPageInfo } info - 页面信息。
    * @returns { Promise<string> } Promise对象，返回系统生成的页面信息唯一标识key。
@@ -1210,7 +1210,7 @@ declare namespace onScreen {
   function declarePageInfo(info: OnscreenPageInfo): Promise<string>;
 
   /**
-   * 更新当前直播页面状态。
+   * 更新当前页面状态。
    *
    * @param { OnscreenPageInfoEntry[] } infoList - 页面信息条目列表，每个条目由declarePageInfo返回的<br>页面信息唯一标识key和新的页面信息组成，条目数量为1到50个。
    * @returns { Promise<void> } Promise对象，无返回结果。
