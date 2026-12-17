@@ -23,8 +23,6 @@ import type { Callback } from './@ohos.base';
 /**
  * OPP模块提供了使用蓝牙传输文件的功能，包括发送文件、接收文件和获取文件传输进度等。
  *
- * 当前页面仅包含本模块的系统接口。
- *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @stagemodelonly
  * @since 16 dynamic
@@ -58,7 +56,7 @@ declare namespace opp {
    */
   interface OppServerProfile {
     /**
-     * 订阅蓝牙文件传输的进度和状态变化。
+     * 订阅蓝牙文件传输的进度和状态变化。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { 'transferStateChange' } type - 事件回调类型，支持的事件为'transferStateChange'，当on('transferStateChange')调用完成后，可以收到文件
@@ -83,10 +81,10 @@ declare namespace opp {
     on(type: 'transferStateChange', callback: Callback<OppTransferInformation>): void;
 
     /**
-     * Subscribe the event reported when the file transfer status changes.
+     * 订阅蓝牙文件传输的进度和状态变化。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { Callback<OppTransferInformation> } callback - Callback used to listen for event.
+     * @param { Callback<OppTransferInformation> } callback - 表示文件传输进度和状态变化事件的回调函数。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -111,7 +109,10 @@ declare namespace opp {
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { 'transferStateChange' } type - 事件回调类型，支持的事件为'transferStateChange'，调用off('transferStateChange')后，停止接收文件传输
      *     进度和状态变化事件。
-     * @param { Callback<OppTransferInformation> } [callback] - Callback used to listen for event.
+     * @param { Callback<OppTransferInformation> } [callback] - 指定取消订阅的回调函数通知。
+     *     <br>若传参，则需与
+     *     [on('transferStateChange')]{@link @ohos.bluetooth.opp:opp.OppServerProfile.on(type: 'transferStateChange', callback: Callback<OppTransferInformation>)}
+     *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -131,10 +132,10 @@ declare namespace opp {
     off(type: 'transferStateChange', callback?: Callback<OppTransferInformation>): void;
 
     /**
-     * Unsubscribe the event reported when the file transfer status changes.
+     * 取消订阅蓝牙文件传输的进度和状态变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { Callback<OppTransferInformation> } [callback] - Callback used to listen for event.
+     * @param { Callback<OppTransferInformation> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -154,7 +155,7 @@ declare namespace opp {
     offTransferStateChange(callback?: Callback<OppTransferInformation>): void;
 
     /**
-     * 订阅蓝牙文件传输事件以接收文件。
+     * 订阅蓝牙文件传输事件以接收文件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { 'receiveIncomingFile' } type - 事件回调类型，支持的事件为'receiveIncomingFile'，当on('receiveIncomingFile')调用完成后，表示可以收到
@@ -179,10 +180,10 @@ declare namespace opp {
     on(type: 'receiveIncomingFile', callback: Callback<OppTransferInformation>): void;
 
     /**
-     * Subscribe to the event of receiving a file transfer request.
+     * 订阅蓝牙文件传输事件以接收文件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { Callback<OppTransferInformation> } callback - Callback used to listen for event.
+     * @param { Callback<OppTransferInformation> } callback - 表示文件传输进度和状态变化事件的回调函数。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -202,12 +203,15 @@ declare namespace opp {
     onReceiveIncomingFile(callback: Callback<OppTransferInformation>): void;
 
     /**
-     * 取消订阅蓝牙文件传输完成的事件。
+     * 取消订阅蓝牙文件传输事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { 'receiveIncomingFile' } type - 事件回调类型，支持的事件为'receiveIncomingFile'，调用off('receiveIncomingFile')后，停止接收文件传输
      *     通知的事件。
-     * @param { Callback<OppTransferInformation> } [callback] - Callback used to listen for event.
+     * @param { Callback<OppTransferInformation> } [callback] - 指定取消订阅的回调函数通知。
+     *     <br>若传参，则需与
+     *     [on('receiveIncomingFile')]{@link @ohos.bluetooth.opp:opp.OppServerProfile.on(type: 'receiveIncomingFile', callback: Callback<OppTransferInformation>)}
+     *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -227,10 +231,10 @@ declare namespace opp {
     off(type: 'receiveIncomingFile', callback?: Callback<OppTransferInformation>): void;
 
     /**
-     * Unsubscribe to the event of receiving a file transfer request.
+     * 取消订阅蓝牙文件传输事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { Callback<OppTransferInformation> } [callback] - Callback used to listen for event.
+     * @param { Callback<OppTransferInformation> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -255,7 +259,7 @@ declare namespace opp {
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { string } deviceId - 接收端的蓝牙MAC地址。
      * @param { Array<FileHolder> } fileHolds - 发送的文件数据，依据插入Array的次序进行发送。
-     * @returns { Promise<void> } Promise对象。无返回结果。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -288,8 +292,8 @@ declare namespace opp {
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { boolean } accept - 表示是否接受接收文件。true表示接受，false表示不接受。
-     * @param { int } fileFd 接收的文件描述符，接收过程中需要保持开启。
-     * @returns { Promise<void> } Promise对象。无返回结果。
+     * @param { int } fileFd - 接收的文件描述符，接收过程中需要保持开启。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -316,7 +320,7 @@ declare namespace opp {
      * 取消文件传输。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @returns { Promise<void> } Promise对象。无返回结果。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -369,7 +373,7 @@ declare namespace opp {
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { string } uri - 最后一个接收文件的URI。
-     * @returns { Promise<void> } Promise对象。无返回结果。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

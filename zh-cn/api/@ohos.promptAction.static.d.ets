@@ -1606,6 +1606,16 @@ declare namespace promptAction {
          * @since 23 static
          */
         backgroundBlurStyle?: BlurStyle;
+
+        /**
+         * 为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。
+         * 取值为[ColorFilter]对象。
+         *
+         * @syscap SystemCapability.ArkUI.ArkUI.Full
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        colorFilterEffect?: ColorFilter;
     }
     
     

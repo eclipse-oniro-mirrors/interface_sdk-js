@@ -9745,7 +9745,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * or delete menu options in the callback to dynamically update the menu.
    *
    * If this method is used together with
-   * [selectionMenuOptions<sup>(deprecated)</sup>]{@link WebAttribute#selectionMenuOptions}, the
+   * selectionMenuOptions<sup>(deprecated)</sup>, the
    * **selectionMenuOptions<sup> (deprecated) </sup>** method does not take effect.
    *
    * @param { EditMenuOptions } editMenu - Custom text menu options for the Web component.

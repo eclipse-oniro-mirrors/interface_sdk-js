@@ -3447,7 +3447,10 @@ declare namespace media {
      * @param { int } width - 超分算法的目标输出视频宽度，取值范围为[320-1920]，单位为像素。
      * @param { int } height - 超分算法的目标输出视频高度，取值范围为[320-1080]，单位为像素。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Return by promise.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *                                 1. Mandatory parameters are left unspecified; 
+     *                                 2. Incorrect parameter types; 
+     *                                 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5410003 - Super-resolution not supported. Return by promise.
      * @throws { BusinessError } 5410004 - Missing enable super-resolution feature in {@link PlaybackStrategy}.
@@ -3966,7 +3969,7 @@ declare namespace media {
      *
      * @param { drm.MediaKeySession } mediaKeySession - 解密会话
      * @param { boolean } secureVideoPath - 安全视频通路，true表示选择安全视频通路，false表示选择非安全视频通路
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4407,7 +4410,7 @@ declare namespace media {
      * @param { 'error' } type - 错误事件回调类型，支持的事件：'error'，用户操作和系统都会触发此事件。
      * @param { ErrorCallback } callback - 错误事件回调方法，使用播放器的过程中发生错误，会提供错误码ID和错误信息。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4461,7 +4464,7 @@ declare namespace media {
      *
      * @param { 'audioOutputDeviceChangeWithInfo' } type - 事件回调类型，支持的事件为：'audioOutputDeviceChangeWithInfo'。
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - 回调函数，返回当前音频流的输出设备描述信息及变化原因。
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4477,7 +4480,7 @@ declare namespace media {
      * @param { 'audioOutputDeviceChangeWithInfo' } type - 事件回调类型，支持的事件为：'audioOutputDeviceChangeWithInfo'。
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - 回调函数，返回当前音频流的输出设备描述信息及变化原因。如果填写该参数，仅取消注册此回调方法，否
      *     则取消注册audioOutputDeviceChangeWithInfo事件的所有回调方法。
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4790,7 +4793,7 @@ declare namespace media {
      *
      * @param { ErrorCallback } callback - Callback used to listen for the playback error event.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -4829,7 +4832,7 @@ declare namespace media {
      * 连接或断开连接时通过参考“响应音频输出设备更改”来实现播放器行为。
      *
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } callback - 用于监听设备更改事件的回调。
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -5082,7 +5085,7 @@ declare namespace media {
      *
      * @param { Callback<audio.AudioStreamDeviceChangeInfo> } [callback] - 回调用于返回
      *     当前音频流的输出设备描述符和更改原因。
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
      *                                 1. Mandatory parameters are left unspecified; 
      *                                 2. Incorrect parameter types; 
      *                                 3. Parameter verification failed.
@@ -6804,8 +6807,8 @@ declare namespace media {
      * @param { AsyncCallback<void> } callback - 回调函数。当prepare接口成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API. Return by callback.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
      * @throws { BusinessError } 5400105 - Service died. Return by callback.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
@@ -6825,8 +6828,8 @@ declare namespace media {
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API. Return by promise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
@@ -6969,8 +6972,8 @@ declare namespace media {
      * @param { MetaSourceType } type - 元数据源类型。
      * @returns { Promise<string> } Promise对象，返回输入surface id字符串。
      * @throws { BusinessError } 202 - Called from Non-System applications. Return by promise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5400103 - IO error. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
@@ -6986,8 +6989,8 @@ declare namespace media {
      * @param { MetaSourceType } type - 元数据源类型。
      * @returns { Promise<string | undefined> } Promise对象，返回输入surface id字符串。
      * @throws { BusinessError } 202 - Called from Non-System applications. Return by promise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5400103 - IO error. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
@@ -7019,10 +7022,8 @@ declare namespace media {
      * <br/>- 原图像为8K时->水印图像限制范围3072x288，原图像为4K时->水印图像限制范围1536x144。
      * @param { WatermarkConfig } config 水印的相关配置参数。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 
-     *     <br>1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 
-     *     <br>3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @systemapi
@@ -7076,8 +7077,8 @@ declare namespace media {
      *
      * @param { int } rotation - 旋转角度，单位为度（°）。取值仅支持0°、90°、180°和270°。传入不支持的角度值时，返回错误码401。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
      * @throws { BusinessError } 5400103 - IO error. Return by promise.
      * @throws { BusinessError } 5400105 - Service died. Return by promise.
@@ -7444,8 +7445,8 @@ declare namespace media {
      *
      * @param { 'audioCapturerChange' } type - 录音配置变化的回调类型，支持的事件：'audioCapturerChange'。
      * @param { Callback<audio.AudioCapturerChangeInfo> } callback - 回调函数，用于接收变化后的录音配置全量信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @since 11 dynamic
      */
@@ -7494,8 +7495,8 @@ declare namespace media {
      * @param { ErrorCallback } callback - 回调函数，用于接收录制错误事件。回调参数为err（错误对象，类型为BusinessError，包含错误码code和错误信息message）。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
      *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
      * @throws { BusinessError } 5400101 - No memory.
@@ -7565,8 +7566,8 @@ declare namespace media {
      * 用户只能订阅一个录音配置变化事件的回调方法，当用户重复订阅时，以最后一次订阅的回调接口为准。
      *
      * @param { Callback<audio.AudioCapturerChangeInfo> } callback - 回调函数，用于接收变化后的录音配置全量信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @since 23 static
      */
@@ -7611,8 +7612,8 @@ declare namespace media {
      * @param { ErrorCallback } callback - 回调函数，返回录制错误事件。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types. 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left 
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
      *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
      * @throws { BusinessError } 5400101 - No memory.
@@ -10052,7 +10053,7 @@ declare namespace media {
      */
     profile: VideoRecorderProfile;
     /**
-     * 视频输出URL：fd://xx&nbsp;(fd&nbsp;number)<br/>![](figures/image-url.png)
+     * 视频输出URL：fd://xx&nbsp;(fd&nbsp;number)<br/>![](docroot://reference/apis-media-kit/figures/image-url.png)
      *
      * @syscap SystemCapability.Multimedia.Media.VideoRecorder
      * @systemapi

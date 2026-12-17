@@ -446,4 +446,17 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void;
+
+  /**
+   * 使用接口[virtualManager.installVirtualApp]{@link @ohos.enterprise.virtualManager:virtualManager.installVirtualApp}
+   * 在虚拟设备上安装应用的结果回调，回调中包含应用包名、应用安装所在用户和安装结果。
+   *
+   * @param { string } bundleName - 应用包名。
+   * @param { number } accountId - 应用安装所在用户。
+   * @param { common.InstallationResult } result - 安装结果，表示应用的安装状态，包含安装成功或失败的状态信息。
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onVirtualAppInstallResult(bundleName: string, accountId: number, result: common.InstallationResult): void;
 }

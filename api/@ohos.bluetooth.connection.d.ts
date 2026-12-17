@@ -14,7 +14,7 @@
  */
 
 /**
- * @file
+ * @file Bluetooth Connection Module
  * @kit ConnectivityKit
  */
 
@@ -23,7 +23,10 @@ import type constant from './@ohos.bluetooth.constant';
 import type common from './@ohos.bluetooth.common';
 
 /**
- * Provides methods to operate or manage Bluetooth.
+ * The **connection** module provides capabilities such as Bluetooth device pairing, connection, status query, device
+ * scanning and discovery, scanning mode setting, battery level information obtaining, and event subscription. It is
+ * applicable to scenarios where Bluetooth device discovery, pairing, connection, and information query need to be
+ * implemented in an app.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @stagemodelonly
@@ -34,7 +37,8 @@ import type common from './@ohos.bluetooth.common';
  */
 declare namespace connection {
   /**
-   * Indicate the profile connection state.
+   * Connection state of the Profile protocol of a Bluetooth device. The Profile protocols include A2DP (Advanced Audio
+   * Distribution Profile), HFP (Hands-Free Profile), and HID (Human Interface Device).
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -45,7 +49,7 @@ declare namespace connection {
   type ProfileConnectionState = constant.ProfileConnectionState;
 
   /**
-   * Indicate the profile id.
+   * Enumerates the Bluetooth profile protocols.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -56,7 +60,7 @@ declare namespace connection {
   type ProfileId = constant.ProfileId;
 
   /**
-   * Indicate the profile uuid.
+   * UUID of the Bluetooth Profile protocol.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi [since 10 - 11]
@@ -69,7 +73,7 @@ declare namespace connection {
   type ProfileUuids = constant.ProfileUuids;
 
   /**
-   * Indicate the major class of a bluetooth device.
+   * Enumerates the types of Bluetooth devices. This is a standard field in the Bluetooth protocol.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -80,7 +84,8 @@ declare namespace connection {
   type MajorClass = constant.MajorClass;
 
   /**
-   * Indicate the major minor class of a bluetooth device.
+   * Subtype of the Bluetooth device, further classified based on
+   * [MajorClass]{@link @ohos.bluetooth.constant:constant.MajorClass}. A standard Bluetooth protocol field.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -91,7 +96,7 @@ declare namespace connection {
   type MajorMinorClass = constant.MajorMinorClass;
 
   /**
-   * Bluetooth device address.
+   * Defines the address information of a Bluetooth device, including the address and address type.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -101,14 +106,21 @@ declare namespace connection {
   type BluetoothAddress = common.BluetoothAddress;
 
   /**
-   * Get the profile connection state of the current device.
+   * Obtains the connection state of a Bluetooth profile. The parameter ProfileId is optional.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { ProfileId } [profileId] - Indicate the profile id. This is an optional parameter.
-   *     With profileId, returns the current connection state of this profile, {@link ProfileConnectionState}.
-   *     Without profileId, if any profile is connected, {@link ProfileConnectionState#STATE_CONNECTED} is returned.
-   *     Otherwise, {@link ProfileConnectionState#STATE_DISCONNECTED} is returned.
-   * @returns { ProfileConnectionState } Returns the connection state.
+   * @param { ProfileId } [profileId] - Enum value of the profile. If ProfileId is carried, the connection state of the
+   *     specified profile is returned. If ProfileId is not carried, the connection states of all supported profiles are
+   *     checked and returned in the following priority order:
+   *     <br>- If a connected profile exists,
+   *     [STATE_CONNECTED]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState} is returned.
+   *     <br>- If a connecting profile exists,
+   *     [STATE_CONNECTING]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState} is returned.
+   *     <br>- If a disconnecting profile exists,
+   *     [STATE_DISCONNECTING]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState} is returned.
+   *     <br>- If none of the preceding conditions is met,
+   *     [STATE_DISCONNECTED]{@link @ohos.bluetooth.constant:constant.ProfileConnectionState} is returned.
+   * @returns { ProfileConnectionState } Connection state of the profile.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -128,11 +140,18 @@ declare namespace connection {
   function getProfileConnectionState(profileId?: ProfileId): ProfileConnectionState;
 
   /**
-   * Starts pairing with a remote Bluetooth device.
+   * Initiates the pairing process with a peer Bluetooth device. This API uses an asynchronous callback to return the
+   * result.
+   *
+   * <br>- If the developer does not know the [address type]{@link @ohos.bluetooth.common:common.BluetoothAddressType} of
+   * the target device, it is recommended to call this API to initiate pairing.
+   * <br>- The Bluetooth pairing state is obtained through the callback result of
+   * [on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { AsyncCallback<void> } callback - the callback of pairDevice.
+   * @param { string } deviceId - Address of the peer Bluetooth device to be paired, for example, "XX:XX:XX:XX:XX:XX".
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If pairing is successful, **err** is
+   *     **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -156,11 +175,17 @@ declare namespace connection {
   function pairDevice(deviceId: string, callback: AsyncCallback<void>): void;
 
   /**
-   * Starts pairing with a remote Bluetooth device.
+   * Initiates the pairing process with a peer Bluetooth device. This API uses a promise to return the result
+   * asynchronously.
+   *
+   * <br>- If the developer does not know the [address type]{@link @ohos.bluetooth.common:common.BluetoothAddressType} of
+   * the target device, it is recommended to call this API to initiate pairing.
+   * <br>- The Bluetooth pairing state is obtained through the callback result of
+   * [on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - Address of the peer Bluetooth device to be paired, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -184,11 +209,19 @@ declare namespace connection {
   function pairDevice(deviceId: string): Promise<void>;
 
   /**
-   * Starts pairing with a remote Bluetooth device.
+   * Initiates the pairing process with a peer Bluetooth device. This API uses a promise to return the result
+   * asynchronously.
+   *
+   * <br>- If the developer knows the MAC address and
+   * [address type]{@link @ohos.bluetooth.common:common.BluetoothAddressType} of the target device, it is recommended to
+   * call this API to initiate pairing.
+   * <br>- The Bluetooth pairing state is obtained through the callback result of
+   * [on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { BluetoothAddress } deviceId - Indicates address of peer device.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { BluetoothAddress } deviceId - Address information of the peer Bluetooth device to be paired, including the
+   *     address and address type.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -207,14 +240,20 @@ declare namespace connection {
   function pairDevice(deviceId: BluetoothAddress): Promise<void>;
 
   /**
-   * Starts pairing with a credible remote Bluetooth device with transport.
-   * This interface does not trigger a dialog box and does not require user authorization.
-   * Only specific system application can use this function.
+   * Pairs a trusted device whose address is obtained in a non-Bluetooth scan mode (such as using NFC). This API uses an
+   * asynchronous callback to return the result. You can obtain the Bluetooth pairing status from the callback of
+   * [on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { BluetoothTransport } transport - the transport of the remote device to pair.
-   * @param { AsyncCallback<void> } callback - the callback of pairCredibleDevice.
+   * @param { string } deviceId - Address of the remote device to pair, for example, XX:XX:XX:XX:XX:XX.
+   * @param { BluetoothTransport } transport - Transport mode used for pairing with a remote device.
+   *     <br>- If the Bluetooth Classic (BR/EDR) or Bluetooth Low Energy (BLE) mode is used, pass in
+   *     **TRANSPORT_BR_EDR** or **TRANSPORT_LE**.
+   *     <br>- If you are not sure which transport mode is used, pass in **TRANSPORT_DUAL**<sup>20+</sup> or
+   *     **TRANSPORT_UNKNOWN**<sup>20+</sup>. The Bluetooth subsystem will decide the transport mode based on the actual
+   *     situation.
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+   *     **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -238,14 +277,19 @@ declare namespace connection {
   function pairCredibleDevice(deviceId: string, transport: BluetoothTransport, callback: AsyncCallback<void>): void;
 
   /**
-   * Starts pairing with a credible remote Bluetooth device with transport.
-   * This interface does not trigger a dialog box and does not require user authorization.
-   * Only specific system application can use this function.
+   * Pairs a trusted device whose address is obtained in a non-Bluetooth scan mode (such as using NFC). This API uses a
+   * promise to return the result. You can obtain the Bluetooth pairing status from the callback of
+   * [on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { BluetoothTransport } transport - the transport of the remote device to pair.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - Address of the remote device to pair, for example, XX:XX:XX:XX:XX:XX.
+   * @param { BluetoothTransport } transport - Transport mode used for pairing with a remote device.
+   *     <br>- If the Bluetooth Classic (BR/EDR) or Bluetooth Low Energy (BLE) mode is used, pass in
+   *     **TRANSPORT_BR_EDR** or **TRANSPORT_LE**.
+   *     <br>- If you are not sure which transport mode is used, pass in **TRANSPORT_DUAL**<sup>20+</sup> or
+   *     **TRANSPORT_UNKNOWN**<sup>20+</sup>. The Bluetooth subsystem will decide the transport mode based on the actual
+   *     situation.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -269,16 +313,31 @@ declare namespace connection {
   function pairCredibleDevice(deviceId: string, transport: BluetoothTransport): Promise<void>;
 
   /**
-   * Starts pairing with a remote Bluetooth device using the Out Of Band mechanism.
-   * This function is asynchronous, and the pairing status is obtained by listening to the bondStateChange event.
-   * If both p192Data and p256Data are null, the function call will fail.
-   * If both p192Data and p256Data are used simultaneously, p256Data takes effect.
+   * Initiates pairing with the peer Bluetooth device through the out-of-band (
+   * [OOB](docroot://connectivity/bluetooth/terminology.md#oob)) communication mechanism. The OOB data required by this
+   * API can be generated by [generateLocalOobData]{@link connection.generateLocalOobData} and transmitted to the local
+   * end through the out-of-band channel. This API uses a promise to return the result.
+   *
+   * <br>- You can obtain the Bluetooth pairing status from the callback of
+   * [on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { BluetoothTransport } transport - Indicates the transport of a remote Bluetooth device.
-   * @param { OobData | null } p192Data - The out-of-band data (P192), or null if not available.
-   * @param { OobData | null } p256Data - The out-of-band data (P256), or null if not available.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { BluetoothTransport } transport - Transport mode used for pairing with a peer device.
+   *     <br>- If BR/EDR is used, pass **TRANSPORT_BR_EDR**. If BLE is used, pass **TRANSPORT_LE**. Other
+   *     [BluetoothTransport]{@link connection.BluetoothTransport} types are not supported.
+   * @param { OobData | null } p192Data - OOB data used during pairing. P-192 is an elliptic curve algorithm with a 192-
+   *     bit key length. It was widely used in legacy pairing schemes of Bluetooth 4.1 and earlier versions.
+   *     <br>- If this value is not used, pass null.
+   *     <br>- At least one of **p192Data** and **p256Data** must be passed. If both of them are passed, **p256Data**
+   *     takes effect whereas **p192Data** does not.
+   * @param { OobData | null } p256Data - OOB data used during pairing. P-256 is an elliptic curve algorithm with a 256-
+   *     bit key length. It has been the core of secure connections since Bluetooth 4.2. Compared with P-192 OOB data, P
+   *     -256 OOB data has stronger anti-attack capability and confidentiality. **p256Data** is recommended unless the
+   *     device needs to be compatible with Bluetooth 4.1 or earlier.
+   *     <br>- If this value is not used, pass null.
+   *     <br>- At least one of **p192Data** and **p256Data** must be passed. If both of them are passed, **p256Data**
+   *     takes effect whereas **p192Data** does not.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -328,19 +387,19 @@ declare namespace connection {
     p256Data?: OobData): Promise<void>;
 
   /**
-   * Delete the paired peer device. Use the Callback asynchronous callback. The API version is 26.1.0 or later. When an
-   * NA calls this API, a confirmation dialog box is displayed before the pairing is deleted. The pairing is removed
-   * only after the confirmation dialog box is displayed.
+   * Removes a paired remote device. This API uses an asynchronous callback to return the result.
+   *
+   * From API version 26.1.0, when a third-party application calls this API, a system confirmation dialog box is
+   * displayed before the paired device is deleted. The pairing is removed only after the user confirms in the
+   * dialog box.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates the MAC address of the peer device to be deleted. The value consists of
-   *     12 hexadecimal characters and five colons(:), for example, 11:22:33:AA:BB:FF.
-   * @param { AsyncCallback<void> } callback - Callback function. If the paired device is deleted successfully, the
-   *     value of err is undefined. Otherwise, the object is incorrect.
+   * @param { string } deviceId - MAC address of the remote device to cancel, consisting of 12 hexadecimal characters and 5 colons (:), for example, 11:22:33:AA:BB:FF.
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+   *     **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 202 - Permission verification failed.
-   *     A non-system application calls a system API. [since 10 - 26.0.1]
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 10 - 26.0.1]
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
@@ -365,14 +424,15 @@ declare namespace connection {
   function cancelPairedDevice(deviceId: string, callback: AsyncCallback<void>): void;
 
   /**
-   * Delete the paired peer device. Use Promise asynchronous callbacks. The API version is 26.1.0 or later. When an NA
-   * calls this API, a confirmation dialog box is displayed before the pairing is deleted. The pairing is removed only
-   * after the confirmation dialog box is displayed.
+   * Removes a paired remote device. This API uses a promise to return the result.
+   *
+   * From API version 26.1.0, when a third-party application calls this API, a system confirmation dialog box is
+   * displayed before the paired device is deleted. The pairing is removed only after the user confirms in the
+   * dialog box.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates the MAC address of the peer device to be deleted. The value consists of
-   *     12 hexadecimal characters and five colons(:), for example, 11:22:33:AA:BB:FF.
-   * @returns { Promise<void> }Promise object. No result is returned.
+   * @param { string } deviceId - MAC address of the remote device to cancel, consisting of 12 hexadecimal characters and 5 colons (:), for example, 11:22:33:AA:BB:FF.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -401,15 +461,13 @@ declare namespace connection {
   function cancelPairedDevice(deviceId: string): Promise<void>;
 
   /**
-   * This interface is used to cancel the pairing between the current application and the peer device. Use the Callback
-   * asynchronous callback. This API is used to cancel an ongoing pairing process. If the peer device is not pairing,
-   * calling this API fails.
+   * Cancels the pairing of a device. Unlike **cancelPairedDevice** which is used to delete a paired device, this API is
+   * used to cancel an ongoing pairing process. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates the MAC address of the peer device to be unpaired. The value consists of
-   *     12 hexadecimal characters and five colons(:), for example, 11:22:33:AA:BB:FF.
-   * @param { AsyncCallback<void> } callback - Callback function. If the pairing is successfully canceled, err is
-   *     undefined. Otherwise, it is an error object.
+   * @param { string } deviceId - MAC address of the remote device to cancel, consisting of 12 hexadecimal characters and 5 colons (:), for example, XX:XX:XX:XX:XX:XX.
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+   *     **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -438,14 +496,12 @@ declare namespace connection {
   function cancelPairingDevice(deviceId: string, callback: AsyncCallback<void>): void;
 
   /**
-   * This interface is used to cancel the pairing between the current application and the peer device. Use Promise
-   * asynchronous callback. This API is used to cancel an ongoing pairing process. If the peer device is not pairing,
-   * calling this API fails.
+   * Cancels the pairing of a device. Unlike **cancelPairedDevice** which is used to delete a paired device, this API is
+   * used to cancel an ongoing pairing process. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates the MAC address of the peer device to be unpaired. The value consists of
-   *     12 hexadecimal characters and five colons(:), for example, 11:22:33:AA:BB:FF.
-   * @returns { Promise<void> }Promise object. No result is returned.
+   * @param { string } deviceId - MAC address of the remote device to cancel, consisting of 12 hexadecimal characters and 5 colons (:), for example, XX:XX:XX:XX:XX:XX.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -474,11 +530,14 @@ declare namespace connection {
   function cancelPairingDevice(deviceId: string): Promise<void>;
 
   /**
-   * Obtains the name of a peer Bluetooth device.
+   * Obtains the name of the peer Bluetooth device.
+   *
+   * <br>- Starting from API version 21, this API can be used to obtain the device name by using the actual MAC address of
+   * the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { string } Returns the device name in character string format.
+   * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { string } Device name returned as a string.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -501,23 +560,30 @@ declare namespace connection {
   function getRemoteDeviceName(deviceId: string): string;
 
   /**
-   * Obtains the name or alias of the Bluetooth peer device.
+   * Obtains the name of the peer Bluetooth device, where alias is an optional parameter.
+   *
+   * <br>- Starting from API version 21, this API can be used to obtain the device name by using the actual MAC address of
+   * the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { boolean } [alias] - Indicates whether to obtain the device alias. If the parameter is not provided, the
-   *         device alias is obtained by default.
-   * @returns { string } Returns the device name in character string format.
+   * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @param { boolean } [alias] - Whether to obtain the alias of the peer Bluetooth device.
+   *     <br>- If alias is carried, whether to obtain the alias of the peer Bluetooth device is determined by alias:
+   *     true indicates obtaining the alias of the peer Bluetooth device, and false indicates obtaining the original
+   *     name of the peer Bluetooth device.
+   *     <br>- If alias is not carried, the default value is true, and the alias of the peer Bluetooth device is
+   *     returned.
+   * @returns { string } Device name returned in string format.
    * @throws { BusinessError } 201 - Permission verification failed.
-   *         The application does not have the permission required to call the API.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-   *         <br>1. Mandatory parameters are left unspecified;
-   *         <br>2. Incorrect parameter types;
-   *         <br>3. Parameter verification failed.
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *         <br>1. The hardware does not support the capability;
-   *         <br>2. The chip does not support the capability;
-   *         <br>3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2900001 - Service stopped.
    * @throws { BusinessError } 2900003 - Bluetooth disabled.
    * @throws { BusinessError } 2900099 - Failed to obtain the name or alias of the peer Bluetooth device.
@@ -530,11 +596,15 @@ declare namespace connection {
   function getRemoteDeviceName(deviceId: string, alias?: boolean): string;
 
   /**
-   * Obtains the class of a peer Bluetooth device.
+   * Obtains the class of the peer Bluetooth device.
+   *
+   * <br>- Starting from API version 18, this API no longer verifies the ohos.permission.ACCESS_BLUETOOTH permission.
+   * <br>- Starting from API version 21, this API can be used to obtain the device class information by using the actual MAC
+   * address of the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 10 - 17]
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { DeviceClass } The class of the remote device.
+   * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { DeviceClass } Class of the peer device.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 10 - 17]
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -557,10 +627,13 @@ declare namespace connection {
   function getRemoteDeviceClass(deviceId: string): DeviceClass;
 
   /**
-   * Get the transport of the bluetooth device.
+   * Obtains the transport type of the peer Bluetooth device.
    *
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { BluetoothTransport } The transport of bluetooth device.
+   * <br>- Starting from API version 21, this API can be used to obtain the transport type of the device by using the actual
+   * MAC address of the peer device.
+   *
+   * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { BluetoothTransport } Transport type of the peer device.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -576,10 +649,10 @@ declare namespace connection {
   function getRemoteDeviceTransport(deviceId: string): BluetoothTransport;
 
   /**
-   * Obtains the Bluetooth local name of a device.
+   * Obtains the name of the local Bluetooth device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @returns { string } Returns the name the device.
+   * @returns { string } Name of the local Bluetooth device.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -597,10 +670,17 @@ declare namespace connection {
   function getLocalName(): string;
 
   /**
-   * Obtains the list of Bluetooth devices that have been paired with the current device.
+   * Obtains the address set of paired Bluetooth devices.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @returns { Array<string> } Returns a list of paired Bluetooth devices's address.
+   * @returns { Array<string> } Address set of paired Bluetooth devices.
+   *     <br>For information security purposes, the device address obtained here is a virtual MAC address.
+   *     <br>- The address of a paired device does not change.
+   *     <br>- If Bluetooth is restarted on the device, the virtual address obtained again changes immediately.
+   *     <br>- If pairing is canceled, the Bluetooth subsystem determines when to change the address based on its actual
+   *     usage. If another application is using the address, it will not be changed immediately.
+   *     <br>- To persist the address, use the
+   *     [access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId} method.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -620,11 +700,14 @@ declare namespace connection {
   function getPairedDevices(): Array<string>;
 
   /**
-   * Obtains the pair state of a specified device.
+   * Obtains the pairing state of the peer Bluetooth device.
+   *
+   * <br>- Starting from API version 21, this API can be used to obtain the pairing state by using the actual MAC address of
+   * the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { BondState } Returns the pair state.
+   * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { BondState } Bluetooth pairing state of the device.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -644,12 +727,15 @@ declare namespace connection {
   function getPairState(deviceId: string): BondState;
 
   /**
-   * Sets the confirmation of pairing with a certain device.
+   * Confirms the result of a pairing request after receiving the pairing request event from the peer Bluetooth device.
+   *
+   * <br>- The pairing request from the peer Bluetooth device is obtained through the callback result of
+   * [on('pinRequired')]{@link connection.on(type: 'pinRequired', callback: Callback<PinRequiredParam>)}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { boolean } accept - Indicates whether to accept the pairing request, {@code true} indicates accept or
-   *     {@code false} otherwise.
+   * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @param { boolean } accept - Whether to accept the pairing request from the peer device. The value true means to
+   *     accept the request, and false means the opposite.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -671,12 +757,15 @@ declare namespace connection {
   function setDevicePairingConfirmation(deviceId: string, accept: boolean): void;
 
   /**
-   * Set the pin during pairing when the pin type is PIN_TYPE_ENTER_PIN_CODE.
+   * During Bluetooth pairing, a dialog box prompts the user to enter a personal identification number (PIN). Call this
+   * API to set the PIN and complete Bluetooth pairing. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { string } code - The pin code entered by the user.
-   * @param { AsyncCallback<void> } callback - the callback of setDevicePinCode.
+   * @param { string } deviceId - MAC address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @param { string } code - PIN entered by the user. The number of characters ranges from (0, 16], for example, "12345
+   *     ".
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the PIN is set successfully,
+   *     **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -698,12 +787,13 @@ declare namespace connection {
   function setDevicePinCode(deviceId: string, code: string, callback: AsyncCallback<void>): void;
 
   /**
-   * Set the pin during pairing when the pin type is PIN_TYPE_ENTER_PIN_CODE.
+   * Sets the PIN used to complete Bluetooth pairing. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { string } code - The pin code entered by the user.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - MAC address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @param { string } code - PIN entered by the user. The number of characters ranges from (0, 16], for example, "12345
+   *     ".
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -725,11 +815,16 @@ declare namespace connection {
   function setDevicePinCode(deviceId: string, code: string): Promise<void>;
 
   /**
-   * Sets the Bluetooth friendly name of a device. It is used only by system applications for security.
-   * If a non-system application invokes the interface, exception 801 is thrown.
+   * Sets the name of the local Bluetooth device. The name cannot be an empty string; otherwise, the operation fails.
+   *
+   * > **NOTE**
+   *
+   * > This API is supported since API version 10 and deprecated since API version 12 for security and sensitive
+   * > information concerns. No substitute is provided. To change the Bluetooth device name of the local device, you can
+   * > do so in the system settings.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } name - Indicates a valid Bluetooth name.
+   * @param { string } name - Bluetooth name to set. The name length ranges from (0, 248], in bytes.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 401 - Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.
    *     <br>2. Incorrect parameter types. 3. Parameter verification failed.
@@ -746,11 +841,15 @@ declare namespace connection {
   function setLocalName(name: string): void;
 
   /**
-   * Sets the Bluetooth scan mode for a device.
+   * Sets the Bluetooth scan mode to determine whether the local device can be connected or discovered. Used together
+   * with [onScanModeChange]{@link connection.onScanModeChange(callback: Callback<ScanMode>)}, this API allows real-time
+   * listening for Bluetooth scan mode change events.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { ScanMode } mode - Indicates the Bluetooth scan mode to set.
-   * @param { int } duration - Indicates the duration in milliseconds, in which the host is discoverable.
+   * @param { ScanMode } mode - Bluetooth scan mode to set. If the scan times out (**duration** is not **0**) when the
+   *     scan mode is **SCAN_MODE_GENERAL_DISCOVERABLE**, the scan mode will be reset to **SCAN_MODE_CONNECTABLE**.
+   * @param { int } duration - Duration during which the device can be discovered, in milliseconds. If the value is set
+   *     to **0**, the device can be discovered permanently.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -768,10 +867,12 @@ declare namespace connection {
   function setBluetoothScanMode(mode: ScanMode, duration: int): void;
 
   /**
-   * Obtains the Bluetooth scanning mode of a device.
+   * Obtains the Bluetooth scan mode. Used together with
+   * [onScanModeChange]{@link connection.onScanModeChange(callback: Callback<ScanMode>)}, this API can listen for
+   * Bluetooth scan mode change events in real time.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @returns { ScanMode } Returns the Bluetooth scanning mode.
+   * @returns { ScanMode } Bluetooth scan mode.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -790,7 +891,22 @@ declare namespace connection {
   function getBluetoothScanMode(): ScanMode;
 
   /**
-   * Starts scanning Bluetooth devices.
+   * Starts Bluetooth scanning to discover peer Bluetooth devices.
+   *
+   * <br>- This API supports discovering both classic Bluetooth devices and Bluetooth Low Energy devices. The entire
+   * Bluetooth scanning process lasts about 12 seconds.
+   * <br>- The scan results can be obtained through the callback function of
+   * [connection.on('bluetoothDeviceFind')]{@link connection.on(type: 'bluetoothDeviceFind', callback: Callback<Array<string>>)},
+   * supported since API version 10, or
+   * [connection.on('discoveryResult')]{@link connection.on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>)},
+   * supported since API version 18. It is recommended to use
+   * [connection.on('discoveryResult')]{@link connection.on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>)},
+   * which can obtain more device information.
+   * <br>- Do not call this API repeatedly during scanning. You can use
+   * [connection.isBluetoothDiscovering]{@link connection.isBluetoothDiscovering} to check whether Bluetooth is
+   * currently scanning.
+   * <br>- Calling [connection.stopBluetoothDiscovery]{@link connection.stopBluetoothDiscovery} stops the scanning process
+   * started by this API. Only after scanning stops can the next Bluetooth scan be started.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -812,7 +928,14 @@ declare namespace connection {
   function startBluetoothDiscovery(): void;
 
   /**
-   * Stops Bluetooth device scanning.
+   * Stops Bluetooth scanning.
+   *
+   * <br>- The scanning to be stopped is triggered by
+   * [connection.startBluetoothDiscovery]{@link connection.startBluetoothDiscovery}.
+   * <br>- When an application no longer needs to scan for devices, it must proactively call this method to stop scanning.
+   * <br>- If scanning is not in progress, do not call this method repeatedly. (You can use
+   * [connection.isBluetoothDiscovering]{@link connection.isBluetoothDiscovering} to check whether Bluetooth is
+   * currently scanning.)
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -834,10 +957,11 @@ declare namespace connection {
   function stopBluetoothDiscovery(): void;
 
   /**
-   * Check if bluetooth is discovering.
+   * Checks whether the local Bluetooth device is in the Device Scan state.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @returns { boolean } Returns {@code true} if the local device is discovering; returns {@code false} otherwise.
+   * @returns { boolean } Whether Bluetooth discovery is enabled. The value **true** indicates that a Device Scan is
+   *     being initiated, and **false** indicates that no Device Scan is being initiated.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -856,10 +980,12 @@ declare namespace connection {
   function isBluetoothDiscovering(): boolean;
 
   /**
-   * Obtains the profile UUIDs supported by the local device.
+   * Obtains the profile UUIDs of the local device. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { AsyncCallback<Array<ProfileUuids>> } callback - the callback of getLocalProfileUuids.
+   * @param { AsyncCallback<Array<ProfileUuids>> } callback - Callback used to return the result. If the operation is
+   *     successful, **err** is **undefined**, and **data** is the set of profile protocol capabilities obtained.
+   *     Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -879,10 +1005,10 @@ declare namespace connection {
   function getLocalProfileUuids(callback: AsyncCallback<Array<ProfileUuids>>): void;
 
   /**
-   * Obtains the profile UUIDs supported by the local device.
+   * Obtains the profile UUIDs of the local device. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @returns { Promise<Array<ProfileUuids>> } Returns the promise object.
+   * @returns { Promise<Array<ProfileUuids>> } Promise used to return the **ProfileUuids** array of the local device.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -902,11 +1028,18 @@ declare namespace connection {
   function getLocalProfileUuids(): Promise<Array<ProfileUuids>>;
 
   /**
-   * Obtains the profile UUIDs supported by the remote device.
+   * Obtains the profile protocol capabilities of the peer Bluetooth device, distinguished by UUID. This API uses an
+   * asynchronous callback to return the result.
+   *
+   * <br>- It is recommended that this method be called only for paired devices.
+   * <br>- Starting from API version 21, this API can be used to obtain the profile protocol capabilities by using the
+   * actual MAC address of the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { AsyncCallback<Array<ProfileUuids>> } callback - the callback of getRemoteProfileUuids.
+   * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @param { AsyncCallback<Array<ProfileUuids>> } callback - Callback used to return the result. If the UUIDs are
+   *     obtained successfully, **err** is **undefined** and the returned value is the set of profile protocol
+   *     capabilities; otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -933,11 +1066,17 @@ declare namespace connection {
   function getRemoteProfileUuids(deviceId: string, callback: AsyncCallback<Array<ProfileUuids>>): void;
 
   /**
-   * Obtains the profile UUIDs supported by the remote device.
+   * Obtains the profile protocol capabilities of the peer Bluetooth device, which are distinguished by UUID. This API
+   * uses a promise to return the result.
+   *
+   * <br>- It is recommended that this method be called only for paired devices.
+   * <br>- Starting from API version 21, this API can be used to obtain the profile protocol capabilities by using the
+   * actual MAC address of the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { Promise<Array<ProfileUuids>> } Returns the promise object.
+   * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { Promise<Array<ProfileUuids>> } Promise object used to return the set of supported profile protocol
+   *     capabilities.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -964,12 +1103,28 @@ declare namespace connection {
   function getRemoteProfileUuids(deviceId: string): Promise<Array<ProfileUuids>>;
 
   /**
-   * Connects all allowed bluetooth profiles between the local and remote device.
+   * Connects to the profiles (including A2DP, HFP, HID, and PAN) supported by the peer device. The Bluetooth subsystem
+   * identifies the profile types supported by the peer device. This API uses an asynchronous callback to return the
+   * result.
+   *
+   * <br>- For versions earlier than API version 26.0.0, call [connection.pairDevice]{@link connection.pairDevice} to
+   * initiate pairing first. This API can be called only once within 30 seconds after each pairing is initiated.
+   * <br>- Starting from API version 26.0.0, there is no time limit for calling this API for A2DP and HFP. You can call this
+   * API at any time after calling [connection.pairDevice]{@link connection.pairDevice} to initiate pairing. For HID,
+   * this API still needs to be called within 30 seconds after each pairing is initiated.
+   * <br>- Upon successful pairing, you are advised to call [getRemoteProfileUuids]{@link connection.getRemoteProfileUuids}
+   * to query the profiles supported by the target device. This API is called only if the target device supports the
+   * profile required by the application.
+   * <br>- This API must be used together with
+   * [connection.disconnectAllowedProfiles]{@link connection.disconnectAllowedProfiles}.
+   * <br>- Starting from API version 21, this API can be used to perform profile connection using the actual MAC address of
+   * the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH [since 11 - 15]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 16]
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { AsyncCallback<void> } callback - the callback result.
+   * @param { string } deviceId - MAC address of the peer device to connect, for example, "XX:XX:XX:XX:XX:XX".
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the connection is initiated
+   *     successfully, **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -995,12 +1150,26 @@ declare namespace connection {
   function connectAllowedProfiles(deviceId: string, callback: AsyncCallback<void>): void;
 
   /**
-   * Connects all allowed bluetooth profiles between the local and remote device.
+   * Connects to the profiles (including A2DP, HFP, HID, and PAN) supported by the peer device. The Bluetooth subsystem
+   * identifies the profile types supported by the peer device. This API uses a promise to return the result.
+   *
+   * <br>- For versions earlier than API version 26.0.0, call [connection.pairDevice]{@link connection.pairDevice} to
+   * initiate pairing first. This API can be called only once within 30 seconds after each pairing is initiated.
+   * <br>- Starting from API version 26.0.0, there is no time limit for calling this API for A2DP and HFP. You can call this
+   * API at any time after calling [connection.pairDevice]{@link connection.pairDevice} to initiate pairing. For HID,
+   * this API still needs to be called within 30 seconds after each pairing is initiated.
+   * <br>- Upon successful pairing, you are advised to call [getRemoteProfileUuids]{@link connection.getRemoteProfileUuids}
+   * to query the profiles supported by the target device. This API is called only if the target device supports the
+   * profile required by the application.
+   * <br>- This API must be used together with
+   * [connection.disconnectAllowedProfiles]{@link connection.disconnectAllowedProfiles}.
+   * <br>- Starting from API version 21, this API can be used to perform profile connection using the actual MAC address of
+   * the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH [since 11 - 15]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 16]
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - MAC address of the peer device to connect, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -1026,11 +1195,13 @@ declare namespace connection {
   function connectAllowedProfiles(deviceId: string): Promise<void>;
 
   /**
-   * Disconnects all allowed bluetooth profiles between the local and remote device.
+   * Disconnects all connected profiles for a remote device. This API uses an asynchronous callback to return the
+   * result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { AsyncCallback<void> } callback - the callback result.
+   * @param { string } deviceId - Address of the remote device to disconnect, for example, XX:XX:XX:XX:XX:XX.
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+   *     **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1054,11 +1225,17 @@ declare namespace connection {
   function disconnectAllowedProfiles(deviceId: string, callback: AsyncCallback<void>): void;
 
   /**
-   * Get remote device battery information.
+   * Obtains the battery information of the peer Bluetooth device. This API uses a promise to return the result
+   * asynchronously.
+   *
+   * <br>- Changes in the battery information of the peer Bluetooth device are obtained through the callback result of
+   * [on('batteryChange')]{@link connection.on(type: 'batteryChange', callback: Callback<BatteryInfo>)}.
+   * <br>- Starting from API version 21, this API can be used to obtain the battery information by using the actual MAC
+   * address of the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { Promise<BatteryInfo> } Returns battery info.
+   * @param { string } deviceId - MAC address of the peer Bluetooth device, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { Promise<BatteryInfo> } Promise object used to return the battery information object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -1075,11 +1252,11 @@ declare namespace connection {
   function getRemoteDeviceBatteryInfo(deviceId: string): Promise<BatteryInfo>;
 
   /**
-   * Obtains the product ID of a remote device.
+   * Obtains the product ID of a remote Bluetooth device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH [since 11 - 15]
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { string } Returns the remote device's product ID.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @returns { string } Product ID obtained.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 11 - 15]
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1103,12 +1280,19 @@ declare namespace connection {
   function getRemoteProductId(deviceId: string): string;
 
   /**
-   * Disconnects all allowed bluetooth profiles between the local and remote device.
+   * Disconnects the profiles supported by the peer device. This API uses a promise to return the result.
+   *
+   * <br>- For non-system apps, this API must be used together with
+   * [connection.connectAllowedProfiles]{@link connection.connectAllowedProfiles}. If this API is directly called, error
+   * code 2900099 will be returned. For non-system apps, this API can only be used to disconnect from the A2DP and HFP
+   * profiles. Other profiles involve system app functions and can only be operated by system apps.
+   * <br>- System apps can directly call this API to disconnect from all connected profiles, including A2DP, HFP, HID, and
+   * PAN.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH [since 11 - 24]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 26.0.0]
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - MAC address of the peer device to disconnect, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -1134,12 +1318,16 @@ declare namespace connection {
   function disconnectAllowedProfiles(deviceId: string): Promise<void>;
 
   /**
-   * Modify remote device name.
+   * Sets the name of the peer Bluetooth device. The name cannot be an empty string; setting it to an empty string will
+   * fail. This API uses a promise to return the result asynchronously.
+   *
+   * <br>- It is recommended to call this method only for paired devices.
+   * <br>- Since API version 21, this API supports setting the name using the actual MAC address of the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { string } name - New device name. Max length is 64 bytes.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - MAC address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @param { string } name - New name of the peer device. The name length ranges from (0, 64], in bytes.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -1157,12 +1345,15 @@ declare namespace connection {
   function setRemoteDeviceName(deviceId: string, name: string): Promise<void>;
 
   /**
-   * Set remote device custom type.
+   * Sets the custom type for a remote Bluetooth device. This API is applicable to scenarios where Bluetooth settings or
+   * device management apps display or process devices by type (such as cars, headsets, and hearing aids). This API uses
+   * a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { DeviceType } type - Indicates device type.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @param { DeviceType } type - Device type to set.
+   * @returns { Promise<void> } Promise used to return the device type set. If the operation fails, an error code is
+   *     returned.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -1180,11 +1371,13 @@ declare namespace connection {
   function setRemoteDeviceType(deviceId: string, type: DeviceType): Promise<void>;
 
   /**
-   * Get remote device custom type.
+   * Obtains the custom type of a remote Bluetooth device set by **setRemoteDeviceType**. This API uses a promise to
+   * return the result. Starting from API version 18, this API does not verify the ohos.permission.ACCESS_BLUETOOTH
+   * permission.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 12 - 17]
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { Promise<DeviceType> } Returns the device type.
+   * @param { string } deviceId - MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @returns { Promise<DeviceType> } Promise used to return the device type obtained.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 12 - 17]
    * @throws { BusinessError } 202 - Permission verification failed.
@@ -1204,11 +1397,11 @@ declare namespace connection {
   function getRemoteDeviceType(deviceId: string): Promise<DeviceType>;
 
   /**
-   * Controls the actions of Bluetooth peripherals.
+   * Sends a control command to Bluetooth headsets during scanning. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { ControlDeviceActionParams } controlDeviceActionParams - Indicates the action for Bluetooth peripherals.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { ControlDeviceActionParams } controlDeviceActionParams - Bluetooth peripheral control information.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1232,10 +1425,15 @@ declare namespace connection {
   function controlDeviceAction(controlDeviceActionParams: ControlDeviceActionParams): Promise<void>;
 
   /**
-   * Get latest connection time of device.
+   * Obtains the time of the last connection to the peer Bluetooth device. This API uses a promise to return the result
+   * asynchronously.
    *
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @returns { Promise<long> } Returns latest connection time.
+   * <br>- Starting from API version 21, this API can be used to obtain the last connection time by using the actual MAC
+   * address of the peer device.
+   *
+   * @param { string } deviceId - MAC address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
+   * @returns { Promise<long> } Promise object that returns the time of the last connection to the peer Bluetooth
+   *     device, in the format of a UNIX timestamp in seconds.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
@@ -1255,11 +1453,13 @@ declare namespace connection {
   function getLastConnectionTime(deviceId: string): Promise<long>;
 
   /**
-   * update cloud devices.
+   * Updates cloud devices in Bluetooth settings. This API is applicable to device change restoration or cross-device
+   * synchronization scenarios, where the paired device information on the cloud needs to be synchronized to the local
+   * Bluetooth settings. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { TrustedPairedDevices } trustedPairedDevices - Indicates the cloud devices.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { TrustedPairedDevices } trustedPairedDevices - Cloud device list.
+   * @returns { Promise<void> } Promise used to return the result. If the setting fails, an error code is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1283,11 +1483,16 @@ declare namespace connection {
   function updateCloudBluetoothDevice(trustedPairedDevices: TrustedPairedDevices): Promise<void>;
 
   /**
-   * Generate out-of-band data of the local device.
+   * Obtains the out-of-band ([OOB](docroot://connectivity/bluetooth/terminology.md#oob)) communication data of the
+   * local device. After the generated OOB data is transmitted to the peer device through the out-of-band channel, the
+   * peer device can use the data to initiate a pairing process through
+   * [pairDeviceOutOfBand]{@link connection.pairDeviceOutOfBand}. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { BluetoothTransport } transport - Indicates the transport of a remote Bluetooth device.
-   * @returns { Promise<OobData> } Returns the out-of-band data.
+   * @param { BluetoothTransport } transport - Transport mode used for pairing with a peer device.
+   *     <br>- If BR/EDR is used, pass **TRANSPORT_BR_EDR**. If BLE is used, pass **TRANSPORT_LE**. Other
+   *     [BluetoothTransport]{@link connection.BluetoothTransport} types are not supported.
+   * @returns { Promise<OobData> } Promise used to return the OOB data of the local device.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1306,12 +1511,21 @@ declare namespace connection {
   function generateLocalOobData(transport: BluetoothTransport): Promise<OobData>;
 
   /**
-   * Obtain the virtual address of the corresponding device based on the hash value of the real address.
+   * Obtains the corresponding
+   * [virtual MAC address](docroot://connectivity/bluetooth/bluetooth-overview.md#bluetooth-device-address-type) based
+   * on the hash value of the
+   * [actual MAC address](docroot://connectivity/bluetooth/bluetooth-overview.md#bluetooth-device-address-type) of a
+   * paired device.
+   *
+   * When [HashAlgorithmType]{@link connection.HashAlgorithmType} is HASH_ALGORITHM_SHA256, use the uppercase actual MAC
+   * address to generate the corresponding hash value (64 hexadecimal digits) through the SHA256 algorithm, take the
+   * last 32 digits as the input, and the letters in the hash value are case-insensitive.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { HashAlgorithmType } algorithmType - Indicate the hash algorithm type.
-   * @param { string } hashValue - Indicate the hash value of the device MAC address.
-   * @returns { string } Returns the virtual mac address. For example, "11:22:33:AA:BB:FF".
+   * @param { HashAlgorithmType } algorithmType - Hash algorithm type.
+   * @param { string } hashValue - Hash value, for example, "c10b57deb2e1aafd255596e0d4fd6789".
+   * @returns { string } Returns the virtual MAC address of the device corresponding to the hash value, for example, "XX
+   *     :XX:XX:XX:XX:XX". The returned address is in uppercase.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1331,10 +1545,11 @@ declare namespace connection {
   function getVirtualAddressByHash(algorithmType: HashAlgorithmType, hashValue: string): string;
 
   /**
-   * Set the dfx data of car key.
+   * Notifies the Bluetooth module of the event that a vehicle key is used to add or delete a card, so that the
+   * Bluetooth module can record the corresponding maintenance and debugging (DFX) data for subsequent fault locating.
    *
-   * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-   * @param { CarKeyActionType } action - Indicates the action to set the data.
+   * @param { string } deviceId - MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @param { CarKeyActionType } action - Operation performed by the car key, for example, adding or deleting a card.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
@@ -1351,9 +1566,10 @@ declare namespace connection {
   function setCarKeyDfxData(deviceId: string, action: CarKeyActionType): void;
 
   /**
-   * Get the dfx data of car key.
+   * Obtains maintenance and debugging data of the car key, for example, maintenance and debugging data related to
+   * Bluetooth car key connection and pairing.
    *
-   * @returns { string } Returns the dfx data in character string format.
+   * @returns { string } Maintenance and debugging data of the car key in the form of a character string.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
@@ -1400,11 +1616,28 @@ declare namespace connection {
   function getBleMacByBrMac(brMac: string): string;
 
   /**
-   * Subscribe the event reported when a remote Bluetooth device is discovered.
+   * Subscribes to the Bluetooth device scan result reporting event. This API uses an asynchronous callback to return the result.
+   *
+   * <br>- The device types that can be scanned include classic Bluetooth devices and Bluetooth Low Energy devices.
+   * <br>- This reporting method supports obtaining only the device address information.
+   * <br>- It is recommended that you use the
+   * [connection.on('discoveryResult')]{@link connection.on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>)}
+   * scan reporting method supported since API version 18, which can obtain more device information, including the
+   * device address, device signal strength, device name, and device type.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { 'bluetoothDeviceFind' } type - Type of the discovering event to listen for.
-   * @param { Callback<Array<string>> } callback - Callback used to listen for the discovering event.
+   * @param { 'bluetoothDeviceFind' } type - Type of the event to subscribe to. The supported event is '
+   *     bluetoothDeviceFind', which indicates the Bluetooth device scan result reporting event. After
+   *     [connection.startBluetoothDiscovery]{@link connection.startBluetoothDiscovery} is called, device scanning
+   *     starts. If a device is scanned, this event is triggered.
+   * @param { Callback<Array<string>> } callback - Callback invoked to return the set of scanned device addresses.
+   *     <br>For information security purposes, the device address obtained here is a virtual MAC address.
+   *     <br>- The address of a paired device does not change.
+   *     <br>- If Bluetooth is restarted on the device, the re-obtained virtual address changes immediately.
+   *     <br>- If pairing is canceled, the Bluetooth subsystem determines the subsequent change timing based on the
+   *     actual usage of the address. If another application is using the address, it will not change immediately.
+   *     <br>- To persist the address, use
+   *     [access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1422,6 +1655,7 @@ declare namespace connection {
 
   /**
    * Subscribe the event reported when a remote Bluetooth device is discovered.
+   * This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<Array<string>> } callback - Callback used to listen for the discovering event.
@@ -1439,16 +1673,15 @@ declare namespace connection {
    */
   function onBluetoothDeviceFind(callback: Callback<Array<string>>): void;
   /**
-   * Unsubscribe the event reported when a remote Bluetooth device is discovered.
+   * Unsubscribes from Bluetooth device scan result reporting events.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { 'bluetoothDeviceFind' } type - Type of the discovering event to listen for.
-   * @param { Callback<Array<string>> } [callback] - Specifies the callback function notification for unsubscription.
-   * If the parameter is transferred, the parameter must be set to
-   * [connection.on('bluetoothDeviceFind')]
-   * {@link connection.on(type:'bluetoothDeviceFind', callback: Callback<Array<string>>)}
-  The callback functions in * are the same. If no parameter is transferred, all callback function notifications
-   * corresponding to the type are unsubscribed from.
+   * @param { 'bluetoothDeviceFind' } type - Type of the event callback. The supported event is 'bluetoothDeviceFind',
+   *     which indicates the Bluetooth device scan result reporting event.
+   * @param { Callback<Array<string>> } [callback] - Callback for the Bluetooth device scan result reporting event.
+   *     <br>If this parameter is passed, it must be the same as the callback in
+   *     [connection.on('bluetoothDeviceFind')]{@link connection.on(type: 'bluetoothDeviceFind', callback: Callback<Array<string>>)}.
+   *     If this parameter is not passed, all callbacks registered for this type are unsubscribed.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1483,12 +1716,20 @@ declare namespace connection {
   function offBluetoothDeviceFind(callback?: Callback<Array<string>>): void;
 
   /**
-   * Subscribe the event reported when a remote Bluetooth device is discovered.
+   * Subscribes to the Bluetooth device scan result reporting event. This API uses an asynchronous callback to return
+   * the result.
+   *
+   * <br>- The device types that can be scanned include classic Bluetooth devices and Bluetooth Low Energy devices.
+   * <br>- This reporting method supports obtaining the device address, device signal strength, device name, and device
+   * type.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC [since 12 - 17]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 18]
-   * @param { 'discoveryResult' } type - Type of the discovering event to listen for.
-   * @param { Callback<Array<DiscoveryResult>> } callback - Callback used to listen for the discovering event.
+   * @param { 'discoveryResult' } type - Event callback type. The supported event is 'discoveryResult', which indicates
+   *     the Bluetooth device scan result reporting event. After
+   *     [connection.startBluetoothDiscovery]{@link connection.startBluetoothDiscovery} is called, device scan starts.
+   *     If a device is scanned, this event is triggered.
+   * @param { Callback<Array<DiscoveryResult>> } callback - Callback invoked to return the set of scan results.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1506,6 +1747,7 @@ declare namespace connection {
 
   /**
    * Subscribe the event reported when a remote Bluetooth device is discovered.
+   * This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<Array<DiscoveryResult>> } callback - Callback used to listen for the discovering event.
@@ -1522,17 +1764,17 @@ declare namespace connection {
    */
   function onDiscoveryResult(callback: Callback<Array<DiscoveryResult>>): void;
   /**
-   * Unsubscribe the event reported when a remote Bluetooth device is discovered.
+   * Unsubscribes from Bluetooth device scan result reporting events.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC [since 12 - 17]
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 18]
-   * @param { 'discoveryResult' } type - Type of the discovering event to listen for.
-   * @param { Callback<Array<DiscoveryResult>> } [callback] - Specifies the callback function notification for
-   *     unsubscription.
-   * If the parameter is transferred, the parameter must be set to
-   * [connection.on('discoveryResult')]{@link connection.on(type:'discoveryResult', callback: Callback<Array<DiscoveryResult>>)}
-  The callback functions in * are the same. If no parameter is transferred, all callback function notifications
-   * corresponding to the type are unsubscribed from.
+   * @param { 'discoveryResult' } type - Event callback type. The supported event is 'discoveryResult', which indicates
+   *     the Bluetooth device scan result reporting event.
+   * @param { Callback<Array<DiscoveryResult>> } [callback] - Callback for the Bluetooth device scan result reporting
+   *     event.
+   *     <br>If this parameter is passed, it must be the same as the callback in
+   *     [connection.on('discoveryResult')]{@link connection.on(type: 'discoveryResult', callback: Callback<Array<DiscoveryResult>>)}.
+   *     If this parameter is not passed, all callbacks corresponding to this type are unsubscribed.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1567,11 +1809,14 @@ declare namespace connection {
   function offDiscoveryResult(callback?: Callback<Array<DiscoveryResult>>): void;
 
   /**
-   * Subscribe the event reported when a remote Bluetooth device is bonded.
+   * Subscribes to Bluetooth pairing status change events. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { 'bondStateChange' } type - Type of the bond state event to listen for.
-   * @param { Callback<BondStateParam> } callback - Callback used to listen for the bond state event.
+   * @param { 'bondStateChange' } type - Type of the event to subscribe to. The supported event is 'bondStateChange',
+   *     which indicates a Bluetooth pairing status change event.
+   *     <br>This event is triggered when [connection.pairDevice]{@link connection.pairDevice} is called to initiate
+   *     pairing, or when the local device receives a pairing request from another device.
+   * @param { Callback<BondStateParam> } callback - Callback invoked to return the pairing status result.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1588,6 +1833,7 @@ declare namespace connection {
 
   /**
    * Subscribe the event reported when a remote Bluetooth device is bonded.
+   * This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<BondStateParam> } callback - Callback used to listen for the bond state event.
@@ -1605,16 +1851,15 @@ declare namespace connection {
    */
   function onBondStateChange(callback: Callback<BondStateParam>): void;
   /**
-   * Unsubscribe the event reported when a remote Bluetooth device is bonded.
+   * Unsubscribes from the Bluetooth pairing state change event.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { 'bondStateChange' } type - Type of the bond state event to listen for.
-   * @param { Callback<BondStateParam> } [callback] - Specifies the callback function notification for unsubscription.
-   * If the parameter is transferred, the parameter must be set to
-   * [connection.on('bondStateChange')]
-   * {@link connection.on(type:'bondStateChange', callback: Callback<BondStateParam>)}
-  The callback functions in * are the same. If no parameter is transferred, all callback function notifications
-   * corresponding to the type are unsubscribed from.
+   * @param { 'bondStateChange' } type - Type of the event callback. The supported event is 'bondStateChange', which
+   *     indicates the Bluetooth pairing state change event.
+   * @param { Callback<BondStateParam> } [callback] - Callback for the Bluetooth pairing state change event.
+   *     <br>If this parameter is passed, it must be the same as the callback in
+   *     [connection.on('bondStateChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'bondStateChange', callback: Callback<BondStateParam>)}.
+   *     If this parameter is not passed, all callbacks registered for this type are unsubscribed.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1649,11 +1894,15 @@ declare namespace connection {
   function offBondStateChange(callback?: Callback<BondStateParam>): void;
 
   /**
-   * Subscribe the event of a pairing request from a remote Bluetooth device.
+   * Subscribes to the pairing request event. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { 'pinRequired' } type - Type of the pairing request event to listen for.
-   * @param { Callback<PinRequiredParam> } callback - Callback used to listen for the pairing request event.
+   * @param { 'pinRequired' } type - Event type. The value **pinRequired** indicates a pairing request event. This event
+   *     is triggered when [connection.pairDevice]{@link connection.pairDevice} is called to initiate pairing or the
+   *     local device receives a pairing request from another device. After receiving a pairing request, you can call
+   *     [connection.setDevicePairingConfirmation]{@link connection.setDevicePairingConfirmation} to accept or reject
+   *     the request.
+   * @param { Callback<PinRequiredParam> } callback - Callback used to return the pairing request.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1669,6 +1918,7 @@ declare namespace connection {
 
   /**
    * Subscribe the event of a pairing request from a remote Bluetooth device.
+   * This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<PinRequiredParam> } callback - Callback used to listen for the pairing request event.
@@ -1685,15 +1935,15 @@ declare namespace connection {
    */
   function onPinRequired(callback: Callback<PinRequiredParam>): void;
   /**
-   * Unsubscribe the event of a pairing request from a remote Bluetooth device.
+   * Unsubscribes from the pairing request event.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { 'pinRequired' } type - Type of the pairing request event to listen for.
-   * @param { Callback<PinRequiredParam> } [callback] - Specifies the callback function notification for unsubscription.
-   * If the parameter is transferred, the parameter must be set to
-   * in [connection.on('pinRequired')]{@link connection.on(type:'pinRequired', callback: Callback<PinRequiredParam>)}
-  The callback functions of * are the same. If no parameter is transferred, all callback function notifications
-   * corresponding to the type are unsubscribed from.
+   * @param { 'pinRequired' } type - Type of the event callback. The supported event is 'pinRequired', which indicates
+   *     the pairing request event.
+   * @param { Callback<PinRequiredParam> } [callback] - Callback for the pairing request event.
+   *     <br>If this parameter is passed, it must be the same as the callback in
+   *     [connection.on('pinRequired')]{@link connection.on(type: 'pinRequired', callback: Callback<PinRequiredParam>)}.
+   *     If this parameter is not passed, all callbacks for this type are unsubscribed.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1726,11 +1976,14 @@ declare namespace connection {
   function offPinRequired(callback?: Callback<PinRequiredParam>): void;
 
   /**
-   * Subscribe the event of battery state changed from a remote device.
+   * Subscribes to the battery information change event of the peer device. This API uses an asynchronous callback to
+   * return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { 'batteryChange' } type - Type of the battery event to listen for.
-   * @param { Callback<BatteryInfo> } callback - Callback used to listen.
+   * @param { 'batteryChange' } type - Event callback type. The supported event is 'batteryChange', which indicates the
+   *     battery information change event of the peer device. This event is triggered when the device notifies a battery
+   *     change.
+   * @param { Callback<BatteryInfo> } callback - Callback invoked to return the battery information.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 2900099 - Operation failed.
@@ -1742,6 +1995,7 @@ declare namespace connection {
 
   /**
    * Subscribe the event of battery state changed from a remote device.
+   * This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<BatteryInfo> } callback - Callback used to listen.
@@ -1755,15 +2009,15 @@ declare namespace connection {
   function onBatteryChange(callback: Callback<BatteryInfo>): void;
 
   /**
-   * Unsubscribe the event of battery state changed from a remote device.
+   * Unsubscribes from the battery information change event of the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { 'batteryChange' } type - Type of the battery event to listen for.
-   * @param { Callback<BatteryInfo> } [callback] - Specifies the callback function notification for unsubscription.
-   * If the parameter is transferred, the parameter must be set to
-   * in [connection.on('batteryChange')]{@link connection.on(type:'batteryChange', callback: Callback<BatteryInfo>)}
-   * The callback functions are the same. If no parameter is transferred, all callback function notifications
-   * corresponding to the type are unsubscribed from.
+   * @param { 'batteryChange' } type - Type of the event to unsubscribe from. The supported event is 'batteryChange',
+   *     which indicates the battery information change event of the peer device.
+   * @param { Callback<BatteryInfo> } [callback] - Callback for the battery information change event.
+   *     <br>If this parameter is passed, it must be the same as the callback in
+   *     [connection.on('batteryChange')]{@link connection.on(type: 'batteryChange', callback: Callback<BatteryInfo>)}.
+   *     If this parameter is not passed, all callbacks subscribed for this type are unsubscribed.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 2900099 - Operation failed.
@@ -1788,10 +2042,13 @@ declare namespace connection {
   function offBatteryChange(callback?: Callback<BatteryInfo>): void;
 
   /**
-   * Subscribe to an event indicating that the scanning mode of the local device has changed.
+   * Subscribes to the Bluetooth scan mode change event. This API uses an asynchronous callback to return the result. After
+   * [setBluetoothScanMode]{@link connection.setBluetoothScanMode} is called to change the current Bluetooth scan mode,
+   * if this event is subscribed, the callback function carrying the latest scan mode is invoked.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<ScanMode> } callback - Callback used to listen.
+   * @param { Callback<ScanMode> } callback - Callback invoked to return the latest Bluetooth scan mode after the
+   *     change.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1807,10 +2064,13 @@ declare namespace connection {
   function onScanModeChange(callback: Callback<ScanMode>): void;
 
   /**
-   * Unsubscribe to an event indicating that the scanning mode of the local device has changed.
+   * Unsubscribes from the Bluetooth scan mode change event.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<ScanMode> } [callback] - Callback used to listen.
+   * @param { Callback<ScanMode> } [callback] - Callback for the Bluetooth scan mode change event to unsubscribe from.
+   *     <br>If this parameter is passed, it must be the same as the callback in
+   *     [connection.onScanModeChange]{@link connection.onScanModeChange(callback: Callback<ScanMode>)}. If this
+   *     parameter is not passed, all callbacks for the Bluetooth scan mode change event are unsubscribed from.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1826,10 +2086,15 @@ declare namespace connection {
   function offScanModeChange(callback?: Callback<ScanMode>): void;
 
   /**
-   * Subscribe the event of acl state changed from a remote device.
+   * Subscribes to the Bluetooth ACL link connection status change event. If this event is subscribed to, a callback
+   * containing the address and connection status of the corresponding device will be received when the Bluetooth ACL
+   * link is connected or disconnected. This API uses an asynchronous callback to return the result.
+   *
+   * **Required Permission:** ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and
+   * ohos.permission.GET_BLUETOOTH_PEERS_MAC)
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<AclStateResult> } callback - Callback used to listen.
+   * @param { Callback<AclStateResult> } callback - Callback used to return the Bluetooth ACL link connection status.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1846,10 +2111,16 @@ declare namespace connection {
   function onAclStateChange(callback: Callback<AclStateResult>): void;
 
   /**
-   * Unsubscribe the event of acl state changed from a remote device.
+   * Unsubscribes from the Bluetooth ACL link connection state change event.
+   *
+   * **Required Permission:** ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and
+   * ohos.permission.GET_BLUETOOTH_PEERS_MAC)
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<AclStateResult> } [callback] - Callback used to listen.
+   * @param { Callback<AclStateResult> } [callback] - Callback for the Bluetooth ACL connection state change event.
+   *     <br>If this parameter is passed, it must be the same as the callback in
+   *     [connection.onAclStateChange]{@link connection.onAclStateChange(callback: Callback<AclStateResult>)}. If this
+   *     parameter is not passed, all callbacks for the Bluetooth ACL connection state change event are unsubscribed.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1866,7 +2137,7 @@ declare namespace connection {
   function offAclStateChange(callback?: Callback<AclStateResult>): void;
 
   /**
-   * Bond state change parameters.
+   * Describes the parameter structure of the pairing state result.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -1876,7 +2147,7 @@ declare namespace connection {
    */
   interface BondStateParam {
     /**
-     * Address of a Bluetooth device.
+     * Address of the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1886,7 +2157,7 @@ declare namespace connection {
      */
     deviceId: string;
     /**
-     * Bond state of the device.
+     * Pairing status.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1896,7 +2167,7 @@ declare namespace connection {
      */
     state: BondState;
     /**
-     * Cause of unbond.
+     * Reason why the pairing fails.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1906,7 +2177,8 @@ declare namespace connection {
      */
     cause: UnbondCause;
     /**
-     * Cause message of unbond.
+     * Specific reason why the pairing fails. For example, when the local service proactively deletes the pairing,
+     * **USER_REMOVED** is returned.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1917,7 +2189,7 @@ declare namespace connection {
   }
 
   /**
-   * Describes the bond key param.
+   * Describes the parameter structure of a pairing request.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -1926,7 +2198,7 @@ declare namespace connection {
    */
   interface PinRequiredParam {
     /**
-     * ID of the device to pair.
+     * Address of the peer device to pair.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1935,7 +2207,7 @@ declare namespace connection {
      */
     deviceId: string;
     /**
-     * Key for the device pairing.
+     * PIN code used in the pairing process.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1944,7 +2216,7 @@ declare namespace connection {
      */
     pinCode: string;
     /**
-     * Indicates the pairing type to a peer device.
+     * Type of the device to pair.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -1956,7 +2228,7 @@ declare namespace connection {
   }
 
   /**
-   * Describes the class of a bluetooth device.
+   * Describes the type of a Bluetooth device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -1966,7 +2238,7 @@ declare namespace connection {
    */
   interface DeviceClass {
     /**
-     * Major classes of Bluetooth devices.
+     * Main class. This is a standard field in the Bluetooth protocol.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1976,7 +2248,8 @@ declare namespace connection {
      */
     majorClass: MajorClass;
     /**
-     * Major and minor classes of Bluetooth devices.
+     * Subclass, which is further classified based on the major class. This is a standard field in the Bluetooth
+     * protocol.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1986,7 +2259,9 @@ declare namespace connection {
      */
     majorMinorClass: MajorMinorClass;
     /**
-     * Class of the device.
+     * Class of the Bluetooth device. This is a standard field in the Bluetooth protocol. It includes the
+     * [MajorClass]{@link @ohos.bluetooth.constant:constant.MajorClass},
+     * [MajorMinorClass]{@link @ohos.bluetooth.constant:constant.MajorMinorClass}, and supported major services.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1998,7 +2273,7 @@ declare namespace connection {
   }
 
   /**
-   * Enum for the transport of a remote device
+   * Enumerates the device transport types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -2007,7 +2282,7 @@ declare namespace connection {
    */
   enum BluetoothTransport {
     /**
-     * The value of bluetooth transport BR/EDR.
+     * Transport mode of a classic Bluetooth (Basic Rate/Enhanced Data Rate, BR/EDR) device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2016,7 +2291,7 @@ declare namespace connection {
      */
     TRANSPORT_BR_EDR = 0,
     /**
-     * The value of bluetooth transport LE.
+     * Transport mode of a Bluetooth Low Energy (BLE) device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2025,7 +2300,9 @@ declare namespace connection {
      */
     TRANSPORT_LE = 1,
     /**
-     * The value of bluetooth transport DUAL.
+     * Transport mode of a dual-mode device that supports both classic Bluetooth (BR/EDR) and Bluetooth Low Energy (BLE).
+     * The device can select either classic Bluetooth (BR/EDR) or Bluetooth Low Energy (BLE) for communication as
+     * needed.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2034,7 +2311,7 @@ declare namespace connection {
      */
     TRANSPORT_DUAL = 2,
     /**
-     * The unknown bluetooth transport.
+     * Unknown device transport mode.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2045,7 +2322,7 @@ declare namespace connection {
   }
 
   /**
-   * The enum of BR scan mode.
+   * Enumerates the scan modes. The mode determines whether the device is discoverable or connectable.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -2055,7 +2332,7 @@ declare namespace connection {
    */
   enum ScanMode {
     /**
-     * Indicates the scan mode is none
+     * Not discoverable or connectable.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2065,7 +2342,7 @@ declare namespace connection {
      */
     SCAN_MODE_NONE = 0,
     /**
-     * Indicates the scan mode is connectable
+     * Connectable.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2075,7 +2352,7 @@ declare namespace connection {
      */
     SCAN_MODE_CONNECTABLE = 1,
     /**
-     * Indicates the scan mode is general discoverable
+     * Generally discoverable, and can be discovered for a long time.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2084,7 +2361,7 @@ declare namespace connection {
      */
     SCAN_MODE_GENERAL_DISCOVERABLE = 2,
     /**
-     * Indicates the scan mode is limited discoverable
+     * Limited discoverable, and discoverable for a certain period of time.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2093,7 +2370,7 @@ declare namespace connection {
      */
     SCAN_MODE_LIMITED_DISCOVERABLE = 3,
     /**
-     * Indicates the scan mode is connectable and general discoverable
+     * Connectable and generally discoverable.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2103,7 +2380,7 @@ declare namespace connection {
      */
     SCAN_MODE_CONNECTABLE_GENERAL_DISCOVERABLE = 4,
     /**
-     * Indicates the scan mode is connectable and limited discoverable
+     * Connectable and limited discoverable.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2114,7 +2391,7 @@ declare namespace connection {
   }
 
   /**
-   * The enum of bond state.
+   * Enumerates the bond states.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -2125,7 +2402,7 @@ declare namespace connection {
    */
   enum BondState {
     /**
-     * Indicate the bond state is invalid
+     * Unpaired.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2136,7 +2413,7 @@ declare namespace connection {
      */
     BOND_STATE_INVALID = 0,
     /**
-     * Indicate the bond state is bonding
+     * Pairing.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2147,7 +2424,7 @@ declare namespace connection {
      */
     BOND_STATE_BONDING = 1,
     /**
-     * Indicate the bond state is bonded
+     * Paired.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2160,7 +2437,7 @@ declare namespace connection {
   }
 
   /**
-   * Enum for the type of pairing to a remote device
+   * Enumerates the Bluetooth pairing types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -2170,7 +2447,7 @@ declare namespace connection {
    */
   enum PinType {
     /**
-     * The user needs to enter the pin code displayed on the peer device.
+     * The user needs to enter the PIN displayed on the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2180,7 +2457,7 @@ declare namespace connection {
      */
     PIN_TYPE_ENTER_PIN_CODE = 0,
     /**
-     * The user needs to enter the passkey displayed on the peer device.
+     * The user needs to enter the PASSKEY displayed on the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2190,7 +2467,7 @@ declare namespace connection {
      */
     PIN_TYPE_ENTER_PASSKEY = 1,
     /**
-     * The user needs to confirm the passkey displayed on the local device.
+     * The user needs to confirm the PASSKEY displayed on the local device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2200,7 +2477,7 @@ declare namespace connection {
      */
     PIN_TYPE_CONFIRM_PASSKEY = 2,
     /**
-     * The user needs to accept or deny the pairing request.
+     * There is no PASSKEY, and the user needs to accept or reject the pairing request.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2210,7 +2487,7 @@ declare namespace connection {
      */
     PIN_TYPE_NO_PASSKEY_CONSENT = 3,
     /**
-     * The user needs to enter the passkey displayed on the local device on the peer device.
+     * The user needs to enter the PASSKEY displayed on the local device on the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2220,7 +2497,7 @@ declare namespace connection {
      */
     PIN_TYPE_NOTIFY_PASSKEY = 4,
     /**
-     * The user needs to enter the pin code displayed on the peer device, used for bluetooth 2.0.
+     * The user needs to enter the PIN displayed on the peer device for Bluetooth 2.0 devices.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2230,7 +2507,7 @@ declare namespace connection {
      */
     PIN_TYPE_DISPLAY_PIN_CODE = 5,
     /**
-     * The user needs to accept or deny the OOB pairing request.
+     * The user needs to accept or reject the out of band (OOB) pairing request.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2240,7 +2517,7 @@ declare namespace connection {
      */
     PIN_TYPE_OOB_CONSENT = 6,
     /**
-     * The user needs to enter the 16-digit pin code displayed on the peer device.
+     * The user needs to enter the 16-digit PIN displayed on the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2252,7 +2529,7 @@ declare namespace connection {
   }
 
   /**
-   * Describes the contents of the discovery results
+   * Scan result reported after a device is discovered.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi [since 12 - 17]
@@ -2263,7 +2540,16 @@ declare namespace connection {
    */
   interface DiscoveryResult {
     /**
-     * Identify of the discovered device
+     * Address of the discovered device.
+     *
+     * For information security purposes, the device address obtained here is a virtual MAC address.
+     *
+     * <br>- The address of a paired device does not change.
+     * <br>- If the Bluetooth switch of the device is restarted, the virtual address obtained again changes immediately.
+     * <br>- If pairing is canceled, the Bluetooth subsystem decides when to change the address later based on the actual
+     * usage of the address. If another application is using the address, it is not changed immediately.
+     * <br>- To persist this address, use the
+     * [access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId} method.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 12 - 17]
@@ -2274,7 +2560,7 @@ declare namespace connection {
      */
     deviceId: string;
     /**
-     * RSSI of the remote device
+     * Signal strength of the discovered device, in dBm.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 12 - 17]
@@ -2285,7 +2571,7 @@ declare namespace connection {
      */
     rssi: int;
     /**
-     * The local name of the device
+     * Name of the discovered device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 12 - 17]
@@ -2296,7 +2582,7 @@ declare namespace connection {
      */
     deviceName: string;
     /**
-     * The class of the device
+     * Type of the discovered device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 12 - 17]
@@ -2317,7 +2603,10 @@ declare namespace connection {
   }
 
   /**
-   * Describes the contents of the battery information.
+   * Describes the battery level of a device.
+   *
+   * Only devices that support the specific **Attention** (AT) command (including +XEVENT and IPHONEACCEV) can report
+   * valid battery level information.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -2326,7 +2615,7 @@ declare namespace connection {
    */
   interface BatteryInfo {
     /**
-     * Identify of the discovery device.
+     * MAC address of the remote device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2336,7 +2625,8 @@ declare namespace connection {
      */
     deviceId: string;
     /**
-     * Electricity value of the general device. {@code -1} means no power information.
+     * Battery level of the device. The value range is [0, 100], in percentage (%). If the value is **-1**, no battery
+     * level is available.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2345,7 +2635,8 @@ declare namespace connection {
      */
     batteryLevel: int;
     /**
-     * Electricity value of the left ear. {@code -1} means no power information.
+     * Battery level of the left earbud if the device is a Bluetooth earbud. The value range is [0, 100], in percentage
+     * (%). If the value is **-1**, no battery level is available.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2354,7 +2645,7 @@ declare namespace connection {
      */
     leftEarBatteryLevel: int;
     /**
-     * The charge state of the left ear.
+     * Charging status of the left earbud if the device is a Bluetooth earbud.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2363,7 +2654,8 @@ declare namespace connection {
      */
     leftEarChargeState: DeviceChargeState;
     /**
-     * Electricity value of the right ear. {@code -1} means no power information.
+     * Battery level of the right earbud if the device is a Bluetooth earbud. The value range is [0, 100], in percentage
+     * (%). If the value is **-1**, no battery level is available.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2372,7 +2664,7 @@ declare namespace connection {
      */
     rightEarBatteryLevel: int;
     /**
-     * The charge state of the right ear.
+     * Charging status of the right earbud if the device is a Bluetooth earbud.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2381,7 +2673,8 @@ declare namespace connection {
      */
     rightEarChargeState: DeviceChargeState;
     /**
-     * Electricity value of the box. {@code -1} means no power information.
+     * Battery level of the earbud compartment if the device is a Bluetooth earbud. The value range is [0, 100], in
+     * percentage (%). If the value is **-1**, no battery level is available.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2390,7 +2683,7 @@ declare namespace connection {
      */
     boxBatteryLevel: int;
     /**
-     * The charge state of the box.
+     * Charging status of the earbud compartment if the device is a Bluetooth earbud.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2401,7 +2694,7 @@ declare namespace connection {
   }
 
   /**
-   * Enum for the charge state.
+   * Enumerates the current charging states of a device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -2410,7 +2703,7 @@ declare namespace connection {
    */
   enum DeviceChargeState {
     /**
-     * Not support super charge, and not charged.
+     * The device that does not support super fast charging is currently not being charged.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2419,7 +2712,7 @@ declare namespace connection {
      */
     DEVICE_NORMAL_CHARGE_NOT_CHARGED = 0,
     /**
-     * Not support super charge, and in charging.
+     * The device that does not support super fast charging is currently being charged.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2428,7 +2721,7 @@ declare namespace connection {
      */
     DEVICE_NORMAL_CHARGE_IN_CHARGING = 1,
     /**
-     * Support super charge, and not charged.
+     * The device that supports super fast charging is currently not being charged.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2437,7 +2730,7 @@ declare namespace connection {
      */
     DEVICE_SUPER_CHARGE_NOT_CHARGED = 2,
     /**
-     * Support super charge, and in charging.
+     * The device that supports super fast charging is currently being charged.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2448,7 +2741,7 @@ declare namespace connection {
   }
 
   /**
-   * Enum for the custom type of remote device.
+   * Enumerates the custom types of a remote Bluetooth device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -2458,7 +2751,7 @@ declare namespace connection {
    */
   enum DeviceType {
     /**
-     * Default type, the type is consistent with COD.
+     * Default device type, which is the same as the original type.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2468,7 +2761,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_DEFAULT = 0,
     /**
-     * Car bluetooth.
+     * Car.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2478,7 +2771,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_CAR = 1,
     /**
-     * Headset bluetooth.
+     * Headset.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2488,7 +2781,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_HEADSET = 2,
     /**
-     * Hearing Aid.
+     * Hearing aid.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2498,7 +2791,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_HEARING = 3,
     /**
-     * Glasses device.
+     * Glasses.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2508,7 +2801,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_GLASSES = 4,
     /**
-     * Watch device.
+     * Watch.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2518,7 +2811,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_WATCH = 5,
     /**
-     * Speaker device.
+     * Speaker.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2528,7 +2821,7 @@ declare namespace connection {
      */
     DEVICE_TYPE_SPEAKER = 6,
     /**
-     * Others bluetooth.
+     * Other device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2540,7 +2833,7 @@ declare namespace connection {
   }
 
   /**
-   * Enum for cause of unbond.
+   * Enumerates the causes of pairing failure.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -2550,7 +2843,8 @@ declare namespace connection {
    */
   enum UnbondCause {
     /**
-     * User proactively removed device.
+     * The user removed the device. If the pairing state [BondState]{@link connection.BondState} is bonded, it also
+     * indicates that pairing is successful.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2560,7 +2854,7 @@ declare namespace connection {
      */
     USER_REMOVED = 0,
     /**
-     * Remote device shut down.
+     * The peer device is offline. For example, Bluetooth is disabled on the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2569,7 +2863,7 @@ declare namespace connection {
      */
     REMOTE_DEVICE_DOWN = 1,
     /**
-     * Wrong PIN code.
+     * Authentication failed. For example, the keys of the two devices do not match.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2578,7 +2872,7 @@ declare namespace connection {
      */
     AUTH_FAILURE = 2,
     /**
-     * Remote device rejected.
+     * Authentication was rejected. For example, the peer device rejected the pairing request.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2587,7 +2881,7 @@ declare namespace connection {
      */
     AUTH_REJECTED = 3,
     /**
-     * Internal error.
+     * An internal error occurred. For example, the device does not support pairing, or the pairing process timed out.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -2597,7 +2891,7 @@ declare namespace connection {
     INTERNAL_ERROR = 4
   }
   /**
-   * Describes information about controlling the Bluetooth peripheral.
+   * Defines the configuration parameters of the control command.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -2607,7 +2901,7 @@ declare namespace connection {
    */
   interface ControlDeviceActionParams {
     /**
-     * Indicates the address of the peripheral.
+     * Address of the device to be controlled, for example, XX:XX:XX:XX:XX:XX.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2617,7 +2911,7 @@ declare namespace connection {
      */
     deviceId: string;
     /**
-     * Indicates the control type.
+     * Control type.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2627,7 +2921,7 @@ declare namespace connection {
      */
     type: ControlType;
     /**
-     * Indicates the control value.
+     * Control action.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2637,7 +2931,7 @@ declare namespace connection {
      */
     typeValue: ControlTypeValue;
     /**
-     * Indicates the control object.
+     * Control object.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2649,7 +2943,7 @@ declare namespace connection {
   }
 
   /**
-   * Describes the control type.
+   * Enumerates control types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -2659,7 +2953,7 @@ declare namespace connection {
    */
   enum ControlType {
     /**
-     * Indicates the control command of play.
+     * Play
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2669,7 +2963,7 @@ declare namespace connection {
      */
     PLAY = 0,
     /**
-     * Indicates the control command of vibration.
+     * Vibration
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2679,7 +2973,7 @@ declare namespace connection {
      */
     VIBRATE = 1,
     /**
-     * Indicates the control command of flash.
+     * Flash
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2689,7 +2983,7 @@ declare namespace connection {
      */
     FLASH = 2,
     /**
-     * Indicates the control command of lock.
+     * Lock
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2699,7 +2993,7 @@ declare namespace connection {
      */
     LOCK = 3,
     /**
-     * Indicates the control command of erase.
+     * Erase
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2711,7 +3005,7 @@ declare namespace connection {
   }
 
   /**
-   * Describes the control type value.
+   * Enumerates control actions.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -2721,7 +3015,7 @@ declare namespace connection {
    */
   enum ControlTypeValue {
     /**
-     * Indicates the action of disable.
+     * Disable
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2731,7 +3025,7 @@ declare namespace connection {
      */
     DISABLE = 0,
     /**
-     * Indicates the action of enable.
+     * Enable
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2741,7 +3035,7 @@ declare namespace connection {
      */
     ENABLE = 1,
     /**
-     * Indicates the action of query.
+     * Query
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2753,7 +3047,7 @@ declare namespace connection {
   }
 
   /**
-   * Describes the control object.
+   * Enumerates control objects.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -2763,7 +3057,7 @@ declare namespace connection {
    */
   enum ControlObject {
     /**
-     * Control object of left ear.
+     * Left earbud.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2773,7 +3067,7 @@ declare namespace connection {
      */
     LEFT_EAR = 0,
     /**
-     * Control object of right ear.
+     * Right earbud.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2783,7 +3077,7 @@ declare namespace connection {
      */
     RIGHT_EAR = 1,
     /**
-     * Control object of left and right ear.
+     * Left and right earbuds.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2795,7 +3089,7 @@ declare namespace connection {
   }
 
   /**
-   * Describes the cloud pair device.
+   * Defines the cloud device list.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -2805,9 +3099,8 @@ declare namespace connection {
    */
   interface TrustedPairedDevices {
     /**
-     * The list of cloud pair devices.
+     * Cloud device list.
      *
-     * @type { Array<TrustedPairedDevice> }
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
      * @stagemodelonly
@@ -2818,7 +3111,7 @@ declare namespace connection {
   }
 
   /**
-   * Describes device of cloud pair.
+   * Defines the cloud device information.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -2828,7 +3121,7 @@ declare namespace connection {
    */
   interface TrustedPairedDevice {
     /**
-     * Indicates the device identify.
+     * Device SN.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2838,7 +3131,7 @@ declare namespace connection {
      */
     sn: string;
     /**
-     * Indicates the device type of the peripheral.
+     * Device type to set.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2858,7 +3151,7 @@ declare namespace connection {
      */
     modelId: string;
     /**
-     * Indicates the manufactory of the peripheral.
+     * Manufacturer information.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2868,7 +3161,7 @@ declare namespace connection {
      */
     manufactory: string;
     /**
-     * Indicates the productId of the peripheral.
+     * Product information.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2878,7 +3171,7 @@ declare namespace connection {
      */
     productId: string;
     /**
-     * Indicates the HiLink version of the peripheral.
+     * HiLink version.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2888,7 +3181,7 @@ declare namespace connection {
      */
     hiLinkVersion: string;
     /**
-     * Indicates the macAddress of the peripheral.
+     * MAC address.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2898,7 +3191,7 @@ declare namespace connection {
      */
     macAddress: string;
     /**
-     * Indicates the service type of the peripheral.
+     * Service type.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2908,7 +3201,7 @@ declare namespace connection {
      */
     serviceType: string;
     /**
-     * Indicates the service id of the peripheral.
+     * Device ID.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2918,7 +3211,7 @@ declare namespace connection {
      */
     serviceId: string;
     /**
-     * The local name of the device
+     * Device name.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2928,7 +3221,7 @@ declare namespace connection {
      */
     deviceName: string;
     /**
-     * Indicates the uuid of the peripheral.
+     * Device UUID.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2938,7 +3231,7 @@ declare namespace connection {
      */
     uuids: string;
     /**
-     * Indicates the bluetoothClass of the peripheral.
+     * Peer device type.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2948,7 +3241,7 @@ declare namespace connection {
      */
     bluetoothClass: int;
     /**
-     * Indicates the token of the peripheral.
+     * Device token information.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2958,7 +3251,7 @@ declare namespace connection {
      */
     token: ArrayBuffer;
     /**
-     * Indicates the deviceNameTime of the peripheral.
+     * Device name modification time.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2968,7 +3261,7 @@ declare namespace connection {
      */
     deviceNameTime: long;
     /**
-     * Indicates the securityAdvInfo of the peripheral.
+     * Device advertising information.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2978,7 +3271,7 @@ declare namespace connection {
      */
     secureAdvertisingInfo: ArrayBuffer;
     /**
-     * Indicates the pairState of the peripheral.
+     * Device pairing status.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -2990,7 +3283,7 @@ declare namespace connection {
   }
 
   /**
-   * Out Of Band data used in Bluetooth device pairing.
+   * Represents the data object used for OOB pairing.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -3000,7 +3293,11 @@ declare namespace connection {
    */
   interface OobData {
     /**
-     * The address of remote Bluetooth device.
+     * Address information of the Bluetooth device.
+     *
+     * <br>- When **OobData** is used, the **address**, **addressType**, and **rawAddressType** parameters in
+     * [BluetoothAddress]{@link @ohos.bluetooth.common:common.BluetoothAddress} are mandatory, and **addressType** must
+     * be set to **REAL**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3010,7 +3307,7 @@ declare namespace connection {
      */
     deviceId: BluetoothAddress;
     /**
-     * Confirmation data in OOB pairing, with a size of 16 octets.
+     * Confirmation hash, which contains 16 bytes.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3020,7 +3317,7 @@ declare namespace connection {
      */
     confirmationHash: Uint8Array;
     /**
-     * Randomizer data in OOB pairing, with a size of 16 octets.
+     * Random hash, which contains 16 bytes. If this parameter is not set, the default value is all 0s.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3030,7 +3327,7 @@ declare namespace connection {
      */
     randomizerHash?: Uint8Array;
     /**
-     * The name of the remote Bluetooth device.
+     * Bluetooth device name. If this parameter is not set, the default value is an empty string.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3040,7 +3337,8 @@ declare namespace connection {
      */
     deviceName?: string;
     /**
-     * The role of the remote Bluetooth device.
+     * Bluetooth device role during connection. If this parameter is not set, the default value is
+     * **DEVICE_ROLE_PERIPHERAL_ONLY**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3051,7 +3349,7 @@ declare namespace connection {
     deviceRole?: DeviceRole;
   }
   /**
-   * Enum for the role of device.
+   * Enumerates Bluetooth device roles during connection.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -3061,7 +3359,7 @@ declare namespace connection {
    */
   enum DeviceRole {
     /**
-     * Only peripheral supported.
+     * The Bluetooth device can only be used as a peripheral device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3071,7 +3369,7 @@ declare namespace connection {
      */
     DEVICE_ROLE_PERIPHERAL_ONLY = 0,
     /**
-     * Only central supported.
+     * The Bluetooth device can only be used as a central device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3081,7 +3379,8 @@ declare namespace connection {
      */
     DEVICE_ROLE_CENTRAL_ONLY = 1,
     /**
-     * Central & peripheral supported, peripheral preferred.
+     * The Bluetooth device can be used as a central device or a peripheral device, but it is preferentially used as a
+     * peripheral device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3091,7 +3390,8 @@ declare namespace connection {
      */
     DEVICE_ROLE_BOTH_PREFER_PERIPHERAL = 2,
     /**
-     * Central & peripheral supported, central preferred.
+     * The Bluetooth device can be used as a central device or a peripheral device, but it is preferentially used as a
+     * central device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3103,7 +3403,7 @@ declare namespace connection {
   }
 
   /**
-   * Enum for the action of car key.
+   * Enumerates the operations performed by the car key.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -3113,7 +3413,7 @@ declare namespace connection {
    */
   enum CarKeyActionType {
     /**
-     * Add the data of car key.
+     * Adding a card.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3123,7 +3423,7 @@ declare namespace connection {
      */
     CAR_KEY_ACTION_ADD = 0,
     /**
-     * Delete the data of car key.
+     * Deleting a card.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -3135,7 +3435,11 @@ declare namespace connection {
   }
 
   /**
-   * Enum for the hash algorithm type.
+   * Enumerates the hash algorithm types.
+   *
+   * A hash algorithm is a mathematical function that generates a unique, fixed-length string (that is, a hash value) by
+   * performing complex computations on the input data. It is commonly used for data integrity verification, digital
+   * signatures, and other scenarios.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -3144,7 +3448,7 @@ declare namespace connection {
    */
   enum HashAlgorithmType {
     /**
-     * SHA256 hash algorithm
+     * SHA-256.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -3155,7 +3459,7 @@ declare namespace connection {
   }
 
   /**
-   * Acl state change result.
+   * Describes the parameter structure of the ACL connection state.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -3164,7 +3468,7 @@ declare namespace connection {
    */
   interface AclStateResult {
     /**
-     * The virtual address of a Bluetooth device. For example, "11:22:33:AA:BB:FF".
+     * Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -3173,7 +3477,7 @@ declare namespace connection {
      */
     deviceId: string;
     /**
-     * Acl state of the device.
+     * Connection status.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -3184,7 +3488,7 @@ declare namespace connection {
   }
 
   /**
-   * The enum of acl state.
+   * Enumerates the ACL connection states.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -3193,7 +3497,7 @@ declare namespace connection {
    */
   export enum AclState {
     /**
-     * acl is connected
+     * The ACL link is connected.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -3202,7 +3506,7 @@ declare namespace connection {
      */
     STATE_CONNECTED = 0,
     /**
-     * acl is disconnected
+     * The ACL link is disconnected.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly

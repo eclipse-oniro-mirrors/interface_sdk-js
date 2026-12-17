@@ -172,9 +172,7 @@ declare namespace huks {
    * @permission ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS
    * @param { number } userId - 用户ID。
    * @param { string } keyAlias - 密钥别名。密钥别名的最大长度为128字节，建议不包含个人信息等敏感词汇。
-   * @param { HuksOptions } huksOptions -
-   用于存放生成key所需的
-   *     [属性标签](docroot://reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#枚举)。其中密钥使用的算法、密钥用途、密钥长度为必选参数。
+   * @param { HuksOptions } huksOptions - 用于存放生成key所需的[属性标签](docroot://reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#枚举)。其中密钥使用的算法、密钥用途、密钥长度为必选参数。
    * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
    * @throws { BusinessError } 201 - Permission verification failed: call the generateKeyItemAsUser API, missing
    *     Permission: ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS, or the system has not been unlocked by user, or
@@ -1982,16 +1980,16 @@ declare namespace huks {
    *
    * > **说明**
    * > >
-   * > -离线密钥证明依赖于网络。您需要定期连接网络才能使用此API更新离线证书。
+   * > - 离线密钥证明依赖于网络。您需要定期连接网络才能使用此API更新离线证书。
    * > >
-   * > -离线匿名密钥证明要求本地时间准确。否则，可能导致对端无法正常工作。验证证书过期。
+   * > - 离线匿名密钥证明要求本地时间准确。否则，可能导致对端无法正常工作。
    *
    * @permission ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS
    * @param { number } userId - 用户ID
    *     <br>取值范围为全体整数。
    * @param { string } keyAlias - 密钥的别名。
    * @param { HuksParam[] } params - 表示密钥证明操作的选项。
-   * @returns { Promise<HuksReturnResult> } Promise用于返回结果。如果操作成功。
+   * @returns { Promise<HuksReturnResult> } Promise用于返回结果。如果操作成功，
    *     HuksReturnResult中的certChains包含获取到的证书链。
    * @throws { BusinessError } 201 - Permission verification failed: call the anonAttestKeyItemOfflineAsUser API,
    *     missing Permission: ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS,
@@ -2332,11 +2330,11 @@ declare namespace huks {
    * @syscap SystemCapability.Security.Huks.Extension
    * @since 8
    * @deprecated since 9
-   * @useinstead null
+   * @useinstead huks.HuksSessionHandle
    */
   export interface HuksHandle {
     /**
-     * 原为预留字段。
+     * 表示错误码。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2346,7 +2344,7 @@ declare namespace huks {
      */
     errorCode: number;
     /**
-     * 原为预留字段。
+     * 表示无符号整数类型的handle值。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2356,7 +2354,7 @@ declare namespace huks {
      */
     handle: number;
     /**
-     * 原为预留字段。
+     * 表示[init]操作之后获取到的challenge信息。默认为空。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2408,7 +2406,7 @@ declare namespace huks {
    */
   export interface HuksOptions {
     /**
-     * 标签。
+     * 属性，用于存储HuksParam的数组。默认为undefined。
      *
      * @syscap SystemCapability.Security.Huks.Core
      * @FaAndStageModel
@@ -2417,7 +2415,7 @@ declare namespace huks {
      */
     properties?: Array<HuksParam>;
     /**
-     * 标签。
+     * 输入数据。默认为undefined。
      *
      * @syscap SystemCapability.Security.Huks.Core
      * @FaAndStageModel
@@ -2443,7 +2441,7 @@ declare namespace huks {
    */
   export interface HuksResult {
     /**
-     * 原为预留字段。
+     * 表示错误码。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2453,7 +2451,7 @@ declare namespace huks {
      */
     errorCode: number;
     /**
-     * 原为预留字段。
+     * 表示输出数据。默认为空。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2463,7 +2461,7 @@ declare namespace huks {
      */
     outData?: Uint8Array;
     /**
-     * 原为预留字段。
+     * 表示属性信息。默认为空。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2473,7 +2471,7 @@ declare namespace huks {
      */
     properties?: Array<HuksParam>;
     /**
-     * 原为预留字段。
+     * 表示证书链数据。默认为空。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2564,11 +2562,11 @@ declare namespace huks {
    * @syscap SystemCapability.Security.Huks.Extension
    * @since 8
    * @deprecated since 9
-   * @useinstead null
+   * @useinstead huks.HuksExceptionErrCode
    */
   export enum HuksErrorCode {
     /**
-     * 原为预留字段。
+     * 表示成功。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2578,7 +2576,7 @@ declare namespace huks {
      */
     HUKS_SUCCESS = 0,
     /**
-     * 原为预留字段。
+     * 表示失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2588,7 +2586,7 @@ declare namespace huks {
      */
     HUKS_FAILURE = -1,
     /**
-     * 原为预留字段。
+     * 表示错误的状态。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2598,7 +2596,7 @@ declare namespace huks {
      */
     HUKS_ERROR_BAD_STATE = -2,
     /**
-     * 原为预留字段。
+     * 表示无效的数据。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2608,7 +2606,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_ARGUMENT = -3,
     /**
-     * 原为预留字段。
+     * 表示不支持。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2618,7 +2616,7 @@ declare namespace huks {
      */
     HUKS_ERROR_NOT_SUPPORTED = -4,
     /**
-     * 原为预留字段。
+     * 表示没有许可。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2628,7 +2626,7 @@ declare namespace huks {
      */
     HUKS_ERROR_NO_PERMISSION = -5,
     /**
-     * 原为预留字段。
+     * 表示数据不足。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2638,7 +2636,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INSUFFICIENT_DATA = -6,
     /**
-     * 原为预留字段。
+     * 表示缓冲区太小。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2648,7 +2646,7 @@ declare namespace huks {
      */
     HUKS_ERROR_BUFFER_TOO_SMALL = -7,
     /**
-     * 原为预留字段。
+     * 表示内存不足。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2658,7 +2656,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INSUFFICIENT_MEMORY = -8,
     /**
-     * 原为预留字段。
+     * 表示通讯失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2668,7 +2666,7 @@ declare namespace huks {
      */
     HUKS_ERROR_COMMUNICATION_FAILURE = -9,
     /**
-     * 原为预留字段。
+     * 表示存储故障。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2678,7 +2676,7 @@ declare namespace huks {
      */
     HUKS_ERROR_STORAGE_FAILURE = -10,
     /**
-     * 原为预留字段。
+     * 表示硬件故障。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2688,7 +2686,7 @@ declare namespace huks {
      */
     HUKS_ERROR_HARDWARE_FAILURE = -11,
     /**
-     * 原为预留字段。
+     * 表示已经存在。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2698,7 +2696,7 @@ declare namespace huks {
      */
     HUKS_ERROR_ALREADY_EXISTS = -12,
     /**
-     * 原为预留字段。
+     * 表示不存在。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2708,7 +2706,7 @@ declare namespace huks {
      */
     HUKS_ERROR_NOT_EXIST = -13,
     /**
-     * 原为预留字段。
+     * 表示空指针。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2718,7 +2716,7 @@ declare namespace huks {
      */
     HUKS_ERROR_NULL_POINTER = -14,
     /**
-     * 原为预留字段。
+     * 表示文件大小失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2728,7 +2726,7 @@ declare namespace huks {
      */
     HUKS_ERROR_FILE_SIZE_FAIL = -15,
     /**
-     * 原为预留字段。
+     * 表示读取文件失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2738,7 +2736,7 @@ declare namespace huks {
      */
     HUKS_ERROR_READ_FILE_FAIL = -16,
     /**
-     * 原为预留字段。
+     * 表示无效的公钥。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2748,7 +2746,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_PUBLIC_KEY = -17,
     /**
-     * 原为预留字段。
+     * 表示无效的私钥。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2758,7 +2756,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_PRIVATE_KEY = -18,
     /**
-     * 原为预留字段。
+     * 表示无效的密钥信息。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2768,7 +2766,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_KEY_INFO = -19,
     /**
-     * 原为预留字段。
+     * 表示哈希不相等。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2778,7 +2776,7 @@ declare namespace huks {
      */
     HUKS_ERROR_HASH_NOT_EQUAL = -20,
     /**
-     * 原为预留字段。
+     * 表示MALLOC 失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2788,7 +2786,7 @@ declare namespace huks {
      */
     HUKS_ERROR_MALLOC_FAIL = -21,
     /**
-     * 原为预留字段。
+     * 表示写文件失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2798,7 +2796,7 @@ declare namespace huks {
      */
     HUKS_ERROR_WRITE_FILE_FAIL = -22,
     /**
-     * 原为预留字段。
+     * 表示删除文件失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2808,7 +2806,7 @@ declare namespace huks {
      */
     HUKS_ERROR_REMOVE_FILE_FAIL = -23,
     /**
-     * 原为预留字段。
+     * 表示打开文件失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2818,7 +2816,7 @@ declare namespace huks {
      */
     HUKS_ERROR_OPEN_FILE_FAIL = -24,
     /**
-     * 原为预留字段。
+     * 表示关闭文件失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2828,7 +2826,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CLOSE_FILE_FAIL = -25,
     /**
-     * 原为预留字段。
+     * 表示创建目录失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2838,7 +2836,7 @@ declare namespace huks {
      */
     HUKS_ERROR_MAKE_DIR_FAIL = -26,
     /**
-     * 原为预留字段。
+     * 表示无效的密钥文件。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2848,7 +2846,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_KEY_FILE = -27,
     /**
-     * 原为预留字段。
+     * 表示IPC 信息失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2858,7 +2856,7 @@ declare namespace huks {
      */
     HUKS_ERROR_IPC_MSG_FAIL = -28,
     /**
-     * 原为预留字段。
+     * 表示请求溢出。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2868,7 +2866,7 @@ declare namespace huks {
      */
     HUKS_ERROR_REQUEST_OVERFLOWS = -29,
     /**
-     * 原为预留字段。
+     * 表示参数不存在。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2878,7 +2876,7 @@ declare namespace huks {
      */
     HUKS_ERROR_PARAM_NOT_EXIST = -30,
     /**
-     * 原为预留字段。
+     * 表示CRYPTO ENGINE错误。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2888,7 +2886,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CRYPTO_ENGINE_ERROR = -31,
     /**
-     * 原为预留字段。
+     * 表示通讯超时。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2898,7 +2896,7 @@ declare namespace huks {
      */
     HUKS_ERROR_COMMUNICATION_TIMEOUT = -32,
     /**
-     * 原为预留字段。
+     * 表示IPC 初始化失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2908,7 +2906,7 @@ declare namespace huks {
      */
     HUKS_ERROR_IPC_INIT_FAIL = -33,
     /**
-     * 原为预留字段。
+     * 表示IPC DLOPEN 失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2918,7 +2916,7 @@ declare namespace huks {
      */
     HUKS_ERROR_IPC_DLOPEN_FAIL = -34,
     /**
-     * 原为预留字段。
+     * 表示EFUSE 读取失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2928,7 +2926,7 @@ declare namespace huks {
      */
     HUKS_ERROR_EFUSE_READ_FAIL = -35,
     /**
-     * 原为预留字段。
+     * 表示存在新的根密钥材料。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2938,7 +2936,7 @@ declare namespace huks {
      */
     HUKS_ERROR_NEW_ROOT_KEY_MATERIAL_EXIST = -36,
     /**
-     * 原为预留字段。
+     * 表示更新根密钥材料失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2948,7 +2946,7 @@ declare namespace huks {
      */
     HUKS_ERROR_UPDATE_ROOT_KEY_MATERIAL_FAIL = -37,
     /**
-     * 原为预留字段。
+     * 表示验证证书链失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2958,7 +2956,7 @@ declare namespace huks {
      */
     HUKS_ERROR_VERIFICATION_FAILED = -38,
     /**
-     * 原为预留字段。
+     * 表示检查获取 ALG 失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2968,7 +2966,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_ALG_FAIL = -100,
     /**
-     * 原为预留字段。
+     * 表示检查获取密钥大小失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2978,7 +2976,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_KEY_SIZE_FAIL = -101,
     /**
-     * 原为预留字段。
+     * 表示检查获取填充失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2988,7 +2986,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_PADDING_FAIL = -102,
     /**
-     * 原为预留字段。
+     * 表示检查获取目的失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -2998,7 +2996,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_PURPOSE_FAIL = -103,
     /**
-     * 原为预留字段。
+     * 表示检查获取摘要失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3008,7 +3006,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_DIGEST_FAIL = -104,
     /**
-     * 原为预留字段。
+     * 表示检查获取模式失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3018,7 +3016,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_MODE_FAIL = -105,
     /**
-     * 原为预留字段。
+     * 表示检查获取随机数失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3028,7 +3026,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_NONCE_FAIL = -106,
     /**
-     * 原为预留字段。
+     * 表示检查获取 AAD 失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3038,7 +3036,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_AAD_FAIL = -107,
     /**
-     * 原为预留字段。
+     * 表示检查 GET IV 失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3048,7 +3046,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_IV_FAIL = -108,
     /**
-     * 原为预留字段。
+     * 表示检查获取 AE 标记失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3058,7 +3056,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_AE_TAG_FAIL = -109,
     /**
-     * 原为预留字段。
+     * 表示检查获取SALT失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3068,7 +3066,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_SALT_FAIL = -110,
     /**
-     * 原为预留字段。
+     * 表示检查获取迭代失败。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3078,7 +3076,7 @@ declare namespace huks {
      */
     HUKS_ERROR_CHECK_GET_ITERATION_FAIL = -111,
     /**
-     * 原为预留字段。
+     * 表示无效的算法。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3088,7 +3086,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_ALGORITHM = -112,
     /**
-     * 原为预留字段。
+     * 表示无效的密钥大小。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3098,7 +3096,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_KEY_SIZE = -113,
     /**
-     * 原为预留字段。
+     * 表示无效的填充。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3108,7 +3106,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_PADDING = -114,
     /**
-     * 原为预留字段。
+     * 表示无效的目的。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3118,7 +3116,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_PURPOSE = -115,
     /**
-     * 原为预留字段。
+     * 表示无效模式。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3128,7 +3126,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_MODE = -116,
     /**
-     * 原为预留字段。
+     * 表示无效的摘要。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3138,7 +3136,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_DIGEST = -117,
     /**
-     * 原为预留字段。
+     * 表示签名大小无效。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3148,7 +3146,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_SIGNATURE_SIZE = -118,
     /**
-     * 原为预留字段。
+     * 表示无效的 IV。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3158,7 +3156,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_IV = -119,
     /**
-     * 原为预留字段。
+     * 表示无效的 AAD。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3168,7 +3166,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_AAD = -120,
     /**
-     * 原为预留字段。
+     * 表示无效的随机数。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3178,7 +3176,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_NONCE = -121,
     /**
-     * 原为预留字段。
+     * 表示无效的 AE 标签。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3188,7 +3186,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_AE_TAG = -122,
     /**
-     * 原为预留字段。
+     * 表示无效SALT。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3198,7 +3196,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_SALT = -123,
     /**
-     * 原为预留字段。
+     * 表示无效的迭代。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3208,7 +3206,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_ITERATION = -124,
     /**
-     * 原为预留字段。
+     * 表示无效操作。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3218,7 +3216,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INVALID_OPERATION = -125,
     /**
-     * 原为预留字段。
+     * 表示内部错误。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3228,7 +3226,7 @@ declare namespace huks {
      */
     HUKS_ERROR_INTERNAL_ERROR = -999,
     /**
-     * 原为预留字段。
+     * 表示未知错误。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -3466,7 +3464,7 @@ declare namespace huks {
      */
     HUKS_ERR_CODE_EXTERNAL_MODULE = 12000020,
     /**
-     * Ukey PIN码被锁。
+     * UKey PIN码被锁定。
      *
      * @syscap SystemCapability.Security.Huks.CryptoExtension
      * @atomicservice
@@ -3474,7 +3472,7 @@ declare namespace huks {
      */
     HUKS_ERR_CODE_PIN_LOCKED = 12000021,
     /**
-     * Ukey PIN码错误。
+     * UKey PIN码错误。
      *
      * @syscap SystemCapability.Security.Huks.CryptoExtension
      * @atomicservice
@@ -3482,7 +3480,7 @@ declare namespace huks {
      */
     HUKS_ERR_CODE_PIN_INCORRECT = 12000022,
     /**
-     * Ukey PIN码未认证。
+     * UKey PIN码未认证。
      *
      * @syscap SystemCapability.Security.Huks.CryptoExtension
      * @atomicservice
@@ -4369,7 +4367,7 @@ declare namespace huks {
      */
     HUKS_ALG_CMAC = 162,
     /**
-     * ML-KEM算法
+     * ML-KEM算法。
      *
      * @syscap SystemCapability.Security.Huks.Core
      * @FaAndStageModel
@@ -4378,7 +4376,7 @@ declare namespace huks {
      */
     HUKS_ALG_ML_KEM = 200,
     /**
-     * ML-DSA算法
+     * ML-DSA算法。
      *
      * @syscap SystemCapability.Security.Huks.Core
      * @FaAndStageModel
@@ -5268,7 +5266,7 @@ declare namespace huks {
     HUKS_TAG_KEY_GENERATE_TYPE = HuksTagType.HUKS_TAG_TYPE_UINT | 15,
 
     /**
-     * 原为预留字段。
+     * 表示密钥派生时的主密钥。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5278,7 +5276,7 @@ declare namespace huks {
      */
     HUKS_TAG_DERIVE_MAIN_KEY = HuksTagType.HUKS_TAG_TYPE_BYTES | 16,
     /**
-     * 原为预留字段。
+     * 表示密钥派生时的派生因子。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5288,7 +5286,7 @@ declare namespace huks {
      */
     HUKS_TAG_DERIVE_FACTOR = HuksTagType.HUKS_TAG_TYPE_BYTES | 17,
     /**
-     * 原为预留字段。
+     * 表示密钥派生时的算法类型。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5583,7 +5581,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_APPLICATION_ID = HuksTagType.HUKS_TAG_TYPE_BYTES | 502,
     /**
-     * 原为预留字段。
+     * 表示设备的品牌。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5593,7 +5591,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_BRAND = HuksTagType.HUKS_TAG_TYPE_BYTES | 503,
     /**
-     * 原为预留字段。
+     * 表示设备的设备ID。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5603,7 +5601,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_DEVICE = HuksTagType.HUKS_TAG_TYPE_BYTES | 504,
     /**
-     * 原为预留字段。
+     * 表示设备的产品名。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5613,7 +5611,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_PRODUCT = HuksTagType.HUKS_TAG_TYPE_BYTES | 505,
     /**
-     * 原为预留字段。
+     * 表示设备的SN号。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5623,7 +5621,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_SERIAL = HuksTagType.HUKS_TAG_TYPE_BYTES | 506,
     /**
-     * 原为预留字段。
+     * 表示设备的IMEI号。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5633,7 +5631,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_IMEI = HuksTagType.HUKS_TAG_TYPE_BYTES | 507,
     /**
-     * 原为预留字段。
+     * 表示设备的MEID号。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5643,7 +5641,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_MEID = HuksTagType.HUKS_TAG_TYPE_BYTES | 508,
     /**
-     * 原为预留字段。
+     * 表示设备的制造商。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5653,7 +5651,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_MANUFACTURER = HuksTagType.HUKS_TAG_TYPE_BYTES | 509,
     /**
-     * 原为预留字段。
+     * 表示设备的型号。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5671,7 +5669,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_ALIAS = HuksTagType.HUKS_TAG_TYPE_BYTES | 511,
     /**
-     * 原为预留字段。
+     * 表示设备的SOCID。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5681,7 +5679,7 @@ declare namespace huks {
      */
     HUKS_TAG_ATTESTATION_ID_SOCID = HuksTagType.HUKS_TAG_TYPE_BYTES | 512,
     /**
-     * 原为预留字段。
+     * 表示设备的UDID。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *
@@ -5908,7 +5906,7 @@ declare namespace huks {
 
     /* Inner-use TAG: 10001 - 10999 */
     /**
-     * 表示操作系统补丁级别的Tag。
+     * 表示进程名称的tag。
      *
      * **说明：** 从API version 8开始支持，从API version 9开始废弃。
      *
@@ -5968,7 +5966,7 @@ declare namespace huks {
      */
     HUKS_TAG_KEY = HuksTagType.HUKS_TAG_TYPE_BYTES | 10006,
     /**
-     * 原为预留字段。
+     * 表示密钥版本的tag。
      *
      * **说明：** 从API version 9开始废弃，无替代接口。
      *

@@ -970,6 +970,11 @@ declare interface IDataSource {
  * LazyForEach组件的控制器。通过[LazyForEachOptions]{@link LazyForEachOptions}中的controller字段将控制器绑定到LazyForEach组件上，
  * 需要清理缓存时调用[clearCache]{@link LazyForEachController#clearCache}清理LazyForEach组件预加载的子组件。
  *
+ * > **说明：**
+ * >
+ * > 1. controller仅在LazyForEach创建时绑定，不支持动态修改。
+ * > 2. 一个控制器只能控制一个LazyForEach组件。若将控制器绑定到另一个LazyForEach，则之前的绑定自动失效，控制器仅控制最后绑定的组件。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

@@ -22,7 +22,10 @@ import type { AsyncCallback, Callback } from './@ohos.base';
 import type constant from './@ohos.bluetooth.constant';
 
 /**
- * 本模块提供不同的蓝牙技术协议的基础公共方法，为A2DP、HFP、PAN等蓝牙Profile提供连接状态查询、连接状态订阅与取消订阅等公共能力，适用于需要在应用中统一管理多种蓝牙Profile连接状态的场景。
+ * 本模块提供不同的蓝牙技术协议的基础公共方法，为[A2DP](docroot://connectivity/bluetooth/terminology.md#a2dp)、
+ * [HFP](docroot://connectivity/bluetooth/terminology.md#hfp)、[PAN](docroot://connectivity/bluetooth/terminology.md#pan)
+ * 等蓝牙[Profile](docroot://connectivity/bluetooth/terminology.md#profile)提供连接状态查询、连接状态订阅与取消订阅等公共能力，适用于需要在应用中统一管理多种蓝牙
+ * Profile连接状态的场景。
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @stagemodelonly
@@ -162,7 +165,7 @@ declare namespace baseProfile {
    */
   export interface StateChangeParam {
     /**
-     * 对端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * 对端设备地址，例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -195,7 +198,9 @@ declare namespace baseProfile {
     cause: DisconnectCause;
 
     /**
-     * 当前对端设备对应的PAN角色。仅PAN Profile连接状态发生变化时返回该字段，非PAN场景下该字段不存在。
+     * 当前对端设备对应的[PAN](docroot://connectivity/bluetooth/terminology.md#pan)角色。仅PAN Profile连接状态发生变化时返回该字段，非PAN场景下该字段不存在。
+     *
+     * **起始版本**：26.0.0
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -215,7 +220,7 @@ declare namespace baseProfile {
    */
   enum PanRole {
     /**
-     * NAP角色。
+     * [NAP](docroot://connectivity/bluetooth/terminology.md#nap)角色。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -224,7 +229,7 @@ declare namespace baseProfile {
      */
     ROLE_PANNAP = 0,
     /**
-     * PANU角色。
+     * [PANU](docroot://connectivity/bluetooth/terminology.md#panu)角色。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -249,7 +254,7 @@ declare namespace baseProfile {
      * 设置该设备Profile的连接策略。使用Promise异步回调。例如：在蓝牙设备管理中，需要限制或允许特定设备自动发起或接受配对连接时，可调用此接口设置相应的连接策略。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示配对的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 表示配对的远端设备地址，例如："11:22:33:44:55:66"。
      * @param { ConnectionStrategy } strategy - Profile的连接策略。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -276,10 +281,10 @@ declare namespace baseProfile {
     setConnectionStrategy(deviceId: string, strategy: ConnectionStrategy): Promise<void>;
 
     /**
-     * 设置该设备Profile的连接策略。使用Callback异步回调。例如：在蓝牙设备管理中，需要限制或允许特定设备自动发起或接受配对连接时，可调用此接口设置相应的连接策略。
+     * 设置该设备Profile的连接策略。使用callback异步回调。例如：在蓝牙设备管理中，需要限制或允许特定设备自动发起或接受配对连接时，可调用此接口设置相应的连接策略。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示配对的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 表示配对的远端设备地址，例如："11:22:33:44:55:66"。
      * @param { ConnectionStrategy } strategy - Profile的连接策略。
      * @param { AsyncCallback<void> } callback - 回调函数。当设置成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -306,11 +311,11 @@ declare namespace baseProfile {
     setConnectionStrategy(deviceId: string, strategy: ConnectionStrategy, callback: AsyncCallback<void>): void;
 
     /**
-     * 获取该Profile的连接策略。使用Callback异步回调。例如：在蓝牙设备管理中，需要查询当前设备的连接策略以展示策略状态或决定后续连接操作时调用。
+     * 获取该Profile的连接策略。使用callback异步回调。例如：在蓝牙设备管理中，需要查询当前设备的连接策略以展示策略状态或决定后续连接操作时调用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示配对的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @param { AsyncCallback<ConnectionStrategy> } callback - 回调函数。当获取策略成功，err为undefined，data为获取到的连接策略，否则为错误对象。
+     * @param { string } deviceId - 表示配对的远端设备地址，例如："11:22:33:44:55:66"。
+     * @param { AsyncCallback<ConnectionStrategy> } callback - 回调函数。当获取策略成功，err为undefined，data为获取到的连接策略；否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -338,8 +343,8 @@ declare namespace baseProfile {
      * 获取该Profile的连接策略。使用Promise异步回调。例如：在蓝牙设备管理中，需要查询当前设备的连接策略以展示策略状态或决定后续连接操作时调用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示配对的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @returns { Promise<ConnectionStrategy> } 返回Promise对象，包含获取到的连接策略。
+     * @param { string } deviceId - 表示配对的远端设备地址，例如："11:22:33:44:55:66"。
+     * @returns { Promise<ConnectionStrategy> } Promise对象，返回获取到的连接策略。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -368,11 +373,12 @@ declare namespace baseProfile {
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @returns { Array<string> } 返回已连接Profile的对端设备列表。
-     *     基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
-     *     已配对的地址不会变更。
-     *     若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
-     *     若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
-     *     若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方法。
+     *     <br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
+     *     <br>- 已配对的地址不会变更。
+     *     <br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
+     *     <br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
+     *     <br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}
+     *     方法。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -394,10 +400,12 @@ declare namespace baseProfile {
     /**
      * 获取和对端设备间Profile的连接状态。例如，在蓝牙应用中判断设备是否已连接，以决定是否可以发起数据传输或更新设备连接状态显示。
      *
-     * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取Profile连接状态。
+     * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取A2DP Profile连接状态。
+     * <br>- 从API版本26.0.0开始，此接口支持使用对端设备的实际MAC地址获取HFP、PAN Profile的连接状态。
+     * <br>- 不同Profile对实际MAC地址的支持起始版本不同，请按需使用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 对端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 对端设备地址，例如："11:22:33:44:55:66"。
      * @returns { ProfileConnectionState } 返回Profile的连接状态。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -422,11 +430,11 @@ declare namespace baseProfile {
     getConnectionState(deviceId: string): ProfileConnectionState;
 
     /**
-     * 订阅Profile的连接状态变化事件。使用Callback异步回调。例如，在蓝牙音频应用中，当耳机连接或断开时实时更新播放界面状态或提示用户。
+     * 订阅Profile的连接状态变化事件。使用callback异步回调。例如，在蓝牙音频应用中，当耳机连接或断开时实时更新播放界面状态或提示用户。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'connectionStateChange' } type - 事件回调类型，支持的事件为'connectionStateChange'，表示Profile连接状态变化事件。
-     *     当Profile连接状态变化时，触发该事件。
+     *     <br>当Profile连接状态变化时，触发该事件。
      * @param { Callback<StateChangeParam> } callback - 指定订阅的回调函数，会携带Profile连接状态。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -446,7 +454,7 @@ declare namespace baseProfile {
     on(type: 'connectionStateChange', callback: Callback<StateChangeParam>): void;
 
     /**
-     * 订阅Profile的连接状态变化事件。使用Callback异步回调。例如，在蓝牙音频应用中，当耳机连接或断开时实时更新播放界面状态或提示用户。
+     * 订阅Profile的连接状态变化事件。使用callback异步回调。例如，在蓝牙音频应用中，当耳机连接或断开时实时更新播放界面状态或提示用户。
      * 在 API 26.0.0 及以上版本中，如果应用使用 ohos.permission.GET_BLUETOOTH_PEERS_MAC 权限，则对端设备地址的类型为真实类型。
      * 否则，对端设备地址的类型为虚拟类型。
      *
@@ -465,16 +473,15 @@ declare namespace baseProfile {
      * @since 23 static
      */
     onConnectionStateChange(callback: Callback<StateChangeParam>): void;
-
     /**
      * 取消订阅Profile的连接状态变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'connectionStateChange' } type - 事件回调类型，支持的事件为'connectionStateChange'，表示Profile连接状态变化事件。
      * @param { Callback<StateChangeParam> } [callback] - 指定取消订阅的回调函数。
-     *     若传参，则需与[on('connectionStateChange')]{@link baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
-     *     中的回调函数一致，此时取消订阅该回调函数；若传入的回调与已订阅的回调不一致，则无法取消对应订阅；
-     *     若无传参，则取消订阅该type对应的所有回调函数。
+     *     <br>若传参，则需与
+     *     [BaseProfile.on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     *     中的回调函数一致，此时取消订阅该回调函数；若传入的回调与已订阅的回调不一致，则无法取消对应订阅；若无传参，则取消订阅该type对应的所有回调函数。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:

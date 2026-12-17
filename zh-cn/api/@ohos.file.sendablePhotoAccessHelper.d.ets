@@ -38,8 +38,8 @@ declare namespace sendablePhotoAccessHelper {
    * @param { Context } context - 传入Ability实例的Context。
    * @returns { PhotoAccessHelper } 相册管理模块的实例。
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
    *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @StageModelOnly
@@ -58,7 +58,7 @@ declare namespace sendablePhotoAccessHelper {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 13900020 - Invalid argument
+   * @throws { BusinessError } 13900020 - Invalid argument.
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
    * @StageModelOnly
@@ -322,8 +322,8 @@ declare namespace sendablePhotoAccessHelper {
      * fetchColumns: ['title']。
      * @returns { photoAccessHelper.MemberType } 获取PhotoAsset成员参数的值。
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamiconly
@@ -343,8 +343,8 @@ declare namespace sendablePhotoAccessHelper {
      *     <br>- API版本26.1.0开始，非法字符包括：\ / : * ? " ' ` < > | { } [ ]；允许包含英文句点（.），但不允许以英文句点（.）作为首字符。
      *     <br>- API版本26.1.0之前，非法字符包括：. \ / : * ? " ' ` < > | { } [ ]
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamiconly
@@ -359,11 +359,11 @@ declare namespace sendablePhotoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. Server returned an invalid argument error.
+     *     <br>Server returned an invalid argument error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 12 dynamiconly
@@ -378,8 +378,8 @@ declare namespace sendablePhotoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -396,8 +396,8 @@ declare namespace sendablePhotoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -495,8 +495,8 @@ declare namespace sendablePhotoAccessHelper {
      * @param { number } index - 要获取的文件的索引，从0开始。
      * @returns { Promise<T> } Promise对象，返回结果集中指定索引的一个对象。
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -777,15 +777,15 @@ declare namespace sendablePhotoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. Failed to parse FetchOptions, please check if the parameter is valid;
+     *     <br>1. Failed to parse FetchOptions, please check if the parameter is valid.
      *     <br>2. System internal error, failed to create boolean value, possible causes:
-     *     1. Memory insufficient; 2. IPC timeout. Please retry;
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
      *     <br>3. System internal error, possible causes:
-     *     1. Database exception; 2. File system exception; 3. IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamiconly
      */
@@ -800,8 +800,8 @@ declare namespace sendablePhotoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -887,7 +887,7 @@ declare namespace sendablePhotoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. The current album object is invalid, the Album is not a valid instance obtained from
+     *     <br>The current album object is invalid, the Album is not a valid instance obtained from
      *     photoAccessHelper.getAlbums() or createAlbum().
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamiconly
@@ -910,7 +910,7 @@ declare namespace sendablePhotoAccessHelper {
   }
 
   /**
-   * 共享图片资产。
+   * 定义共享图片资产。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
@@ -918,7 +918,7 @@ declare namespace sendablePhotoAccessHelper {
    */
   interface SharedPhotoAsset extends lang.ISendable {
     /**
-     * 图片资产标识id。
+     * 图片资产标识ID。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -926,7 +926,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     fileId: number;
     /**
-     * 图片资产uri。
+     * 图片资产URI。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -958,8 +958,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     displayName: string;
     /**
-     * 图片资产文件大小。
-     * 单位为： Byte，取值应为≥0的整数。
+     * 图片资产文件大小。 单位为字节（Byte），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -967,8 +966,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     size: number;
     /**
-     * 添加图片资产数据。
-     * 单位为： ms，取值应为≥0的整数。
+     * 图片资产创建时间。单位为秒（s），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -976,8 +974,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateAdded: number;
     /**
-     * 更改了图片资产数据。
-     * 单位为： ms，取值应为≥0的整数。
+     * 图片资产最后修改时间。单位为秒（s），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -985,8 +982,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateModified: number;
     /**
-     * 视频类型的图片资产时长。
-     * 单位为： ms，取值应为≥0的整数。
+     * 视频类型的图片资产时长。单位为毫秒（ms），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -994,8 +990,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     duration: number;
     /**
-     * 图片资产的像素宽度。
-     * 单位为： px，取值应为≥0的整数。
+     * 图片资产的像素宽度。单位为像素（px），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1003,8 +998,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     width: number;
     /**
-     * 图片资产的像素高度。
-     * 单位为： px，取值应为≥0的整数。
+     * 图片资产的像素高度。单位为像素（px），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1012,8 +1006,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     height: number;
     /**
-     * 图片资产拍照后存入本地时间。
-     * 单位为： ms，取值应为≥0的整数。
+     * 图片资产拍照后存入本地时间。单位为毫秒（ms），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1021,8 +1014,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateTaken: number;
     /**
-     * 图片资产的旋转角度。
-     * 单位为： deg，取值应为[0,359]内的整数。
+     * 图片资产的旋转角度。单位为度（°），取值应为[0, 359]内的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1030,7 +1022,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     orientation: number;
     /**
-     * 是否收藏了此图片。true表示已收藏，false表示未收藏。
+     * 图片资源是否已被收藏。true表示已收藏，false表示未收藏，默认为false。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1054,7 +1046,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     position: PositionType;
     /**
-     * 图片资产是否在回收站中。
+     * 图片资产被移入回收站的时长。单位为秒（s），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1062,7 +1054,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateTrashed: number;
     /**
-     * 图片资产是否隐藏。true表示已隐藏，false表示未隐藏。
+     * 图片资产是否隐藏。true表示已隐藏，false表示未隐藏，默认为false。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1078,7 +1070,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     userComment: string;
     /**
-     * Camera shot key of photo asset
+     * 图片资产相机拍摄信息。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1086,7 +1078,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     cameraShotKey: string;
     /**
-     * The year of the file created
+     * 图片资产创建年份时间。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1094,7 +1086,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateYear: string;
     /**
-     * The month of the file created
+     * 图片资产创建月份时间。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1102,7 +1094,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateMonth: string;
     /**
-     * The day of the file created
+     * 图片资产创建日时间。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1110,7 +1102,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateDay: string;
     /**
-     * Pending state of the asset, true means asset is pending
+     * 图片资产是否是等待状态，true表示是等待状态，false表示解除等待状态，默认为false。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1118,7 +1110,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     pending: boolean;
     /**
-     * Added date of photo asset in milliseconds
+     * 最近修改时间，单位为毫秒（ms），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1126,7 +1118,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateAddedMs: number;
     /**
-     * Modified time of the asset in milliseconds
+     * 图片资产最后修改时间，单位为毫秒（ms），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1134,7 +1126,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateModifiedMs: number;
     /**
-     * Trashed time of the asset in milliseconds
+     * 图片资产被移入回收站的时长，单位为毫秒（ms），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1142,7 +1134,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dateTrashedMs: number;
     /**
-     * Subtype of photo asset
+     * 图片资产子类型。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1150,7 +1142,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     subtype: PhotoSubtype;
     /**
-     * Effect mode of moving photo
+     * 动态照片效果模式。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1158,7 +1150,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     movingPhotoEffectMode: MovingPhotoEffectMode;
     /**
-     * Dynamic range type of the asset
+     * 媒体文件的动态范围类型。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1166,7 +1158,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     dynamicRangeType: DynamicRangeType;
     /**
-     * Ready state of thumbnail
+     * 图片资产的缩略图是否准备好。true表示已准备好，false表示未准备好，默认为false。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1174,7 +1166,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     thumbnailReady: boolean;
     /**
-     * Width and height information of lcd picture
+     * 图片资产的lcd（Liquid Crystal Display）缩略图宽高信息。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1182,7 +1174,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     lcdSize: string;
     /**
-     * Width and height information of thumbnail picture
+     * 图片资产的缩略图（Thumb）宽高信息。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1190,7 +1182,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     thmSize: string;
     /**
-     * modified time of thumbnail status
+     * 图片资产的缩略图状态改变时间，单位为毫秒（ms），取值应为≥0的整数。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1198,7 +1190,7 @@ declare namespace sendablePhotoAccessHelper {
      */
     thumbnailModifiedMs: number;
     /**
-     * visibility of thumbnails
+     * 图片资产缩略图的可见性。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1224,13 +1216,13 @@ declare namespace sendablePhotoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. Failed to parse FetchOptions, please check if the parameter is valid;
+     *     <br>1. Failed to parse FetchOptions, please check if the parameter is valid.
      *     <br>2. System internal error, failed to create boolean value, possible causes:
-     *     1. Memory insufficient; 2. IPC timeout. Please retry;
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
      *     <br>3. System internal error, query or IPC returned null, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamiconly
@@ -1248,13 +1240,13 @@ declare namespace sendablePhotoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. Failed to parse FetchOptions, please check if the parameter is valid;
+     *     <br>1. Failed to parse FetchOptions, please check if the parameter is valid.
      *     <br>2. System internal error, failed to create boolean value, possible causes:
-     *     1. Memory insufficient; 2. IPC timeout. Please retry;
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
      *     <br>3. System internal error, query or IPC returned null, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamiconly
@@ -1280,8 +1272,8 @@ declare namespace sendablePhotoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000001 - Invalid display name.
@@ -1312,8 +1304,8 @@ declare namespace sendablePhotoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid argument.
      * @throws { BusinessError } 14000001 - Invalid display name.
@@ -1341,12 +1333,12 @@ declare namespace sendablePhotoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
-     *     <br>1. System internal error, possible causes:
-     *     1. Database exception; 2. File system exception; 3. IPC timeout. Please retry and check logs.
+     *     <br>System internal error, possible causes:
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 12 dynamiconly
@@ -1363,8 +1355,8 @@ declare namespace sendablePhotoAccessHelper {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -1379,31 +1371,35 @@ declare namespace sendablePhotoAccessHelper {
      * @permission ohos.permission.READ_IMAGEVIDEO
      * @param { AlbumType } type - 相册类型。
      * @param { AlbumSubtype } subtype - 相册子类型。
-     * @param { FetchOptions } [options] - 检索选项，不填时默认根据相册类型检索。
+     * @param { photoAccessHelper.FetchOptions } [options] - 检索选项，不填时默认根据相册类型检索。
      * @returns { Promise<FetchResult<Album>> } Promise对象，返回获取相册的结果集。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. System internal error, failed to create boolean value, possible causes:
-     *     1. Memory insufficient; 2. IPC timeout. Please retry;
+     *     (1) Memory insufficient. (2) IPC timeout. Please retry.
      *     <br>2. System internal error, album query returned null, possible causes:
-     *     1. Database exception; 2. IPC timeout. Please retry;
+     *     (1) Database exception. (2) IPC timeout. Please retry.
      *     <br>3. System internal error, possible causes:
-     *     1. Database exception; 2. File system exception; 3. IPC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 12 dynamiconly
      */
-    getAlbums(type: AlbumType, subtype: AlbumSubtype, options?: photoAccessHelper.FetchOptions): Promise<FetchResult<Album>>;
+    getAlbums(
+      type: AlbumType,
+      subtype: AlbumSubtype,
+      options?: photoAccessHelper.FetchOptions
+    ): Promise<FetchResult<Album>>;
     /**
      * 根据隐藏文件显示模式和检索选项获取系统中的隐藏相册。使用Promise异步回调。
      *
      * @permission ohos.permission.READ_IMAGEVIDEO and ohos.permission.MANAGE_PRIVATE_PHOTOS
-     * @param { HiddenPhotosDisplayMode } mode - 隐藏文件显示模式。
-     * @param { FetchOptions } [options] - 检索选项，不填时默认根据隐藏文件显示模式检索。
+     * @param { photoAccessHelper.HiddenPhotosDisplayMode } mode - 隐藏文件显示模式。
+     * @param { photoAccessHelper.FetchOptions } [options] - 检索选项，不填时默认根据隐藏文件显示模式检索。
      * @returns { Promise<FetchResult<Album>> } Promise对象，返回获取相册的结果集。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -1417,7 +1413,10 @@ declare namespace sendablePhotoAccessHelper {
      * @systemapi
      * @since 12 dynamiconly
      */
-    getHiddenAlbums(mode: photoAccessHelper.HiddenPhotosDisplayMode, options?: photoAccessHelper.FetchOptions): Promise<FetchResult<Album>>;
+    getHiddenAlbums(
+      mode: photoAccessHelper.HiddenPhotosDisplayMode,
+      options?: photoAccessHelper.FetchOptions
+    ): Promise<FetchResult<Album>>;
     /**
      * 释放PhotoAccessHelper实例，当后续不需要使用PhotoAccessHelper实例中的方法时调用。使用Promise异步回调。
      *
@@ -1437,8 +1436,8 @@ declare namespace sendablePhotoAccessHelper {
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
-     *     <br>1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types;
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -1456,13 +1455,13 @@ declare namespace sendablePhotoAccessHelper {
      * @returns { Promise<PhotoAsset[]> } Promise对象，返回PhotoAsset对象的数组（数组可能为空）。
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. Invalid value type in ValuesBucket;
-     *     <br>2. Missing required column in ValuesBucket;
+     *     <br>1. Invalid value type in ValuesBucket.
+     *     <br>2. Missing required column in ValuesBucket.
      *     <br>3. Array size exceeds 500.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -1485,8 +1484,8 @@ declare namespace sendablePhotoAccessHelper {
      *     <br>2. Filter conditions do not match expectations.
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
-     *     <br>1. Database corrupted;
-     *     <br>2. The file system is abnormal;
+     *     <br>1. Database corrupted.
+     *     <br>2. The file system is abnormal.
      *     <br>3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi

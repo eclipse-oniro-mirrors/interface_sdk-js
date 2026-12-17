@@ -490,7 +490,7 @@ declare namespace privacyManager {
    * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, the permissionName exceeds 256
    *     characters, or the type of the specified tokenID is not of the application type.
    * @throws { BusinessError } 12100003 - The specified permission does not exist or is not a user_grant permission.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -528,7 +528,7 @@ declare namespace privacyManager {
    * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, the permissionName exceeds 256
    *     characters, or the type of the specified tokenID is not of the application type.
    * @throws { BusinessError } 12100003 - The specified permission does not exist or is not a user_grant permission.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -573,7 +573,7 @@ declare namespace privacyManager {
    *     256 characters, the type of the specified tokenID is not of the application type, or the enhancedIdentity
    *     in PermissionUsingOptions exceeds 48 characters.
    * @throws { BusinessError } 12100003 - The specified permission does not exist or is not a user_grant permission.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -703,7 +703,7 @@ declare namespace privacyManager {
    *     "ohos.permission.PERMISSION_USED_STATS".
    * @throws { BusinessError } 202 - Not system app. Interface caller is not a system app.
    * @throws { BusinessError } 12100001 - Invalid parameter. The permissionList is not in the listening list.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'on'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'on()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -739,7 +739,7 @@ declare namespace privacyManager {
    *     "ohos.permission.PERMISSION_USED_STATS".
    * @throws { BusinessError } 202 - Not system app. Interface caller is not a system app.
    * @throws { BusinessError } 12100001 - Invalid parameter. The permissionList is not in the listening list.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'on'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'onActiveStateChange()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -1315,10 +1315,9 @@ declare namespace privacyManager {
      */
     enhancedIdentity?: string;
     /**
-     * Identity identifier of the target application. Only valid when querying
-     * automation control records. A value of 0 indicates a normal permission record (non-automation control).
-     * The value should be an integer.
-     * <br>Default value: 0.
+     * Identity identifier of the target application under automated control. Valid only when querying
+     * automated control records; for non-automated control records, the value is 0. Must be an integer.
+     * Default value: 0.
      *
      * @syscap SystemCapability.Security.AccessToken
      * @systemapi
@@ -1327,10 +1326,9 @@ declare namespace privacyManager {
      */
     targetTokenId?: int;
     /**
-     * Bundle name of the target application. Only valid when querying
-     * automation control records. An empty string indicates a normal permission
-     * record (non-automation control).
-     * <br>Default value: "".
+     * Bundle name of the target application under automated control. Valid only when querying
+     * automated control records; for non-automated control records, the value is an empty string.
+     * Default value: empty string.
      *
      * @syscap SystemCapability.Security.AccessToken
      * @systemapi
@@ -1597,7 +1595,7 @@ declare namespace privacyManager {
    *     "ohos.permission.PERMISSION_USED_STATS".
    * @throws { BusinessError } 202 - Not system app. Interface caller is not a system app.
    * @throws { BusinessError } 12100004 - This API must be used together with
-   *     [setPermissionUsedRecordToggleStatus]{@link privacyManager.setPermissionUsedRecordToggleStatus(status: boolean)}. [since 26.0.1]
+   *     [setPermissionUsedRecordToggleStatus()]{@link privacyManager.setPermissionUsedRecordToggleStatus(status: boolean)}. [since 26.0.1]
    * @throws { BusinessError } 12100007 - Service exception.
    * @syscap SystemCapability.Security.AccessToken
    * @systemapi
@@ -1660,7 +1658,7 @@ declare namespace privacyManager {
    * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, the permissionName exceeds 256
    *     characters, or the type of the specified tokenID is not of the application type.
    * @throws { BusinessError } 12100003 - The specified permission does not exist or is not a user_grant permission.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -1694,7 +1692,7 @@ declare namespace privacyManager {
    *     "ohos.permission.PERMISSION_RECORD_TOGGLE".
    * @throws { BusinessError } 202 - Not system app. Interface caller is not a system app.
    * @throws { BusinessError } 12100006 - Operation not allowed. The toggle status of the specified permission has
-   *     already been set by [setPermissionUsedRecordToggleStatus]{@link privacyManager.setPermissionUsedRecordToggleStatus(status: boolean, subProfileId: int)}. [since 26.0.1]
+   *     already been set by [setPermissionUsedRecordToggleStatus()]{@link privacyManager.setPermissionUsedRecordToggleStatus(status: boolean, subProfileId: int)}. [since 26.0.1]
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100009 - Common inner error. Possible causes: 1. Database error. 2. Failed to query
    *     all applications under the user.
@@ -1727,7 +1725,7 @@ declare namespace privacyManager {
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 12100001 - Invalid parameter. The specified subProfileId does not exist for the current user.
    * @throws { BusinessError } 12100006 - Operation not allowed. The toggle status of the specified permission has
-   *     already been set by [setPermissionUsedRecordToggleStatus]{@link privacyManager.setPermissionUsedRecordToggleStatus(status:boolean)}.
+   *     already been set by [setPermissionUsedRecordToggleStatus()]{@link privacyManager.setPermissionUsedRecordToggleStatus(status:boolean)}.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100009 - Common inner error. Possible causes: 1. Database error. 2. Failed to query
    *     all applications under the user.

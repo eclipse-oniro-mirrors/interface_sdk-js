@@ -33,12 +33,12 @@ declare namespace access {
   /**
    * 开启蓝牙。
    *
-   * 调用该接口时，系统弹出开启蓝牙的对话框，由用户确认是否需要开启蓝牙。如果应用想要感知用户操作对话框的行为，
-   * 建议使用[access.enableBluetoothAsync]{@link access.enableBluetoothAsync}。
-   * 蓝牙开关状态结果可通过
-   * [access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}的回调函数获取到。
-   * 建议蓝牙开关状态是[STATE_OFF]{@link access.BluetoothState}时，
-   * 才调用该接口开启蓝牙（可使用[access.getState]{@link access.getState}判断当前蓝牙开关状态）。
+   * <br>- 调用该接口时，系统弹出开启蓝牙的对话框，由用户确认是否需要开启蓝牙。如果应用想要感知用户操作对话框的行为，建议使用
+   * [access.enableBluetoothAsync]{@link access.enableBluetoothAsync}。
+   * <br>- 蓝牙开关状态结果可通过[access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}的回
+   * 调函数获取到。
+   * <br>- 建议蓝牙开关状态是[STATE_OFF]{@link access.BluetoothState}时，才调用该接口开启蓝牙（可使用[access.getState]{@link access.getState}判断当前蓝牙开关
+   * 状态）。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -60,12 +60,12 @@ declare namespace access {
   /**
    * 关闭蓝牙。
    *
-   * 调用该接口时，系统弹出关闭蓝牙的对话框，由用户确认是否需要关闭蓝牙。如果应用想要感知用户操作对话框的行为，
-   * 建议使用[access.disableBluetoothAsync]{@link access.disableBluetoothAsync}。
-   * 蓝牙开关状态结果可通过
-   * [access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}的回调函数获取到。
-   * 建议蓝牙开关状态是[STATE_ON]{@link access.BluetoothState}时，
-   * 才调用该接口关闭蓝牙（可使用[access.getState]{@link access.getState}判断当前蓝牙开关状态）。
+   * <br>- 调用该接口时，系统弹出关闭蓝牙的对话框，由用户确认是否需要关闭蓝牙。如果应用想要感知用户操作对话框的行为，建议使用
+   * [access.disableBluetoothAsync]{@link access.disableBluetoothAsync}。
+   * <br>- 蓝牙开关状态结果可通过[access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}的回
+   * 调函数获取到。
+   * <br>- 建议蓝牙开关状态是[STATE_ON]{@link access.BluetoothState}时，才调用该接口关闭蓝牙（可使用[access.getState]{@link access.getState}判断当前蓝牙开关状
+   * 态）。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -87,11 +87,11 @@ declare namespace access {
   /**
    * 开启蓝牙。使用Promise异步回调。
    *
-   * 调用该接口时，系统弹出开启蓝牙的对话框，由用户确认是否需要开启蓝牙。应用可以感知用户操作对话框的行为。
-   * 蓝牙开关状态结果可通过
-   * [access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}的回调函数获取到。
-   * 建议蓝牙开关状态是[STATE_OFF]{@link access.BluetoothState}时，
-   * 才调用该接口开启蓝牙（可使用[access.getState]{@link access.getState}判断当前蓝牙开关状态）。
+   * <br>- 调用该接口时，系统弹出开启蓝牙的对话框，由用户确认是否需要开启蓝牙。应用可以感知用户操作对话框的行为。
+   * <br>- 蓝牙开关状态结果可通过[access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}的回
+   * 调函数获取到。
+   * <br>- 建议蓝牙开关状态是[STATE_OFF]{@link access.BluetoothState}时，才调用该接口开启蓝牙（可使用[access.getState]{@link access.getState}判断当前蓝牙开关
+   * 状态）。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @returns { Promise<void> } Promise对象，无返回结果。
@@ -116,10 +116,10 @@ declare namespace access {
   /**
    * 关闭蓝牙。使用Promise异步回调。
    *
-   * 调用该接口时，系统弹出关闭蓝牙的对话框，由用户确认是否需要关闭蓝牙。应用可以感知用户操作对话框的行为。
-   * 蓝牙开关状态结果可通过[access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}的回
+   * <br>- 调用该接口时，系统弹出关闭蓝牙的对话框，由用户确认是否需要关闭蓝牙。应用可以感知用户操作对话框的行为。
+   * <br>- 蓝牙开关状态结果可通过[access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}的回
    * 调函数获取到。
-   * 建议蓝牙开关状态是[STATE_ON]{@link access.BluetoothState}时，才调用该接口关闭蓝牙（可使用[access.getState]{@link access.getState}判断当前蓝牙开关状
+   * <br>- 建议蓝牙开关状态是[STATE_ON]{@link access.BluetoothState}时，才调用该接口关闭蓝牙（可使用[access.getState]{@link access.getState}判断当前蓝牙开关状
    * 态）。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -145,9 +145,9 @@ declare namespace access {
   /**
    * 将用户操作蓝牙对话框的行为通知给蓝牙服务。使用Promise异步回调。
    *
-   * 与API version 20开始支持的[access.enableBluetoothAsync]{@link access.enableBluetoothAsync}搭配使用，应用申请开启蓝牙，调用该接口会将用户操作开关蓝牙
+   * <br>- 与API version 20开始支持的[access.enableBluetoothAsync]{@link access.enableBluetoothAsync}搭配使用，应用申请开启蓝牙，调用该接口会将用户操作开关蓝牙
    * 对话框的行为通知给蓝牙服务。
-   * 与API version 20开始支持的[access.disableBluetoothAsync]{@link access.disableBluetoothAsync}搭配使用，应用申请关闭蓝牙，调用该接口会将用户操作开关
+   * <br>- 与API version 20开始支持的[access.disableBluetoothAsync]{@link access.disableBluetoothAsync}搭配使用，应用申请关闭蓝牙，调用该接口会将用户操作开关
    * 蓝牙对话框的行为通知给蓝牙服务。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
@@ -170,10 +170,10 @@ declare namespace access {
   function notifyDialogResult(notifyDialogResultParams: NotifyDialogResultParams): Promise<void>;
 
   /**
-   * 约束当前蓝牙设备的BR/EDR能力，约束后设备的经典蓝牙功能将受限，适用于仅需使用低功耗蓝牙的场景。使用Promise异步回调。
+   * 约束当前蓝牙设备的BR/EDR能力，约束后设备的传统蓝牙功能将受限，适用于仅需使用低功耗蓝牙的场景。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -212,7 +212,7 @@ declare namespace access {
   function getState(): BluetoothState;
 
   /**
-   * 恢复蓝牙出厂设置。使用Callback异步回调。
+   * 恢复蓝牙出厂设置。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
    * @param { AsyncCallback<void> } callback - 回调函数。当恢复蓝牙出厂设置成功时，err为undefined，否则为错误对象。
@@ -236,7 +236,7 @@ declare namespace access {
    * 恢复蓝牙出厂设置。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -277,15 +277,15 @@ declare namespace access {
   /**
    * 持久化存储蓝牙设备的虚拟MAC地址。使用Promise异步回调。
    *
-   * 应用通过蓝牙相关接口，如扫描等途径获取到的设备地址（虚拟MAC地址）和实际的设备MAC地址不同。蓝牙子系统会保存一个虚拟MAC地址和实际设备MAC地址的映射关系。若应用想长期对该蓝牙设备进行操作使用，建议用此接口持久化存储该设
+   * <br>- 应用通过蓝牙相关接口，如扫描等途径获取到的设备地址（虚拟MAC地址）和实际的设备MAC地址不同。蓝牙子系统会保存一个虚拟MAC地址和实际设备MAC地址的映射关系。若应用想长期对该蓝牙设备进行操作使用，建议用此接口持久化存储该设
    * 备的虚拟MAC地址，后续可直接使用，该地址映射关系不会再改变。
-   * 指定持久化存储的虚拟MAC地址需是有效的（可使用[access.isValidRandomDeviceId]{@link access.isValidRandomDeviceId}判断）。
-   * 使用该接口时，开发者应确保该虚拟MAC地址对应的对端蓝牙设备实际地址是保持不变的，若对端设备实际地址发生变化，持久化存储的地址信息将失效，无法继续使用。
-   * 可调用[access.deletePersistentDeviceId]{@link access.deletePersistentDeviceId}删除已持久化存储的虚拟MAC地址。
+   * <br>- 指定持久化存储的虚拟MAC地址需是有效的（可使用[access.isValidRandomDeviceId]{@link access.isValidRandomDeviceId}判断）。
+   * <br>- 使用该接口时，开发者应确保该虚拟MAC地址对应的对端蓝牙设备实际地址是保持不变的，若对端设备实际地址发生变化，持久化存储的地址信息将失效，无法继续使用；若应用卸载重装过，持久化将失效，该应用需重新添加。
+   * <br>- 可调用[access.deletePersistentDeviceId]{@link access.deletePersistentDeviceId}删除已持久化存储的虚拟MAC地址。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.PERSISTENT_BLUETOOTH_PEERS_MAC
-   * @param { string } deviceId - 对端设备的虚拟MAC地址，例如："XX:XX:XX:XX:XX:XX"。
-   *     该地址一般来源于蓝牙扫描结果，如：可通过调用
+   * @param { string } deviceId - 对端设备的虚拟MAC地址，例如："11:22:33:44:55:66"。
+   *     <br>该地址一般来源于蓝牙扫描结果，如：可通过调用
    *     [startScan]{@link @ohos.bluetooth.ble:ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}
    *     或[connection.startBluetoothDiscovery]{@link @ohos.bluetooth.connection:connection.startBluetoothDiscovery}扫描得到。
    * @returns { Promise<void> } Promise对象，无返回结果。
@@ -312,11 +312,11 @@ declare namespace access {
   /**
    * 删除已持久化存储的蓝牙虚拟MAC地址。使用Promise异步回调。
    *
-   * 该虚拟MAC地址通过[access.addPersistentDeviceId]{@link access.addPersistentDeviceId}持久化存储。
+   * <br>- 该虚拟MAC地址通过[access.addPersistentDeviceId]{@link access.addPersistentDeviceId}持久化存储。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.PERSISTENT_BLUETOOTH_PEERS_MAC
-   * @param { string } deviceId - 对端设备的虚拟MAC地址，例如："XX:XX:XX:XX:XX:XX"，
-   *     该地址一般来源于蓝牙扫描结果，如：通过调用
+   * @param { string } deviceId - 对端设备的虚拟MAC地址，例如："11:22:33:44:55:66"，
+   *     <br>该地址一般来源于蓝牙扫描结果，如：通过调用
    *     [startScan]{@link @ohos.bluetooth.ble:ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}
    *     或[connection.startBluetoothDiscovery]{@link @ohos.bluetooth.connection:connection.startBluetoothDiscovery}扫描得到。
    * @returns { Promise<void> } Promise对象，无返回结果。
@@ -362,12 +362,12 @@ declare namespace access {
   /**
    * 判断对端蓝牙设备的虚拟MAC地址是否有效。
    *
-   * 有效的虚拟MAC地址一般来源于蓝牙扫描结果，如：通过调用
+   * <br>- 有效的虚拟MAC地址一般来源于蓝牙扫描结果，如：通过调用
    * [startScan]{@link @ohos.bluetooth.ble:ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}或
    * [connection.startBluetoothDiscovery]{@link @ohos.bluetooth.connection:connection.startBluetoothDiscovery}扫描得到。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 对端设备的虚拟MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 对端设备的虚拟MAC地址，例如："11:22:33:44:55:66"。
    * @returns { boolean } 蓝牙设备的虚拟MAC地址是否是有效的。true表示有效地址，false表示无效地址。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -394,10 +394,10 @@ declare namespace access {
    * 常用的UUID格式主要包括16bit、32bit和128bit三种格式。蓝牙协议定义的128bit格式的基准UUID为：00000000-0000-1000-8000-00805f9b34fb。若输入16bit或者32bit的
    * UUID，将基于蓝牙基准UUID进行转换。若输入128bit的UUID，将不做转换直接输出该UUID。
    *
-   * 若输入16bit的UUID，例如“1801”，将输出“00001801-0000-1000-8000-00805f9b34fb”。
-   * 若输入32bit的UUID，例如“12341801”，将输出“12341801-0000-1000-8000-00805f9b34fb”。
-   * 若输入128bit的UUID，例如“11112222-3333-4444-5555-666677778888”，将直接输出该UUID。
-   * 若输入不符合以上格式的UUID或包含非16进制范围内的字符，将返回401错误码。
+   * <br>- 若输入16bit的UUID，例如“1801”，将输出“00001801-0000-1000-8000-00805f9b34fb”。
+   * <br>- 若输入32bit的UUID，例如“12341801”，将输出“12341801-0000-1000-8000-00805f9b34fb”。
+   * <br>- 若输入128bit的UUID，例如“11112222-3333-4444-5555-666677778888”，将直接输出该UUID。
+   * <br>- 若输入不符合以上格式的UUID或包含非16进制范围内的字符，将返回[401](docroot://reference/errorcode-universal.md#401-函数参数数量或参数类型不匹配)错误码。
    *
    * @param { string } uuid - 16bit、32bit、128bit的UUID。
    * @returns { string } 转换后的128bit的UUID。
@@ -424,6 +424,9 @@ declare namespace access {
    *
    * 数据流以标准btsnoop格式封装，可以转发到PC机进行实时
    * 解析（例如Wireshark）。
+   * 调用此接口前，应用需要获取PRIVILEGE_MONITOR_RAW_BLUETOOTH_PACKETS特权。可通过调用
+   * [requestAuthorization]{@link @ohos.account.osAccount.authorization:authorization.AuthorizationManager.requestAuthorization}
+   * 请求授权。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @returns { int } 返回携带实时HCI数据流的套接字文件描述符。
@@ -448,6 +451,10 @@ declare namespace access {
   /**
    * 停止HCI报文嗅探。
    *
+   * 调用此接口前，应用需要获取PRIVILEGE_MONITOR_RAW_BLUETOOTH_PACKETS特权。可通过调用
+   * [requestAuthorization]{@link @ohos.account.osAccount.authorization:authorization.AuthorizationManager.requestAuthorization}
+   * 请求授权。
+   *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -468,11 +475,11 @@ declare namespace access {
   function stopSnoopCapture(): void;
 
   /**
-   * 订阅本端蓝牙开关状态变化事件。使用Callback异步回调。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
+   * 订阅本端蓝牙开关状态变化事件。使用callback异步回调。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 10 - 17]
    * @param { 'stateChange' } type - 事件回调类型，支持的事件为'stateChange'，表示蓝牙开关状态变化事件。
-   *     如：当调用[access.enableBluetooth]{@link access.enableBluetooth}或
+   *     <br>如：当调用[access.enableBluetooth]{@link access.enableBluetooth}或
    *     [access.disableBluetooth]{@link access.disableBluetooth}时，可触发该事件。
    * @param { Callback<BluetoothState> } callback - 指定订阅的回调函数，会携带蓝牙开关状态。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -490,7 +497,7 @@ declare namespace access {
   function on(type: 'stateChange', callback: Callback<BluetoothState>): void;
 
   /**
-   * 订阅本端蓝牙开关状态变化事件。使用Callback异步回调。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
+   * 订阅本端蓝牙开关状态变化事件。使用callback异步回调。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
    *
    * @param { Callback<BluetoothState> } callback - 指定订阅的回调函数，会携带蓝牙开关状态。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -503,14 +510,13 @@ declare namespace access {
    * @since 23 static
    */
   function onStateChange(callback: Callback<BluetoothState>): void;
-
   /**
    * 取消订阅本端蓝牙开关状态变化事件。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 10 - 17]
    * @param { 'stateChange' } type - 事件回调类型，支持的事件为'stateChange'，表示蓝牙开关状态变化事件。
    * @param { Callback<BluetoothState> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与[access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}
+   *     <br>若传参，则需与[access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}
    *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 10 - 17]
@@ -671,6 +677,8 @@ declare namespace access {
     BLUETOOTH_SWITCH = 0,
     /**
      * 蓝牙取消配对对话框。
+     *
+     * **起始版本**：26.1.0
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi

@@ -6288,6 +6288,75 @@ declare namespace audio {
      * @since 24 dynamic&static
      */
     setAudioSessionBehavior(behavior: int): void;
+
+    /**
+     * Enables or disables the system fade-in effect of an application when the system audio focus is paused and the
+     * playback resumes.
+     *
+     * When the audio stream is paused due to focus preemption and resumes playback after focus is restored, the system
+     * fade-in effect causes the volume to gradient from 0 to the target volume.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This MPI must be called before {@link AudioSessionManager.activateAudioSession}. This MPI takes effect only
+     * > for audio streams after the AudioSession is activated.
+     * > - This interface takes effect only when the app is interrupted. It is used to control the fade-in effect of the
+     * > app. After the app is disabled, the fade-in effect will not be generated when the app resumes playback.
+     * > - If {@link AudioRenderer.setSystemFadeInEnabled} and this interface are invoked at the same time, the setting
+     * > of {@link AudioRenderer.setSystemFadeInEnabled} takes effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-in effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-in feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-in effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     The internal AudioSession object does not exist.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeInEnabled(enabled: boolean): void;
+
+    /**
+     * Enables or disables the system fade-out effect of an application when the system audio focus is interrupted or
+     * the audio stream is paused.
+     *
+     * When the audio focus is interrupted, the system fades the volume from the current value to 0 before pausing or
+     * stopping the audio stream.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This MPI must be called before {@link AudioSessionManager.activateAudioSession}. This MPI takes effect only
+     * > for audio streams after the AudioSession is activated.
+     * > - This interface takes effect only when the app is the interrupter. It is used to control the fade-out effect
+     * > of the interrupted party. Even if the interrupted party does not disable the fade effect itself, the fade
+     * > effect does not occur when it is disabled.
+     * > - If {@link AudioRenderer.setSystemFadeOutEnabled} and this interface are invoked at the same time, the setting
+     * > of {@link AudioRenderer.setSystemFadeOutEnabled} takes effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-out effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-out feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-out effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     The internal AudioSession object does not exist.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeOutEnabled(enabled: boolean): void;
   }
 
   /**
@@ -12497,6 +12566,75 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     standby(on: boolean): Promise<void>;
+
+    /**
+     * Enables or disables the system fade-in effect of the audio stream when the system audio focus is paused and the
+     * playback resumes.
+     *
+     * When the audio stream is paused due to focus preemption and resumes playback after focus is restored, the system
+     * fade-in effect causes the volume to gradient from 0 to the target volume.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This interface must be called before {@link AudioRenderer.start}.
+     * > - This interface takes effect only when the audio stream is interrupted. It is used to control the fade-in
+     * > effect of the audio stream. After the interface is disabled, the fade-in effect is not generated when the audio
+     * > stream is resumed.
+     * > - If this interface and {@link AudioSessionManager.setSystemFadeInEnabled} are invoked at the same time, the
+     * > settings of this interface take effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-in effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-in feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-in effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     <br>1. The current audio stream is running;
+     *     <br>2. The current stream type does not support the fade-in effect.
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeInEnabled(enabled: boolean): void;
+
+    /**
+     * Enables or disables the system fade-out effect of the audio stream when the system audio focus is interrupted or
+     * the audio stream is paused.
+     *
+     * When the audio focus is interrupted, the system fade effect will cause the volume to fade from the current value
+     * to 0.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * > - This interface must be called before {@link AudioRenderer.start}.
+     * > - This API takes effect only when the audio stream is interrupted. It is used to control the fade-out effect of
+     * > the interrupted party. After the function is disabled, the fade-out effect is not generated on the interrupted
+     * > party.
+     * > - If this interface and {@link AudioSessionManager.setSystemFadeOutEnabled} are invoked at the same time, the
+     * > settings of this interface take effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-out effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-out feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-out effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     <br>1. The current audio stream is running;
+     *     <br>2. The current stream type does not support the fade-out effect.
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeOutEnabled(enabled: boolean): void;
   }
 
   /**
@@ -13986,6 +14124,9 @@ declare namespace audio {
      *
      * @param { Callback<NoiseReductionModeChangeInfo> } callback - Callback used to return the noise reduction mode
      *     change information.
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -14004,6 +14145,8 @@ declare namespace audio {
      * @param { Callback<NoiseReductionModeChangeInfo> } [callback] - Callback function, which is used to cancel
      *     subscription. If this parameter is not specified, all registered callbacks are canceled.
      *     <br>Default value: Default behavior: Cancel all registered noise reduction mode change callbacks by default.
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static

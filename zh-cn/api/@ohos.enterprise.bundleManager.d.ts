@@ -2372,6 +2372,8 @@ declare namespace bundleManager {
    * @throws { BusinessError } 9201002 - Failed to install the application.
    * @throws { BusinessError } 9201023 - Failed to install the HAP because enterprise device management disallows the
    *     installation.
+   * @throws { BusinessError } 9201083 - Failed to verify the installation package distribution type.
+   * @throws { BusinessError } 9201085 - Failed to install the HAP duo to target account constraints.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
