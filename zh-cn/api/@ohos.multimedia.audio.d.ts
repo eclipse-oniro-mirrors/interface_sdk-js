@@ -13972,6 +13972,9 @@ declare namespace audio {
      * 使用约束：多次订阅时，如果订阅的callback函数对象不同，会记录所有callback函数，按照订阅顺序依次回调。请勿在回调中调用AudioCapturer相关接口。
      *
      * @param { Callback<NoiseReductionModeChangeInfo> } callback - 返回降噪模式变更信息的回调。
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -13986,6 +13989,8 @@ declare namespace audio {
      *
      * @param { Callback<NoiseReductionModeChangeInfo> } [callback] - 回调函数，用于取消订阅。不传入时，表示取消所有已注册的回调。
      * <br>默认值：缺省行为：默认取消所有已注册的降噪模式变更回调。
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
