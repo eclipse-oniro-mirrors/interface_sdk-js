@@ -55,18 +55,18 @@ declare namespace faceAuth {
     constructor();
 
     /**
-     * Sets the **SurfaceId** of the face preview page during face enrollment. This API must be used together with
-     * [addCredential]{@link @ohos.account.osAccount:osAccount.UserIdentityManager#addCredential}. Use the
-     * [getXComponentSurfaceId]{@link XComponentController#getXComponentSurfaceId} method to obtain the **SurfaceId** of
-     * the **XComponent** component to display the face preview page.
+     * This parameter is used to set the surface ID on the face preview page during face recording. This API must be
+     * used together with [addCredential()]{@link @ohos.account.osAccount:osAccount.UserIdentityManager#addCredential}.
+     * The [getXComponentSurfaceId()]{@link XComponentController#getXComponentSurfaceId} method is used to obtain the
+     * surface ID of the XComponent component to display the face preview image.
      *
      * @permission ohos.permission.MANAGE_USER_IDM
-     * @param { string } surfaceId - ID of the surface held by [XComponent]{@link ./@internal/component/ets/xcomponent}.
-     *     This ID is used to display the face preview page during face enrollment.
-     *     <br>**Note:** A valid **surfaceId** must be obtained through the
-     *     [getXComponentSurfaceId]{@link XComponentController#getXComponentSurfaceId} method after **XComponent**
-     *     initialization. An invalid **surfaceId** may cause the preview page to fail to display or the API call to
-     *     fail.
+     * @param { string } surfaceId - [XComponent]{@link @global:XComponent}The ID of the held surface. Used to
+     *     display face images during face recording.
+     *     Face preview image. <br>**Note**: After the XComponent is initialized,
+     *     The [getXComponentSurfaceId()]{@link XComponentController#getXComponentSurfaceId} method obtains a valid
+     *     surface ID. If an invalid surface ID is transferred,
+     *     SurfaceId may cause preview image display failure or interface invoking failure.
      * @throws { BusinessError } 201 - Permission denied.
      * @throws { BusinessError } 202 - Permission denied. Called by non-system application.
      * @throws { BusinessError } 12700001 - The service is unavailable.
