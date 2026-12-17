@@ -1184,7 +1184,7 @@ export declare class SingleLineConfig {
    * @stagemodelonly
    * @since 26.1.0 static
    */
-  public maxDisplayCount?: number;
+  public maxDisplayCount?: int;
 }
 
 /**
