@@ -4336,7 +4336,10 @@ declare namespace window {
    *     screenshots, representing the screenshots, in the order of the provided window ID array. If a window ID is
    *     valid but the corresponding main window cannot be found, error code 401 is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
-   * @throws { BusinessError } 401 - Parameter error.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
    *     capabilities.
    * @throws { BusinessError } 1300003 - This window manager service works abnormally.
