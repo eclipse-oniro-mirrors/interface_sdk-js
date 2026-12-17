@@ -6963,7 +6963,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. scaleX or scaleY is 0.
+     *     <br>2. scaleX or scaleY is not a finite value in the float range.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
@@ -6994,7 +6996,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. scaleX or scaleY is 0.
+     *     <br>2. scaleX or scaleY is not a finite value in the float range.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
@@ -7121,7 +7125,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+     * > - 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+     * > - 该接口不支持YUV格式的PixelMap。
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
@@ -7130,8 +7135,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @returns { Promise<PixelMap> } Promise对象，返回缩放后的PixelMap。
      *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回未经缩放的PixelMap，
      *     其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时返回。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
+     *     <br>4. The PixelMap format is not supported.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 18 dynamic
@@ -7144,7 +7152,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+     * > - 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+     * > - 该接口不支持YUV格式的PixelMap。
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
@@ -7153,8 +7162,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @returns { PixelMap } 成功则同步返回缩放后的PixelMap对象；
      *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回未经缩放的PixelMap，
      *     其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时抛出。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
+     *     <br>4. The PixelMap format is not supported.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 18 dynamic
@@ -7183,12 +7195,19 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is not a finite value in the float range.
+     *     <br>2. In YUV or ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0.
+     *     <br>3. In ASTC format, the parameters cause the width or height after translation to be beyond the
+     *     int32 range.
+     *     <br>4. In YUV format, x and y are both 0 after the fractional part is discarded, or the width or
+     *     height after translation exceeds one quarter of the maximum int32 value.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
-     *     <br>3. The parameters cause the width or height after translation to be less than or equal to 0,
-     *     or beyond the int32 range.
+     *     <br>3. In non-YUV, non-ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0, or beyond the int32 range.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7218,12 +7237,19 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is not a finite value in the float range.
+     *     <br>2. In YUV or ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0.
+     *     <br>3. In ASTC format, the parameters cause the width or height after translation to be beyond the
+     *     int32 range.
+     *     <br>4. In YUV format, x and y are both 0 after the fractional part is discarded, or the width or
+     *     height after translation exceeds one quarter of the maximum int32 value.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
-     *     <br>3. The parameters cause the width or height after translation to be less than or equal to 0,
-     *     or beyond the int32 range.
+     *     <br>3. In non-YUV, non-ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0, or beyond the int32 range.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7329,6 +7355,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     *     Possible cause: angle is not a finite value in the float range.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
@@ -7363,6 +7390,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
+     *     Possible cause: angle is not a finite value in the float range.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
@@ -7680,6 +7708,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @returns { colorSpaceManager.ColorSpaceManager } 图像色彩空间信息。如果图像不含色彩空间信息，则会抛出异常。
      * @throws { BusinessError } 62980101 - The image data is abnormal.
      * @throws { BusinessError } 62980103 - The image data is not supported.
+     *     Possible cause: No color space is set for the PixelMap.
      * @throws { BusinessError } 62980115 - Invalid image parameter.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @crossplatform [since 11]
@@ -8011,9 +8040,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 该接口不会拷贝原图像的EXIF信息。
+     * > - 该接口不会拷贝原图像的EXIF信息。
+     * > - 该接口不支持YUV格式的PixelMap。
      *
-     * @param { Region } region - 裁剪的区域。取值范围不能超过图片的宽和高。单位：像素（px）。
+     * @param { Region } region - 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
@@ -8023,6 +8053,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时抛出。
      * @throws { BusinessError } 7600201 - The PixelMap has been released.
      * @throws { BusinessError } 7600204 - Invalid region.
+     *     Possible cause: The specified region is invalid or cannot be cropped from the source PixelMap.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
      * @throws { BusinessError } 7600301 - Memory alloc failed.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -8036,9 +8067,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 该接口不会拷贝原图像的EXIF信息。
+     * > - 该接口不会拷贝原图像的EXIF信息。
+     * > - 该接口不支持YUV格式的PixelMap。
      *
-     * @param { Region } region - 裁剪的区域。取值范围不能超过图片的宽和高。单位：像素（px）。
+     * @param { Region } region - 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
@@ -8048,6 +8080,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时返回。
      * @throws { BusinessError } 7600201 - The PixelMap has been released.
      * @throws { BusinessError } 7600204 - Invalid region.
+     *     Possible cause: The specified region is invalid or cannot be cropped from the source PixelMap.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
      * @throws { BusinessError } 7600301 - Memory alloc failed.
      * @syscap SystemCapability.Multimedia.Image.Core
