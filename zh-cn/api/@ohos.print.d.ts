@@ -46,9 +46,12 @@ declare namespace print {
      *     <br>监听字段：block，
      *     <br>表示打印任务阻塞。
      * @param { Callback<void> } callback - 回调函数，通知调用方打印任务阻塞。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 10 dynamic
      */
@@ -59,9 +62,12 @@ declare namespace print {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<void> } callback - 回调函数，通知调用方打印任务阻塞。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -75,9 +81,12 @@ declare namespace print {
      *     <br>监听字段：succeed，
      *     <br>表示打印任务成功。
      * @param { Callback<void> } callback - 回调函数，通知调用方打印任务成功。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 10 dynamic
      */
@@ -88,9 +97,12 @@ declare namespace print {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<void> } callback - 回调函数，通知调用方打印任务成功。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -104,9 +116,12 @@ declare namespace print {
      *     <br>监听字段：fail，
      *     <br>表示打印任务失败。
      * @param { Callback<void> } callback - 回调函数，通知调用方打印任务失败。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 10 dynamic
      */
@@ -117,9 +132,12 @@ declare namespace print {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<void> } callback - 回调函数，通知调用方打印任务失败。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -133,9 +151,12 @@ declare namespace print {
      *     <br>监听字段：cancel，
      *     <br>表示打印任务被取消。
      * @param { Callback<void> } callback - 回调函数，通知调用方打印任务被取消。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 10 dynamic
      */
@@ -146,9 +167,12 @@ declare namespace print {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<void> } callback - 回调函数，通知调用方打印任务被取消。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -162,9 +186,12 @@ declare namespace print {
      *     <br>监听字段：block，
      *     <br>表示打印任务阻塞。
      * @param { Callback<void> } callback - 回调函数，取消指定的打印任务阻塞事件订阅。不传入时取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 10 dynamic
      */
@@ -175,9 +202,12 @@ declare namespace print {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<void> } [callback] - 回调函数，取消指定的打印任务阻塞事件订阅。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -191,9 +221,12 @@ declare namespace print {
      *     <br>监听字段：succeed，
      *     <br>表示打印任务成功。
      * @param { Callback<void> } callback - 回调函数，取消指定的打印任务成功事件订阅。不传入时取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 10 dynamic
      */
@@ -204,9 +237,12 @@ declare namespace print {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<void> } [callback] - 回调函数，返回取消打印完成后的监听。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -220,9 +256,12 @@ declare namespace print {
      *     <br>监听字段：fail，
      *     <br>表示打印任务失败。
      * @param { Callback<void> } callback - 回调函数，取消指定的打印任务失败事件订阅。不传入时取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 10 dynamic
      */
@@ -233,9 +272,12 @@ declare namespace print {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<void> } [callback] - 回调函数。返回取消打印完成后的监听。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -249,9 +291,12 @@ declare namespace print {
      *     <br>监听字段：cancel，
      *     <br>表示打印任务被取消。
      * @param { Callback<void> } callback - 回调函数，取消指定的打印任务被取消事件订阅。不传入时取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 10 dynamic
      */
@@ -262,9 +307,12 @@ declare namespace print {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<void> } [callback] - 回调函数。返回取消打印完成后的监听。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -290,9 +338,12 @@ declare namespace print {
      * @param { PrintAttributes } newAttrs - 表示新打印参数，应用使用该参数更新待打印文件。
      * @param { int } fd - 表示打印服务传给接口调用方的PDF文件的文件描述符。
      * @param { function } writeResultCallback - 表示三方应用使用新的打印参数更新待打印文件完成后的回调。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 11 dynamic
      * @since 23 static
@@ -306,9 +357,12 @@ declare namespace print {
      * @permission ohos.permission.PRINT
      * @param { string } jobId - 表示打印任务ID。
      * @param { PrintDocumentAdapterState } state - 表示打印任务更改为该状态。
-     * @throws { BusinessError } 201 - the application does not have permission to call this function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 11 dynamic
      * @since 23 static
@@ -324,9 +378,12 @@ declare namespace print {
    * @param { Array<string> } files - 待打印文件列表，支持图片（.jpg .png .gif .bmp .webp）和.pdf。文件需先保存到应用沙箱，通过fileUri.getUriFromPath获
    *     取到沙箱URI，再作为参数传入到本接口。
    * @param { AsyncCallback<PrintTask> } callback - 异步获取打印完成之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 10 dynamic
    * @since 23 static
@@ -342,9 +399,12 @@ declare namespace print {
    * @param { Array<string> } files - 待打印文件列表，支持图片（.jpg .png .gif .bmp .webp）和.pdf。文件需先保存到应用沙箱，通过fileUri.getUriFromPath获
    *     取到沙箱URI，再作为参数传入到本接口。
    * @returns { Promise<PrintTask> } Promise对象，返回[PrintTask]{@link print.PrintTask}。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 10 dynamic
    * @since 23 static
@@ -363,9 +423,12 @@ declare namespace print {
    *     文件需先保存到应用沙箱，通过fileUri.getUriFromPath获取到沙箱uri，再作为参数传入到本接口。
    * @param { Context } context - 用于拉起系统打印界面的UIAbilityContext。
    * @param { AsyncCallback<PrintTask> } callback - 异步获取打印完成之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 11 dynamic
    * @since 23 static
@@ -382,9 +445,12 @@ declare namespace print {
    *     文件需先保存到应用沙箱，通过fileUri.getUriFromPath获取到沙箱uri，再作为参数传入到本接口。
    * @param { Context } context - 用于拉起系统打印界面的UIAbilityContext。
    * @returns { Promise<PrintTask> } Promise对象，返回[PrintTask]{@link print.PrintTask}。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 11 dynamic
    * @since 23 static
@@ -401,9 +467,12 @@ declare namespace print {
    * @param { PrintAttributes } printAttributes - 表示打印参数。
    * @param { Context } context - 用于拉起系统打印界面的UIAbilityContext。
    * @returns { Promise<PrintTask> } Promise对象，返回[PrintTask]{@link print.PrintTask}。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 11 dynamic
    * @since 23 static
@@ -1372,7 +1441,8 @@ declare namespace print {
    * @permission ohos.permission.PRINT
    * @param { PrintJobData } job - 表示打印任务数据。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @syscap SystemCapability.Print.PrintFramework
    * @stagemodelonly
    * @since 23 dynamic&static
@@ -2362,8 +2432,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { AsyncCallback<Array<PrinterExtensionInfo>> } callback - 异步查询所有已安装的打印机扩展服务之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2376,8 +2447,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @returns { Promise<Array<PrinterExtensionInfo>> } Promise对象，返回包含所有已安装的打印机扩展服务信息的列表。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2394,8 +2466,10 @@ declare namespace print {
    * @param { Array<string> } extensionList - 要加载的
    *     [打印扩展能力]{@link @ohos.app.ability.PrintExtensionAbility:PrintExtensionAbility}列表，列表成员为打印扩展能力的包名，空列表表示加载所有扩展能力。
    * @param { AsyncCallback<void> } callback - 异步开始发现打印机之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application [since 10 - 19]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 19]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 19]
    * @publicapi [since 20]
@@ -2413,8 +2487,10 @@ declare namespace print {
    * @param { Array<string> } extensionList - 要加载的
    *     [打印扩展能力]{@link @ohos.app.ability.PrintExtensionAbility:PrintExtensionAbility}列表，列表成员为打印扩展能力的包名，空列表表示加载所有扩展能力。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application [since 10 - 19]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 19]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 19]
    * @publicapi [since 20]
@@ -2429,8 +2505,10 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB [since 10 - 19]
    * @permission ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT [since 20]
    * @param { AsyncCallback<void> } callback - 停止发现打印机的异步回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application [since 10 - 19]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 19]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 19]
    * @publicapi [since 20]
@@ -2445,8 +2523,10 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB [since 10 - 19]
    * @permission ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT [since 20]
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application [since 10 - 19]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 19]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 19]
    * @publicapi [since 20]
@@ -2462,8 +2542,10 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT [since 20]
    * @param { string } printerId - 表示打印机ID。
    * @param { AsyncCallback<void> } callback - 通过打印机ID异步连接打印机的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application [since 10 - 19]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 19]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 19]
    * @publicapi [since 20]
@@ -2479,8 +2561,10 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT [since 20]
    * @param { string } printerId - 表示打印机ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application [since 10 - 19]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 19]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 19]
    * @publicapi [since 20]
@@ -2495,10 +2579,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - 表示打印机ID。
    * @param { AsyncCallback<void> } callback - 异步断开指定打印机的连接之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2512,10 +2599,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - 表示打印机ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2531,10 +2621,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - 表示打印机ID。
    * @param { AsyncCallback<void> } callback - 异步查询打印机能力之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2550,10 +2643,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - 表示打印机ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2569,10 +2665,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { PrintJob } jobInfo - 打印任务信息，用于指定要执行的打印任务详细配置，包括文件列表、任务ID、打印机ID、打印参数等。
    * @param { AsyncCallback<void> } callback - 异步开始打印任务之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2588,10 +2687,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { PrintJob } jobInfo - 打印任务信息，用于指定要执行的打印任务详细配置，包括文件列表、任务ID、打印机ID、打印参数等。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2605,10 +2707,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 已发送到打印机的打印任务ID。
    * @param { AsyncCallback<void> } callback - 异步取消已发送到打印机的打印任务之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2622,10 +2727,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 已发送到打印机的打印任务ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2639,8 +2747,9 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 历史打印任务ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 20 dynamic
@@ -2654,10 +2763,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { PrintJob } jobInfo - 打印任务信息，用于指定要预览的打印任务详细配置。
    * @param { Callback<int> } callback - 请求预览打印数据之后的回调，用于接收预览结果。回调参数为number类型，表示预览打印数据的返回结果，0表示请求成功，非零值表示失败原因的错误码。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2671,10 +2783,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { PrintJob } jobInfo - 打印任务信息，用于指定要预览的打印任务详细配置。
    * @returns { Promise<int> } Promise对象，返回预览打印数据的结果。结果为number类型，0表示请求成功，非零值表示失败原因的错误码。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2689,10 +2804,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { 'printerStateChange' } type - 表示打印机状态改变。
    * @param { function } callback - 打印机状态改变之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2717,10 +2835,13 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { PrinterStateChangeCallback } callback - 打印机状态改变之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -2733,10 +2854,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { 'printerStateChange' } type - 表示打印机状态改变。
    * @param { Callback<boolean> } callback - 表示取消注册打印机状态变化事件是否成功。true表示成功，false表示失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2748,10 +2872,13 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Callback<boolean> } [callback] - 表示取消注册打印机状态变化事件是否成功。true表示成功，false表示失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -2765,10 +2892,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { 'jobStateChange' } type - 表示打印任务状态改变。
    * @param { function } callback - 打印任务状态改变之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2793,10 +2923,13 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { PrintJobStateChangeCallback } callback - 打印任务状态改变之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -2809,10 +2942,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { 'jobStateChange' } type - 表示打印任务状态改变。
    * @param { Callback<boolean> } callback - 表示取消注册打印任务状态变化事件是否成功。true表示成功，false表示失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2824,10 +2960,13 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Callback<boolean> } [callback] - 表示取消注册打印任务状态变化事件是否成功。true表示成功，false表示失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -2841,10 +2980,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { 'extInfoChange' } type - 表示打印机扩展信息改变。
    * @param { function } callback - 打印机扩展信息改变之后的回调。extensionId表示打印机扩展ID，info表示扩展信息内容。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2869,10 +3011,13 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { ExtInfoChangeCallback } callback - 打印机扩展信息改变之后的回调。extensionId表示打印机扩展ID，info表示扩展信息内容。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -2885,10 +3030,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { 'extInfoChange' } type - 表示打印机扩展信息改变。
    * @param { Callback<boolean> } callback - 表示取消注册打印机扩展信息变化事件是否成功。true表示成功，false表示失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2900,10 +3048,13 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Callback<boolean> } [callback] - 表示取消注册打印机扩展信息变化事件是否成功。true表示成功，false表示失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -2916,10 +3067,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Array<PrinterInfo> } printers - 表示待添加的打印机列表。
    * @param { AsyncCallback<void> } callback - 异步添加打印机之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2933,10 +3087,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Array<PrinterInfo> } printers - 表示待添加的打印机列表。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2977,10 +3134,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Array<string> } printerIds - 表示需移除的打印机ID列表。
    * @param { AsyncCallback<void> } callback - 异步移除打印机之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -2994,10 +3154,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Array<string> } printerIds - 表示需移除的打印机ID列表。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3011,10 +3174,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Array<PrinterInfo> } printers - 表示待更新的打印机列表。
    * @param { AsyncCallback<void> } callback - 异步更新打印机信息之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3028,10 +3194,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { Array<PrinterInfo> } printers - 表示待更新的打印机列表。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3046,10 +3215,13 @@ declare namespace print {
    * @param { string } printerId - 表示打印机ID。
    * @param { PrinterState } state - 表示打印机状态，用于指定要更新的打印机状态值。
    * @param { AsyncCallback<void> } callback - 异步更新打印机状态之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3064,10 +3236,13 @@ declare namespace print {
    * @param { string } printerId - 表示打印机ID。
    * @param { PrinterState } state - 表示打印机状态，用于指定要更新的打印机状态值。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3086,7 +3261,8 @@ declare namespace print {
    * @param { AsyncCallback<void> } callback - 回调函数。当更新打印任务状态成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 10 - 23]
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 23]
    * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified.
    *     <br>2. Incorrect parameter types.
@@ -3111,7 +3287,8 @@ declare namespace print {
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 10 - 23]
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 23]
    * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified.
    *     <br>2. Incorrect parameter types.
@@ -3130,10 +3307,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } info - 表示打印机扩展变更信息。
    * @param { AsyncCallback<void> } callback - 异步更新打印机扩展信息之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3147,10 +3327,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } info - 表示打印机扩展变更信息。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3163,8 +3346,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { AsyncCallback<void> } callback - 异步查询所有打印任务之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3179,8 +3363,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 10 dynamic
@@ -3195,8 +3380,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @returns { Promise<PrintJob[]> } Promise对象，返回包含所有活跃中的打印任务的列表。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 20 dynamic
@@ -3209,8 +3395,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { AsyncCallback<Array<PrintJob>> } callback - 异步查询所有打印任务之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 11 dynamic
@@ -3223,8 +3410,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @returns { Promise<Array<PrintJob>> } Promise对象，返回包含所有打印任务的列表。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 11 dynamic
@@ -3238,10 +3426,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 表示已创建的打印任务ID。
    * @param { AsyncCallback<PrintJob> } callback - 异步按打印任务ID查询打印任务之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 11 dynamic
@@ -3255,10 +3446,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 表示已创建的打印任务ID。
    * @returns { Promise<PrintJob> } Promise对象，返回查询到的打印任务。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 11 dynamic
@@ -3274,10 +3468,13 @@ declare namespace print {
    * @param { PrintAttributes } printAttributes - 表示打印参数。
    * @param { int } fd - 表示打印文件描述符，应为非负整数。
    * @param { Callback<PrintFileCreationState> } onFileStateChanged - 表示更新文件状态的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 11 dynamic
@@ -3314,10 +3511,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 表示已创建的打印任务ID。
    * @param { AsyncCallback<void> } callback - 异步将打印预览界面关闭信息通知打印服务之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -3330,10 +3530,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 表示已创建的打印任务ID。
    * @param { AsyncCallback<void> } callback - 异步将打印预览界面关闭信息通知打印服务之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -3368,10 +3571,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 表示已创建的打印任务ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -3384,10 +3590,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } jobId - 表示已创建的打印任务ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 23 static
@@ -3399,7 +3608,8 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT
    * @returns { Promise<Array<string>> } Promise对象，返回包含所有已添加打印机的打印机ID的列表。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 18 dynamic
    * @since 23 static
@@ -3412,10 +3622,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - 表示打印机ID。
    * @returns { Promise<PrinterInfo> } Promise对象，返回查询到的打印机信息。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 12 dynamic
@@ -3429,10 +3642,13 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { ApplicationEvent } event - 表示打印应用事件。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 12 dynamic
@@ -3446,9 +3662,12 @@ declare namespace print {
    * @permission ohos.permission.PRINT
    * @param { PrinterInformation } printerInformation - 表示新发现的打印机。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 14 dynamic
    * @since 23 static
@@ -3461,9 +3680,12 @@ declare namespace print {
    * @permission ohos.permission.PRINT
    * @param { PrinterInformation } printerInformation - 表示待更新能力的打印机。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 14 dynamic
    * @since 23 static
@@ -3476,9 +3698,12 @@ declare namespace print {
    * @permission ohos.permission.PRINT
    * @param { string } printerId - 表示待移除的打印机ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 14 dynamic
    * @since 23 static
@@ -3491,9 +3716,12 @@ declare namespace print {
    * @permission ohos.permission.PRINT
    * @param { string } printerId - 表示待获取信息的打印机ID。
    * @returns { Promise<PrinterInformation> } Promise对象，返回打印机信息。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 14 dynamic
    * @since 23 static
@@ -4038,10 +4266,14 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB or ohos.permission.ENTERPRISE_MANAGE_PRINT [since 24]
    * @param { PrinterInformation } printerInformation - 表示待更新信息的打印机，当前仅允许更新alias和options字段。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application [since 18 - 23]
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 18 - 23]
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 18 - 23]
    * @publicapi [since 24]
@@ -4057,10 +4289,13 @@ declare namespace print {
    * @param { string } printerId - 表示打印机ID。
    * @param { PrinterPreferences } printerPreferences - 表示打印机首选项，用于配置打印机的默认打印参数，如默认双面打印模式等。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 18 dynamic
@@ -4075,8 +4310,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @returns { Promise<Array<PrinterInformation>> } Promise对象，返回发现的USB打印机信息。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 18 dynamic
@@ -4091,10 +4327,13 @@ declare namespace print {
    * @param { string } printerId - 表示打印机ID。
    * @param { DefaultPrinterType } type - 表示默认打印机类型，用于指定默认打印机的设置方式。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 18 dynamic
@@ -4109,10 +4348,13 @@ declare namespace print {
    * @param { ApplicationEvent } event - 表示打印应用事件，用于给打印服务通知应用的生命周期事件。
    * @param { string } jobId - 表示已创建的打印任务ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @since 18 dynamic
@@ -4137,9 +4379,12 @@ declare namespace print {
    * @permission ohos.permission.PRINT
    * @param { 'printerChange' } type - 表示打印机变动事件。
    * @param { PrinterChangeCallback } callback - 打印机变动之后的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 18 dynamic
    */
@@ -4150,9 +4395,12 @@ declare namespace print {
    *
    * @permission ohos.permission.PRINT
    * @param { PrinterChangeCallback } callback - 回调函数。当打印机变动事件注册成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 23 static
    */
@@ -4164,9 +4412,12 @@ declare namespace print {
    * @permission ohos.permission.PRINT
    * @param { 'printerChange' } type - 表示打印机变动事件。
    * @param { PrinterChangeCallback } [callback] - 表示要取消注册的打印机变动事件回调。不传入时取消调用方所有已注册的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 18 dynamic
    */
@@ -4177,9 +4428,12 @@ declare namespace print {
    *
    * @permission ohos.permission.PRINT
    * @param { PrinterChangeCallback } [callback] - 表示要取消注册的打印机变动事件回调。不传入时取消调用方所有已注册的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @since 23 static
    */
@@ -4226,8 +4480,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @returns { Promise<SharedHost[]> } Promise对象，返回所有可用的共享主机列表。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
    * @stagemodelonly
@@ -4243,8 +4498,9 @@ declare namespace print {
    * @param { string } username - 用于鉴权的用户名。
    * @param { string } password - 用于身份验证的密码。
    * @returns { Promise<PrinterInformation[]> } Promise对象，返回可用打印机列表。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100012 - SMB account is locked due to multiple failed login attempts.
    * @throws { BusinessError } 13100013 - SMB connection failed (network error, host unreachable, or port blocked).
    * @throws { BusinessError } 13100014 - Invalid login account or password.
@@ -4263,8 +4519,9 @@ declare namespace print {
    * @param { string } changedType - 在打印预览或首选项界面上设置的字段名称。
    * @param { PrinterPreferences } preferences - 打印界面选择的值。
    * @returns { Promise<string[]> } Promise对象，返回冲突的字段名称列表。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100005 - Can not find the printer or printer's ppd file in system.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4279,8 +4536,9 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - 系统中已添加的打印机ID。
    * @returns { Promise<PrinterPreferences> } Promise对象，返回打印机的默认首选项。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100005 - Can not find the printer or printer's ppd file in system.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4296,8 +4554,9 @@ declare namespace print {
    * @param { string } printerUri - 表示打印机URI，可通过[PrinterInformation]{@link print.PrinterInformation}获取。
    * @param { string } printerId - 表示打印机ID。
    * @returns { Promise<PrinterCapabilities> } Promise对象，返回查询到的打印机能力，用于获取打印机支持的功能与配置选项。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100005 - Can not find the printer in system.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4314,8 +4573,9 @@ declare namespace print {
    * @param { string } printerName - 表示打印机名称。
    * @param { string } printerMake - 表示打印机品牌。
    * @returns { Promise<boolean> } Promise对象，返回true表示添加打印机到CUPS成功；返回false表示添加打印机到CUPS失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100003 - Add a printer to cups failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4330,8 +4590,9 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerName - 表示打印机名称。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
    * @stagemodelonly
@@ -4347,8 +4608,9 @@ declare namespace print {
    * @param { string } userName - 用户名。
    * @param { string } password - 用户密码。
    * @returns { Promise<boolean> } Promise对象，返回true表示验证成功；返回false表示验证失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100006 - Can not find the print job.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4364,8 +4626,9 @@ declare namespace print {
    * @param { string } printerId - 待分析的打印机ID。
    * @param { string } eventType - 需要分析的事件类型。
    * @returns { Promise<string> } Promise对象，返回分析结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
    * @stagemodelonly
@@ -4414,8 +4677,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @returns { Promise<PpdInfo[]> } Promise对象，返回所有打印机PPD信息。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
    * @stagemodelonly
@@ -4440,8 +4704,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { PrinterInfoQueryCallback } callback - 查询到的打印机信息的回调函数。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
    * @stagemodelonly
@@ -4454,8 +4719,9 @@ declare namespace print {
    *
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { PrinterInfoQueryCallback } [callback] - 查询到的打印机信息的回调函数。如果未传入该参数，将取消该调用者注册的所有回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
    * @stagemodelonly
@@ -4469,8 +4735,9 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerIp - 打印机IP。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100005 - Invalid printer IP.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4487,8 +4754,9 @@ declare namespace print {
    * @param { string } protocol - 待连接的打印机的协议类型。
    * @param { string } ppdName - 待连接的打印机的PPD名称。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100005 - Invalid printer IP.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4504,8 +4772,9 @@ declare namespace print {
    * @param { string } jobId - 待保存文件所属的打印作业ID。
    * @param { int } fd - 待保存文件的文件描述符。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100006 - Invalid job ID.
    * @throws { BusinessError } 13100007 - Save file failed.
    * @syscap SystemCapability.Print.PrintFramework
@@ -4521,8 +4790,9 @@ declare namespace print {
    * @permission ohos.permission.MANAGE_PRINT_JOB
    * @param { string } printerId - 打印机ID。
    * @returns { Promise<PpdInfo[]> } Promise对象，返回该打印机的所有PPD信息。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100005 - Can not find the printer in system.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4539,8 +4809,9 @@ declare namespace print {
    * @param { string } protocol - 待连接的打印机的协议类型。
    * @param { string } ppdName - 待连接的打印机的PPD名称。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
-   * @throws { BusinessError } 202 - not system application.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 13100003 - Add the printer to system failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hidethisfor inner system use.
@@ -4559,7 +4830,8 @@ declare namespace print {
    *     入此参数，不传入时系统自动匹配。
    * @param { string } [options] - JSON对象字符串，表示打印机选项参数。预留字段，暂未启用。
    * @returns { Promise<boolean> } Promise对象，返回添加打印机成功与否的结果。true表示添加成功，false表示添加失败。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 13100003 - Add the printer to system failed.
    * @syscap SystemCapability.Print.PrintFramework
    * @stagemodelonly
@@ -4610,7 +4882,8 @@ declare namespace print {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_PRINT
    * @param { WatermarkCallback } callback - 表示注册强制水印处理的监听事件时使用的回调类型。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @syscap SystemCapability.Print.PrintFramework
    * @stagemodelonly
    * @since 24 dynamic&static
@@ -4622,7 +4895,8 @@ declare namespace print {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_PRINT
    * @param { WatermarkCallback } [callback] - 表示要注销的水印处理回调。不传入时取消调用方所有已注册的回调。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @syscap SystemCapability.Print.PrintFramework
    * @stagemodelonly
    * @since 24 dynamic&static
@@ -4635,7 +4909,8 @@ declare namespace print {
    * @permission ohos.permission.ENTERPRISE_MANAGE_PRINT
    * @param { string } jobId - 表示打印任务ID。
    * @param { WatermarkHandleResult } result - 表示水印处理结果。
-   * @throws { BusinessError } 201 - the application does not have permission to call this function.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @syscap SystemCapability.Print.PrintFramework
    * @stagemodelonly
    * @since 24 dynamic&static

@@ -100,7 +100,8 @@ declare class PrintExtensionAbility {
    * 开始打印任务时调用。开发者应在此回调中根据jobInfo中的任务信息处理打印操作，如解析打印任务参数并执行相应的打印流程。
    *
    * @param { print.PrintJob } jobInfo - 表示打印任务的信息，包含任务ID、打印机ID、文档信息等详细配置和状态，用于指定要开始的打印任务。
-   * @throws { BusinessError } 202 - not system application [since 10 - 23]
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 23]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 23]
    * @publicapi [since 24]
@@ -114,7 +115,8 @@ declare class PrintExtensionAbility {
    * 取消已开始的打印任务时调用。开发者应在此回调中实现取消打印任务的逻辑，停止正在进行的打印操作并清理相关资源。
    *
    * @param { print.PrintJob } jobInfo - 表示打印任务的信息，包含任务ID、打印机ID、文档信息等详细配置和状态，需为已通过onStartPrintJob启动的打印任务，用于取消打印任务时定位目标任务。
-   * @throws { BusinessError } 202 - not system application [since 10 - 23]
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 23]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 23]
    * @publicapi [since 24]
@@ -130,7 +132,8 @@ declare class PrintExtensionAbility {
    *
    * @param { int } printerId - 表示打印机ID，取值于打印机发现流程上报的有效打印机标识。
    * @returns { print.PrinterCapability } 表示打印机支持的能力信息，用于描述打印机的各项功能特性，如色彩模式、双面打印模式、支持的纸张尺寸等。
-   * @throws { BusinessError } 202 - not system application [since 10 - 23]
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 23]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 23]
    * @publicapi [since 24]
@@ -145,7 +148,7 @@ declare class PrintExtensionAbility {
    *
    * @param {  print.PrintJob } jobInfo - 表示打印任务信息。
    * @returns { string } 返回的预览结果
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @stagemodelonly

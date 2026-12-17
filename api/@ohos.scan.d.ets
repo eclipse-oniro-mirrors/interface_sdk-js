@@ -741,7 +741,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -754,7 +755,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -768,7 +770,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -783,7 +786,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - ID of the scanner to be opened.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -798,7 +802,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - ID of the scanner to be closed.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -814,7 +819,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - Scanner ID.
      * @returns { Promise<ScannerParameter[]> } Promise used to return the scanner parameters.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -830,7 +836,8 @@ declare namespace scan {
      * @param { int } optionIndex - Index of the option to be set.
      * @param { ScannerOptionValue } value - Value to be set.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -846,7 +853,8 @@ declare namespace scan {
      * @param { string } scannerId - Scanner ID.
      * @param { int } optionIndex - Index of the option to be set to auto mode.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -861,7 +869,8 @@ declare namespace scan {
      * @param { string } scannerId - Scanner ID.
      * @param { int } optionIndex - Index of the option to be obtained.
      * @returns { Promise<ScannerOptionValue> } Promise used to return the scanner option value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -878,7 +887,8 @@ declare namespace scan {
      * @param { boolean } batchMode - Whether to use the batch processing mode. The value **true** indicates that the
      *     batch processing mode is used, and **false** indicates the opposite.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -892,7 +902,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - Scanner ID.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -906,7 +917,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - Scanner ID.
      * @returns { Promise<PictureScanProgress> } Promise used to return the progress.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -923,8 +935,9 @@ declare namespace scan {
      *     scanner to be added.
      * @param { ScannerDiscoveryMode } discoveryMode - Discovery mode of the scanner.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -943,8 +956,9 @@ declare namespace scan {
      * @param { ScannerDiscoveryMode } discoveryMode - Discovery mode of the scanner, which must be the same as that
      *     used when the scanner is added.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -959,8 +973,9 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @returns { Promise<ScannerDevice[]> } Promise used to return the result. **resolve** returns the array of added
      *     scanners; **reject** indicates that the scanners fail to be obtained.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -975,7 +990,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { 'scanDeviceFound' } type - Event type.
      * @param { Callback<ScannerDevice> } callback - Callback used to return the discovered scanner.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      */
@@ -986,7 +1002,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<ScannerDevice> } callback - Callback for device found event.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -998,7 +1015,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { 'scanDeviceFound' } type - Event type.
      * @param { Callback<ScannerDevice> } [callback] - Callback to unregister.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      */
@@ -1009,7 +1027,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<ScannerDevice> } [callback] - Optional callback to unregister.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -1025,7 +1044,8 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { 'scanDeviceSync' } type - Event type.
      * @param { Callback<ScannerSyncDevice> } callback - Callback used to return the synced scanner.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      */
@@ -1036,7 +1056,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerSyncDevice> } callback - Callback for device sync event.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -1048,7 +1069,8 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { 'scanDeviceSync' } type - Event type.
      * @param { Callback<ScannerSyncDevice> } [callback] - Callback to unregister.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      */
@@ -1059,7 +1081,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerSyncDevice> } [callback] - Optional callback to unregister.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -1074,8 +1097,9 @@ declare namespace scan {
      * @param { 'scanDeviceAdd' } type - Event type.
      * @param { Callback<ScannerDevice> } callback - Callback for the scanner device addition event. This callback is
      *     triggered when a scanner is added and returns the information of the added scanner.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -1087,8 +1111,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerDevice> } callback - Callback for device add event.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 23 static
@@ -1102,8 +1127,9 @@ declare namespace scan {
      * @param { 'scanDeviceAdd' } type - Event type.
      * @param { Callback<ScannerDevice> } [callback] - Callback to unregister. If this parameter is not passed, all
      *     registered callbacks of the caller will be unregistered.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -1115,8 +1141,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerDevice> } [callback] - Optional callback to unregister.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 23 static
@@ -1132,8 +1159,9 @@ declare namespace scan {
      * @param { 'scanDeviceDel' } type - Event type.
      * @param { Callback<ScannerDevice> } callback - Callback for the scanner device deletion event. This callback is
      *     triggered when a scanner is deleted and returns the information of the deleted scanner.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -1145,8 +1173,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerDevice> } callback - Callback for device delete event.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 23 static
@@ -1160,8 +1189,9 @@ declare namespace scan {
      * @param { 'scanDeviceDel' } type - Event type.
      * @param { Callback<ScannerDevice> } [callback] - Callback to unregister. If this parameter is not passed, all
      *     registered callbacks of the caller will be unregistered.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -1173,8 +1203,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerDevice> } [callback] - Optional callback to unregister.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 23 static
