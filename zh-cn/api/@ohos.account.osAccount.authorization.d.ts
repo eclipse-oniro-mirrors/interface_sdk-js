@@ -21,17 +21,17 @@
 import type UIAbilityContext from './application/UIAbilityContext';
 
 /**
- * 提供操作系统本地账号授权管理能力。您可以使用该命名空间中的API请求对指定的[Privilege]{@link Authorization.Privilege}进行授权，这些特权是基于授权策略和用户同意来进行授予的。
+ * 提供操作系统本地账号的授权管理能力。本命名空间下的接口用于请求对指定[特权]{@link @ohos.account.osAccount.authorization:authorization.Privilege}的授权，特权的授予需同时满足系统授权策略要求与用户同意。
  *
  * > **说明**
- * > 通过两个通道上报失败。抛出的[BusinessError]{@link @ohos.base:BusinessError}表示请求
- * > 根本不接受(例如，201表示调用方缺少API级别的权限
- * > ohos.permission.REQUEST_LOCAL_ACCOUNT_AUTHORATION;12300302表示需要用户交互，但不允许用户交互)。
- * > 解析结果中的[AuthorizationResultCode]{@链接授权.AuthorizationResultCode}表示请求被接受并报告
- * > 结果：
- * > {@链接授权.AuthorizationResultCode.AUTHORATION_CANCELED}表示用户取消了授权请求；
- * > [Authorization_DENIED]{@link Authorization.AuthorizationResultCode.AUTHORATION_DENIED}表示不满足授权策略；
- * > [Authorization_PRIVILEGE_NOT_SUPPORTED]{@链接授权.AuthorizationResultCode.AUTHORATION_PRIVILEGE_NOT_SUPPORTED}表示特权的配置未部署在当前系统版本中。
+ * > 授权请求的结果通过两类通道返回：
+ * > - 抛出的[BusinessError]{@link @ohos.base:BusinessError}表示请求未被受理，即请求本身未能进入授权流程。
+ * > 例如：201 表示调用方缺少 API 权限 ohos.permission.REQUEST_LOCAL_ACCOUNT_AUTHORIZATION；
+ * > 12300302 表示当前场景需要用户交互但被禁止（如应用不在前台或传入的 UIAbilityContext 无效）。
+ * > - 返回结果中的[AuthorizationResultCode]{@link @ohos.account.osAccount.authorization:authorization.AuthorizationResultCode}表示请求已被受理，并给出最终结果：
+ * > - [AUTHORIZATION_CANCELED]{@link @ohos.account.osAccount.authorization:authorization.AuthorizationResultCode.AUTHORIZATION_CANCELED}：用户取消了授权请求；
+ * > - [AUTHORIZATION_DENIED]{@link @ohos.account.osAccount.authorization:authorization.AuthorizationResultCode.AUTHORIZATION_DENIED}：不满足授权策略；
+ * > - [AUTHORIZATION_NOT_SUPPORTED]{@link @ohos.account.osAccount.authorization:authorization.AuthorizationResultCode.AUTHORIZATION_NOT_SUPPORTED}：该特权未在当前系统版本中部署。
  *
  * @syscap SystemCapability.Account.OsAccount
  * @stagemodelonly
