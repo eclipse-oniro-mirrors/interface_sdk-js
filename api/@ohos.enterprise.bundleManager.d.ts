@@ -727,6 +727,71 @@ declare namespace bundleManager {
   }
 
   /**
+   * Information about a module of an in-house application.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface InhouseModuleInfo {
+    /**
+     * Name of the module, which is the module name specified in the installation manifest, instead of the bundle
+     * name or app identifier of the application. The value must not be an empty string.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    name: string;
+
+    /**
+     * File descriptor of the module package file, which is obtained by the caller by opening the package file in
+     * the read-only mode in its own sandbox, and can be obtained via the
+     * [openSync]{@link @ohos.file.fs:openSync} API of file.fs. The value must be greater than or equal to 0.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    fd: number;
+  }
+
+  /**
+   * Installation information of an in-house application.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface InhouseAppInfo {
+    /**
+     * Installation manifest of the application, in the JSON5 object format, which is assembled by the developer
+     * according to the format defined by the enterprise's own application publishing platform. The bundle name of
+     * the application to install is taken from the
+     * **app.bundleName** field inside the manifest.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    manifest: Record<string, Object>;
+
+    /**
+     * Offline package files of the application to be installed. The states of this field are not equivalent to
+     * each other: **not specified** means no offline package is provided, and the module package files are
+     * obtained from the download URLs in the manifest; **an empty array** means an explicitly empty module list
+     * is transmitted to the installation task, which the task handles differently from the case where this field
+     * is not specified; **a non-empty array** means the module package files are read from the file descriptors,
+     * and the download URLs in the manifest are ignored.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    moduleInfos?: Array<InhouseModuleInfo>;
+  }
+
+  /**
    * Adds the applications that can be installed by the current user. This API uses an asynchronous callback to return
    * the result.
    *
@@ -2304,6 +2369,38 @@ declare namespace bundleManager {
    * @since 22
    */
   function installMarketApps(admin: Want, bundleNames: Array<string>): void;
+
+  /**
+   * Installs an in-house application for a specified user. This API uses a promise to return the result.
+   *
+   * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+   * @param { InhouseAppInfo } appInfo - Information about the in-house application to be installed.
+   * @param { number } accountId - User ID, which must be greater than or equal to 0.
+   *     <br> You can call
+   *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()} or other
+   *     APIs of **@ohos.account.osAccount** to obtain the user ID.
+   * @returns { Promise<void> } Promise that returns no value. An error object will be thrown if the application
+   *     fails to be installed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201081 - Manifest verification failed.
+   * @throws { BusinessError } 9201082 - Installation package verification failed.
+   * @throws { BusinessError } 9201083 - Failed to verify the installation package distribution type.
+   * @throws { BusinessError } 9201084 - Failed to create the installation task.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function installInhouseApp(appInfo: InhouseAppInfo, accountId: number): Promise<void>;
 
   /**
    * Obtains the storage usage of installed applications of a specified user on a device. This API uses a promise to

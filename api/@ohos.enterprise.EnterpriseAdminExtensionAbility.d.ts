@@ -359,6 +359,29 @@ export default class EnterpriseAdminExtensionAbility {
   onMarketAppInstallResult(bundleName: string, result: common.InstallationResult): void;
 
   /**
+   * Called when the installation of an in-house application triggered by the
+   * [bundleManager.installInhouseApp]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApp} API
+   * is complete. This callback contains the application bundle name, the account ID, and the installation
+   * result. Different from [onMarketAppInstallResult]{@link EnterpriseAdminExtensionAbility#onMarketAppInstallResult},
+   * which reports the installation result of the applications published on an application market, this callback
+   * reports the installation result of in-house applications. The two callbacks are triggered separately
+   * according to the installation type.
+   *
+   * @param { string } bundleName - Bundle name of the installed application, which is the **app.bundleName** field
+   *     of the installation manifest.
+   * @param { number } accountId - ID of the user carried by this installation result callback, which must be
+   *     greater than or equal to 0.
+   * @param { common.InstallationResult } installationResult - Installation result of the in-house application.
+   *     The **result** field carries the status reported by the installation task, where **0** indicates that the
+   *     application is installed successfully and a non-zero value indicates the opposite. The **message**
+   *     field carries the installation result message.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onInhouseAppInstallResult(bundleName: string, accountId: number, installationResult: common.InstallationResult): void;
+
+  /**
    * Callback for the startup wizard completion event. You can receive this callback only after you register the
    * **MANAGED_EVENT_STARTUP_GUIDE_COMPLETED** event through the
    * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}

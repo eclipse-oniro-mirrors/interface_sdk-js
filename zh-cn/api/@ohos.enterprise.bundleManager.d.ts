@@ -695,6 +695,63 @@ declare namespace bundleManager {
   }
 
   /**
+   * In-house应用的模块信息。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface InhouseModuleInfo {
+    /**
+     * 模块名称，为安装清单中约定的模块名，不是应用的包名或应用标识。取值不能为空字符串。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    name: string;
+
+    /**
+     * 模块包体文件的文件描述符，由调用方在自身沙箱内以只读方式打开包体文件获取，可以通过file.fs的[openSync]{@link @ohos.file.fs:openSync}接口获取。取值应大于等于0。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    fd: number;
+  }
+
+  /**
+   * In-house应用的安装信息。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface InhouseAppInfo {
+    /**
+     * 待安装应用的安装清单，JSON5对象格式，由开发者按企业自有应用发布平台约定的格式自行组装。待安装应用的包名
+     * 取自清单内部的app.bundleName字段。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    manifest: Record<string, Object>;
+
+    /**
+     * 待安装应用的模块离线包体文件。该字段的三种写法语义互不等价：**不传入该字段**表示不带离线包，模块包体
+     * 文件从安装清单中的下载链接获取；**传入空数组**表示显式声明模块列表为空，与不传入该字段按不同情况处理；
+     * **传入非空数组**表示从文件描述符读取模块包体文件，忽略安装清单中的下载链接。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    moduleInfos?: Array<InhouseModuleInfo>;
+  }
+
+  /**
    * 添加应用至当前用户的应用程序包安装允许名单，添加至允许名单的应用允许在当前用户下安装，否则不允许安装，使用callback异步回调。
    *
    * @permission ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
@@ -2191,6 +2248,36 @@ declare namespace bundleManager {
    * @since 22
    */
   function installMarketApps(admin: Want, bundleNames: Array<string>): void;
+
+  /**
+   * 为指定用户安装In-house应用。使用Promise异步回调。
+   *
+   * @permission ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+   * @param { InhouseAppInfo } appInfo - 待安装的In-house应用信息。
+   * @param { number } accountId - 用户ID，取值范围：大于等于0。
+   *     <br> accountId可以通过@ohos.account.osAccount中的
+   *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()}等接口来获取。
+   * @returns { Promise<void> } 无返回结果的Promise对象。当应用程序包安装失败时，抛出错误对象。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201081 - Manifest verification failed.
+   * @throws { BusinessError } 9201082 - Installation package verification failed.
+   * @throws { BusinessError } 9201083 - Failed to verify the installation package distribution type.
+   * @throws { BusinessError } 9201084 - Failed to create the installation task.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function installInhouseApp(appInfo: InhouseAppInfo, accountId: number): Promise<void>;
 
   /**
    * 获取设备指定用户下已安装应用的存储占用信息。使用Promise异步回调。
