@@ -6091,9 +6091,12 @@ declare namespace photoAccessHelper {
      */
     processedCount: int;
     /**
-     * Error code. The value is 0 while running or when completed successfully.
-     * In a FAILED event, typical error codes are 23800305 (rebuild failed, such as insufficient space or import failure)
-     * and 23800307 (local recovery sources are unavailable).
+     * Rebuild error code. This value is nonzero only when a progress callback reports the FAILED state.
+     *
+     * - 0 indicates no error. The state is IDLE, REBUILDING, CHECKING, IMPORTING, or COMPLETED.
+     * - 23800305 indicates a rebuild failure, for example, insufficient storage space or a failed database import.
+     * - 23800307 indicates that local recovery sources remain unavailable after retries. For example, the service
+     *   cannot access the metadata backup directory or the directory containing the original media files.
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi

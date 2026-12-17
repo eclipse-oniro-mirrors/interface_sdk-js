@@ -6004,8 +6004,11 @@ declare namespace photoAccessHelper {
      */
     processedCount: int;
     /**
-     * 错误码。重建进行中或成功完成时为0。
-     * 在FAILED终态事件中，常见错误码包括23800305（重建失败，如空间不足或导入失败）和23800307（本地恢复源不可用）。
+     * 重建错误码。仅当进度回调上报FAILED状态时，该字段为非零值。
+     *
+     * - 0 表示无错误，对应IDLE、REBUILDING、CHECKING、IMPORTING或COMPLETED状态。
+     * - 23800305 表示重建失败，例如存储空间不足或将重建数据导入主数据库失败。
+     * - 23800307 表示重试后本地恢复源仍不可用，例如无法访问元数据备份目录或原件目录。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
