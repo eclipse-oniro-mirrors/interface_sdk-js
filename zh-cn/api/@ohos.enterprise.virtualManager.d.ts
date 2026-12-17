@@ -92,6 +92,28 @@ declare namespace virtualManager {
   function getDisallowedUninstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array<string>;
 
   /**
+   * 在虚拟设备上安装应用。例如，企业可在虚拟设备上安装指定的企业应用，以满足企业设备管理和测试的需求。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+   * @param { Array<string> } filePaths - 应用安装包文件路径数组。
+   * @param { number } accountId - 用户账号ID，取值需大于等于0。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201072 - Invalid path.
+   * @throws { BusinessError } 9201088 - The virtual machine has not been started.
+   * @throws { BusinessError } 9201089 - The number of installation packages exceeds the upper limit.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function installVirtualApp(filePaths: Array<string>, accountId: number): Promise<void>;
+  
+  /**
    * 将应用添加至安装允许名单。添加后，仅名单中的应用可被安装。例如，企业可仅将已批准的企业应用添加至安装允许名单，
    * 以确保企业设备上仅安装经授权的应用。
    *
