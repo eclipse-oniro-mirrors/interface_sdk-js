@@ -58,6 +58,7 @@ import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
 /**
  * Define the ratio of characters entered by the the percentage of InputCounterOptions.
  *
+ * @interface InputCounterOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -81,6 +82,7 @@ export declare interface InputCounterOptions {
      * <br>If the value is <em>undefined</em>, the character counter is displayed, but this parameter has no effect.
      * </p>
      *
+     * @type { ?double }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -99,6 +101,7 @@ export declare interface InputCounterOptions {
      * <br>The value true (default) means to highlight the text box border and character counter subscript in red.
      * </p>
      *
+     * @type { ?boolean }
      * @default true
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -108,6 +111,7 @@ export declare interface InputCounterOptions {
     /**
      * It is the color of counter when textField hasn't wanted to exceed the maximum character count.
      * 
+     * @type { ?ColorMetrics }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 24 static
@@ -117,6 +121,7 @@ export declare interface InputCounterOptions {
     /**
      * It is the color of counter when textField wants to exceed the maximum character count.
      * 
+     * @type { ?ColorMetrics }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 24 static
@@ -126,6 +131,7 @@ export declare interface InputCounterOptions {
 /**
  * Defines the options of decoration.
  *
+ * @interface TextDecorationOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -134,6 +140,7 @@ export declare interface TextDecorationOptions {
     /**
      * The decoration type.
      *
+     * @type { TextDecorationType | undefined }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -142,6 +149,7 @@ export declare interface TextDecorationOptions {
     /**
      * Sets the color of decoration.
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -150,6 +158,7 @@ export declare interface TextDecorationOptions {
     /**
      * The style value of decoration.
      *
+     * @type { ?TextDecorationStyle }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -158,6 +167,7 @@ export declare interface TextDecorationOptions {
     /**
      * The scale value of decoration thickness.
      *
+     * @type { ?double }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 26.0.0 static
@@ -3806,6 +3816,7 @@ export declare interface ForegroundEffectOptions {
 /**
  * Provide an interface for the text style of picker
  *
+ * @interface PickerTextStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -3814,6 +3825,7 @@ export declare interface PickerTextStyle {
     /**
      * Font color.
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3822,6 +3834,7 @@ export declare interface PickerTextStyle {
     /**
      * Text style.
      *
+     * @type { ?Font }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14789,6 +14802,7 @@ export declare type AreaChangeCallback = (oldValue: Area, newValue: Area) => voi
 /**
  * CaretOffset info.
  *
+ * @interface CaretOffset
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -14825,6 +14839,7 @@ export declare interface CaretOffset {
 /**
  * Defines the span options of TextContentController.
  *
+ * @interface TextContentControllerOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -16311,6 +16326,7 @@ export declare interface GestureModifier {
 /**
  * Defines the selection options.
  *
+ * @interface SelectionOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -16319,6 +16335,7 @@ export declare interface SelectionOptions {
     /**
      * Menu pop-up policy.
      *
+     * @type { ?MenuPolicy }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static

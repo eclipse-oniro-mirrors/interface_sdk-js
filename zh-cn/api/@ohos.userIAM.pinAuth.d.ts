@@ -17,6 +17,7 @@
  * @file PIN码认证
  * @kit UserAuthenticationKit
  */
+
 /**
  * **pinAuth**模块是OpenHarmony用户身份和访问管理（UserIAM）体系的组成部分，专用于PIN认证管理。
  * 本模块提供系统应用配置PIN码认证安全策略的接口。
@@ -26,7 +27,6 @@
  * @stagemodelonly
  * @since 26.1.0 dynamic&static
  */
-
 declare namespace pinAuth {
   /**
    * 设置PIN码有效期。设置策略后，当PIN码过期时，会弹出安全提示要求用户重置PIN码。

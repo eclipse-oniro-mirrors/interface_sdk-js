@@ -2181,6 +2181,19 @@ declare namespace commonEventManager {
     COMMON_EVENT_DISK_VOLUME_STATE_CHANGE = 'usual.event.data.DISK_VOLUME_STATE_CHANGE',
 
     /**
+     * 表示外置存储设备状态变更的公共事件。
+     *
+     * 当外置存储设备状态变更（插入、移除、挂载、卸载等）时，会发送此公共事件。
+     *
+     * 要订阅此事件，您的应用必须具备ohos.permission.GET_STORAGE_VOLUME_INFO权限。
+     *
+     * @syscap SystemCapability.Notification.CommonEvent
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    COMMON_EVENT_EXTERNAL_STORAGE_STATE_CHANGE = 'usual.event.data.EXTERNAL_STORAGE_STATE_CHANGE',
+
+    /**
      * （预留事件，暂未支持）用户已表示希望删除外部存储介质时发送此公共事件。
      *
      * 要订阅此事件，您的应用必须具备ohos.permission.STORAGE_MANAGER权限（该权限仅系统应用可申请）。

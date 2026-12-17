@@ -231,7 +231,7 @@ declare namespace deviceInfo {
      *
      * @permission ohos.permission.sec.ACCESS_UDID
      * @returns { string }
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed.
      * @syscap SystemCapability.Startup.SystemInfo
      * @stagemodelonly
      * @since 24 static
@@ -530,7 +530,7 @@ declare namespace deviceInfo {
      *
      * @permission ohos.permission.sec.ACCESS_UDID
      * @returns { string }
-     * @throws { BusinessError } 201 - Permission denied
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed.
      * @syscap SystemCapability.Startup.SystemInfo
      * @stagemodelonly
      * @since 24 static
@@ -643,7 +643,7 @@ declare namespace deviceInfo {
      *
      * @permission ohos.permission.ACCESS_DISK_PHY_INFO
      * @returns { string }
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed.
      * @syscap SystemCapability.Startup.SystemInfo
      * @stagemodelonly
      * @since 24 static

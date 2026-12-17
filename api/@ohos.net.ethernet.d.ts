@@ -40,14 +40,15 @@ declare namespace ethernet {
   type HttpProxy = connection.HttpProxy;
 
   /**
-   * Obtains the configuration of the specified network interface. This API uses an asynchronous callback to return the
-   * result.
+   * This command is used to obtain the configuration information of a specified network adapter. Use callback
+   * asynchronous callback.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { string } iface - Ethernet NIC name, for example, eth0. You can run the getMacAddress command to obtain
-   *     the name. Returns 2201005 when a non-Ethernet NIC or name does not exist.
-   * @param { AsyncCallback<InterfaceConfiguration> } callback - Callback used to return the result. Returns information
-   *     about the specified network interface.
+   * @param { string } iface - Ethernet NIC name, for example, eth0. You can run the
+   *     [getMacAddress]{@link @ohos.net.ethernet:getMacAddress} command to obtain the name. Returns 2201005 when a
+   *     non-Ethernet NIC or name does not exist.
+   * @param { AsyncCallback<InterfaceConfiguration> } callback - Callback function. Returns the configuration
+   *     information for the specified network interface.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
@@ -65,12 +66,15 @@ declare namespace ethernet {
   function getIfaceConfig(iface: string, callback: AsyncCallback<InterfaceConfiguration>): void;
 
   /**
-   * Obtains the configuration of the specified network interface. This API uses a promise to return the result.
+   * This command is used to obtain the configuration information of a specified network adapter. Use Promise
+   * asynchronous callbacks.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { string } iface - Ethernet NIC name, for example, eth0. You can run the getMacAddress command to obtain
-   *     the name. Returns 2201005 when a non-Ethernet NIC or name does not exist.
-   * @returns { Promise<InterfaceConfiguration> } Promise used to return the interface information.
+   * @param { string } iface - Ethernet NIC name, for example, eth0. You can run the
+   *     [getMacAddress]{@link @ohos.net.ethernet:getMacAddress} command to obtain the name. Returns 2201005 when a
+   *     non-Ethernet NIC or name does not exist.
+   * @returns { Promise<InterfaceConfiguration> }Promise object that returns the configuration information of the
+   *     specified network interface.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.

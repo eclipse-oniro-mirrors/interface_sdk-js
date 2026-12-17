@@ -261,10 +261,6 @@ declare namespace preferences {
    * @param { AsyncCallback<Preferences> } callback - Callback used to return the result. If the operation is successful
    *     , **err** is **undefined** and the **Preferences** instance obtained is returned. Otherwise, **err** is an 
    *     error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform [since 10]
@@ -284,13 +280,14 @@ declare namespace preferences {
    * @param { AsyncCallback<Preferences> } callback - Callback used to return the result. If the operation is successful
    *     , **err** is **undefined** and the **Preferences** instance obtained is returned. Otherwise, **err** is an 
    *     error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -310,10 +307,6 @@ declare namespace preferences {
    *     [Context]{@link ./application/Context:Context}.
    * @param { string } name - Name of the **Preferences** instance.
    * @returns { Promise<Preferences> } Promise used to return the **Preferences** instance obtained.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform [since 10]
@@ -331,13 +324,14 @@ declare namespace preferences {
    *     [Context]{@link ./application/Context:Context}.
    * @param { Options } options - Configuration options of the **Preferences** instance.
    * @returns { Promise<Preferences> } Promise used to return the **Preferences** instance obtained.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -357,13 +351,14 @@ declare namespace preferences {
    *     [Context]{@link ./application/Context:Context}.
    * @param { Options } options - Configuration options of the **Preferences** instance.
    * @returns { Preferences } **Preferences** instance obtained.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -404,10 +399,6 @@ declare namespace preferences {
    * @param { string } name - Name of the **Preferences** instance.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful, 
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
@@ -431,13 +422,14 @@ declare namespace preferences {
    * @param { Options } options - Configuration options of the **Preferences** instance.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful, 
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
@@ -462,10 +454,6 @@ declare namespace preferences {
    *     [Context]{@link ./application/Context:Context}.
    * @param { string } name - Name of the **Preferences** instance.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
@@ -488,13 +476,14 @@ declare namespace preferences {
    *     [Context]{@link ./application/Context:Context}.
    * @param { Options } options - Configuration options of the **Preferences** instance.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
@@ -531,10 +520,6 @@ declare namespace preferences {
    * @param { string } name - Name of the **Preferences** instance.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful, 
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform [since 10]
@@ -568,13 +553,14 @@ declare namespace preferences {
    * @param { Options } options - Configuration options of the **Preferences** instance.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful, 
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -609,10 +595,6 @@ declare namespace preferences {
    *     [Context]{@link ./application/Context:Context}.
    * @param { string } name - Name of the **Preferences** instance.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform [since 10]
@@ -645,13 +627,14 @@ declare namespace preferences {
    *     [Context]{@link ./application/Context:Context}.
    * @param { Options } options - Configuration options of the **Preferences** instance.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -685,10 +668,6 @@ declare namespace preferences {
    *     [Context]{@link ./app/context:Context}.<br>For details about the application context of the stage model, see 
    *     [Context]{@link ./application/Context:Context}.
    * @param { string } name - Name of the **Preferences** instance.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform
@@ -720,13 +699,14 @@ declare namespace preferences {
    *     [Context]{@link ./app/context:Context}.<br>For details about the application context of the stage model, see 
    *     [Context]{@link ./application/Context:Context}.
    * @param { Options } options - Configuration options of the **Preferences** instance.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -760,7 +740,7 @@ declare namespace preferences {
      * @param { ValueType } defValue - Default value to be returned.
      * @param { AsyncCallback<ValueType> } callback - Callback used to return the result. If the operation is successful
      *     , **err** is **undefined** and **data** is the value obtained. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -781,7 +761,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @param { ValueType } defValue - Default value to be returned.
      * @returns { Promise<ValueType> } Promise used to return the value obtained.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -802,7 +782,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @param { ValueType } defValue - Default value to be returned.
      * @returns { ValueType } Returns the value obtained.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -864,7 +844,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @param { AsyncCallback<boolean> } callback - Callback used to return the result. If the **Preferences** instance 
      *     contains the KV pair, **true** will be returned. Otherwise, **false** will be returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -885,7 +865,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @returns { Promise<boolean> } Promise used to return the result. If the **Preferences** instance contains the KV 
      *     pair, **true** will be returned. Otherwise, **false** will be returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -906,7 +886,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @returns { boolean } If the **Preferences** instance contains the KV pair, **true** will be returned. Otherwise, 
      *     **false** will be returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -929,7 +909,7 @@ declare namespace preferences {
      * @param { ValueType } value - Value to write.
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful, 
      *     **err** is **undefined**. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -951,7 +931,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @param { ValueType } value - Value to write.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -972,7 +952,7 @@ declare namespace preferences {
      * @param { string } key - Key to be modified. The value cannot be empty. For details about its maximum length, see 
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @param { ValueType } value - Value to write.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -994,7 +974,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful, 
      *     **err** is **undefined**. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1015,7 +995,7 @@ declare namespace preferences {
      * @param { string } key - Key to be deleted. The value cannot be empty. For details about its maximum length, see 
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1035,7 +1015,7 @@ declare namespace preferences {
      *
      * @param { string } key - Key to be deleted. The value cannot be empty. For details about its maximum length, see 
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-preferences.md#constants).
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1141,7 +1121,7 @@ declare namespace preferences {
      * @param { Callback<{ key: string }> } callback - Callback used to return the data change. [since 9 - 9]
      * @param { Function } callback - Callback used to return the data change. [since 10 - 10]
      * @param { Callback<string> } callback - Callback used to return the data change. [since 11]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1176,7 +1156,7 @@ declare namespace preferences {
      *     process data changes.
      * @param { Function } callback - Callback used to return the data change. [since 10 - 10]
      * @param { Callback<string> } callback - Callback used to return the data change. [since 11]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1243,7 +1223,7 @@ declare namespace preferences {
      *     all callbacks for data changes. [since 10 - 10]
      * @param { Callback<string> } callback - Callback to unregister. If this parameter is not specified, this API 
      *     unregisters all callbacks for data changes. [since 11]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1278,7 +1258,7 @@ declare namespace preferences {
      *     all callbacks for data changes. [since 10 - 10]
      * @param { Callback<string> } callback - Callback to unregister. If this parameter is not specified, this API 
      *     unregisters all callbacks for data changes. [since 11]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1307,7 +1287,7 @@ declare namespace preferences {
      *     are unsubscribed from.
      * @param { Callback<Record<string, ValueType>> } callback - Callback to unregister. If this parameter is not 
      *     specified, this API unregisters all callbacks for the changes of the specified data.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.

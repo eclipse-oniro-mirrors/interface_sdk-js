@@ -489,8 +489,8 @@ declare interface DeleteValue {
 /**
  * 文本变化后回调。
  *
- * @param { TextRange } rangeBefore - Range of the text to be changed.
- * @param { TextRange } rangeAfter - Range of the text added.
+ * @param { TextRange } rangeBefore - 文本变化前将要被替换的文本范围。
+ * @param { TextRange } rangeAfter - 文本变化后新增内容的文本范围。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -502,11 +502,9 @@ declare type OnDidChangeCallback = (rangeBefore: TextRange, rangeAfter: TextRang
 /**
  * 输入内容发生变化时，触发该回调。
  *
- * @param { string } value - Text displayed in the text box.
- * @param { PreviewText } [previewText] - Information about the preview text, including its start position and text
- *     content.
- * @param { TextChangeOptions } [options] - Information about the text change, including the selection range, text
- *     displayed in the text box, and preview text. [since 15]
+ * @param { string } value - 文本框内正式上屏的文本内容。
+ * @param { PreviewText } [previewText] - 预上屏文本信息，包含预上屏起始位置和文本内容。
+ * @param { TextChangeOptions } [options] - 文本内容变化信息，包含文本的选中区范围、文本框内正式上屏的文本内容、预上屏文本内容。 [since 15]
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

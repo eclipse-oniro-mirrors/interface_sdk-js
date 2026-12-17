@@ -21,17 +21,24 @@
 import UserAuth from '@ohos.userIAM.userAuth';
 
 /**
- * The **companionDeviceAuth** module is an important part of the OpenHarmony user identity and access management (
- * UserIAM) system. It is dedicated to companion device authentication management. This module provides the system
- * application with capabilities such as querying and subscribing to companion devices, and managing the business scope.
- *
- * This module applies to the following scenarios:
- *
- * - Managing the authentication relationship between a companion device and the primary device.
- * - Querying and subscribing to the status changes of a companion device.
- * - Managing the business scope supported by a companion device.
- * - Implementing continuous authentication.
- * - Processing device selection and registration.
+ * The **companionDeviceAuth** module is an important part of the OpenHarmony User Identity Authentication System(
+ * UserIAM) and is dedicated to accompanying device authentication management. This module provides capabilities such as
+ * device query, subscription, and service scope management for system applications. Design logic: Accompanying device
+ * authentication adopts the mode in which the host cooperates with the companion device. The primary device adds
+ * another device as a companion device through the binding process. During the binding process, the two ends complete
+ * key negotiation and distribute the initial authentication token. The authentication mode includes token
+ * authentication and delegated authentication. Token authentication calculates the message authentication code(MAC)
+ * based on the token issued by the master device to the companion device to complete identity verification. Delegated
+ * authentication: The master device entrusts the companion device to perform local authentication and return the
+ * result. The token issued by the master device carries the authentication trust level. The life cycle of the token
+ * includes issuing, timeout, revocation, and offline of the associated device. The authentication state of the
+ * companion device is determined by the token life cycle and the authentication hold state(such as the wearing state
+ * and the connected state). An application subscribes to the template status, available device changes, and continuous
+ * authentication status through the status listener. The system proactively notifies the changes through callback. This
+ * module is mainly used in the following scenarios: - Manage the authentication relationship between the associated
+ * equipment and the main equipment. - Query and subscribe to status changes of associated devices. - Manage the scope
+ * of services supported by the companion equipment. - Implement continuous authentication. - Handles device selection
+ * and registration.
  *
  * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
  * @systemapi Hide this for inner system use.
@@ -171,9 +178,9 @@ declare namespace companionDeviceAuth {
    */
   interface DeviceKey {
     /**
-     * Device ID type. It is used to specify the type of the device business ID and can be extended based on
-     * [DeviceIdType]{@link companionDeviceAuth.DeviceIdType}. For example, you can use **UNIFIED_DEVICE_ID(1)** to
-     * indicate the unified device ID or use the vendor-defined value (≥ 10000).
+     * Device ID type. This parameter specifies the type of a device service ID. The value can be extended based on
+     * [DeviceIdType]{@link companionDeviceAuth.DeviceIdType}. For example, UNIFIED_DEVICE_ID(1) is used to indicate a
+     * unified device ID, or a vendor-defined value(≥ 10000) is used.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
@@ -387,9 +394,8 @@ declare namespace companionDeviceAuth {
     addedTime: Date;
 
     /**
-     * List of supported business IDs. It specifies the business scenarios where the template is enabled. You can update
-     * the business scenarios by calling the
-     * [updateEnabledBusinessIds]{@link companionDeviceAuth.updateEnabledBusinessIds} API.
+     * List of supported service IDs. Service scenario scope that has been enabled in the template, which can be updated
+     * through the [updateEnabledBusinessIds()]{@link companionDeviceAuth.updateEnabledBusinessIds} interface.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
@@ -409,9 +415,9 @@ declare namespace companionDeviceAuth {
      */
     deviceStatus: DeviceStatus;
     /**
-     * Indicates the highest authentication trust level that the associated device can achieve. Values are ATL1 (10000),
-     * ATL2 (20000), ATL3 (30000), or ATL4 (40000).
-     * The higher the level, the stronger the authentication security.
+     * Indicates the highest authentication trust level that can be achieved by the associated device. The value can be
+     * ATL1(10000), ATL2(20000), ATL3(30000), or ATL4(40000). The higher the level, the higher the authentication
+     * security.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
@@ -426,9 +432,9 @@ declare namespace companionDeviceAuth {
    * changes (for example, the template is added, deleted, or its validity changes), the system notifies the application
    * through this callback.
    *
-   * @param { TemplateStatus[] } templateStatusList - Template status list. The list contains the status information of
-   *     all registered templates of the current user. The application can determine whether a template is valid based
-   *     on the **isValid** field and whether the data is real-time data based on the **isConfirmed** field.
+   * @param { TemplateStatus[] } templateStatusList - Template status list. Status information about all registered
+   *     templates of the current user. The application can determine whether the template is valid based on the isValid
+   *     field in the list and determine whether the data is real-time based on the isConfirmed field.
    * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
    * @systemapi Hide this for inner system use.
    * @stagemodelonly
@@ -444,13 +450,16 @@ declare namespace companionDeviceAuth {
    * @param { boolean } isAuthPassed - Whether the authentication is successful. The value **true** indicates that the
    *     companion device is successfully authenticated and the user identity is confirmed. The value **false**
    *     indicates that the authentication fails, the user identity is not confirmed, or the authentication has expired.
-   * @param { UserAuth.AuthTrustLevel } [authTrustLevel] - Highest authentication trust level that the companion device
-   *     can currently achieve. The value is ATL1 (10000), ATL2 (20000), ATL3 (30000), or ATL4 (40000). A higher level
-   *     indicates stronger authentication security.
-   *     <br>**Note:**
-   *     <br>This parameter is provided only when **isAuthPassed** is **true**; otherwise, it defaults to **undefined**.
-   *     <br>For the identity authentication trust level required by typical operations, see
-   *     [Principles for Classifying Biometric Authentication Trust Levels](docroot://security/UserAuthenticationKit/user-authentication-overview.md#principles-for-classifying-biometric-authentication-trust-levels).
+   * @param { UserAuth.AuthTrustLevel } [authTrustLevel] - Indicates the highest authentication trust level that can
+   *     be achieved by the associated device. Values are ATL1(10000), ATL2(20000), ATL3(30000), or
+   *     ATL4 (40000). The higher the level, the stronger the authentication security.
+   *     <br>**Description**:
+   *     <br>This parameter is provided only when isAuthPassed is true. If this parameter is not provided, the default
+   *     value is undefined.
+   *     <br>Identity authentication trust level required for typical operations. For details, see.
+   *     [Certificate Trust Level Classification Principles](
+   *     docroot://security/UserAuthenticationKit/user-authentication-overview.md# Biometric Certification Trust Level
+   *     Classification Principles)
    * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
    * @systemapi Hide this for inner system use.
    * @stagemodelonly
@@ -498,9 +507,9 @@ declare namespace companionDeviceAuth {
   }
 
   /**
-   * Status monitor object. It is used to listen for or obtain information such as the template status, continuous
-   * authentication status, and available device status. This object can be obtained by calling
-   * [getStatusMonitor]{@link companionDeviceAuth.getStatusMonitor}.
+   * Status listener object. Monitors or obtains information such as the template status, continuous authentication
+   * status, and device status. Get this object through
+   * [getStatusMonitor()]{@link companionDeviceAuth.getStatusMonitor}.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
    * @systemapi Hide this for inner system use.
@@ -509,18 +518,14 @@ declare namespace companionDeviceAuth {
    */
   interface StatusMonitor {
     /**
-     * Obtains the status of the companion device template. This API is used to query the status of all registered
-     * companion device authentication templates of the current user, including the template validity, supported
-     * services, and associated device status. This API uses a promise to return the result.
-     *
-     * Data source: returns an in-memory snapshot of the template status maintained by the system service (UserIAM),
-     * rather than a real-time cross-device query.
-     *
-     * Difference from **onTemplateChange**: **getTemplateStatus** is used to obtain a one-time snapshot of the current
-     * template status and is suitable for proactive querying, whereas **onTemplateChange** is used to continuously
-     * subscribe to template status changes and is suitable for real-time responses. Use **getTemplateStatus** when the
-     * status needs to be obtained only once, and use **onTemplateChange** when changes need to be continuously
-     * monitored.
+     * Obtains the status of the associated device template. This command is used to query the status information about
+     * all registered associated device authentication profiles of the current user, including the profile validity,
+     * supported service scope, and associated device status. Use Promise asynchronous callbacks. Data source: Memory
+     * snapshot of the template status maintained by the system service(UserIAM), which is not queried across devices in
+     * real time. Different from onTemplateChange(), getTemplateStatus() is used to obtain the snapshot of the current
+     * template status at a time, which is suitable for active query. onTemplateChange() is used to continuously
+     * subscribe to template status changes and is suitable for real-time response. Use getTemplateStatus() to obtain
+     * the status only once. Use onTemplateChange() to continuously listen to changes.
      *
      * @permission ohos.permission.USE_USER_IDM
      * @returns { Promise<TemplateStatus[]> } Promise used to return the status list of all templates of the current
@@ -592,9 +597,9 @@ declare namespace companionDeviceAuth {
      * to unregister. If no callback is passed, all registered callbacks are unregistered.
      *
      * @permission ohos.permission.USE_USER_IDM
-     * @param { AvailableDeviceStatusCallback } [callback] - Callback registered through **onAvailableDeviceChange**. If
-     *     this parameter is specified, only this callback is unregistered; if this parameter is omitted, all registered
-     *     callbacks are unregistered.
+     * @param { AvailableDeviceStatusCallback } [callback] - Callback function previously registered with
+     *     onAvailableDeviceChange(). When this parameter is specified, only the specified callback is canceled. When
+     *     this parameter is omitted, all registered callbacks are canceled.
      * @throws { BusinessError } 32600001 - The system service is not working properly. Please try again later.
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
@@ -604,15 +609,12 @@ declare namespace companionDeviceAuth {
     offAvailableDeviceChange(callback?: AvailableDeviceStatusCallback): void;
 
     /**
-     * Subscribes to the events for continuous authentication status of companion devices. This API uses an asynchronous
-     * callback to return the result.
-     *
-     * Continuous authentication: The continuous authentication status indicates whether the companion device holds a
-     * valid authentication token. The status changes and the callback is triggered when a token is issued (
-     * authentication succeeds), a token times out, the associated device goes offline, or a token is revoked.
-     * **authTrustLevel** is the highest authentication trust level among the currently valid tokens. Notification is
-     * sent only when the authentication trust level changes. The current status is pushed once immediately upon
-     * subscription.
+     * This interface is used to subscribe to the continuous authentication status of the associated device. Use
+     * callback asynchronous callback. Continuous authentication: The continuous authentication state indicates whether
+     * the companion device holds a valid authentication token. When the token is issued(authentication is passed), the
+     * token times out, the associated device is offline, or the token is revoked, the status changes and a callback is
+     * triggered. authTrustLevel is the highest authentication trust level in the current valid token. Notify only when
+     * the certification trust level changes. The current status is pushed immediately during subscription.
      *
      * @permission ohos.permission.USE_USER_IDM
      * @param { ContinuousAuthParam } param - Subscription parameters, which can specify the target template through the
@@ -636,9 +638,9 @@ declare namespace companionDeviceAuth {
      * are unregistered.
      *
      * @permission ohos.permission.USE_USER_IDM
-     * @param { ContinuousAuthStatusCallback } [callback] - Callback previously registered through
-     *     **onContinuousAuthChange**. If this parameter is specified, only this callback is canceled; if it is omitted,
-     *     all registered callbacks are canceled.
+     * @param { ContinuousAuthStatusCallback } [callback] - Callback function previously registered with
+     *     onContinuousAuthChange(). When this parameter is specified, only the specified callback is canceled. When
+     *     this parameter is omitted, all registered callbacks are canceled.
      * @throws { BusinessError } 32600001 - The system service is not working properly. Please try again later.
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
@@ -661,14 +663,10 @@ declare namespace companionDeviceAuth {
    * @param { int } localUserId - Local user ID. A non-negative integer that identifies the user on the primary device
    *     and is used to obtain the Companion Device status monitor for the user. An exception is thrown with error code
    *     32600002 if a nonexistent user ID is passed in.
-   * @returns { StatusMonitor } Status monitor object. It can be used to query the template status (
-   *     [getTemplateStatus]{@link companionDeviceAuth.StatusMonitor.getTemplateStatus}), subscribe to template changes
-   *     ([onTemplateChange]{@link companionDeviceAuth.StatusMonitor.onTemplateChange(callback: TemplateStatusCallback)}
-   *     ), subscribe to available device status changes (
-   *     [onAvailableDeviceChange]{@link companionDeviceAuth.StatusMonitor.onAvailableDeviceChange(callback: AvailableDeviceStatusCallback)}
-   *     ), and subscribe to continuous authentication status changes (
-   *     [onContinuousAuthChange]{@link companionDeviceAuth.StatusMonitor.onContinuousAuthChange(param: ContinuousAuthParam, callback: ContinuousAuthStatusCallback)}
-   *     ).
+   * @returns { StatusMonitor }Status listener object. This command can be used to query the template status([getTemplateStatus()]{@link @ohos.userIAM.companionDeviceAuth:companionDeviceAuth.StatusMonitor.getTemplateStatus}),
+   *     subscribe to the template change([onTemplateChange()]{@link  @ohos.userIAM.companionDeviceAuth:companionDeviceAuth.StatusMonitor.onTemplateChange}),
+   *     subscribe to the device change([onAvailableDeviceChange()]{@link  @ohos.userIAM.companionDeviceAuth:companionDeviceAuth.StatusMonitor.onAvailableDeviceChange}),
+   *     and subscribe to the continuous authentication status([onContinuousAuthChange()]{@link  @ohos.userIAM.companionDeviceAuth:companionDeviceAuth.StatusMonitor.onContinuousAuthChange}).
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Not system application.
    * @throws { BusinessError } 32600001 - The system service is not working properly. Please try again later.
@@ -720,11 +718,12 @@ declare namespace companionDeviceAuth {
    * companion device (for example, when adding a template or performing authentication), this callback is triggered.
    * The application needs to return the information about the selected device.
    *
-   * @param { int } selectPurpose - Selection purpose. Used to identify the intent of the current device selection. For
-   *     the values, see [SelectPurpose]{@link companionDeviceAuth.SelectPurpose}. **SELECT_ADD_DEVICE(1)** indicates
-   *     selecting a device for adding a template, and **SELECT_AUTH_DEVICE(2)** indicates selecting an authentication
-   *     device. Vendors can define extended values (greater than or equal to 10000). The application should return a
-   *     **DeviceSelectResult** containing the corresponding device information based on **selectPurpose**.
+   * @param { int } selectPurpose - Selection purpose, which is used to identify the current device selection
+   *     intention. For details about the value, see [SelectPurpose]{@link companionDeviceAuth.SelectPurpose}.
+   *     SELECT_ADD_DEVICE(1) indicates that the device to be added is selected, and SELECT_AUTH_DEVICE(2) indicates
+   *     that the device to be authenticated is selected. The vendor can customize the extended value(greater than or
+   *     equal to 10000). The application should return DeviceSelectResult that contains the corresponding device
+   *     information based on selectPurpose.
    * @returns { DeviceSelectResult } Used to return the device information selected by the user to the system, so that
    *     the system can perform subsequent template addition or authentication operations. Contains the list of device
    *     information selected by the user (**deviceKeys**) and the optional extended context (**selectionContext**).
@@ -780,13 +779,13 @@ declare namespace companionDeviceAuth {
    * business scope, without the need to restart the application or re-authenticate.
    *
    * @permission ohos.permission.USE_USER_IDM
-   * @param { Uint8Array } templateId - ID of the target template. Unique ID of the template whose business scope is to
-   *     be updated, which can be obtained through
-   *     [getTemplateStatus]{@link companionDeviceAuth.StatusMonitor.getTemplateStatus}.
-   * @param { int[] } enabledBusinessIds - Set of business IDs supported by the template. That is, list of business
-   *     scenarios to enable, for example, **[BusinessId.DEFAULT]**. Different business IDs correspond to different
-   *     authentication scenarios, and applications can configure them based on business requirements (vendor-defined
-   *     business IDs must be ≥ 10000).
+   * @param { Uint8Array } templateId - ID of a target template. Unique ID of the template whose business scope is
+   *     to be updated, which can be obtained through
+   *     [getTemplateStatus()]{@link companionDeviceAuth.StatusMonitor.getTemplateStatus}.
+   * @param { int[] } enabledBusinessIds - Set of service IDs supported by the template. List of business scenarios
+   *     to be enabled, for example, [BusinessId.DEFAULT]. Different service IDs correspond to different authentication
+   *     scenarios and can be configured based on service requirements.(The value of vendor-defined service IDs must be
+   *     greater than or equal to 10,000.)
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Not system application.

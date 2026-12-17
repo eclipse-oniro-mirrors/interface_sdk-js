@@ -224,6 +224,10 @@ export class Font {
   /**
    * Obtains information about a system font based on the font name.
    *
+   * You are advised to use the
+   * [getFontDescriptorByFullName()]{@link @ohos.graphics.text:text.getFontDescriptorByFullName}
+   * to obtain information about a font of a specified font type.
+   *
    * @param { string } fontName - System font name, which can be obtained through the
    *     [getSystemFontList()]{@link Font#getSystemFontList} method.
    * @returns { font.FontInfo } Detailed information of the font.
@@ -7239,7 +7243,7 @@ export const enum KeyboardAvoidMode {
 }
 
 /**
- * Enum of TextSelectionClearPolicy
+ * Enum of the text selection clear policy.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

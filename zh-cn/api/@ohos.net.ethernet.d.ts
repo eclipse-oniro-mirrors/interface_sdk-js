@@ -39,11 +39,11 @@ declare namespace ethernet {
   type HttpProxy = connection.HttpProxy;
 
   /**
-   * 获取指定网络接口信息。使用callback异步回调。
+   * 获取指定网卡的配置信息。使用callback异步回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { string } iface - 以太网网卡名称，如"eth0"，可通过getMacAddress获取。非以太网网卡或名称不存在时返回2201005。
-   * @param { AsyncCallback<InterfaceConfiguration> } callback - 回调函数。返回指定网络接口信息。
+   * @param { string } iface - 以太网网卡名称，如"eth0"，可通过[getMacAddress]{@link @ohos.net.ethernet:getMacAddress}获取。非以太网网卡或名称不存在时返回2201005。
+   * @param { AsyncCallback<InterfaceConfiguration> } callback - 回调函数。返回指定网络接口的配置信息。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.
@@ -61,11 +61,11 @@ declare namespace ethernet {
   function getIfaceConfig(iface: string, callback: AsyncCallback<InterfaceConfiguration>): void;
 
   /**
-   * 获取指定网络接口信息。使用Promise异步回调。
+   * 获取指定网卡的配置信息。使用Promise异步回调。
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { string } iface - 以太网网卡名称，如"eth0"，可通过getMacAddress获取。非以太网网卡或名称不存在时返回2201005。
-   * @returns { Promise<InterfaceConfiguration> } Promise对象，返回接口信息。
+   * @param { string } iface - 以太网网卡名称，如"eth0"，可通过[getMacAddress]{@link @ohos.net.ethernet:getMacAddress}获取。非以太网网卡或名称不存在时返回2201005。
+   * @returns { Promise<InterfaceConfiguration> } Promise对象，返回指定网络接口的配置信息。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
    * @throws { BusinessError } 401 - Parameter error.

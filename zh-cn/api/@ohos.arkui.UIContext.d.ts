@@ -107,6 +107,8 @@ export class Font {
   /**
    * 根据传入的系统字体名称获取系统字体的相关信息。
    *
+   * 推荐使用[getFontDescriptorByFullName()]{@link @ohos.graphics.text:text.getFontDescriptorByFullName}接口获取指定字体类型的字体相关信息。
+   *
    * @param { string } fontName - 系统的字体名，可通过[getSystemFontList()]{@link Font#getSystemFontList}方法获取支持的字体名称列表。
    * @returns { font.FontInfo } 字体的详细信息。<br>如果查询不到字体，返回undefined。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -3223,7 +3225,11 @@ export class Magnifier {
   show(x: number, y: number): void;
 
   /**
-   * 解除放大镜与当前组件的绑定。使用前需先通过UIContext中的getMagnifier()方法获取Magnifier实例。
+   * 解除放大镜与当前组件的绑定。
+   *
+   * > **说明**
+   * >
+   * >  使用前需先通过UIContext中的getMagnifier()方法获取Magnifier实例。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -4890,7 +4896,7 @@ export const enum KeyboardAvoidMode {
 }
 
 /**
- * TextSelectionClearPolicy的枚举
+ * 文本选择清除策略枚举。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -5092,9 +5098,13 @@ export class TextMenuController {
    * > >
    * > - 系统服务菜单项指除[TextMenuItemId]{@link TextMenuItemId}中的复制、剪切、全选、粘贴以外的菜单项。
    * > >
-   * > - 当disableSystemServiceMenuItems与disableMenuItems同时设置时，以先设置的disableSystemServiceMenuItems的设置结果为准。。
+   * > - 当disableSystemServiceMenuItems与disableMenuItems同时设置时，以先设置的disableSystemServiceMenuItems的设置结果为准。
    * > >
    * > - 使用该接口时，全局生效，多次调用以最后一次为准。
+   * > >
+   * > - 禁用一级菜单项，会同时禁用其所有的二级菜单项。例如禁用一级菜单项[TextMenuItemId]{@link TextMenuItemId}中的autoFill（父菜单项），会同时禁用二级菜单项[TextMenuItemId]{@link TextMenuItemId}中的密码保险箱passwordVault（子菜单项）。
+   * > >
+   * > - 不支持禁用二级菜单项。如果需要，可通过禁用对应的一级菜单项实现。
    * > >
    * > - 可以通过以下三种方式恢复禁用菜单：
    * > >

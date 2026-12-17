@@ -18,7 +18,7 @@
  * @kit BasicServicesKit
  */
 
-import { BusinessError } from './@ohos.base';
+import { BusinessError, Callback } from './@ohos.base';
 
 /**
  * The **brightness** module provides an API for setting the screen brightness.
@@ -85,6 +85,140 @@ declare namespace brightness {
    * @since 26.0.1 dynamic&static
    */
   function setValue(value: int, continuous: boolean, displayId: int): void;
+
+  /**
+   * Checks whether the device supports screen flash.
+   *
+   * @returns { boolean } Result of the query. The value **true** indicates that screen flash is supported,
+   *     and **false** indicates the opposite.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.1 dynamic&static
+   */
+  function isScreenFlashSupport(): boolean;
+
+  /**
+   * Sets whether to enable the automatic brightness adjustment mode for the screen with ID 0.
+   *
+   * @param { boolean } enable - Whether to enable the automatic brightness adjustment mode. The value **true** indicates
+   *     that the automatic brightness adjustment mode is enabled, and **false** indicates the opposite.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setAutoModeEnabled(enable: boolean): void;
+
+  /**
+   * Sets whether to enable the automatic brightness adjustment mode for the specified screen.
+   *
+   * @param { boolean } enable - Whether to enable the automatic brightness adjustment mode. The value **true** indicates
+   *     that the automatic brightness adjustment mode is enabled, and **false** indicates the opposite.
+   * @param { int } displayId - ID of the display.
+   *     <br>Value range: [0,10000].
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setAutoModeEnabled(enable: boolean, displayId: int): void;
+
+  /**
+   * Checks whether the automatic brightness adjustment mode is enabled for the screen with ID 0.
+   *
+   * @returns { boolean } Result of the query. The value **true** indicates that the automatic brightness adjustment mode
+   *     is enabled, and **false** indicates the opposite.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getAutoModeEnabled(): boolean;
+
+  /**
+   * Checks whether the automatic brightness adjustment mode is enabled for the specified screen.
+   *
+   * @param { int } displayId - ID of the display.
+   *     <br>Value range: [0,10000].
+   * @returns { boolean } Result of the query. The value **true** indicates that the automatic brightness adjustment mode
+   *     is enabled, and **false** indicates the opposite.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getAutoModeEnabled(displayId: int): boolean;
+
+  /**
+   * Subscribes to automatic brightness adjustment mode change events of the screen with ID 0.
+   *
+   * @param { Callback<boolean> } callback - Callback function. The value **true** indicates that the automatic brightness
+   *     adjustment mode is enabled, and **false** indicates the opposite.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAutoModeChange(callback: Callback<boolean>): void;
+
+  /**
+   * Unsubscribes from automatic brightness adjustment mode change events. If the callback is not registered,
+   * no operation is performed.
+   *
+   * @param { Callback<boolean> } [callback] - Callback function to unregister.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAutoModeChange(callback?: Callback<boolean>): void;
+
+  /**
+   * Subscribes to automatic brightness adjustment mode change events of the specified screen.
+   *
+   * @param { int } displayId - ID of the display.
+   *     <br>Value range: [0,10000].
+   * @param { Callback<boolean> } callback - Callback function. The value **true** indicates that the automatic brightness
+   *     adjustment mode is enabled, and **false** indicates the opposite.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAutoModeChangeByDisplayId(displayId: int, callback: Callback<boolean>): void;
+
+  /**
+   * Unsubscribes from automatic brightness adjustment mode change events. If the listener with the specified ID does not
+   * exist, no operation is performed.
+   *
+   * @param { int } displayId - ID of the display.
+   *     <br>Value range: [0,10000].
+   * @param { Callback<boolean> } [callback] - Callback function to unregister.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAutoModeChangeByDisplayId(displayId: int, callback?: Callback<boolean>): void;
 }
 
 export default brightness;

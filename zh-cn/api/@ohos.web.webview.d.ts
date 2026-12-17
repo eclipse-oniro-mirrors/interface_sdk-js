@@ -4848,12 +4848,17 @@ declare namespace webview {
 
     /**
      * 对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被
-     * [onInterceptRequest]{@link WebAttribute#onInterceptRequest}事件接口所拦截，从而开发者可以进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
+     * [onInterceptRequest]{@link WebAttribute#onInterceptRequest}事件接口所拦截，从而开发者可以进一步处理该请求。
+     *
+     * > **说明：**
+     * >
+     * > - 必须在任何Web组件初始化之前调用该接口，否则抛出错误码17100020。
      *
      * @param { Array<WebCustomScheme> } schemes - 自定义协议配置，最多支持同时配置10个自定义协议。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
-     * @throws { BusinessError } 17100020 - Failed to register custom schemes. [since 12]
+     * @throws { BusinessError } 17100020 - Failed to register custom schemes. 
+     *     Custom schemes cannot be registered after the WebView engine has been initialized. [since 12]
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice [since 11]
      * @since 9 dynamic
@@ -4862,12 +4867,17 @@ declare namespace webview {
 
     /**
      * 对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被
-     * [onInterceptRequest]{@link WebAttribute#onInterceptRequest}事件接口所拦截，从而开发者可以进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
+     * [onInterceptRequest]{@link WebAttribute#onInterceptRequest}事件接口所拦截，从而开发者可以进一步处理该请求。
+     *
+     * > **说明：**
+     * >
+     * > - 必须在任何Web组件初始化之前调用该接口，否则抛出错误码17100020。
      *
      * @param { Array<WebCustomScheme> } schemes - 自定义协议配置，最多支持同时配置10个自定义协议。
      * @param { boolean } lazyInitWebEngine - 表示接口内部是否跳过初始化WebEngine。
      *     <br>true表示接口内部跳过初始化WebEngine，并将注册的Schemes暂存，当它真正初始化时，这些Schemes将传递给WebEngine。false表示接口内部自动进行WebEngine初始化。
      * @throws { BusinessError } 17100020 - Failed to register custom schemes.
+     *     Custom schemes cannot be registered after the WebView engine has been initialized.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1. The length of the schemes array is greater than 10.
      *     2. The character length of the scheme is greater than 32.

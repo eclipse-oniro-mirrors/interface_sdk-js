@@ -297,6 +297,23 @@ export default class EnterpriseAdminExtensionAbility {
   onMarketAppInstallResult(bundleName: string, result: common.InstallationResult): void;
 
   /**
+   * In-house应用静默安装结果回调，由
+   * [bundleManager.installInhouseApp]{@link @ohos.enterprise.bundleManager:bundleManager.installInhouseApp}
+   * 创建的安装任务执行结束时回调，回调中包含应用包名、账号ID和安装结果。与上报应用市场应用安装结果的
+   * [onMarketAppInstallResult]{@link EnterpriseAdminExtensionAbility#onMarketAppInstallResult}不同，本回调专门
+   * 上报In-house应用的安装结果，两者按安装类型分别触发。
+   *
+   * @param { string } bundleName - 已安装应用的包名，取自安装清单中的app.bundleName字段。
+   * @param { number } accountId - 本次安装结果回调携带的账号ID。取值范围：大于等于0。
+   * @param { common.InstallationResult } installationResult - In-house应用的安装结果。其中result为安装任务
+   *     上报的状态原值，0表示应用安装成功，非0表示安装失败；message为安装结果消息。
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onInhouseAppInstallResult(bundleName: string, accountId: number, installationResult: common.InstallationResult): void;
+
+  /**
    * 开机向导完成事件回调。通过接口
    * [adminManager.subscribeManagedEventSync]{@link @ohos.enterprise.adminManager:adminManager.subscribeManagedEventSync}
    * 注册MANAGED_EVENT_STARTUP_GUIDE_COMPLETED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅开机向导完成事件，端侧系统在首次切换子用户完成（仅限PC）、OTA升级完成、首次开机完成开机向导
@@ -446,4 +463,17 @@ export default class EnterpriseAdminExtensionAbility {
    * @since 26.1.0
    */
   onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void;
+
+  /**
+   * 使用接口[virtualManager.installVirtualApp]{@link @ohos.enterprise.virtualManager:virtualManager.installVirtualApp}
+   * 在虚拟设备上安装应用的结果回调，回调中包含应用包名、应用安装所在用户和安装结果。
+   *
+   * @param { string } bundleName - 应用包名。
+   * @param { number } accountId - 应用安装所在用户。
+   * @param { common.InstallationResult } result - 安装结果，表示应用的安装状态，包含安装成功或失败的状态信息。
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  onVirtualAppInstallResult(bundleName: string, accountId: number, result: common.InstallationResult): void;
 }
