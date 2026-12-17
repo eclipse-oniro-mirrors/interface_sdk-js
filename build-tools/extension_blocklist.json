@@ -1149,5 +1149,11 @@
             "@ohos.wifiManager",
             "@ohos.wifiManagerExt"
         ]
+    },
+    {
+        "extensionType": "EnterpriseAuthExtension",
+        "blockedModules": [
+            "ServiceExtensionContext"
+        ]
     }
 ]
