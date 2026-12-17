@@ -1151,7 +1151,7 @@
         ]
     },
     {
-        "extensionType": "EnterpriseAuthExtension",
+        "extensionType": "enterpriseAuth",
         "blockedModules": [
             "@ohos.ability.featureAbility",
             "@ohos.ability.particleAbility",
