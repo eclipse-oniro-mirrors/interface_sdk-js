@@ -25,7 +25,6 @@ import type { AsyncCallback } from './@ohos.base';
 import Context from './application/Context';
 import window from '@ohos.window';
 /*** endif */
-
 /**
  * The **userAuth** module is the core module for user authentication in OpenHarmony. It provides authentication
  * capabilities in scenarios such as device unlocking, payment verification, and application login.
@@ -968,79 +967,85 @@ declare namespace userAuth {
   }
 
   /**
-   * Indicates the scheduled authentication token redemption plan. The overall validity period is[S, E), where S is the
-   * value of validStartTime and E is the value of validEndTime. If validStartTime is not specified, the plan starts
-   * from the time when the token is issued. If validEndTime is not specified, there is no time limit for the plan. If
-   * windowConfig is not specified, the whole[S, E) is a convertible window. When windowConfig is specified, the token
-   * is redeemable only in windows whose start point is S + n * windowConfig.repeatInterval(n is a non-negative integer)
-   * and length windowConfig.windowDuration. Each window is truncated at E.
+   * Indicates the period in which a timed authentication token can be redeemed. Each redemption window contains the
+   * start time but does not contain the end time. startTime and recurrence.endTime indicate the local wall clock time
+   * of the device. The two values are calculated by adding the Unix timestamp and the UTC offset of the time zone in
+   * which the device is located, both in milliseconds. The system determines whether the redemption window is open
+   * based on the current local wall clock time of the device. Changing the device time zone or adjusting the system
+   * time may change the open status of the redemption window.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @systemapi Hide this for inner system use.
+   * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  interface TokenRedemptionSchedule {
+  interface RedemptionSchedule {
     /**
-     * Start time of the overall validity period, in epoch milliseconds. The value is of the long(64-bit) type and is
-     * the anchor point of the first redemption window. The default value is undefined, indicating that the plan starts
-     * from the time when the token is issued.
+     * Start time of the first redemption window, in milliseconds. The time is the local wall clock time of the device.
+     * If this parameter is omitted, the time when the token is issued is used.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    validStartTime?: long;
+    startTime?: long;
 
     /**
-     * End time of the overall validity period, in epoch milliseconds. The value is of the long(64-bit) type, excluding
-     * the time point. The value must be greater than the value of validStartTime. The default value is undefined,
-     * indicating that the schedule has no time limit.
+     * The duration of each redemption window, in milliseconds. If recurrence is not specified, the value ranges from 1
+     * to 600000(10 minutes), including both ends. When recurrence is specified, the value ranges from 1 to 600000(10
+     * minutes) and 15% of recurrence.interval.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
-     * @since 26.1.0 dynamic&static
-     */
-    validEndTime?: long;
-
-    /**
-     * Configuration of the recurring exchange window. The default value is undefined. If this parameter is not
-     * specified, the entire[validStartTime, validEndTime) is a redemption window.
-     *
-     * @syscap SystemCapability.UserIAM.UserAuth.Core
-     * @systemapi Hide this for inner system use.
-     * @since 26.1.0 dynamic&static
-     */
-    windowConfig?: RedemptionWindow;
-  }
-
-  /**
-   * Indicates the periodic window in which a timed authentication token can be redeemed. The validStartTime of
-   * TokenRedemptionSchedule is the anchor of the first window. Each window is truncated at the validEndTime.
-   *
-   * @syscap SystemCapability.UserIAM.UserAuth.Core
-   * @systemapi Hide this for inner system use.
-   * @since 26.1.0 dynamic&static
-   */
-  interface RedemptionWindow {
-    /**
-     * Interval between the start points of two adjacent windows, in milliseconds. The value must be greater than 0, not
-     * less than windowDuration, and not less than 1 hour(3600000 ms).
-     *
-     * @syscap SystemCapability.UserIAM.UserAuth.Core
-     * @systemapi Hide this for inner system use.
-     * @since 26.1.0 dynamic&static
-     */
-    repeatInterval: long;
-
-    /**
-     * Duration of each redemption window, in milliseconds. The value must be greater than 0 and not greater than
-     * repeatInterval.
-     *
-     * @syscap SystemCapability.UserIAM.UserAuth.Core
-     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     windowDuration: long;
+
+    /**
+     * Redemption window repetition rule. When omitted, the window opens only once.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    recurrence?: RedemptionRecurrence;
+  }
+
+  /**
+   * Redemption window repetition rule. Each subsequent window opens after an interval has elapsed since the start of
+   * the previous window.
+   *
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface RedemptionRecurrence {
+    /**
+     * Interval between the start time of two adjacent windows, in milliseconds. The minimum value is 3600000(1 hour).
+     * When endTime is specified, the interval cannot exceed the difference between endTime and the actual start time.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    interval: long;
+
+    /**
+     * Redemption end time(excluding this time). The local wall clock time is used. The unit is millisecond. At this
+     * time, the system closes the current open exchange window and no new window will be opened thereafter. When
+     * omitted, the redemption window repeats indefinitely.
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    endTime?: long;
   }
 
   /**
@@ -1185,7 +1190,7 @@ declare namespace userAuth {
     result: number;
 
     /**
-     * Token that has passed the user identity authentication.
+     * Indicates the credential that passes user identity authentication.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @since 9 dynamiconly
@@ -1398,11 +1403,11 @@ declare namespace userAuth {
   function getAvailableStatus(authType: UserAuthType, authTrustLevel: AuthTrustLevel): void;
 
   /**
-   * Represents the state of a credential enrolled. This API is used to describe the current state of enrolled
-   * authentication credentials (such as face, fingerprint, and companion device), including the credential digest and
-   * quantity. The application can call the [getEnrolledState]{@link userAuth.getEnrolledState} API to query the
-   * credential status, and check whether the user's credentials have changed (for example, whether a fingerprint, face,
-   * or companion device is added or deleted) to perform corresponding service processing.
+   * Status of the user's registration credentials. This API is used to describe the current status of registered
+   * authentication credentials(such as faces, fingerprints, and accompanying devices), including the credential digest
+   * and quantity. The app can call the [getEnrolledState()]{@link userAuth.getEnrolledState} interface to query the
+   * credential status to check whether the user credential has changed.(e.g. adding or deleting
+   * fingerprints/faces/accompanying devices) to perform corresponding service processing.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @atomicservice
@@ -1867,9 +1872,9 @@ declare namespace userAuth {
 
     /**
      * Remote authentication option. The default value is undefined. This parameter cannot be specified together with
-     * scheduledAuthTokenOptions. This parameter is supported only by system authentication(for example,
-     * [getSystemUserAuthInstance]{@link userAuth.getSystemUserAuthInstance}). Specifying in
-     * [getUserAuthInstance]{@link userAuth.getUserAuthInstance} results in parameter errors.
+     * tokenRedemptionSchedules. This parameter is supported only by system authentication(for example,
+     * [getSystemUserAuthInstance()]{@link @ohos.userIAM.userAuth:userAuth.getSystemUserAuthInstance}). Specifying in
+     * [getUserAuthInstance()]{@link @ohos.userIAM.userAuth:userAuth.getUserAuthInstance} results in parameter errors.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -1889,18 +1894,18 @@ declare namespace userAuth {
     additionalInfo?: string;
 
     /**
-     * Indicates the option for issuing a timed authentication token. The default value is undefined. If this parameter
-     * is not specified, a common authentication token is issued. This parameter cannot be specified together with
-     * remoteAuthOptions. This parameter is supported only by system authentication(for example,
-     * [getSystemUserAuthInstance]{@link userAuth.getSystemUserAuthInstance}). Specifying in
-     * [getUserAuthInstance]{@link userAuth.getUserAuthInstance} results in parameter errors.
+     * List of redemption plans for which scheduled authentication tokens are to be issued. Include 1 to 5 schedules
+     * when specified, issue a real-time authentication token when omitted. This parameter cannot be specified together
+     * with remoteAuthOptions. This parameter is supported only by system authentication(for example,
+     * [getSystemUserAuthInstance()]{@link @ohos.userIAM.userAuth:userAuth.getSystemUserAuthInstance}). Specifying in
+     * [getUserAuthInstance()]{@link @ohos.userIAM.userAuth:userAuth.getUserAuthInstance} results in parameter errors.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    scheduledAuthTokenOptions?: TokenRedemptionSchedule[];
+    tokenRedemptionSchedules?: RedemptionSchedule[];
   }
 
   /**
@@ -1991,10 +1996,10 @@ declare namespace userAuth {
   }
 
   /**
-   * Represents the user authentication result. If the authentication is successful, the authentication type and token
-   * information are returned. If the authentication fails, the corresponding error code is returned. This API is used
-   * to describe the result information after the authentication is complete. The application can obtain the result
-   * through the **onResult** callback of [IAuthCallback]{@link userAuth.IAuthCallback}.
+   * User authentication result. If the authentication succeeds, the authentication type and token information is
+   * returned. If the authentication fails, the corresponding error code is returned. This API is used to describe the
+   * authentication result. The application can obtain the result by calling onResult() of
+   * [IAuthCallback]{@link userAuth.IAuthCallback}.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @atomicservice [since 12]
@@ -2023,10 +2028,10 @@ declare namespace userAuth {
     result: int;
 
     /**
-     * Token information returned when the authentication is successful. The token contains the credentials for user
-     * authentication and can be used for subsequent security operation verification (such as payment confirmation and
-     * sensitive data access). The maximum length of a token is 1024 bytes. The token contains the challenge value used
-     * during authentication. The service can verify the challenge value to prevent replay attacks.
+     * If the authentication is successful, the token information is returned. The maximum length of the token is 1024
+     * bytes. The token contains credentials for user identity authentication and can be used for subsequent security
+     * operation verification, such as payment confirmation and sensitive data access. The token contains the challenge
+     * value during authentication. The service can verify the challenge value to prevent replay attacks.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @atomicservice [since 12]
@@ -2137,10 +2142,10 @@ declare namespace userAuth {
   type AuthCallbackOnResultFunc = (result: UserAuthResult) => void;
 
   /**
-   * Provides callbacks to return the authentication result. This API defines the authentication result callback method,
-   * which is used to obtain the authentication result after the authentication is complete. By implementing the
-   * **onResult** method, the application can obtain the authentication token when the authentication is successful, or
-   * obtain the error code and related information when the authentication fails.
+   * Callback object that returns the authentication result. This API defines the callback method of the authentication
+   * result, which is used to obtain the authentication result after the authentication is complete. By implementing the
+   * onResult() method, an application can obtain an authentication token when the authentication is successful and
+   * obtain an error code and related information when the authentication fails.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @atomicservice [since 12]
@@ -2319,7 +2324,7 @@ declare namespace userAuth {
 
     /**
      * Extended information corresponding to the intermediate state. This field is returned only through
-     * [SystemUserAuthInstance.onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}. For the
+     * [SystemUserAuthInstance.onAcquireInfo()]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}. For the
      * authentication prompt callback of UserAuthInstance, this field is undefined. If the authentication executor does
      * not provide extended information, an empty Uint8Array is returned.
      *
@@ -2355,18 +2360,19 @@ declare namespace userAuth {
   type AuthTipCallback = (authTipInfo: AuthTipInfo) => void;
 
   /**
-   * Provides APIs for user authentication. The user authentication widget is supported. This API provides complete user
-   * authentication capabilities, including subscribing to authentication results and intermediate states, and starting
-   * and canceling authentication. The unified authentication widget provides users with a standardized authentication
-   * UI and consistent authentication experience.
+   * Used to perform user authentication and support the use of unified user authentication controls. This interface
+   * provides complete user authentication capabilities, including subscribing to authentication results, subscribing to
+   * authentication status, starting authentication, and canceling authentication. The unified authentication control
+   * provides a standard authentication interface and consistent authentication experience for users.
    *
-   * Before using the APIs of **UserAuthInstance**, you must obtain a **UserAuthInstance** instance by using
-   * [getUserAuthInstance]{@link userAuth.getUserAuthInstance}.
+   * Before using the following APIs, use the [getUserAuthInstance()]{@link userAuth.getUserAuthInstance} method to
+   * obtain the UserAuthInstance object.
    *
-   * > **NOTE**
+   * > **Note: **
+   * >
+   * > Each UserAuthInstance instance can only be used for one authentication process. If re-authentication is required,
+   * > the UserAuthInstance instance must be obtained again.
    *
-   * > Each **UserAuthInstance** can be used for only one authentication process. To perform authentication again, you
-   * > must obtain a new **UserAuthInstance** instance.
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @atomicservice [since 12]
@@ -2554,7 +2560,18 @@ declare namespace userAuth {
     on(type: 'authTip', callback: AuthTipCallback): void;
 
     /**
-     * Turn on authentication tip event listening.
+     * Subscribe to the prompt information during identity authentication. This interface is used to obtain the control
+     * startup and exit prompts during authentication, and each authentication failure attempt of a user during
+     * authentication. Use callback asynchronous callback.
+     *
+     * > **Note: **
+     * >
+     * > On the PC/2in1 device, the application initiates authentication in pop-up mode.(That is, a valid uiContext is
+     * > transferred when the [widgetParam]{@link @ohos.userIAM.userAuth:userAuth.WidgetParam} parameter is set.)
+     * If other windows need to be displayed after the authentication result is received, obtain the control release
+     * flag message and subscribe to the control release message(authTipInfo.tipCode = UserAuthTipCode.WIDGET_RELEASED)
+     * through this interface.
+     *
      *
      * @param { AuthTipCallback } callback - Indicates the listener.
      * @throws { BusinessError } 12500002 - General operation error.
@@ -2590,12 +2607,16 @@ declare namespace userAuth {
     off(type: 'authTip', callback?: AuthTipCallback): void;
 
     /**
-     * Unsubscribes from the event for intermediate authentication status.
+     * Unsubscribe from the intermediate status of user identity authentication. This interface is used in the following
+     * scenarios: After the authentication is complete, the subscription and listening resources are cleared and
+     * released. Cancel the subscription when you do not need to listen to the prompt messages during authentication.
+     * Cancel the subscription when the page is destroyed or the component is uninstalled.
      *
-     * > **NOTE**
+     * > **Note: **
+     * >
+     * > Use the [UserAuthInstance]{@link userAuth.UserAuthInstance} object that has successfully subscribed to the
+     * > event to invoke this interface to cancel the subscription.
      *
-     * > The [UserAuthInstance]{@link userAuth.UserAuthInstance} instance used to invoke this API must be the one used
-     * > to subscribe to the event.
      *
      * @param { AuthTipCallback } [callback] - Indicates the listener.
      * @throws { BusinessError } 12500002 - General operation error.
@@ -2662,8 +2683,8 @@ declare namespace userAuth {
    *     type list, authentication trust level, and options of the authentication token to be issued. authType must
    *     contain only one authentication type. An empty list or multiple authentication types are not supported.
    * @returns { SystemUserAuthInstance }SystemUserAuthInstance object. After obtaining the instance, call
-   *     [onResult]{@link userAuth.SystemUserAuthInstance.onResult} to subscribe to the authentication result, and then
-   *     call [start]__LINK__1_ to start authentication.
+   *     [onResult()]{@link userAuth.SystemUserAuthInstance.onResult} to subscribe to the authentication result, and
+   *     then call [start()]{@link userAuth.SystemUserAuthInstance.start} to start authentication.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -2689,8 +2710,8 @@ declare namespace userAuth {
   interface SystemUserAuthInstance {
     /**
      * Subscribe to the user identity authentication result. Only the final authentication result(success or failure) is
-     * returned through this callback. To detect intermediate authentication information, use
-     * [onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}.
+     * returned through this callback. To sense authentication intermediate information, use
+     * [onAcquireInfo()]{@link userAuth.SystemUserAuthInstance.onAcquireInfo}.
      *
      * @param { AuthCallbackOnResultFunc } callback - Callback function that returns the user authentication result.
      * @throws { BusinessError } 12500002 - General operation error.
@@ -2711,7 +2732,7 @@ declare namespace userAuth {
      *
      * @param { AuthCallbackOnResultFunc } [callback] - Callback function whose subscription needs to be canceled.
      *     If this parameter is not transferred, all callbacks registered through
-     *     [onResult]{@link userAuth.SystemUserAuthInstance.onResult} are canceled.
+     *     [onResult()]{@link userAuth.SystemUserAuthInstance.onResult} are canceled.
      * @throws { BusinessError } 12500002 - General operation error.
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -2742,9 +2763,9 @@ declare namespace userAuth {
      * > an event to invoke this API to cancel the subscription.
      *
      *
-     * @param { AuthTipCallback } [callback] - Callback function that needs to be unsubscribed from. If this
+     * @param { AuthTipCallback } [callback] - Callback function whose subscription needs to be canceled. If this
      *     parameter is not transferred, all callbacks registered through
-     *     [onAcquireInfo]{@link userAuth.SystemUserAuthInstance.onAcquireInfo} are canceled.
+     *     [onAcquireInfo()]{@link userAuth.SystemUserAuthInstance.onAcquireInfo} are canceled.
      * @throws { BusinessError } 12500002 - General operation error.
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -2967,10 +2988,10 @@ declare namespace userAuth {
     INVALID_PARAMETERS = 12500008,
 
     /**
-     * The authenticator is locked. It indicates that the authenticator enters the freeze state because authentication
-     * fails for multiple consecutive times. The user needs to wait until the freeze is removed or use the PIN to unlock
-     * before continuing authentication. You can call [getAuthLockState]{@link userAuth.getAuthLockState} to query the
-     * specific freeze state.
+     * Authenticator locked. Indicates that the authenticator enters the frozen state due to multiple consecutive
+     * authentication failures. The user can continue authentication only after the freezing is unblocked or the user
+     * uses the PIN to unlock the authenticator. You can run the [getAuthLockState()]{@link userAuth.getAuthLockState}
+     * command to query the freezing status.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @atomicservice [since 12]
@@ -3015,10 +3036,8 @@ declare namespace userAuth {
      */
     PIN_EXPIRED = 12500013,
 
-    /**
-     * Failed to verify the AuthToken. VerifyAuthToken and redeemScheduledAuthToken system interface error codes,
-     * indicating that the token integrity verification fails and the token may be tampered with or damaged.
-     *
+    /**Failed to verify the AuthToken. VerifyAuthToken() and redeemScheduledAuthToken() system interface error codes,
+     * indicating that token integrity verification fails and the token may be tampered with or damaged.
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
      * @since 18 dynamic
@@ -3027,11 +3046,9 @@ declare namespace userAuth {
     AUTH_TOKEN_CHECK_FAILED = 12500015,
 
     /**
-     * The AuthToken has expired. VerifyAuthToken and redeemScheduledAuthToken system interface error codes. For
-     * verifyAuthToken, the interval between the time when the AuthToken is issued and the time when the authentication
-     * is initiated exceeds the maximum validity period(allowableDuration), or the current time is not within the
-     * overall validity period of the timed authentication token. For redeemScheduledAuthToken, the current time is not
-     * within the overall validity period of the token declaration.
+     * The AuthToken has expired. VerifyAuthToken() and redeemScheduledAuthToken() system interface error codes. For
+     * verifyAuthToken(), this error is also returned when the time between token issuance and verification exceeds
+     * allowableDuration.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -3041,10 +3058,10 @@ declare namespace userAuth {
     AUTH_TOKEN_EXPIRED = 12500016,
 
     /**
-     * Failed to reuse the authentication result. It is an error code of the system API **queryReusableAuthResult**,
-     * indicating that the reusable authentication result fails to be queried. The possible causes are as follows: No
-     * authentication result that meets the reuse conditions exists, the authentication result has expired, or the
-     * credential has been changed.
+     * Failed to reuse the authentication result. queryReusableAuthResult() System interface error code, indicating that
+     * querying the identity authentication result that can be reused fails. The possible causes are as follows: The
+     * authentication result does not meet the reuse condition, the authentication result is invalid, or the credential
+     * has been changed.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -3054,9 +3071,8 @@ declare namespace userAuth {
     REUSE_AUTH_RESULT_FAILED = 12500017,
 
     /**
-     * The current time is not within the redemption window of the timed authentication token. redeemScheduledAuthToken
-     * system interface error code, indicating that the redemption operation occurs outside the redemption window
-     * declared by the token.
+     * The current time is not within any redemption window claimed by the timed authentication token.
+     * redeemScheduledAuthToken() system interface error code.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -3064,11 +3080,9 @@ declare namespace userAuth {
      */
     AUTH_TOKEN_NOT_IN_WINDOW = 12500018,
 
-    /**
-     * The credentials bound to the timing authentication token have been deleted or changed. VerifyAuthToken and
-     * redeemScheduledAuthToken system interface error codes, indicating that the credential bound to the token does not
-     * match the entered credential.
-     *
+    /**The credentials bound to the timing authentication token have been deleted or changed. verifyAuthToken() and
+     * redeemScheduledAuthToken() system interface error codes, indicating that the credential bound to the token does
+     * not match the entered credential.
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
      * @since 26.1.0 dynamic&static
@@ -3076,7 +3090,7 @@ declare namespace userAuth {
     AUTH_TOKEN_CREDENTIAL_INVALID = 12500019,
 
     /**
-     * The redemption caller is different from the caller for authentication. redeemScheduledAuthToken system interface
+     * The redemption caller is different from the authentication caller. redeemScheduledAuthToken() system interface
      * error code, indicating that the redemption operation is not triggered by the application that initiates
      * authentication to obtain the customized authentication token.
      *
@@ -3142,10 +3156,11 @@ declare namespace userAuth {
      *
      * @param { 'command' } type - Event type to subscribe to. The value **'command'** indicates that the event that the
      *     user authentication framework sends commands to the identity authentication widget is unsubscribed.
-     * @param { IAuthWidgetCallback } callback - Callback function. Callback to be unregistered, which must be the same
-     *     as that passed to the **on** method. If this parameter is not passed, all registered callbacks are
-     *     unregistered. Before using this method, ensure that the corresponding callback has been registered using the
-     *     [on]{@link userAuth.UserAuthWidgetMgr.on(type: 'command', callback: IAuthWidgetCallback)} method.
+     * @param { IAuthWidgetCallback } callback - Callback function. Specifies the callback function to be
+     *     deregistered. The callback function must be the same as the callback function transferred when the on(
+     *     'command') method is registered. If this parameter is not transferred, all registered callbacks are canceled.
+     *     Before using this function, ensure that the corresponding callback has been registered using the
+     *     [on('command')]{@link userAuth.UserAuthWidgetMgr.on(type: 'command', callback: IAuthWidgetCallback)} method.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
@@ -3315,12 +3330,11 @@ declare namespace userAuth {
   }
 
   /**
-   * Registers a remote authentication callback. This API is used to register a callback in remote authentication
-   * scenarios. After the callback is registered, the system can obtain the page parameters required for remote
-   * authentication through the callback and receive the authentication result after the authentication is complete.
-   * Repeated registration is not allowed. If the callback is not used, call
-   * [unregisterRemoteAuthCallback]{@link userAuth.unregisterRemoteAuthCallback} to unregister it to avoid callback
-   * release failures.
+   * Register remote authentication callback. This API is used to register a callback API in remote authentication
+   * scenarios. After registration, the system can obtain page parameters required for remote authentication through
+   * callback and receive authentication results after authentication is complete. Repeated registration is not allowed.
+   * If the registration is not used, call [unregisterRemoteAuthCallback()]{@link userAuth.unregisterRemoteAuthCallback}
+   * to cancel the registration to avoid callback release failure.
    *
    * @permission ohos.permission.ACCESS_USER_AUTH_INTERNAL
    * @param { IRemoteAuthCallback } callback - Remote authentication callback API. It contains the callback function for
@@ -3482,13 +3496,14 @@ declare namespace userAuth {
   type UserRecognitionResultCallback = (result: UserRecognitionResult) => void;
 
   /**
-   * Provides the APIs for querying and subscribing to user recognition results. You can obtain an instance through
-   * [getUserRecognitionMgr]{@link userAuth.getUserRecognitionMgr}.
+   * Provides interfaces for querying and subscribing to user identification results. Obtain the instance using
+   * [getUserRecognitionMgr()]{@link userAuth.getUserRecognitionMgr}.
    *
-   * > **NOTE**
+   * > **Note: **
    * >
-   * > Each call to **getUserRecognitionMgr** returns a new **UserRecognitionMgr** instance. The same instance must be
-   * > used for **on** and **off**.
+   * > Each time getUserRecognitionMgr() is called, a new UserRecognitionMgr instance is returned.
+   * > OnUserRecognitionChange() and offUserRecognitionChange() need to use the same instance.
+   *
    *
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @stagemodelonly
@@ -3523,7 +3538,10 @@ declare namespace userAuth {
     /**
      * Unsubscribes from the user recognition result change event.
      *
-     * @param { UserRecognitionResultCallback } [callback] -
+     * @param { UserRecognitionResultCallback } [callback] - The callback to cancel. Only the callbacks subscribed
+     *     through the [onUserRecognitionChange()]{@link userAuth.UserRecognitionMgr.onUserRecognitionChange} of the
+     *     current instance can be canceled. If this parameter is not specified, all registered callbacks in the
+     *     instance are canceled.
      * @throws { BusinessError } 12500002 - General operation error.
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @stagemodelonly
