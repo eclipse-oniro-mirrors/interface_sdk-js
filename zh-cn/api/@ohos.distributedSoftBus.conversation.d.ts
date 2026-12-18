@@ -19,7 +19,7 @@
  */
 
 /**
- * 分布式软总线conversation模块为应用提供跨设备交互能力，包括获取可信设备列表、发送和接收会话数据。通过本模块，
+ * 分布式软总线`conversation`模块为应用提供跨设备交互能力，包括获取可信设备列表、发送和接收会话数据。通过本模块，
  * 应用可以获取同一账号下的可信设备，注册监听器以接收跨设备数据，并通过会话通道向指定设备发送数据。适用于需要跨设备协作和
  * 多设备数据传递的场景，可降低跨设备交互的开发复杂度。
  *
@@ -67,7 +67,7 @@ declare namespace conversation {
      * @stagemodelonly
      * @since 26.0.1 dynamic&static
      */
-    deviceTypeId: int;
+    deviceTypeId: number;
 
     /**
      * 设备是否在近场。true表示设备在近场，false表示设备不在近场。
@@ -109,7 +109,7 @@ declare namespace conversation {
    * 获取可信设备列表。典型使用场景包括：跨设备数据发送前查询可用目标设备。
    *
    * @permission 必选权限ohos.permission.DISTRIBUTED_DATASYNC，可选权限ohos.permission.sec.ACCESS_UDID。
-   * @returns { DeviceNodeInfo[] } 获取到的设备信息列表。配置了`ohos.permission.sec.ACCESS_UDID`权限时，返回的设备信息中的udid字段才有效，否则为空字符串。
+   * @returns { DeviceNodeInfo[] } 获取到的设备信息列表。配置了`ohos.permission.sec.ACCESS_UDID`权限时，返回的设备信息中的`udid`字段才有效，否则为空字符串。
    * @throws { BusinessError } 201 - Permission denied. The application does not have the required permission to
    *     access distributed data.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
