@@ -9451,6 +9451,46 @@ declare namespace audio {
   }
 
   /**
+   * Noise reduction config action.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.0 dynamic&static
+   */
+  interface NoiseReductionConfigAction {
+    /**
+     * Device descriptor that configures noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    device: AudioDeviceDescriptor;
+
+    /**
+     * Mode that used to configure noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    noiseReductionMode: NoiseReductionMode;
+
+    /**
+     * The name of the app that configures noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    appName: string;
+  }
+
+  /**
    * Enumerates the reasons for noise reduction mode change.
    *
    * @syscap SystemCapability.Multimedia.Audio.Capturer
