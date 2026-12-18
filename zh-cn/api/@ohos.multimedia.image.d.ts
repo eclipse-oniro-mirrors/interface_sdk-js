@@ -6964,8 +6964,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
-     *     <br>1. scaleX or scaleY is 0.
-     *     <br>2. scaleX or scaleY is not a finite value in the float range.
+     *     <br>1. x or y is 0.
+     *     <br>2. x or y is not a finite value in the float range.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
@@ -6997,8 +6997,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
-     *     <br>1. scaleX or scaleY is 0.
-     *     <br>2. scaleX or scaleY is not a finite value in the float range.
+     *     <br>1. x or y is 0.
+     *     <br>2. x or y is not a finite value in the float range.
      * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
      *     <br>1. The resulting PixelMap occupies too much memory.
      *     <br>2. The system is out of memory.
@@ -7603,11 +7603,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
      *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
      *     <br>2. The PixelMap format is not supported.
-     *     <br>3. The PixelMap is in ASTC format and the specified region is invalid or out of range.
+     *     <br>3. In ASTC format, the specified region is invalid or out of range of the current PixelMap.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600204 - The specified region is invalid or out of the range of the current PixelMap.
+     * @throws { BusinessError } 7600204 - In non-ASTC formats, the specified region is invalid or out of
+     *     the range of the current PixelMap.
      * @throws { BusinessError } 7600301 - Failed to allocate memory.
      *     Possible causes: 1. Failed to process pixel data. 2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -7631,11 +7632,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
      *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
      *     <br>2. The PixelMap format is not supported.
-     *     <br>3. The PixelMap is in ASTC format and the specified region is invalid or out of range.
+     *     <br>3. In ASTC format, the specified region is invalid or out of range of the current PixelMap.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600204 - The specified region is invalid or out of the range of the current PixelMap.
+     * @throws { BusinessError } 7600204 - In non-ASTC formats, the specified region is invalid or out of
+     *     the range of the current PixelMap.
      * @throws { BusinessError } 7600301 - Failed to allocate memory.
      *     Possible causes: 1. Failed to process pixel data. 2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -8051,9 +8053,14 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @returns { PixelMap } 成功则同步返回裁剪并缩放后的PixelMap对象；
      *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回已裁剪但未经缩放的PixelMap，
      *     其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时抛出。
-     * @throws { BusinessError } 7600201 - The PixelMap has been released.
-     * @throws { BusinessError } 7600204 - Invalid region.
-     *     Possible cause: The specified region is invalid or cannot be cropped from the source PixelMap.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap has been released.
+     *     <br>2. The PixelMap is used across threads.
+     *     <br>3. The number of arguments is invalid, or x, y, or level is invalid.
+     * @throws { BusinessError } 7600204 - Invalid region. Possible causes:
+     *     <br>1. The specified region is invalid or cannot be cropped from the source PixelMap.
+     *     <br>2. The PixelMap has been locked.
+     *     <br>3. The crop operation fails, for example because memory allocation or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
      * @throws { BusinessError } 7600301 - Memory alloc failed.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -8078,9 +8085,14 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @returns { Promise<PixelMap> } Promise对象，返回裁剪并缩放后的PixelMap。
      *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回已裁剪但未经缩放的PixelMap，
      *     其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时返回。
-     * @throws { BusinessError } 7600201 - The PixelMap has been released.
-     * @throws { BusinessError } 7600204 - Invalid region.
-     *     Possible cause: The specified region is invalid or cannot be cropped from the source PixelMap.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap has been released.
+     *     <br>2. The PixelMap is used across threads.
+     *     <br>3. The number of arguments is invalid, or x, y, or level is invalid.
+     * @throws { BusinessError } 7600204 - Invalid region. Possible causes:
+     *     <br>1. The specified region is invalid or cannot be cropped from the source PixelMap.
+     *     <br>2. The PixelMap has been locked.
+     *     <br>3. The crop operation fails, for example because memory allocation or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
      * @throws { BusinessError } 7600301 - Memory alloc failed.
      * @syscap SystemCapability.Multimedia.Image.Core
