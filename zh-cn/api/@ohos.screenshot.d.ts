@@ -276,7 +276,7 @@ declare namespace screenshot {
    */
   interface CaptureOption {
     /**
-     * 表示截取图像的显示设备[Display]{@link @ohos.display:display.DisplayState}的ID号，默认为0，该参数应为大于或等于0的整数，非整数会报参数错误。
+     * 表示截取图像的显示设备[Display]{@link @ohos.display:display.DisplayState}的ID号，默认为0，该参数应为大于或等于0的整数，非整数会报参数错误，错误码为401。
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @atomicservice
