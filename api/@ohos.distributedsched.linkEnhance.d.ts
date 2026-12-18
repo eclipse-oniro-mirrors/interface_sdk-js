@@ -21,7 +21,7 @@
 import { Callback } from './@ohos.base';
 
 /**
- * The **linkEnhance** module delivers highly efficient Bluetooth connectivity and data transmission capabilities,
+ * The `linkEnhance` module delivers highly efficient Bluetooth connectivity and data transmission capabilities,
  * significantly enhancing the cross-device connection stability. By employing a multi-channel merging algorithm, it
  * addresses issues such as unstable connections and limited number of connections of classic Bluetooth. This enhances
  * cross-device data transmission capabilities and improves user experience.
@@ -34,7 +34,7 @@ import { Callback } from './@ohos.base';
 declare namespace linkEnhance {
 
   /**
-   * Represents the connection result, which is returned after the client calls **connect()**.
+   * Represents the connection result, which is returned after the client calls `connect()`.
    *
    * @syscap SystemCapability.DistributedSched.AppCollaboration
    * @stagemodelonly
@@ -54,7 +54,7 @@ declare namespace linkEnhance {
     deviceId: string;
 
     /**
-     * Connection result. The value **true** indicates that the connection is successful, and the value **false**
+     * Connection result. The value `true` indicates that the connection is successful, and the value `false`
      * indicates the opposite.
      *
      * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -65,7 +65,7 @@ declare namespace linkEnhance {
     success: boolean;
 
     /**
-     * Number indicating the result code. If the connection is successful, **0** is returned. If the connection fails,
+     * Number indicating the result code. If the connection is successful, `0` is returned. If the connection fails,
      * an error code is returned:
      *
      * - 32390200: The client connection times out.
@@ -84,7 +84,7 @@ declare namespace linkEnhance {
   }
 
   /**
-   * Represents a **Server** object, which provides methods for starting, stopping, and closing the server, and
+   * Represents a `Server` object, which provides methods for starting, stopping, and closing the server, and
    * registering or unregistering event callbacks.
    *
    * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -95,8 +95,8 @@ declare namespace linkEnhance {
   interface Server {
     /**
      * Starts a server so that it can be connected by the client. A maximum of 10 servers are supported. After a server
-     * is started, you can stop it by calling **stop()** and restart it by calling **start()**. After using the server,
-     * call **close()** to destroy the **Server** object to release resources.
+     * is started, you can stop it by calling `stop()` and restart it by calling `start()`. After using the server,
+     * call `close()` to destroy the `Server` object to release resources.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -111,7 +111,7 @@ declare namespace linkEnhance {
     start(): void;
 
     /**
-     * Stops the server. After the server is stopped, you can call `start` to start it again.
+     * Stops the server. After the server is stopped, you can call `start()` to start it again.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -124,11 +124,11 @@ declare namespace linkEnhance {
     stop(): void;
 
     /**
-     * Destroys the **Server** object to release related resources. To interact with the peer device again, create a new
-     * **Server** object. **close()** is called to destroy the **Server** object and release resources. If the call is
-     * successful, the **Server** object needs to be re-created when it is needed again. **stop()** is called to stop
-     * the server. If the call is successful, the **Server** object can still be restarted. If the server needs to be
-     * restarted, use **stop()**. If the server is no longer needed, use **close()**.
+     * Destroys the `Server` object to release related resources. To interact with the peer device again, create a new
+     * `Server` object. `close()` is called to destroy the `Server` object and release resources. If the call is
+     * successful, the `Server` object needs to be re-created when it is needed again. `stop()` is called to stop
+     * the server. If the call is successful, the `Server` object can still be restarted. If the server needs to be
+     * restarted, use `stop()`. If the server is no longer needed, use `close()`.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -141,14 +141,14 @@ declare namespace linkEnhance {
     close(): void;
 
     /**
-     * Registers a callback listener for **connectionAccepted** events. This API uses an asynchronous callback to return
+     * Registers a callback listener for `connectionAccepted` events. This API uses an asynchronous callback to return
      * the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'connectionAccepted' } type - Event type, which is **connectionAccepted**. This event is triggered when
+     * @param { 'connectionAccepted' } type - Event type, which is `connectionAccepted`. This event is triggered when
      *     a connection from the peer end is received.
      * @param { Callback<Connection> } callback - Callback used to receive server connection events. The callback
-     *     parameter **connection** is the connection object used to establish the connection. The type is
+     *     parameter `connection` is the connection object used to establish the connection. The type is
      *     [Connection]{@link linkEnhance.Connection}. This event is triggered when a connection from the peer end
      *     is received.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -161,15 +161,15 @@ declare namespace linkEnhance {
     on(type: 'connectionAccepted', callback: Callback<Connection>): void;
 
     /**
-     * Unregisters the callback listener for **connectionAccepted** event. This API must be called after the server is
+     * Unregisters the callback listener for `connectionAccepted` event. This API must be called after the server is
      * successfully created. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'connectionAccepted' } type - Event type, which is **connectionAccepted**. This event is triggered when
+     * @param { 'connectionAccepted' } type - Event type, which is `connectionAccepted`. This event is triggered when
      *     a connection from the peer end is received.
      * @param { Callback<Connection> } [callback] - Registered callback. The parameter is
      *     [Connection]{@link linkEnhance.Connection}. This event is triggered when a connection from the peer end is
-     *     received. The callback last registered using **on** needs to be passed to unregister the callback. The
+     *     received. The callback last registered using `on` needs to be passed to unregister the callback. The
      *     default effect is the same as the passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -181,12 +181,12 @@ declare namespace linkEnhance {
     off(type: 'connectionAccepted', callback?: Callback<Connection>): void;
 
     /**
-     * Registers a callback listener for **connectionAccepted** events. This API uses an asynchronous callback to return
+     * Registers a callback listener for `connectionAccepted` events. This API uses an asynchronous callback to return
      * the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { Callback<Connection> } callback - Callback used to receive server connection events. The callback
-     *     parameter **connection** is the connection object used to establish the connection. The type is
+     *     parameter `connection` is the connection object used to establish the connection. The type is
      *     [Connection]{@link linkEnhance.Connection}. This event is triggered when a connection from the peer end
      *     is received.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -199,13 +199,13 @@ declare namespace linkEnhance {
     onConnectionAccepted(callback: Callback<Connection>): void;
 
     /**
-     * Unregisters the callback listener for **connectionAccepted** events. This API must be called after the server
+     * Unregisters the callback listener for `connectionAccepted` events. This API must be called after the server
      * is successfully created. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { Callback<Connection> } [callback] - Registered callback. The parameter is
      *     [Connection]{@link linkEnhance.Connection}. This event is triggered when a connection from the peer end is
-     *     received. The callback last registered using **onConnectionAccepted** needs to be passed to unregister
+     *     received. The callback last registered using `onConnectionAccepted()` needs to be passed to unregister
      *     the callback. The default effect is the same as the passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -217,13 +217,13 @@ declare namespace linkEnhance {
     offConnectionAccepted(callback?: Callback<Connection>): void;
 
     /**
-     * Registers a callback listener for **serverStopped** events. This API uses an asynchronous callback to return the
+     * Registers a callback listener for `serverStopped` events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'serverStopped' } type - Event type, which is **serverStopped**. This event is triggered when the server
+     * @param { 'serverStopped' } type - Event type, which is `serverStopped`. This event is triggered when the server
      *     is stopped abnormally.
-     * @param { Callback<number> } callback - Registered callback, where **number** indicates the returned error code.
+     * @param { Callback<number> } callback - Registered callback, where `number` indicates the returned error code.
      *     This event is triggered when the server is stopped abnormally.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -235,14 +235,14 @@ declare namespace linkEnhance {
     on(type: 'serverStopped', callback: Callback<number>): void;
 
     /**
-     * Unregisters the callback listener for **serverStopped** event. This API must be called after the server is
+     * Unregisters the callback listener for `serverStopped` event. This API must be called after the server is
      * created successfully. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'serverStopped' } type - Event type, which is **serverStopped**. This event is triggered when the server
+     * @param { 'serverStopped' } type - Event type, which is `serverStopped`. This event is triggered when the server
      *     is stopped abnormally.
-     * @param { Callback<number> } [callback] - Registered callback, where **number** indicates the returned error code.
-     *     This event is triggered when the server is stopped abnormally. The callback last registered using **on**
+     * @param { Callback<number> } [callback] - Registered callback, where `number` indicates the returned error code.
+     *     This event is triggered when the server is stopped abnormally. The callback last registered using `on`
      *     needs to be passed to unregister the callback. The default effect is the same as the passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -254,11 +254,11 @@ declare namespace linkEnhance {
     off(type: 'serverStopped', callback?: Callback<number>): void;
 
     /**
-     * Registers a callback listener for **serverStopped** events. This API uses an asynchronous callback to return the
+     * Registers a callback listener for `serverStopped` events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<int> } callback - Registered callback, where **int** indicates the returned error code.
+     * @param { Callback<int> } callback - Registered callback, where `int` indicates the returned error code.
      *     This event is triggered when the server is stopped abnormally.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -270,13 +270,13 @@ declare namespace linkEnhance {
     onServerStopped(callback: Callback<int>): void;
 
     /**
-     * Unregisters the callback listener for **serverStopped** events. This API must be called after the server is
+     * Unregisters the callback listener for `serverStopped` events. This API must be called after the server is
      * created successfully. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<int> } [callback] - Registered callback, where **int** indicates the returned error code.
+     * @param { Callback<int> } [callback] - Registered callback, where `int` indicates the returned error code.
      *     This event is triggered when the server is stopped abnormally. The callback last registered using
-     *     **onServerStopped** needs to be passed to unregister the callback. The default effect is the same as the
+     *     `onServerStopped()` needs to be passed to unregister the callback. The default effect is the same as the
      *     passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -289,14 +289,14 @@ declare namespace linkEnhance {
   }
 
   /**
-   * Creates a **Server** object. After **start()** is called, the device can be connected to other devices as a server.
-   * After using the object, call **close()** to destroy the **Server** object to release resources. To use the object
-   * again, you need to create another **Server** object.
+   * Creates a `Server` object. After `start()` is called, the device can be connected to other devices as a server.
+   * After using the object, call `close()` to destroy the `Server` object to release resources. To use the object
+   * again, you need to create another `Server` object.
    *
    * @permission ohos.permission.DISTRIBUTED_DATASYNC
-   * @param { string } name - **Server** object name. The value is a string of up to 255 bytes. It cannot be empty. If
+   * @param { string } name - `Server` object name. The value is a string of up to 255 bytes. It cannot be empty. If
    *     the length exceeds the upper limit or an empty string is passed, error code 32390206 is returned.
-   * @returns { Server } **Server** object created.
+   * @returns { Server } `Server` object created.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 801 - Capability not supported
@@ -311,7 +311,7 @@ declare namespace linkEnhance {
   function createServer(name: string): Server;
 
   /**
-   * Represents a **Connection** object, which provides methods for connecting to and disconnecting from a peer device,
+   * Represents a `Connection` object, which provides methods for connecting to and disconnecting from a peer device,
    * obtaining the device's ID, sending data, and registering or unregistering event callbacks.
    *
    * @syscap SystemCapability.DistributedSched.AppCollaboration
@@ -321,10 +321,10 @@ declare namespace linkEnhance {
    */
   interface Connection {
     /**
-     * Connects to the server on the client after the **Connection** object is successfully created. A maximum number of
-     * 10 connections are supported. You are advised to register a callback listener for the **connectResult** event
+     * Connects to the server on the client after the `Connection` object is successfully created. A maximum number of
+     * 10 connections are supported. You are advised to register a callback listener for the `connectResult` event
      * and then call this method to obtain the connection result. After the connection is successful, you can call
-     * **sendData()** to send data. When the connection is no longer needed, call **disconnect()** to disconnect from
+     * `sendData()` to send data. When the connection is no longer needed, call `disconnect()` to disconnect from
      * the server.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -340,8 +340,8 @@ declare namespace linkEnhance {
     connect(): void;
 
     /**
-     * Disconnects from the peer device. The created **Connection** object remains valid after this API is called. You
-     * can call **connect()** to reconnect to the peer device if necessary.
+     * Disconnects from the peer device. The created `Connection` object remains valid after this API is called. You
+     * can call `connect()` to reconnect to the peer device if necessary.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -354,12 +354,12 @@ declare namespace linkEnhance {
     disconnect(): void;
 
     /**
-     * Destroys the **Connection** object to release resources. If the device needs to interact with the peer device
-     * again, create a **Connection** object again and call **connect()** to initiate a connection. **close()** is
-     * called to destroy the **Connection** object and release resources. If the call is successful, the **Connection**
-     * object needs to be re-created when it is needed again. **disconnect()** is called for disconnection. If the call
-     * is successful, the **Connection** object can still be connected. If the connection needs to be re-established,
-     * call **disconnect()**. If the service is no longer needed, call **close()**.
+     * Destroys the `Connection` object to release resources. If the device needs to interact with the peer device
+     * again, create a `Connection` object again and call `connect()` to initiate a connection. `close()` is
+     * called to destroy the `Connection` object and release resources. If the call is successful, the `Connection`
+     * object needs to be re-created when it is needed again. `disconnect()` is called for disconnection. If the call
+     * is successful, the `Connection` object can still be connected. If the connection needs to be re-established,
+     * call `disconnect()`. If the service is no longer needed, call `close()`.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -407,13 +407,13 @@ declare namespace linkEnhance {
     sendData(data: ArrayBuffer): void;
 
     /**
-     * Registers a listener for **connectResult** events. This API uses an asynchronous callback to return the result.
-     * You must register this listener before calling **connect()**. Otherwise, the connection result cannot be
-     * obtained. When the listener is no longer needed, you are advised to call **off('connectResult')** to unregister
+     * Registers a listener for `connectResult` events. This API uses an asynchronous callback to return the result.
+     * You must register this listener before calling `connect()`. Otherwise, the connection result cannot be
+     * obtained. When the listener is no longer needed, you are advised to call `off('connectResult')` to unregister
      * the listener to prevent memory leak.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'connectResult' } type - Event type, which is **connectResult**. This event is triggered when
+     * @param { 'connectResult' } type - Event type, which is `connectResult`. This event is triggered when
      *     `connect()` is called.
      * @param { Callback<ConnectResult> } callback - Registered callback. This event is triggered when `connect()` is
      *     called.
@@ -427,13 +427,13 @@ declare namespace linkEnhance {
     on(type: 'connectResult', callback: Callback<ConnectResult>): void;
 
     /**
-     * Unregisters the listener for **connectResult** events.
+     * Unregisters the listener for `connectResult` events.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'connectResult' } type - Event type, which is **connectResult**. This event is triggered when
+     * @param { 'connectResult' } type - Event type, which is `connectResult`. This event is triggered when
      *     `connect()` is called.
      * @param { Callback<ConnectResult> } [callback] - Registered callback. This event is triggered when `connect()`
-     *     is called. The callback last registered using **on** needs to be passed to unregister the callback. The
+     *     is called. The callback last registered using `on` needs to be passed to unregister the callback. The
      *     default effect is the same as the passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -445,9 +445,9 @@ declare namespace linkEnhance {
     off(type: 'connectResult', callback?: Callback<ConnectResult>): void;
 
     /**
-     * Registers a listener for **connectResult** events. This API uses an asynchronous callback to return the result.
-     * You must register this listener before calling **connect()**. Otherwise, the connection result cannot be
-     * obtained. When the listener is no longer needed, you are advised to call **offConnectResult()** to unregister
+     * Registers a listener for `connectResult` events. This API uses an asynchronous callback to return the result.
+     * You must register this listener before calling `connect()`. Otherwise, the connection result cannot be
+     * obtained. When the listener is no longer needed, you are advised to call `offConnectResult()` to unregister
      * the listener to prevent memory leak.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
@@ -463,11 +463,11 @@ declare namespace linkEnhance {
     onConnectResult(callback: Callback<ConnectResult>): void;
 
     /**
-     * Unregisters the listener for **connectResult** events.
+     * Unregisters the listener for `connectResult` events.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { Callback<ConnectResult> } [callback] - Registered callback. This event is triggered when `connect()`
-     *     is called. The callback last registered using **onConnectResult** needs to be passed to unregister the
+     *     is called. The callback last registered using `onConnectResult()` needs to be passed to unregister the
      *     callback. The default effect is the same as the passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -479,12 +479,12 @@ declare namespace linkEnhance {
     offConnectResult(callback?: Callback<ConnectResult>): void;
 
     /**
-     * Registers a listener for **disconnected** events. This API uses an asynchronous callback to return the result.
+     * Registers a listener for `disconnected` events. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'disconnected' } type - Event type, which is **disconnected**. This event is triggered when the
+     * @param { 'disconnected' } type - Event type, which is `disconnected`. This event is triggered when the
      *     connection is passively terminated or an exception occurs.
-     * @param { Callback<number> } callback - Registered callback, where **number** indicates the returned error code.
+     * @param { Callback<number> } callback - Registered callback, where `number` indicates the returned error code.
      *     This event is triggered when the connection is passively terminated or an exception occurs.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -496,15 +496,15 @@ declare namespace linkEnhance {
     on(type: 'disconnected', callback: Callback<number>): void;
 
     /**
-     * Unregisters the listener for **disconnected** events. This API uses an asynchronous callback to return the
+     * Unregisters the listener for `disconnected` events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'disconnected' } type - Event type, which is **disconnected**. This event is triggered when the
+     * @param { 'disconnected' } type - Event type, which is `disconnected`. This event is triggered when the
      *     connection is passively terminated or an exception occurs.
-     * @param { Callback<number> } [callback] - Registered callback, where **number** indicates the returned error code.
+     * @param { Callback<number> } [callback] - Registered callback, where `number` indicates the returned error code.
      *     This event is triggered when the connection is passively terminated or an exception occurs. The callback last
-     *     registered using **on** needs to be passed to unregister the callback. The default effect is the same as the
+     *     registered using `on` needs to be passed to unregister the callback. The default effect is the same as the
      *     passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -516,10 +516,10 @@ declare namespace linkEnhance {
     off(type: 'disconnected', callback?: Callback<number>): void;
 
     /**
-     * Registers a listener for **disconnected** events. This API uses an asynchronous callback to return the result.
+     * Registers a listener for `disconnected` events. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<int> } callback - Registered callback, where **int** indicates the returned error code.
+     * @param { Callback<int> } callback - Registered callback, where `int` indicates the returned error code.
      *     This event is triggered when the connection is passively terminated or an exception occurs.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -531,13 +531,13 @@ declare namespace linkEnhance {
     onDisconnected(callback: Callback<int>): void;
 
     /**
-     * Unregisters the listener for **disconnected** events. This API uses an asynchronous callback to return the
+     * Unregisters the listener for `disconnected` events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { Callback<int> } [callback] - Registered callback, where **int** indicates the returned error code.
+     * @param { Callback<int> } [callback] - Registered callback, where `int` indicates the returned error code.
      *     This event is triggered when the connection is passively terminated or an exception occurs. The callback
-     *     last registered using **onDisconnected** needs to be passed to unregister the callback. The default effect
+     *     last registered using `onDisconnected()` needs to be passed to unregister the callback. The default effect
      *     is the same as the passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -549,14 +549,14 @@ declare namespace linkEnhance {
     offDisconnected(callback?: Callback<int>): void;
 
     /**
-     * Registers a listener for the **dataReceived** events. This API uses an asynchronous callback to return the
+     * Registers a listener for the `dataReceived` events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'dataReceived' } type - Event type, which is **dataReceived**. This event is triggered when data is
+     * @param { 'dataReceived' } type - Event type, which is `dataReceived`. This event is triggered when data is
      *     received.
      * @param { Callback<ArrayBuffer> } callback - Callback used to receive data from the peer device. The callback
-     *     parameter **data** is the received data, which is of the **ArrayBuffer** type. This event is triggered when
+     *     parameter `data` is the received data, which is of the `ArrayBuffer` type. This event is triggered when
      *     data is received.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -568,14 +568,14 @@ declare namespace linkEnhance {
     on(type: 'dataReceived', callback: Callback<ArrayBuffer>): void;
 
     /**
-     * Unregisters the listener for **dataReceived** events.
+     * Unregisters the listener for `dataReceived` events.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
-     * @param { 'dataReceived' } type - Event type, which is **dataReceived**. This event is triggered when data is
+     * @param { 'dataReceived' } type - Event type, which is `dataReceived`. This event is triggered when data is
      *     received.
      * @param { Callback<ArrayBuffer> } [callback] - Callback used to receive data from the peer device. The callback
-     *     parameter **data** is the received data, which is of the ArrayBuffer type. This event is triggered when
-     *     data is received. The callback last registered using **on** needs to be passed to unregister the callback.
+     *     parameter `data` is the received data, which is of the ArrayBuffer type. This event is triggered when
+     *     data is received. The callback last registered using `on` needs to be passed to unregister the callback.
      *     The default effect is the same as the passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -587,12 +587,12 @@ declare namespace linkEnhance {
     off(type: 'dataReceived', callback?: Callback<ArrayBuffer>): void;
 
     /**
-     * Registers a listener for the **dataReceived** events. This API uses an asynchronous callback to return the
+     * Registers a listener for the `dataReceived` events. This API uses an asynchronous callback to return the
      * result.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { Callback<ArrayBuffer> } callback - Callback used to receive data from the peer device. The callback
-     *     parameter **data** is the received data, which is of the **ArrayBuffer** type. This event is triggered when
+     *     parameter `data` is the received data, which is of the `ArrayBuffer` type. This event is triggered when
      *     data is received.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -604,12 +604,12 @@ declare namespace linkEnhance {
     onDataReceived(callback: Callback<ArrayBuffer>): void;
 
     /**
-     * Unregisters the listener for **dataReceived** events.
+     * Unregisters the listener for `dataReceived` events.
      *
      * @permission ohos.permission.DISTRIBUTED_DATASYNC
      * @param { Callback<ArrayBuffer> } [callback] - Callback used to receive data from the peer device. The callback
-     *     parameter **data** is the received data, which is of the **ArrayBuffer** type. This event is triggered when
-     *     data is received. The callback last registered using **onDataReceived** needs to be passed to unregister
+     *     parameter `data` is the received data, which is of the `ArrayBuffer` type. This event is triggered when
+     *     data is received. The callback last registered using `onDataReceived()` needs to be passed to unregister
      *     the callback. The default effect is the same as the passing behavior.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -622,10 +622,10 @@ declare namespace linkEnhance {
   }
 
   /**
-   * Creates a **Connection** object on the device that functions as the client. After the **Connection** object is
-   * created, subscribe to the **connectResult** event and call **connect()** to initiate a connection request to the
-   * server. After the connection is successful, call **sendData()** to send data. If the connection is not required,
-   * call **close()** to destroy the **Connection** object to release resources.
+   * Creates a `Connection` object on the device that functions as the client. After the `Connection` object is
+   * created, subscribe to the `connectResult` event and call `connect()` to initiate a connection request to the
+   * server. After the connection is successful, call `sendData()` to send data. If the connection is not required,
+   * call `close()` to destroy the `Connection` object to release resources.
    *
    * @permission ohos.permission.DISTRIBUTED_DATASYNC
    * @param { string } deviceId - Device ID of the peer device, that is, the BLE MAC address of the peer device. For
@@ -634,7 +634,7 @@ declare namespace linkEnhance {
    * @param { string } name - Server name of the device to be connected. The value is a string of up to 255 bytes. It
    *     cannot be empty. If the length exceeds the upper limit or an empty string is passed, error code 32390206 is
    *     returned.
-   * @returns { Connection } **Connection** object created.
+   * @returns { Connection } `Connection` object created.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 801 - Capability not supported
