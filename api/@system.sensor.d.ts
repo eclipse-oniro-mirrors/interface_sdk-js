@@ -715,8 +715,8 @@ export interface GetOnBodyStateOptions {
  */
 export interface DeviceOrientationResponse {
   /**
-   * Rotation angle around the Z axis when the X/Y axis of the device coincides with the X/Y axis of the eart, in 
-   * degrees. Value range: [0, 360]
+   * Rotation angle around the Z axis when the X/Y axis of the device coincides with the X/Y axis of the earth. in 
+   * degrees. The value range is [0, 360).
    *
    * @syscap SystemCapability.Sensors.Sensor.Lite
    * @famodelonly
@@ -729,7 +729,7 @@ export interface DeviceOrientationResponse {
 
   /**
    * Rotation angle around the X axis when the Y/Z axis of the device coincides with the Y/Z axis of the earth. in 
-   * degrees. The value range is [-180, 180].
+   * degrees. The value range is [-180, 180).
    *
    * @syscap SystemCapability.Sensors.Sensor.Lite
    * @famodelonly
@@ -742,7 +742,7 @@ export interface DeviceOrientationResponse {
 
   /**
    * Rotation angle around the Y axis when the X/Z axis of the device coincides with the X/Z axis of the earth. in 
-   * degrees. The value range is [-90, 90].
+   * degrees. The value range is [-90, 90).
    *
    * @syscap SystemCapability.Sensors.Sensor.Lite
    * @famodelonly
