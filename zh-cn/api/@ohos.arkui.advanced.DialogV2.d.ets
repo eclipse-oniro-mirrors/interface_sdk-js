@@ -151,7 +151,6 @@ export declare class AdvancedDialogV2Button {
    * 
    * 默认值：false
    *
-   * @default { false }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -296,7 +295,6 @@ export declare interface AdvancedDialogV2ButtonOptions {
    * 
    * 默认值：false
    *
-   * @default { false }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

@@ -124,7 +124,6 @@ export declare class ButtonOptions {
    * 
    * 默认值：false
    *
-   * @default { false }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
