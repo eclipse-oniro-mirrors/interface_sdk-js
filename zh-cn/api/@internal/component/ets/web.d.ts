@@ -192,7 +192,7 @@ declare interface MicrophoneCaptureStateChangeInfo {
 }
 
 /**
- * 当页面摄像设备状态发生改变时触发此回调。
+ * 当网页摄像头状态发生改变时触发此回调。
  *
  * @param { CameraCaptureStateChangeInfo } event - 网页摄像头状态发生改变时，返回原来的状态和改变后的状态。
  * @syscap SystemCapability.Web.Webview.Core
@@ -201,7 +201,7 @@ declare interface MicrophoneCaptureStateChangeInfo {
 type OnCameraCaptureStateChangeCallback = (event: CameraCaptureStateChangeInfo) => void;
 
 /**
- * 当页面麦克风状态发生改变时触发此回调。
+ * 当网页麦克风状态发生改变时触发此回调。
  *
  * @param { MicrophoneCaptureStateChangeInfo } event - 网页麦克风状态发生改变时，返回原来的状态和改变后的状态。
  * @syscap SystemCapability.Web.Webview.Core
@@ -7671,8 +7671,8 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceResponse>): WebAttribute;
 
   /**
-   * 通知收到获取权限请求，需配置"ohos.permission.CAMERA"、"ohos.permission.MICROPHONE"权限。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好
-   * 的权限管理体验。
+   * 通知收到获取权限请求。需要权限：ohos.permission.CAMERA 和 ohos.permission.MICROPHONE。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的
+   * 权限管理体验。
    *
    * @param { Callback<OnPermissionRequestEvent> } callback - 收到权限请求时触发。事件对象包含请求的权限类型（如摄像头、麦克风）、请求来源等信息。
    * @returns { WebAttribute }
@@ -9354,7 +9354,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   /**
     * 通知应用当前网页的摄像头状态，摄像头有三个状态：无状态、捕获中、暂停中。使用callback异步回调。
     * 
-    * 可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启，暂停，停止摄像头功能。示例使用场景详见
+    * 可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启、暂停、停止摄像头功能。示例使用场景详见
     * [startCamera]{@link @ohos.web.webview:webview.WebviewController#startCamera}。
     * 
     * > **说明：**
@@ -9489,7 +9489,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   onInputmethodAttached(callback: OnInputmethodAttachedCallback): WebAttribute;
 
   /**
-   * 设置 Web 组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
+   * 设置 Web组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
    * 
    * > **说明：**
    * >
@@ -9498,7 +9498,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > - 只有视频元素发出的全屏请求才会响应。
    * > 26.0.0
    *
-   * @param { boolean } enabled - 设置 Web 组件是否开启覆盖式全屏播放功能。
+   * @param { boolean } enabled - 设置 Web组件是否开启覆盖式全屏播放功能。
    *     <br>true 表示开启该功能。
    *     <br>false 表示不开启。
    *     <br>传入 undefined 或 null 时为 false。

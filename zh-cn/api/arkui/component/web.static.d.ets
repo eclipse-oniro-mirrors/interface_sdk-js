@@ -5715,7 +5715,7 @@ export declare interface WebAttribute extends CommonMethod {
      */
     default onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceResponse | null> | undefined): this;
     /**
-     * 通知收到获取权限请求，需配置"ohos.permission.CAMERA"、"ohos.permission.MICROPHONE"权限。
+     * 通知收到获取权限请求。需要权限：ohos.permission.CAMERA 和 ohos.permission.MICROPHONE。
      *
      * @param { Callback<OnPermissionRequestEvent> | undefined } callback 通知收到获取权限请求触发。
      * @returns { WebAttribute }
@@ -6888,7 +6888,7 @@ export declare interface WebAttribute extends CommonMethod {
     /**
      * 通知用户当前网页的摄像头状态，摄像头有三个状态，无状态（None），捕获中（Active），暂停中（Paused）。使用callback异步回调。
      *
-     * 可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启，暂停，停止摄像头功能。示例使用场景详见
+     * 可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启、暂停、停止摄像头功能。示例使用场景详见
      * [startCamera](docroot://reference/apis-arkweb/arkts-apis-webview-WebviewController.md#startcamera12)。
      *
      * > **说明：**
