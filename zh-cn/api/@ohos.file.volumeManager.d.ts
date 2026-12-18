@@ -1393,7 +1393,8 @@ declare namespace volumeManager {
    *
    * @permission ohos.permission.GET_STORAGE_VOLUME_INFO
    * @returns { Promise<Array<LocalDiskInfo>> } Promise对象，返回本地磁盘硬件信息列表。
-   * @throws { BusinessError } 201 - Permission verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *         <br>1. The hardware does not support the capability.
    *         <br>2. The chip does not support the capability.
@@ -1418,8 +1419,8 @@ declare namespace volumeManager {
    *         <br>2. The chip does not support the capability.
    *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 13600001 - IPC error.
-   * @throws { BusinessError } 13600002 - The file system is not supported.
-   * @throws { BusinessError } 13600008 - The object does not exist.
+   * @throws { BusinessError } 13600002 - Not supported filesystem.
+   * @throws { BusinessError } 13600008 - No such object.
    * @syscap SystemCapability.FileManagement.StorageService.Volume
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
@@ -1439,8 +1440,8 @@ declare namespace volumeManager {
    *         <br>2. The chip does not support the capability.
    *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 13600001 - IPC error.
-   * @throws { BusinessError } 13600002 - The file system is not supported.
-   * @throws { BusinessError } 13600008 - The object does not exist.
+   * @throws { BusinessError } 13600002 - Not supported filesystem.
+   * @throws { BusinessError } 13600008 - No such object.
    * @syscap SystemCapability.FileManagement.StorageService.Volume
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
