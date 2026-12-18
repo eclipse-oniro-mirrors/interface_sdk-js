@@ -3266,30 +3266,40 @@ declare namespace http {
     redirectCount: int;
 
     /**
-     * Total number of bytes actually sent over the HTTP request link, including the request line, request header, and
-     * request body. The unit is byte.
-     * Unit: Byte.
-     * .
-     * . The value should be an integer.
+     * Total number of bytes actually sent during the HTTP request, including the request line, request headers,
+     * and request body. This field counts only the current request. All redirect hops are counted as a single
+     * request. The data of other requests on a reused connection is not included.
+     * In redirection scenarios, the value is the sum of bytes sent for all hops.
+     * The value is 0 when no actual network transmission occurs (for example, a cache hit or an interceptor
+     * short-circuits the request), or when the value cannot be obtained.
+     *
+     * The value range is [0, 9223372036854775807]. The unit is byte.
      *
      * @syscap SystemCapability.Communication.NetStack
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    sentTotalBytes?: int;
+    sentTotalBytes?: long;
 
     /**
-     * Total number of bytes actually received over the HTTP request link, including the status line, response header,
-     * and response body. The unit is byte.
-     * Unit: Byte.
-     * .
-     * . The value should be an integer.
+     * Total number of bytes actually received during the HTTP request, including the status line, response headers,
+     * and response body. This field counts only the current request. All redirect hops are counted as a single
+     * request. The data of other requests on a reused connection is not included.
+     * The response body is counted as actually transmitted. When compression is used, the compressed bytes are
+     * counted instead of the decompressed response body size. When chunked transfer is used, the response body
+     * bytes after removing the chunked encoding overhead are counted.
+     * In redirection scenarios, the value is the sum of the response header bytes of all hops plus the response
+     * body bytes of the last hop.
+     * The value is 0 when no actual network transmission occurs (for example, a cache hit or an interceptor
+     * short-circuits the request), or when the value cannot be obtained.
+     *
+     * The value range is [0, 9223372036854775807]. The unit is byte.
      *
      * @syscap SystemCapability.Communication.NetStack
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    receivedTotalBytes?: int;
+    receivedTotalBytes?: long;
   }
 
   /**
