@@ -833,6 +833,15 @@ declare namespace telephonyManager {
      * @since 26.1.0
      */
     isSender: boolean;
+
+    /**
+     * SIM card slot ID.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    slotId: number;
  
     /**
      * Telephone number of the other party.
