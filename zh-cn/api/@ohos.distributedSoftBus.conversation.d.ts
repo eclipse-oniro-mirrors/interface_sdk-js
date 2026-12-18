@@ -67,7 +67,7 @@ declare namespace conversation {
      * @stagemodelonly
      * @since 26.0.1 dynamic&static
      */
-    deviceTypeId: number;
+    deviceTypeId: int;
 
     /**
      * 设备是否在近场。true表示设备在近场，false表示设备不在近场。
