@@ -1898,10 +1898,7 @@ declare namespace sensor {
    * The orientation sensor measures the angles of rotation around the Z-axis (alpha), X-axis (beta),
    * and Y-axis (gamma). It is applicable to scenarios such as screen rotation, compass, and posture sensing.
    * After this method is called, the system continuously reports orientation data at the specified frequency
-   * through the callback. Applications or services invoking this API can prompt users to use figure-8
-   * calibration to improve the accuracy of the direction sensor. The sensor has a theoretical error
-   * of ±5 degrees, but the specific precision may vary depending on different driver implementations and
-   * algorithmic designs.
+   * through the callback.
    *
    * > **NOTE**
    * >
