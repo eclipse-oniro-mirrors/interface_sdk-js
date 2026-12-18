@@ -1262,10 +1262,10 @@ declare namespace webview {
      *
      * @param { string } origin - Index of the origin, which is obtained through
      *     [getOrigins]{@link webview.WebStorage.getOrigins(callback: AsyncCallback<Array<WebStorageOrigin>>)}.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
-     *     <br>3.Parameter verification failed.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1279,8 +1279,10 @@ declare namespace webview {
      * APIs. This API uses a promise to return the result.
      *
      * @returns { Promise<Array<WebStorageOrigin>> } Promise used to return the information about the origins.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100012 - Invalid web storage origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1295,8 +1297,10 @@ declare namespace webview {
      *
      * @param { AsyncCallback<Array<WebStorageOrigin>> } callback - Callback used to return the information about the
      *     origins.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100012 - Invalid web storage origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1311,8 +1315,10 @@ declare namespace webview {
      *
      * @param { string } origin - Index of the origin.
      * @returns { Promise<number> } Promise used to return the storage quota of the origin.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1328,8 +1334,10 @@ declare namespace webview {
      * @param { string } origin - Index of the origin.
      * @param { AsyncCallback<number> } callback - Storage quota of the origin.
      *     <br>**number** is a long integer ranging from -2,147,483,648 to 2,147,483,647.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1344,8 +1352,10 @@ declare namespace webview {
      *
      * @param { string } origin - Index of the origin.
      * @returns { Promise<number> } Promise used to return the storage usage of the origin.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1360,8 +1370,10 @@ declare namespace webview {
      *
      * @param { string } origin - Index of the origin.
      * @param { AsyncCallback<number> } callback - Storage usage of the origin.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1417,8 +1429,10 @@ declare namespace webview {
      *     Authenticate header returned by the server.
      * @returns { Array<string> } Array of the matching user names and passwords is returned if the operation is
      *     successful; otherwise, an empty array is returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 11]
      * @atomicservice [since 11]
@@ -1436,8 +1450,10 @@ declare namespace webview {
      * @param { string } username - Username for HTTP authentication, which serves as the identity for accessing
      *     protected resources.
      * @param { string } password - Password for HTTP authentication. Used with the username to complete authentication.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 11]
      * @atomicservice [since 11]
@@ -4402,8 +4418,10 @@ declare namespace webview {
      *     the page is not zoomed. A value smaller than **1** indicates zoom-out, and a value greater than **1**
      *     indicates zoom-in.
      *     <br>Value range: (0, 100]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @throws { BusinessError } 17100004 - Function not enabled.
@@ -4922,8 +4940,10 @@ declare namespace webview {
      * @param { boolean } top - Whether to jump to the top of the page.
      *     <br>The value **false** means to scroll the page up by half the viewport, and the value **true** means to
      *     jump to the top of the page.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -4939,8 +4959,10 @@ declare namespace webview {
      * @param { boolean } bottom - Whether to jump to the bottom of the page.
      *     <br>The value **false** means to scroll the page down by half the viewport, and the value **true** means to
      *     jump to the bottom of the page.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5089,8 +5111,10 @@ declare namespace webview {
      *     <br>in milliseconds.
      *     <br>If no value is input or the input value is a negative number or 0, the animation is disabled.
      *     <br>If **null** or **undefined** is passed, error code **401** is thrown. [since 14]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5115,8 +5139,10 @@ declare namespace webview {
      *     <br>in milliseconds.
      *     <br>If no value is input or the input value is a negative number or 0, the animation is disabled.
      *     <br>If **null** or **undefined** is passed, error code **401** is thrown. [since 14]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5134,8 +5160,10 @@ declare namespace webview {
      *     <br>Unit: vp/s.
      * @param { number } vy - Vertical velocity component of swipe scrolling, where downward is the positive direction.
      *     <br>Unit: vp/s.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5667,8 +5695,10 @@ declare namespace webview {
      *     <br> - If the value of **enable** is set to **true**, all scrolling types are enabled regardless of the value
      *     of **ScrollType**.
      *     <br>If **null** or **undefined** is passed, error code **401** is thrown.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -6728,8 +6758,10 @@ declare namespace webview {
      *     <br>Unit: vp
      * @returns { boolean } The value **true** indicates that the current web page can be scrolled, and **false**
      *     indicates that the current web page cannot be scrolled.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -6805,7 +6837,10 @@ declare namespace webview {
      *
      * @returns { ScrollOffset } Current scroll offset of the web page (excluding over-scroll offset), which contains x
      *     and y coordinates, in vp.
-     * @throws { BusinessError } 801 - Capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @syscap SystemCapability.Web.Webview.Core
      * @since 20 dynamic
      */
