@@ -116,9 +116,9 @@ import { DpiFollowStrategy, ReceiveCallback, TerminationInfo, TransitionEffect, 
  */
 export interface ModalUIExtensionOptions {
   /**
-   * DPI follow strategy for the modal UIExtension.
+   * DPI follow-up policy for modal UI extension. Default value: DpiFollowStrategy.FOLLOW_HOST_DPI
    *
-   * @default DpiFollowStrategy.FOLLOW_UI_EXTENSION_ABILITY_DPI
+   * @default DpiFollowStrategy.FOLLOW_HOST_DPI
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
@@ -127,9 +127,9 @@ export interface ModalUIExtensionOptions {
   dpiFollowStrategy?: DpiFollowStrategy;
  
   /**
-   * Window mode follow strategy for the modal UIExtension.
+   * Window mode follow policy for modal UIExtension. Default value: DpiFollowStrategy.FOLLOW_HOST_DPI
    *
-   * @default WindowModeFollowStrategy.FOLLOW_UI_EXTENSION_ABILITY_WINDOW_MODE
+   * @default WindowModeFollowStrategy.FOLLOW_HOST_WINDOW_MODE
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
