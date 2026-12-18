@@ -660,9 +660,11 @@ export declare class UIUtils {
    *     <br>For unsupported types, a runtime error is thrown.
    * @param { MonitorOptions} [options] - Configuration options of the listener. For details, see
    *     [MonitorOptions]{@link MonitorOptions}. By default, the asynchronous callback is used.
-   * @throws { BusinessError } 130000 - The target is not a custom component instance or V2 class instance.
-   * @throws { BusinessError } 130001 - The path is invalid.
-   * @throws { BusinessError } 130002 - monitorCallback is not a function or an anonymous function.
+   * @throws { BusinessError } 130000 - addMonitor failed because the target is illegal. The target must be an instance
+   *     of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.
+   * @throws { BusinessError } 130001 - addMonitor failed because path must be string or Array of string.
+   * @throws { BusinessError } 130002 - addMonitor failed because the monitorFunc is illegal, monitorFunc must be
+   *     function or but cannot be an anonymous function.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -687,9 +689,11 @@ export declare class UIUtils {
    *     <br>If this parameter is not passed, all listeners registered for the variable corresponding to the path
    *     are deleted.
    *     <br>For unsupported types, a runtime error is thrown.
-   * @throws { BusinessError } 130000 - The target is not a custom component instance or V2 class instance.
-   * @throws { BusinessError } 130001 - The path is invalid.
-   * @throws { BusinessError } 130002 - monitorCallback is not a function or an anonymous function.
+   * @throws { BusinessError } 130000 - clearMonitor failed because the target is illegal. The target must be an
+   *     instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.
+   * @throws { BusinessError } 130001 - clearMonitor failed because path must be string or Array of string.
+   * @throws { BusinessError } 130002 - clearMonitor failed because the monitorFunc is illegal, monitorFunc must be
+   *     function or but cannot be an anonymous function.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

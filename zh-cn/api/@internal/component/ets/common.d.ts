@@ -1606,12 +1606,13 @@ declare interface IMonitorValue<T> {
 }
 
 /**
- * @SyncMonitor用于[状态管理V2](docroot://ui/state-management/arkts-state-management-overview.md#状态管理v2)，同步监听状态变量修改，使得状态变量
+ * \@SyncMonitor用于[状态管理V2](docroot://ui/state-management/arkts-state-management-overview.md#状态管理v2)，同步监听状态变量修改，使得状态变量
  * 支持深度监听。适用于需要精确监听对象嵌套属性变化、数组元素修改等深层状态变化的场景，解决了传统监听方式无法感知深层属性变化的问题，提升状态管理的精确性和开发效率。
  *
  * 开发指南参考：[@SyncMonitor装饰器：状态变量修改同步监听](docroot://ui/state-management/arkts-new-syncmonitor.md)。
  *
- * @throws { BusinessError } 130001 - The path is invalid.
+ * @throws { BusinessError } 130001 - @SyncMonitor failed to initialize, path type not valid, path(s) must be of type
+ *     string
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

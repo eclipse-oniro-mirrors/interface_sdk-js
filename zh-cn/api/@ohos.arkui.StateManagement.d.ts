@@ -567,9 +567,11 @@ export declare class UIUtils {
    * @param { MonitorCallback } monitorCallback - 给对应的状态变量注册的监听函数，即path路径对应的状态变量改变时，会回调对应的函数。
    *     <br>对于不支持的类型，会抛出运行时错误，错误码见表格。
    * @param { MonitorOptions} [options] - 监听函数的配置项，具体可见[MonitorOptions]{@link MonitorOptions}。默认为异步回调。
-   * @throws { BusinessError } 130000 - The target is not a custom component instance or V2 class instance.
-   * @throws { BusinessError } 130001 - The path is invalid.
-   * @throws { BusinessError } 130002 - monitorCallback is not a function or an anonymous function.
+   * @throws { BusinessError } 130000 - addMonitor failed because the target is illegal. The target must be an instance
+   *     of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.
+   * @throws { BusinessError } 130001 - addMonitor failed because path must be string or Array of string.
+   * @throws { BusinessError } 130002 - addMonitor failed because the monitorFunc is illegal, monitorFunc must be
+   *     function or but cannot be an anonymous function.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -591,9 +593,11 @@ export declare class UIUtils {
    * @param { MonitorCallback } [monitorCallback] - 指定被删除的监听函数。
    *     <br>当开发者不传此参数时，将删除path对应变量注册的所有监听函数。
    *     <br>对于不支持的类型，会抛出运行时错误，错误码见表格。
-   * @throws { BusinessError } 130000 - The target is not a custom component instance or V2 class instance.
-   * @throws { BusinessError } 130001 - The path is invalid.
-   * @throws { BusinessError } 130002 - monitorCallback is not a function or an anonymous function.
+   * @throws { BusinessError } 130000 - clearMonitor failed because the target is illegal. The target must be an
+   *     instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.
+   * @throws { BusinessError } 130001 - clearMonitor failed because path must be string or Array of string.
+   * @throws { BusinessError } 130002 - clearMonitor failed because the monitorFunc is illegal, monitorFunc must be
+   *     function or but cannot be an anonymous function.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
