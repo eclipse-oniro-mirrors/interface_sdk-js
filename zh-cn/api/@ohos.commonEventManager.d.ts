@@ -2695,8 +2695,6 @@ declare namespace commonEventManager {
      * 与这个公共事件相关的接口：removeOsAccount、DomainAccountManager.auth、updateAccountToken, 这些为系统API，具体参看
      * [@ohos.account.osAccount](docroot://reference/js-apis-osAccount.md)。
      *
-     * 要订阅此事件，您的应用必须具备ohos.permission.GET_LOCAL_ACCOUNTS权限（该权限仅系统应用可申请）
-     *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi
      * @since 10 dynamic
