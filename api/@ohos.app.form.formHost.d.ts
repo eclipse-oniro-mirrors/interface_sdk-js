@@ -42,7 +42,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Want } want - Indicates want of the form.
    * @returns { Promise<formInfo.RunningFormInfo> } Return the form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -65,7 +65,7 @@ declare namespace formHost {
    * @param { string } formId - Widget ID.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the widget is deleted, **error**
    *     is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -88,7 +88,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { string } formId - Widget ID.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -113,7 +113,7 @@ declare namespace formHost {
    * @param { string } formId - Widget ID.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the widget is released, **error**
    *     is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -141,7 +141,7 @@ declare namespace formHost {
    *     <br>**false**: Not release the cache.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the widget is released, **error**
    *     is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -168,7 +168,7 @@ declare namespace formHost {
    *     <br>**true**: Release the cache.
    *     <br>**false**: Not release the cache.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -191,7 +191,7 @@ declare namespace formHost {
    * @param { string } formId - Widget ID.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the widget is updated, **error**
    *     is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -213,7 +213,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { string } formId - Widget ID.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -236,7 +236,7 @@ declare namespace formHost {
    * @param { string } formId - Widget ID.
    * @param { Record<string, Object> } [wantParams] - Parameters used for the update.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -259,7 +259,7 @@ declare namespace formHost {
    * @param { string } formId - Widget ID.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the widget is converted to a
    *     normal one, **error** is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -281,7 +281,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { string } formId - Widget ID.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -306,7 +306,7 @@ declare namespace formHost {
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If a notification is sent to
    *     the widget framework to make the widget visible, **error** is undefined; otherwise, **error** is an error
    *     object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -327,7 +327,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - List of widget IDs.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -349,7 +349,7 @@ declare namespace formHost {
    * @param { Array<string> } formIds - List of widget IDs.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If a notification is sent to the
    *     widget framework to make the widget invisible, **error** is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -370,7 +370,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - List of widget IDs.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -393,7 +393,7 @@ declare namespace formHost {
    * @param { Array<string> } formIds - List of widget IDs.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If a notification is sent to the
    *     widget framework to make the widget updatable, **error** is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -415,7 +415,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - List of widget IDs.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -439,7 +439,7 @@ declare namespace formHost {
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If a notification is sent to the
    *     widget framework to make the widget not updatable, **error** is undefined; otherwise, **error** is an error
    *     object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -462,7 +462,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - List of widget IDs.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -513,7 +513,7 @@ declare namespace formHost {
    * @param { AsyncCallback<Array<formInfo.FormInfo>> } callback - Callback used to return the result. If the widget 
    *     information is obtained, **error** is undefined and **data** is the information obtained; otherwise, **error**
    *     is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -533,7 +533,7 @@ declare namespace formHost {
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @returns { Promise<Array<formInfo.FormInfo>> } Promise used to return the information obtained.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @throws { BusinessError } 16500060 - Service connection error.
@@ -554,7 +554,7 @@ declare namespace formHost {
    * @param { AsyncCallback<Array<formInfo.FormInfo>> } callback - Callback used to return the result. If the widget 
    *     information is obtained, **error** is undefined and **data** is the information obtained; otherwise, **error**
    *     is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -579,7 +579,7 @@ declare namespace formHost {
    * @param { AsyncCallback<Array<formInfo.FormInfo>> } callback - Callback used to return the result. If the widget 
    *     information is obtained, **error** is undefined and **data** is the information obtained; otherwise, **error**
    *     is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -606,7 +606,7 @@ declare namespace formHost {
    * @param { string } bundleName - Bundle name of the application.
    * @param { string } [moduleName] - Module name. By default, no value is passed.
    * @returns { Promise<Array<formInfo.FormInfo>> } Promise used to return the information obtained.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -628,7 +628,7 @@ declare namespace formHost {
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { formInfo.FormInfoFilter } filter - Filter criterion.
    * @returns { Promise<Array<formInfo.FormInfo>> } Promise used to return the information obtained.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -650,7 +650,7 @@ declare namespace formHost {
    * @param { Array<string> } formIds - List of valid widget IDs.
    * @param { AsyncCallback<int> } callback - Callback used to return the result. If the invalid widgets are deleted, 
    *     **error** is undefined and **data** is the number of widgets deleted; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -670,7 +670,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - List of valid widget IDs.
    * @returns { Promise<int> } Promise used to return the number of widgets deleted.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -693,7 +693,7 @@ declare namespace formHost {
    * @param { AsyncCallback<formInfo.FormStateInfo> } callback - Callback used to return the result. If the widget
    *     state is obtained, **error** is undefined and **data** is the widget state obtained; otherwise, **error**
    *     is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -715,7 +715,7 @@ declare namespace formHost {
    * @param { Want } want - **Want** information carried to query the widget state. The information must contain the
    *     bundle name, ability name, module name, widget name, and widget dimensions.
    * @returns { Promise<formInfo.FormStateInfo> } Promise used to return the widget state obtained.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -811,7 +811,7 @@ declare namespace formHost {
    *     <br>**false**: The widget is invisible.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the notification is sent,
    *     **error** is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -835,7 +835,7 @@ declare namespace formHost {
    *     <br>**true**: The widget is visible.
    *     <br>**false**: The widget is invisible.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -860,7 +860,7 @@ declare namespace formHost {
    *     <br>**false**: The widget cannot be updated.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the notification is sent,
    *     **error** is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -888,7 +888,7 @@ declare namespace formHost {
    *     <br>**true**: The widget can be updated.
    *     <br>**false**: The widget cannot be updated.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -911,7 +911,7 @@ declare namespace formHost {
    * @param { string } deviceId - Remote device ID.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the widget is shared, **error**
    *     is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -933,7 +933,7 @@ declare namespace formHost {
    * @param { string } formId - Widget ID.
    * @param { string } deviceId - Remote device ID.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -959,7 +959,7 @@ declare namespace formHost {
    *     <br>**false**: The widget does not require privacy protection.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If privacy protection is set
    *     successfully, **error** is undefined; otherwise, **error** is an error object.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -987,7 +987,7 @@ declare namespace formHost {
    *     <br>**true**: The widget requires privacy protection.
    *     <br>**false**: The widget does not require privacy protection.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1010,7 +1010,7 @@ declare namespace formHost {
    *     shared data. [since 10 - 10]
    * @param { AsyncCallback<Record<string, Object>> } callback - Callback used to return the API call result and the 
    *     shared data. [since 11]
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1035,7 +1035,7 @@ declare namespace formHost {
    * @returns { Promise<{ [key: string]: Object }> } The promise returned by the function. [since 10 - 10]
    * @returns { Promise<Record<string, Object>> } Promise used to return the API call result and the shared 
    *     data. [since 11]
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1068,7 +1068,7 @@ declare namespace formHost {
    * @param { Callback<Want> } proxy - Callback used to return the Want information required for redirection.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the router proxy is set, **error** is 
    *     **undefined**; otherwise, an exception is thrown.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1100,7 +1100,7 @@ declare namespace formHost {
    * @param { Array<string> } formIds - Array of widget IDs.
    * @param { Callback<Want> } proxy - Callback used to return the Want information required for redirection.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1122,7 +1122,7 @@ declare namespace formHost {
    * @param { Array<string> } formIds - Array of widget IDs.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the router proxy is cleared,
    *     **error** is **undefined**; otherwise, an exception is thrown.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1143,7 +1143,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - Array of widget IDs.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1164,7 +1164,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { string } formId - Widget ID.
    * @param { formInfo.PublishFormResult } result - Result of the operation.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1186,7 +1186,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - Array of widget IDs.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1208,7 +1208,7 @@ declare namespace formHost {
    * @param { Array<string> } formIds - Array of widget IDs.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the widgets are set to be
    *     recyclable, **error** is **undefined**; otherwise, an exception is thrown.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1229,7 +1229,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - Array of widget IDs.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1251,7 +1251,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { Array<string> } formIds - Array of widget IDs.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1273,7 +1273,7 @@ declare namespace formHost {
    * @param { Array<string> } formIds - Array of widget IDs.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the widgets are recovered,
    *     **error** is **undefined**; otherwise, an exception is thrown.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1294,7 +1294,7 @@ declare namespace formHost {
    * @permission ohos.permission.REQUIRE_FORM
    * @param { string } formId - Widget ID.
    * @param { formInfo.FormLocation } location - Widget location.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1321,7 +1321,7 @@ declare namespace formHost {
    * @param { boolean } isLocked - A Boolean value indicates whether a widget is in the locked state. The value
    *     **true** indicates that the widget is in the locked state, and the value **false** indicates the opposite.
    * @returns { Promise<void> } The promise returned by the function.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @throws { BusinessError } 16500060 - Service connection error.
@@ -1401,7 +1401,7 @@ declare namespace formHost {
    *     1 x 2 widget.
    * @param { formInfo.Rect } newRect - Widget position information, including the X and Y coordinates of the widget's
    *     top-left corner, as well as its width and height.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
    * @throws { BusinessError } 16501001 - The ID of the form to be operated does not exist.
@@ -1589,7 +1589,7 @@ declare namespace formHost {
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @returns { Promise<Array<formInfo.FormInfo>> } Promise used to return the information obtained.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -1606,7 +1606,7 @@ declare namespace formHost {
    * @param { string } bundleName - Bundle name of the application.
    * @param { string } [moduleName] - Module name. By default, no value is passed.
    * @returns { Promise<Array<formInfo.FormInfo>> } Promise used to return the information obtained.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -1622,7 +1622,7 @@ declare namespace formHost {
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { formInfo.TemplateFormDetailInfoCallback } callback - Callback function used to listen for changes in
    *     the static configuration information of template widgets.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -1639,7 +1639,7 @@ declare namespace formHost {
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { formInfo.TemplateFormDetailInfoCallback } [callback] - Callback function used to listen for changes
    *     in the static configuration information of template widgets.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -1656,7 +1656,7 @@ declare namespace formHost {
     * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
     * @param { formInfo.FormLocation } location - Widget location.
     * @returns { Promise<Array<string>> } Promise used to return the obtained widget ID list.
-    * @throws { BusinessError } 201 - Permissions denied.
+    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
     * @throws { BusinessError } 16500050 - IPC connection error.
     * @throws { BusinessError } 16501016 - The location of the widget is invalid.
@@ -1671,7 +1671,7 @@ declare namespace formHost {
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { formInfo.GetWantParamsCallback } callback - the callback for getting want parameters of the form.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -1686,7 +1686,7 @@ declare namespace formHost {
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { formInfo.GetWantParamsCallback } [callback] - the callback for getting want parameters of the form.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -1701,7 +1701,7 @@ declare namespace formHost {
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { formInfo.UpdateFormsConfigCallback } callback - Identifies the callback for updating form config.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -1716,7 +1716,7 @@ declare namespace formHost {
     *
     * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
     * @param { formInfo.UpdateFormsConfigCallback } [callback] - Identifies the callback for updating form config.
-    * @throws { BusinessError } 201 - Permissions denied.
+    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
     * @throws { BusinessError } 16500050 - IPC connection error.
     * @syscap SystemCapability.Ability.Form
@@ -1731,7 +1731,7 @@ declare namespace formHost {
     *
     * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
     * @param { formInfo.DeleteFormsCallback } callback - Identifies the callback for deleting forms.
-    * @throws { BusinessError } 201 - Permissions denied.
+    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
     * @throws { BusinessError } 16500050 - IPC connection error.
     * @syscap SystemCapability.Ability.Form
@@ -1746,7 +1746,7 @@ declare namespace formHost {
     *
     * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
     * @param { formInfo.DeleteFormsCallback } [callback] - Identifies the callback for deleting forms.
-    * @throws { BusinessError } 201 - Permissions denied.
+    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
     * @throws { BusinessError } 16500050 - IPC connection error.
     * @syscap SystemCapability.Ability.Form
@@ -1762,7 +1762,7 @@ declare namespace formHost {
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { formInfo.FormHostServiceInfo } service - Identifies service info registered to form management service.
    * @returns { Promise<string> } Promise used to return the service Id of the form host service.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
@@ -1779,7 +1779,7 @@ declare namespace formHost {
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } serviceId - Identifies service Id of the form host service.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @throws { BusinessError } 16501019 - A form service not owned by you cannot be unregistered.

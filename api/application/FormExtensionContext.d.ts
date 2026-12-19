@@ -90,7 +90,7 @@ declare class FormExtensionContext extends ExtensionContext {
    * @param { ConnectOptions } options - Callback used to return the information indicating that the connection is successful
    *     , interrupted, or failed.
    * @returns { long } Returns a connect ID, which will be used for the disconnection.
-   * @throws { BusinessError } 201 - The application does not have permission to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
