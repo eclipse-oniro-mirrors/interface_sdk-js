@@ -188,7 +188,8 @@ import {
   MarqueeDynamicSyncSceneType, MeasureUtils, FrameCallback, OverlayManagerOptions, TargetInfo, TextMenuController,
   NodeIdentity, NodeRenderState, NodeRenderStateChangeCallback, Magnifier, ResolvedUIContext, TextSelectionClearPolicy, CustomKeyboardContinueFeature,
   BackgroundLuminanceSamplingConfigs, LuminanceSampler,
-  NodeSensitiveInputCallback, NodeSensitiveInputEventType, NodeSensitiveInputInfo
+  NodeSensitiveInputCallback, NodeSensitiveInputEventType, NodeSensitiveInputInfo,
+  ApplicationShortcutCallbackInfo, ResolveStrategy
 } from '@ohos.arkui.UIContext';
 import curves from '@ohos.curves';
 import {
@@ -440,6 +441,7 @@ export {
   GestureListenerCallback, NodeIdentity, NodeRenderState, NodeRenderStateChangeCallback, UIPickerComponentModifier, SwiperContentInfo, SwiperItemInfo,
   ResolvedUIContext, imageGeneration, CustomComponentLifecycle, CustomComponentLifecycleObserver, CustomComponentLifecycleState,
   NodeSensitiveInputCallback, NodeSensitiveInputEventType, NodeSensitiveInputInfo,
+  ApplicationShortcutCallbackInfo, ResolveStrategy,
   ComponentInit, ComponentAppear, ComponentBuilt, ComponentReuse, ComponentRecycle, ComponentDisappear,
   ComponentActive, ComponentInactive,
   CollectionType, ConnectOptionsCollections, uiMaterial,
