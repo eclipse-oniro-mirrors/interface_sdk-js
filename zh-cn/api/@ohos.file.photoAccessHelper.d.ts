@@ -6044,7 +6044,7 @@ declare namespace photoAccessHelper {
      * 建议调用前先订阅重建进度事件，以接收最终成功或失败结果。
      * 无活动任务但存在待确认结果时，仅在新一轮重建准入通过并受理后清除旧结果；被拒绝的请求会保留待确认结果，直至调用clearRebuildInfo清除。
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { RebuildOptions } [options] - 预留选项，默认值为空对象。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
@@ -6064,7 +6064,7 @@ declare namespace photoAccessHelper {
     /**
      * 获取活动任务的进度或尚未确认的完成信息。FAILED状态仅通过重建进度事件上报。
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @returns { Promise<RebuildProgressInfo> } Promise对象，返回当前进度、尚未确认的完成信息或IDLE。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
@@ -6081,7 +6081,7 @@ declare namespace photoAccessHelper {
      * 在应用确认恢复结果后，清除持久化的重建完成信息。
      * 无活动任务且无完成信息时，调用成功。
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
@@ -6098,7 +6098,7 @@ declare namespace photoAccessHelper {
     /**
      * 订阅媒体库数据库重建进度和终态事件。
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { Callback<RebuildProgressInfo> } callback - 重建进度上报回调。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
@@ -6114,7 +6114,7 @@ declare namespace photoAccessHelper {
     /**
      * 取消订阅媒体库数据库重建进度事件。
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { Callback<RebuildProgressInfo> } [callback] - 待取消的回调；省略时取消当前进程全部监听。
      * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
      * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。

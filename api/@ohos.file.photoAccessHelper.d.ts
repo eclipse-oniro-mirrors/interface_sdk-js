@@ -6133,7 +6133,7 @@ declare namespace photoAccessHelper {
      * With a pending completion and no active task, the pending completion is cleared only after the new request is
      * accepted; rejected requests preserve the pending completion until clearRebuildInfo is called.
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { RebuildOptions } [options] - Reserved options. Defaults to an empty object.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -6155,7 +6155,7 @@ declare namespace photoAccessHelper {
      * Obtains active rebuild progress or the last unacknowledged completion information.
      * The FAILED state is delivered only through rebuild progress events.
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @returns { Promise<RebuildProgressInfo> } Promise used to return progress, an unacknowledged result, or IDLE.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -6173,7 +6173,7 @@ declare namespace photoAccessHelper {
      * Clears the persisted completion information after the application acknowledges recovery.
      * When no rebuild is active and no completion information exists, the call succeeds.
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -6191,7 +6191,7 @@ declare namespace photoAccessHelper {
     /**
      * Subscribes to media database rebuild progress and terminal events.
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { Callback<RebuildProgressInfo> } callback - Callback invoked when rebuild progress is reported.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
@@ -6208,7 +6208,7 @@ declare namespace photoAccessHelper {
     /**
      * Unsubscribes from media database rebuild progress events.
      *
-     * @permission ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
      * @param { Callback<RebuildProgressInfo> } [callback] - Callback to remove. Omit to remove all listeners.
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
