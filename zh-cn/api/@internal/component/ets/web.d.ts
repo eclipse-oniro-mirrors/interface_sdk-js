@@ -4360,8 +4360,6 @@ declare interface IntelligentTrackingPreventionDetails {
  */
 interface WebInterface {
   /**
-   * Sets Value.
-   *
    * > **说明：**
    * >
    * > - 不支持转场动画。
@@ -6839,6 +6837,16 @@ declare enum WebKeyboardAppearanceMode {
  * 其中通用的样式与布局类属性（如尺寸、边距、背景、可见性等）请参考[尺寸设置]{@link CommonMethod}，本章仅描述Web组件特有的属性；
  * 运行期动态控制类能力（如加载URL、前进后退、注册/反注册JS对象、运行JavaScript、注入CSS等）请配合
  * [WebviewController]{@link @ohos.web.webview:webview.WebviewController}使用。
+ *
+ * Web组件事件模块是ArkWeb框架中Web组件的事件回调接口集合，为开发者提供监听和响应Web组件各类运行时事件的机制。
+ * 这些事件覆盖了Web页面加载的完整生命周期（从加载开始到完成）、JavaScript对话框交互、资源请求拦截与错误处理、
+ * 安全认证（HTTP Auth、SSL错误、客户端证书）、权限管理、渲染进程状态、UI交互（上下文菜单、滚动、缩放、全屏）、
+ * 窗口管理、同层渲染、性能度量以及多媒体设备状态等场景。开发者通过注册对应的事件回调，可以在Web组件运行过程中
+ * 获取关键信息、拦截或自定义处理逻辑，实现应用对Web内容的精细管控和用户体验优化。
+ *
+ * 在嵌入式Web场景中，若需对网页行为进行拦截、自定义或监控（如自定义JavaScript弹窗样式、拦截URL请求返回本地数据、
+ * 处理SSL证书错误、管理摄像头/麦克风权限、监听页面加载进度、感知渲染进程异常、实现同层渲染交互），
+ * 应使用本模块提供的各事件回调API。
  *
  * @syscap SystemCapability.Web.Webview.Core
  * @crossplatform [since 10]
@@ -10170,9 +10178,9 @@ declare enum ScrollDirectionalLockType {
 /**
  * AI会话创建回调函数类型。允许自定义模型初始化和结果处理。
  *
- * @param { string } id - The session task ID.
- * @param { string } params - Contextual data passed during creation.
- * @param { OnAISessionCallback } result - Callback function to notify the system of the creation result.
+ * @param { string } id - 会话任务ID。
+ * @param { string } params - 会话创建时传递的上下文数据，JSON字符串格式。
+ * @param { OnAISessionCallback } result - 用于通知系统会话创建结果的回调函数。
  * @returns { boolean } `true`表示使用自定义逻辑，跳过系统默认行为；`false`表示继续执行系统默认逻辑。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
@@ -10183,9 +10191,9 @@ type OnCreateAISession = (id: string, params: string, result: OnAISessionCallbac
 /**
  * AI会话执行操作回调函数类型。用于自定义实现AI模型执行。
  *
- * @param { string } id - The session task ID.
- * @param { string } params - Contextual data passed during execution (in JSON string format).
- * @param { OnAISessionCallback } result - Callback function to notify the system of the execution result.
+ * @param { string } id - 会话任务ID。
+ * @param { string } params - 执行操作时传递的上下文数据，JSON字符串格式。
+ * @param { OnAISessionCallback } result - 用于通知系统操作执行结果的回调函数。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.0 dynamic
@@ -10195,7 +10203,7 @@ type OnExecuteAIAction = (id: string, params: string, result: OnAISessionCallbac
 /**
  * AI会话销毁回调函数类型。用于清理与自定义AI模型关联的资源。
  *
- * @param { string } id - The session task ID.
+ * @param { string } id - 会话任务ID。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.0 dynamic
@@ -10358,8 +10366,8 @@ declare enum AISessionResultType {
 /**
  * AI会话操作结果回调函数类型。用于报告会话创建或执行的结果。
  *
- * @param { AISessionResultType } state - The current result state.
- * @param { string } content - The detailed result or response content.
+ * @param { AISessionResultType } state - AI会话创建或执行的状态结果。
+ * @param { string } content - AI会话的响应内容，文本或JSON格式，包含AI模型生成的回复内容。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.0 dynamic
