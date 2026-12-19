@@ -11880,12 +11880,12 @@ declare namespace media {
      *
      * @param {  AVTranscoderConfig  } config - 配置视频转码的相关参数。 <!--RP1--><!--RP1End-->
      * @returns {  Promise<void>  } Promise对象，无返回结果。
-     * @throws {  BusinessError  } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
-     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws {  BusinessError  } 5400102 - Operation not allowed. Return by promise. 
      * @throws {  BusinessError  } 5400103 - IO error. Return by promise. 
      * @throws {  BusinessError  } 5400105 - Service died. Return by promise. 
      * @throws {  BusinessError  } 5400106 - Unsupported format. Returned by promise. 
+     * @throws {  BusinessError  } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. [since 22]
      * @syscap SystemCapability.Multimedia.Media.AVTranscoder
      * @atomicservice [since 22]
      * @since 12 dynamic
