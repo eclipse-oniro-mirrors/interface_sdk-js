@@ -3370,7 +3370,7 @@ declare namespace inputMethodEngine {
    * <br>1. 在InputMethodAbility的[createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}中创建Panel实例并指定面板类型和标志位。
    * <br>2. 调用[setUiContent]{@link inputMethodEngine.Panel.setUiContent(path: string, callback: AsyncCallback<void>)}加载键盘页面内容。
    * <br>3. 调用[show]{@link inputMethodEngine.Panel.show(callback: AsyncCallback<void>)}显示面板，用户可交互。
-   * <br>4. 根据需要调用resize、moveTo、changeFlag等接口动态调整面板。
+   * <br>4. 根据需要调用resize()、moveTo()、changeFlag()等接口动态调整面板。
    * <br>5. 使用完毕后调用[destroyPanel]{@link inputMethodEngine.InputMethodAbility.destroyPanel(panel: Panel, callback: AsyncCallback<void>)}销毁面板，释放资源。
    * <br>
    * <br>下列API均需使用
@@ -5622,7 +5622,7 @@ declare namespace inputMethodEngine {
 
     /**
      * 订阅“unregister”事件。当框架被动地取消注册代理输入法（例如，当超过注册限制时）。
-     * 收到此回调后，如果应用当前处于焦点状态，需要继续使用代理输入法，它应该立即再次调用registerInAppProxyIme；
+     * 收到此回调后，如果应用当前处于焦点状态，需要继续使用代理输入法，它应该立即再次调用registerInAppProxyIme()；
      * 如果没有聚焦，它应该在重新获得聚焦时重新注册。
      *
      * @param { Callback<void> } callback - 代理输入法被动注销时调用的回调。
