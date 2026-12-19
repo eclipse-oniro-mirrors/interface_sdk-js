@@ -5917,6 +5917,181 @@ declare namespace photoAccessHelper {
   }
 
   /**
+   * Enumerates the states of a media database rebuild.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum RebuildState {
+    /**
+     * No rebuild task is active.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    IDLE = 0,
+    /**
+     * The service is restoring metadata records into the staging database.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    REBUILDING = 1,
+    /**
+     * The service is scanning media files and checking the staging database.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CHECKING = 2,
+    /**
+     * The service is importing and finalizing the rebuilt database.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    IMPORTING = 3,
+    /**
+     * The rebuild completed. This state is persisted until the application acknowledges it.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    COMPLETED = 4,
+    /**
+     * The rebuild failed. This terminal state is delivered only through rebuild progress events.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    FAILED = 5
+  }
+
+  /**
+   * Reserved options for rebuilding the media database. Pass an empty object or omit the argument.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface RebuildOptions {
+  }
+
+  /**
+   * Recovery statistics reported when a media database rebuild completes successfully.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface RebuildInfo {
+    /**
+     * Number of metadata records skipped during recovery.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    metaSkippedCount: int;
+    /**
+     * Number of assets recovered by scanning original media files.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    recoveredFromScanCount: int;
+    /**
+     * Number of recovered records whose fields required calibration.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    fieldMismatchCount: int;
+    /**
+     * Number of records verified as consistent during recovery.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    consistentCount: int;
+  }
+
+  /**
+   * Progress information for a media database rebuild.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface RebuildProgressInfo {
+    /**
+     * Current rebuild stage or terminal event state.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    state: RebuildState;
+    /**
+     * Number of items processed in the reported stage. This value is an item count, not a percentage.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    processedCount: int;
+    /**
+     * Rebuild error code. This value is nonzero only when a progress callback reports the FAILED state.
+     *
+     * - 0 indicates no error. The state is IDLE, REBUILDING, CHECKING, IMPORTING, or COMPLETED.
+     * - 23800305 indicates a rebuild failure, for example, insufficient storage space or a failed database import.
+     * - 23800307 indicates that local recovery sources remain unavailable after retries. For example, the service
+     *   cannot access the metadata backup directory or the directory containing the original media files.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    errorCode: int;
+    /**
+     * Final recovery statistics, available in the COMPLETED state.
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    rebuildInfo?: RebuildInfo;
+  }
+
+  /**
    * Helper functions to access photos and albums.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -5926,6 +6101,102 @@ declare namespace photoAccessHelper {
    * @since 23 static
    */
   interface PhotoAccessHelper {
+
+    /**
+     * Requests a rebuild of a damaged media database from local recovery sources.
+     * The promise resolves when the service accepts the request. The rebuild continues asynchronously.
+     * Subscribe to rebuild progress events before calling to observe completion or failure.
+     * With a pending completion and no active task, the pending completion is cleared only after the new request is
+     * accepted; rejected requests preserve the pending completion until clearRebuildInfo is called.
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @param { RebuildOptions } [options] - Reserved options. Defaults to an empty object.
+     * @returns { Promise<void> } Promise that returns no value.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
+     * @throws { BusinessError } 23800304 - A rebuild or restore is in progress, or the database is busy.
+     * @throws { BusinessError } 23800308 - The primary database core tables are healthy and do not require rebuilding.
+     * @throws { BusinessError } 23800309 - The primary database has already been restored from its backup.
+     * @throws { BusinessError } 23800310 - Failed to verify admission or initialize the rebuild state.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    rebuild(options?: RebuildOptions): Promise<void>;
+
+    /**
+     * Obtains active rebuild progress or the last unacknowledged completion information.
+     * The FAILED state is delivered only through rebuild progress events.
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @returns { Promise<RebuildProgressInfo> } Promise used to return progress, an unacknowledged result, or IDLE.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
+     * @throws { BusinessError } 23800310 - Failed to read the rebuild state.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getRebuildInfo(): Promise<RebuildProgressInfo>;
+
+    /**
+     * Clears the persisted completion information after the application acknowledges recovery.
+     * When no rebuild is active and no completion information exists, the call succeeds.
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @returns { Promise<void> } Promise that returns no value.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
+     * @throws { BusinessError } 23800304 - A rebuild is in progress.
+     * @throws { BusinessError } 23800310 - Failed to clear the completion information.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    clearRebuildInfo(): Promise<void>;
+
+    /**
+     * Subscribes to media database rebuild progress and terminal events.
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @param { Callback<RebuildProgressInfo> } callback - Callback invoked when rebuild progress is reported.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
+     * @throws { BusinessError } 23800310 - Failed to read the rebuild state.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onRebuildProgress(callback: Callback<RebuildProgressInfo>): void;
+
+    /**
+     * Unsubscribes from media database rebuild progress events.
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @param { Callback<RebuildProgressInfo> } [callback] - Callback to remove. Omit to remove all listeners.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
+     * @throws { BusinessError } 23800310 - Failed to read the rebuild state or unregister the callback.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offRebuildProgress(callback?: Callback<RebuildProgressInfo>): void;
     /**
      * Obtains image and video assets. This API uses an asynchronous callback to return the result.
      *
@@ -8866,6 +9137,29 @@ declare namespace photoAccessHelper {
      * @since 23 static
      */
     query(sql: string): Promise<ResultSet>;
+
+    /**
+     * Queries data in the database using the specified SQL statement with explicit database corruption and busy
+     * error reporting. This API does not support write operations or multi-level queries.
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @param { string } sql - SQL statement to execute.
+     * @returns { Promise<ResultSet> } Promise used to return the query result as a **ResultSet** object.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 23800151 - The scenario parameter verification fails.
+     *     <br>Possible causes: The SQL statement is abnormal.
+     * @throws { BusinessError } 23800301 - Internal system error. You are advised to retry and check the logs.
+     * @throws { BusinessError } 23800303 - Query failed because the primary database is corrupted and requires
+     *     rebuilding.
+     * @throws { BusinessError } 23800304 - Media library is busy because database restore or rebuild is in progress.
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    queryExt(sql: string): Promise<ResultSet>;
 
     /**
      * Start medialibrary database backup and wait for returning with backup information which only works on beta

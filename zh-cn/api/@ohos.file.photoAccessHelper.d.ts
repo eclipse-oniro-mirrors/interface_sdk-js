@@ -5821,6 +5821,180 @@ declare namespace photoAccessHelper {
   }
 
   /**
+   * 媒体库数据库重建状态枚举。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum RebuildState {
+    /**
+     * 当前无活动重建任务。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    IDLE = 0,
+    /**
+     * 服务正在将元数据记录恢复到临时数据库。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    REBUILDING = 1,
+    /**
+     * 服务正在扫描媒体原件并校验临时数据库。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CHECKING = 2,
+    /**
+     * 服务正在将临时数据库导入主库并执行收尾。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    IMPORTING = 3,
+    /**
+     * 重建已完成。系统保留此状态，直到应用确认。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    COMPLETED = 4,
+    /**
+     * 重建失败。该终态仅通过重建进度事件上报。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    FAILED = 5
+  }
+
+  /**
+   * 预留的媒体库重建选项。可传入空对象或省略参数。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface RebuildOptions {
+  }
+
+  /**
+   * 媒体库数据库重建成功完成时上报的恢复统计。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface RebuildInfo {
+    /**
+     * 恢复过程中跳过的元数据记录数。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    metaSkippedCount: int;
+    /**
+     * 通过扫描媒体原件恢复的资产数。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    recoveredFromScanCount: int;
+    /**
+     * 恢复时需要校准字段的记录数。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    fieldMismatchCount: int;
+    /**
+     * 恢复过程中核验一致的记录数。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    consistentCount: int;
+  }
+
+  /**
+   * 媒体库数据库重建进度信息。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface RebuildProgressInfo {
+    /**
+     * 当前重建阶段或事件上报的终态。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    state: RebuildState;
+    /**
+     * 上报阶段已处理的条目计数（非百分比）。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    processedCount: int;
+    /**
+     * 重建错误码。仅当进度回调上报FAILED状态时，该字段为非零值。
+     *
+     * - 0 表示无错误，对应IDLE、REBUILDING、CHECKING、IMPORTING或COMPLETED状态。
+     * - 23800305 表示重建失败，例如存储空间不足或将重建数据导入主数据库失败。
+     * - 23800307 表示重试后本地恢复源仍不可用，例如无法访问元数据备份目录或原件目录。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    errorCode: int;
+    /**
+     * 最终恢复统计，在COMPLETED状态下返回。
+     *
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    rebuildInfo?: RebuildInfo;
+  }
+
+  /**
    * 提供访问照片和相册的功能。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -5830,6 +6004,95 @@ declare namespace photoAccessHelper {
    * @since 23 static
    */
   interface PhotoAccessHelper {
+
+    /**
+     * 请求基于本地恢复源重建损坏的媒体库数据库。
+     * Promise成功返回表示媒体库已受理请求，重建任务将在后台继续执行。
+     * 建议调用前先订阅重建进度事件，以接收最终成功或失败结果。
+     * 无活动任务但存在待确认结果时，仅在新一轮重建准入通过并受理后清除旧结果；被拒绝的请求会保留待确认结果，直至调用clearRebuildInfo清除。
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @param { RebuildOptions } [options] - 预留选项，默认值为空对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
+     * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
+     * @throws { BusinessError } 23800151 - 场景参数校验失败。
+     * @throws { BusinessError } 23800304 - 重建或备库恢复正在进行，或数据库忙。
+     * @throws { BusinessError } 23800308 - 主数据库核心表健康，无需重建。
+     * @throws { BusinessError } 23800309 - 主数据库已通过备库恢复修复，无需重建。
+     * @throws { BusinessError } 23800310 - 无法完成准入校验或初始化重建状态。
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    rebuild(options?: RebuildOptions): Promise<void>;
+
+    /**
+     * 获取活动任务的进度或尚未确认的完成信息。FAILED状态仅通过重建进度事件上报。
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @returns { Promise<RebuildProgressInfo> } Promise对象，返回当前进度、尚未确认的完成信息或IDLE。
+     * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
+     * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
+     * @throws { BusinessError } 23800151 - 场景参数校验失败。
+     * @throws { BusinessError } 23800310 - 读取重建状态失败。
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getRebuildInfo(): Promise<RebuildProgressInfo>;
+
+    /**
+     * 在应用确认恢复结果后，清除持久化的重建完成信息。
+     * 无活动任务且无完成信息时，调用成功。
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
+     * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
+     * @throws { BusinessError } 23800151 - 场景参数校验失败。
+     * @throws { BusinessError } 23800304 - 重建任务正在进行。
+     * @throws { BusinessError } 23800310 - 清除重建完成信息失败。
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    clearRebuildInfo(): Promise<void>;
+
+    /**
+     * 订阅媒体库数据库重建进度和终态事件。
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @param { Callback<RebuildProgressInfo> } callback - 重建进度上报回调。
+     * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
+     * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
+     * @throws { BusinessError } 23800151 - 场景参数校验失败。
+     * @throws { BusinessError } 23800310 - 读取重建状态失败。
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onRebuildProgress(callback: Callback<RebuildProgressInfo>): void;
+
+    /**
+     * 取消订阅媒体库数据库重建进度事件。
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @param { Callback<RebuildProgressInfo> } [callback] - 待取消的回调；省略时取消当前进程全部监听。
+     * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
+     * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
+     * @throws { BusinessError } 23800151 - 场景参数校验失败。
+     * @throws { BusinessError } 23800310 - 读取重建状态或取消订阅失败。
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offRebuildProgress(callback?: Callback<RebuildProgressInfo>): void;
     /**
      * 获取相册中的文件。使用callback异步回调。
      *
@@ -8564,6 +8827,26 @@ declare namespace photoAccessHelper {
      * @since 23 static
      */
     query(sql: string): Promise<ResultSet>;
+
+    /**
+     * 使用指定SQL语句查询数据库，并精确区分上报主库损坏与恢复/重建忙错误。不支持写操作和多级查询。
+     *
+     * @permission ohos.permission.ACCESS_MEDIALIB_THUMB_DB
+     * @param { string } sql - 待执行的SQL查询语句。
+     * @returns { Promise<ResultSet> } Promise对象，返回查询结果集**ResultSet**。
+     * @throws { BusinessError } 201 - 权限校验失败。应用缺少调用所需的权限。
+     * @throws { BusinessError } 202 - 权限校验失败。非系统应用调用系统API。
+     * @throws { BusinessError } 23800151 - 场景参数校验失败。
+     *     <br>可能原因：SQL语句异常。
+     * @throws { BusinessError } 23800301 - 系统内部错误，建议重试并查看日志。
+     * @throws { BusinessError } 23800303 - 查询失败，主数据库损坏，需要进行重建。
+     * @throws { BusinessError } 23800304 - 媒体库忙，数据库正在恢复或重建中。
+     * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    queryExt(sql: string): Promise<ResultSet>;
 
     /**
      * Start medialibrary database backup and wait for returning with backup infomation which only works on beta device.
