@@ -5271,6 +5271,37 @@ declare namespace avSession {
   }
 
   /**
+   * AVCastPicker状态变化相关属性。
+   * 此处的AVCastPicker指通过{@link @ohos.multimedia.avsession:avSession.AVCastPickerHelper}创建的投播半模态窗口。
+   *
+   * @syscap SystemCapability.Multimedia.AVSession.AVCast
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  interface AVCastPickerStateWithId {
+    /**
+     * AVCastPicker的唯一标识。
+     *
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    id: int;
+
+    /**
+     * AVCastPicker半模态窗口状态。
+     *
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    state: AVCastPickerState;
+  }
+
+  /**
    * 投播半模态对象，可拉起半模态窗口，选择投播设备。在使用前，需要创建AVCastPickerHelper实例。
    *
    * > **说明：**
@@ -5387,6 +5418,29 @@ declare namespace avSession {
      * @since 23 static
      */
     offPickerStateChange(callback?: Callback<AVCastPickerState>) : void;
+
+    /**
+     * 注册Picker状态监听。
+     * Picker在页面出现/关闭时会触发回调。当需要感知某个具体Picker状态时，使用该接口监听Picker状态
+     *
+     * @param { Callback<AVCastPickerStateWithId> } callback - 用于监听Picker状态变化的callback函数。
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    onPickerStateChangeForId(callback: Callback<AVCastPickerStateWithId>) : void;
+
+    /**
+     * 取消半模态窗口变化事件监听。
+     *
+     * @param { Callback<AVCastPickerStateWithId> } [callback] - 取消半模态窗口变化事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    offPickerStateChangeForId(callback?: Callback<AVCastPickerStateWithId>) : void;
 
     /**
      * 关闭由本PickerHelper实例创建的AVCastPicker。
