@@ -3179,10 +3179,23 @@ declare namespace media {
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @stagemodelonly
-     * @since 26.0.0 dynamic&static
+     * @since 26.0.1 dynamic&static
      */
     getTrackSelectionFilter(): Promise<TrackSelectionFilter>;
-	
+
+    /**
+     * 设置MediaSource在检索时的匹配字符串。
+     * MediaSource对应的资源缓存到本地后，再次播放该资源时，
+     * 内容分发网络（Content Delivery Network）提供的媒体资源URL可能发生变化，导致匹配失败。
+     * 可通过设置匹配字符串来解决此问题。
+     * 
+     * @param { string } key - 为MediaSource设置的用于在本地缓存中匹配的键值。
+     * @syscap SystemCapability.Multimedia.Media.Core
+     * @stagemodelonly
+     * @since 26.0.1 dynamic&static
+     */
+    setRetrieveKey(key: string): void;
+
     /**
      * 为播放器设置轨道选择过滤器，播放器将使用该过滤器来选择可用的轨道用于播放。使用Promise异步回调。
      *
@@ -3191,7 +3204,7 @@ declare namespace media {
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @syscap SystemCapability.Multimedia.Media.AVPlayer
      * @stagemodelonly
-     * @since 26.0.0 dynamic&static
+     * @since 26.0.1 dynamic&static
      */
     setTrackSelectionFilter(filter : TrackSelectionFilter): Promise<void>;
 
