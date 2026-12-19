@@ -2046,6 +2046,24 @@ declare namespace deviceSettings {
   function setSwitchStatus(admin: Want, key: SwitchKey, status: SwitchStatus): void;
 
   /**
+   * 查询开关状态。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_SETTINGS or ohos.permission.PERSONAL_MANAGE_RESTRICTIONS
+   * @param { SwitchKey } key - 开关名称。
+   * @returns { SwitchStatus } 开关状态。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getSwitchStatus(key: SwitchKey): SwitchStatus;
+
+  /**
    * 获取企业展示信息。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_SETTINGS
