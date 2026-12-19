@@ -740,13 +740,14 @@ declare namespace drm {
   /**
    * Checks whether the device supports the combination of the DRM solution, MIME type, and content protection level.
    *
-   * @param { string } name - DRM solution name. Before calling this API, ensure that the DRM solution name is supported
-   *     by calling [isMediaKeySystemSupported]{@link @ohos.multimedia.drm:drm.isMediaKeySystemSupported(name: string)}.
-   * @param { string } mimeType - MIME type. The supported MIME types depend on the DRM solution. Before calling this
-   *     API, ensure that the MIME type is supported by calling
-   *     [isMediaKeySystemSupported]{@link @ohos.multimedia.drm:drm.isMediaKeySystemSupported(name: string, mimeType: string)}
-   *     .
-   * @param { ContentProtectionLevel } level - Content protection level.
+   * @param { string } name - DRM solution name. You can obtain the name of the DRM solution supported by the device,
+   *     for example, "com.clearplay.drm", by calling the
+   *     [getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems} API. The name length must be within the
+   *     range of 1 to 256 bytes. If the length is out of range, the 401 exception will be thrown.
+   * @param { string } mimeType - MIME type. The supported MIME types depend on the DRM solution.
+   * @param { ContentProtectionLevel } level - Content protection level, which specifies the security protection level
+   *     of the DRM content. Different levels correspond to different decryption capabilities and security requirements.
+   *     The value range is [0, 4]. If the value is out of range, the 401 exception will be thrown.
    * @returns { boolean } Check result for the support of the combination. **true** if supported, **false** otherwise.
    * @throws { BusinessError } 401 - The parameter check failed. Possibly because:
    *     1.Mandatory parameters are left unspecified. 2.Incorrect parameter types.
@@ -763,8 +764,10 @@ declare namespace drm {
   /**
    * Checks whether the device supports the combination of the DRM solution and MIME type.
    *
-   * @param { string } name - DRM solution name. Before calling this API, ensure that the DRM solution name is supported
-   *     by calling [isMediaKeySystemSupported]{@link @ohos.multimedia.drm:drm.isMediaKeySystemSupported(name: string)}.
+   * @param { string } name - DRM solution name. From the API version 12, you can obtain the name of the DRM solution
+   *     supported by the device, for example, "com.clearplay.drm", by calling the
+   *     [getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems} API. The name length must be within the
+   *     range of 1 to 256 bytes. If the length is out of range, the 401 exception will be thrown.
    * @param { string } mimeType - MIME type. The supported MIME types depend on the DRM solution. For example, video/avc
    *     and video/hevc.
    * @returns { boolean } Check result for the support of the combination. **true** if supported, **false** otherwise.
@@ -783,11 +786,14 @@ declare namespace drm {
   /**
    * Checks whether the device supports the specified DRM solution.
    *
-   * @param { string } name - DRM solution name, for example, **"com.clearplay.drm"**.
+   * @param { string } name - DRM solution name. You can obtain the name of the DRM solution supported by the device,
+   *     for example, "com.clearplay.drm", by calling the
+   *     [getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems} API. The name length must be within the
+   *     range of 1 to 256 bytes. If the length is out of range, the 401 exception will be thrown.
    * @returns { boolean } Check result for the support of the DRM solution. **true** if supported, **false** otherwise.
    * @throws { BusinessError } 401 - The parameter check failed. Possibly because:
    *     1.Mandatory parameters are left unspecified. 2.Parameter verification failed,
-   *     the param name's length is zero or too big(exceeds 4096 Bytes).
+   *     the param name's length is zero or too big(exceeds 256 Bytes).
    * @throws { BusinessError } 24700101 - All unknown errors.
    * @throws { BusinessError } 24700201 - Fatal service error, for example, service died.
    * @syscap SystemCapability.Multimedia.Drm.Core
@@ -1369,7 +1375,8 @@ declare namespace drm {
     /**
      * Register keyExpired event.
      *
-     * @param { function } callback - Used to listen for the key required event.
+     * @param { function } callback - Callback used to return the event information. The callback is triggered when the
+     *     license key expires.
      * @throws { BusinessError } 24700101 - All unknown errors.
      * @syscap SystemCapability.Multimedia.Drm.Core
      * @since 23 static
@@ -1421,7 +1428,8 @@ declare namespace drm {
     /**
      * Register vendorDefined event.
      *
-     * @param { function } callback - Used to listen for the vendor defined event.
+     * @param { function } callback - Callback used to return the event information. The callback is triggered when a
+     *     customized event of the underlying DRM plugin is triggered.
      * @throws { BusinessError } 24700101 - All unknown errors.
      * @syscap SystemCapability.Multimedia.Drm.Core
      * @since 23 static
@@ -1473,7 +1481,8 @@ declare namespace drm {
     /**
      * Register expirationUpdate event.
      *
-     * @param { function } callback - Used to listen for expiration update event.
+     * @param { function } callback - Callback used to return the event information. The callback is triggered when the
+     *     key expires and needs to be updated.
      * @throws { BusinessError } 24700101 - All unknown errors.
      * @syscap SystemCapability.Multimedia.Drm.Core
      * @since 23 static
