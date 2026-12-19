@@ -547,6 +547,18 @@ declare class TabsController {
    * @since 26.0.1 dynamic
    */
   getBarDisplayMode(): TabBarDisplayMode;
+
+  /**
+   * Set the display style of the MiniBar.
+   *
+   * @param { TabsMiniBarStyle } style - Display style of the MiniBar.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  changeMiniBarStyle(style: TabsMiniBarStyle): void;
 }
 
 /**
@@ -950,6 +962,310 @@ interface ScrollableBarModeOptions {
 }
 
 /**
+ * Defines the width of the MiniBar under different Tabs container widths.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare interface TabsMiniBarWidth {
+  /**
+   * Sets the width of the MiniBar when the Tabs container width is less than 440vp.
+   * It cannot be set in percentage.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  smallBarWidth?: Length;
+
+  /**
+   * Sets the width of the MiniBar when the Tabs container width is between 440vp and 600vp,
+   * or when the width is between 600vp and 840vp and the aspect ratio is less than 0.8.
+   * It cannot be set in percentage.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  mediumBarWidth?: Length;
+
+  /**
+   * Sets the width of the MiniBar when the Tabs container width is greater than 840vp,
+   * or when the width is between 600vp and 840vp and the aspect ratio is greater than 0.8.
+   * It cannot be set in percentage.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  largeBarWidth?: Length;
+}
+
+/**
+ * Enumerates the display styles of the MiniBar.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare enum TabsMiniBarStyle {
+  /**
+   * The collapsed style. The MiniBar is displayed in a narrow form with minimal content.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  COLLAPSE = 0,
+
+  /**
+   * The expanded style. The MiniBar is displayed in a wider form with full content.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  EXPAND = 1
+}
+
+/**
+ * Enumerates the trigger modes of the MiniBar style change.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare enum TabsMiniBarChangeMode {
+  /**
+   * Normal mode, including screen rotation and screen opening and closing.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  NORMAL = 0,
+
+  /**
+   * User click mode, triggered by clicking the collapsed MiniBar or TabBar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  USER_CLICK = 1,
+
+  /**
+   * App trigger mode, triggered by invoking the interface of the controller.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  APP_TRIGGER = 2
+}
+
+/**
+ * Defines the bar layout mode for MiniBar and TabBar arrangement.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare enum TabsMiniBarLayoutMode {
+  /**
+   * Horizontal bar layout: MiniBar and TabBar are arranged horizontally in one row.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  HORIZONTAL = 0,
+
+  /**
+   * Vertical bar layout: MiniBar and TabBar are arranged vertically in two rows.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  VERTICAL = 1
+}
+
+/**
+ * Declares the function for style change callback.
+ *
+ * @param { TabsMiniBarStyle } miniBarStyle - Current MiniBar style.
+ * @param { TabsMiniBarStyle } tabBarStyle - Current TabBar style.
+ * @param { number } miniBarWidth - Current MiniBar width.
+ * @param { number } tabBarWidth - Current TabBar width.
+ * @param { TabsMiniBarChangeMode } mode - Bar change mode.
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare type BarStyleChangeCallback = (miniBarStyle: TabsMiniBarStyle,
+    tabBarStyle: TabsMiniBarStyle, miniBarWidth: number, tabBarWidth: number,
+    mode: TabsMiniBarChangeMode) => void;
+
+/**
+ * Callback triggered when the folding and unfolding animation of the MiniBar starts to be executed.
+ *
+ * @param { TabsMiniBarStyle } barStyle - Animation target style of the MiniBar.
+ * @param { number } miniBarWidth - Animation target width of the MiniBar.
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare type MiniBarAnimationStartCallback = (barStyle: TabsMiniBarStyle, miniBarWidth: number) => void;
+
+/**
+ * Callback triggered when the folding and unfolding animation of the TabBar starts to execute.
+ *
+ * @param { TabsMiniBarStyle } barStyle - Animation target style of the TabBar.
+ * @param { number } tabBarWidth - Animation target width of the TabBar.
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare type TabBarAnimationStartCallback = (barStyle: TabsMiniBarStyle, tabBarWidth: number) => void;
+
+/**
+ * Sets the attributes of the MiniBar.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare interface TabsMiniBar {
+  /**
+   * Sets the builder for the MiniBar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  builder?: ComponentContent;
+
+  /**
+   * Sets the width of the MiniBar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  miniBarWidth?: TabsMiniBarWidth;
+
+  /**
+   * Style of the MiniBar.
+   * Default value: TabsMiniBarStyle.COLLAPSE.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  miniBarStyle?: TabsMiniBarStyle;
+
+  /**
+   * Sets the bar layout mode for MiniBar and TabBar.
+   * Default value: TabsMiniBarLayoutMode.HORIZONTAL.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  barLayoutMode?: TabsMiniBarLayoutMode;
+
+  /**
+   * Callback function for the bar style changes.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onBarStyleChange?: BarStyleChangeCallback;
+
+  /**
+   * Start callback of the folding and unfolding animation of the MiniBar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onMiniBarAnimationStart?: MiniBarAnimationStartCallback;
+
+  /**
+   * Callback for ending the folding and unfolding animation of the MiniBar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onMiniBarAnimationEnd?: Callback<TabsMiniBarStyle>;
+
+  /**
+   * Start callback of the folding and unfolding animation of the TabBar.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onTabBarAnimationStart?: TabBarAnimationStartCallback;
+}
+
+/**
  * Defines the width of the tab bar under different **Tabs** widths.
  *
  * > **NOTE**
@@ -1148,6 +1464,20 @@ interface FloatingTabBarStyle {
    * @since 26.1.0 dynamic
    */
   adaptiveTabItemLayout?: boolean;
+
+  /**
+   * The MiniBar configuration for the floating tab bar.
+   * When set, a MiniBar node is mounted as a child of the tab bar, rendering the
+   * configured builder content and applying the specified width, style, and layout mode.
+   * When not set, no MiniBar is displayed.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  minibar?: TabsMiniBar;
 }
 
 /**
