@@ -581,6 +581,10 @@ declare class ButtonAttribute extends CommonMethod<ButtonAttribute> {
   /**
    * 设置是否开启按压态显示效果。
    *
+   * > **说明：**
+   * >
+   * > 使用多态样式设置按压态时，需优先设置stateEffect为false，防止内置按压态与多态样式按压态冲突。
+   *
    * @param { boolean } value - 按钮按下时是否开启按压态显示效果。<br/>true：开启按压效果；false：关闭按压效果。<br/>默认值：true
    * @returns { ButtonAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -736,6 +740,10 @@ declare class ButtonAttribute extends CommonMethod<ButtonAttribute> {
 
   /**
    * 设置Button组件label文本和字体的样式。
+   *
+   * > **说明：**
+   * >
+   * > labelStyle会覆盖之前已设置的font相关属性（如fontSize、fontColor、fontWeight、fontStyle、fontFamily）。由于LabelStyle的font字段带有默认值，即使用户未设置font字段，已设置的font相关属性也会被该默认值覆盖，因此建议在其他文本属性之前设置labelStyle。
    *
    * @param { LabelStyle } value - Button组件label文本和字体的样式。
    * @returns { ButtonAttribute }

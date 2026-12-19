@@ -913,7 +913,7 @@ declare class CustomDialogController {
    *
    * > **NOTE**
    * >
-   * > **CustomDialog** with subwindow display (**showInSubwindow** set to **true**) is not supported in input method
+   * > **CustomDialog** with subwindow display (**showInSubWindow** set to **true**) is not supported in input method
    * > windows.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full

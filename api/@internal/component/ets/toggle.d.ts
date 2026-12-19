@@ -112,6 +112,10 @@ declare enum ToggleType {
 /**
  * Sets the style for the component of the **Switch** type.
  *
+ * > **NOTE**
+ * >
+ * > When used together with **systemMaterial**, see the component overview and universal system material attributes.
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -408,6 +412,10 @@ declare class ToggleAttribute extends CommonMethod<ToggleAttribute> {
   /**
    * Sets the style for the component of the **Switch** type. This attribute is valid only when **type** is set to
    * **ToggleType.Switch**.
+   *
+   * > **NOTE**
+   * >
+   * > When used together with **systemMaterial**, see the component overview and universal system material attributes.
    *
    * @param { SwitchStyle } value - Style of the component of the **Switch** type.
    * @returns { ToggleAttribute }

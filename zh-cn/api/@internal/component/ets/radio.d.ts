@@ -213,6 +213,7 @@ interface RadioInterface {
 /**
  * 单选框选中状态改变时触发的回调函数类型定义。
  *
+ * @param { boolean } isChecked - 单选框状态变化后的新选中状态。<br/>值为true时，表示从未选中变为选中。值为false时，表示从选中变为未选中。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

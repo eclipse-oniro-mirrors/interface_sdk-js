@@ -217,6 +217,7 @@ interface RadioInterface {
  * Callback of radio box selection status changes event.
  *
  * @typedef {function} OnRadioChangeCallback
+ * @param { boolean } isChecked - New selected status of the radio button after the selection state changes.<br>The value **true** indicates that the radio button changes from unselected to selected, and **false** indicates that the radio button changes from selected to unselected.
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

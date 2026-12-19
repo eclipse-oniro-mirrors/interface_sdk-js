@@ -5593,6 +5593,10 @@ export class UIContext {
   /**
    * 显示警告弹窗组件，可设置文本内容与响应回调。
    *
+   * > **说明：**
+   * >
+   * > 不支持在输入法类型窗口中使用子窗（showInSubWindow为true）的showAlertDialog，详情见输入法框架的约束与限制说明createPanel。
+   *
    * @param { AlertDialogParamWithConfirm | AlertDialogParamWithButtons | AlertDialogParamWithOptions } options - 定义并显示AlertDialog组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
