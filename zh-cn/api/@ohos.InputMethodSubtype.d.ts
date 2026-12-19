@@ -173,7 +173,7 @@ export default interface InputMethodSubtype {
  * <br>id参数：
  * <br>- 含义/功能：输入法子类型的id，用于在同一输入法应用内唯一标识一个子类型。
  * <br>- 取值范围：与输入法应用在module.json5中配置的subtype id保持一致的字符串。
- * <br>- 相关参数间的配合/制约关系：`name`和`id`共同唯一标识一个输入法子类型。`name`标识所属输入法应用，`id`标识该应用内的具体子类型。切换子类型时（如通过`switchCurrentInputMethodSubtype`），
+ * <br>- 相关参数间的配合/制约关系：`name`和`id`共同唯一标识一个输入法子类型。`name`标识所属输入法应用，`id`标识该应用内的具体子类型。切换子类型时（如通过`switchCurrentInputMethodSubtype()`），
  * 需同时提供`name`和`id`匹配的`InputMethodSubtype`对象。
  * <br>
  * <br>locale参数：

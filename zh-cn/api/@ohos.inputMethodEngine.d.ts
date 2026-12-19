@@ -43,12 +43,12 @@ import { InputMethodExtraConfig } from './@ohos.inputMethod.ExtraConfig';
  * | Interface/Class | 说明 |
  * |---|---|
  * | InputMethodAbility | 输入法能力对象，是输入法应用的核心入口。提供输入法生命周期事件订阅（绑定/解绑/键盘显示隐藏/子类型切换/安全模式变化等）、面板创建与销毁、安全模式获取等能力。
- * 通过`getInputMethodAbility()`获取实例。 |
- * | KeyboardDelegate | 键盘代理对象，提供物理键盘按键事件监听、光标位置变化监听、文本选择变化监听、文本内容变化监听、编辑框属性变化监听等能力。通过`getKeyboardDelegate()`获取实例。 |
+ * 通过[getInputMethodAbility()]{@link inputMethodEngine.getInputMethodAbility}获取实例。 |
+ * | KeyboardDelegate | 键盘代理对象，提供物理键盘按键事件监听、光标位置变化监听、文本选择变化监听、文本内容变化监听、编辑框属性变化监听等能力。通过[getKeyboardDelegate()]{@link inputMethodEngine.getKeyboardDelegate}获取实例。 |
  * | InputClient | 输入客户端对象，提供对编辑框的文本操作能力，包括插入文本、删除文本（前删/后删）、获取光标前后文本、移动光标、选中文本、发送功能键和扩展编辑动作、设置预览文本、发送私有数据、自定义消息通信等。
  * 通过订阅`inputStart`事件在回调中获取实例。 |
  * | KeyboardController | 键盘控制器对象，提供隐藏键盘、退出当前输入类型等能力。通过订阅`inputStart`事件在回调中获取实例。 |
- * | Panel | 输入法面板对象，提供面板页面内容加载、大小调整、位置移动、显示/隐藏、面板状态切换、隐私模式设置、沉浸模式与效果设置、面板矩形区域预设置、热区更新等能力。通过`createPanel()`获取实例。 |
+ * | Panel | 输入法面板对象，提供面板页面内容加载、大小调整、位置移动、显示/隐藏、面板状态切换、隐私模式设置、沉浸模式与效果设置、面板矩形区域预设置、热区更新等能力。通过[createPanel()]{@link InputMethodAbility.createPanel}获取实例。 |
  * | MessageHandler | 自定义通信对象，用于接收编辑框应用发送的自定义通信数据，并提供终止通知回调。通过`InputClient.recvMessage()`注册。 |
  * <br>
  * <br>输入法应用的典型使用流程涉及多个API的组合调用，核心流程为：获取InputMethodAbility实例 -> 订阅inputStart事件 -> 在回调中获取KeyboardController和InputClient -> 创建
@@ -3370,7 +3370,7 @@ declare namespace inputMethodEngine {
    * <br>1. 在InputMethodAbility的[createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}中创建Panel实例并指定面板类型和标志位。
    * <br>2. 调用[setUiContent]{@link inputMethodEngine.Panel.setUiContent(path: string, callback: AsyncCallback<void>)}加载键盘页面内容。
    * <br>3. 调用[show]{@link inputMethodEngine.Panel.show(callback: AsyncCallback<void>)}显示面板，用户可交互。
-   * <br>4. 根据需要调用resize、moveTo、changeFlag等接口动态调整面板。
+   * <br>4. 根据需要调用resize()、moveTo()、changeFlag()等接口动态调整面板。
    * <br>5. 使用完毕后调用[destroyPanel]{@link inputMethodEngine.InputMethodAbility.destroyPanel(panel: Panel, callback: AsyncCallback<void>)}销毁面板，释放资源。
    * <br>
    * <br>下列API均需使用
@@ -3962,7 +3962,7 @@ declare namespace inputMethodEngine {
      * <br>
      * <br> > **说明:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景
+     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect()等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景
      * <br> > ），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。
      * <br> >
      * <br> > -  从API version 12-14开始支持，此接口回调函数中仅包含[window.Size]{@link @ohos.window:window.Size}类型的必选参数。
@@ -3985,7 +3985,7 @@ declare namespace inputMethodEngine {
      * <br>
      * <br> > **说明:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景
+     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect()等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景
      * <br> > ），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。
      * <br> >
      * <br> > -  从API version 12-14开始支持，此接口回调函数中仅包含[window.Size]{@link @ohos.window:window.Size}类型的必选参数。
@@ -5622,7 +5622,7 @@ declare namespace inputMethodEngine {
 
     /**
      * 订阅“unregister”事件。当框架被动地取消注册代理输入法（例如，当超过注册限制时）。
-     * 收到此回调后，如果应用当前处于焦点状态，需要继续使用代理输入法，它应该立即再次调用registerInAppProxyIme；
+     * 收到此回调后，如果应用当前处于焦点状态，需要继续使用代理输入法，它应该立即再次调用registerInAppProxyIme()；
      * 如果没有聚焦，它应该在重新获得聚焦时重新注册。
      *
      * @param { Callback<void> } callback - 代理输入法被动注销时调用的回调。
