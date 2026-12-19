@@ -10889,6 +10889,8 @@ declare interface EmbedOptions {
    *
    * Otherwise, CSS attributes are not displayed, and only same-layer tags are visible relative to the viewport.
    *
+   * Default value: **false**.
+   *
    * @default false
    * @syscap SystemCapability.Web.Webview.Core
    * @since 20 dynamic

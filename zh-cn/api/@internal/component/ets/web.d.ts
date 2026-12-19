@@ -9900,6 +9900,8 @@ declare interface EmbedOptions {
    * 
    * 设置为false时，不支持显示CSS属性，仅支持同层标签相对于视口的可见性。
    *
+   * 默认值：false。
+   *
    * @default false
    * @syscap SystemCapability.Web.Webview.Core
    * @since 20 dynamic
