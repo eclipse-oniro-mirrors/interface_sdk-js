@@ -14899,7 +14899,7 @@ declare namespace camera {
      * @throws { BusinessError } 7400103 - Session not config.
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
-     * @atomicservice [since 26.1.0 dynamic]
+     * @atomicservice [since 26.1.0]
      * @since 26.1.0 dynamic&static
      */
     setAutoVideoFrameRateEnabled(enabled: boolean): void;
