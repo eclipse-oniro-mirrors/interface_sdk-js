@@ -4795,8 +4795,6 @@ declare interface IntelligentTrackingPreventionDetails {
  */
 interface WebInterface {
   /**
-   * Sets Value.
-   *
    * > **NOTE**
    * >
    * > - Transition animation is not supported.
