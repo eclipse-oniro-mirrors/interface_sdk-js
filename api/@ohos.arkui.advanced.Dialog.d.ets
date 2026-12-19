@@ -134,7 +134,6 @@ export declare class ButtonOptions {
    *
    * Default value: **false**.
    *
-   * @default { false }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
