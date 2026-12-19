@@ -1009,11 +1009,14 @@ declare namespace usbManager {
   function getExternalStorageDeviceInfos(): Array<common.ExternalStorageDeviceInfo>;
 
   /**
-   * Adds USB devices to the burn whitelist for the specified account.
+   * This interface is used to add a list of available USB CD-ROM recording devices for a specified user. A maximum of
+   * 10000 records can be added at a time.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { Array<UsbDevice> } usbDevices - USB devices to add.
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
+   * @param { Array<UsbDevice> } usbDevices - Array of external USB CD-ROM recording devices of a specified user to
+   *     be added. The maximum length of the array is 10000 and cannot be empty.
+   * @param { number } accountId - 	User ID. The value is greater than or equal to 0.
+   * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1030,14 +1033,17 @@ declare namespace usbManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): void;
+  function addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): Promise<void>;
 
   /**
-   * Removes USB devices from the burn whitelist for the specified account.
+   * Remove the list of available USB CD-ROM recording devices for a specified user. A maximum of 10000 records can be
+   * removed at a time.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { Array<UsbDevice> } usbDevices - USB devices to remove.
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
+   * @param { Array<UsbDevice> } usbDevices - Array of external USB CD-ROM recording devices of the specified user
+   *     to be removed. The maximum length of the array is 10000 and cannot be empty.
+   * @param { number } accountId - User ID. The value is greater than or equal to 0.
+   * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1054,15 +1060,17 @@ declare namespace usbManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): void;
+  function removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): Promise<void>;
 
   /**
-   * Obtains USB devices in the burn whitelist for the specified account.
+   * This interface is used to obtain the list of available external USB CD-ROM recording devices for a specified user.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
-   * @param { common.QueryPolicy } [policyType] - Query policy type.
-   * @returns { Array<UsbDevice> } Returns the list of USB devices.
+   * @param { number } accountId - User ID. The value is greater than or equal to 0.
+   * @param { common.QueryPolicy } [policyType] - Specifies the query policy. The default value is
+   *     common.QueryPolicy.SELF, indicating that the policy set by the current device management application is
+   *     queried. When common.QueryPolicy.ALL is transferred, the policy set on the current device can be queried.
+   * @returns { Promise<Array<UsbDevice>> }Promise object that returns an array of allowed USB devices.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
@@ -1073,7 +1081,7 @@ declare namespace usbManager {
    * @stagemodelonly
    * @since 26.1.0
    */
-  function getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Array<UsbDevice>;
+  function getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Promise<Array<UsbDevice>>;
 
   /**
    * Sets whether to enable the USB interception.
