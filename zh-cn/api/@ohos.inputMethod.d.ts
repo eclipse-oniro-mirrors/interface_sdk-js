@@ -53,14 +53,14 @@ import { PanelInfo } from './@ohos.inputMethod.Panel';
  * <br>1. 通过`inputMethod.getController()`获取客户端控制器实例`InputMethodController`。
  * <br>2. 通过`InputMethodController.attach()`绑定输入法（对于自绘控件场景），或依赖系统原生编辑框自动绑定。
  * <br>3. 通过`InputMethodController.showTextInput()`拉起软键盘，进入文本编辑状态。
- * <br>4. 在编辑过程中，通过`updateCursor()`、`changeSelection()`、`updateAttribute()`等接口向输入法同步编辑框状态。
+ * <br>4. 在编辑过程中，通过[updateCursor()]{@link inputMethod.InputMethodController.updateCursor}、[changeSelection()]{@link inputMethod.InputMethodController.changeSelection}、[updateAttribute()]{@link inputMethod.InputMethodController.updateAttribute}等接口向输入法同步编辑框状态。
  * <br>5. 通过`InputMethodController.hideTextInput()`隐藏软键盘，退出编辑状态。
  * <br>6. 通过`InputMethodController.detach()`解除与输入法的绑定。
  * <br>
  * <br>配对约束：
  * <br>
- * <br>- `attach()`与`detach()`必须配对使用，未detach()而直接退出可能导致资源泄漏。
- * <br>- `showTextInput()`与`hideTextInput()`必须配对使用，避免输入法状态不一致。
+ * <br>- [attach()]{@link inputMethod.InputMethodController.attach}与[detach()]{@link inputMethod.InputMethodController.detach}必须配对使用，未[detach()]{@link inputMethod.InputMethodController.detach}而直接退出可能导致资源泄漏。
+ * <br>- [showTextInput()]{@link inputMethod.InputMethodController.showTextInput}与[hideTextInput()]{@link inputMethod.InputMethodController.hideTextInput}必须配对使用，避免输入法状态不一致。
  * <br>
  * <br>本模块的核心开放能力由以下关键Interface承载：
  * <br>
@@ -69,10 +69,10 @@ import { PanelInfo } from './@ohos.inputMethod.Panel';
  * | InputMethodController | 输入法控制器，编辑框应用与输入法交互的核心对象。提供绑定/解绑输入法（attach()/detach()）、显示/隐藏键盘（showTextInput()/hideTextInput()）、
  * 更新光标和编辑属性（updateCursor()/updateAttribute()/changeSelection()）、
  * 监听输入法操作事件（insertText()/deleteLeft()/deleteRight()/selectByRange()/selectByMovement()/moveCursor()/sendFunctionKey()/sendKeyboardStatus()/handleExtendAction()/setPreviewText()/finishTextPreview()）、
- * 自定义消息通信（sendMessage()/recvMessage()）、停止输入会话等能力。通过`getController()`获取实例。 |
+ * 自定义消息通信（sendMessage()/recvMessage()）、停止输入会话等能力。通过[getController()]{@link inputMethod.getController}获取实例。 |
  * | InputMethodSetting | 输入法设置管理对象，提供输入法查询和管理能力。包括获取已启用/已禁用/全部输入法列表（getInputMethods()/getAllInputMethods()）、
  * 查询指定输入法的子类型列表（listInputMethodSubtype()）、获取当前输入法及子类型、订阅输入法切换事件（on('imeChange')）、订阅面板显隐事件（on('imeShow')/on('imeHide')）、
- * 查询面板显示状态（isPanelShown()）、启用/禁用输入法（enableInputMethod()）、获取输入法自身启用状态（getInputMethodState()）等。通过`getSetting()`获取实例。 |
+ * 查询面板显示状态（isPanelShown()）、启用/禁用输入法（enableInputMethod()）、获取输入法自身启用状态（getInputMethodState()）等。通过[getSetting()]{@link inputMethod.getSetting}获取实例。 |
  * <br>
  * <br>此外，本模块还定义了多个关键数据类型：
  * <br>
@@ -89,7 +89,7 @@ import { PanelInfo } from './@ohos.inputMethod.Panel';
  * <br>
  * <br> > **说明：**
  * <br> >
- * <br> > 订阅输入法操作事件（如insertText()、deleteLeft()等）应在`attach()`之前完成，避免事件遗漏。`attach()`是编辑框应用使用输入法能力的前提，必须先绑定才能进行后续操作。
+ * <br> > 订阅输入法操作事件（如insertText()、deleteLeft()等）应在[attach()]{@link inputMethod.InputMethodController.attach}之前完成，避免事件遗漏。[attach()]{@link inputMethod.InputMethodController.attach}是编辑框应用使用输入法能力的前提，必须先绑定才能进行后续操作。
  *
  * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @since 6 dynamic
@@ -1365,7 +1365,7 @@ declare namespace inputMethod {
    * 等接口向输入法同步光标、选区、属性等编辑框状态信息。
    * <br>- 事件订阅：通过on('insertText')、on('deleteLeft')等接口订阅输入法应用发送的文本操作事件。
    * <br>
-   * <br>典型调用序列：`getController()` → `attach()` → `showTextInput()`/`hideTextInput()` → `detach()`
+    * <br>典型调用序列：[getController()]{@link inputMethod.getController} → [attach()]{@link inputMethod.InputMethodController.attach} → [showTextInput()]{@link inputMethod.InputMethodController.showTextInput}/[hideTextInput()]{@link inputMethod.InputMethodController.hideTextInput} → [detach()]{@link inputMethod.InputMethodController.detach}
    * <br>
    * <br> > **说明：**
    * <br> >

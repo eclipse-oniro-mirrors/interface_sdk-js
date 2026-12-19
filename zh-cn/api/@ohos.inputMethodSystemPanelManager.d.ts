@@ -25,11 +25,11 @@ import { PanelFlag } from '@ohos.inputMethod.Panel';
  * <br>
  * <br>本模块是一个系统接口模块，提供输入法系统面板（系统级面板组件）与系统预置输入法应用之间的双向通信通道。系统面板通过本模块可以感知输入法状态变化、接收输入法应用发送的私有命令，也可向输入法应用发送私有命令。
  * <br>
- * <br>本模块提供三大核心能力：1）通过`connectSystemChannel()`建立系统面板与输入法应用之间的通信通道；
- * 2）通过`onSystemPanelStatusChange()`订阅系统面板状态变化（包括输入类型、面板标志、面板升起状态、功能按钮需求），系统面板据此自适应调整自身布局；
- * 3）通过`onSystemPrivateCommand()`/`sendPrivateCommand()`实现系统面板与输入法应用之间的私有数据双向通信，用于传递自定义指令和配置数据。
+ * <br>本模块提供三大核心能力：1）通过[connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)建立系统面板与输入法应用之间的通信通道；
+ * 2）通过[onSystemPanelStatusChange()](#inputmethodsystempanelmanageronsystempanelstatuschange)订阅系统面板状态变化（包括输入类型、面板标志、面板升起状态、功能按钮需求），系统面板据此自适应调整自身布局；
+ * 3）通过[onSystemPrivateCommand()](#inputmethodsystempanelmanageronsystemprivatecommand)/[sendPrivateCommand()](#inputmethodsystempanelmanagersendprivatecommand)实现系统面板与输入法应用之间的私有数据双向通信，用于传递自定义指令和配置数据。
  * <br>
- * <br>当开发输入法系统面板（系统级面板组件）时使用本模块。系统面板需要与系统预置输入法应用协同工作时，须先调用`connectSystemChannel()`建立通道，再订阅状态变化和私有命令事件。
+ * <br>当开发输入法系统面板（系统级面板组件）时使用本模块。系统面板需要与系统预置输入法应用协同工作时，须先调用[connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)建立通道，再订阅状态变化和私有命令事件。
  * <br>
  * <br>本模块的核心开放能力由以下关键类型承载：
  * <br>
@@ -59,7 +59,7 @@ import { PanelFlag } from '@ohos.inputMethod.Panel';
  * [onSystemPanelStatusChange](#inputmethodsystempanelmanageronsystempanelstatuschange)（订阅事件）→ 
  * [sendPrivateCommand](#inputmethodsystempanelmanagersendprivatecommand)（发送私有命令）。在使用本模块的通信和订阅接口前，需先调用connectSystemChannel()建立系统通道连接。
  * <br>
- * <br>使用本模块需要多个API组合配合：先调用`connectSystemChannel()`建立通信通道 -> 再订阅状态变化和私有命令事件 -> 在事件回调中处理状态数据和私有命令 -> 可通过`sendPrivateCommand()`向输入法应用发送命令。
+ * <br>使用本模块需要多个API组合配合：先调用[connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)建立通信通道 -> 再订阅状态变化和私有命令事件 -> 在事件回调中处理状态数据和私有命令 -> 可通过[sendPrivateCommand()](#inputmethodsystempanelmanagersendprivatecommand)向输入法应用发送命令。
  * <br>
  * <br>```javascript
  * <br>// 以下为阐述调用逻辑的伪代码
@@ -90,7 +90,7 @@ import { PanelFlag } from '@ohos.inputMethod.Panel';
  * <br>
  * <br> > **说明：**
  * <br> >
- * <br> > `connectSystemChannel()`必须在订阅事件和发送命令之前调用，否则相关操作将因通道未连接而返回错误码12800026。
+ * <br> > [connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)必须在订阅事件和发送命令之前调用，否则相关操作将因通道未连接而返回错误码12800026。
  *
  * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @systemapi
