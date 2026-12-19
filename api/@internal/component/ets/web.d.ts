@@ -10852,8 +10852,8 @@ declare interface NestedScrollOptionsExt {
 
 /**
  * Configuration for Web same-layer rendering. Configures Web same-layer rendering options, including support for fixed
- * size and CSS display properties. It is suitable for scenarios where same-layer element rendering optimization is
- * required, improving rendering compatibility and flexibility.
+ * size, CSS display, and other properties. It is suitable for scenarios where same-layer element rendering optimization
+ * is required, improving rendering compatibility and flexibility.
  *
  * @syscap SystemCapability.Web.Webview.Core
  * @since 16 dynamic
@@ -10895,7 +10895,8 @@ declare interface EmbedOptions {
    */
   supportCssDisplayChange?: boolean;
   /**
-   * Whether the same-layer rendering component supports CSS transform rotate and skew.
+   * Whether the same-layer rendering component supports CSS transform rotate and skew (where rotate rotates an element
+   * around a fixed point, and skew tilts an element).
    * This attribute takes effect only when enableNativeEmbedMode is enabled and cannot be dynamically modified.
    * When set to **true**, the same-layer rendering component correctly handles CSS transform rotate/skew.
    * When set to **false** or not set, retains the original behavior.
