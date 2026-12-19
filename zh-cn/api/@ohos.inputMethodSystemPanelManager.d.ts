@@ -376,7 +376,7 @@ declare namespace inputMethodSystemPanelManager {
    * <br>
    * <br>前提条件：需具有ohos.permission.CONNECT_IME_ABILITY权限，且调用者必须是系统应用和系统预置输入法面板。
    * <br>
-   * <br>相关接口间的配合/制约关系：本接口是使用本模块其他通信接口的前提，必须先调用connectSystemChannel建立通道后，
+   * <br>相关接口间的配合/制约关系：本接口是使用本模块其他通信接口的前提，必须先调用[connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)建立通道后，
    * 才能使用[sendPrivateCommand](#inputmethodsystempanelmanagersendprivatecommand)、[onSystemPrivateCommand](#inputmethodsystempanelmanageronsystemprivatecommand)
    * 和[onSystemPanelStatusChange](#inputmethodsystempanelmanageronsystempanelstatuschange)等接口。
    * 

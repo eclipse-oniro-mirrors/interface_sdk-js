@@ -255,7 +255,7 @@ declare namespace inputMethod {
    * <br>
    * <br>使用场景：当应用需要查询已安装/已激活输入法列表、订阅输入法切换事件、或显示输入法选择对话框时，必须先通过此接口获取InputMethodSetting实例。
    * <br>
-   * <br>使用后效果：返回一个InputMethodSetting实例，后续可通过该实例调用getInputMethods、listInputMethodSubtype、on('imeChange')等接口。
+    * <br>使用后效果：返回一个InputMethodSetting实例，后续可通过该实例调用getInputMethods()、listInputMethodSubtype()、on('imeChange')等接口。
    *
    * @returns { InputMethodSetting } 返回当前客户端设置实例。
    * @throws { BusinessError } 12800007 - input method setter error. Possible cause:
@@ -273,7 +273,7 @@ declare namespace inputMethod {
    * <br>
    * <br>使用场景：当前台应用（如备忘录、聊天应用）需要控制输入法的显示/隐藏、绑定/解绑、同步编辑框信息时，必须先通过此接口获取InputMethodController实例。
    * <br>
-   * <br>使用后效果：返回一个InputMethodController实例，后续可通过该实例调用attach、showTextInput、hideTextInput、detach等一系列接口与输入法交互。
+    * <br>使用后效果：返回一个InputMethodController实例，后续可通过该实例调用attach()、showTextInput()、hideTextInput()、detach()等一系列接口与输入法交互。
    *
    * @returns { InputMethodController } 返回当前客户端实例。
    * @throws { BusinessError } 12800006 - input method controller error. Possible cause:
@@ -686,8 +686,8 @@ declare namespace inputMethod {
    * 查询所有已安装输入法列表，通过
    * [listInputMethodSubtype]{@link inputMethod.InputMethodSetting.listInputMethodSubtype( inputMethodProperty: InputMethodProperty, callback: AsyncCallback<Array<InputMethodSubtype>> )}
    * 查询指定输入法的子类型列表。
-   * <br>- 面板可见性查询：通过isPanelShown查询输入法面板是否显示。
-   * <br>- 输入法选择对话框：通过showOptionalInputMethods显示输入法选择对话框（已废弃，建议使用InputMethodListDialog）。
+    * <br>- 面板可见性查询：通过isPanelShown()查询输入法面板是否显示。
+    * <br>- 输入法选择对话框：通过showOptionalInputMethods()显示输入法选择对话框（已废弃，建议使用InputMethodListDialog）。
    * <br>
    * <br>需通过[getSetting]{@link inputMethod.getSetting}获取InputMethodSetting实例后使用。
    * <br>
@@ -1235,7 +1235,7 @@ declare namespace inputMethod {
      * 订阅输入法及子类型变化监听事件，携带发生输入法变更的用户ID。使用callback异步回调。
      * <br>
      * <br>配对调用：
-     * <br>- 调用onImeChangeWithUserId订阅事件后，必须在使用完毕时调用offImeChangeWithUserId取消订阅。
+      * <br>- 调用onImeChangeWithUserId()订阅事件后，必须在使用完毕时调用offImeChangeWithUserId()取消订阅。
      * <br>- 取消订阅时可以传入callback参数取消指定回调，或不传参数取消所有监听事件。
      * <br>- 不取消订阅可能导致回调事件持续触发和内存泄漏。
      *
@@ -1386,11 +1386,11 @@ declare namespace inputMethod {
      * <br>
      * <br>使用场景：自绘控件（非系统原生编辑框）需要与输入法交互时，必须先调用此接口建立绑定。原生编辑框获焦时系统自动绑定，无需调用此接口。
      * <br>
-     * <br>使用后效果：绑定成功后，自绘控件可调用showTextInput/hideTextInput控制键盘显隐、调用updateCursor/changeSelection同步编辑框状态、订阅输入法事件等。
+      * <br>使用后效果：绑定成功后，自绘控件可调用showTextInput()/hideTextInput()控制键盘显隐、调用updateCursor()/changeSelection()同步编辑框状态、订阅输入法事件等。
      * <br>
      * <br>前提条件/前置操作：自绘控件所在窗口需处于获焦状态，否则绑定会失败。
      * <br>
-     * <br>相关接口间的配合/制约关系：attach必须与detach配对使用。调用attach后才能调用showTextInput、hideTextInput、updateCursor等接口。
+      * <br>相关接口间的配合/制约关系：attach()必须与detach()配对使用。调用attach()后才能调用showTextInput()、hideTextInput()、updateCursor()等接口。
      * <br>
      * <br>相似接口差异点及选取原则：
      * <br>
@@ -1594,7 +1594,7 @@ declare namespace inputMethod {
      * [attach]{@link inputMethod.InputMethodController.attach(showKeyboard: boolean, textConfig: TextConfig, callback: AsyncCallback<void>)}
      * 完成绑定，否则会报12800009错误。
      * <br>
-     * <br>相关接口间的配合/制约关系：showTextInput与hideTextInput必须配对使用。调用hideTextInput退出编辑状态后，需再次调用showTextInput才能重新进入编辑状态。
+      * <br>相关接口间的配合/制约关系：showTextInput()与hideTextInput()必须配对使用。调用hideTextInput()退出编辑状态后，需再次调用showTextInput()才能重新进入编辑状态。
      * <br>
      * <br>相似接口差异点及选取原则：
      * <br>
@@ -1664,18 +1664,18 @@ declare namespace inputMethod {
      * <br>
      * <br>使用场景：自绘控件不再需要输入时调用，如用户点击了编辑框外的区域、切换到其他页面等。
      * <br>
-     * <br>使用后效果：软键盘被隐藏，编辑框退出编辑状态。调用此接口不会解除与输入法的绑定，再次调用showTextInput可重新进入编辑状态。
+      * <br>使用后效果：软键盘被隐藏，编辑框退出编辑状态。调用此接口不会解除与输入法的绑定，再次调用showTextInput()可重新进入编辑状态。
      * <br>
      * <br>前提条件/前置操作：需先调用
      * [attach]{@link inputMethod.InputMethodController.attach(showKeyboard: boolean, textConfig: TextConfig, callback: AsyncCallback<void>)}
-     * 完成绑定，且已调用showTextInput进入编辑状态。
-     * <br>
-     * <br>相关接口间的配合/制约关系：hideTextInput与showTextInput必须配对使用。hideTextInput后如需再次输入，必须先调用showTextInput重新进入编辑状态，不能直接调用其他编辑操作。
-     * <br>
-     * <br>相似接口差异点及选取原则：
-     * <br>
-     * <br>- hideTextInput：面向自绘控件，退出编辑状态但不解除绑定，可再次showTextInput重新进入。适用于自绘控件需要暂时隐藏键盘的场景。
-     * <br>- hideSoftKeyboard：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY。仅隐藏键盘，不改变编辑状态。
+      * 完成绑定，且已调用showTextInput()进入编辑状态。
+      * <br>
+      * <br>相关接口间的配合/制约关系：hideTextInput()与showTextInput()必须配对使用。hideTextInput()后如需再次输入，必须先调用showTextInput()重新进入编辑状态，不能直接调用其他编辑操作。
+      * <br>
+      * <br>相似接口差异点及选取原则：
+      * <br>
+      * <br>- hideTextInput()：面向自绘控件，退出编辑状态但不解除绑定，可再次showTextInput()重新进入。适用于自绘控件需要暂时隐藏键盘的场景。
+      * <br>- hideSoftKeyboard()：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY。仅隐藏键盘，不改变编辑状态。
      * <br>- 选取原则：自绘控件优先使用hideTextInput；系统应用且有特殊需求时使用hideSoftKeyboard。
      * <br>
      * <br> > **说明：**
@@ -1730,9 +1730,9 @@ declare namespace inputMethod {
      * <br>
      * <br>使用场景：自绘控件不再需要与输入法交互时调用（如页面切换、编辑框被销毁等）。
      * <br>
-     * <br>使用后效果：解除绑定后，不能再调用showTextInput、hideTextInput、updateCursor等需要绑定状态的接口。输入法软键盘将被隐藏。
-     * <br>
-     * <br>相关接口间的配合/制约关系：detach必须与attach配对使用。建议在hideTextInput之后调用detach，完整流程为：attach → showTextInput → hideTextInput → 
+      * <br>使用后效果：解除绑定后，不能再调用showTextInput()、hideTextInput()、updateCursor()等需要绑定状态的接口。输入法软键盘将被隐藏。
+      * <br>
+      * <br>相关接口间的配合/制约关系：detach()必须与attach()配对使用。建议在hideTextInput()之后调用detach()，完整流程为：attach() → showTextInput() → hideTextInput() →
      * detach。
      *
      * 原生层绑定或解绑操作无法按序执行时，将中止操作并返回BusinessError 12800003。
@@ -2109,8 +2109,8 @@ declare namespace inputMethod {
      * <br>
      * <br>配合使用：
      * <br>
-     * <br>- 此方法与hideSoftKeyboard配合使用，可实现对软键盘的显示和隐藏控制
-     * <br>- 通常在调用showSoftKeyboard显示软键盘后，可在需要时调用hideSoftKeyboard隐藏软键盘
+      * <br>- 此方法与hideSoftKeyboard()配合使用，可实现对软键盘的显示和隐藏控制
+      * <br>- 通常在调用showSoftKeyboard()显示软键盘后，可在需要时调用hideSoftKeyboard()隐藏软键盘
      * <br>- 需要编辑框与输入法绑定时才能调用
      * <br>
      * <br> > **说明：**
@@ -4147,9 +4147,9 @@ declare namespace inputMethod {
     /**
      * 表示调用者非焦点窗口所属应用导致的失败。
      * <br>
-     * <br>使用场景：应用窗口未获得焦点时调用attach，会返回此失败原因。
-     * <br>
-     * <br>说明：调用attach前需确保应用窗口已获焦。
+      * <br>使用场景：应用窗口未获得焦点时调用attach()，会返回此失败原因。
+      * <br>
+      * <br>说明：调用attach()前需确保应用窗口已获焦。
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 22 dynamic

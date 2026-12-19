@@ -27,7 +27,7 @@
  * <br> >
  * <br> > - 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
  * <br> > 数据类型需与`@ohos.inputMethodEngine`模块的API组合使用——在`InputMethodAbility.createPanel()`创建面板时传入`PanelInfo`指定面板类型和状态。典型使用流程：构造
- * <br> > PanelInfo → 通过createPanel传入 → 系统据此创建对应类型的面板。不同PanelFlag值对应不同的面板行为：固定态面板固定在屏幕底部、悬浮态面板可自由拖动、候选词态面板由开发者自行控制显隐。
+ * <br> > PanelInfo → 通过createPanel()传入 → 系统据此创建对应类型的面板。不同PanelFlag值对应不同的面板行为：固定态面板固定在屏幕底部、悬浮态面板可自由拖动、候选词态面板由开发者自行控制显隐。
  * <br>
  * <br>本模块定义了以下关键Interface和枚举类型：
  * <br>
