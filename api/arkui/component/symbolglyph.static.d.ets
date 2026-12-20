@@ -613,9 +613,10 @@ export declare interface SymbolGlyphAttribute extends CommonMethod {
     default setSymbolGlyphOptions(value?: Resource): this;
 
     /**
-     * Sets the vibrancy mode of the symbol.
+     * Sets the lightening and dimming mode of the icon.
      *
-     * @param { VibrancyMode | undefined } mode - Vibrancy mode of the symbol. If the value is **undefined**, no brightening or darkening is applied.
+     * @param { VibrancyMode | undefined } mode - Brightening and dimming mode of an icon. The value undefined
+     *     indicates that the brightness or dimming mode does not take effect.
      * @returns { SymbolGlyphAttribute }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi

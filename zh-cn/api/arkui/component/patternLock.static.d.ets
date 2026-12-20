@@ -324,8 +324,9 @@ export declare function PatternLock(
  * @param { CustomBuilderT<PatternLockAttribute> } style - PatternLock属性实例。
  * @returns { PatternLockAttribute }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @unpublished
  * @stagemodelonly
- * @since 26.0.0 staticonly
+ * @since 26.0.1 staticonly
  * @noninterop
  */
 @Builder
