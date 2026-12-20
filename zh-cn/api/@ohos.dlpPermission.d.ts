@@ -181,7 +181,7 @@ declare namespace dlpPermission {
          */
         dlpFileAccess: DLPFileAccess;
         /**
-         * 表示DLP文件的详细操作权限，取值范围由不同[ActionFlagType]{@link dlpPermission.ActionFlagType}的组合决定。
+         * 表示DLP文件的详细操作权限，取值范围由不同[ActionFlagType]{@link @ohos.dlpPermission:dlpPermission.ActionFlagType}的组合决定。
          *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @since 10
@@ -241,7 +241,7 @@ declare namespace dlpPermission {
     }
     /**
      * 根据文件的fd，查询该文件是否是DLP文件。使用Promise异步回调。
-     * 
+     *
      * 在文件处理流程中，需要先判断文件是否为DLP文件，再决定后续处理策略（如是否需要通过DLP沙箱打开）。
      *
      * @param { number } fd - 待查询文件的fd（文件描述符）。取值范围为[0, 2<sup>31</sup>-1]。当fd小于0时，抛出错误码19100001；当fd大于2<sup>31</sup>-1时，fd
@@ -258,7 +258,7 @@ declare namespace dlpPermission {
     function isDLPFile(fd: number): Promise<boolean>;
     /**
      * 根据文件的fd，查询该文件是否是DLP文件。调用成功后返回查询结果，true表示是DLP文件，false表示非DLP文件。使用callback异步回调。
-     * 
+     *
      * 在文件处理流程中，需要先判断文件是否为DLP文件，再决定后续处理策略（如是否需要通过DLP沙箱打开）。
      *
      * @param { number } fd - 待查询文件的fd（文件描述符）。取值范围为[0, 2<sup>31</sup>-1]。当fd小于0时，抛出错误码19100001；当fd大于2<sup>31</sup>-1时，fd
@@ -277,8 +277,8 @@ declare namespace dlpPermission {
     /**
      * 查询当前DLP沙箱的权限信息，包括文件授权类型及可执行操作（如查看、编辑、复制等）。仅支持在DLP沙箱应用中调用，使用Promise异步回调。
      *
-     * 建议先调用[isInSandbox](#dlppermissionisinsandbox)判断当前是否处于沙箱环境。
-     * 
+     * 建议先调用[isInSandbox()]{@link @ohos.dlpPermission:dlpPermission.isInSandbox()}判断当前是否处于沙箱环境。
+     *
      * 在DLP沙箱中处理文件时，可根据权限信息判断当前用户可以执行哪些操作，避免调用无权限的功能。
      *
      * @returns { Promise<DLPPermissionInfo> } Promise对象。返回查询的DLP文件的权限信息，无异常则表明查询成功。
@@ -293,7 +293,7 @@ declare namespace dlpPermission {
     function getDLPPermissionInfo(): Promise<DLPPermissionInfo>;
     /**
      * 查询当前DLP沙箱的权限信息。返回的权限信息包括文件的授权类型和可执行的操作权限（如查看、编辑、复制等）。仅支持在DLP沙箱应用中调用。使用callback异步回调。
-     * 
+     *
      * 在DLP沙箱中处理文件时，可根据权限信息判断当前用户可以执行哪些操作，避免调用无权限的功能。
      *
      * @param { AsyncCallback<DLPPermissionInfo> } callback - 回调函数。err为undefined时表示查询成功；否则为错误对象。
@@ -309,7 +309,7 @@ declare namespace dlpPermission {
     function getDLPPermissionInfo(callback: AsyncCallback<DLPPermissionInfo>): void;
     /**
      * 获取指定DLP文件名的原始文件名。该接口为同步接口。
-     * 
+     *
      * 根据原始文件名后缀判断文件类型，选择对应的应用打开。
      *
      * @param { string } fileName - 指定要查询的DLP文件名。长度不超过255字节，超出此范围抛出错误码401。
@@ -323,7 +323,7 @@ declare namespace dlpPermission {
     function getOriginalFileName(fileName: string): string;
     /**
      * 获取DLP文件扩展名。调用成功后返回DLP文件扩展名（如'.dlp'）。接口为同步接口。
-     * 
+     *
      * 用于获取DLP文件的标准扩展名，便于构建DLP文件名或进行文件类型判断。
      *
      * @returns { string } 返回DLP文件扩展名。例如：原文件"test.txt"，加密后的DLP文件名为"test.txt.dlp"，返回扩展名为".dlp"。
@@ -335,7 +335,7 @@ declare namespace dlpPermission {
     function getDLPSuffix(): string;
     /**
      * 监听打开DLP文件。调用成功后，当DLP文件被打开时会触发回调通知当前应用。仅支持在非DLP沙箱应用中调用。
-     * 
+     *
      * 当应用需要在DLP文件打开后执行特定操作（如记录日志、更新界面）时，可注册该监听。
      *
      * @param { 'openDLPFile' } type - 监听事件类型。固定值为'openDLPFile'：打开DLP文件事件。
@@ -353,7 +353,7 @@ declare namespace dlpPermission {
     function on(type: 'openDLPFile', listener: Callback<AccessedDLPFileInfo>): void;
     /**
      * 取消监听打开DLP文件。仅支持在非DLP沙箱应用中调用。调用成功后，将不再接收DLP文件打开事件的通知。
-     * 
+     *
      * 该接口通常在页面销毁或不再需要监听时调用以释放资源。
      *
      * @param { 'openDLPFile' } type - 监听事件类型。固定值为'openDLPFile'：打开DLP文件事件。
@@ -372,7 +372,7 @@ declare namespace dlpPermission {
     function off(type: 'openDLPFile', listener?: Callback<AccessedDLPFileInfo>): void;
     /**
      * 查询当前应用是否运行在DLP沙箱环境。使用Promise异步回调。
-     * 
+     *
      * 该接口用于判断当前应用是否处于DLP沙箱环境，以便决定是否执行沙箱相关的操作或调用沙箱专用接口。
      *
      * @returns { Promise<boolean> } Promise对象。返回true表示当前应用运行在沙箱中，返回false表示当前应用不是运行在沙箱中。
@@ -385,7 +385,7 @@ declare namespace dlpPermission {
     function isInSandbox(): Promise<boolean>;
     /**
      * 查询当前应用是否运行在DLP沙箱环境。使用callback异步回调。
-     * 
+     *
      * 该接口用于判断当前应用是否处于DLP沙箱环境，以便决定是否执行沙箱相关的操作或调用沙箱专用接口。
      *
      * @param { AsyncCallback<boolean> } callback - 回调函数。err为undefined时表示查询成功；否则为错误对象。返回true表示当前应用运行在沙箱中，返回false表示当前应用不是
@@ -400,7 +400,7 @@ declare namespace dlpPermission {
     function isInSandbox(callback: AsyncCallback<boolean>): void;
     /**
      * 查询当前可支持权限设置和校验的文件扩展名类型列表。调用成功后返回支持的文件类型列表，用于判断哪些文件类型可进行DLP权限管理。使用Promise异步回调。
-     * 
+     *
      * 该接口用于获取支持DLP权限管理的文件类型列表，以便决定当前文件是否可以进行加密。
      *
      * @returns { Promise<Array<string>> } Promise对象。返回当前可支持权限设置和校验的文件扩展名类型列表。
@@ -413,7 +413,7 @@ declare namespace dlpPermission {
     function getDLPSupportedFileTypes(): Promise<Array<string>>;
     /**
      * 查询当前可支持权限设置和校验的文件扩展名类型列表。调用成功后返回支持的文件类型列表，用于判断哪些文件类型可进行DLP权限管理。使用callback异步回调。
-     * 
+     *
      * 该接口用于获取支持DLP权限管理的文件类型列表，以便决定当前文件是否可以进行加密。
      *
      * @param { AsyncCallback<Array<string>> } callback - 回调函数。err为undefined时表示查询成功；否则为错误对象。
@@ -461,7 +461,7 @@ declare namespace dlpPermission {
     function setRetentionState(docUris: Array<string>, callback: AsyncCallback<void>): void;
     /**
      * 取消沙箱保留状态，即恢复DLP文件关闭时自动卸载沙箱策略。使用Promise异步回调。
-     * 
+     *
      * 该接口用于取消沙箱保留状态，恢复默认行为以释放系统资源，适用于不再频繁访问DLP文件的场景。
      *
      * @param { Array<string> } docUris - 表示需要取消保留状态的文件uri列表。不对Array长度进行限制，每个string长度不超过4095字节，超出此范围抛出错误码401。
@@ -477,7 +477,7 @@ declare namespace dlpPermission {
     function cancelRetentionState(docUris: Array<string>): Promise<void>;
     /**
      * 取消沙箱保留状态即恢复DLP文件关闭时自动卸载沙箱策略。使用callback异步回调。
-     * 
+     *
      * 该接口用于取消沙箱保留状态，恢复默认行为以释放系统资源，适用于不再频繁访问DLP文件的场景。
      *
      * @param { Array<string> } docUris - 表示需要取消保留状态的文件uri列表。不对Array长度进行限制，每个string长度不超过4095字节，超出此范围抛出错误码401。
@@ -493,7 +493,7 @@ declare namespace dlpPermission {
     function cancelRetentionState(docUris: Array<string>, callback: AsyncCallback<void>): void;
     /**
      * 查询指定应用的保留沙箱信息列表。仅支持在非DLP沙箱应用中调用。使用Promise异步回调。
-     * 
+     *
      * 该接口用于查询指定应用的保留沙箱列表，以便查看或管理当前处于保留状态的沙箱环境。
      *
      * @param { string } [bundleName] - 指定应用包名，用于查询该应用的保留沙箱信息列表。当需要查询其他应用的保留沙箱信息时传入此参数，当需要查询当前应用的保留沙箱信息时可不传此参数。长度范围
@@ -511,7 +511,7 @@ declare namespace dlpPermission {
     function getRetentionSandboxList(bundleName?: string): Promise<Array<RetentionSandboxInfo>>;
     /**
      * 查询指定应用的保留沙箱信息列表。仅支持在非DLP沙箱应用中调用。使用callback异步回调。
-     * 
+     *
      * 该接口用于查询指定应用的保留沙箱列表，以便查看或管理当前处于保留状态的沙箱环境。
      *
      * @param { string } bundleName - 指定应用包名，用于查询该应用的保留沙箱信息列表。长度范围[7, 128]字节，超出此范围抛出错误码401。
@@ -528,7 +528,7 @@ declare namespace dlpPermission {
     function getRetentionSandboxList(bundleName: string, callback: AsyncCallback<Array<RetentionSandboxInfo>>): void;
     /**
      * 查询当前应用的保留沙箱信息列表。使用callback异步回调。
-     * 
+     *
      * 该接口用于查询当前应用的保留沙箱列表，以便查看或管理当前处于保留状态的沙箱环境。仅支持在非DLP沙箱应用中调用。
      *
      * @param { AsyncCallback<Array<RetentionSandboxInfo>> } callback - 回调函数。err为undefined时表示查询成功；否则为错误对象。
@@ -544,7 +544,7 @@ declare namespace dlpPermission {
     function getRetentionSandboxList(callback: AsyncCallback<Array<RetentionSandboxInfo>>): void;
     /**
      * 查询最近访问的DLP文件列表。调用成功后返回文件访问记录，用于追踪和管理DLP文件的使用情况。仅支持在非DLP沙箱应用中调用。使用Promise异步回调。
-     * 
+     *
      * 该接口用于获取最近访问的DLP文件记录列表，便于审计追踪和文件使用情况管理。
      *
      * @returns { Promise<Array<AccessedDLPFileInfo>> } Promise对象。返回最近访问的DLP文件列表。
@@ -559,7 +559,7 @@ declare namespace dlpPermission {
     function getDLPFileAccessRecords(): Promise<Array<AccessedDLPFileInfo>>;
     /**
      * 查询最近访问的DLP文件列表。调用成功后返回文件访问记录，用于追踪和管理DLP文件的使用情况。仅支持在非DLP沙箱应用中调用。使用callback异步回调。
-     * 
+     *
      * 该接口用于获取最近访问的DLP文件记录列表，便于审计追踪和文件使用情况管理。
      *
      * @param { AsyncCallback<Array<AccessedDLPFileInfo>> } callback - 回调函数。err为undefined时表示查询成功；否则为错误对象。
@@ -600,9 +600,9 @@ declare namespace dlpPermission {
     }
     /**
      * 在当前[UIAbility]{@link @ohos.app.ability.UIAbility:UIAbility}界面以无边框形式打开DLP权限管理应用。使用Promise异步回调。
-     * 
+     *
      * 该接口用于拉起DLP权限管理应用配置文件权限，并将用户操作结果返回给调用方。
-     * 
+     *
      * > **说明：**
      * >
      * > 该接口仅支持域账号调用。
@@ -625,9 +625,9 @@ declare namespace dlpPermission {
     function startDLPManagerForResult(context: common.UIAbilityContext, want: Want): Promise<DLPManagerResult>;
     /**
      * 在指定窗口内以无边框形式打开DLP权限管理应用。使用Promise异步回调。
-     * 
+     *
      * 该接口用于拉起DLP权限管理应用配置文件权限，并将用户操作结果返回给调用方。
-     * 
+     *
      * > **说明：**
      * >
      * > 该接口仅支持域账号调用。
@@ -673,7 +673,7 @@ declare namespace dlpPermission {
     }
     /**
      * 查询DLP沙箱聚合策略。使用Promise异步回调。
-     * 
+     *
      * 应用需要获取当前系统的DLP沙箱聚合策略配置时使用此接口。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -690,7 +690,7 @@ declare namespace dlpPermission {
     function getDLPGatheringPolicy(): Promise<GatheringPolicyType>;
     /**
      * 查询DLP沙箱聚合策略。使用callback异步回调。
-     * 
+     *
      * 应用需要获取当前系统的DLP沙箱聚合策略配置时使用此接口。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -742,11 +742,11 @@ declare namespace dlpPermission {
     }
     /**
      * 安装一个应用的DLP沙箱。DLP沙箱为受保护的DLP文件创建独立的运行环境，与原应用进程隔离，确保数据在授权范围内安全流转。沙箱应用继承原应用的功能但仅能访问授权的DLP文件。使用Promise异步回调。
-     * 
-     * 调用installDLPSandbox成功后必须在使用完毕后调用
-     * [uninstallDLPSandbox]{@link dlpPermission.uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number)}
+     *
+     * 调用[installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}成功后必须在使用完毕后调用
+     * [uninstallDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number)}
      * 卸载沙箱。
-     * 
+     *
      * DLP文件管理应用打开受保护文件前，需要先为目标应用安装DLP沙箱。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -770,11 +770,11 @@ declare namespace dlpPermission {
     function installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string): Promise<DLPSandboxInfo>;
     /**
      * 安装一个应用的DLP沙箱。使用callback异步回调。调用成功后，系统为应用创建DLP沙箱环境并返回沙箱信息。
-     * 
-     * 调用installDLPSandbox成功后必须在使用完毕后调用
-     * [uninstallDLPSandbox]{@link dlpPermission.uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number)}
+     *
+     * 调用[installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}成功后必须在使用完毕后调用
+     * [uninstallDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number)}
      * 卸载沙箱。
-     * 
+     *
      * DLP文件管理应用打开受保护文件前，需要先为目标应用安装DLP沙箱。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -798,18 +798,18 @@ declare namespace dlpPermission {
     function installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string, callback: AsyncCallback<DLPSandboxInfo>): void;
     /**
      * 卸载一个应用的DLP沙箱。使用Promise异步回调。调用成功后，系统销毁指定的DLP沙箱环境并释放相关资源。
-     * 
+     *
      * 需要清理对应的沙箱环境时使用此接口。
-     * 
+     *
      * 必须在调用
-     * [installDLPSandbox]{@link dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}
+     * [installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}
      * 安装沙箱后才能调用此方法卸载。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
      * @param { string } bundleName - 应用包名。最小7字节，最大128字节。超出范围时抛出错误码401。
      * @param { number } userId - 当前的用户ID，通过账号子系统获取的系统账号ID，默认主用户ID：100。<br>取值范围为[0, 2<sup>31</sup>-1]，超出范围将被截断。当传入参数值
      *     小于0时，输出错误日志。
-     * @param { number } appIndex - DLP沙箱号，即installDLPSandbox接口调用成功后的返回值，用于标识已安装的DLP沙箱。取值范围为[1000, 1100]，超出范围时输出错误日志。
+     * @param { number } appIndex - DLP沙箱号，即[installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}接口调用成功后的返回值，用于标识已安装的DLP沙箱。取值范围为[1000, 1100]，超出范围时输出错误日志。
      * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
      * @throws { BusinessError } 201 - Permission denied.
      * @throws { BusinessError } 202 - Non-system applications use system APIs.
@@ -825,18 +825,18 @@ declare namespace dlpPermission {
     function uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number): Promise<void>;
     /**
      * 卸载一个应用的DLP沙箱。使用callback异步回调。调用成功后，系统销毁指定的DLP沙箱环境并释放相关资源。
-     * 
+     *
      * 需要清理沙箱环境时使用此接口。
-     * 
+     *
      * 必须在调用
-     * [installDLPSandbox]{@link dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}
+     * [installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}
      * 安装沙箱后才能调用此方法卸载。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
      * @param { string } bundleName - 应用包名。最小7字节，最大128字节。超出范围时抛出错误码401。
      * @param { number } userId - 当前的用户ID，通过账号子系统获取的系统账号ID，默认主用户ID：100。取值范围为[0, 2<sup>31</sup>-1]，超出范围将被截断。当传入参数值小于0
      *     时，输出错误日志。
-     * @param { number } appIndex - DLP沙箱号，即installDLPSandbox接口调用成功后的返回值，用于标识已安装的DLP沙箱。取值范围为[1000, 1100]，超出范围时输出错误日志。
+     * @param { number } appIndex - DLP沙箱号，即[installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}接口调用成功后的返回值，用于标识已安装的DLP沙箱。取值范围为[1000, 1100]，超出范围时输出错误日志。
      * @param { AsyncCallback<void> } callback - 回调函数。当卸载DLP沙箱成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission denied.
      * @throws { BusinessError } 202 - Non-system applications use system APIs.
@@ -877,10 +877,10 @@ declare namespace dlpPermission {
     }
     /**
      * 注册监听DLP沙箱卸载事件，用于感知沙箱环境的变化。注册成功后，当DLP沙箱被卸载时，系统会通过回调函数通知应用。
-     * 
-     * 调用on注册监听后，建议在不需要监听时调用
-     * [off]{@link dlpPermission.off(type: 'uninstallDLPSandbox', listener?: Callback<DLPSandboxState>)}取消监听释放资源。
-     * 
+     *
+     * 调用[on('uninstallDLPSandbox')]{@link @ohos.dlpPermission:dlpPermission.on(type: 'uninstallDLPSandbox', listener: Callback<DLPSandboxState>)}注册监听后，建议在不需要监听时调用
+     * [off('uninstallDLPSandbox')]{@link @ohos.dlpPermission:dlpPermission.off(type: 'uninstallDLPSandbox', listener?: Callback<DLPSandboxState>)}取消监听释放资源。
+     *
      * DLP管理应用需要追踪沙箱的创建和销毁状态，以便维护沙箱列表或执行相关的清理操作。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -900,10 +900,10 @@ declare namespace dlpPermission {
     function on(type: 'uninstallDLPSandbox', listener: Callback<DLPSandboxState>): void;
     /**
      * 取消监听DLP沙箱卸载事件。调用成功后，应用不再接收DLP沙箱卸载事件的回调通知。
-     * 
-     * 必须在调用[on]{@link dlpPermission.on(type: 'uninstallDLPSandbox', listener: Callback<DLPSandboxState>)}注册监听后才能调用此方法取消
+     *
+     * 必须在调用[on('uninstallDLPSandbox')]{@link @ohos.dlpPermission:dlpPermission.on(type: 'uninstallDLPSandbox', listener: Callback<DLPSandboxState>)}注册监听后才能调用此方法取消
      * 监听。
-     * 
+     *
      * DLP管理应用退出或不再需要追踪沙箱状态变化时，取消事件订阅以释放监听资源。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1142,9 +1142,9 @@ declare namespace dlpPermission {
     }
     /**
      * 管理DLPFile的实例，表示一个DLP文件对象，需要通过
-     * [generateDLPFile]{@link dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}
-     * /[openDLPFile]{@link dlpPermission.openDLPFile(ciphertextFd: number, appId: string)}获取DLPFile的实例。DLPFile对象代表一个已打开
-     * 的DLP文件句柄，封装了对DLP文件的所有操作接口。对象在使用完毕后必须调用[closeDLPFile]{@link dlpPermission.DLPFile.closeDLPFile()}方法释放资源，避免文件句柄泄漏。
+     * [generateDLPFile()]{@link @ohos.dlpPermission:dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}
+     * /[openDLPFile()]{@link @ohos.dlpPermission:dlpPermission.openDLPFile(ciphertextFd: number, appId: string)}获取DLPFile的实例。DLPFile对象代表一个已打开
+     * 的DLP文件句柄，封装了对DLP文件的所有操作接口。对象在使用完毕后必须调用[closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()}方法释放资源，避免文件句柄泄漏。
      * DLPFile对象在跨进程传递时，需要进行授权。
      *
      * @syscap SystemCapability.Security.DataLossPrevention
@@ -1163,10 +1163,10 @@ declare namespace dlpPermission {
         /**
          * 在FUSE文件系统（Filesystem in Userspace）添加link文件。FUSE是一种用户空间文件系统框架，允许在用户空间实现自定义文件系统逻辑。link文件是FUSE中映射到DLP密文的虚拟文件，对该文
          * 件的读写操作会同步到实际DLP文件。使用Promise异步回调。
-         * 
-         * 在调用addDLPLinkFile后需要调用
-         * [deleteDLPLinkFile]{@link dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)}移除DLP link文件。
-         * 
+         *
+         * 在调用[addDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)}后需要调用
+         * [deleteDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)}移除DLP link文件。
+         *
          * DLP应用需要通过标准文件接口访问加密文件内容时，先添加link文件将DLP文件映射为虚拟明文文件，应用可像操作普通文件一样读写该link文件。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1188,10 +1188,10 @@ declare namespace dlpPermission {
         addDLPLinkFile(linkFileName: string): Promise<void>;
         /**
          * 在FUSE文件系统添加link文件。使用callback异步回调。调用成功后，在FUSE文件系统中创建一个映射到DLP文件密文的虚拟文件。
-         * 
-         * 在调用addDLPLinkFile后需要调用
-         * [deleteDLPLinkFile]{@link dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)}移除DLP link文件。
-         * 
+         *
+         * 在调用[addDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)}后需要调用
+         * [deleteDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)}移除DLP link文件。
+         *
          * DLP应用需要通过标准文件接口访问加密文件内容时使用此接口。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1213,9 +1213,9 @@ declare namespace dlpPermission {
         addDLPLinkFile(linkFileName: string, callback: AsyncCallback<void>): void;
         /**
          * 停止FUSE关联读写。使用Promise异步回调。调用成功后，暂停对link文件的读写操作。
-         * 
-         * 调用stopFuseLink暂停FUSE关联读写后，必须调用[resumeFuseLink]{@link dlpPermission.DLPFile.resumeFuseLink()}恢复读写功能。
-         * 
+         *
+         * 调用[stopFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.stopFuseLink()}暂停FUSE关联读写后，必须调用[resumeFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.resumeFuseLink()}恢复读写功能。
+         *
          * 在删除link文件前，需要先停止关联读写以确保文件操作安全。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1233,9 +1233,9 @@ declare namespace dlpPermission {
         stopFuseLink(): Promise<void>;
         /**
          * 停止FUSE关联读写。使用callback异步回调。调用成功后，暂停对link文件的读写操作。
-         * 
-         * 调用stopFuseLink暂停FUSE关联读写后，必须调用[resumeFuseLink]{@link dlpPermission.DLPFile.resumeFuseLink()}恢复读写功能。
-         * 
+         *
+         * 调用[stopFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.stopFuseLink()}暂停FUSE关联读写后，必须调用[resumeFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.resumeFuseLink()}恢复读写功能。
+         *
          * 删除link文件前需要暂停读写关联。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1254,9 +1254,9 @@ declare namespace dlpPermission {
         stopFuseLink(callback: AsyncCallback<void>): void;
         /**
          * 恢复FUSE关联读写。使用Promise异步回调。调用成功后，恢复对link文件的读写操作。 
-         * 
-         * 必须在调用[stopFuseLink]{@link dlpPermission.DLPFile.stopFuseLink()}暂停读写后才能调用此方法恢复读写功能。
-         * 
+         *
+         * 必须在调用[stopFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.stopFuseLink()}暂停读写后才能调用此方法恢复读写功能。
+         *
          * link文件替换完成后，需要恢复读写关联以继续正常的文件访问。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1274,9 +1274,9 @@ declare namespace dlpPermission {
         resumeFuseLink(): Promise<void>;
         /**
          * 恢复FUSE关联读写，使用callback异步回调。调用成功后，恢复对link文件的读写操作。
-         * 
-         * 必须在调用[stopFuseLink]{@link dlpPermission.DLPFile.stopFuseLink()}暂停读写后才能调用此方法恢复读写功能。
-         * 
+         *
+         * 必须在调用[stopFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.stopFuseLink()}暂停读写后才能调用此方法恢复读写功能。
+         *
          * link文件替换完成后需要恢复读写关联。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1295,7 +1295,7 @@ declare namespace dlpPermission {
         resumeFuseLink(callback: AsyncCallback<void>): void;
         /**
          * 替换link文件。使用Promise异步回调。调用成功后，使用新的link文件名替换当前link文件。需要先创建link文件并停止FUSE读写，才能执行此操作。
-         * 
+         *
          * 需要切换访问不同的DLP文件时，通过替换link文件实现文件映射的切换。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1317,7 +1317,7 @@ declare namespace dlpPermission {
         replaceDLPLinkFile(linkFileName: string): Promise<void>;
         /**
          * 替换link文件，使用callback异步回调。调用成功后，使用新的link文件名替换当前link文件。
-         * 
+         *
          * 需要切换访问不同的DLP文件时替换link文件。需要先创建link文件并停止FUSE读写，才能执行此操作。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1339,10 +1339,10 @@ declare namespace dlpPermission {
         replaceDLPLinkFile(linkFileName: string, callback: AsyncCallback<void>): void;
         /**
          * 删除FUSE文件系统中创建的link文件。使用Promise异步回调。调用成功后，从FUSE文件系统中移除指定的link文件。
-         * 
-         * 在调用deleteDLPLinkFile前需要调用[addDLPLinkFile]{@link dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)}添加
+         *
+         * 在调用[deleteDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)}前需要调用[addDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)}添加
          * DLP link文件。
-         * 
+         *
          * DLP文件访问结束后清理link文件映射时使用此接口。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1364,10 +1364,10 @@ declare namespace dlpPermission {
         deleteDLPLinkFile(linkFileName: string): Promise<void>;
         /**
          * 删除FUSE文件系统中创建的link文件，使用callback异步回调。调用成功后，从FUSE文件系统中移除指定的link文件。
-         * 
-         * 在调用deleteDLPLinkFile前需要调用[addDLPLinkFile]{@link dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)}添加
+         *
+         * 在调用[deleteDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)}前需要调用[addDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)}添加
          * DLP link文件。
-         * 
+         *
          * DLP文件访问结束后清理link文件映射时使用此接口。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1389,7 +1389,7 @@ declare namespace dlpPermission {
         deleteDLPLinkFile(linkFileName: string, callback: AsyncCallback<void>): void;
         /**
          * 移除DLP文件的权限控制，恢复成明文文件。使用Promise异步回调。
-         * 
+         *
          * 文件所有者决定取消文件的DLP保护时使用此接口，将其转换为普通文件以便自由分享。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1418,7 +1418,7 @@ declare namespace dlpPermission {
         recoverDLPFile(plaintextFd: number): Promise<void>;
         /**
          * 移除DLP文件的权限控制，恢复成明文文件，使用callback异步回调。
-         * 
+         *
          * 文件所有者决定取消文件的DLP保护时使用此接口。
          *
          * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1447,12 +1447,12 @@ declare namespace dlpPermission {
         recoverDLPFile(plaintextFd: number, callback: AsyncCallback<void>): void;
         /**
          * 关闭DLPFile，释放对象。使用Promise异步回调。
-         * 
-         * 调用[openDLPFile]{@link dlpPermission.openDLPFile(ciphertextFd: number, appId: string)}成功后返回DLPFile对象，必须在使用完毕后调
-         * 用closeDLPFile()释放资源。
-         * 
+         *
+         * 调用[openDLPFile()]{@link @ohos.dlpPermission:dlpPermission.openDLPFile(ciphertextFd: number, appId: string)}成功后返回DLPFile对象，必须在使用完毕后调
+         * 用[closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()}释放资源。
+         *
          * 文件所有者决定关闭DLP文件时使用此接口。
-         * 
+         *
          * > **说明：**
          * >
          * > dlpFile不再使用，应该关闭释放内存，且对象不应继续使用。
@@ -1472,12 +1472,12 @@ declare namespace dlpPermission {
         closeDLPFile(): Promise<void>;
         /**
          * 关闭DLPFile，释放对象，使用callback异步回调。
-         * 
-         * 调用[generateDLPFile](#dlppermissiongeneratedlpfile)/[openDLPFile](#dlppermissionopendlpfile11)成功后返回DLPFile对象，
-         * 必须在使用完毕后调用closeDLPFile()释放资源。
-         * 
+         *
+         * 调用[generateDLPFile()]{@link @ohos.dlpPermission:dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}/[openDLPFile()]{@link @ohos.dlpPermission:dlpPermission.openDLPFile(ciphertextFd: number, appId: string)}成功后返回DLPFile对象，
+         * 必须在使用完毕后调用[closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()}释放资源。
+         *
          * 文件所有者决定关闭DLP文件时使用此接口。
-         * 
+         *
          * > **说明：**
          * >
          * > dlpFile不再使用，应该关闭释放内存，且对象不应继续使用。
@@ -1499,8 +1499,8 @@ declare namespace dlpPermission {
     }
     /**
      * DLP管理应用调用该接口，将明文文件加密生成DLPFile管理对象，对象仅在授权列表内的用户可以打开，授权又分为完全控制权限和只读权限。使用Promise异步回调。
-     * 
-     * 调用generateDLPFile成功后返回DLPFile对象，必须在使用完毕后调用closeDLPFile释放资源。
+     *
+     * 调用[generateDLPFile()]{@link @ohos.dlpPermission:dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}成功后返回DLPFile对象，必须在使用完毕后调用[closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()}释放资源。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
      * @param { number } plaintextFd - 待加密明文文件的fd。取值范围为[0, 2<sup>31</sup>-1]。当fd小于0时，打印错误日志，函数停止运行；当fd大于2<sup>31</sup>-1
@@ -1528,9 +1528,9 @@ declare namespace dlpPermission {
     function generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty): Promise<DLPFile>;
     /**
      * DLP管理应用调用该接口，将明文文件加密生成权限受控文件。仅授权列表内的用户可以打开该文件，授权又分为完全控制权限和只读权限。获取DLPFile管理对象，使用callback异步回调。使用完DLPFile对象后，应调用
-     * [closeDLPFile](#closedlpfile)释放对象，避免资源泄漏。
-     * 
-     * 调用generateDLPFile()成功后返回DLPFile对象，必须在使用完毕后调用closeDLPFile()释放资源。
+     * [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()}释放对象，避免资源泄漏。
+     *
+     * 调用[generateDLPFile()]{@link @ohos.dlpPermission:dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}成功后返回DLPFile对象，必须在使用完毕后调用[closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()}释放资源。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
      * @param { number } plaintextFd - 待加密明文文件的fd。取值范围为[0, 2<sup>31</sup>-1]。当fd小于0时，打印错误日志，函数停止运行；当fd大于2<sup>31</sup>-1
@@ -1558,9 +1558,9 @@ declare namespace dlpPermission {
     function generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty, callback: AsyncCallback<DLPFile>): void;
     /**
      * DLP管理应用调用该接口，打开DLP文件。调用成功后返回DLPFile管理对象，可用于管理DLP文件的权限和进行相关操作。使用Promise异步回调。
-     * 
-     * 调用openDLPFile()成功后返回DLPFile对象，必须在使用完毕后调用[closeDLPFile]{@link dlpPermission.DLPFile.closeDLPFile()}释放资源。
-     * 
+     *
+     * 调用[openDLPFile()]{@link @ohos.dlpPermission:dlpPermission.openDLPFile(ciphertextFd: number, appId: string)}成功后返回DLPFile对象，必须在使用完毕后调用[closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()}释放资源。
+     *
      * DLP管理应用或授权应用需要访问受保护的DLP文件内容时，先打开文件获取管理对象。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1590,7 +1590,7 @@ declare namespace dlpPermission {
      */
     function openDLPFile(ciphertextFd: number, appId: string): Promise<DLPFile>;
     /**
-     * DLP管理应用调用该接口，打开DLP文件。使用callback异步回调。调用成功后返回DLPFile管理对象，可用于管理DLP文件的权限和进行相关操作。使用完DLPFile对象后，应调用closeDLPFile释放对象，避免资
+     * DLP管理应用调用该接口，打开DLP文件。使用callback异步回调。调用成功后返回DLPFile管理对象，可用于管理DLP文件的权限和进行相关操作。使用完DLPFile对象后，应调用[closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()}释放对象，避免资
      * 源泄漏。
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1622,7 +1622,7 @@ declare namespace dlpPermission {
     function openDLPFile(ciphertextFd: number, appId: string, callback: AsyncCallback<DLPFile>): void;
     /**
      * 设置沙箱应用配置信息，配置信息为JSON字符串格式，具体内容由应用自行设置。调用成功后，沙箱应用将按照配置信息运行。使用Promise异步回调。仅支持在非DLP沙箱应用中调用。
-     * 
+     *
      * 该接口用于设置沙箱应用的配置信息，以便应用按需传递自定义参数。
      *
      * @param { string } configInfo - 沙箱应用配置信息。长度不超过4194303字节，超出此范围抛出错误码401。
@@ -1641,7 +1641,7 @@ declare namespace dlpPermission {
     function setSandboxAppConfig(configInfo: string): Promise<void>;
     /**
      * 清理沙箱应用配置信息。调用成功后，沙箱应用配置将被清除，恢复默认状态。使用Promise异步回调。
-     * 
+     *
      * 该接口用于清理沙箱应用的配置信息，恢复默认状态以防止配置残留影响后续使用。仅支持在非DLP沙箱应用中调用。
      *
      * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
@@ -1657,7 +1657,7 @@ declare namespace dlpPermission {
     function cleanSandboxAppConfig(): Promise<void>;
     /**
      * 获取沙箱应用配置信息，使用Promise异步回调。
-     * 
+     *
      * 该接口用于获取沙箱应用的配置信息，便于读取或验证当前的配置状态。
      *
      * @returns { Promise<string> } Promise对象。返回沙箱应用配置信息。长度小于4194304字节。
@@ -1672,9 +1672,9 @@ declare namespace dlpPermission {
     /**
      * 查询当前系统是否提供加密保护特性，仅支持企业设备且需[MDM（Mobile Device Management，移动设备管理）](docroot://mdm/mdm-kit-intro.md)配置使能。调用成功后返回查询结果，
      * 用于判断系统是否支持DLP加密功能。使用Promise异步回调。
-     * 
+     *
      * 该接口用于判断当前系统是否支持DLP加密功能，以便在不支持的设备上做兼容处理或功能降级。
-     * 
+     *
      * > **说明：**
      * >
      * > 该接口由[MDM](docroot://mdm/mdm-kit-intro.md)配置使能，且使能场景为企业设备。其他设备（如消费者终端设备）无需关注该接口，如若调用该接口，则返回值为false。
@@ -1743,9 +1743,9 @@ declare namespace dlpPermission {
     }
     /**
      * 将明文文件加密生成企业账号DLP文件，仅支持企业账号调用。使用Promise异步回调。
-     * 
+     *
      * 用于将明文文件加密生成企业账号的DLP权限受控文件，实现企业级的文件权限管理。
-     * 
+     *
      * > **说明：**
      * >
      * > 该接口仅支持企业账号调用，需要企业自行搭建企业账号服务器配套使用。使用该接口可以将明文文件加密生成权限受控文件，由企业服务器管控账号是否有权限解密该文件。
@@ -1777,11 +1777,11 @@ declare namespace dlpPermission {
      */
     function generateDlpFileForEnterprise(plaintextFd: number, dlpFd: number, property: DLPProperty, customProperty: CustomProperty): Promise<void>;
     /**
-     * 在DLP文件中解析文件头，获取DLP明文策略。返回的策略JSON字符串包含[DLPProperty]{@link dlpPermission.DLPProperty}和
-     * [CustomProperty]{@link dlpPermission.CustomProperty}信息。使用Promise异步回调。
-     * 
+     * 在DLP文件中解析文件头，获取DLP明文策略。返回的策略JSON字符串包含[DLPProperty]{@link @ohos.dlpPermission:dlpPermission.DLPProperty}和
+     * [CustomProperty]{@link @ohos.dlpPermission:dlpPermission.CustomProperty}信息。使用Promise异步回调。
+     *
      * 该接口可用于在查看DLP文件权限配置等场景中，获取文件的策略信息以便进行分析。
-     * 
+     *
      * > **说明：**
      * >
      * > 该接口仅支持企业账号调用。
@@ -1811,9 +1811,9 @@ declare namespace dlpPermission {
     function queryDlpPolicy(dlpFd: number): Promise<string>;
     /**
      * 将DLP文件解密生成明文文件，仅支持企业账号调用。使用Promise异步回调。
-     * 
+     *
      * 该接口用于将DLP加密文件解密为明文文件，适用于拥有者权限用户导出或迁移文件。
-     * 
+     *
      * > **说明：**
      * >
      * > 该接口仅支持企业账号调用，需要企业自行搭建企业账号服务器配套使用。由企业服务器管控账号是否有权限解密DLP文件。
@@ -1860,9 +1860,9 @@ declare namespace dlpPermission {
     }
     /**
      * 设置企业应用防护策略。调用成功后，企业应用的DLP防护将按照设置的策略执行。
-     * 
+     *
      * 该接口可用于企业管理员配置DLP安全策略，以统一管理企业数据安全防护规则。
-     * 
+     *
      * > **说明：**
      * >
      * > 该接口仅支持企业账号调用。
@@ -1880,12 +1880,12 @@ declare namespace dlpPermission {
      */
     function setEnterprisePolicy(policy: EnterprisePolicy): void;
     /**
-     * 被用于registerPlugin接口中，将回调能力注册到SA（System Ability）中。
-     * 
+     * 被用于[registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin}接口中，将回调能力注册到SA（System Ability）中。
+     *
      * > **说明：**
      * >
-     * > [registerPlugin]{@link dlpPermission.DlpConnManager.registerPlugin}接口的参数需要继承该接口，
-     * > [connectServer]{@link dlpPermission.DlpConnPlugin.connectServer}由SA（System Ability）侧调用，通过callback进行回传参数。
+     * > [registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin}接口的参数需要继承该接口，
+     * > [connectServer()]{@link @ohos.dlpPermission:dlpPermission.DlpConnPlugin.connectServer}由SA（System Ability）侧调用，通过callback进行回传参数。
      *
      * @syscap SystemCapability.Security.DataLossPrevention
      * @since 21
@@ -1893,12 +1893,12 @@ declare namespace dlpPermission {
     export interface DlpConnPlugin {
         /**
          * 该函数提供给SA（System Ability）侧调用，处理完连接云端服务的请求后，通过callback将结果返回给SA（System Ability）。
-         * 
+         *
          * 该接口可用于企业账号认证、云端权限验证等场景，实现SA与云服务器的通信能力，完成权限校验或账号验证流程。
-         * 
+         *
          * > **说明：**
          * >
-         * > connectServer接口代表系统能力侧向前端通信的一次调用。
+         * > [connectServer()]{@link @ohos.dlpPermission:dlpPermission.DlpConnPlugin.connectServer}接口代表系统能力侧向前端通信的一次调用。
          *
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE [since 21 - 24]
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE or ohos.permission.ACCESS_DLP_SERVICE [since 26.0.0]
@@ -1915,18 +1915,18 @@ declare namespace dlpPermission {
         connectServer(requestId: string, requestData: string, callback: Callback<string>): void;
     }
     /**
-     * 用于调用registerPlugin和unregisterPlugin接口，在SA（System Ability）中注册或注销回调能力。
-     * 
+     * 用于调用[registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin}和[unregisterPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.unregisterPlugin}接口，在SA（System Ability）中注册或注销回调能力。
+     *
      * > **说明：**
      * >
-     * > registerPlugin接口将回调能力注册进SA（System Ability），而unregisterPlugin接口将回调能力从SA（System Ability）中注销。
+     * > [registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin}接口将回调能力注册进SA（System Ability），而[unregisterPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.unregisterPlugin}接口将回调能力从SA（System Ability）中注销。
      *
      * @syscap SystemCapability.Security.DataLossPrevention
      * @since 21
      */
     export class DlpConnManager {
         /**
-         * [DlpConnManager]{@link dlpPermission.DlpConnManager} 实例化时的构造函数。
+         * [DlpConnManager]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager} 实例化时的构造函数。
          *
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE [since 21 - 24]
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE or ohos.permission.ACCESS_DLP_SERVICE [since 26.0.0]
@@ -1939,14 +1939,14 @@ declare namespace dlpPermission {
         constructor();
         /**
          * 该接口提供将回调注册到SA（System Ability）侧的功能。
-         * 
+         *
          * > **说明：**
          * >
-         * > registerPlugin将plugin注册到SA（System Ability）侧，待SA（System Ability）调用。
+         * > [registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin}将plugin注册到SA（System Ability）侧，待SA（System Ability）调用。
          *
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE [since 21 - 24]
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE or ohos.permission.ACCESS_DLP_SERVICE [since 26.0.0]
-         * @param { DlpConnPlugin } plugin - 回调插件对象，用于注册回调能力到SA（System Ability）侧。需要继承DlpConnPlugin接口并实现connectServer方法，以
+         * @param { DlpConnPlugin } plugin - 回调插件对象，用于注册回调能力到SA（System Ability）侧。需要继承DlpConnPlugin接口并实现[connectServer()]{@link @ohos.dlpPermission:dlpPermission.DlpConnPlugin.connectServer}方法，以
          *     便SA侧调用时能够通过回调返回处理结果。
          * @returns { number } 注册结果，返回该回调的唯一标识ID。取值范围为[0, 2<sup>53</sup>-1]。
          * @throws { BusinessError } 201 - Permission denied.
@@ -1962,12 +1962,12 @@ declare namespace dlpPermission {
         static registerPlugin(plugin: DlpConnPlugin): number;
         /**
          * 提供将回调从SA（System Ability）侧注销的能力。
-         * 
+         *
          * 该接口可用于应用退出时注销回调以释放资源。
-         * 
+         *
          * > **说明：**
          * >
-         * > unregisterPlugin将plugin从SA（System Ability）侧注销。
+         * > [unregisterPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.unregisterPlugin}将plugin从SA（System Ability）侧注销。
          *
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE [since 21 - 24]
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE or ohos.permission.ACCESS_DLP_SERVICE [since 26.0.0]
@@ -1985,12 +1985,12 @@ declare namespace dlpPermission {
     }
     /**
      * 查询已打开且符合指定选项的企业DLP文件的URI列表。使用Promise异步回调。
-     * 
+     *
      * 在需要管理或追踪当前应用已打开的企业DLP文件时调用该接口，可用于文件状态检查、资源管理等场景。
-     * 
+     *
      * > **说明：**
      * >
-     * > - 该接口仅能查询调用方应用通过[generateDlpFileForEnterprise]{@link dlpPermission.generateDlpFileForEnterprise}生成的企业DLP文件，无法查询
+     * > - 该接口仅能查询调用方应用通过[generateDlpFileForEnterprise()]{@link @ohos.dlpPermission:dlpPermission.generateDlpFileForEnterprise}生成的企业DLP文件，无法查询
      * > 其他应用生成的企业DLP文件。
      * >
      * > - 相同分类标签的只读企业DLP文件在同一个沙箱中打开。如果一个沙箱中打开了多个相同标签的只读企业DLP文件，则查询结果返回所有该沙箱打开过文件的URI（包括手动关闭的文件）。
@@ -2010,12 +2010,12 @@ declare namespace dlpPermission {
     function queryOpenedEnterpriseDlpFiles(options?: DlpFileQueryOptions): Promise<Array<string>>;
     /**
      * 关闭当前打开的所有符合指定选项的企业DLP文件。使用Promise异步回调。
-     * 
+     *
      * 在需要批量关闭企业DLP文件、清理文件资源或应用退出前释放文件句柄时调用该接口。
-     * 
+     *
      * > **说明：**
      * >
-     * > 该接口仅能关闭调用方应用通过[generateDlpFileForEnterprise]{@link dlpPermission.generateDlpFileForEnterprise}生成的企业DLP文件。
+     * > 该接口仅能关闭调用方应用通过[generateDlpFileForEnterprise()]{@link @ohos.dlpPermission:dlpPermission.generateDlpFileForEnterprise}生成的企业DLP文件。
      *
      * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE
      * @param { DlpFileQueryOptions } [options] - 企业DLP文件的查询选项。当需要按分类标签筛选关闭特定企业DLP文件时传入此参数，当需要关闭所有企业DLP文件时可不传此参数。不传入或传入空
@@ -2073,11 +2073,11 @@ declare namespace dlpPermission {
 
     /**
      * 获取当前用户受企业DLP控制的应用程序列表。使用Promise异步回调。
-     * 
+     *
      * > **说明：**
      * >
      * > 该接口仅能查询通过
-     * > [setControlledAppLists]{@link dlpPermission.setControlledAppLists(appLists: Array<string>, userId?: number)}
+     * > [setControlledAppLists()]{@link @ohos.dlpPermission:dlpPermission.setControlledAppLists}
      * > 设置的受企业DLP控制的应用程序列表。
      *
      * @permission ohos.permission.DLP_POLICY_MANAGER
@@ -2093,7 +2093,7 @@ declare namespace dlpPermission {
 
     /**
      * 可以执行的插件命令枚举。
-     * 
+     *
      * @syscap SystemCapability.Security.DataLossPrevention
      * @stagemodelonly
      * @since 26.0.1
@@ -2101,7 +2101,7 @@ declare namespace dlpPermission {
     export enum PluginCmd {
         /**
          * 表示安装插件的命令。
-         * 
+         *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @stagemodelonly
          * @since 26.0.1
@@ -2110,7 +2110,7 @@ declare namespace dlpPermission {
 
         /**
          * 表示安装配置文件的命令。
-         * 
+         *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @stagemodelonly
          * @since 26.0.1
@@ -2119,7 +2119,7 @@ declare namespace dlpPermission {
 
         /**
          * 表示安装后缀过滤文件的命令。
-         * 
+         *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @stagemodelonly
          * @since 26.0.1
@@ -2128,7 +2128,7 @@ declare namespace dlpPermission {
         
         /**
          * 表示卸载插件的命令。
-         * 
+         *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @stagemodelonly
          * @since 26.0.1
@@ -2137,7 +2137,7 @@ declare namespace dlpPermission {
 
         /**
          * 表示查询透明加解密状态的命令。
-         * 
+         *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @stagemodelonly
          * @since 26.0.1
@@ -2146,7 +2146,7 @@ declare namespace dlpPermission {
 
         /**
          * 表示向插件发送通用数据的命令。
-         * 
+         *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @stagemodelonly
          * @since 26.0.1
