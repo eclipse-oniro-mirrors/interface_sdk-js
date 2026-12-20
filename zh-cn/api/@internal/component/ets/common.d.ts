@@ -17753,7 +17753,7 @@ declare interface MenuGridStyleOptions {
 }
 
 /**
- * 菜单项的信息。
+ * 配置系统菜单的视觉表现选项，支持设置新材质下菜单的非线性动画模式（扭曲效果）及流光动画模式，提升菜单展示的交互体验与视觉质感。
  * 
  * **表1：同时设置offset与placement时菜单的偏移位置** 
  * 
@@ -25022,9 +25022,13 @@ declare class CommonMethod<T> {
   /**
    * Tips控制。
    *
-   * @param { TipsMessageType } message
-   * @param { TipsOptions } [options]
-   * @returns { T }
+   * > **说明：**
+   * >
+   * > 当绑定**bindTips**的组件设置通用属性[enabled]{@link CommonMethod#enabled}为**false**时，仍支持弹出悬浮气泡。
+   *
+   * @param { TipsMessageType } message - 悬浮气泡信息内容。
+   * @param { TipsOptions } [options] - 配置悬浮气泡的参数。
+   * @returns { T } 返回当前组件。
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25035,14 +25039,17 @@ declare class CommonMethod<T> {
 
   /**
    * Popup控制。
-   * <p><strong>NOTE</strong>:
-   * <br>The popup can be displayed only after the entire page is fully constructed. Therefore, to avoid incorrect
-   * display positions and shapes, do not set this parameter to true while the page is still being constructed.
-   * </p>
    *
-   * @param { PopupOptions } popup [since 7 - 7]
-   * @param { PopupOptions | CustomPopupOptions } popup [since 8]
-   * @returns { T }
+   * > **说明：**
+   * >
+   * > - 不支持在输入法类型窗口中使用子窗（showInSubWindow为true）的bindPopup，详情见输入法框架的约束与限制说明createPanel。
+   * > - 该接口不能在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   * > - 请等待页面全部构建完成后再展示Popup气泡，不要在页面构建中将show设置为true，否则会导致Popup气泡显示位置及形状错误。
+   *
+   * @param { boolean } show - 气泡显示状态。<br/>true：弹出气泡；false：关闭气泡。<br/>默认值：false
+   * @param { PopupOptions } popup [since 7 - 7] - 配置弹出气泡的参数。
+   * @param { PopupOptions | CustomPopupOptions } popup [since 8] - 配置弹出气泡的参数。
+   * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 11]
    * @atomicservice [since 11]
@@ -25063,7 +25070,7 @@ declare class CommonMethod<T> {
    *     action: () => void }[] | CustomBuilder } content - 表示菜单的内容。[since 7 - 10]
    * @param { MenuOptions } [options] - 表示菜单的选项。
    * @param { Array<MenuElement> | CustomBuilder } content - 表示菜单的内容。[since 11]
-   * @returns { T }
+   * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -25077,7 +25084,7 @@ declare class CommonMethod<T> {
    * @param { boolean } isShow true表示显示菜单，false表示隐藏菜单，默认值为false。
    * @param { Array<MenuElement> | CustomBuilder } content - 表示菜单的内容。
    * @param { MenuOptions } [options] - 表示菜单的选项。
-   * @returns { T }
+   * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25099,7 +25106,7 @@ declare class CommonMethod<T> {
    * @param { ResponseType } responseType - 表示上下文菜单的响应类型，用鼠标设备长按
    *     不支持。
    * @param { ContextMenuOptions } [options] - 表示上下文菜单的选项。
-   * @returns { T }
+   * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -25111,11 +25118,17 @@ declare class CommonMethod<T> {
    * 将上下文菜单绑定到此组件，当用户长按或右键单击
    * 组件，支持自定义或固定样式的菜单项。
    *
+   * > **说明：**
+   * >
+   * > - **bindContextMenuByResponseType**（默认在子窗口中实现）在输入法窗口中不支持。
+   * > - 该接口不能在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   * > - 当**responseType**为**ResponseType.RightClick**时，不支持鼠标设备长按。
+   *
    * @param { CustomBuilder | Array<MenuElement> } content - 上下文菜单的内容。
    * @param { ResponseType } responseType - 上下文菜单响应类型。用鼠标设备长按
    *     不支持。
    * @param { ContextMenuOptions } [options] - 上下文菜单选项。
-   * @returns { T }
+   * @returns { T } 返回当前组件。
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25128,9 +25141,14 @@ declare class CommonMethod<T> {
   /**
    * 将上下文菜单绑定到组件上，当用户长按或右键该组件时显示。仅支持自定义菜单项。鼠标设备不支持长按操作。
    *
+   * > **说明：**
+   * >
+   * > - **bindContextMenuWithResponse**（默认在子窗口中实现）在输入法窗口中不支持。
+   * > - 该接口不能在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   *
    * @param { CustomBuilderT<ResponseType> | undefined } content - 表示上下文菜单的内容。传入undefined表示解绑。
    * @param { ContextMenuOptions } [options] - 表示上下文菜单的选项。
-   * @returns { T }
+   * @returns { T } 返回当前组件。
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25143,9 +25161,14 @@ declare class CommonMethod<T> {
    * 将上下文菜单绑定到此组件，当用户长按或右键单击
    * 组件，支持自定义或固定样式的菜单项。不支持使用鼠标设备长按。
    *
+   * > **说明：**
+   * >
+   * > - **bindContextMenuWithResponse**（默认在子窗口中实现）在输入法窗口中不支持。
+   * > - 该接口不能在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   *
    * @param { CustomBuilderT<ResponseType> | Array<MenuElement> | undefined } content - 上下文菜单的内容。Undefined表示解除绑定。
    * @param { ContextMenuOptions } [options] - 上下文菜单选项。
-   * @returns { T }
+   * @returns { T } 返回当前组件。
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25170,7 +25193,7 @@ declare class CommonMethod<T> {
    *     </p>
    * @param { CustomBuilder } content - 表示上下文菜单的内容。
    * @param { ContextMenuOptions } [options] - 表示上下文菜单的选项。
-   * @returns { T }
+   * @returns { T } 返回当前组件。
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25182,13 +25205,18 @@ declare class CommonMethod<T> {
   /**
    * 将上下文菜单绑定到组件，组件的可见性受isShow设置的约束。
    *
+   * > **说明：**
+   * >
+   * > - **bindContextMenuByIsShow**（默认在子窗口中实现）在输入法窗口中不支持。
+   * > - 该接口不能在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   *
    * @param { boolean } isShow - true表示显示内容，false表示隐藏内容，默认为false。
    *     <p><strong>注意</strong>：
    *     <br>只有在构建了相关页面后，菜单才能正常显示。如果设置了该参数在构建完成之前设置为true，显示问题，如错位、扭曲或无法弹出上，可能会发生。不支持长按拖动。
    *     </p>.
    * @param { CustomBuilder | Array<MenuElement> } content - 上下文菜单的内容。
    * @param { ContextMenuOptions } [options] - 上下文菜单选项。
-   * @returns { T }
+   * @returns { T } 返回当前组件。
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

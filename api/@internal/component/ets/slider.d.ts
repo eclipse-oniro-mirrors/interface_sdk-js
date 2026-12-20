@@ -1238,6 +1238,11 @@ declare class SliderAttribute extends CommonMethod<SliderAttribute> {
   /**
    * Creates a content modifier.
    *
+   * > **NOTE**
+   * >
+   * > - After **contentModifier** is set, taps and gesture sliding within the custom area do not trigger the **onChange** event of the original **Slider** component.
+   * > - The **onChange** event of the original **Slider** component can be triggered only when the **triggerChange** function is called with correct parameter values.
+   *
    * @param { ContentModifier<SliderConfiguration> } modifier - Content modifier to apply to the **Slider** component.
    *     <br/>**ContentModifier**: content modifier. You need a custom class to implement the **ContentModifier** API.
    * @returns { SliderAttribute }

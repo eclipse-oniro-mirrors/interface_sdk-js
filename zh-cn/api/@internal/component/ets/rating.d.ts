@@ -323,7 +323,7 @@ declare class RatingAttribute extends CommonMethod<RatingAttribute> {
   stars(starCount: Optional<number>): RatingAttribute;
 
   /**
-   * 设置操作评级的步长。设置为小于0.1的值时，按默认值显示。默认值：0.5。
+   * 设置操作评级的步长。设置为小于0.1的值时，按默认值显示。默认值：0.5。设置的评分值会规整到stepSize的整数倍（四舍五入到最近的整数倍）。
    *
    * @param { number } value - 操作评级的步长。<br/>默认值：0.5<br/>取值范围：[0.1, stars]
    * @returns { RatingAttribute }
@@ -337,7 +337,7 @@ declare class RatingAttribute extends CommonMethod<RatingAttribute> {
   stepSize(value: number): RatingAttribute;
 
   /**
-   * 设置操作评级的步长。设置为小于0.1的值时，按默认值显示。与[stepSize]{@link RatingAttribute#stepSize(value: number)}相比，size参数新增了对undefined类型的支持。当size的值为undefined时，默认值：0.5。
+   * 设置操作评级的步长。设置为小于0.1的值时，按默认值显示。与[stepSize]{@link RatingAttribute#stepSize(value: number)}相比，size参数新增了对undefined类型的支持。当size的值为undefined时，默认值：0.5。设置的评分值会规整到stepSize的整数倍（四舍五入到最近的整数倍）。
    *
    * @param { Optional<number> } size - 操作评级的步长。<br/>当size的值为undefined时，默认值：0.5<br/>取值范围：[0.1, stars]
    * @returns { RatingAttribute }
@@ -358,9 +358,11 @@ declare class RatingAttribute extends CommonMethod<RatingAttribute> {
    * 默认图片加载方式为异步，暂不支持同步加载。
    *
    * @param { object } value [since 7 - 17]
-   * @param { StarStyleOptions } options - 评分的样式。<br/>**说明：** <br/>当backgroundUri、foregroundUri或secondaryUri设置的图片路径错误时，图
-   *     片将保持上次的图片显示结果。如果首次设置错误，则不显示图片。<br/>当backgroundUri或foregroundUri设置为undefined或空字符串时，Rating组件将加载系统默认星型图源。<br/>当
-   *     secondaryUri未设置或设置为undefined或空字符串时，将优先使用backgroundUri，效果等同于仅设置foregroundUri和backgroundUri。 [since 18]
+    * @param { StarStyleOptions } options - 评分的样式。<br/>**说明：** <br/>当backgroundUri、foregroundUri或secondaryUri设置的图片路径错误时，图
+    *     片将保持上次的图片显示结果。如果首次设置错误，则不显示图片。<br/>当backgroundUri或foregroundUri设置为undefined或空字符串时，Rating组件将加载系统默认星型图源。<br/>当
+    *     secondaryUri未设置或设置为undefined或空字符串时，将优先使用backgroundUri，效果等同于仅设置foregroundUri和backgroundUri。 [since 18]
+    *     <br/>当Rating组件的宽高为[width, height]时，单个图片的绘制区域为[width / stars, height]。
+    *     为确保绘制区域为方形，建议自定义宽高时采用[height * stars, height]，即width = height * stars的方式。
    * @returns { RatingAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel

@@ -5990,6 +5990,11 @@ export class UIContext {
   /**
    * Shows an alert dialog box.
    *
+   * > **NOTE**
+   * >
+   * > The showAlertDialog that uses a subwindow (showInSubWindow is true) is not supported in input method windows.
+   *   For details, see Constraints on Using createPanel in the Input Method Framework.
+   *
    * @param { AlertDialogParamWithConfirm | AlertDialogParamWithButtons | AlertDialogParamWithOptions } options - Shows
    * an AlertDialog component in the given settings.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
