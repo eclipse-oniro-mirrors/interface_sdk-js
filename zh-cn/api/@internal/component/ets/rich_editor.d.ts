@@ -448,7 +448,7 @@ declare interface RichEditorTextStyle {
   textBackgroundStyle?: TextBackgroundStyle;
 
   /**
-   * 文本描边宽度。如果LengthMetrics的unit值是[PERCENT]{@link @ohos.arkui.node:LengthUnit}，当前设置不生效，作为0处理。
+   * 文本描边宽度。如果LengthMetrics的unit值是[PERCENT]{@link @global:LengthUnit}，当前设置不生效，作为0处理。
    * 
    * 值小于0时为实体字，大于0时为轮廓字，等于0时无描边效果。
    * 
