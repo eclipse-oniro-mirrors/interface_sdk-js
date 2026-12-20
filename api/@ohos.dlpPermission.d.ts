@@ -190,7 +190,7 @@ declare namespace dlpPermission {
         dlpFileAccess: DLPFileAccess;
         /**
          * Operations that can be performed on the DLP file. The value is determined by a combination of different
-         * [ActionFlagTypes]{@link dlpPermission.ActionFlagType}.
+         * [ActionFlagTypes]{@link @ohos.dlpPermission:dlpPermission.ActionFlagType}.
          *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @since 10
@@ -301,7 +301,7 @@ declare namespace dlpPermission {
      * When processing files in the DLP sandbox, the system determines the operations that can be performed for the 
      * current user to prevent calling unauthorized capabilities.
      *
-     * You are advised to call [isInSandbox]{@link dlpPermission.isInSandbox()} first to check whether the current
+     * You are advised to call [isInSandbox()]{@link @ohos.dlpPermission:dlpPermission.isInSandbox()} first to check whether the current
      * environment is a sandbox environment.
      *
      * @returns { Promise<DLPPermissionInfo> } Promise used to return the permission information about the DLP file. The
@@ -856,8 +856,8 @@ declare namespace dlpPermission {
      * securely transferred within the authorized scope. The sandbox application inherits the functions of the original 
      * application but can access only authorized DLP files. This API uses a promise to return the result.
      * 
-     * After calling **installDLPSandbox** to install a sandbox, the system must call 
-     * [uninstallDLPSandbox]{@link dlpPermission.uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number)}
+     * After calling [installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)} to install a sandbox, the system must call 
+     * [uninstallDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number)}
      * to uninstall the sandbox after using it.
      * 
      * Before a DLP file management application opens a protected file, the system needs to install a DLP sandbox for 
@@ -893,8 +893,8 @@ declare namespace dlpPermission {
      * result. After the API is called, the system creates a DLP sandbox for the application and returns the sandbox 
      * information.
      * 
-     * After calling **installDLPSandbox** to install a sandbox, the system must call 
-     * [uninstallDLPSandbox]{@link dlpPermission.uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number)}
+     * After calling [installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)} to install a sandbox, the system must call 
+     * [uninstallDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.uninstallDLPSandbox(bundleName: string, userId: number, appIndex: number)}
      * to uninstall the sandbox after using it.
      * 
      * Before a DLP file management application opens a protected file, the system needs to install a DLP sandbox for 
@@ -933,7 +933,7 @@ declare namespace dlpPermission {
      * Use this API to clear the corresponding sandbox environment.
      * 
      * This API can be called only after a DLP sandbox is installed by calling 
-     * [installDLPSandbox]{@link dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}
+     * [installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}
      * .
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -943,7 +943,7 @@ declare namespace dlpPermission {
      *     default super user ID is **100**.<br>The value range is [0, 2<sup>31</sup>-1]. If the value is out of range,
      *     the excess part will be truncated. If the value of the passed parameter is less than 0, an error log is
      *     generated.
-     * @param { number } appIndex - DLP sandbox index, which is the value returned after installDLPSandbox is successfully
+     * @param { number } appIndex - DLP sandbox index, which is the value returned after [installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)} is successfully
      *     called. It is used to identify the installed DLP sandbox. The value range is [1000, 1100]. If the value is out
      *     of range, an error log is generated.
      * @returns { Promise<void> } Promise that returns no value.
@@ -967,7 +967,7 @@ declare namespace dlpPermission {
      * Use this API to clear the sandbox environment.
      * 
      * This API can be called only after a DLP sandbox is installed by calling 
-     * [installDLPSandbox]{@link dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}
+     * [installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)}
      * .
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -976,7 +976,7 @@ declare namespace dlpPermission {
      * @param { number } userId - Current user ID, which is the system account ID obtained by the account subsystem. The
      *     default super user ID is **100**. The value range is [0, 2<sup>31</sup>-1]. If the value is out of range, the
      *     excess part will be truncated. If the value of the passed parameter is less than 0, an error log is generated.
-     * @param { number } appIndex - DLP sandbox index, which is the value returned after **installDLPSandbox** is
+     * @param { number } appIndex - DLP sandbox index, which is the value returned after [installDLPSandbox()]{@link @ohos.dlpPermission:dlpPermission.installDLPSandbox(bundleName: string, access: DLPFileAccess, userId: number, uri: string)} is
      *     successfully called. It is used to identify the installed DLP sandbox. The value range is [1000, 1100].
      *     If the value is out of range, an error log is generated.
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the DLP sandbox uninstallation
@@ -1024,8 +1024,8 @@ declare namespace dlpPermission {
      * environment. After the registration, the system notifies the application using a callback when the DLP sandbox is
      * uninstalled.
      * 
-     * After a listener is registered by calling **on**, you are advised to call 
-     * **[off]{@link dlpPermission.off(type: 'uninstallDLPSandbox', listener?: Callback<DLPSandboxState>)}** to 
+     * After a listener is registered by calling [on('uninstallDLPSandbox')]{@link @ohos.dlpPermission:dlpPermission.on(type: 'uninstallDLPSandbox', listener: Callback<DLPSandboxState>)}, you are advised to call 
+     * **[off('uninstallDLPSandbox')]{@link @ohos.dlpPermission:dlpPermission.off(type: 'uninstallDLPSandbox', listener?: Callback<DLPSandboxState>)}** to 
      * unregister the listener and release resources when the listener is no longer needed.
      * 
      * The DLP management application needs to track the creation and destruction status of the sandbox to maintain the 
@@ -1052,7 +1052,7 @@ declare namespace dlpPermission {
      * longer receive callback notifications for the DLP sandbox uninstall event.
      * 
      * This API can be called only after a listener is registered using 
-     * [on]{@link dlpPermission.on(type: 'uninstallDLPSandbox', listener: Callback<DLPSandboxState>)}.
+     * [on('uninstallDLPSandbox')]{@link @ohos.dlpPermission:dlpPermission.on(type: 'uninstallDLPSandbox', listener: Callback<DLPSandboxState>)}.
      * 
      * When the DLP management application exits or no longer needs to track sandbox status changes, unregister the 
      * listener to release resources.
@@ -1306,11 +1306,11 @@ declare namespace dlpPermission {
     }
     /**
      * Provides APIs for managing DLP files. A **DLPFile** instance indicates a DLP file object. You can use 
-     * [generateDLPFile]{@link dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}
-     * or [openDLPFile]{@link dlpPermission.openDLPFile(ciphertextFd: number, appId: string)} to obtain a **DLPFile** 
+     * [generateDLPFile()]{@link @ohos.dlpPermission:dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}
+     * or [openDLPFile()]{@link @ohos.dlpPermission:dlpPermission.openDLPFile(ciphertextFd: number, appId: string)} to obtain a **DLPFile** 
      * instance. The **DLPFile** object represents an opened DLP file handle, which encapsulates all operation APIs for 
      * DLP files. After using the object, the system must call the 
-     * [closeDLPFile]{@link dlpPermission.DLPFile.closeDLPFile()} API to release resources to prevent file handle leaks.
+     * [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()} API to release resources to prevent file handle leaks.
      * Authorization is required when the **DLPFile** object is transferred across processes.
      *
      * @syscap SystemCapability.Security.DataLossPrevention
@@ -1332,8 +1332,8 @@ declare namespace dlpPermission {
          * read and write on the link file will be synchronized to the actual DLP file. This API uses a promise to 
          * return the result.
          * 
-         * After calling **addDLPLinkFile** to add a link file, the system needs to call 
-         * [deleteDLPLinkFile]{@link dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)} to remove the DLP 
+         * After calling [addDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)} to add a link file, the system needs to call 
+         * [deleteDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)} to remove the DLP 
          * link file.
          * 
          * When a DLP application needs to access a DLP file using a standard file API, it can add a link file as the 
@@ -1362,8 +1362,8 @@ declare namespace dlpPermission {
          * Adds a link file to the FUSE. This API uses an asynchronous callback to return the result. After this API is 
          * successfully called, a virtual file used to map the DLP file is created in the FUSE.
          * 
-         * After calling **addDLPLinkFile** to add a link file, the system needs to call 
-         * [deleteDLPLinkFile]{@link dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)} to remove the DLP 
+         * After calling [addDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)} to add a link file, the system needs to call 
+         * [deleteDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)} to remove the DLP 
          * link file.
          * 
          * This API is called when a DLP application needs to access a DLP file using a standard file API.
@@ -1390,8 +1390,8 @@ declare namespace dlpPermission {
          * Stops the read and write on the FUSE. This API uses a promise to return the result. After the API is 
          * successfully called, the read and write on the link file are stopped.
          * 
-         * After calling **stopFuseLink** to stop the read and write operations on the FUSE, the system must call 
-         * [resumeFuseLink]{@link dlpPermission.DLPFile.resumeFuseLink()} to resume the read and write operations.
+         * After calling [stopFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.stopFuseLink()} to stop the read and write operations on the FUSE, the system must call 
+         * [resumeFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.resumeFuseLink()} to resume the read and write operations.
          * 
          * Before deleting a link file, stop the read and write to ensure secure file operations.
          *
@@ -1412,8 +1412,8 @@ declare namespace dlpPermission {
          * Stops the read and write on the FUSE. This API uses an asynchronous callback to return the result. After the 
          * API is successfully called, the read and write on the link file are stopped.
          * 
-         * After calling **stopFuseLink** to stop the read and write operations on the FUSE, the system must call 
-         * [resumeFuseLink]{@link dlpPermission.DLPFile.resumeFuseLink()} to resume the read and write operations.
+         * After calling [stopFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.stopFuseLink()} to stop the read and write operations on the FUSE, the system must call 
+         * [resumeFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.resumeFuseLink()} to resume the read and write operations.
          * 
          * Before deleting a link file, stop the read and write.
          *
@@ -1438,7 +1438,7 @@ declare namespace dlpPermission {
          * successfully called, the read and write on the link file are resumed.
          * 
          * This API can be called to resume read and write only after 
-         * [stopFuseLink]{@link dlpPermission.DLPFile.stopFuseLink()} is called to stop the read and write operations.
+         * [stopFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.stopFuseLink()} is called to stop the read and write operations.
          * 
          * After the link file is replaced, the read and write need to be resumed for normal file access.
          *
@@ -1460,7 +1460,7 @@ declare namespace dlpPermission {
          * the API is successfully called, the read and write on the link file are resumed.
          * 
          * This API can be called to resume read and write only after 
-         * [stopFuseLink]{@link dlpPermission.DLPFile.stopFuseLink()} is called to stop the read and write operations.
+         * [stopFuseLink()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.stopFuseLink()} is called to stop the read and write operations.
          * 
          * After the link file is replaced, the read and write need to be resumed.
          *
@@ -1535,8 +1535,8 @@ declare namespace dlpPermission {
          * Deletes a link file from the FUSE. This API uses a promise to return the result. After the API is 
          * successfully called, the specified link file is deleted from the FUSE.
          * 
-         * Before calling **deleteDLPLinkFile**, the system must call 
-         * [addDLPLinkFile]{@link dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)} to add a DLP link file.
+         * Before calling [deleteDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)}, the system must call 
+         * [addDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)} to add a DLP link file.
          * 
          * This API is used to clear the link file mapping after DLP file access is complete.
          *
@@ -1562,8 +1562,8 @@ declare namespace dlpPermission {
          * Deletes a link file from the FUSE. This API uses an asynchronous callback to return the result. After the API
          * is successfully called, the specified link file is deleted from the FUSE.
          * 
-         * Before calling **deleteDLPLinkFile**, the system must call 
-         * [addDLPLinkFile]{@link dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)} to add a DLP link file.
+         * Before calling [deleteDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.deleteDLPLinkFile(linkFileName: string)}, the system must call 
+         * [addDLPLinkFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.addDLPLinkFile(linkFileName: string)} to add a DLP link file.
          * 
          * This API is used to clear the link file mapping after DLP file access is complete.
          *
@@ -1652,9 +1652,9 @@ declare namespace dlpPermission {
          * Closes a **DLPFile** object. This API uses a promise to return the result.
          * 
          * After calling
-         * [generateDLPFile]{@link dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}
-         * /[openDLPFile]{@link dlpPermission.openDLPFile(ciphertextFd: number, appId: string)} to return a
-         * **DLPFile** object, the system must call **closeDLPFile()** to release resources after using the object.
+         * [generateDLPFile()]{@link @ohos.dlpPermission:dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)}
+         * /[openDLPFile()]{@link @ohos.dlpPermission:dlpPermission.openDLPFile(ciphertextFd: number, appId: string)} to return a
+         * **DLPFile** object, the system must call [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()} to release resources after using the object.
          * 
          * This API is used when the file owner decides to close a DLP file.
          * 
@@ -1678,7 +1678,7 @@ declare namespace dlpPermission {
         /**
          * Closes a **DLPFile** object. This API uses an asynchronous callback to return the result.
          * 
-         * After calling **openDLPFile()** to return a **DLPFile** object, the system must call **closeDLPFile()** to 
+         * After calling [openDLPFile()]{@link @ohos.dlpPermission:dlpPermission.openDLPFile(ciphertextFd: number, appId: string)} to return a **DLPFile** object, the system must call [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()} to 
          * release resources after using the object.
          * 
          * This API is used when the file owner decides to close a DLP file.
@@ -1708,7 +1708,7 @@ declare namespace dlpPermission {
      * users can have the full control permission or read-only permission on the DLP file. This API uses a promise to 
      * return the result.
      * 
-     * After calling **generateDLPFile** to return a **DLPFile** object, the system must call **closeDLPFile** to 
+     * After calling [generateDLPFile()]{@link @ohos.dlpPermission:dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)} to return a **DLPFile** object, the system must call [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()} to 
      * release resources after using the object.
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1745,9 +1745,9 @@ declare namespace dlpPermission {
      * Generates a DLP file, which is an encrypted file that can be accessed only by authorized users. The users can 
      * have the full control permission or read-only permission on the DLP file. Obtains a **DLPFile** object. This API 
      * uses an asynchronous callback to return the result. After using the **DLPFile** object, call
-     * [closeDLPFile]{@link dlpPermission.DLPFile.closeDLPFile()} to close the object to prevent resource leakage.
+     * [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()} to close the object to prevent resource leakage.
      * 
-     * After calling **generateDLPFile()** to return a **DLPFile** object, the system must call **closeDLPFile()** to 
+     * After calling [generateDLPFile()]{@link @ohos.dlpPermission:dlpPermission.generateDLPFile(plaintextFd: number, ciphertextFd: number, property: DLPProperty)} to return a **DLPFile** object, the system must call [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()} to 
      * release resources after using the object.
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -1785,8 +1785,8 @@ declare namespace dlpPermission {
      * manage the permissions on the DLP file and perform related operations. This API uses a promise to return the 
      * result.
      * 
-     * After calling **openDLPFile()** to return a **DLPFile** object, the system must call 
-     * [closeDLPFile]{@link dlpPermission.DLPFile.closeDLPFile()} to release resources after using the object.
+     * After calling [openDLPFile()]{@link @ohos.dlpPermission:dlpPermission.openDLPFile(ciphertextFd: number, appId: string)} to return a **DLPFile** object, the system must call 
+     * [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()} to release resources after using the object.
      * 
      * When a DLP management application or an authorized application needs to access a DLP file, it must first open the
      * file to obtain the managed object.
@@ -1824,7 +1824,7 @@ declare namespace dlpPermission {
     /**
      * Opens a DLP file. This API uses an asynchronous callback to return the result. After the API is successfully 
      * called, the **DLPFile** object is returned, which can be used to manage the permissions on the DLP file and 
-     * perform related operations. After using the **DLPFile** object, call **closeDLPFile** to close the object to 
+     * perform related operations. After using the **DLPFile** object, call [closeDLPFile()]{@link @ohos.dlpPermission:dlpPermission.DLPFile.closeDLPFile()} to close the object to 
      * prevent resource leakage.
      *
      * @permission ohos.permission.ACCESS_DLP_FILE
@@ -2036,8 +2036,8 @@ declare namespace dlpPermission {
     function generateDlpFileForEnterprise(plaintextFd: number, dlpFd: number, property: DLPProperty, customProperty: CustomProperty): Promise<void>;
     /**
      * Parses the file header in a DLP file to obtain the DLP plaintext policy. The returned JSON string of the DLP 
-     * policy contains the [DLPProperty]{@link dlpPermission.DLPProperty} and 
-     * [CustomProperty]{@link dlpPermission.CustomProperty} information. This API uses a promise to return the result.
+     * policy contains the [DLPProperty]{@link @ohos.dlpPermission:dlpPermission.DLPProperty} and 
+     * [CustomProperty]{@link @ohos.dlpPermission:dlpPermission.CustomProperty} information. This API uses a promise to return the result.
      * 
      * This API obtains the policy information of a DLP file for analysis in scenarios such as viewing the DLP file 
      * permission configuration.
@@ -2151,12 +2151,12 @@ declare namespace dlpPermission {
      */
     function setEnterprisePolicy(policy: EnterprisePolicy): void;
     /**
-     * Registers the callback capability with the system ability (SA). This API is used in the **registerPlugin** API.
+     * Registers the callback capability with the system ability (SA). This API is used in the [registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin} API.
      * 
      * > **NOTE**
      * >
-     * > [registerPlugin]{@link dlpPermission.DlpConnManager.registerPlugin} requires identical parameters to this API. 
-     * > [connectServer]{@link dlpPermission.DlpConnPlugin.connectServer} is called by the SA and the parameters are 
+     * > [registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin} requires identical parameters to this API. 
+     * > [connectServer()]{@link @ohos.dlpPermission:dlpPermission.DlpConnPlugin.connectServer} is called by the SA and the parameters are 
      * > returned through the callback.
      *
      * @syscap SystemCapability.Security.DataLossPrevention
@@ -2172,7 +2172,7 @@ declare namespace dlpPermission {
          * 
          * > **NOTE**
          * >
-         * > **connectServer** indicates a call from the system capability side to the frontend.
+         * > [connectServer()]{@link @ohos.dlpPermission:dlpPermission.DlpConnPlugin.connectServer} indicates a call from the system capability side to the frontend.
          *
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE [since 21 - 24]
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE or ohos.permission.ACCESS_DLP_SERVICE [since 26.0.0]
@@ -2191,11 +2191,11 @@ declare namespace dlpPermission {
         connectServer(requestId: string, requestData: string, callback: Callback<string>): void;
     }
     /**
-     * Calls **registerPlugin** and **unregisterPlugin** to register or unregister callback capabilities in the SA.
+     * Calls [registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin} and [unregisterPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.unregisterPlugin} to register or unregister callback capabilities in the SA.
      * 
      * > **NOTE**
      * >
-     * > **registerPlugin** registers callback capabilities in the SA, and **unregisterPlugin** unregisters callback 
+     * > [registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin} registers callback capabilities in the SA, and [unregisterPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.unregisterPlugin} unregisters callback 
      * > capabilities from the SA.
      *
      * @syscap SystemCapability.Security.DataLossPrevention
@@ -2203,7 +2203,7 @@ declare namespace dlpPermission {
      */
     export class DlpConnManager {
         /**
-         * Represents a constructor for instantiating [DlpConnManager]{@link dlpPermission.DlpConnManager}.
+         * Represents a constructor for instantiating [DlpConnManager]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager}.
          *
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE [since 21 - 24]
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE or ohos.permission.ACCESS_DLP_SERVICE [since 26.0.0]
@@ -2219,12 +2219,12 @@ declare namespace dlpPermission {
          * 
          * > **NOTE**
          * >
-         * > **registerPlugin** registers the callback with the SA.
+         * > [registerPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.registerPlugin} registers the callback with the SA.
          *
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE [since 21 - 24]
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE or ohos.permission.ACCESS_DLP_SERVICE [since 26.0.0]
          * @param { DlpConnPlugin } plugin - Callback plugin object, which is used to register the callback capability
-         *     with the SA. The **DlpConnPlugin** API needs to be inherited and the **connectServer** method needs to be
+         *     with the SA. The **DlpConnPlugin** API needs to be inherited and the [connectServer()]{@link @ohos.dlpPermission:dlpPermission.DlpConnPlugin.connectServer} method needs to be
          *     implemented so that the processing result can be returned using a callback when the API is called on the
          *     SA.
          * @returns { number } Registration result. The unique ID of the callback is returned. The value range is
@@ -2247,7 +2247,7 @@ declare namespace dlpPermission {
          * 
          * > **NOTE**
          * >
-         * > **unregisterPlugin** unregisters a plug-in from the SA.
+         * > [unregisterPlugin()]{@link @ohos.dlpPermission:dlpPermission.DlpConnManager.unregisterPlugin} unregisters a plug-in from the SA.
          *
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE [since 21 - 24]
          * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE or ohos.permission.ACCESS_DLP_SERVICE [since 26.0.0]
@@ -2273,7 +2273,7 @@ declare namespace dlpPermission {
      * > **NOTE**
      * >
      * > - This API can only query enterprise DLP files generated by the caller application through 
-     * > [generateDlpFileForEnterprise]{@link dlpPermission.generateDlpFileForEnterprise}. Enterprise DLP files 
+     * > [generateDlpFileForEnterprise()]{@link @ohos.dlpPermission:dlpPermission.generateDlpFileForEnterprise}. Enterprise DLP files 
      * > generated by other applications cannot be queried.
      * >
      * > - Read-only enterprise DLP files with the same classification label are opened in the same sandbox. If multiple
@@ -2306,7 +2306,7 @@ declare namespace dlpPermission {
      * > **NOTE**
      * >
      * > This API can only close enterprise DLP files generated by the caller app through 
-     * > [generateDlpFileForEnterprise]{@link dlpPermission.generateDlpFileForEnterprise}.
+     * > [generateDlpFileForEnterprise()]{@link @ohos.dlpPermission:dlpPermission.generateDlpFileForEnterprise}.
      *
      * @permission ohos.permission.ENTERPRISE_ACCESS_DLP_FILE
      * @param { DlpFileQueryOptions } [options] - Query options about an enterprise DLP file. This parameter is passed
@@ -2373,7 +2373,7 @@ declare namespace dlpPermission {
      *
      * > **NOTE**
      * > This API can only be used to query the list of applications controlled by enterprise DLP, which is set using
-     * > [setControlledAppLists]{@link dlpPermission.setControlledAppLists(appLists: Array<string>, userId?: number)}.
+     * > [setControlledAppLists()]{@link @ohos.dlpPermission:dlpPermission.setControlledAppLists(appLists: Array<string>, userId?: number)}.
      *
      * @permission ohos.permission.DLP_POLICY_MANAGER
      * @returns { Promise<Array<string>> } Promise used to return the list of applications controlled by enterprise DLP
