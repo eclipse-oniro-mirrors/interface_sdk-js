@@ -25855,17 +25855,14 @@ declare class CommonMethod<T> {
   accessibilitySelected(isSelect: boolean): T;
 
   /**
-   * 设置组件内容的隐私遮罩类型，在屏幕录制或屏幕共享等场景下对组件内容进行隐私遮挡。
+   * 设置组件内容的遮罩类型。
    *
-   * @param { Array<ObscuredReasons> } reasons - 设置组件内容的遮罩类型，在屏幕录制或屏幕共享等场景下对组件内容进行隐私遮挡。取值原则：请参考
-   *     [ObscuredReasons]{@link ObscuredReasons}枚举定义，如PLACEHOLDER表示使用占位图遮罩。
-   *     <br>默认值：[]，未设置遮罩原因时，不对组件内容进行隐私遮罩处理。
-   *     <br>隐私遮罩效果仅在[Image]{@link @global:Image}组件、[Text]{@link @global:Text}组件<!--Del-->和[FormComponent]{@link @global:FormComponent}组件
-   *     <sup>12+</sup><!--DelEnd-->上生效。
-   *     <br>**说明：**
-   *     <br>如需在图片加载过程中显示隐私遮罩，需要设置Image组件的宽度和高度；若未设置宽度和高度，图片加载过程中将不会显示隐私遮罩效果。
-   *     <br>Text组件设置子组件或设置[属性字符串]{@link @global:StyledString}时，不支持隐私遮罩。
-   * @returns { T } 返回当前组件，用于链式调用。
+   * @param { Array<ObscuredReasons> } reasons - 设置组件内容的遮罩类型。<br/>仅支持[Image]{@link @global:Image}组件、
+   *     [Text]{@link @global:Text}组件<!--Del-->和[FormComponent]{@link @global:FormComponent}组件<sup>12+</sup><!--DelEnd-->
+   *     的隐私遮罩处理。<br>**说明：**<br/>如需在图片加载过程中显示隐私遮罩，需要设置Image组件的宽度和高度。<br/>Text
+   *     组件设置子组件或设置[属性字符串]{@link @global:StyledString}时，不支持隐私遮罩。
+   *     <br>默认值：[]。
+   * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

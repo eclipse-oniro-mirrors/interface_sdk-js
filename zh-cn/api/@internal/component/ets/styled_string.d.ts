@@ -1416,9 +1416,13 @@ declare class ParagraphStyle {
 
   /**
    * 获取属性字符串文本段落的文本尾部缩进距离。
+   *
    * 单位：[vp](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：[0, INT32_MAX]
+   *
    * 值为0时不做尾部缩进。
+   *
    * **说明：** tailIndents数组在同一段落内的每一行按数组索引依次取值做缩进；新的段落首行重新从tailIndents数组索引0位置开始取值做缩进。
    * 单位为：[vp](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)。
    *
@@ -2831,7 +2835,9 @@ declare interface CustomSpanMeasureInfo {
 declare interface LeadingMarginSpanDrawInfo {
   /**
    * 当前行相对于组件的水平偏移。direction为RTL时，返回当前行右侧与组件右边缘的距离。
+   *
    * 单位：[px](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：大于等于0。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2844,7 +2850,9 @@ declare interface LeadingMarginSpanDrawInfo {
 
   /**
    * 行顶与组件上边缘的距离。
+   *
    * 单位：[px](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：大于等于0。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2857,7 +2865,9 @@ declare interface LeadingMarginSpanDrawInfo {
 
   /**
    * 行底与组件上边缘的距离。
+   *
    * 单位：[px](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：大于等于0。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2870,7 +2880,9 @@ declare interface LeadingMarginSpanDrawInfo {
 
   /**
    * 当前行的基线与组件上边缘的距离。
+   *
    * 单位：[px](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：大于等于0。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full

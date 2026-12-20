@@ -618,8 +618,9 @@ export declare function Progress(
  * @param { CustomBuilderT<ProgressAttribute> } style - Progress属性实例。
  * @returns { ProgressAttribute }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @unpublished
  * @stagemodelonly
- * @since 26.0.0 staticonly
+ * @since 26.0.1 staticonly
  * @noninterop
  */
 @Builder
