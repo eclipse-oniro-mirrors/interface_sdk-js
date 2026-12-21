@@ -4323,15 +4323,22 @@ declare namespace window {
    * the result.
    *
    * @permission ohos.permission.CUSTOM_SCREEN_CAPTURE
-   * @param { Array<int> } windowId - Array of main window IDs. These IDs can be obtained using
-   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}. If the array is null or undefined, contains
-   *     any negative number, includes duplicates, or has more than 512 entries, error code 401 is returned. If the
-   *     array contains any positive ID that does not match an existing window, undefined is returned.
+   * @param { Array<int> } windowId - Array of main window IDs to screenshot. These IDs can be obtained using
+   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}, or by using the
+   *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties} method. When any of the
+   *     following conditions is met for the passed windowId array, error code 401 is returned: windowId is null
+   *     or undefined; windowId contains duplicate values; the number of windowId entries exceeds 512; any element
+   *     in windowId is less than or equal to 0; or any element in windowId is greater than 0 but no matching
+   *     window exists.
    * @param { WindowSnapshotConfiguration } config - Configuration for obtaining the window screenshot.
    * @returns { Promise<Array<image.PixelMap | undefined>> } Promise used to return an array of PixelMap objects of the
    *     screenshots, representing the screenshots, in the order of the provided window ID array. If a window ID is
-   *     valid but the corresponding main window cannot be found, undefined is returned.
+   *     valid but the corresponding main window cannot be found, error code 401 is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
    *     capabilities.
    * @throws { BusinessError } 1300003 - This window manager service works abnormally.
