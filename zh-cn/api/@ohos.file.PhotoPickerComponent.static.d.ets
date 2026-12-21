@@ -304,6 +304,15 @@ export declare struct PhotoPickerComponent {
   onRecommendedLabelClicked?: RecommendedLabelClickedCallback;
 
   /**
+   * 用户在宫格界面长按图片时触发的回调。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  onItemLongPressed?: ItemLongPressedCallback;
+
+  /**
    * 应用可通过PickerController向Picker组件发送数据。
    *
    * @type { PickerController }
@@ -2416,3 +2425,15 @@ export type PickerStateChangedCallback = (pickerState: PickerState) => void;
  * @since 26.1.0 static
  */
 export type RecommendedLabelClickedCallback = (recommendedLabel: RecommendedLabel) => void;
+
+/**
+ * 宫格界面长按照片事件的回调。
+ *
+ * @param { BaseItemInfo } longPressedItemInfo - 照片的基本信息。
+ *     <br>**注意：**
+ *     <br>返回信息只包含[BaseItemInfo]{@link @ohos.file.PhotoPickerComponent:BaseItemInfo}中的URI。
+ * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export type ItemLongPressedCallback = (longPressedItemInfo: BaseItemInfo) => void;
