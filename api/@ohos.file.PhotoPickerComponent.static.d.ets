@@ -316,6 +316,15 @@ export declare struct PhotoPickerComponent {
   onRecommendedLabelClicked?: RecommendedLabelClickedCallback;
 
   /**
+   * Callback triggered when a user touches and holds an image on the grid screen.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  onItemLongPressed?: ItemLongPressedCallback;
+
+  /**
    * PickerController
    *
    * @type { PickerController }

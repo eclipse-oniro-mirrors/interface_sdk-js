@@ -301,6 +301,16 @@ export declare struct PhotoPickerComponent {
   onRecommendedLabelClicked?: RecommendedLabelClickedCallback;
 
   /**
+   * Callback triggered when a user touches and holds an image on the grid screen.
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onItemLongPressed?: ItemLongPressedCallback;
+
+  /**
    * PickerController
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -2553,3 +2563,17 @@ export type PickerStateChangedCallback = (pickerState: PickerState) => void;
  * @since 26.1.0 dynamic
  */
 export type RecommendedLabelClickedCallback = (recommendedLabel: RecommendedLabel) => void;
+
+/**
+ * Callback of the long press event on the grid screen.
+ *
+ * @param { BaseItemInfo } longPressedItemInfo - Basic information about the photo.
+ *     <br>**Note: * *
+ *     <br>The returned information contains only the URI in
+ *     [BaseItemInfo]{@link @ohos.file.PhotoPickerComponent:BaseItemInfo}.
+ * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+ * @stagemodelonly
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+export type ItemLongPressedCallback = (longPressedItemInfo: BaseItemInfo) => void;
