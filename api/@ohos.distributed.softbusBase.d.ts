@@ -19,8 +19,6 @@
  * @since 26.0.1 dynamic&static
  */
 
-import {offReceiveBytes} from "../zh-cn/api/@ohos.distributed.softbusBase";
-
 /**
  * The **softbusBase** module provides APIs for device perception, including starting and stopping perception
  * advertising, starting and stopping perception scanning, switching an advertiser to high frequency, and obtaining
@@ -581,11 +579,13 @@ declare namespace softbusBase {
    * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP and ohos.permission.DISTRIBUTED_DATASYNC
    * @param { SocketInfo } info - The socket information containing local network details.
    * @returns { int } Returns the socket ID if initialized successfully; otherwise returns an error code.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @throws { BusinessError } 2000002 - Caller error.
    * @throws { BusinessError } 2000004 - socket resource out of limit, max allowance = 20.
@@ -608,12 +608,14 @@ declare namespace softbusBase {
    *     <br>The maximum length is 255 and cannot be empty. Default value: This parameter is optional and contains a
    *     maximum of 255 characters.
    * @returns { Promise<int> } Promise used to return the connection result.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @throws { BusinessError } 2000002 - Caller error.
    * @throws { BusinessError } 2000003 - Temporary error, can retry.
@@ -633,12 +635,14 @@ declare namespace softbusBase {
    * @param { int } socketId - The socket ID to listen.
    *     <br>The value should be an integer.
    * @param { ConnectionConfig[] } connectionConfig - The connection options containing QoS type and value.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @throws { BusinessError } 2000002 - Caller error.
    * @syscap SystemCapability.Communication.SoftBus.Core
@@ -657,12 +661,14 @@ declare namespace softbusBase {
    * @param { ArrayBuffer } data - The byte data to be sent.
    *     <br>The maximum length is 4194304 and cannot be empty.
    * @returns { Promise<int> } Promise used to return the result of byte sending.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @throws { BusinessError } 2005003 - Data too long.
    * @throws { BusinessError } 2005004 - Send failed.
@@ -679,11 +685,13 @@ declare namespace softbusBase {
    * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP and ohos.permission.DISTRIBUTED_DATASYNC
    * @param { int } socketId - The socket ID to shutdown.
    *     <br>The value should be an integer.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
    * @stagemodelonly
@@ -698,11 +706,13 @@ declare namespace softbusBase {
    * @param { int } socket - The socket ID.
    *     <br>The value should be an integer.
    * @param { Callback<EventCallbackInfo> } callback - The callback to be invoked when a connection event occurs.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
@@ -720,11 +730,13 @@ declare namespace softbusBase {
    * @param { Callback<EventCallbackInfo> } [callback] - The callback to be unregistered. If not specified, all
    *     callbacks for the given type and socket are unregistered.
    *     <br>Default value: Default behavior: Clear all subscriptions of the connect event.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
@@ -736,15 +748,17 @@ declare namespace softbusBase {
   /**
    * Register a callback for receiving byte data events.
    *
-   * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP and ohos.permission.DISTRIBUTED_DATASYNC
+   * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP
    * @param { int } socket - The socket ID.
    *     <br>The value should be an integer.
    * @param { Callback<EventCallbackInfo> } callback - The callback to be invoked when byte data is received.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
@@ -756,17 +770,19 @@ declare namespace softbusBase {
   /**
    * Unregister the callback for receiving byte data events.
    *
-   * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP and ohos.permission.DISTRIBUTED_DATASYNC
+   * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP
    * @param { int } socket - The socket ID.
    *     <br>The value should be an integer.
    * @param { Callback<EventCallbackInfo> } [callback] - The callback to be unregistered. If not specified, all
    *     callbacks for the given type and socket are unregistered.
    *     <br>Default value: The default behavior clears all subscriptions to the bytes event.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
@@ -782,11 +798,13 @@ declare namespace softbusBase {
    * @param { int } socket - The socket ID.
    *     <br>The value should be an integer.
    * @param { Callback<EventCallbackInfo> } callback - The callback to be invoked when the socket is disconnected.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
@@ -804,11 +822,13 @@ declare namespace softbusBase {
    * @param { Callback<EventCallbackInfo> } [callback] - The callback to be unregistered. If not specified, all
    *     callbacks for the given type and socket are unregistered.
    *     <br>Default value: Default behavior: Clear all subscriptions of the close event.
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
