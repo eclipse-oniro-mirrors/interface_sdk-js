@@ -82,7 +82,7 @@ declare namespace appManager {
      * @since 9 dynamic
      * @since 23 static
      */
-    STATE_FOREGROUND = 1,
+    STATE_FOREGROUND = 2,
 
     /**
      * The application is active.
@@ -92,7 +92,7 @@ declare namespace appManager {
      * @since 9 dynamic
      * @since 23 static
      */
-    STATE_ACTIVE = 2,
+    STATE_ACTIVE = 3,
 
     /**
      * The application is running in the background.
@@ -102,7 +102,7 @@ declare namespace appManager {
      * @since 9 dynamic
      * @since 23 static
      */
-    STATE_BACKGROUND = 3,
+    STATE_BACKGROUND = 4,
 
     /**
      * The application is being destroyed.
@@ -112,7 +112,7 @@ declare namespace appManager {
      * @since 9 dynamic
      * @since 23 static
      */
-    STATE_DESTROY = 4
+    STATE_DESTROY = 5
   }
 
   /**
