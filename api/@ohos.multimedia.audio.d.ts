@@ -9146,6 +9146,104 @@ declare namespace audio {
     getAudioEffectProperty(): Array<AudioEffectProperty>;
 
     /**
+     * Sets noise reduction mode on current device.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } clientUid - Uid of client app that uses live recording type currently.
+     * @param { AudioDeviceDescriptor } device - Device descriptor selected by recording.
+     * @param { NoiseReductionMode } noiseReductionMode - Noise reduction mode need to set on current device.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Live audio capture service exception.
+     *     Indicates an internal failure in the audio service during live stream creation,
+     *     start, read, stop, release, or noise reduction handling.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    setNoiseReductionMode(clientUid: int, device: AudioDeviceDescriptor, noiseReductionMode: NoiseReductionMode): void;
+
+    /**
+     * Gets noise reduction mode setting information on current device.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } clientUid - Uid of client app that use live recording type currently.
+     * @param { AudioDeviceDescriptor } device - Device descriptor selected by recording.
+     * @returns { NoiseReductionMode } Noise reduction mode of the current device.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    getNoiseReductionMode(clientUid: int, device: AudioDeviceDescriptor): NoiseReductionMode;
+  
+    /**
+     * Gets all supported noise reduction mode on current device.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { AudioDeviceDescriptor } device - Device descriptor of connected input device.
+     * @returns { Array<NoiseReductionMode> } Supported Noise reduction mode list of the input device.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    getSupportedNoiseReductionModes(device: AudioDeviceDescriptor): Array<NoiseReductionMode>;
+
+    /**
+     * Updates noise reduction mode ability to audio framework when an external device connected.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { NoiseReductionCapability } capability - Noise reduction capability of external device,
+     *     including device descriptor and modes the device supports.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    updateDeviceNoiseReductionCapability(capability: NoiseReductionCapability): void;
+  
+    /**
+     * Subscribes to noise reduction mode setting event callback.
+     *
+     * @param { AudioDeviceDescriptor } device - Descriptor of external connected device to set noise reduction mode.
+     * @param { Callback<NoiseReductionConfigAction> } callback - Noise reduction mode the device need setting.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    onNoiseReductionSettingChange(device: AudioDeviceDescriptor, callback: Callback<NoiseReductionConfigAction>): void;
+  
+    /**
+     * Unsubscribes from noise reduction mode setting event callback.
+     *
+     * @param { AudioDeviceDescriptor } device - Descriptor of external connected device.
+     * @param { Callback<NoiseReductionConfigAction> } [callback] - Callback for noise reduction mode the
+     *     device need setting.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    offNoiseReductionSettingChange(device: AudioDeviceDescriptor, callback?: Callback<NoiseReductionConfigAction>): void;
+
+    /**
      * Checks whether the current device supports audio separation effect in system.
      * @returns { boolean } Whether the current device supports audio separation effect.
      * @throws { BusinessError } 202 - Caller is not a system application.
@@ -9320,6 +9418,76 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     STANDARD = 2
+  }
+
+  /**
+   * Info of External device supporting noise reduction ability.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.0 dynamic&static
+   */
+  interface NoiseReductionCapability {
+    /**
+     * External audio device info.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    device: AudioDeviceDescriptor;
+
+    /**
+     * The noise reduction modes that the external device supports.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    supportedModes: Array<NoiseReductionMode>;
+  }
+
+  /**
+   * Noise reduction config action.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.0 dynamic&static
+   */
+  interface NoiseReductionConfigAction {
+    /**
+     * Device descriptor that configures noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    device: AudioDeviceDescriptor;
+
+    /**
+     * Mode that used to configure noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    noiseReductionMode: NoiseReductionMode;
+
+    /**
+     * The name of the app that configures noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    appName: string;
   }
 
   /**
