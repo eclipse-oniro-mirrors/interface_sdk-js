@@ -20,12 +20,12 @@
  */
 
 /**
- * **softbusBase**模块提供设备感知的API，包括启动感知和停止感知。
- * 广告、启动和停止感知扫描、广告主切换到高频、获取
- * 发现的设备列表。通过这些API，系统应用程序可以在感知中携带自定义负载
- * 广告以唤醒周围的协作设备，扫描以发现周围的感知设备。
- * 该模块还提供近场跨设备数据传输的API。设备成功连接后
- * （使用同一账号并开启蓝牙），系统应用程序可以通过Wi-Fi、蓝牙或其他通信模式
+ * **softbusBase**模块提供设备感知的API，包括启动感知和停止感知广播、启动和停止感知扫描、
+ * 广告主切换到高频、获取发现的设备列表。
+ * 通过这些API，系统应用程序可以在感知广告中携带自定义负载以唤醒周围的协作设备，
+ * 也可以通过扫描发现周围的感知设备。
+ * 该模块还提供近场跨设备数据传输的API。
+ * 设备成功连接后（使用同一账号并开启蓝牙），系统应用程序可以通过Wi-Fi、蓝牙或其他通信模式
  * 在设备之间建立连接，实现跨设备数据（字节）传输。
  *
  * @syscap SystemCapability.Communication.SoftBus.Core
@@ -150,7 +150,7 @@ declare namespace softbusBase {
    */
   export enum TransDataType {
     /**
-     * 字节
+     * 字节数据。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -170,7 +170,7 @@ declare namespace softbusBase {
    */
   export enum QosType {
     /**
-     * 最小带宽
+     * 最小带宽。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -180,7 +180,7 @@ declare namespace softbusBase {
     QOS_TYPE_MIN_BW = 0,
 
     /**
-     * 传输的最大超时时间
+     * 传输的最大超时时间。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -190,7 +190,7 @@ declare namespace softbusBase {
     QOS_TYPE_MAX_WAIT_TIMEOUT = 1,
 
     /**
-     * 最小延迟
+     * 最小延迟。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -200,7 +200,7 @@ declare namespace softbusBase {
     QOS_TYPE_MIN_LATENCY = 2,
 
     /**
-     * 最大空闲时间
+     * 最大空闲时间。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -210,7 +210,7 @@ declare namespace softbusBase {
     QOS_TYPE_MAX_IDLE_TIMEOUT = 6,
 
     /**
-     * 复用通道，如果不存在现有连接，则连接失败
+     * 复用通道，如果不存在现有连接，则连接失败。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -230,7 +230,7 @@ declare namespace softbusBase {
    */
   export interface SocketInfo {
     /**
-     * 我的socket名称。值为1到255字节的字符串。
+     * 本端socket名称。值为1到255字节的字符串。
      * 最大长度为255且不能为空。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
@@ -252,10 +252,9 @@ declare namespace softbusBase {
     peerName: string;
 
     /**
-     * 对端网络ID（等于peerDeviceId）。值为1到64字节的字符串。如果options为NULL，
-     * 则只能用于监听。
-     * 最大长度为64且不能为空。取值约束：如果options为NULL，则只能用于
-     * 监听。默认值：默认值为undefined。
+     * 对端网络ID（等于peerDeviceId）。值为1到64字节的字符串。
+     * 最大长度为64且不能为空。取值约束：如果options为NULL，则只能用于监听。
+     * 默认值为undefined。
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -577,11 +576,13 @@ declare namespace softbusBase {
    * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP and ohos.permission.DISTRIBUTED_DATASYNC
    * @param { SocketInfo } info - 包含本地网络信息的socket信息。
    * @returns { int } 初始化成功时返回socket ID；否则返回错误码。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @throws { BusinessError } 2000002 - Caller error.
    * @throws { BusinessError } 2000004 - socket resource out of limit, max allowance = 20.
@@ -606,13 +607,15 @@ declare namespace softbusBase {
    *     <br>。
    *     <br>最大长度为255。默认值：该参数为可选参数，最多包含255个
    *     字符。
-   * @returns { Promise<int> } Promise用于返回连接结果。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
+   * @returns { Promise<int> } Promise对象，返回连接结果。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @throws { BusinessError } 2000002 - Caller error.
    * @throws { BusinessError } 2000003 - Temporary error, can retry.
@@ -632,12 +635,14 @@ declare namespace softbusBase {
    * @param { int } socketId - 要监听的socket ID。
    *     <br>取值限定为整数。
    * @param { ConnectionConfig[] } connectionConfig - 包含QoS类型和值的连接选项。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @throws { BusinessError } 2000002 - Caller error.
    * @syscap SystemCapability.Communication.SoftBus.Core
@@ -655,13 +660,15 @@ declare namespace softbusBase {
    *     <br>单位：字节。取值限定为整数。
    * @param { ArrayBuffer } data - 要发送的字节数据。
    *     <br>最大长度为4194304且不能为空。
-   * @returns { Promise<int> } Promise用于返回字节发送结果。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
+   * @returns { Promise<int> } Promise对象，返回字节发送结果。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 203 - This function is prohibited by enterprise management policies.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @throws { BusinessError } 2005003 - Data too long.
    * @throws { BusinessError } 2005004 - Send failed.
@@ -678,11 +685,13 @@ declare namespace softbusBase {
    * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP and ohos.permission.DISTRIBUTED_DATASYNC
    * @param { int } socketId - 要关闭的socket ID。
    *     <br>取值限定为整数。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
    * @stagemodelonly
@@ -697,11 +706,13 @@ declare namespace softbusBase {
    * @param { int } socket - socket ID。
    *     <br>取值限定为整数。
    * @param { Callback<EventCallbackInfo> } callback - 连接事件发生时调用的回调。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
@@ -719,11 +730,13 @@ declare namespace softbusBase {
    * @param { Callback<EventCallbackInfo> } [callback] - 要取消注册的回调。如果未指定，则取消注册
    *     给定类型和socket的所有回调。
    *     <br>默认值：默认行为：清除连接事件的所有订阅。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
@@ -735,44 +748,48 @@ declare namespace softbusBase {
   /**
    * 注册接收字节数据事件的回调。
    *
-   * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP and ohos.permission.DISTRIBUTED_DATASYNC
+   * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP
    * @param { int } socket - socket ID。
    *     <br>取值限定为整数。
    * @param { Callback<EventCallbackInfo> } callback - 接收到字节数据时调用的回调。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function onBytes(socket: int, callback: Callback<EventCallbackInfo>): void;
+  function onReceiveBytes(socket: int, callback: Callback<EventCallbackInfo>): void;
 
   /**
    * 取消注册接收字节数据事件的回调。
    *
-   * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP and ohos.permission.DISTRIBUTED_DATASYNC
+   * @permission ohos.permission.ACCESS_SOFTBUS_SYS_HAP
    * @param { int } socket - socket ID。
    *     <br>取值限定为整数。
    * @param { Callback<EventCallbackInfo> } [callback] - 要取消注册的回调。如果未指定，则取消注册
    *     给定类型和socket的所有回调。
    *     <br>默认值：默认行为清除字节事件的所有订阅。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function offBytes(socket: int, callback?: Callback<EventCallbackInfo>): void;
+  function offReceiveBytes(socket: int, callback?: Callback<EventCallbackInfo>): void;
 
   /**
    * 注册断开连接事件的回调。
@@ -781,11 +798,13 @@ declare namespace softbusBase {
    * @param { int } socket - socket ID。
    *     <br>取值限定为整数。
    * @param { Callback<EventCallbackInfo> } callback - socket断开连接时调用的回调。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.
@@ -804,11 +823,13 @@ declare namespace softbusBase {
    *     给定类型和socket的所有回调。
    *     <br>默认值：默认行为：清除关闭事件的所有订阅。
    *     <br>默认行为：清除关闭事件的所有订阅。
-   * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
-   *     ohos.permission.DISTRIBUTED_DATASYNC.
-   * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2000001 - Internal error.
    * @syscap SystemCapability.Communication.SoftBus.Core
    * @systemapi this method can be used only by system applications.

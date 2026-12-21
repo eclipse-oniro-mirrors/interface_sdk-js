@@ -19,6 +19,8 @@
  * @since 26.0.1 dynamic&static
  */
 
+import {offReceiveBytes} from "../zh-cn/api/@ohos.distributed.softbusBase";
+
 /**
  * The **softbusBase** module provides APIs for device perception, including starting and stopping perception
  * advertising, starting and stopping perception scanning, switching an advertiser to high frequency, and obtaining
@@ -132,7 +134,6 @@ declare namespace softbusBase {
     /**
      * Custom data carried in the advertising, which is binary data in ArrayBuffer format. The length is the same as
      * the length of the custom data carried in the advertising of the discovered device.
-     * bytes.
      * The maximum length is 5 bytes.
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
@@ -257,8 +258,7 @@ declare namespace softbusBase {
     /**
      * Peer network ID (equal to peerDeviceId). The value is a string of 1 to 64 bytes. If options is NULL, it can
      * only be used for listening.
-     * The maximum length is 64 and cannot be empty. Value constraint: If options is NULL, it can only be used for
-     * listening. Default value: Default value: undefined.
+     * The maximum length is 64 and cannot be empty. Default value: undefined.
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -268,7 +268,7 @@ declare namespace softbusBase {
     peerNetworkId?: string;
 
     /**
-     * Package name. The value is a string of 1 to 64 bytes.
+     * Package name. The value is a string of 1 to 255 bytes.
      * The maximum length is 255 and cannot be empty.
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
@@ -311,7 +311,7 @@ declare namespace softbusBase {
 
     /**
      * The information of the peer socket.
-     * Default value: Default value: undefined.
+     * Default value: undefined.
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -322,7 +322,7 @@ declare namespace softbusBase {
 
     /**
      * The received data.
-     * Default value: Default value: undefined.
+     * Default value: undefined.
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi this method can be used only by system applications.
@@ -607,9 +607,6 @@ declare namespace softbusBase {
    *     EventCallbackInfo will be null.
    *     <br>The maximum length is 255 and cannot be empty. Default value: This parameter is optional and contains a
    *     maximum of 255 characters.
-   *     <br>.
-   *     <br>The maximum length is 255. Default value: This parameter is optional and contains a maximum of 255
-   *     characters.
    * @returns { Promise<int> } Promise used to return the connection result.
    * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
    *     ohos.permission.DISTRIBUTED_DATASYNC.
@@ -754,7 +751,7 @@ declare namespace softbusBase {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function onBytes(socket: int, callback: Callback<EventCallbackInfo>): void;
+  function onReceiveBytes(socket: int, callback: Callback<EventCallbackInfo>): void;
 
   /**
    * Unregister the callback for receiving byte data events.
@@ -776,7 +773,7 @@ declare namespace softbusBase {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function offBytes(socket: int, callback?: Callback<EventCallbackInfo>): void;
+  function offReceiveBytes(socket: int, callback?: Callback<EventCallbackInfo>): void;
 
   /**
    * Register a callback for disconnection events.
@@ -807,7 +804,6 @@ declare namespace softbusBase {
    * @param { Callback<EventCallbackInfo> } [callback] - The callback to be unregistered. If not specified, all
    *     callbacks for the given type and socket are unregistered.
    *     <br>Default value: Default behavior: Clear all subscriptions of the close event.
-   *     <br>Default behavior: Clear all subscriptions of the close event.
    * @throws { BusinessError } 201 - Permission denied, need to acquire ohos.permission.ACCESS_SOFTBUS_SYS_HAP and
    *     ohos.permission.DISTRIBUTED_DATASYNC.
    * @throws { BusinessError } 202 - Permission denied, A non-system application calls a system API.
