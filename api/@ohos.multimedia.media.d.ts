@@ -12828,7 +12828,6 @@ declare namespace media {
      *     <br>- If the value is less than or equal to 0, there is no timeout limit.
      *     You are advised to set a proper timeout interval based on the service scenario to prevent tasks from being
      *     suspended for a long time.
-     *     <br>- If this parameter is not specified, the default timeout interval of 60,000 milliseconds is used.
      * @syscap SystemCapability.Multimedia.Media.Core
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
