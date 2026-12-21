@@ -9547,6 +9547,63 @@ declare namespace audio {
    */
   interface AudioRecordingManager {
     /**
+     * Checks whether this device enabled collaborative recording.
+     *
+     * @returns { boolean } Whether this device enabled collaborative recording.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @syscap SystemCapability.Multimedia.Audio.Capturer
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    isCollaborativeRecordingEnabled(): boolean;
+
+    /**
+     * Gets the audio devices that support collaborative recording.
+     *
+     * @returns { AudioDeviceDescriptors } Devices that support collaborative recording.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @syscap SystemCapability.Multimedia.Audio.Capturer
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    getSupportedCollaborativeRecordingDevices(): AudioDeviceDescriptors;
+
+    /**
+     * Sets collaborative recording enabled for specific audio devices.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { boolean } enable - True to enable collaborative recording.
+     * @param { AudioDeviceDescriptors } devices - Target audio devices for collaborative recording,
+     *     should use {@link getSupportedCollaborativeRecordingDevices} to get.
+     * @returns { Promise<void> } Promise used to return the result.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed, the devices are invalid.
+     * @throws { BusinessError } 6800301 - Audio service error occurs, like service died.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    setCollaborativeRecordingEnabledForDevices(enable: boolean, devices: AudioDeviceDescriptors): Promise<void>;
+
+    /**
+     * Gets the current collaborative recording configuration.
+     *
+     * @returns { CollaborativeRecordingConfiguration } Collaborative recording configuration,
+     *     if the feature is enabled, the return value will contain the audio device information.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800301 - Audio service error occurs, like service died.
+     * @syscap SystemCapability.Multimedia.Audio.Capturer
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    getCurrentCollaborativeRecordingConfiguration(): CollaborativeRecordingConfiguration;
+
+    /**
      * Enables or disables the system recording controller panel.
      * The application can call this API to pull up the recording controller panel before starting the recording stream,
      * allowing the user to finish selecting the recording device or audio effect parameters.
@@ -9753,6 +9810,35 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     selectInputDeviceForAudioCapturer(capturer: AudioCapturer, inputDevice: AudioDeviceDescriptor): Promise<void>;
+  }
+
+  /**
+   * Describes the collaborative recording configuration.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.0 dynamic&static
+   */
+  interface CollaborativeRecordingConfiguration {
+    /**
+     * Collaborative recording enabled status.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    enabled: boolean;
+
+    /**
+     * Collaborative recording audio devices.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    devices?: AudioDeviceDescriptors;
   }
 
   /**
