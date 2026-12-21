@@ -5539,6 +5539,7 @@ declare namespace window {
      * 如果WindowPosition.TOP，则当前窗口将位于所有应用程序主窗口的顶部。
      * 如果WindowPosition.BOTTOM，则当前窗口将位于所有应用程序主窗口的底部。
      *
+     * @permission ohos.permission.CONTROL_DEVICE
      * @default WindowPosition.TOP
      * @syscap SystemCapability.Window.SessionManager
      * @stagemodelonly
