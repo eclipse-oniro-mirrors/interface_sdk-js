@@ -49,8 +49,8 @@ declare class LiveFormExtensionContext extends ExtensionContext {
    * @param { Want } want - Information about the application page to be started. 
    *     [Only explicit Want is supported](docroot://application-models/ability-startup-with-explicit-want.md).
    * @returns { Promise<void> } The promise returned by the function.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
- *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
+    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
+    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
    * @throws { BusinessError } 16500050 - An IPC connection error happened.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.

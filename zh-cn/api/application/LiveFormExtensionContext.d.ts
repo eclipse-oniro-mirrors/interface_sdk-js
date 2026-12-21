@@ -57,8 +57,8 @@ declare class LiveFormExtensionContext extends ExtensionContext {
    * @param { Want } want - 需要被拉起的应用页面信息。取值原则：仅支持使用显式Want，必须包含bundleName和abilityName字段。详见
    *     [使用显式Want启动应用组件](docroot://application-models/ability-startup-with-explicit-want.md)。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
- *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
+    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
+    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
    * @throws { BusinessError } 16500050 - An IPC connection error happened.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
