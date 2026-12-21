@@ -2437,16 +2437,3 @@ export type RecommendedLabelClickedCallback = (recommendedLabel: RecommendedLabe
  * @since 26.1.0 static
  */
 export type ItemLongPressedCallback = (longPressedItemInfo: BaseItemInfo) => void;
-
-/**
- * Callback of the long press event on the grid screen.
- *
- * @param { BaseItemInfo } longPressedItemInfo - Basic information about the photo.
- *     <br>**Note: * *
- *     <br>The returned information contains only the URI in
- *     [BaseItemInfo]{@link @ohos.file.PhotoPickerComponent:BaseItemInfo}.
- * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
- * @stagemodelonly
- * @since 26.1.0 static
- */
-export type RecommendedLabelClickedCallback = (recommendedLabel: RecommendedLabel) => void;
