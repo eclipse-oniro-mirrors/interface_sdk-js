@@ -1409,7 +1409,7 @@ declare namespace volumeManager {
   /**
    * 获取指定磁盘自出厂以来的完整启停次数，使用Promise异步回调。如果ioctl读取失败（如SATA HDD不支持），返回0。
    *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_DISK
+   * @permission ohos.permission.ACCESS_DISK_PHY_INFO
    * @param { string } sysPath - 磁盘设备节点的物理路径，如/sys/block/nvme0n1。
    * @returns { Promise<int> } Promise对象，返回磁盘启停次数。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -1430,7 +1430,7 @@ declare namespace volumeManager {
   /**
    * 获取指定磁盘自出厂以来的总通电时长，使用Promise异步回调。如果ioctl读取失败（如SATA HDD不支持），返回0。
    *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_DISK
+   * @permission ohos.permission.ACCESS_DISK_PHY_INFO
    * @param { string } sysPath - 磁盘设备节点的物理路径，如/sys/block/nvme0n1。
    * @returns { Promise<int> } Promise对象，返回磁盘通电时长。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission

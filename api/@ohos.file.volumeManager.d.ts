@@ -1424,7 +1424,7 @@ declare namespace volumeManager {
    * Obtains the complete power cycle count of a specified disk since it was shipped. This API uses a promise to
    * return the result. If the ioctl read fails (for example, the SATA HDD does not support it), **0** is returned.
    *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_DISK
+   * @permission ohos.permission.ACCESS_DISK_PHY_INFO
    * @param { string } sysPath - Physical path of the disk device node, such as **\/sys/block/nvme0n1**.
    * @returns { Promise<int> } Promise used to return the power cycle count of the disk.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -1446,7 +1446,7 @@ declare namespace volumeManager {
    * Obtains the total power-on hours of a specified disk since it was shipped. This API uses a promise to return the
    * result. If the ioctl read fails (for example, the SATA HDD does not support it), **0** is returned.
    *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_DISK
+   * @permission ohos.permission.ACCESS_DISK_PHY_INFO
    * @param { string } sysPath - Physical path of the disk device node, such as **\/sys/block/nvme0n1**.
    * @returns { Promise<int> } Promise used to return the power-on hours of the disk.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
