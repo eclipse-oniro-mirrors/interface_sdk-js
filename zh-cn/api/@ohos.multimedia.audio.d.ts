@@ -5273,6 +5273,19 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Promise<AudioStreamInfo | null>;
+
+    /**
+     * 判断是否开启音频分流。
+     *
+     * @returns { boolean } 标识音频分流功能是否开启，返回true表示当前已开启音频分流；返回false表示当前未开启音频分流。
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode(): boolean;
   }
 
   /**
@@ -6598,6 +6611,41 @@ declare namespace audio {
     setSystemVolumePercentage(volumeType: AudioVolumeType, percentage: int): Promise<void>;
 
     /**
+     * 设置指定流的音量百分比（%）。使用Promise异步回调。
+     *
+     * > **说明：**
+     * >
+     * > - 设置指定流的音量百分比时需要使用整数，范围从最小系统音量百分比到100%。
+     * >
+     * > - 音量百分比与音量等级相对应，每个等级对应特定的百分比。
+     * >
+     * > - 当音量等级发生变化时，音量百分比会相应调整，并映射在音量等级的范围内。
+     * >
+     * > - 0等级音量映射为0%，最大音量映射为100%。中间音量等级均匀分布在1至99之间。
+     * >
+     * > - 当音量百分比变化时，音量等级会相应调整。
+     *
+     * @permission ohos.permission.MANAGE_AUDIO_CONFIG
+     * @param { AudioVolumeType } volumeType - 音量流类型。
+     * @param { int } percentage - 音量百分比，可设置范围的最小值是通过
+     *     [getMinSystemVolumePercentage]{@link @ohos.multimedia.audio:audio.AudioVolumeManager.getMinSystemVolumePercentage}
+     *     接口获取到的音量百分比， 最大值是100。
+     * @param { AudioDeviceDescriptor } outputDevice - 输出设备，用于指定调节该输出设备的音量。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemVolumePercentage(volumeType: AudioVolumeType, percentage: int,
+      outputDevice: AudioDeviceDescriptor): Promise<void>;
+
+    /**
      * 获取指定流的最小音量百分比。
      *
      * @param { AudioVolumeType } volumeType - 音量流类型。
@@ -7302,6 +7350,27 @@ declare namespace audio {
     forceVolumeKeyControlType(volumeType: AudioVolumeType, duration: int): void;
 
     /**
+     * 设置音量键调节类型。
+     *
+     * @permission ohos.permission.MODIFY_AUDIO_SETTINGS
+     * @param { AudioVolumeType } volumeType - 应用程序期望控制的音频音量类型。
+     * @param { int } duration - 无音量键事件时，控制音量类型的持续时间，单位为秒（s），取值范围为[-1, 10]。
+     *     当计时器到期时，强制音量类型设置将被取消，最大持续时间不得超过10秒。<br>如果持续时间设置为-1，则取消该设置。
+     * @param { AudioDeviceDescriptor } outputDevice - 输出设备，用于指定调节该输出设备的音量。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    forceVolumeKeyControlType(volumeType: AudioVolumeType, duration: int,
+      outputDevice: AudioDeviceDescriptor): void;
+
+    /**
      * 获取活动音频流的音量信息。
      *
      * @returns { ActiveStreamsVolumeInfoArray } 返回结果。
@@ -7384,6 +7453,19 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     getAppVolumePercentageSetByUser(): int;
+
+    /**
+     * 查询活跃音量类型列表，包含对应的设备信息。
+     *
+     * @returns { ActiveVolumeTypeAndDeviceInfoArray } 返回结果为一个ActiveVolumeTypeAndDeviceInfo数组，包含了当前所有的活跃音量类型及其对应的设备信息。
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getActiveVolumeTypeAndDeviceInfoList(): ActiveVolumeTypeAndDeviceInfoArray;
   }
 
   /**
@@ -10442,6 +10524,16 @@ declare namespace audio {
      * @since 26.0.1 dynamic&static
      */
     appUid?: int;
+
+    /**
+     * 音频输出设备。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    outputDevice?: AudioDeviceDescriptor;
   }
 
   /**
@@ -10588,6 +10680,90 @@ declare namespace audio {
    * @since 24 dynamic&static
    */
   type ActiveStreamsVolumeInfoArray = Array<Readonly<ActiveStreamVolumeInfo>>;
+
+  /**
+   * 包含了若干个ActiveVolumeTypeAndDeviceInfo元素，每个元素代表一种活跃音量类型及其对应的设备信息。
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Volume
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  type ActiveVolumeTypeAndDeviceInfoArray = Array<Readonly<ActiveVolumeTypeAndDeviceInfo>>;
+
+  /**
+   * 活跃音量类型及其对应的设备信息。
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Volume
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ActiveVolumeTypeAndDeviceInfo {
+    /**
+     * 音频音量类型。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    volumeType: AudioVolumeType;
+    /**
+     * 音量百分比（%），取值为整数，取值范围为[0, 100]。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    volumePercentage: int;
+    /**
+     * 最小音量百分比（%），取值为整数，取值范围为[0, 100]。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    minVolumePercentage: int;
+    /**
+     * 标识是否开启音频分流，true表示当前已开启音频分流；false表示当前未开启音频分流。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode: boolean;
+    /**
+     * 输出设备信息。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    outputDevice: AudioDeviceDescriptor;
+    /**
+     * 应用的UID，仅在分流状态可用。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    appUid?: int;
+    /**
+     * ActiveStreamsVolumeInfo数组，包含活跃音频流的信息，仅在非分流状态可用。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    activeStreamsVolumeInfo?: ActiveStreamsVolumeInfoArray;
+  }
 
   /**
    * 描述系统音量过滤器。
