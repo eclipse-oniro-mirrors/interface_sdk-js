@@ -464,7 +464,7 @@ declare interface RichEditorTextStyle {
   textBackgroundStyle?: TextBackgroundStyle;
 
   /**
-   * Text stroke width. If the unit value of LengthMetrics is [PERCENT]{@link @ohos.arkui.node:LengthUnit}, the 
+   * Text stroke width. If the unit value of LengthMetrics is [PERCENT]{@link @global:LengthUnit}, the 
    * current setting does not take effect and is treated as 0.
    * 
    * If the value is less than 0, the text is rendered as solid; if greater than 0, the text is rendered as outline; if 

@@ -1396,7 +1396,7 @@ declare type PositionT<T> = import('../api/arkui/Graphics').PositionT<T>;
 declare type Vector2T<T> = import('../api/arkui/Graphics').Vector2T<T>;
 
 /**
- * 除支持[通用属性]{@link ./common}外还支持以下属性：
+ * 除支持[通用属性]{@link CommonMethod}外还支持以下属性：
  * 
  * 支持[通用事件]{@link ./common}。
  *

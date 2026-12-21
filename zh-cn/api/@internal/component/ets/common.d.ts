@@ -21870,9 +21870,7 @@ declare class CommonMethod<T> {
   /**
    * 设置组件的前景色。当组件未设置前景色时，默认继承父组件的前景色。
    *
-   * @param { ResourceColor | ColoringStrategy } value - 设置组件的前景色或者根据智能取色策略设置前景色。使用
-   *     [ColoringStrategy]{@link ColoringStrategy}.INVERT时前景色为背景色的反色，需配合设置
-   *     [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}。不支持[属性动画]{@link CommonMethod}。
+   * @param { ResourceColor | ColoringStrategy } value - 设置组件的前景色或者根据智能取色策略设置前景色。不支持[属性动画]{@link CommonMethod}。
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -30154,7 +30152,7 @@ declare interface KeyframeAnimateParam {
 }
 
 /**
- * 关键帧状态设置。
+ * 设置关键帧选项。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30164,15 +30162,15 @@ declare interface KeyframeAnimateParam {
  */
 declare interface KeyframeState {
   /**
-   * 该段关键帧动画的持续时间，单位为ms（毫秒）。
+   * 该段关键帧动画的持续时间，单位为毫秒。
    * 
    * 取值范围：[0, +∞)
    * 
    * **说明：**
    * 
    * - 设置小于0的值时按0处理。
-   * - 设置浮点型的值时，截断取整。例如，设置值为1.2，按照1处理。
-   * - duration为0时，表示瞬时过渡到该关键帧状态，无动画过程。
+   * 
+   * - 设置浮点型的值时，向下取整。例如，设置值为1.2，按照1处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -30212,7 +30210,7 @@ declare interface KeyframeState {
   curve?: Curve | string | ICurve;
 
   /**
-   * 设置该关键帧时刻目标状态的闭包函数，在该闭包中定义组件属性要达到的目标值。
+   * 指定在该关键帧时刻状态的闭包函数，即在该关键帧时刻要达到的状态。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

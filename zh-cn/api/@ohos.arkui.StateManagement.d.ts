@@ -133,7 +133,6 @@ export class ConnectOptions<T extends object> {
    * @since 26.1.0 dynamic
    */
   ignoreReadOnlyProperties?: boolean;
-
 }
 
 /**

@@ -128,10 +128,9 @@ declare namespace uiMaterial {
     DEFAULT = 0,
     /**
      * 使能模式。[弹出框Dialog](docroot://ui/arkts-base-dialog-overview.md)、[即时反馈（Toast）](docroot://ui/arkts-create-toast.md)、
-     * [AlphabetIndexer]{@link @global:AlphabetIndexer}、
-     * [ChipGroup]{@link @ohos.arkui.advanced.ChipGroup}、[Chip]{@link @ohos.arkui.advanced.Chip}、
-     * [Select]{@link @global:Select}、[菜单控制]{@link CommonMethod}、
-     * [Toggle]{@link @global:Toggle}、[SegmentButton]{@link @ohos.arkui.advanced.SegmentButton}、
+     * [AlphabetIndexer]{@link alphabet_indexer}、[ChipGroup]{@link @ohos.arkui.advanced.ChipGroup}、
+     * [Chip]{@link @ohos.arkui.advanced.Chip}、[Select]{@link select}、[菜单控制]{@link CommonMethod}、[Toggle]{@link toggle}、
+     * [SegmentButton]{@link @ohos.arkui.advanced.SegmentButton}、
      * [SegmentButtonV2]{@link @ohos.arkui.advanced.SegmentButtonV2}、[Slider]{@link @global:Slider}、
      * [SelectionMenu]{@link @ohos.arkui.advanced.SelectionMenu}组件默认开启沉浸式系统材质；
      * [Text]{@link @global:Text}设置[copyOption]{@link TextAttribute#copyOption}后长按或双击触发的文本菜单默认开启沉浸式系统材

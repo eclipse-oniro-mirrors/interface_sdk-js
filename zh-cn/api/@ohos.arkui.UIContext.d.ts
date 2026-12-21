@@ -1547,7 +1547,7 @@ declare type GestureEventListenerCallback = (event: GestureEvent, node?: FrameNo
  * 代表系统分配的唯一标识的节点UniqueID，可通过[getUniqueId]{@link @ohos.arkui.node:FrameNode.getUniqueId}获取。
  *
  * @unionmember { string }
- * @unionmember { number }
+ * @unionmember { number } 系统分配的节点唯一标识UniqueID，可通过[getUniqueId]{@link @ohos.arkui.node:FrameNode.getUniqueId}获取。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1935,18 +1935,8 @@ export class UIObserver {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
-   * @since 11
-   */
-  /**
-   * 监听NavDestination组件的状态变化。
-   *
-   * @param { 'navDestinationUpdate' } type - 监听事件，固定为'navDestinationUpdate'，即NavDestination组件的状态变化。
-   * @param { Callback<observer.NavDestinationInfo> } callback - 回调函数。返回当前的NavDestination组件状态。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 12 dynamic
+   * @atomicservice [since 12]
+   * @since 11 dynamic
    */
   on(type: 'navDestinationUpdate', callback: Callback<observer.NavDestinationInfo>): void;
 
@@ -2069,18 +2059,8 @@ export class UIObserver {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
-   * @since 11
-   */
-  /**
-   * 监听router中page页面的状态变化。
-   *
-   * @param { 'routerPageUpdate' } type - 监听事件，固定为'routerPageUpdate'，即router中page页面的状态变化。
-   * @param { Callback<observer.RouterPageInfo> } callback - 回调函数。携带RouterPageInfo，返回当前的page页面状态。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 12 dynamic
+   * @atomicservice [since 12]
+   * @since 11 dynamic
    */
   on(type: 'routerPageUpdate', callback: Callback<observer.RouterPageInfo>): void;
 
@@ -3490,7 +3470,7 @@ export class SwiperDynamicSyncScene extends DynamicSyncScene {
  *
  * > **说明**
  * > 
- * > - MarqueeDynamicSyncScene继承自[DynamicSyncScene]{@link @ohos.arkui.UIContext:DynamicSyncScene}，对应[Marquee]{@link @global:Marquee}的动态帧率场景。
+ * > - MarqueeDynamicSyncScene继承自[DynamicSyncScene]{@link @ohos.arkui.UIContext}，对应[Marquee]{@link @global:Marquee}的动态帧率场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3528,9 +3508,12 @@ export class DragController {
   /**
    * 主动发起拖拽能力，传入拖拽发起后跟手效果所拖拽的对象以及携带拖拽信息。通过回调返回拖拽事件结果。
    *
-   * @param { CustomBuilder | DragItemInfo } custom - 拖拽发起后跟手效果所拖拽的对象。 <br/> **说明：** <br/>不支持全局builder。如果builder中使用了
-   *     [Image]{@link @global:Image}组件，应尽量开启同步加载，即配置Image的[syncLoad]{@link ImageAttribute#syncLoad}为true。该builder只用于生成当次拖拽中显示的图
-   *     片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。
+   * @param { CustomBuilder | DragItemInfo } custom - 拖拽发起后跟手效果所拖拽的对象。当仅需通过builder生成当次拖拽中显示的图片时，使用CustomBuilder；当需要同时提供
+   *     pixelMap、builder或extraInfo等拖拽项信息时，使用DragItemInfo。 
+   *     <br> **说明：** 
+   *     <br>CustomBuilder不支持全局builder。如果builder中使用了[Image]{@link @global:Image}组件，建议开启同步加载，即配置Image的
+   *     [syncLoad]{@link ImageAttribute#syncLoad}为true。该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。
+   *     builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。
    * @param { dragController.DragInfo } dragInfo - 拖拽信息对象，用于指定发起拖拽的触摸点、拖拽过程中携带的数据、额外信息等拖拽配置信息。
    * @param { AsyncCallback<{ event: DragEvent, extraParams: string }> } callback - Callback used to return the result.<br>
    *     - **event**: drag event information that includes only the drag result.<br>- **extraParams**: extra
@@ -3830,8 +3813,9 @@ export class FocusController {
    * 设置页面切换时，新的页面是否需要主动获取焦点。
    *
    * @param { boolean } isAutoFocusTransfer - 设置页面切换时，新的页面是否需要主动获取焦点，例如[Router]{@link @ohos.router:router}、
-   *     [Navigation]{@link @global:Navigation}、[Menu]{@link @global:Menu}、[Dialog]{@link @ohos.arkui.advanced.Dialog}、
-   *     [Popup]{@link @ohos.arkui.advanced.Popup}等。true表示需要主动获取焦点，false表示不需要主动获取焦点。默认值为true。
+   *     [Navigation]{@link @global:Navigation}、[Menu]{@link @global:Menu}、
+   *     [Dialog]{@link @ohos.arkui.advanced.Dialog}、[Popup]{@link @ohos.arkui.advanced.Popup}等。true表示需要主动获取焦点，false表示不需
+   *     要主动获取焦点。默认值为true。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3989,7 +3973,7 @@ export abstract class FrameCallback {
    * [postFrameCallback]{@link UIContext#postFrameCallback}和
    * [postDelayedFrameCallback]{@link UIContext#postDelayedFrameCallback}使用。
    * 
-   * @param { number } frameTimeInNano - 下一帧渲染开始执行的时间，以纳秒为单位，由系统回调时传入，开发者无需手动传入。<br>取值范围：[0, +∞)
+   * @param {number } frameTimeInNano - 下一帧渲染开始执行的时间，以纳秒为单位，由系统回调时传入，开发者无需手动传入。<br>取值范围：[0, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -4070,7 +4054,7 @@ export class ComponentSnapshot {
   get(id: string, callback: AsyncCallback<image.PixelMap>, options?: componentSnapshot.SnapshotOptions): void;
 
   /**
-   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，适用与生成组件预览图、保存或分享局部UI截图等场景。使用Promise异步回调。
+   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，适用于生成组件预览图、保存或分享局部UI截图等场景。使用Promise异步回调。
    *
    * > **说明：**
    * >
@@ -4095,13 +4079,15 @@ export class ComponentSnapshot {
   get(id: string, options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
 
   /**
-   * 传入[CustomBuilder]{@link @global:CustomBuilder}自定义组件，系统对其进行离屏构建后进行截图。使用callback异步回调。
+   * 传入[CustomBuilder]{@link @global:CustomBuilder}自定义组件，系统对其进行离屏构建后进行截图，适用于生成未上屏
+   * 组件预览图、分享卡片或导出临时构建组件图片等场景。使用callback异步回调。
    *
    * > **说明：**
    * >
    * > - 由于需要等待组件构建、渲染成功，离屏截图的回调有500ms以内的延迟，不适宜使用在对性能敏感的场景。
    * >
-   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、[Web]{@link @global:Web}组件。
+   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、
+   * > [Web]{@link @global:Web}组件。
    *
    * @param { CustomBuilder } builder - 自定义组件构建函数。<br/>**说明：** 不支持全局builder。<br/>builder的根组件宽高为0时，截图操作会失败并抛出100001错误码。
    * @param { AsyncCallback<image.PixelMap> } callback - 回调函数。当截图返回结果成功，err为undefined，data为获取到的image.
@@ -4139,7 +4125,8 @@ export class ComponentSnapshot {
    * >
    * > - 由于需要等待组件构建、渲染成功，离屏截图的回调有500ms以内的延迟，不适宜使用在对性能敏感的场景。
    * >
-   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、[Web]{@link @global:Web}组件。
+   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、
+   * > [Web]{@link @global:Web}组件。
    *
    * @param { CustomBuilder } builder - 自定义组件构建函数。<br/>**说明：** 不支持全局builder。<br/>builder的根组件宽高为0时，截图操作会失败并抛出100001错误码。
    * @param { number } [delay] - 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<
@@ -4169,8 +4156,8 @@ export class ComponentSnapshot {
     checkImageStatus?: boolean, options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
 
   /**
-   * 获取已加载的组件的截图。传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，同步等待截图完成返回
-   * [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}，适用于需要及时获取截图结果或对性能要求不高的场景。本方法会阻塞主线程，请谨慎使用。接口的最大等待时间为3s，如果3s后
+   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，同步等待截图完成返回
+   * [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}，适用于需要即时获取截图结果且对性能要求不高的场景。本方法会阻塞主线程，请谨慎使用。接口的最大等待时间为3s，如果3s后
    * 未返回将会抛出异常。
    *
    * > **说明：**

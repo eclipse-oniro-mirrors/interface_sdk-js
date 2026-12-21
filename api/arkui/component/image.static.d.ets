@@ -1244,7 +1244,6 @@ export declare function Image(style: CustomBuilderT<ImageAttribute>): ImageAttri
  * @since 26.0.0 staticonly
  */
 export declare abstract class ExtendableImage implements ImageAttribute {
-
   /**
    * Constructor of Extendable Image.
    *
