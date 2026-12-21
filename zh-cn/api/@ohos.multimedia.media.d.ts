@@ -12352,7 +12352,6 @@ declare namespace media {
      *     <br>取值限定为整数。
      *     <br>如果值大于0，表示超时时间，取值范围(0, +∞)。
      *     <br>如果值小于等于0，表示无超时限制，建议根据业务场景设置合理的超时时间以避免任务长时间挂起。
-     *     <br>如果不设置，使用默认超时时间，默认时间为60000毫秒。
      * @syscap SystemCapability.Multimedia.Media.Core
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
