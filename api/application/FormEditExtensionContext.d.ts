@@ -43,7 +43,7 @@ declare class FormEditExtensionContext extends UIExtensionContext {
   * @param { Want } want - Information about the editing page that needs to be started by the home screen of a third-party 
   *     application.
   * @returns { Promise<AbilityResult> } Promise used to return the ability result.
-  * @throws { BusinessError } 202 - The application is not a system application.
+  * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
   * @throws { BusinessError } 16500050 - An IPC connection error happened.
   * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
   * @throws { BusinessError } 16501000 - An internal functional error occurred.
