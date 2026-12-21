@@ -714,6 +714,7 @@ declare function copyDirSync(src: string, dest: string, mode?: number): void;
  * @param { string | number } dest - 目标文件路径或目标文件的文件描述符。
  * @param { number } [mode] - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
  * @returns { Promise<void> } Promise对象。无返回值。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -745,6 +746,7 @@ declare function copyFile(src: string | number, dest: string | number, mode?: nu
  * @param { string | number } src - 待复制文件的路径或待复制文件的文件描述符。
  * @param { string | number } dest - 目标文件路径或目标文件的文件描述符。
  * @param { AsyncCallback<void> } callback - 异步复制文件之后的回调。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -776,6 +778,7 @@ declare function copyFile(src: string | number, dest: string | number, callback:
  * @param { string | number } dest - 目标文件路径或目标文件的文件描述符。
  * @param { number } mode - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
  * @param { AsyncCallback<void> } callback - 异步复制文件之后的回调。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -811,6 +814,7 @@ declare function copyFile(
  * @param { string | number } src - 待复制文件的路径或待复制文件的文件描述符。
  * @param { string | number } dest - 目标文件路径或目标文件的文件描述符。
  * @param { number } [mode] - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error

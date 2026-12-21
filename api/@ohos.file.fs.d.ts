@@ -803,6 +803,7 @@ declare function copyDirSync(src: string, dest: string, mode?: number): void;
  *     only value supported. <br/><b>0</b>: Overwrite the file with the same name completely and truncate the part that
  *     is not overwritten.
  * @returns { Promise<void> } Promise that returns no value.
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -835,6 +836,7 @@ declare function copyFile(src: string | number, dest: string | number, mode?: nu
  * @param { string | number } src - Path or FD of the file to copy.
  * @param { string | number } dest - Destination path of the file or FD of the file created.
  * @param { AsyncCallback<void> } callback - Callback invoked when a file is copied asynchronously.
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -868,6 +870,7 @@ declare function copyFile(src: string | number, dest: string | number, callback:
  *     value is **0**, which is the only value supported.<br>**0**: overwrite the file with the same name and truncate
  *     the part that is not overwritten.
  * @param { AsyncCallback<void> } callback - Callback invoked immediately after the file is copied.
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -905,6 +908,7 @@ declare function copyFile(
  * @param { number } [mode] - Option for overwriting the destination file. The default value is <b>0</b>, which is the
  *     only value supported. <br/><b>0</b>: Overwrite the file with the same name completely and truncate the part that
  *     is not overwritten.
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
