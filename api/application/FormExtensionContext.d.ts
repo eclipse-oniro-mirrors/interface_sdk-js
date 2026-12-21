@@ -47,8 +47,8 @@ declare class FormExtensionContext extends ExtensionContext {
    *     parameters.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the ability is started, **err** is 
    *     undefined; otherwise, **err** is an error object.
-   * @throws { BusinessError } 202 - The application is not a system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16500050 - An IPC connection error happened.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
@@ -68,8 +68,8 @@ declare class FormExtensionContext extends ExtensionContext {
    * @param { Want } want - Information about the ability to start, such as the bundle name, ability name, and custom 
    *     parameters.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 202 - The application is not a system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16500050 - An IPC connection error happened.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
@@ -91,7 +91,7 @@ declare class FormExtensionContext extends ExtensionContext {
    *     , interrupted, or failed.
    * @returns { long } Returns a connect ID, which will be used for the disconnection.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -120,7 +120,7 @@ declare class FormExtensionContext extends ExtensionContext {
    *     [connectServiceExtensionAbility]{@link FormExtensionContext#connectServiceExtensionAbility} is called.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the ability is disconnected, **err** is
    *     **undefined**; otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -139,7 +139,7 @@ declare class FormExtensionContext extends ExtensionContext {
    * @param { long } connection - Number returned after 
    *     [connectServiceExtensionAbility]{@link FormExtensionContext#connectServiceExtensionAbility} is called.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.

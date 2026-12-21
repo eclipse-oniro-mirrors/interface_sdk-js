@@ -41,8 +41,8 @@ declare class FormExtensionContext extends ExtensionContext {
    *
    * @param { Want } want - 包含bundleName，abilityName以及用户自定义参数用于拉起Ability。
    * @param { AsyncCallback<void> } callback - 回调函数。当拉起一个应用的Ability成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 202 - The application is not a system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16500050 - An IPC connection error happened.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
@@ -61,8 +61,8 @@ declare class FormExtensionContext extends ExtensionContext {
    *
    * @param { Want } want - 包含bundleName，abilityName以及用户自定义参数用于拉起Ability。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 202 - The application is not a system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16500050 - An IPC connection error happened.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
@@ -83,7 +83,7 @@ declare class FormExtensionContext extends ExtensionContext {
    * @param { ConnectOptions } options - ConnectOptions类型的回调函数，返回服务连接成功、断开或连接失败后的信息。
    * @returns { long } 返回一个connectId，后续根据此connectId断开连接。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -109,7 +109,7 @@ declare class FormExtensionContext extends ExtensionContext {
    * @param { long } connection - 在
    *     [connectServiceExtensionAbility]{@link FormExtensionContext.connectServiceExtensionAbility}中返回的number。
    * @param { AsyncCallback<void> } callback - 回调函数。当Ability与绑定的服务类型的Ability解绑成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -127,7 +127,7 @@ declare class FormExtensionContext extends ExtensionContext {
    * @param { long } connection - 在
    *     [connectServiceExtensionAbility]{@link FormExtensionContext.connectServiceExtensionAbility}中返回的number。
    * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
