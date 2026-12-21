@@ -8060,9 +8060,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600204 - Invalid region. Possible causes:
      *     <br>1. The specified region is invalid or cannot be cropped from the source PixelMap.
      *     <br>2. The PixelMap has been locked.
-     *     <br>3. The crop operation fails, for example because memory allocation or pixel format conversion fails.
+     *     <br>3. The crop operation fails, for example because memory allocation for the crop operation
+     *     fails or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
-     * @throws { BusinessError } 7600301 - Memory alloc failed.
+     * @throws { BusinessError } 7600301 - Memory allocation or data copying failed when creating the copy of
+     *     the source PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 22 dynamic
      * @since 23 static
@@ -8092,9 +8094,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7600204 - Invalid region. Possible causes:
      *     <br>1. The specified region is invalid or cannot be cropped from the source PixelMap.
      *     <br>2. The PixelMap has been locked.
-     *     <br>3. The crop operation fails, for example because memory allocation or pixel format conversion fails.
+     *     <br>3. The crop operation fails, for example because memory allocation for the crop operation
+     *     fails or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
-     * @throws { BusinessError } 7600301 - Memory alloc failed.
+     * @throws { BusinessError } 7600301 - Memory allocation or data copying failed when creating the copy of
+     *     the source PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 22 dynamic
      * @since 23 static
