@@ -59,7 +59,7 @@ declare namespace telephonyManager {
 
   /**
    * 根据指定的时间范围和电话号码查询通话记录。企业MDM应用可通过此接口读取设备通话记录进行审计。
-   * 支持按时间范围和号码进行筛选查询。查询时间范围不能超过31天，号码采用完全匹配。
+   * 支持按时间范围和号码进行筛选查询。查询时间范围不能超过31天，当前支持后缀匹配。
    * 通话记录最多保存5000条，超过时自动删除最早的记录。
    * 该接口使用Promise方式异步返回结果。
    *
@@ -71,8 +71,8 @@ declare namespace telephonyManager {
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
-   * @throws { BusinessError } 9200016 - Service timeout.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
@@ -698,7 +698,7 @@ declare namespace telephonyManager {
    */
   interface SmsMessageInfo {
     /**
-     * 短信接收/发送时间（毫秒时间戳）。
+     * 短信接收/发送时间（时间戳，单位：秒）。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly

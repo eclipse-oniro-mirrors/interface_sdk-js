@@ -580,7 +580,7 @@ declare namespace systemManager {
     RECENT = 5,
 
     /**
-     * 功能键。
+     * 修饰键。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
