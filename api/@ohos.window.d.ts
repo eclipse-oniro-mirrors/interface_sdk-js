@@ -4324,8 +4324,7 @@ declare namespace window {
    *
    * @permission ohos.permission.CUSTOM_SCREEN_CAPTURE
    * @param { Array<int> } windowId - Array of main window IDs to screenshot. These IDs can be obtained using
-   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo} to obtain the main window IDs of all
-   *     applications. Alternatively, the window ID can be obtained using the
+   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}, or by using the
    *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties} method. When any of the
    *     following conditions is met for the passed windowId array, error code 401 is returned: windowId is null
    *     or undefined; windowId contains duplicate values; the number of windowId entries exceeds 512; any element
