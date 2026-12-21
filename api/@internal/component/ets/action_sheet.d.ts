@@ -479,7 +479,7 @@ interface ActionSheetOptions {
   /**
    * Blur material of the dialog box background.
    *
-   * Default value: **BlurStyle.COMPONENT_ULTRA_THICK** 
+   * Default value: **BlurStyle.COMPONENT_ULTRA_THICK**
    *
    * **NOTE**
    *
