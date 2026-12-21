@@ -5155,6 +5155,20 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Promise<AudioStreamInfo | null>;
+
+    /**
+     * Determine whether to enable audio splitting.
+     *
+     * @returns { boolean }Indicates whether the audio distribution function is enabled. If true is returned, the
+     *     audio distribution function is enabled. If false is returned, audio distribution is not enabled.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode(): boolean;
   }
 
   /**
@@ -6538,6 +6552,46 @@ declare namespace audio {
     setSystemVolumePercentage(volumeType: AudioVolumeType, percentage: int): Promise<void>;
 
     /**
+     * Set the volume percentage (%) of the specified stream. Use Promise asynchronous callback.
+     *
+     * > **Note: **
+     * >
+     * > - An integer is required to set the volume percentage for a specified stream, ranging from the minimum system
+     * > volume percentage to 100%.
+     * >
+     * > - Volume percentages correspond to volume levels, each level corresponding to a specific percentage.
+     * >
+     * > - When the volume level changes, the volume percentage is adjusted accordingly and mapped within the range of
+     * > the volume level.
+     * >
+     * > - Level 0 volume is mapped to 0% and the maximum volume is mapped to 100%. The mid volume level is evenly
+     * > distributed between 1 and 99.
+     * >
+     * > - When the volume percentage changes, the volume level adjusts accordingly.
+     *
+     *
+     * @permission ohos.permission.MANAGE_AUDIO_CONFIG
+     * @param { AudioVolumeType } volumeType - Volume stream type.
+     * @param { int } percentage - Volume percentage. The minimum value is the volume percentage obtained through
+     *     the [getMinSystemVolumePercentage]{@link @ohos.multimedia.audio:audio.AudioVolumeManager.getMinSystemVolumePercentage}
+     *     interface, and the maximum value is 100.
+     * @param { AudioDeviceDescriptor } outputDevice - Output device, which is used to adjust the volume of the
+     *     output device.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemVolumePercentage(volumeType: AudioVolumeType, percentage: int,
+      outputDevice: AudioDeviceDescriptor): Promise<void>;
+
+    /**
      * Gets the minimum system volume percentage application can set for specified volume type.
      *
      * @param { AudioVolumeType } volumeType - Audio volume type to get.
@@ -7254,6 +7308,30 @@ declare namespace audio {
     forceVolumeKeyControlType(volumeType: AudioVolumeType, duration: int): void;
 
     /**
+     * Sets the volume key adjustment type.
+     *
+     * @permission ohos.permission.MODIFY_AUDIO_SETTINGS
+     * @param { AudioVolumeType } volumeType - The type of audio volume the application expects to control.
+     * @param { int } duration - Duration of the volume control type when there is no volume key event. The unit is
+     *     second. The value ranges from 1 to 10.
+     *     When the timer expires, the forced volume type setting will be cancelled for a maximum duration of 10
+     *     seconds. <br>If the duration is set to - 1, cancel the setting.
+     * @param { AudioDeviceDescriptor } outputDevice - Output device, which is used to adjust the volume of the
+     *     output device.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    forceVolumeKeyControlType(volumeType: AudioVolumeType, duration: int,
+      outputDevice: AudioDeviceDescriptor): void;
+
+    /**
      * Obtains the Volume information of the active audio streams.
      *
      * @returns { ActiveStreamsVolumeInfoArray } Returns the result.
@@ -7336,6 +7414,20 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     getAppVolumePercentageSetByUser(): int;
+
+    /**
+     * This interface is used to query the active volume type list, including the corresponding device information.
+     *
+     * @returns { ActiveVolumeTypeAndDeviceInfoArray }The returned result is an ActiveVolumeTypeAndDeviceInfo array,
+     *     which contains all active volume types and corresponding device information.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getActiveVolumeTypeAndDeviceInfoList(): ActiveVolumeTypeAndDeviceInfoArray;
   }
 
   /**
@@ -10608,6 +10700,16 @@ declare namespace audio {
      * @since 26.0.1 dynamic&static
      */
     appUid?: int;
+
+    /**
+     * Audio output device.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    outputDevice?: AudioDeviceDescriptor;
   }
 
   /**
@@ -10771,6 +10873,93 @@ declare namespace audio {
    * @since 24 dynamic&static
    */
   type ActiveStreamsVolumeInfoArray = Array<Readonly<ActiveStreamVolumeInfo>>;
+
+  /**
+   * Contains several ActiveVolumeTypeAndDeviceInfo elements. Each element represents an active volume type and the
+   * corresponding device information.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Volume
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  type ActiveVolumeTypeAndDeviceInfoArray = Array<Readonly<ActiveVolumeTypeAndDeviceInfo>>;
+
+  /**
+   * Active volume type and corresponding device information.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Volume
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ActiveVolumeTypeAndDeviceInfo {
+    /**
+     * Audio volume type.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    volumeType: AudioVolumeType;
+    /**
+     * Volume percentage (%). The value is an integer ranging from 0 to 100.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    volumePercentage: int;
+    /**
+     * Minimum volume percentage (%). The value is an integer ranging from 0 to 100.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    minVolumePercentage: int;
+    /**
+     * Indicates whether to enable audio distribution. The value true indicates that audio distribution is enabled.
+     * false indicates that audio splitting is not enabled.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode: boolean;
+    /**
+     * Output device information.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    outputDevice: AudioDeviceDescriptor;
+    /**
+     * UID of the application, which is available only in the traffic distribution state.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    appUid?: int;
+    /**
+     * ActiveStreamsVolumeInfo array, which contains information about active audio streams and is available only in the
+     * non-distribution state.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    activeStreamsVolumeInfo?: ActiveStreamsVolumeInfoArray;
+  }
 
   /**
    * Describes the callback invoked for audio interruption or focus gain events.When the audio of an application
