@@ -11938,8 +11938,8 @@ declare namespace media {
     /**
      * 取消视频转码。使用Promise异步回调。
      * 
-     * 需要在[prepare()]{@link media.AVTranscoder.prepare}、[start()]{@link media.AVTranscoder.start}、
-     * [pause()]{@link media.AVTranscoder.pause}或[resume()]{@link media.AVTranscoder.resume}事件成功触发后，才能调用cancel方法。
+     * 需要在[start()]{@link media.AVTranscoder.start}、[pause()]{@link media.AVTranscoder.pause}
+     * 或[resume()]{@link media.AVTranscoder.resume}事件成功触发后，才能调用cancel方法。
      *
      * @returns {  Promise<void>  } Promise对象，无返回结果。
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.

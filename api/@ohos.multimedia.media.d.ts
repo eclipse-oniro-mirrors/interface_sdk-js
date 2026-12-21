@@ -10649,8 +10649,11 @@ declare namespace media {
     videoCodec?: CodecMimeType;
 
     /**
-     * Width of the output video frame, in pixels. The minimum value is 240p, and the maximum value depends on the
-     * encoder capability of the device. The default value is the width of the source video frame.
+     * Width of the output video frame, in pixels (px).<br>
+     * In versions earlier than API 26.0.1, the value range is [240, 3840].<br>
+     * In API version 26.0.1 or later, the value range is [240, maximum encoding width of the device].<br>
+     * Default is the width of the source video frame.
+     *
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @crossplatform [since 12]
@@ -10661,8 +10664,11 @@ declare namespace media {
     videoFrameWidth?: int;
 
     /**
-     * Height of the output video frame, in pixels. The minimum value is 240p, and the maximum value depends on the
-     * encoder capability of the device. The default value is the height of the source video frame.
+     * Height of the output video frame, in pixels (px).<br>
+     * In versions earlier than API version 26.0.1, the value range is [240, 2160].<br>
+     * In API version 26.0.1 and later, the value range is [240, maximum encoding height of the device].<br>
+     * The default setting is the height of the source video frame.
+     *
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @crossplatform [since 12]
@@ -12332,11 +12338,9 @@ declare namespace media {
     resume(): Promise<void>;
 
     /**
-     * Cancels video transcoding. This API uses a promise to return the result.
-     * 
-     * This API can be called only after the [prepare()]{@link media.AVTranscoder.prepare}, 
-     * [start()]{@link media.AVTranscoder.start}, [pause()]{@link media.AVTranscoder.pause}, or 
-     * [resume()]{@link media.AVTranscoder.resume} API is called.
+     * Cancel video transcoding. Use Promise asynchronous callback. The cancel method can be invoked only after the
+     * [start()]{@link media.AVTranscoder.start}, [pause()]{@link media.AVTranscoder.pause}, or
+     * [resume()]{@link media.AVTranscoder.resume} event is successfully triggered.
      *
      * @returns {  Promise<void>  } Promise that returns no value.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
