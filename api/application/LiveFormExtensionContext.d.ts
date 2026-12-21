@@ -71,8 +71,7 @@ declare class LiveFormExtensionContext extends ExtensionContext {
    * @param { Want } want - Indicates the service extension to connect.
    * @param { ConnectOptions } connection - Indicates the callback of connection.
    * @returns { long } Returns the connection id.
-   * @throws { BusinessError } 202 - Permission verification failed,
-   *     application which is not a system application uses system API.
+ * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
    * @throws { BusinessError } 16501011 - The form can not support this operation
@@ -89,8 +88,7 @@ declare class LiveFormExtensionContext extends ExtensionContext {
    *
    * @param { long } connectionId - the connection id returned from connectServiceExtensionAbility api.
    * @returns { Promise<void> } The promise returned by the function.
-   * @throws { BusinessError } 202 - Permission verification failed,
-   *     application which is not a system application uses system API.
+ * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
    * @throws { BusinessError } 16501011 - The form can not support this operation
    * @syscap SystemCapability.Ability.Form
