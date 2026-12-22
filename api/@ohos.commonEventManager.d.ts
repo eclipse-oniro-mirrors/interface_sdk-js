@@ -2698,7 +2698,7 @@ declare namespace commonEventManager {
      *
      * When the device receives a WAP push message, the common event service is triggered to publish this event.
      *
-     * To subscribe to this common event, your application must have the ohos.permission.RECEIVE_SMS permission.(This 
+     * To subscribe to this common event, your application must have the ohos.permission.RECEIVE_MMS permission.(This 
      * permission is available only for system applications.)
      *
      * @syscap SystemCapability.Notification.CommonEvent
