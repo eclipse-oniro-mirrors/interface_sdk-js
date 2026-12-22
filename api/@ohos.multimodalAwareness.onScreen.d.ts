@@ -391,6 +391,13 @@ declare namespace onScreen {
    *     |CollectStrategy|Obtains the screen collection strategy.<br> **Since:** 26.0.0|
    *     |SmartAutoFill|Intelligently fills the content of the page input box.<br> **Since:** 26.0.0|
    *     |SmartAutoFillSwitch|Subscribes to or unsubscribes from the smart fill switch status of page content.<br> **Usage Specification**: Only the smart fill application (com.huawei.hms.textautofill) is allowed to call this API. Calling by non-trustlisted applications returns error code 34000002.<br> **Since:** 26.0.0|
+   *     |PrivacyWindow|Listen for whether there is a privacy window.<br> **Since:** 26.1.0|
+   *     |ModalDialog|Listen for whether there is a system modal dialog.<br> **Since:** 26.1.0|
+   *     |SystemNotification|Listen for whether there is a system notification.<br> **Since:** 26.1.0|
+   *     |MagicPointerClick|Magic Pointer click; obtain perception information within the clicked area.<br> **Since:** 26.1.0|
+   *     |MagicPointerAreaSelect|Magic Pointer area selection; obtain perception information within the selected area.<br> **Since:** 26.1.0|
+   *     |SceneModel|Invoke the scene classification model.<br> **Since:** 26.1.0|
+   *     |FullScreenshot|Obtain a full-screen screenshot.<br> **Since:** 26.1.0|
    *
    *   * groupId Capability List<br>
    *     A set of capabilities preset for business scenarios. Business scenarios can be subscribed to in a unified manner, as follows:
@@ -403,6 +410,10 @@ declare namespace onScreen {
    *     |SmartEdge|Activity|Obtains the awareness information of basic services.|
    *     |CeliaMemory|Article|Obtains the awareness information of the reading scenario.|
    *     |SmartBar|SmartAutoFill|Intelligently fills the content of the page input box.|
+   *     |StateAwareness|PrivacyWindow|Listen for whether there is a privacy window.|
+   *     |StateAwareness|ModalDialog|Listen for whether there is a system modal dialog.|
+   *     |StateAwareness|SystemNotification|Listen for whether there is a system notification.|
+   *     |MagicPointer|NA|Magic Pointer hover perception.|
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @systemapi
@@ -1118,6 +1129,8 @@ declare namespace onScreen {
     * |SmartEdge|Todo|Obtains the to-do scenario awareness information.|
     * |SmartEdge|Activity|Obtains the basic service awareness information.|
     * |CeliaMemory|Article|Obtains the reading scenario awareness information.|
+    * |MagicPointer|MagicPointerClick|Obtain perception information within the clicked area.|
+    * |MagicPointer|MagicPointerAreaSelect|Obtain perception information within the selected area.|
     *
     * @permission ohos.permission.GET_SCREEN_CONTENT [since 23 - 24]
     * @permission ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS [since 26.0.0]
