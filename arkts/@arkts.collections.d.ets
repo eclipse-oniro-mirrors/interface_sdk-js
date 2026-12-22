@@ -1517,7 +1517,9 @@ declare namespace collections {
     /**
      * A constructor used to create an ArkTS ArrayBuffer of a given length.
      *
-     * @param { number } byteLength - Number of bytes occupied by the buffer. The maximum value is **2147483647**.
+     * @param { number } byteLength - Number of bytes occupied by the buffer. The value range is [0, 2147483647]; otherwise,
+     *     an exception is thrown. 0 indicates that the constructed ArkTS ArrayBuffer has a length of 0, and 2147483647
+     *     indicates that the constructed ArkTS ArrayBuffer has a length of 2147483647.
      * @throws { BusinessError } 10200012 - The ArrayBuffer's constructor cannot be directly invoked.
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform [since 18]
@@ -1529,9 +1531,10 @@ declare namespace collections {
      * Selects a range of elements in this ArkTS ArrayBuffer to create an ArkTS ArrayBuffer.
      *
      * @param { number } begin - Start index of the range. If a negative number is passed in, it refers to the index of
-     *     `begin + arrayBuffer.byteLength`.
+     *     `begin + arrayBuffer.byteLength`. If `begin < -arrayBuffer.byteLength`, the range starts from 0.
      * @param { number } [end] - End index of the range (exclusive). If a negative number is passed in, it refers to the
-     *     index of `end + arrayBuffer.byteLength`. The default value is the length of the original ArkTS ArrayBuffer.
+     *     index of `end + arrayBuffer.byteLength`. If `end > arrayBuffer.byteLength`, the range ends at the position of
+     *     `arrayBuffer.byteLength`. The default value is the length of the original ArkTS ArrayBuffer.
      * @returns { ArrayBuffer } New ArrayBuffer generated.
      * @throws { BusinessError } 10200011 - The slice method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
