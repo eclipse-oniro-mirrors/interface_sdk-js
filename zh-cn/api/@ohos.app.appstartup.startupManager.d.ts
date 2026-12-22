@@ -50,7 +50,7 @@ declare namespace startupManager {
    * @param { StartupConfig } [config] - 表示启动任务配置信息，用于自定义启动框架的行为。当需要设置自定义超时时间或者监听启动任务完成状态时传入此参数；
    *     不传入时使用默认配置（默认超时时间为10000ms，无启动任务监听器）。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 28800001 - Startup task or its dependency not found.
@@ -112,7 +112,7 @@ declare namespace startupManager {
    * @returns { Object } 输入为启动任务名时，返回指定的启动任务
    *     [init]{@link @ohos.app.appstartup.StartupTask:StartupTask#init(context: AbilityStageContext)}返回的执行结果。
    *     输入为so文件名时，返回undefined。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AppStartup
    * @stagemodelonly
@@ -136,7 +136,7 @@ declare namespace startupManager {
    *
    * @param { string } startupTask - 启动任务[StartupTask]{@link @ohos.app.appstartup.StartupTask:StartupTask}的名称或预加载so名称。
    * @returns { boolean } 返回布尔值，true表示该启动任务或so预加载任务已初始化完成，false表示尚未初始化完成。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AppStartup
    * @stagemodelonly
@@ -152,7 +152,7 @@ declare namespace startupManager {
    * - 输入为so文件时，将该so文件置为未加载，缓存中已加载的so文件不会被移除。
    *
    * @param { string } startupTask - 启动任务[StartupTask]{@link @ohos.app.appstartup.StartupTask:StartupTask}的名称或预加载so名称。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AppStartup
    * @stagemodelonly

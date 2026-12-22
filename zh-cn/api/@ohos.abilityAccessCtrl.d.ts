@@ -145,7 +145,7 @@ declare namespace abilityAccessCtrl {
      * @param { Permissions } permissionName - 需要校验的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。
      *     <br>取值约束：权限名长度不能超过256个字符。
      * @returns { GrantStatus } 枚举实例，返回授权状态。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, or the permissionName exceeds 256
      *     characters.
@@ -168,7 +168,7 @@ declare namespace abilityAccessCtrl {
      * @param { Permissions } permissionName - 需要校验的权限名称。传入无效值时返回错误码12100001。
      *     <br>取值约束：权限名长度不能超过256个字符。
      * @returns { Promise<GrantStatus> } Promise对象，返回授权状态结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2.Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, or the permissionName exceeds 256
      *     characters.
@@ -195,7 +195,7 @@ declare namespace abilityAccessCtrl {
      * @param { Permissions } permissionName - 需要校验的权限名称。传入无效值时返回错误码12100001。
      *     <br>取值约束：权限名长度不能超过256个字符。
      * @returns { GrantStatus } 枚举实例，返回授权状态。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, or the permissionName exceeds 256
      *     characters.
@@ -228,7 +228,7 @@ declare namespace abilityAccessCtrl {
      * @param { Array<Permissions> } permissionList - 权限名列表。建议仅传入当前业务场景必要的敏感权限，避免一次申请过多权限。
      *     <br>最小长度为1。取值约束：权限名长度不能超过256个字符。
      * @param { AsyncCallback<PermissionRequestResult> } requestCallback - 回调函数。调用完成后通过err返回错误信息，通过data返回权限请求结果对象。开发者可根据权限请求结果判断用户是否授权、是否展示过弹窗以及失败原因。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - (Deprecated in 12) Invalid parameter. The context is invalid when it
      *     does not belong to the application itself.
@@ -256,7 +256,7 @@ declare namespace abilityAccessCtrl {
      * @param { Array<Permissions> } permissionList - 权限名列表。建议仅传入当前业务场景必要的敏感权限，避免一次申请过多权限。
      *     <br>最小长度为1。取值约束：权限名长度不能超过256个字符。
      * @returns { Promise<PermissionRequestResult> } Promise对象，返回权限请求结果对象，包含权限数组、每个权限的授权结果、是否展示弹窗以及失败原因等信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - (Deprecated in 12) Invalid parameter. The context is invalid when it
      *     does not belong to the application itself.
@@ -317,7 +317,7 @@ declare namespace abilityAccessCtrl {
      *     <br>- 2表示当次用户若选择禁止该权限，下次不会再弹出权限弹窗，用户需要在系统设置的权限管理中进行授权。
      *     <br>- 64表示当次用户若选择仅本次允许，权限仅本次授权。应用切换后台状态或退出后取消授权。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GRANT_SENSITIVE_PERMISSIONS".
@@ -353,7 +353,7 @@ declare namespace abilityAccessCtrl {
      *     <br>- 2表示当次用户若选择禁止该权限，下次不会再弹出权限弹窗，用户需要在系统设置的权限管理中进行授权。
      *     <br>- 64表示当次用户若选择仅本次允许，权限仅本次授权。应用切换后台状态或退出后取消授权。
      * @param { AsyncCallback<void> } callback - 回调函数。当授予权限成功时，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GRANT_SENSITIVE_PERMISSIONS".
@@ -399,7 +399,7 @@ declare namespace abilityAccessCtrl {
      *     <br>- 2表示当次用户若选择禁止该权限，下次不会再弹出权限弹窗，用户需要在系统设置的权限管理中进行授权。
      *     <br>- 64表示当次用户若选择仅本次允许，权限仅本次授权。应用切换后台状态或退出后取消授权。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.REVOKE_SENSITIVE_PERMISSIONS".
@@ -434,7 +434,7 @@ declare namespace abilityAccessCtrl {
      *     <br>- 2表示当次用户若选择禁止该权限，下次不会再弹出权限弹窗，用户需要在系统设置的权限管理中进行授权。
      *     <br>- 64表示当次用户若选择仅本次允许，权限仅本次授权。应用切换后台状态或退出后取消授权。
      * @param { AsyncCallback<void> } callback - 回调函数。当撤销权限成功时，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.REVOKE_SENSITIVE_PERMISSIONS".
@@ -471,7 +471,7 @@ declare namespace abilityAccessCtrl {
      *     <br>取值约束：权限名长度不能超过256个字符。
      * @returns { Promise<int> } Promise对象，返回查询到的权限标记值。标记值的含义请参见
      *     [PermissionStatusInfo]{@link abilityAccessCtrl.PermissionStatusInfo}中的grantFlags字段说明。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission specified below.
      * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
@@ -499,7 +499,7 @@ declare namespace abilityAccessCtrl {
      *     <br>取值约束：权限名长度不能超过256个字符。
      * @param { PermissionRequestToggleStatus } status - 指定权限的弹窗开关状态值。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission specified below.
      * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
@@ -554,7 +554,7 @@ declare namespace abilityAccessCtrl {
      * @param { Permissions } permissionName - 待查询弹窗开关状态的权限名称。传入无效值时返回错误码12100001。
      *     <br>取值约束：权限名长度不能超过256个字符。
      * @returns { Promise<PermissionRequestToggleStatus> } Promise对象，返回指定权限的弹窗开关状态值。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission specified below.
      * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
@@ -619,7 +619,7 @@ declare namespace abilityAccessCtrl {
      * @param { Array<Permissions> } permissionList - 待获取权限状态的权限名列表。传入无效值时返回错误码12100001。
      *     <br>最大长度为1024且不能为空。取值约束：权限名长度不能超过256个字符。
      * @returns { Promise<Array<PermissionStatus>> } Promise对象，返回查询到的权限状态列表。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GET_SENSITIVE_PERMISSIONS".
@@ -653,7 +653,7 @@ declare namespace abilityAccessCtrl {
      * @param { Array<Permissions> } permissionList - 订阅的权限名列表，为空时表示订阅所有的权限状态变化。传入无效值时返回错误码12100001。
      *     <br>最大长度为1024。取值约束：列表中的权限名需为有效权限名，权限名长度不能超过256个字符。
      * @param { Callback<PermissionStateChangeInfo> } callback - 回调函数。订阅指定tokenID与指定权限名状态变更事件的回调。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GET_SENSITIVE_PERMISSIONS".
@@ -727,7 +727,7 @@ declare namespace abilityAccessCtrl {
      * @param { Array<Permissions> } permissionList - 订阅的权限名列表，为空时表示订阅所有的权限状态变化。传入无效值时返回错误码12100001。
      *     <br>最大长度为1024。取值约束：列表中的权限名需为有效权限名，权限名长度不能超过256个字符。
      * @param { Callback<PermissionStateChangeInfo> } callback - 回调函数。订阅指定权限名状态变更事件的回调。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. Possible causes: 1. The permissionList exceeds
      *     the size limit; 2. The permissionNames in the list are all invalid.
@@ -794,7 +794,7 @@ declare namespace abilityAccessCtrl {
      *     <br>最大长度为1024。取值约束：列表中的权限名需为有效权限名，权限名长度不能超过256个字符。
      * @param { Callback<PermissionStateChangeInfo> } [callback] - 回调函数。返回取消订阅指定tokenID与指定权限名状态变更事件的对象，需与
      *     on注册时的callback一致。不传入此参数时，将取消与tokenIDList和permissionList完全匹配的所有监听回调。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GET_SENSITIVE_PERMISSIONS".
@@ -861,7 +861,7 @@ declare namespace abilityAccessCtrl {
      *     <br>最大长度为1024。取值约束：列表中的权限名需为有效权限名，权限名长度不能超过256个字符。
      * @param { Callback<PermissionStateChangeInfo> } [callback] - 回调函数。取消订阅指定权限名状态变更事件的回调。
      *     不传入此参数时，将批量删除与permissionList相关联的所有回调函数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
      * @throws { BusinessError } 12100004 - The API is not used in pair with 'on()'.
      * @throws { BusinessError } 12100007 - Service exception.
@@ -986,7 +986,7 @@ declare namespace abilityAccessCtrl {
      *     起弹窗。
      * @param { SwitchType } type - 指定需要请求开启的全局开关类型。
      * @returns { Promise<boolean> } Promise对象。返回true表示当前全局开关处于开启状态；返回false表示当前全局开关仍处于关闭状态。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. Possible causes: 1. The context is invalid because
      *     it does not belong to the application itself; 2. The type of global switch is not supported.

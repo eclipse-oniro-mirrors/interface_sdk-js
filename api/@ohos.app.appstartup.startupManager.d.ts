@@ -50,7 +50,7 @@ declare namespace startupManager {
    * @param { StartupConfig } [config] - Configuration for the timeout duration and listener of startup tasks in
    *     AppStartup.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 28800001 - Startup task or its dependency not found.
@@ -110,7 +110,7 @@ declare namespace startupManager {
    *     [init]{@link @ohos.app.appstartup.StartupTask:StartupTask#init(context: AbilityStageContext)} of the startup
    *     task if a startup task name is passed.
    *     <br>undefined if a .so file name is passed.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AppStartup
    * @stagemodelonly
@@ -136,7 +136,7 @@ declare namespace startupManager {
    *     name of the .so file to be preloaded.
    * @returns { boolean } Check result for whether the task is initialized. **true** if initialized, **false**
    *     otherwise.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AppStartup
    * @stagemodelonly
@@ -154,7 +154,7 @@ declare namespace startupManager {
    *
    * @param { string } startupTask - Name of the [StartupTask]{@link @ohos.app.appstartup.StartupTask:StartupTask} or
    *     name of the .so file to be preloaded.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AppStartup
    * @stagemodelonly

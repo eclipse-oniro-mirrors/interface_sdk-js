@@ -52,7 +52,7 @@ declare class ApplicationContext extends Context {
    * @returns { number } 返回此次注册的callbackID，该ID用于在
    *     [ApplicationContext.off('abilityLifecycle')]{@link ApplicationContext#off(type: 'abilityLifecycle', callbackId: number, callback: AsyncCallback<void>)}
    *     方法中取消注册对应的callback。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -91,7 +91,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.on('abilityLifecycle')]{@link ApplicationContext#on(type: 'abilityLifecycle', callback: AbilityLifecycleCallback)}
    *     接口注册监听应用内UIAbility的生命周期时返回的ID。
    * @param { AsyncCallback<void> } callback - 回调方法。当取消监听应用内生命周期成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -122,7 +122,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.on('abilityLifecycle')]{@link ApplicationContext#on(type: 'abilityLifecycle', callback: AbilityLifecycleCallback)}
    *     接口注册监听应用内UIAbility的生命周期时返回的ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -175,7 +175,7 @@ declare class ApplicationContext extends Context {
    * @returns { number } 返回此次注册的callbackID，该ID用于在
    *     [ApplicationContext.off('environment')]{@link ApplicationContext#off(type: 'environment', callbackId: number, callback: AsyncCallback<void>)}
    *     方法中取消注册对应的callback。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -205,7 +205,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.on('environment')]{@link ApplicationContext#on(type: 'environment', callback: EnvironmentCallback)}
    *     接口注册监听系统环境变化时返回的ID。
    * @param { AsyncCallback<void> } callback - 回调方法。当取消对系统环境变化的监听成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -235,7 +235,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.on('environment')]{@link ApplicationContext#on(type: 'environment', callback: EnvironmentCallback)}
    *     接口注册监听系统环境变化时返回的ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -262,7 +262,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { 'applicationStateChange' } type - 此类型表示当前应用进程状态变化，固定为'applicationStateChange'。
    * @param { ApplicationStateChangeCallback } callback - 当前应用进程状态切换时触发的回调方法。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -289,7 +289,7 @@ declare class ApplicationContext extends Context {
    * @param { ApplicationStateChangeCallback } [callback] - 回调函数。取值可以为使用
    *     [ApplicationContext.on('applicationStateChange')]{@link ApplicationContext#on(type: 'applicationStateChange', callback: ApplicationStateChangeCallback)}
    *     方法定义的callback回调，也可以为空。<br/>-?如果传入已定义的回调，则取消该监听。 <br/>-?如果未传入参数，则取消所有已注册的该类型事件的监听。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -348,7 +348,7 @@ declare class ApplicationContext extends Context {
    * 获取运行中的进程信息。使用Promise异步回调。
    *
    * @returns { Promise<Array<ProcessInformation>> } Promise对象，返回接口运行结果及有关运行进程的信息，可进行错误处理或其他自定义处理。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -365,7 +365,7 @@ declare class ApplicationContext extends Context {
    * 获取运行中的进程信息。使用callback异步回调。
    *
    * @param { AsyncCallback<Array<ProcessInformation>> } callback - 回调函数，返回有关运行进程的信息。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -403,7 +403,7 @@ declare class ApplicationContext extends Context {
    * > 该接口用于应用异常场景中强制退出应用。如需正常退出应用，可以使用[terminateSelf()]{@link UIAbilityContext:UIAbilityContext#terminateSelf()}接口。
    *
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -423,7 +423,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { boolean } clearPageStack - 表示是否清除页面堆栈。true表示清除，false表示不清除。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - If the input parameter is not valid parameter.
+   * @throws { BusinessError } 401 - [Async] If the input parameter is not valid parameter.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -441,7 +441,7 @@ declare class ApplicationContext extends Context {
    * > 该接口用于应用异常场景中强制退出应用。如需正常退出应用，可以使用[terminateSelf()]{@link UIAbilityContext:UIAbilityContext#terminateSelf()}接口。
    *
    * @param { AsyncCallback<void> } callback - 回调函数。当终止应用所在的进程成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -462,7 +462,7 @@ declare class ApplicationContext extends Context {
    * > [loadContent]{@link ./../@ohos.window:WindowStage.loadContent}方法加载页面之后调用。
    *
    * @param { ConfigurationConstant.ColorMode } colorMode - 深浅色模式，包括：深色模式、浅色模式、未设置颜色模式（默认）。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -528,7 +528,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the application data is cleared
    *     up, <code>error</code> is <code>undefined</code>; otherwise, <code>error</code> is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -555,7 +555,7 @@ declare class ApplicationContext extends Context {
    * > 一接口，系统将返回错误码16000064。
    *
    * @param { Want } want - Want类型参数，传入需要启动的UIAbility信息。系统仅校验abilityName字段的有效性，不校验bundleName字段。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
@@ -583,7 +583,7 @@ declare class ApplicationContext extends Context {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -613,7 +613,7 @@ declare class ApplicationContext extends Context {
    * > - 在同一进程多次调用该接口时，会以最后一次调用的结果为准。当存在多个AbilityStage时，为了确保结果符合预期，需要在各个AbilityStage中分别调用该接口并配置相同的取值。
    *
    * @param { boolean } isSupported - 表示应用是否支持进程资源的缓存。true表示支持，false表示不支持。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
    *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
@@ -868,7 +868,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.registerAbilityLifecycleCallback]{@link ApplicationContext#registerAbilityLifecycleCallback}
    *     接口注册监听应用内UIAbility的生命周期时返回的ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -926,7 +926,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.registerEnvironmentCallback]{@link ApplicationContext#registerEnvironmentCallback}
    *     接口注册监听系统环境变化时返回的ID。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi

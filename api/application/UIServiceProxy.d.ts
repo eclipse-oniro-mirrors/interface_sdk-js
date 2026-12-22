@@ -45,7 +45,7 @@ export default interface UIServiceProxy {
    * > [Component Startup Rules (Stage Model)](docroot://application-models/component-startup-rules.md).
    *
    * @param { Record<string, Object> } data - Data to be sent to the UIServiceExtensionAbility server.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
