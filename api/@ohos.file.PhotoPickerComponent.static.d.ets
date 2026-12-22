@@ -995,20 +995,11 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
   public contextRecoveryInfo?: photoAccessHelper.ContextRecoveryInfo;
  
   /**
-   * Indicates whether to enable the date grouping view on the grid page. If you enable the function of displaying assets
-   * by day, the same switch takes effect for all albums in the component. Smart albums(except shooting mode), search
-   * results, and recommended labels cannot be displayed by day. After this view is enabled, the
-   * [gridPinchMode]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#gridPinchMode} configuration
-   * does not take effect. Relationship with the sorting mode: After
-   * [sortType]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#sortType} is configured, the
-   * grouping is refreshed when you sort by shooting time or adding time. When you sort by file name or file size, the
-   * grouping is not refreshed. The value true indicates that the function is enabled, and the value false indicates that
-   * the function is disabled. The default value is false.
+   * Indicates whether to enable the date grouping view on the grid page. If you enable the function of displaying assets by day, the same switch takes effect for all albums in the component. Smart albums (except shooting mode), search results, and recommended labels cannot be displayed by day. After this view is enabled, the [gridPinchMode]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#gridPinchMode} configuration does not take effect. Relationship with the sorting mode: After [sortType]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#sortType} is configured, the grouping is refreshed when you sort by shooting time or adding time. When you sort by file name or file size, the grouping is not refreshed. The value true indicates that the function is enabled, and the value false indicates that the function is disabled. The default value is false.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic
+   * @since 26.1.0 static
    */
   public isDateGroupView?: boolean;
 }
@@ -1617,14 +1608,11 @@ export declare class UpdatablePickerConfigs {
   public gridMargin?: Margin;
   
   /**
-   * Indicates whether to enable the date grouping view on the grid page. The value true indicates that the view is
-   * enabled, and the value false indicates that the view is disabled. This attribute can be updated within the lifecycle
-   * of the Picker component and takes effect immediately after being updated. Default value: undefined.
+   * Indicates whether to enable the date grouping view on the grid page. The value true indicates that the view is enabled, and the value false indicates that the view is disabled. This attribute can be updated within the lifecycle of the Picker component and takes effect immediately after being updated. Default value: undefined.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
-   * @atomicservice
-   * @since 26.1.0 dynamic
+   * @since 26.1.0 static
    */
   public isDateGroupView?: boolean;
 
