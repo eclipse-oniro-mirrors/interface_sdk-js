@@ -103,8 +103,8 @@ declare class List<T> {
    * Inserts an element at the specified position in this List.
    *
    * @param { T } element - Target element.
-   * @param { int } index - Index of the position where the element is to be inserted. The value must be less than or
-   *     equal to int32_max, that is, 2147483647.
+   * @param { int } index - Index of the position where the element is to be inserted. Value range: [0, List.length].
+   *     The value must be less than or equal to int32_max, that is, 2147483647.
    * @throws { BusinessError } 10200011 - The insert method cannot be bound.
    * @throws { BusinessError } 10200001 - The value of index is out of range.
    * @syscap SystemCapability.Utils.Lang
@@ -160,8 +160,8 @@ declare class List<T> {
   /**
    * Searches for an element based on its index and then removes it.
    *
-   * @param { number } index - Position index of the target element. The value must be less than or equal to int32_max,
-   *     that is, 2147483647.
+   * @param { number } index - Position index of the target element. Value range: [0, List.length-1].
+   *     The value must be less than or equal to int32_max, that is, 2147483647.
    * @returns { T } Element removed.
    * @throws { BusinessError } 10200011 - The removeByIndex method cannot be bound.
    * @throws { BusinessError } 10200001 - The value of index is out of range.
@@ -245,8 +245,8 @@ declare class List<T> {
   /**
    * Replaces an element at the specified position in this List with a given element.
    *
-   * @param { int } index - Position index of the target element. The value must be less than or equal to int32_max,
-   *     that is, 2147483647.
+   * @param { int } index - Position index of the target element. Value range: [0, List.length-1].
+   *     The value must be less than or equal to int32_max, that is, 2147483647.
    * @param { T } element - Element to be used for replacement.
    * @returns { T } New element.
    * @throws { BusinessError } 10200011 - The set method cannot be bound.

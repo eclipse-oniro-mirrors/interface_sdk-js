@@ -432,7 +432,6 @@ declare class Decimal {
    * significant digits using rounding mode `rounding`.
    *
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -474,6 +473,7 @@ declare class Decimal {
    * Return a new Decimal whose value is the cosine of the value in radians of this Decimal.
    *
    * @returns { Decimal } the Decimal type
+   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -486,6 +486,7 @@ declare class Decimal {
    * Return a new Decimal whose value is the sine of the value in radians of this Decimal.
    *
    * @returns { Decimal } the Decimal type
+   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -498,6 +499,7 @@ declare class Decimal {
    * Return a new Decimal whose value is the tangent of the value in radians of this Decimal.
    *
    * @returns { Decimal } the Decimal type
+   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1494,7 +1496,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal}
    * @returns { Decimal } the Decimal type
-   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1570,6 +1571,7 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
+   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1584,6 +1586,7 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
+   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1598,6 +1601,7 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} A value in radians.
    * @returns { Decimal } the Decimal type
+   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1813,6 +1817,7 @@ declare class Decimal {
    * @param { Value } significantDigits {number} Significant digits. Integer, 0 to MAX_DIGITS inclusive. [since 12 - 17]
    * @param { double } significantDigits Significant digits. Integer, 0 to MAX_DIGITS inclusive. [since 18]
    * @returns { Decimal } the Decimal type
+   * @throws { BusinessError } 10200001 - The value of `significantDigits` is out of range.
    * @throws { BusinessError } 10200061 - Crypto unavailable.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]

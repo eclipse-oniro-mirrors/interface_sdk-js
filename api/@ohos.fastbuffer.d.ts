@@ -382,12 +382,15 @@ declare namespace fastbuffer {
             number
         ]>;
         /**
-         * The index of the last occurrence of value in buf
+         * Returns the index of the last occurrence of value in this object, or -1 if the object does not contain value.
+         *
+         * If byteOffset is a positive number, the offset is calculated from 0; if it is a negative number, the offset is calculated from the end.
+         *
+         * When byteOffset is greater than or equal to this.length, the index of the last occurrence of value in the entire FastBuffer is returned. When byteOffset is less than or equal to -this.length, -1 is returned.
          *
          * @param { string | number | FastBuffer | Uint8Array } value - The value to find the last index for in the buffer
-         * @param { number } [byteOffset] - byteOffset [byteOffset = 0] Where to begin searching in buf
-         * @param { BufferEncoding } [encoding] - encoding [encoding='utf8'] If value is a string,
-         * this is the encoding used to determine the binary representation of the string that will be searched for in buf
+         * @param { number } [byteOffset] - Byte offset. If byteOffset is a positive number, the offset is calculated from 0; if it is a negative number, the offset is calculated from the end. The default value is this.length - 1.
+         * @param { BufferEncoding } [encoding] - Encoding format (valid only when value is a string). The default value is 'utf8'. Passing an unrecognized encoding throws TypeError.
          * @returns { number } The index of the last occurrence of value in buf, or -1 if buf does not contain value
          * @syscap SystemCapability.Utils.Lang
          * @crossplatform
