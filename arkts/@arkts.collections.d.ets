@@ -946,7 +946,7 @@ declare namespace collections {
      * @param { T } searchElement - Value to search for.
      * @param { number } [fromIndex] - Index from which the search starts. The default value is the ArkTS array
      *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS array, **-1** is returned. If a negative number is passed in, it refers to the index of
+     *     ArkTS array, the search starts from the end and proceeds backward. If a negative number is passed in, it refers to the index of
      *     **fromIndex + array.length**.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
@@ -1988,8 +1988,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - Index of the element. The index in an array always starts from 0 and is an integer.
-     *     If a negative number is passed in, it refers to the index of index + Int8Array.length.
+     * @param { number } index - Index of the element to return in the ArkTS Int8Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Int8Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -2074,13 +2073,10 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * Obtains the index of the last occurrence of the specified value in this ArkTS Int8Array.
+     * Obtains the index of the last occurrence of the specified value in this ArkTS Int8Array. If the element is not found, -1 is returned.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } [fromIndex] - Index from which the search starts. The default value is the ArkTS Int8Array
-     *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS Int8Array, **-1** is returned. If a negative number is passed in, the search starts from the end of
-     *     the ArkTS Int8Array.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position. The default value is the ArkTS Int8Array length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the ArkTS Int8Array, the search starts from the end and proceeds backward. If the provided index value is negative, it is regarded as an offset from the end of the array, and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -2601,8 +2597,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Uint8ClampedArray. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Uint8ClampedArray.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -2684,13 +2679,10 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * Obtains the index of the last occurrence of the specified value in this ArkTS Uint8ClampedArray.
+     * Obtains the index of the last occurrence of the specified value in this ArkTS Uint8ClampedArray. If the element is not found, -1 is returned.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } [fromIndex] - Index from which the search starts. The default value is the ArkTS
-     *     Uint8ClampedArray length minus 1 (i.e., starting from the end). If the index is greater than or equal to the
-     *     length of the ArkTS Uint8ClampedArray, **-1** is returned. If a negative number is passed in, the search
-     *     starts from the end of the ArkTS Uint8ClampedArray.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position. The default value is the ArkTS Uint8ClampedArray length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the ArkTS Uint8ClampedArray, the search starts from the end and proceeds backward. If the provided index value is negative, it is regarded as an offset from the end of the array, and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3223,8 +3215,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Uint8Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Uint8Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3306,13 +3297,10 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * Obtains the index of the last occurrence of the specified value in this ArkTS Uint8Array.
+     * Obtains the index of the last occurrence of the specified value in this ArkTS Uint8Array. If the element is not found, -1 is returned.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } fromIndex - Index from which the search starts. The default value is the ArkTS Uint8Array
-     *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS Uint8Array, **-1** is returned. If a negative number is passed in, the search starts from the end of
-     *     the ArkTS Uint8Array.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position. The default value is the ArkTS Uint8Array length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the ArkTS Uint8Array, the search starts from the end and proceeds backward. If the provided index value is negative, it is regarded as an offset from the end of the array, and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3846,8 +3834,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - Index of the element. The index in an array always starts from 0 and is an integer.
-     *     If a negative number is passed in, it refers to the index of index + Int16Array.length.
+     * @param { number } index - Index of the element to return in the ArkTS Int16Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Int16Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3932,13 +3919,10 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * Obtains the index of the last occurrence of the specified value in this ArkTS Int16Array.
+     * Obtains the index of the last occurrence of the specified value in this ArkTS Int16Array. If the element is not found, -1 is returned.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } fromIndex - Index from which the search starts. The default value is the ArkTS Int16Array
-     *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS Int16Array, **-1** is returned. If a negative number is passed in, the search starts from the end of
-     *     the ArkTS Int16Array.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position. The default value is the ArkTS Int16Array length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the ArkTS Int16Array, the search starts from the end and proceeds backward. If the provided index value is negative, it is regarded as an offset from the end of the array, and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -4470,8 +4454,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Uint16Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Uint16Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -4553,13 +4536,10 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * Obtains the index of the last occurrence of the specified value in this ArkTS Uint16Array.
+     * Obtains the index of the last occurrence of the specified value in this ArkTS Uint16Array. If the element is not found, -1 is returned.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } fromIndex - Index from which the search starts. The default value is the ArkTS Uint16Array
-     *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS Uint16Array, **-1** is returned. If a negative number is passed in, the search starts from the
-     *     end of the ArkTS Uint16Array.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position. The default value is the ArkTS Uint16Array length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the ArkTS Uint16Array, the search starts from the end and proceeds backward. If the provided index value is negative, it is regarded as an offset from the end of the array, and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -5092,8 +5072,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Int32Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Int32Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -5175,13 +5154,10 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * Obtains the index of the last occurrence of the specified value in this ArkTS Int32Array.
+     * Obtains the index of the last occurrence of the specified value in this ArkTS Int32Array. If the element is not found, -1 is returned.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } [fromIndex] - Index from which the search starts. The default value is the ArkTS Int32Array
-     *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS Int32Array, **-1** is returned. If a negative number is passed in, the search starts from the end
-     *     of the ArkTS Int32Array.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position. The default value is the ArkTS Int32Array length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the ArkTS Int32Array, the search starts from the end and proceeds backward. If the provided index value is negative, it is regarded as an offset from the end of the array, and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -5713,8 +5689,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Uint32Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Uint32Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -5796,13 +5771,10 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * Obtains the index of the last occurrence of the specified value in this ArkTS Uint32Array.
+     * Obtains the index of the last occurrence of the specified value in this ArkTS Uint32Array. If the element is not found, -1 is returned.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } fromIndex - Index from which the search starts. The default value is the ArkTS Uint32Array
-     *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS Uint32Array, **-1** is returned. If a negative number is passed in, the search starts from the end
-     *     of the ArkTS Uint32Array.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position. The default value is the ArkTS Uint32Array length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the ArkTS Uint32Array, the search starts from the end and proceeds backward. If the provided index value is negative, it is regarded as an offset from the end of the array, and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -6321,8 +6293,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Float32Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Float32Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -6404,13 +6375,10 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * Obtains the index of the last occurrence of the specified value in this ArkTS Float32Array.
+     * Obtains the index of the last occurrence of the specified value in this ArkTS Float32Array. If the element is not found, -1 is returned.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } [fromIndex] - Index from which the search starts. The default value is the ArkTS Float32Array
-     *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS Float32Array, **-1** is returned. If a negative number is passed in, the search starts from the end
-     *     of the ArkTS Float32Array.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position. The default value is the ArkTS Float32Array length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the ArkTS Float32Array, the search starts from the end and proceeds backward. If the provided index value is negative, it is regarded as an offset from the end of the array, and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
