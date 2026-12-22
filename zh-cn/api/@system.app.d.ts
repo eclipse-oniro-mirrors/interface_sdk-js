@@ -227,7 +227,7 @@ export default class App {
    *
    * 如果未设置，应用程序将在磁盘上缓存 100MB 的图像文件。
    *
-   * @param { number } value - 原始图像数据大小的容量，单位为字节。
+   * @param { number } value - 图片文件缓存容量，单位为字节。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @atomicservice [since 12]

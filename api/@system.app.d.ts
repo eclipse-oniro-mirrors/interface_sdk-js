@@ -232,7 +232,7 @@ export default class App {
    * Set image file cache size in bytes on disk before decode.
    * if not set, the application will cache 100MB image files on disk.
    *
-   * @param { number } value - capacity of raw image data size in bytes.
+   * @param { number } value - capacity of image file cache size in bytes.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @atomicservice [since 12]

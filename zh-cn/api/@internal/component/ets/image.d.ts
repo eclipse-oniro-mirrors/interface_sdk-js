@@ -198,7 +198,7 @@ declare enum DynamicRangeMode {
 }
 
 /**
- * 图片的渲染模式。
+ * 图片的插值效果。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
