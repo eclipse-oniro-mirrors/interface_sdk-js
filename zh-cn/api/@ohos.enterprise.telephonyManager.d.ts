@@ -714,6 +714,15 @@ declare namespace telephonyManager {
      * @since 26.1.0
      */
     isSender: boolean;
+
+    /**
+     * SIM 卡槽位 ID。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    slotId: number;
  
     /**
      * 对方电话号码。
