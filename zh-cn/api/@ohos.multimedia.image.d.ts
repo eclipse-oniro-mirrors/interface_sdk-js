@@ -8063,8 +8063,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     <br>3. The crop operation fails, for example because memory allocation for the crop operation
      *     fails or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
-     * @throws { BusinessError } 7600301 - Memory allocation or data copying failed when creating the copy of
-     *     the source PixelMap.
+     * @throws { BusinessError } 7600301 - Memory allocation, data copying, or size validation failed when
+     *     creating the copy of the source PixelMap (for example, the byte count exceeds the upper limit, or
+     *     copying the pixel data fails).
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 22 dynamic
      * @since 23 static
@@ -8097,8 +8098,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     <br>3. The crop operation fails, for example because memory allocation for the crop operation
      *     fails or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
-     * @throws { BusinessError } 7600301 - Memory allocation or data copying failed when creating the copy of
-     *     the source PixelMap.
+     * @throws { BusinessError } 7600301 - Memory allocation, data copying, or size validation failed when
+     *     creating the copy of the source PixelMap (for example, the byte count exceeds the upper limit, or
+     *     copying the pixel data fails).
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 22 dynamic
      * @since 23 static
