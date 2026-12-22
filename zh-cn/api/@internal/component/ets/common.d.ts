@@ -8737,7 +8737,6 @@ declare enum LayoutSafeAreaType {
 /**
  * 扩展安全区域的边缘。
  *
- * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

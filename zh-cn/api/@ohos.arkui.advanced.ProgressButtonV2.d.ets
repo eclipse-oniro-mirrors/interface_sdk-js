@@ -151,7 +151,7 @@ export declare class ProgressButtonV2Color {
    * @crossplatform
    * @since 18 dynamic
    */
-  @Trace public progressColor?: ColorMetrics;
+  @Trace progressColor?: ColorMetrics;
 
   /**
    * 按钮描边颜色。<br/>默认值：#330A59F7
@@ -163,7 +163,7 @@ export declare class ProgressButtonV2Color {
    * @crossplatform
    * @since 18 dynamic
    */
-  @Trace public borderColor?: ColorMetrics;
+  @Trace borderColor?: ColorMetrics;
 
   /**
    * 按钮文本颜色。<br/>默认值：系统默认值，#CE000000
@@ -175,7 +175,7 @@ export declare class ProgressButtonV2Color {
    * @crossplatform
    * @since 18 dynamic
    */
-  @Trace public textColor?: ColorMetrics;
+  @Trace textColor?: ColorMetrics;
 
   /**
    * 按钮背景颜色。<br/>默认值：\$r('sys.color.ohos_id_color_foreground_contrary')
@@ -187,7 +187,7 @@ export declare class ProgressButtonV2Color {
    * @crossplatform
    * @since 18 dynamic
    */
-  @Trace public backgroundColor?: ColorMetrics;
+  @Trace backgroundColor?: ColorMetrics;
 
   /**
    * 下载按钮颜色选项构造函数。
