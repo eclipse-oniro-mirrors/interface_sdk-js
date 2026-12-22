@@ -993,28 +993,15 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
    * @since 26.0.1 static
    */
   public contextRecoveryInfo?: photoAccessHelper.ContextRecoveryInfo;
-  
+ 
   /**
-   * 是否开启宫格页的日期分组视图。
-   * 
-   * 开启后宫格中的资产按日粒度分段显示，同一开关对组件内所有相册统一生效。智能相册（除拍摄模式）宫格、搜索结果宫格、
-   * 推荐标签宫格不支持按照日粒度分段显示。
-   * 开启本视图后宫格捏合操作
-   * [gridPinchMode]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#gridPinchMode}
-   * 配置不生效。
-   * 
-   * 与排序方式的关系：配置
-   * [sortType]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#sortType}后，
-   * 按拍摄时间或添加时间排序时分组跟随刷新显示，按文件名称或文件大小排序时则不会跟随
-   * 刷新显示。
-   * 
-   * true表示开启，false表示不开启，默认值为false。
+   * Indicates whether to enable the date grouping view on the grid page. If you enable the function of displaying assets by day, the same switch takes effect for all albums in the component. Smart albums (except shooting mode), search results, and recommended labels cannot be displayed by day. After this view is enabled, the [gridPinchMode]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#gridPinchMode} configuration does not take effect. Relationship with the sorting mode: After [sortType]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#sortType} is configured, the grouping is refreshed when you sort by shooting time or adding time. When you sort by file name or file size, the grouping is not refreshed. The value true indicates that the function is enabled, and the value false indicates that the function is disabled. The default value is false.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
    * @since 26.1.0 static
    */
-  public isDateGroupView?: boolean;    
+  public isDateGroupView?: boolean;
 }
 
 /**
@@ -1621,10 +1608,7 @@ export declare class UpdatablePickerConfigs {
   public gridMargin?: Margin;
   
   /**
-   * 是否开启宫格页的日期分组视图，true表示开启，false表示不开启。本属性支持在Picker
-   * 组件生命周期内更新，更新后立即生效。
-   *
-   * 默认值：undefined。
+   * Indicates whether to enable the date grouping view on the grid page. The value true indicates that the view is enabled, and the value false indicates that the view is disabled. This attribute can be updated within the lifecycle of the Picker component and takes effect immediately after being updated. Default value: undefined.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
