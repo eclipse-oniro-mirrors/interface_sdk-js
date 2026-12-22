@@ -11793,7 +11793,10 @@ declare namespace media {
     videoCodec?: CodecMimeType;
 
     /**
-     * 输出视频帧的宽，单位为像素（px），支持范围[240, 3840]。默认设置为源视频帧的宽。
+     * 输出视频帧的宽，单位为像素（px）。
+     * 在API版本26.0.1之前，取值范围为[240, 3840]。
+     * 在API版本26.0.1及之后，取值范围为[240, 设备最大编码宽度]。
+     * 默认设置为源视频帧的宽。
      *
      * @syscap SystemCapability.Multimedia.Media.AVTranscoder
      * @atomicservice [since 22]
@@ -11803,7 +11806,10 @@ declare namespace media {
     videoFrameWidth?: int;
  
     /**
-     * 输出视频帧的高，单位为像素（px），支持范围[240, 2160]。默认设置为源视频帧的高。
+     * 输出视频帧的高，单位为像素（px）。
+     * 在API版本26.0.1之前，取值范围为[240, 2160]。
+     * 在API版本26.0.1及之后，取值范围为[240, 设备最大编码高度]。
+     * 默认设置为源视频帧的高。
      *
      * @syscap SystemCapability.Multimedia.Media.AVTranscoder
      * @atomicservice [since 22]
@@ -11945,8 +11951,8 @@ declare namespace media {
     /**
      * 取消视频转码。使用Promise异步回调。
      * 
-     * 需要在[prepare()]{@link media.AVTranscoder.prepare}、[start()]{@link media.AVTranscoder.start}、
-     * [pause()]{@link media.AVTranscoder.pause}或[resume()]{@link media.AVTranscoder.resume}事件成功触发后，才能调用cancel方法。
+     * 需要在[start()]{@link media.AVTranscoder.start}、[pause()]{@link media.AVTranscoder.pause}
+     * 或[resume()]{@link media.AVTranscoder.resume}事件成功触发后，才能调用cancel方法。
      *
      * @returns {  Promise<void>  } Promise对象，无返回结果。
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
