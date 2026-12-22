@@ -956,15 +956,15 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
   isSlidingSupported?: boolean;
 
   /**
-   * Indicates whether to enable the date grouping view on the grid page. If you enable the function of displaying assets
-   * by day, the same switch takes effect for all albums in the component. Smart albums(except shooting mode), search
-   * results, and recommended labels cannot be displayed by day. After this view is enabled, the
+   * Indicates whether to enable the date grouping view on the grid page. If you enable the display of assets by day,
+   * the same switch takes effect for all albums in the component. The search results and recommendation tags cannot be
+   * displayed by day. After this view is enabled, the
    * [gridPinchMode]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#gridPinchMode} configuration
    * does not take effect. Relationship with the sorting mode: After
    * [sortType]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#sortType} is configured, the
-   * grouping is refreshed when you sort by shooting time or adding time. When you sort by file name or file size, the
-   * grouping is not refreshed. The value true indicates that the function is enabled, and the value false indicates that
-   * the function is disabled. The default value is false.
+   * images are displayed in groups when they are sorted by shooting time or adding time. The images are not displayed
+   * when they are sorted by file name or file size. true indicates that the function is enabled, and false indicates
+   * that the function is disabled. The default value is false.
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @stagemodelonly
