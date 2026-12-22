@@ -7674,7 +7674,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * 通知收到获取权限请求。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的
    * 权限管理体验。
    *
-   * 需要权限： ohos.permission.CAMERA 和 ohos.permission.MICROPHONE。
+   * 需要权限： ohos.permission.CAMERA 和 ohos.permission.MICROPHONE
    *
    * @param { Callback<OnPermissionRequestEvent> } callback - 收到权限请求时触发。事件对象包含请求的权限类型（如摄像头、麦克风）、请求来源等信息。
    * @returns { WebAttribute }
@@ -9491,7 +9491,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   onInputmethodAttached(callback: OnInputmethodAttachedCallback): WebAttribute;
 
   /**
-   * 设置 Web组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
+   * 设置Web组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
    * 
    * > **说明：**
    * >
@@ -9502,7 +9502,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > - 该接口在PC/2in1设备中无效果，在其他设备中可正常调用。
    * > 26.0.0
    *
-   * @param { boolean } enabled - 设置 Web组件是否开启覆盖式全屏播放功能。
+   * @param { boolean } enabled - 设置Web组件是否开启覆盖式全屏播放功能。
    *     <br>true 表示开启该功能。
    *     <br>false 表示不开启。
    *     <br>传入 undefined 或 null 时为 false。

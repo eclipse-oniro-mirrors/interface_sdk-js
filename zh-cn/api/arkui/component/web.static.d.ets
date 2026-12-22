@@ -5717,7 +5717,7 @@ export declare interface WebAttribute extends CommonMethod {
     /**
      * 通知收到获取权限请求。
      *
-     * 需要权限： ohos.permission.CAMERA 和 ohos.permission.MICROPHONE。
+     * 需要权限： ohos.permission.CAMERA 和 ohos.permission.MICROPHONE
      *
      * @param { Callback<OnPermissionRequestEvent> | undefined } callback 通知收到获取权限请求触发。
      * @returns { WebAttribute }

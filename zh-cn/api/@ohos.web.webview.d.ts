@@ -3617,9 +3617,9 @@ declare namespace webview {
      */
     disableServiceWorker?: boolean;
     /**
-     * 是否禁用WebRTC非代理UDP。true表示禁用，false表示不禁用。默认值：false。
+     * 是否禁用WebRTC（Web Real-Time Communications，网页实时通信）非代理UDP。true表示禁用，false表示不禁用。默认值：false。
      * 
-     * WebRTC（Web Real-Time Communications，网页实时通信）开启时可能导致恶意流量绕过代理通道，暴露用户的真实物理IP地址，造成隐私泄露。禁用后强制所有流量走TCP代理会增加延迟，视频通话、实时对讲等功能可能无法建立连接。匿名社交、出海业务、强制代理等场景建议禁用。
+     * WebRTC开启时可能导致恶意流量绕过代理通道，暴露用户的真实物理IP地址，造成隐私泄露。禁用后强制所有流量走TCP代理会增加延迟，视频通话、实时对讲等功能可能无法建立连接。匿名社交、出海业务、强制代理等场景建议禁用。
      *
      * 只读：否
      * 
@@ -5348,12 +5348,6 @@ declare namespace webview {
     /**
      * 开启当前网页摄像头捕获。
      *
-     * > **说明：**
-     * >
-     * > 使用摄像头功能前请在module.json5中添加下述权限。
-     * >
-     * > 具体权限的添加方法请参考[在配置文件中声明权限](docroot://security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
-     *
      * 需要权限： ohos.permission.CAMERA
      *
      * @throws { BusinessError } 17100001 - Init error.
@@ -5388,12 +5382,6 @@ declare namespace webview {
 
     /**
      * 恢复当前网页麦克风捕获。
-     *
-     * > **说明：**
-     * >
-     * > 使用麦克风功能前请在module.json5中添加下述权限。
-     * >
-     * > 具体权限的添加方法请参考[在配置文件中声明权限](docroot://security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
      *
      * 需要权限： ohos.permission.MICROPHONE
      *
