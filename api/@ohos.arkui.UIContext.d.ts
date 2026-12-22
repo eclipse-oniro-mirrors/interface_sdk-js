@@ -2945,6 +2945,7 @@ export class UIObserver {
    * @param { NodeSensitiveInputCallback } callback - Callback used to return the result. It provides the input
    *     event information through **NodeSensitiveInputInfo** and the component through [FrameNode]{@link FrameNode}.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -2959,6 +2960,7 @@ export class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - Target listener to unregister. If no parameter is provided,
    *     all node sensitive input listeners of the specified node are unregistered.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice

@@ -11262,6 +11262,7 @@ export declare interface CommonMethod {
      * @param { AgentControlMode | undefined } value - Input control level for System Agent-generated events.
      * @returns { this } Current component.
      * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
      * @stagemodelonly
      * @since 26.1.0 static
      */

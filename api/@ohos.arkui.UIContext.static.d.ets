@@ -2395,6 +2395,7 @@ export declare class UIObserver {
    * @param { NodeSensitiveInputCallback } callback - The callback function executed before an input event is
    *     delivered to the component node.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
@@ -2407,6 +2408,7 @@ export declare class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - The callback function to remove. If not provided,
    *     all callbacks of the specified node will be removed.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */

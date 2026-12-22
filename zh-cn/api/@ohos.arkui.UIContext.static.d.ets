@@ -2140,6 +2140,7 @@ export declare class UIObserver {
    * @param { NodeIdentity } nodeIdentity - 目标节点的标识。
    * @param { NodeSensitiveInputCallback } callback - 输入事件分发到组件节点前执行的回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
@@ -2152,6 +2153,7 @@ export declare class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - 待移除的回调函数。未传入此参数时，移除指定节点的
    *     全部回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
