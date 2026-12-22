@@ -1079,7 +1079,7 @@ declare namespace applicationManager {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_APPLICATION
    * @param { Want } admin - 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。
-   * @param { Array<string> } bundleNames - 应用包名数组，指定需要添加至保活名单的应用，最大支持5个。
+   * @param { Array<string> } bundleNames - 应用包名数组，指定需要添加至保活名单的应用，最大支持5个。从API版本26.1.0开始，最大支持10个。
    * @param { number } accountId - 用户ID，取值范围：大于等于0。
    *     <br> accountId可以通过@ohos.account.osAccount中的
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()}等接口来获取。
@@ -1103,7 +1103,8 @@ declare namespace applicationManager {
    * 添加保活应用名单，并设置是否禁止用户手动取消保活，添加后将自动保活应用进程。在开机和应用被杀死后，由系统主动拉起应用进程。
    *
    * 通过本接口、[addKeepAliveApps]{@link applicationManager.addKeepAliveApps}接口均可添加保活应用名单，两个接口的设置可同时生效。同一用户下，保活应用名单最多支持包含5个应
-   * 用。例如：若当前名单中已有3个应用，则最多还能通过本接口为当前用户添加2个应用。
+   * 用。例如：若当前名单中已有3个应用，则最多还能通过本接口为当前用户添加2个应用。从API版本26.1.0开始，同一用户下，保活应用名单修改为最多支持包含10个应用。
+   * 例如：若当前名单中已有8个应用，则最多还能通过本接口为当前用户添加2个应用。
    *
    * 如果通过[addDisallowedRunningBundlesSync]{@link applicationManager.addDisallowedRunningBundlesSync}接口将应用添加至应用禁止运行名单，就不能
    * 将应用添加至保活应用名单，否则会报9200010冲突错误码。
@@ -1113,7 +1114,7 @@ declare namespace applicationManager {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_APPLICATION
    * @param { Want } admin - 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。
-   * @param { Array<string> } bundleNames - 应用包名数组，指定需要添加至保活名单的应用，最大支持5个。
+   * @param { Array<string> } bundleNames - 应用包名数组，指定需要添加至保活名单的应用，最大支持5个。从API版本26.1.0开始，最大支持10个。
    *     <br>应用需要满足条件：安装在1用户下（1用户是支持三方应用单例运行的用户），且应用接入
    *     [后台服务](docroot://application-models/app-service-extension-ability.md#实现一个后台服务)。否则，会报错误码9
    *     201005。
@@ -1160,7 +1161,7 @@ declare namespace applicationManager {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_APPLICATION
    * @param { Want } admin - 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。
-   * @param { Array<string> } bundleNames - 应用包名数组，指定需要移除保活的应用，最大支持5个。
+   * @param { Array<string> } bundleNames - 应用包名数组，指定需要移除保活的应用，最大支持5个。从API版本26.1.0开始，最大支持10个。
    * @param { number } accountId - 用户ID，取值范围：大于等于0。
    *     <br> accountId可以通过@ohos.account.osAccount中的
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()}等接口来获取。
@@ -2140,8 +2141,8 @@ declare namespace applicationManager {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
    * @param { Array<string> } bundleNames - 待加入的应用包名。
-   * @param { number } accountId - 用户帐号ID。
-   *     <br>取值应≥0。
+   * @param { number } accountId - 用户账号ID。
+   *     <br>取值范围：大于0。传入0或设备上不存在的账号ID时，返回错误码9200006。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
@@ -2160,8 +2161,8 @@ declare namespace applicationManager {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
    * @param { Array<string> } bundleNames - 待移除的应用包名。
-   * @param { number } accountId - 用户帐号ID。
-   *     <br>取值应≥0。
+   * @param { number } accountId - 用户账号ID。
+   *     <br>取值范围：大于0。传入0或设备上不存在的账号ID时，返回错误码9200006。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
@@ -2179,8 +2180,8 @@ declare namespace applicationManager {
    * 获取启用通知的应用名单。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
-   * @param { number } accountId - 用户帐号ID。
-   *     <br>取值应≥0。
+   * @param { number } accountId - 用户账号ID。
+   *     <br>取值范围：大于0。传入0或设备上不存在的账号ID时，返回错误码9200006。
    * @param { common.QueryPolicy } [queryPolicy] - 查询策略。
    * 未指定时使用默认值
    * {@link common.QueryPolicy.SELF}。
