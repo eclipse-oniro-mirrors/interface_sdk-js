@@ -11723,6 +11723,35 @@ declare namespace media {
   }
 
   /**
+   * 定义转码目标文件的HDR格式。
+   *
+   * @syscap SystemCapability.Multimedia.Media.AVTranscoder
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  enum DestHDRMode {  
+    /**
+     * 目标文件格式为SDR
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVTranscoder
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SDR = 0,
+    /**
+     * 仅当源文件格式为HDR vivid时，目标文件格式为HDR vivid；其它情况下目标文件格式为SDR。
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVTranscoder
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    AUTO_HDR_VIVID = 1
+  }
+
+  /**
    * 表示视频转码的参数设置。
    *
    * @syscap SystemCapability.Multimedia.Media.AVTranscoder
@@ -11827,6 +11856,49 @@ declare namespace media {
      * @since 23 static
      */
     enableBFrame?: boolean;
+
+    /**
+     * 是否启用视频编码策略为质量稳定编码。
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVTranscoder
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    enableStableQualityMode?: boolean;
+    
+    /**
+     * 指定目标文件的HDR格式。
+     * 默认值：SDR。
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVTranscoder
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    destHDRMode?:DestHDRMode;
+
+    /**
+     * 指定从源文件的哪个时间点开始转码. 单位为ms。
+     * 取值限定为整数。默认值：默认为源文件开头。
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVTranscoder
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    startTime?: int;
+
+    /**
+     * 指定转码到源文件的哪个时间点结束。单位为毫秒。
+     * 单位为：毫秒。取值限定为整数。默认值：默认为源文件结尾。
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVTranscoder
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    endTime?: int;
   }
 
   /**

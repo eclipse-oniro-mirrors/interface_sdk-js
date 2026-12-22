@@ -12027,7 +12027,7 @@ declare namespace media {
    * @atomicservice
    * @since 26.1.0 dynamic&static
    */
-  enum DestHDRMode {  
+  enum DestHDRMode {
     /**
      * The target file format is SDR.
      *
@@ -12041,7 +12041,7 @@ declare namespace media {
      * The target file format is HDR vivid only when the source file format is HDR vivid. In other cases, the target
      * file format is SDR.
      *
-     * @syscap SystemCapability.Multimedia.Media.AVScreenCapture
+     * @syscap SystemCapability.Multimedia.Media.AVTranscoder
      * @stagemodelonly
      * @atomicservice
      * @since 26.1.0 dynamic&static
