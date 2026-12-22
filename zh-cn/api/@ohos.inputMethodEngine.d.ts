@@ -2749,6 +2749,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
      *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
      *     3.ipc由于传输数据量过大或其他原因导致失败。
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2770,6 +2771,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
      *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
      *     3.ipc由于传输数据量过大或其他原因导致失败。
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2791,6 +2793,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
      *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
      *     3.ipc由于传输数据量过大或其他原因导致失败。
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2812,6 +2815,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
      *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
      *     3.ipc由于传输数据量过大或其他原因导致失败。
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
