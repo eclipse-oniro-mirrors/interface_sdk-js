@@ -7671,8 +7671,10 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceResponse>): WebAttribute;
 
   /**
-   * 通知收到获取权限请求。需要权限：ohos.permission.CAMERA 和 ohos.permission.MICROPHONE。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的
+   * 通知收到获取权限请求。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的
    * 权限管理体验。
+   *
+   * 需要权限： ohos.permission.CAMERA 和 ohos.permission.MICROPHONE。
    *
    * @param { Callback<OnPermissionRequestEvent> } callback - 收到权限请求时触发。事件对象包含请求的权限类型（如摄像头、麦克风）、请求来源等信息。
    * @returns { WebAttribute }
@@ -9496,6 +9498,8 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > - 当前只支持H264、H265解码格式的视频。
    * >
    * > - 只有视频元素发出的全屏请求才会响应。
+   * >
+   * > - 该接口在PC/2in1设备中无效果，在其他设备中可正常调用。
    * > 26.0.0
    *
    * @param { boolean } enabled - 设置 Web组件是否开启覆盖式全屏播放功能。
