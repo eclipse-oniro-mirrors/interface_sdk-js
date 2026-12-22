@@ -6647,8 +6647,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 62980137 - Invalid image operation. Possible reasons:
-     *     1.The current PixelMap is not an HDR image. 2.The image memory is not of DMA allocation type.
-     *     3.The PixelMap format is ASTC or Y8. 4.The PixelMap is no longer editable.
+     *     1.The current PixelMap is not an HDR image. 2.The image memory is not of DMA allocation type. 
+     *     3.The PixelMap format is ASTC or Y8. 4.The PixelMap is no longer editable. 
      *     5.Insufficient system memory. 6.Internal data exception in the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 12 dynamic
