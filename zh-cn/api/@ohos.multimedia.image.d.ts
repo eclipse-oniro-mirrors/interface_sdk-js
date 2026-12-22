@@ -6646,7 +6646,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 将HDR的图像内容转换为SDR的图像内容。使用Promise异步回调。
      *
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 62980137 - Invalid image operation.
+     * @throws { BusinessError } 62980137 - Invalid image operation. Possible reasons:
+     *     1.The current PixelMap is not an HDR image. 2.The image memory is not of DMA allocation type. 
+     *     3.The PixelMap format is ASTC or Y8. 4.The PixelMap is no longer editable. 
+     *     5.Insufficient system memory. 6.Internal data exception in the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 12 dynamic
      * @since 23 static
@@ -14284,7 +14287,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { XMPNamespace } xmpNamespace - The xmp namespace.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Invalid namespace format.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Invalid namespace format.
      *     2. The uri is already registered. 3. The prefix is already registered.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14300,7 +14303,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } [value] - The specified value. If this parameter is not specified, the default value is empty.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid. 3. The path does not match the type. 4. The value is invalid for the type.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14313,7 +14316,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { string } path - The specified path of the target XMP tag.(e.g., "dc:title").
      * @returns { Promise<XMPTag | null> } Promise used to return the XMP tag.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14327,7 +14330,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } path - The specified path of the target XMP tag.(e.g., "dc:title").
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14343,7 +14346,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } [rootPath] - Enumerate root path. If this parameter is not specified, the default value is root
      *     path.
      * @param { XMPEnumerateOptions } [options] - XMP enumerate option.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The rootPath syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14362,7 +14365,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     path.
      * @param { XMPEnumerateOptions } [options] - XMP enumerate option.
      * @returns { Promise<Record<string, XMPTag>> } A Promise instance used to return all XMP tags.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The rootPath syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14376,7 +14379,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { ArrayBuffer } buffer - blob data.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. The buffer is empty or invalid.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. The buffer is empty or invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
