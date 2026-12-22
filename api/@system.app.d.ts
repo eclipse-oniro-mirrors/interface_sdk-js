@@ -208,7 +208,12 @@ export default class App {
    * Set image cache capacity of decoded image count.
    * if not set, the application will not cache any decoded image.
    *
-   * @param { number } value - capacity of decoded image count.
+   * The cache uses an LRU policy and evicts the least recently used entries when the limit is exceeded.
+   * An excessive limit may cause high memory usage. Call this API with an established UI context,
+   * for example, in onPageShow or aboutToAppear of an @Entry page.
+   *
+   * @param { number } value - Number of decoded images to cache. The value is a non-negative integer; 0 disables caching of
+   *     decoded images. Negative values are ignored.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @atomicservice [since 12]
@@ -220,7 +225,12 @@ export default class App {
    * Set image cache capacity of raw image data size in bytes before decode.
    * if not set, the application will not cache any raw image data.
    *
-   * @param { number } value - capacity of raw image data size in bytes.
+   * The cache uses an LRU policy and evicts the least recently used entries when the limit is exceeded.
+   * An excessive limit may cause high memory usage. Call this API with an established UI context,
+   * for example, in onPageShow or aboutToAppear of an @Entry page.
+   *
+   * @param { number } value - Cache size for image data before decoding, in bytes. The value is a non-negative integer; 0 disables
+   *     this cache. Negative values are ignored.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @atomicservice [since 12]
@@ -232,7 +242,11 @@ export default class App {
    * Set image file cache size in bytes on disk before decode.
    * if not set, the application will cache 100MB image files on disk.
    *
-   * @param { number } value - capacity of image file cache size in bytes.
+   * When the file cache limit is exceeded, older entries are evicted based on access time. An excessive
+   * limit may consume too much disk space.
+   *
+   * @param { number } value - Image file cache capacity, in bytes. The value is a non-negative integer; 0 prevents new image files
+   *     from being cached. Negative values are ignored.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @atomicservice [since 12]

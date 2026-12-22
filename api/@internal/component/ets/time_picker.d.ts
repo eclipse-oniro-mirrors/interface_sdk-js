@@ -737,6 +737,9 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
    * experience, while manual switching applies to scenarios such as healthcare and legal affairs that demand strict
    * time precision and tolerate no ambiguity.
    *
+   * This feature requires loop mode. The default value of loop is true, so an explicit loop(true) call is not
+   * required. Automatic switching does not take effect when start or end is set to a non-default value.
+   *
    * @param { boolean } enabled - Whether the AM/PM indicator automatically switches based on the hour. This parameter
    *     takes effect only when useMilitaryTime is set to false.
    *     <br>- true: automatically switches. When enabled is set to true, it takes effect only when the loop parameter

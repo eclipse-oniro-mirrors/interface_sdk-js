@@ -202,7 +202,10 @@ export default class App {
     * 设置内存中缓存解码后图片的数量上限，提升再次加载同源图片的加载速度。
     * 如果不设置则默认为0，不进行缓存。
     *
-    * @param { number } value - 内存中解码后图片的缓存数量。
+    * 缓存采用LRU策略，超出上限时淘汰最久未使用的缓存。过大的缓存上限可能导致内存占用过高。
+    * 请在已建立UI上下文的阶段调用，例如@Entry页面的onPageShow或aboutToAppear。
+    *
+    * @param { number } value - 内存中解码后图片的缓存数量。取值为非负整数，0表示不缓存解码后的图片，负值不生效。
     * @syscap SystemCapability.ArkUI.ArkUI.Full
     * @FaAndStageModel
     * @atomicservice [since 12]
@@ -214,7 +217,10 @@ export default class App {
     * 设置内存中缓存解码前图片数据的大小上限，单位为字节，提升再次加载同源图片的加载速度。
     * 如果不设置则默认为0，不进行缓存。
     *
-    * @param { number } value - 内存中解码前图片数据的缓存大小，单位为字节。
+    * 缓存采用LRU策略，超出上限时淘汰最久未使用的缓存。过大的缓存上限可能导致内存占用过高。
+    * 请在已建立UI上下文的阶段调用，例如@Entry页面的onPageShow或aboutToAppear。
+    *
+    * @param { number } value - 内存中解码前图片数据的缓存大小，单位为字节。取值为非负整数，0表示不缓存解码前数据，负值不生效。
     * @syscap SystemCapability.ArkUI.ArkUI.Full
     * @FaAndStageModel
     * @atomicservice [since 12]
@@ -227,7 +233,9 @@ export default class App {
    *
    * 如果未设置，应用程序将在磁盘上缓存 100MB 的图像文件。
    *
-   * @param { number } value - 图片文件缓存容量，单位为字节。
+   * 超出文件缓存上限时，系统按访问时间淘汰较早的缓存文件。过大的上限可能导致磁盘空间占用过高。
+   *
+   * @param { number } value - 图片文件缓存容量，单位为字节。取值为非负整数，0表示不写入新的图片文件缓存，负值不生效。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @atomicservice [since 12]

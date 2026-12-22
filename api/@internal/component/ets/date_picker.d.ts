@@ -375,6 +375,8 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
   /**
    * Sets the text style for edge items (the second item above or below the selected item).
    *
+   * If fewer than two items are visible above or below the selected item, there is no edge item in that direction.
+   *
    * @param { PickerTextStyle } value - Text color, font size, and font weight of the edge items.
    *     <br>Default value:
    *     <br>{
@@ -397,6 +399,8 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
    * Sets the text style for edge items (the second item above or below the selected item). Compared to
    * [disappearTextStyle<sup>10+</sup>]{@link DatePickerAttribute#disappearTextStyle(value: PickerTextStyle)}, this API
    * supports the **undefined** type for the **style** parameter.
+   *
+   * If fewer than two items are visible above or below the selected item, there is no edge item in that direction.
    *
    * @param { Optional<PickerTextStyle> } style - Text color, font size, and font weight of the edge items.
    *     <br>Default value:
@@ -574,6 +578,9 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
 
   /**
    * Sets the sensitivity to the digital crown rotation.
+   *
+   * This attribute is intended for round screens on wearable devices. The component must obtain focus before
+   * responding to digital crown events.
    *
    * @param { Optional<CrownSensitivity> } sensitivity - Crown response sensitivity.
    *     <br>Default value: **CrownSensitivity.MEDIUM**, indicating a moderate response speed.

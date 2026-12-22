@@ -795,10 +795,11 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    *     沙箱路径必须使用[fileUri.getUriFromPath(path)]{@link @ohos.file.fileuri:fileUri.getUriFromPath} API 转换为应用沙箱 URI 后再传入以进行显示。
    *     此外，请确保应用具有指定路径下文件的读取权限。<br>默认值：**null**<br>当该值从有效值（可正确解析并加载的图片资源）切换为无效值（无法解析或加载的图片路径）时，
    *     组件将保留先前成功加载的图片内容，不会清除或重置它。[since 7 - 11]
-   * @param { string | Resource | PixelMap } value - 设置图片加载过程中显示的占位图，支持本地图片（png、jpg、bmp、svg、gif和heif类型），支持
+   * @param { string | Resource | PixelMap } value - 设置图片加载过程中显示的占位图，支持SVG格式，其他需要解码的图片格式请参考
+   *     [ImageSource.supportedFormats]{@link @ohos.multimedia.image:image.ImageSource#supportedFormats}，支持
    *     [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}类型图片，不支持网络图片。
    *     <br>- 支持`Base64`字符串。
-   *     <br>- 支持file://路径前缀的字符串，应用沙箱URI：file://<bundleName>/<sandboxPath>。应用沙箱路径URI构造可参考
+   *     <br>- 支持file://路径前缀的字符串，应用沙箱URI：file://&lt;bundleName&gt;/&lt;sandboxPath&gt;。应用沙箱路径URI构造可参考
    *     [constructor]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}。沙箱路径需要使用
    *     [fileUri.getUriFromPath(path)]{@link @ohos.file.fileuri:fileUri.getUriFromPath}方法将路径转换为应用沙箱URI，然后传入显示。同时需要保证目录包
    *     路径下的文件有可读权限。<br/>默认值：null<br/>由有效值（可正常解析并加载的图片资源）切换为无效值（无法解析或加载的图片路径）时，组件保持显示此前成功加载的图片内容，不进行清除或重置操作。 [since 12]
@@ -822,10 +823,11 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    *
    * 当组件的参数类型为[AnimatedDrawableDescriptor]{@link @ohos.arkui.drawableDescriptor:AnimatedDrawableDescriptor}时设置该属性不生效。
    *
-   * @param { ResourceStr | PixelMap | ImageAlt } src - 设置图片加载过程中和加载失败时的占位图，支持本地图片（png、jpg、bmp、svg、gif和heif类型），支持
+   * @param { ResourceStr | PixelMap | ImageAlt } src - 设置图片加载过程中和加载失败时的占位图，支持SVG格式，其他需要解码的图片格式请参考
+   *     [ImageSource.supportedFormats]{@link @ohos.multimedia.image:image.ImageSource#supportedFormats}，支持
    *     [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}类型图片，不支持网络图片。
    *     <br>- 支持`Base64`字符串。
-   *     <br>- 支持file://路径前缀的字符串，应用沙箱URI：file://<bundleName>/<sandboxPath>。应用沙箱路径URI构造可参考
+   *     <br>- 支持file://路径前缀的字符串，应用沙箱URI：file://&lt;bundleName&gt;/&lt;sandboxPath&gt;。应用沙箱路径URI构造可参考
    *     [constructor]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}。沙箱路径需要使用
    *     [fileUri.getUriFromPath(path)]{@link @ohos.file.fileuri:fileUri.getUriFromPath}方法将路径转换为应用沙箱URI，然后传入显示。同时需要保证目录包
    *     路径下的文件有可读权限。
@@ -915,8 +917,8 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
   /**
    * 设置填充颜色。仅对SVG图源生效，设置后会替换SVG图片中所有可绘制元素的填充颜色。如需对png图片进行修改颜色，可以使用
    * [colorFilter]{@link ImageAttribute#colorFilter(value: ColorFilter | DrawingColorFilter)}。如果想重置填充颜色可以传入
-   * [ColorContent]{@link ColorContent}类型。支持通过传入[ColorMetrics]{@link @ohos.arkui.node:ColorMetrics}类型设置P3色域颜色值<!-
-   * -Del-->，从API version 24开始，支持BT2020色域颜色值<!--DelEnd-->，可在支持高色域的设备上获得更丰富的色彩表现。
+   * [ColorContent]{@link ColorContent}类型。支持通过传入[ColorMetrics]{@link @ohos.arkui.node:ColorMetrics}类型设置P3色域颜色值，
+   * 从API version 24开始，支持BT2020色域颜色值，可在支持高色域的设备上获得更丰富的色彩表现。
    *
    * 当组件的参数类型为[AnimatedDrawableDescriptor]{@link @ohos.arkui.drawableDescriptor:AnimatedDrawableDescriptor}时设置该属性不生效。
    *
@@ -986,6 +988,7 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
 
   /**
    * 设置图片解码过程中是否对图源自动缩放。降采样解码时图片的部分信息丢失，因此可能会导致图片质量的下降（如：出现锯齿），这时可以选择把autoResize设为false，按原图尺寸解码，提升显示效果，但会增加内存占用。
+   * 当图片尺寸较大时，设置为false可能导致内存占用过高，引发进程被系统终止。
    *
    * 原图尺寸和显示尺寸不匹配时，图片都会出现些许的失真、模糊。最佳清晰度配置建议：
    *
@@ -996,9 +999,11 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * 当组件的参数类型为[AnimatedDrawableDescriptor]{@link @ohos.arkui.drawableDescriptor:AnimatedDrawableDescriptor}和SVG时设置该属性不生
    * 效。
    *
-   * @param { boolean } value - 图片解码过程中是否对图源自动缩放。设置为true时，组件会根据显示区域的尺寸决定用于绘制的图源尺寸，有利于减少内存占用。如原图大小为800x1200，而显示区域大小为200x2
-   *     00，则图片会降采样解码到200x300的尺寸（实际计算过程中会依赖缩放和填充类型的配置，从而得到的计算结果会有差异），从而大幅度节省图片占用的内存。<br/>默认值：false，false表示关闭图源自动缩放，true表
+   * @param { boolean } value - 图片解码过程中是否对图源自动缩放。设置为true时，组件会根据显示区域的尺寸决定用于绘制的图源尺寸，有利于减少内存占用。
+   *     如原图大小为800x1200，而显示区域大小为200x200，则图片会降采样解码到200x300的尺寸（实际计算过程中会依赖缩放和填充类型的配置，从而得到的计算结果会有差异），从而大幅度节省图片占用的内存。<br/>默认值：false，false表示关闭图源自动缩放，true表
    *     示开启图源自动缩放。
+   *     <br>从API版本26.0.1开始，当未显式设置该属性且原图的宽×高像素乘积超过5000万时，系统会自动开启降采样解码，
+   *     在保持宽高比的前提下等比缩小，使解码后的像素总数不超过5000万。该判断与图片文件大小及图片格式无关。
    * @returns { ImageAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -1031,6 +1036,8 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * 设置期望展示的图像动态范围。SVG类型图源不支持该属性。
    *
    * 该属性与[hdrBrightness]{@link ImageAttribute#hdrBrightness}属性同时设置时，该属性不生效。
+   *
+   * 该接口在Phone、PC/2in1和Tablet设备中可正常生效，在其他设备类型中无效果。
    *
    * @param { DynamicRangeMode } value - 图像显示的动态范围。<br/>默认值：DynamicRangeMode.STANDARD
    * @returns { ImageAttribute } Returns the instance of the ImageAttribute, Default value is
@@ -1103,6 +1110,8 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * AppFreeze。
    *
    * 当组件的参数类型为[AnimatedDrawableDescriptor]{@link @ohos.arkui.drawableDescriptor:AnimatedDrawableDescriptor}时设置该属性不生效。
+   *
+   * alt占位图始终为异步加载，syncLoad对其不生效。
    *
    * 如果加载图片时出现闪烁，设置syncLoad为true。
    *
@@ -1193,6 +1202,9 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
 
   /**
    * 设置组件默认拖拽效果。
+   *
+   * 当Image组件的数据源为PixelMap且像素格式为RGBA_1010102时，若onDragStart未写入有效的拖拽数据，
+   * 系统将使用默认的PixelMap数据，目标端可能无法正确解析。建议在onDragStart中自行转换该格式并设置拖拽数据。
    *
    * @param { boolean } value - 组件默认拖拽效果，设置为true时，组件可拖拽，绑定的长按手势不生效。<br />API version 9及之前，默认值为false。API version 10及之后，默认
    *     值为true。<br /> 若用户需要设置自定义手势，则需要将draggable设置为false。设置为false之后，拖拽类事件不再触发。
