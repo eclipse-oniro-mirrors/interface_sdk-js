@@ -1206,10 +1206,10 @@ declare namespace webview {
      *
      * @param { string } origin - 指定源的字符串索引，来自于
      *     [getOrigins]{@link webview.WebStorage.getOrigins(callback: AsyncCallback<Array<WebStorageOrigin>>)}。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
-     *     <br>3.Parameter verification failed.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1222,8 +1222,10 @@ declare namespace webview {
      * 以Promise方式异步获取当前使用Web SQL数据库和HTML5支持的Web存储API的所有源的信息。
      *
      * @returns { Promise<Array<WebStorageOrigin>> } Promise实例，用于获取当前所有源的信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100012 - Invalid web storage origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1236,8 +1238,10 @@ declare namespace webview {
      * 以回调方式异步获取当前使用Web SQL数据库和HTML5支持的Web存储API的所有源的信息。
      *
      * @param { AsyncCallback<Array<WebStorageOrigin>> } callback - 以数组方式返回源的信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100012 - Invalid web storage origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1260,8 +1264,10 @@ declare namespace webview {
      * @param { string } origin - 指定源的字符串索引
      * @returns { Promise<number> } Promise实例，用于获取指定源的存储配额。
      *     <br>单位：byte。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1285,8 +1291,10 @@ declare namespace webview {
      * @param { AsyncCallback<number> } callback - 指定源的存储配额。
      *     <br>number是long型整数，范围为[-2147483648, 2147483647]。
      *     <br>单位：byte。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1309,8 +1317,10 @@ declare namespace webview {
      * @param { string } origin - 指定源的字符串索引
      * @returns { Promise<number> } Promise实例，用于获取指定源的存储量。
      *     <br>单位：byte。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1333,8 +1343,10 @@ declare namespace webview {
      * @param { string } origin - 指定源的字符串索引
      * @param { AsyncCallback<number> } callback - 指定源的存储量。
      *     <br>单位：byte。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100011 - Invalid origin.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 18]
@@ -1410,8 +1422,10 @@ declare namespace webview {
      * @param { string } host - HTTP身份验证凭据应用的主机地址，格式如'www.example.com'或'192.168.1.1'，不包含协议和端口号。
      * @param { string } realm - HTTP身份验证凭据应用的认证域，表示在同一主机下进行身份验证的范围或保护区域，通常由服务器返回的WWW-Authenticate头指定。
      * @returns { Array<string> } 包含用户名和密码的数组，检索失败返回空数组。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 11]
      * @atomicservice [since 11]
@@ -1426,8 +1440,10 @@ declare namespace webview {
      * @param { string } realm - HTTP身份验证凭据应用的域，用于匹配凭据对应的认证域。
      * @param { string } username - 用于HTTP身份验证的用户名，表示访问受保护资源的身份标识。
      * @param { string } password - 用于HTTP身份验证的密码，配合用户名完成身份验证。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 11]
      * @atomicservice [since 11]
@@ -4141,8 +4157,10 @@ declare namespace webview {
      *
      * @param { number } factor - 缩放倍数，与当前网页缩放比例相乘得到新的缩放比例。入参为1时缩放比例保持不变，入参小于1为缩小，入参大于1为放大。
      *     <br>取值范围：(0，100]。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @throws { BusinessError } 17100004 - Function not enabled.
@@ -4607,8 +4625,10 @@ declare namespace webview {
      *
      * @param { boolean } top - 是否跳转到页面最顶部。
      *     <br>false表示将页面内容向上滚动半个视框大小，true表示跳转到页面最顶部。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -4623,8 +4643,10 @@ declare namespace webview {
      *
      * @param { boolean } bottom - 是否跳转到页面最底部。
      *     <br>false时表示将页面内容向下滚动半个视框大小，true表示跳转到页面最底部。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -4764,8 +4786,10 @@ declare namespace webview {
      *     <br>单位：ms。
      *     <br>不传入为无动画，当传入数值为负数或传入0时，按照不传入处理。
      *     <br>传入null或undefined时会抛出异常错误码401。 [since 14]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -4790,8 +4814,10 @@ declare namespace webview {
      *     <br>单位：ms。
      *     <br>不传入为无动画，当传入数值为负数或传入0时，按照不传入处理。
      *     <br>传入null或undefined时会抛出异常错误码401。 [since 14]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -4808,8 +4834,10 @@ declare namespace webview {
      *     <br>单位：vp/s。
      * @param { number } vy - 轻扫滚动的垂直速度分量，其中垂直向下为速度正方向。
      *     <br>单位：vp/s。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5281,8 +5309,10 @@ declare namespace webview {
      * @param { ScrollType } type - 网页可触发的滚动类型，支持缺省配置。<br/> - enable为false时，表示禁止ScrollType类型的滚动，当ScrollType缺省时表示禁止所有类型网页
      *     滚动。<br/> - enable为true时，ScrollType缺省与否，都表示允许所有类型的网页滚动。
      *     <br>传入null或undefined时会抛出异常错误码401。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -6224,8 +6254,10 @@ declare namespace webview {
      * @param { number } deltaY - 垂直偏移量，其中垂直向下为正方向。 
      *     <br>单位：vp。
      * @returns { boolean } true表示当前网页可以滑动，false表示当前网页不可以滑动。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -6291,7 +6323,10 @@ declare namespace webview {
      * 获取网页当前的滚动偏移量（不包含过滚动偏移量）。
      *
      * @returns { ScrollOffset } 网页当前的滚动偏移量（不包含过滚动偏移量），包含x和y坐标，单位为vp。
-     * @throws { BusinessError } 801 - Capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @syscap SystemCapability.Web.Webview.Core
      * @since 20 dynamic
      */
