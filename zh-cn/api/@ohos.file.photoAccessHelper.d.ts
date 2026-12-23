@@ -11793,7 +11793,7 @@ declare namespace photoAccessHelper {
     isOriginalPhoto: boolean;
 
     /**
-     * 当用户完成选择时返回的photoSelectResult将包含退出picker的上下文信息contextRecoveryInfo，
+     * 当用户完成选择时返回的PhotoSelectResult将包含退出picker的上下文信息contextRecoveryInfo，
      * 支持应用下次启动PhotoPicker时设置给PhotoSelectOptions用于上次退出时现场的恢复。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core

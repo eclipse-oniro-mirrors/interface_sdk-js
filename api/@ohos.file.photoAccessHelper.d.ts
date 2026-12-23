@@ -12137,7 +12137,7 @@ declare namespace photoAccessHelper {
     isOriginalPhoto: boolean;
 
     /**
-     * When the user completes the selection, the returned photoSelectResult contains the contextRecoveryInfo for
+     * When the user completes the selection, the returned PhotoSelectResult contains the contextRecoveryInfo for
      * exiting the picker. The contextRecoveryInfo can be set to PhotoSelectOptions when the application starts the
      * PhotoPicker next time for site recovery when the application exits the last time.
      *
