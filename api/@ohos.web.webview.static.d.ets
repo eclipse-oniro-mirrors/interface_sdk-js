@@ -4543,7 +4543,7 @@ declare namespace webview {
          *     <br>Unit: vp.
          * @throws { BusinessError } 17100001 - Init error.
          *                           The WebviewController must be associated with a Web component.
-         * @throws { BusinessError } 801 - This functionality is not supported. Possible causes:
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
          *     <br>1. The hardware does not support the capability;
          *     <br>2. The chip does not support the capability;
          *     <br>3. A dependent service feature is not supported.
