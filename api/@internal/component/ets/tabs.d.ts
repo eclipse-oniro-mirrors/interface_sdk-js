@@ -1477,7 +1477,7 @@ interface FloatingTabBarStyle {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  minibar?: TabsMiniBar;
+  miniBar?: TabsMiniBar;
 }
 
 /**
