@@ -90,7 +90,7 @@ declare struct AVCastPicker {
   colorMode?: AVCastPickerColorMode;
 
   /**
-   * 会话类型，可参考[AVSessionType]{@link @ohos.multimedia.avsession:avSession.AVSessionType}。默认值为'audio'。
+   * 会话类型，有效值参考[AVSessionType]{@link @ohos.multimedia.avsession:avSession.AVSessionType}。默认值为'audio'。
    *
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @atomicservice
