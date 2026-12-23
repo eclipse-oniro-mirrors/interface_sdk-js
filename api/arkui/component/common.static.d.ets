@@ -16984,9 +16984,10 @@ export declare interface PickerComponentTextStyle {
   maxFontSize?: double | ResourceStr;
 
   /**
-   * Text overflow behavior. This property has no effect when set to MARQUEE. For details, see textOverflow of
-   * TextAttribute.
+   * Text overflow handling. The default value is **TextOverflow.Clip**. After **overflow** is set, each option is
+   * displayed in only one line. For details, see textOverflow of TextAttribute.
    *
+   * @default TextOverflow.Clip
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static

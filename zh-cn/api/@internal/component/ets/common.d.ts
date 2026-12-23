@@ -31411,8 +31411,9 @@ declare interface PickerComponentTextStyle {
   maxFontSize?: number | ResourceStr;
 
   /**
-   * 设置文本超长时的显示方式。设置为MARQUEE时不生效。详见TextAttribute的textOverflow。
+   * 文本溢出处理。默认值：TextOverflow.Clip。设置overflow后每个选项仅显示一行，详见TextAttribute的textOverflow。
    *
+   * @default TextOverflow.Clip
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
