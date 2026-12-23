@@ -106,9 +106,9 @@ interface DividerInterface {
      * > - 如果设备硬件存在1像素取整后分割线不显示问题，建议使用2像素。
      *
      * @param { number | string } value - 分割线宽度。
-     * <br>默认值：1px
-     * <br>非法值：按默认值处理。
-     * <br>单位：vp
+     *     <br>默认值：1px
+     *     <br>非法值：按默认值处理。
+     *     <br>默认单位：vp
      * @returns { DividerAttribute }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @crossplatform [since 10]
@@ -139,7 +139,7 @@ interface DividerInterface {
    * 
    * > **说明：**
    * 
-   * > 如果出现分割线粗细不一或者消失的问题，请参考[组件级像素取整常见问题]{@link pixelRound}。
+   * > 如果出现分割线粗细不一或者消失的问题，请参考[组件级像素取整]{@link CommonMethod#pixelRound}中的常见问题。
    * 
    * ###### 子组件
    * 

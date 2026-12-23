@@ -23,7 +23,7 @@ import { SymbolGlyphModifier } from '@ohos.arkui.modifier';
 import { AdvancedToolBarV2Item, AdvancedToolBarV2Modifier } from '@ohos.arkui.advanced.ToolBarV2';
 
 /**
- * 工具栏的拖拽状态改变回调，拖拽开始或结束时触发。
+ * 拖拽开始或结束回调类型。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -33,10 +33,10 @@ import { AdvancedToolBarV2Item, AdvancedToolBarV2Modifier } from '@ohos.arkui.ad
  */
 export declare type ToolBarDragStateCallback = () => void;
 /**
- * 相对于ToolBarContainer容器的拖拽偏移量回调。
+ * 拖拽位置回调类型。
  *
- * @param { number } x - X轴偏移量，单位为vp。
- * @param { number } y - Y轴偏移量，单位为vp。
+ * @param { number } x - 悬浮球左上角相对ToolBarContainer内容区左上角的横向坐标，单位为vp。
+ * @param { number } y - 悬浮球左上角相对ToolBarContainer内容区左上角的纵向坐标，单位为vp。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -45,9 +45,9 @@ export declare type ToolBarDragStateCallback = () => void;
  */
 export declare type ToolBarDragOffsetCallback = (x: number, y: number) => void;
 /**
- * 工具栏状态变化时的回调。
+ * 工具栏状态变化回调类型。
  *
- * @param { ToolBarState } state - 当前工具栏状态。
+ * @param { ToolBarState } state - 切换完成后的新状态。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -57,10 +57,10 @@ export declare type ToolBarDragOffsetCallback = (x: number, y: number) => void;
  */
 export declare type ToolBarStateCallback = (state: ToolBarState) => void;
 /**
- * 工具栏停靠到指定区域和方向时的回调。
+ * 工具栏停靠变化回调类型。
  *
- * @param { DockArea } area - 工具栏停靠的区域。
- * @param { Axis } direction - 停靠方向。
+ * @param { DockArea } area - 新的停靠位置。
+ * @param { Axis } direction - 新的布局方向。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -70,7 +70,9 @@ export declare type ToolBarStateCallback = (state: ToolBarState) => void;
  */
 export declare type ToolBarDockCallback = (area: DockArea, direction: Axis) => void;
 /**
- * 定义工具栏接入智感握姿模式。
+ * 跟手模式枚举。适配仅在容器宽度大于600vp、容器内只有一个工具栏且工具栏不处于FIXED状态时生效，
+ * 与ToolBarFloatingConfigs中的draggable是否开启无关。垂直停靠在左右侧时，工具栏根据操作手调整到对应侧；水平停靠时，
+ * 工具栏调整到操作手对应边的相邻角。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -80,7 +82,7 @@ export declare type ToolBarDockCallback = (area: DockArea, direction: Axis) => v
  */
 export enum HandednessAdaptationMode {
   /**
-   * 工具栏不启用智感握姿。
+   * 不启用跟手。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -90,7 +92,7 @@ export enum HandednessAdaptationMode {
    */
   NONE = 0,
   /**
-   * 工具栏启用默认智感握姿适配。
+   * 启用跟手。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -101,7 +103,7 @@ export enum HandednessAdaptationMode {
   DEFAULT = 1
 }
 /**
- * 定义工具栏状态。
+ * 工具栏状态枚举。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -111,7 +113,7 @@ export enum HandednessAdaptationMode {
  */
 export enum ToolBarState {
   /**
-   * 工具栏固定在当前位置。
+   * 工具栏固定在当前位置，不响应拖拽和跟手，可通过setDock调整停靠位置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -143,7 +145,7 @@ export enum ToolBarState {
 }
 
 /**
- * 工具栏滚动隐藏模式。
+ * 工具栏滚动隐藏模式，用于配置ToolBarScrollController在滚动时隐藏或显示工具栏的行为。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -205,7 +207,7 @@ export declare enum ToolBarHideMode {
 }
 
 /**
- * 定义浮动工具栏可停靠的区域。
+ * 工具栏停靠位置枚举。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -215,7 +217,7 @@ export declare enum ToolBarHideMode {
  */
 export enum DockArea {
   /**
-   * 停靠在顶部边缘。
+   * 容器上边。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -225,7 +227,7 @@ export enum DockArea {
    */
   TOP = 0,
   /**
-   * 停靠在底部边缘。
+   * 容器下边。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -235,7 +237,7 @@ export enum DockArea {
    */
   BOTTOM = 1,
   /**
-   * 停靠在左侧边缘。
+   * 容器左边。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -245,7 +247,7 @@ export enum DockArea {
    */
   LEFT = 2,
   /**
-   * 停靠在右侧边缘。
+   * 容器右边。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -255,7 +257,7 @@ export enum DockArea {
    */
   RIGHT = 3,
   /**
-   * 停靠在左上角。
+   * 容器左上角。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -265,7 +267,7 @@ export enum DockArea {
    */
   TOP_LEFT = 4,
   /**
-   * 停靠在右上角。
+   * 容器右上角。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -275,7 +277,7 @@ export enum DockArea {
    */
   TOP_RIGHT = 5,
   /**
-   * 停靠在左下角。
+   * 容器左下角。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -285,7 +287,7 @@ export enum DockArea {
    */
   BOTTOM_LEFT = 6,
   /**
-   * 停靠在右下角。
+   * 容器右下角。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -297,7 +299,7 @@ export enum DockArea {
 }
 
 /**
- * 定义浮动工具栏拖拽到角落时的吸附模式。
+ * 角热区类型枚举。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -307,7 +309,7 @@ export enum DockArea {
  */
 export enum DockCornerMode {
   /**
-   * 吸附到角落并最小化；点击角落后跟随所在边缘。
+   * 最小化型角热区。拖拽释放到角后切换为MINIMIZED状态。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -317,7 +319,7 @@ export enum DockCornerMode {
    */
   MINIMIZE = 0,
   /**
-   * 保持拖拽方向，不进行最小化。
+   * 展开型角热区。拖拽释放到角后保持展开状态并贴角停靠。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -329,7 +331,7 @@ export enum DockCornerMode {
 }
 
 /**
- * 定义工具栏的安全区内边距模式。
+ * 业务内容避让策略枚举。效果请参考示例2。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -339,7 +341,7 @@ export enum DockCornerMode {
  */
 export enum ToolBarSafeAreaMode {
   /**
-   * 不应用安全区内边距。
+   * 不进行避让，工具栏覆盖在业务内容上方。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -349,7 +351,7 @@ export enum ToolBarSafeAreaMode {
    */
   NONE = 0,
   /**
-   * 应用等于安全区内边距。
+   * 通过内边距使业务内容和背景均避开工具栏区域。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -359,7 +361,7 @@ export enum ToolBarSafeAreaMode {
    */
   PADDING = 1,
   /**
-   * 同时应用安全区内边距和额外的内边距。
+   * 通过安全区内边距使可交互内容避开工具栏区域，业务内容背景可通过对背景节点设置宽高LayoutPolicy.matchParent及ignoreLayoutSafeArea延伸至工具栏下方。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -371,7 +373,7 @@ export enum ToolBarSafeAreaMode {
 }
 
 /**
- * 配置工具栏浮动行为的选项。
+ * 构建ToolBarFloatingConfigs对象。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -381,7 +383,8 @@ export enum ToolBarSafeAreaMode {
  */
 export interface ToolBarFloatingOptions {
   /**
-   * 浮动工具栏是否可拖拽。默认值：true。true表示支持拖拽，false表示禁止拖拽。
+   * 是否允许拖拽。true表示允许拖拽；false表示不允许拖拽。<br/>
+   * 默认值：true。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -391,8 +394,8 @@ export interface ToolBarFloatingOptions {
    */
   draggable?: boolean;
   /**
-   * 浮动工具栏允许停靠的区域。
-   * 默认值：全部8个区域。
+   * 拖拽释放时允许停靠的热区集合。<br/>
+   * 默认值：DockArea的全部边和角。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -402,7 +405,8 @@ export interface ToolBarFloatingOptions {
    */
   dockAreas?: DockArea[];
   /**
-   * 浮动工具栏悬浮球的最小化配置。
+   * 最小化配置。<br/>
+   * 默认值：undefined，即使用默认最小化配置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -412,7 +416,8 @@ export interface ToolBarFloatingOptions {
    */
   minimizeConfigs?: ToolBarMinimizeConfigs;
   /**
-   * 角落吸附模式。MINIMIZE（默认）表示吸附到角落并跟随所在边缘；EXPAND表示保持拖拽方向。
+   * 角热区类型。<br/>
+   * 默认值：DockCornerMode.MINIMIZE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -424,8 +429,7 @@ export interface ToolBarFloatingOptions {
 }
 
 /**
- * 浮动工具栏行为的可观察配置存储，
- * 与{@link ToolBarFloatingOptions}对应。
+ * 定义工具栏的悬浮行为。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -436,7 +440,9 @@ export interface ToolBarFloatingOptions {
 @ObservedV2
 export class ToolBarFloatingConfigs {
   /**
-   * 浮动工具栏是否可拖拽。默认值：true。true表示支持拖拽，false表示禁止拖拽。
+   * 是否允许拖拽。true表示允许FLOATING和MINIMIZED状态的工具栏拖拽；false表示忽略拖拽手势，且不触发拖拽回调。<br/>
+   * 默认值：true。<br/>
+   * 当工具栏数量大于2时，仅拖拽手势不生效，停靠、避让等其余能力不受影响。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -447,8 +453,8 @@ export class ToolBarFloatingConfigs {
   @Trace
   draggable?: boolean;
   /**
-   * 浮动工具栏允许停靠的区域。
-   * 默认支持所有可吸附位置。
+   * 拖拽释放时允许停靠的热区集合。该配置不影响setDock命令。<br/>
+   * 默认值：DockArea的全部边和角。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -459,7 +465,8 @@ export class ToolBarFloatingConfigs {
   @Trace
   dockAreas?: DockArea[];
   /**
-   * 最小化配置。
+   * 最小化配置。<br/>
+   * 默认值：undefined，即使用默认最小化配置。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -470,7 +477,8 @@ export class ToolBarFloatingConfigs {
   @Trace
   minimizeConfigs?: ToolBarMinimizeConfigs;
   /**
-   * 角落吸附模式。MINIMIZE（默认）表示吸附到角落并跟随所在边缘；EXPAND表示保持拖拽方向。
+   * 角热区类型。<br/>
+   * 默认值：DockCornerMode.MINIMIZE。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -481,9 +489,9 @@ export class ToolBarFloatingConfigs {
   @Trace
   cornerMode?: DockCornerMode;
   /**
-   * ToolBarFloatingConfigs的构造函数。当options省略时，所有字段使用各自的默认值。
+   * ToolBarFloatingConfigs的构造函数。
    *
-   * @param { ToolBarFloatingOptions } [options] - 浮动行为选项。
+   * @param { ToolBarFloatingOptions } [options] - 悬浮行为配置。未传入时使用默认配置。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -494,7 +502,7 @@ export class ToolBarFloatingConfigs {
 }
 
 /**
- * 配置工具栏最小化悬浮球的选项。
+ * 构建ToolBarMinimizeConfigs对象。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -504,7 +512,10 @@ export class ToolBarFloatingConfigs {
  */
 export interface ToolBarMinimizeOptions {
   /**
-   * 文本标签。默认值为undefined，表示无文本内容。
+   * 悬浮球文本。builder未配置时生效。<br/>
+   * 默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>
+   * 仅在配置了minimizeConfigs的自定义内容时生效。<br/>
+   * 异常值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -514,7 +525,9 @@ export interface ToolBarMinimizeOptions {
    */
   text?: ResourceStr;
   /**
-   * 图标。默认值为undefined，表示无图标内容。
+   * 悬浮球图标。builder未配置时生效；未配置时，优先使用当前组首个激活态子项的图标，
+   * 无激活态子项时使用当前组首个非激活态子项的图标。<br/>
+   * 默认值：undefined。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -524,7 +537,10 @@ export interface ToolBarMinimizeOptions {
    */
   icon?: ResourceStr | SymbolGlyphModifier;
   /**
-   * 文本颜色。默认值为$r('sys.color.font_primary')。
+   * 悬浮球文本颜色。<br/>
+   * 默认值：undefined，使用$r('sys.color.font_primary')。<br/>
+   * 仅在配置了minimizeConfigs的自定义内容时生效。<br/>
+   * 异常值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -534,7 +550,10 @@ export interface ToolBarMinimizeOptions {
    */
   textColor?: ColorMetrics;
   /**
-   * 图标颜色。默认值为$r('sys.color.icon_primary')。
+   * 悬浮球图标颜色。<br/>
+   * 默认值：undefined，使用$r('sys.color.icon_primary')。<br/>
+   * 仅在配置了minimizeConfigs的自定义内容时生效。<br/>
+   * 异常值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -544,7 +563,8 @@ export interface ToolBarMinimizeOptions {
    */
   iconColor?: ColorMetrics;
   /**
-   * 自定义构建器。默认值为undefined，表示无自定义内容。
+   * 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>
+   * 默认值：undefined，即不使用自定义内容。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -554,7 +574,10 @@ export interface ToolBarMinimizeOptions {
    */
   builder?: CustomBuilder;
   /**
-   * 图标尺寸。
+   * 图标尺寸。<br/>
+   * 单位：vp。<br/>
+   * 默认值：undefined，取对应工具栏上图标的尺寸。<br/>
+   * 异常值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -564,7 +587,10 @@ export interface ToolBarMinimizeOptions {
    */
   iconSize?: LengthMetrics;
   /**
-   * 最小化悬浮球的直径。
+   * 最小化悬浮球的直径。<br/>
+   * 单位：vp。<br/>
+   * 默认值：undefined，取工具栏的交叉轴长度。<br/>
+   * 异常值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -576,8 +602,7 @@ export interface ToolBarMinimizeOptions {
 }
 
 /**
- * 最小化悬浮球的可观察配置存储，
- * 与{@link ToolBarMinimizeOptions}对应。
+ * 定义最小化悬浮球的文本、图标、自定义内容和尺寸。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -588,7 +613,10 @@ export interface ToolBarMinimizeOptions {
 @ObservedV2
 export class ToolBarMinimizeConfigs {
   /**
-   * 文本标签。默认值为undefined，表示无文本内容。
+   * 悬浮球文本。builder未配置时生效。<br/>
+   * 默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>
+   * 仅在配置了minimizeConfigs的自定义内容时生效。<br/>
+   * 异常值按默认值处理。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -599,7 +627,9 @@ export class ToolBarMinimizeConfigs {
   @Trace
   text?: ResourceStr;
   /**
-   * 图标。默认值为undefined，表示无图标内容。
+   * 悬浮球图标。builder未配置时生效；未配置时，优先使用当前组首个激活态子项的图标，
+   * 无激活态子项时使用当前组首个非激活态子项的图标。<br/>
+   * 默认值：undefined。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -610,7 +640,10 @@ export class ToolBarMinimizeConfigs {
   @Trace
   icon?: ResourceStr | SymbolGlyphModifier;
   /**
-   * 文本颜色。默认值为$r('sys.color.font_primary')。
+   * 悬浮球文本颜色。<br/>
+   * 默认值：undefined，使用$r('sys.color.font_primary')。<br/>
+   * 仅在配置了minimizeConfigs的自定义内容时生效。<br/>
+   * 异常值按默认值处理。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -621,7 +654,10 @@ export class ToolBarMinimizeConfigs {
   @Trace
   textColor?: ColorMetrics;
   /**
-   * 图标颜色。默认值为$r('sys.color.icon_primary')。
+   * 悬浮球图标颜色。<br/>
+   * 默认值：undefined，使用$r('sys.color.icon_primary')。<br/>
+   * 仅在配置了minimizeConfigs的自定义内容时生效。<br/>
+   * 异常值按默认值处理。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -632,7 +668,8 @@ export class ToolBarMinimizeConfigs {
   @Trace
   iconColor?: ColorMetrics;
   /**
-   * 自定义构建器。默认值为undefined，无自定义内容。
+   * 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>
+   * 默认值：undefined，即不使用自定义内容。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -643,7 +680,10 @@ export class ToolBarMinimizeConfigs {
   @Trace
   builder?: CustomBuilder;
   /**
-   * 图标尺寸。
+   * 图标尺寸。<br/>
+   * 单位：vp。<br/>
+   * 默认值：undefined，取对应工具栏上图标的尺寸。<br/>
+   * 异常值按默认值处理。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -654,7 +694,10 @@ export class ToolBarMinimizeConfigs {
   @Trace
   iconSize?: LengthMetrics;
   /**
-   * 最小化悬浮球的直径。
+   * 最小化悬浮球的直径。<br/>
+   * 单位：vp。<br/>
+   * 默认值：undefined，取工具栏的交叉轴长度。<br/>
+   * 异常值按默认值处理。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -665,9 +708,9 @@ export class ToolBarMinimizeConfigs {
   @Trace
   buoySize?: LengthMetrics;
   /**
-   * ToolBarMinimizeConfigs的构造函数。当options省略时，所有字段使用各自的默认值。
+   * ToolBarMinimizeConfigs的构造函数。
    *
-   * @param { ToolBarMinimizeOptions } [options] - 最小化悬浮球选项。
+   * @param { ToolBarMinimizeOptions } [options] - 最小化配置。未传入时使用默认配置。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -678,7 +721,10 @@ export class ToolBarMinimizeConfigs {
 }
 
 /**
- * 用于命令式操作工具栏停靠、固定和最小化状态控制器。
+ * 工具栏控制器。开发者持有控制器实例并传入ToolBarConfigs后，可通过该实例切换状态、
+ * 设置停靠位置以及查询当前状态和布局方向。不合法的命令会被静默忽略，不触发状态变化回调，也不抛出异常。
+ * 若控制器未绑定到工具栏，getDockArea()返回DockArea.BOTTOM，getDirection()返回Axis.Horizontal，getState()
+ * 返回ToolBarState.FLOATING，其余void返回值的方法调用不生效。不支持将同一个ToolBarController绑定到多个工具栏。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -688,10 +734,11 @@ export class ToolBarMinimizeConfigs {
  */
 export class ToolBarController {
   /**
-   * 将浮动工具栏停靠到指定区域，可指定停靠方向。
+   * 设置工具栏的停靠位置和布局方向。该命令不受ToolBarFloatingConfigs的dockAreas配置限制。停靠到边时忽略direction，
+   * 由停靠边确定布局方向；停靠到角且省略direction时保持当前方向。目标位置和方向均未变化时不触发onDock。
    *
-   * @param { DockArea } area - 要设置的停靠区域。
-   * @param { Axis } [direction] - 停靠方向。停靠方向默认为当前浮动工具栏的排列方向。
+   * @param { DockArea } area - 目标停靠位置。
+   * @param { Axis } [direction] - 目标布局方向。停靠到角时有效；省略时保持当前方向。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -700,7 +747,8 @@ export class ToolBarController {
    */
   setDock(area: DockArea, direction?: Axis): void;
   /**
-   * 将工具栏固定为FIXED状态。
+   * 将工具栏切换为FIXED状态。FIXED状态下调用无效果；FLOATING或MINIMIZED状态下切换为FIXED状态，并触发一次onStateChange。
+   * 切换后停靠位置和方向不变。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -710,7 +758,8 @@ export class ToolBarController {
    */
   pin(): void;
   /**
-   * 取消固定工具栏，从FIXED状态切换为FLOATING状态。
+   * 取消固定并将工具栏切换为FLOATING状态。仅FIXED状态下生效；FLOATING或MINIMIZED状态下调用无效果。
+   * 切换后停靠位置和方向不变。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -720,7 +769,8 @@ export class ToolBarController {
    */
   unpin(): void;
   /**
-   * 将浮动工具栏最小化为悬浮球，从FLOATING切换为MINIMIZED。
+   * 将工具栏切换为MINIMIZED状态并显示悬浮球。仅FLOATING状态下生效；其他状态下调用无效果。
+   * 边停靠的工具栏最小化后悬浮球沿该边居中，角停靠的工具栏最小化后悬浮球保持在同一角。切换后停靠位置和方向不变。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -730,7 +780,7 @@ export class ToolBarController {
    */
   minimize(): void;
   /**
-   * 将最小化悬浮球恢复为浮动工具栏，从MINIMIZED切换为FLOATING。
+   * 将MINIMIZED状态的工具栏切换为FLOATING状态。仅MINIMIZED状态下生效；其他状态下调用无效果。切换后停靠位置和方向不变。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -740,7 +790,7 @@ export class ToolBarController {
    */
   restore(): void;
   /**
-   * 获取当前工具栏状态。
+   * 查询工具栏当前状态。未绑定到工具栏时，返回ToolBarState.FLOATING。
    *
    * @returns { ToolBarState } 当前工具栏状态。
    *
@@ -752,9 +802,9 @@ export class ToolBarController {
    */
   getState(): ToolBarState;
   /**
-   * 获取浮动工具栏当前停靠的区域。
+   * 查询工具栏当前停靠位置。未绑定到工具栏时，返回DockArea.BOTTOM。
    *
-   * @returns { DockArea } 工具栏当前停靠的区域。
+   * @returns { DockArea } 当前停靠的边或角。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -764,9 +814,9 @@ export class ToolBarController {
    */
   getDockArea(): DockArea;
   /**
-   * 获取浮动工具栏的停靠方向。
+   * 查询工具栏当前布局方向。未绑定到工具栏时，返回Axis.Horizontal。
    *
-   * @returns { Axis } 浮动工具栏的停靠方向。
+   * @returns { Axis } 当前布局方向。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -832,8 +882,9 @@ export declare class ToolBarHideController {
 @ObservedV2
 export declare class ToolBarScrollController extends ToolBarHideController {
   /**
-   * 当前隐藏模式。
-   * 默认值：ToolBarHideMode.DEFAULT。
+   * 当前隐藏模式。<br/>
+   * 默认值：ToolBarHideMode.DEFAULT。<br/>
+   * 异常值按默认值处理。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -844,7 +895,7 @@ export declare class ToolBarScrollController extends ToolBarHideController {
   @Trace
   hideMode: ToolBarHideMode;
   /**
-   * 驱动显隐的滚动控制器。
+   * 驱动显隐的滚动控制器。<br/>
    * 默认值：undefined，表示无滚动控制器。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -855,8 +906,9 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    */
   scroller?: Scroller;
   /**
-   * 触发隐藏/显示的滚动偏移阈值。
-   * 默认值：56vp。
+   * 触发隐藏/显示的滚动偏移阈值。<br/>
+   * 默认值：56vp。<br/>
+   * 异常值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -866,8 +918,7 @@ export declare class ToolBarScrollController extends ToolBarHideController {
    */
   hideOffsetThreshold: LengthMetrics;
   /**
-   * 驱动显隐的滚动回调。与通用滚动组件的onWillScroll回调匹配，
-   * 可直接传它们的onWillScroll属性。
+   * 驱动显隐的滚动回调。与通用滚动组件的onWillScroll回调匹配，可直接传它们的onWillScroll属性。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -899,9 +950,9 @@ export declare class ToolBarScrollController extends ToolBarHideController {
   /**
    * 构造ToolBarScrollController实例。
    *
-   * @param { ToolBarHideMode } [hideMode] - 初始隐藏模式。
-   * @param { Scroller } [scroller] - 驱动显隐的滚动控制器。
-   * @param { LengthMetrics } [hideOffsetThreshold] - 偏移阈值，默认单位为vp。
+   * @param { ToolBarHideMode } [hideMode] - 初始隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。 
+   * @param { Scroller } [scroller] - 驱动显隐的滚动控制器。<br/>默认值：undefined，表示无滚动控制器。
+   * @param { LengthMetrics } [hideOffsetThreshold] - 偏移阈值，默认单位为vp。<br/>默认值：56vp。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -912,7 +963,7 @@ export declare class ToolBarScrollController extends ToolBarHideController {
 }
 
 /**
- * 工具栏初始位置参数，指定创建时的停靠区域、方向和状态。
+ * 定义工具栏的初始停靠位置、布局和状态。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -922,7 +973,7 @@ export declare class ToolBarScrollController extends ToolBarHideController {
  */
 export interface ToolBarInitialParams {
   /**
-   * 工具栏初始停靠的区域。
+   * 初始停靠位置，支持四条边和四个角。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -932,7 +983,8 @@ export interface ToolBarInitialParams {
    */
   dockArea: DockArea;
   /**
-   * 工具栏初始停靠方向。默认与吸附的边保持方向一致。
+   * 初始布局方向。停靠到TOP或BOTTOM时为Axis.Horizontal，停靠到LEFT或RIGHT时为Axis.Vertical。<br/>
+   * 默认值：Axis.Horizontal。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -942,7 +994,8 @@ export interface ToolBarInitialParams {
    */
   direction?: Axis;
   /**
-   * 工具栏初始状态。默认值：{@link ToolBarState.FLOATING}。
+   * 初始状态。<br/>
+   * 默认值：ToolBarState.FLOATING。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -954,7 +1007,7 @@ export interface ToolBarInitialParams {
 }
 
 /**
- * 用于工具栏拖拽、吸附以及状态回调的合集。
+ * 定义单个工具栏的回调集合。所有回调均可选，未配置时不影响工具栏的状态切换、拖拽和停靠行为。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -964,7 +1017,8 @@ export interface ToolBarInitialParams {
  */
 export class ToolBarCallbacks {
   /**
-   * 工具栏停靠到新区域时的回调。
+   * 停靠位置或布局方向实际变化时触发。回弹、容器尺寸变化引起的位置重校准以及仅展开或最小化形态变化不触发该回调。<br/>
+   * 默认值：undefined，即不注册该回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -974,7 +1028,8 @@ export class ToolBarCallbacks {
    */
   onDock?: ToolBarDockCallback;
   /**
-   * 用户开始拖拽工具栏时的回调。
+   * 拖拽会话建立时触发一次，先于首次onDrag。<br/>
+   * 默认值：undefined，即不注册该回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -984,7 +1039,8 @@ export class ToolBarCallbacks {
    */
   onDragStart?: ToolBarDragStateCallback;
   /**
-   * 拖拽过程中的回调，返回X/Y轴偏移量，单位为vp。
+   * 拖拽过程中持续触发，用于报告悬浮球当前位置。<br/>
+   * 默认值：undefined，即不注册该回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -994,7 +1050,8 @@ export class ToolBarCallbacks {
    */
   onDrag?: ToolBarDragOffsetCallback;
   /**
-   * 用户结束拖拽时的回调。
+   * 拖拽会话结束时触发一次。该回调不提供释放坐标，最终停靠结果通过getDockArea和getDirection查询。<br/>
+   * 默认值：undefined，即不注册该回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1004,7 +1061,8 @@ export class ToolBarCallbacks {
    */
   onDragEnd?: ToolBarDragStateCallback;
   /**
-   * 工具栏状态变化时的回调。
+   * 工具栏逻辑状态成功切换时触发一次。非法或重复命令以及拖拽过程中的临时悬浮球形态不触发该回调。<br/>
+   * 默认值：undefined，即不注册该回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1016,7 +1074,7 @@ export class ToolBarCallbacks {
 }
 
 /**
- * 构造工具栏的参数，包括项列表、修改器、浮动配置和回调。
+ * 构建ToolBarConfigs对象。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1026,7 +1084,7 @@ export class ToolBarCallbacks {
  */
 export interface ToolBarParams {
   /**
-   * 要显示的高级工具栏项的列表。
+   * 工具栏子项列表。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1036,7 +1094,7 @@ export interface ToolBarParams {
    */
   toolBarList: AdvancedToolBarV2Item[];
   /**
-   * 初始位置。
+   * 工具栏初始停靠位置、布局和状态。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1046,7 +1104,8 @@ export interface ToolBarParams {
    */
   initialParams: ToolBarInitialParams;
   /**
-   * 高级工具栏的修改器。
+   * 高级工具栏属性。<br/>
+   * 默认值：undefined。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1056,7 +1115,8 @@ export interface ToolBarParams {
    */
   advancedToolBarModifier?: AdvancedToolBarV2Modifier;
   /**
-   * 工具栏浮动行为配置。默认值：按{@link ToolBarFloatingConfigs}各字段默认值。
+   * 悬浮行为配置。<br/>
+   * 默认值：undefined，即使用默认悬浮行为。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1066,7 +1126,8 @@ export interface ToolBarParams {
    */
   floatingConfigs?: ToolBarFloatingConfigs;
   /**
-   * 工具栏控制器。
+   * 工具栏控制器。<br/>
+   * 默认值：undefined，即不传入控制器。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1076,7 +1137,8 @@ export interface ToolBarParams {
    */
   controller?: ToolBarController;
   /**
-   * 工具栏回调合集。
+   * 工具栏回调集合。<br/>
+   * 默认值：undefined，即不注册回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1086,7 +1148,8 @@ export interface ToolBarParams {
    */
   callbacks?: ToolBarCallbacks;
   /**
-   * 用于控制工具栏显隐的控制器。
+   * 用于控制工具栏显隐的控制器。<br/>
+   * 默认值：undefined，即不控制工具栏显隐。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1098,8 +1161,7 @@ export interface ToolBarParams {
 }
 
 /**
- * 工具栏的可观察配置存储，
- * 与{@link ToolBarParams}对应。
+ * 定义单个工具栏的完整配置。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1110,7 +1172,7 @@ export interface ToolBarParams {
 @ObservedV2
 export class ToolBarConfigs {
   /**
-   * 要显示的高级工具栏项列表。
+   * 工具栏子项列表，子项能力与普通ToolBarV2高级工具栏一致。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1121,7 +1183,7 @@ export class ToolBarConfigs {
   @Trace
   toolBarList: AdvancedToolBarV2Item[];
   /**
-   * 高级工具栏的初始位置。
+   * 工具栏初始停靠位置、布局和状态。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1131,7 +1193,7 @@ export class ToolBarConfigs {
    */
   initialParams: ToolBarInitialParams;
   /**
-   * 高级工具栏的修改器。
+   * 高级工具栏属性，用于设置主轴长度、交叉轴长度、布局方向、工具栏样式和溢出菜单样式。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1142,7 +1204,8 @@ export class ToolBarConfigs {
   @Trace
   advancedToolBarModifier: AdvancedToolBarV2Modifier;
   /**
-   * 高级工具栏的浮动配置。
+   * 悬浮行为配置，包括拖拽开关、可停靠热区、角热区类型和最小化配置。<br/>
+   * 默认值：undefined，即使用默认悬浮行为。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1153,7 +1216,8 @@ export class ToolBarConfigs {
   @Trace
   floatingConfigs?: ToolBarFloatingConfigs;
   /**
-   * 工具栏控制器。
+   * 工具栏控制器，用于命令式切换状态、停靠和查询当前状态。<br/>
+   * 默认值：undefined，即不传入控制器。需要主动控制工具栏时，应传入由开发者持有的控制器实例。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1163,7 +1227,8 @@ export class ToolBarConfigs {
    */
   controller?: ToolBarController;
   /**
-   * 工具栏回调合集。
+   * 工具栏回调集合。<br/>
+   * 默认值：undefined，即不注册回调。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1174,7 +1239,8 @@ export class ToolBarConfigs {
   @Trace
   callbacks?: ToolBarCallbacks;
   /**
-   * 用于控制工具栏显隐的控制器。
+   * 用于控制工具栏显隐的控制器。<br/>
+   * 默认值：undefined，即不控制工具栏显隐。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1184,9 +1250,9 @@ export class ToolBarConfigs {
    */
   hideController?: ToolBarHideController;
   /**
-   * 工具栏配置ToolBarConfigs的构造函数。
+   * ToolBarConfigs的构造函数。
    *
-   * @param { ToolBarParams } params - 工具栏构造参数。
+   * @param { ToolBarParams } params - 单个工具栏的配置参数。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1198,7 +1264,7 @@ export class ToolBarConfigs {
 }
 
 /**
- * 配置浮动工具栏各边停靠偏移量的选项。
+ * 定义工具栏相对容器四条边的停靠偏移。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1208,7 +1274,9 @@ export class ToolBarConfigs {
  */
 export interface ToolBarDockOffsetOptions {
   /**
-   * 顶部停靠偏移量。
+   * 工具栏与容器上边的偏移。<br/>
+   * 默认值：16vp。<br/>
+   * 负值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1218,7 +1286,9 @@ export interface ToolBarDockOffsetOptions {
    */
   top?: LengthMetrics;
   /**
-   * 右侧停靠偏移量。
+   * 工具栏与容器右边的偏移。<br/>
+   * 默认值：根据容器宽度自适应调整。<br/>
+   * 负值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1228,7 +1298,9 @@ export interface ToolBarDockOffsetOptions {
    */
   right?: LengthMetrics;
   /**
-   * 底部停靠偏移量。
+   * 工具栏与容器下边的偏移。<br/>
+   * 默认值：16vp。<br/>
+   * 负值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1238,7 +1310,9 @@ export interface ToolBarDockOffsetOptions {
    */
   bottom?: LengthMetrics;
   /**
-   * 左侧停靠偏移量。
+   * 工具栏与容器左边的偏移。<br/>
+   * 默认值：根据容器宽度自适应调整。<br/>
+   * 负值按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1250,7 +1324,7 @@ export interface ToolBarDockOffsetOptions {
 }
 
 /**
- * 配置工具栏各边安全区避让模式的选项。
+ * 定义业务内容在容器四条边上的避让策略。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1260,7 +1334,8 @@ export interface ToolBarDockOffsetOptions {
  */
 export interface ToolBarSafeAreaOptions {
   /**
-   * 顶部边缘的安全区避让模式。
+   * 上边的避让策略。<br/>
+   * 默认值：ToolBarSafeAreaMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1270,7 +1345,8 @@ export interface ToolBarSafeAreaOptions {
    */
   top?: ToolBarSafeAreaMode;
   /**
-   * 右侧边缘的安全区避让模式。
+   * 右边的避让策略。<br/>
+   * 默认值：ToolBarSafeAreaMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1280,7 +1356,8 @@ export interface ToolBarSafeAreaOptions {
    */
   right?: ToolBarSafeAreaMode;
   /**
-   * 底部边缘的安全区避让模式。
+   * 下边的避让策略。<br/>
+   * 默认值：ToolBarSafeAreaMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1290,7 +1367,8 @@ export interface ToolBarSafeAreaOptions {
    */
   bottom?: ToolBarSafeAreaMode;
   /**
-   * 左侧边缘的安全区避让模式。
+   * 左边的避让策略。<br/>
+   * 默认值：ToolBarSafeAreaMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1302,7 +1380,7 @@ export interface ToolBarSafeAreaOptions {
 }
 
 /**
- * 配置工具栏容器的布局、安全区避让和握姿适配的选项。
+ * 构建ToolBarContainerConfigs对象。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1312,7 +1390,9 @@ export interface ToolBarSafeAreaOptions {
  */
 export interface ToolBarContainerOptions {
   /**
-   * 浮动工具栏的停靠偏移量。
+   * 工具栏与容器各边之间的停靠偏移。<br/>
+   * 单位：vp。<br/>
+   * 默认值：undefined，即各边使用默认偏移。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1322,7 +1402,9 @@ export interface ToolBarContainerOptions {
    */
   dockOffset?: ToolBarDockOffsetOptions;
   /**
-   * 工具栏之间的避让间隔。
+   * 工具栏之间的避让间隔。<br/>
+   * 单位：vp。<br/>
+   * 默认值：根据容器宽度自适应调整。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1332,7 +1414,8 @@ export interface ToolBarContainerOptions {
    */
   gutter?: LengthMetrics;
   /**
-   * 安全区避让模式。默认值：各边为{@link ToolBarSafeAreaMode.NONE}。
+   * 业务内容的逐边避让策略。<br/>
+   * 默认值：undefined，即四边均为ToolBarSafeAreaMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1342,7 +1425,8 @@ export interface ToolBarContainerOptions {
    */
   safeArea?: ToolBarSafeAreaOptions;
   /**
-   * 接入智感握姿模式。默认值：HandednessAdaptationMode.NONE。仅在单工具栏时生效。
+   * 跟手模式。<br/>
+   * 默认值：HandednessAdaptationMode.NONE。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1354,8 +1438,7 @@ export interface ToolBarContainerOptions {
 }
 
 /**
- * 工具栏容器的可观察配置存储，
- * 与{@link ToolBarContainerOptions}对应。
+ * 定义多个工具栏共享的容器级配置。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1366,7 +1449,9 @@ export interface ToolBarContainerOptions {
 @ObservedV2
 export class ToolBarContainerConfigs {
   /**
-   * 停靠偏移量，单位为vp。默认值：各边为16vp。
+   * 工具栏与容器各边之间的停靠偏移。边停靠时使用对应边的偏移，角停靠时分别使用两条邻边的偏移。<br/>
+   * 单位：vp。<br/>
+   * 默认值：undefined，即各边使用默认偏移。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1377,7 +1462,9 @@ export class ToolBarContainerConfigs {
   @Trace
   dockOffset?: ToolBarDockOffsetOptions;
   /**
-   * 工具栏之间的避让间隔。
+   * 工具栏之间的避让间隔。<br/>
+   * 单位：vp。<br/>
+   * 默认值：根据容器宽度自适应调整。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1388,7 +1475,8 @@ export class ToolBarContainerConfigs {
   @Trace
   gutter?: LengthMetrics;
   /**
-   * 安全区模式。默认值：各边为ToolBarSafeAreaMode.NONE。
+   * 业务内容的逐边避让策略，用于容器内业务内容与工具栏之间的布局避让。<br/>
+   * 默认值：undefined，即四边均为ToolBarSafeAreaMode.NONE。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1399,7 +1487,8 @@ export class ToolBarContainerConfigs {
   @Trace
   safeArea?: ToolBarSafeAreaOptions;
   /**
-   * 接入智感握姿模式。默认值：HandednessAdaptationMode.NONE。
+   * 跟手模式。<br/>
+   * 默认值：HandednessAdaptationMode.NONE。<br/>
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1410,9 +1499,9 @@ export class ToolBarContainerConfigs {
   @Trace
   adaptToHandedness?: HandednessAdaptationMode;
   /**
-   * 构造函数。当options省略时，所有字段使用各自的默认值。
+   * ToolBarContainerConfigs的构造函数。
    *
-   * @param { ToolBarContainerOptions } [options] - 容器选项。
+   * @param { ToolBarContainerOptions } [options] - 容器级配置参数。未传入时使用默认配置。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1423,8 +1512,7 @@ export class ToolBarContainerConfigs {
 }
 
 /**
- * ToolBarContainer组件，用于承载一个或多个浮动工具栏，
- * 支持停靠、安全区避让和握姿适配。
+ * ToolBarContainer组件，用于承载一个或多个浮动工具栏，支持停靠、安全区避让和跟手。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1435,7 +1523,7 @@ export class ToolBarContainerConfigs {
 @ComponentV2
 export struct ToolBarContainer {
   /**
-   * 工具栏配置列表。最多支持4个工具栏，超出部分不生效。
+   * 工具栏配置列表。最多支持4个工具栏，超出部分不生效。每个元素对应一个独立的工具栏实例。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1447,7 +1535,8 @@ export struct ToolBarContainer {
   @Param
   toolbars: ToolBarConfigs[];
   /**
-   * 容器级配置，包括停靠偏移量、安全区避让和握姿适配。
+   * 容器级配置，包括停靠偏移、工具栏间距、内容避让和跟手。<br/>
+   * 默认值：undefined，即使用各项默认配置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1458,7 +1547,7 @@ export struct ToolBarContainer {
   @Param
   containerConfigs?: ToolBarContainerConfigs;
   /**
-   * 组件中显示的内容。
+   * 业务内容构建器。内容显示在容器内，工具栏覆盖在其上方。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
