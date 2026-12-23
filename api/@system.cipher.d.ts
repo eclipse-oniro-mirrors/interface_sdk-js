@@ -193,7 +193,7 @@ export interface CipherAesOptions {
   iv?: string;
 
   /**
-   * Offset of the IV for AES-based encryption and decryption. The default value is **0**, which is the only value
+   * Offset of the IV for AES-based encryption and decryption. The default value is **'0'**, which is the only value
    * supported.
    *
    * @syscap SystemCapability.Security.Cipher
@@ -204,7 +204,7 @@ export interface CipherAesOptions {
   ivOffset?: string;
 
   /**
-   * Length of the IV, in bytes. This field is reserved. The default value is **16**, which is the only value supported.
+   * Length of the IV, in bytes. This field is reserved. The default value is **'16'**, which is the only value supported.
    *
    * @syscap SystemCapability.Security.Cipher
    * @since 3 dynamiconly

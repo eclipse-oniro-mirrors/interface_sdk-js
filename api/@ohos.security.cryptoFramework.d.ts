@@ -1660,6 +1660,14 @@ declare namespace cryptoFramework {
      * Generates a random key using this symmetric key generator. This API uses a promise to return the result.
      * <br>OpenSSL RAND_priv_bytes() is currently used to generate random keys.
      *
+     * > **NOTE**
+     * >
+     * > For symmetric keys used in the HMAC algorithm, if a hash algorithm (for example, **HMAC|SHA256**) is specified
+     * > when the symmetric key generator is created, a binary key matching the hash length (for example, a 256-bit key)
+     * > will be randomly generated. If no hash algorithm is specified, for example, only **HMAC** is specified, random
+     * > symmetric key generation is not supported. You can generate symmetric key data using
+     * > [convertKey]{@link cryptoFramework.SymKeyGenerator.convertKey(key: DataBlob)}.
+     * >
      * @returns { Promise<SymKey> } Promise used to return the symmetric key generated.
      * @throws { BusinessError } 801 - Capability not supported. [since 26.1.0]
      * @throws { BusinessError } 17620001 - Memory operation failed.
@@ -4772,7 +4780,7 @@ declare namespace cryptoFramework {
    *     [Signing and Signature Verification Overview and Algorithm Specifications](docroot://security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md).
    *
    * @param { string } algName - Signing algorithm to use. Currently, RSA, ECC, DSA, SM2<sup>10+</sup>,
-   *     Ed25519<sup>11+</sup> and ML-DSA<sup>26.0.0+</sup> are supported.
+   *     Ed25519<sup>11+</sup> and ML-DSA (starting from API version 26.0.0) are supported.
    *     <br>If RSA PKCS1 is used, you must set the digest. If RSA PSS is used, you must set the digest and mask digest.
    *     For signing, you can set **OnlySign** to enable the data digest to be used for signing only.
    *     <br>For details about the supported specifications, see
@@ -4800,7 +4808,7 @@ declare namespace cryptoFramework {
    *     [Signing and Signature Verification Overview and Algorithm Specifications](docroot://security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md).
    *
    * @param { string } algName - Signature verification algorithm to use. Currently, RSA, ECC, DSA, SM2<sup>10+</sup>,
-   *     Ed25519<sup>11+</sup> and ML-DSA<sup>26.0.0+</sup> are supported.
+   *     Ed25519<sup>11+</sup> and ML-DSA (starting from API version 26.0.0) are supported.
    *     <br>If RSA PKCS1 is used, you must set the digest. If RSA PSS is used, you must set the digest and mask digest.
    *     When the RSA algorithm is used for signature verification, you can use **recover** to verify and recover the
    *     signed data.
@@ -4928,8 +4936,10 @@ declare namespace cryptoFramework {
    *
    * <br>For details about the supported specifications, see[Key Agreement Overview and Algorithm Specifications](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md).
    *
-   * @param { string } algName - Key agreement algorithm to use. In addition to ECDH, X25519 and DH are supported since
-   *     API version 11.<br>For details about the supported specifications, see
+   * @param { string } algName - Key agreement algorithm to use. ECDH key agreement is supported, with string parameters
+   *     such as 'ECC256'. Since API version 11, X25519 key agreement based on Curve25519 (with the string parameter
+   *     'X25519') and DH key agreement (with string parameters such as 'DH_modp1536' and 'DH') are also supported.
+   *     <br>For details about the supported specifications, see
    *     [Key Agreement Overview and Algorithm Specifications](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md)
    *     .
    * @returns { KeyAgreement } **KeyAgreement** instance of the corresponding algorithm.
@@ -6994,8 +7004,8 @@ declare namespace cryptoFramework {
    *
    * > **NOTE**
    * >
-   * > **key** is the original key material entered by the user. An empty string can be passed in for **info** and
-   * > **salt** based on the mode.
+   * > **key** is the original key material entered by the user. Based on the mode, an empty string can be passed in for
+   * > **info** and **salt**, but they must be passed in.
    * >
    * > For example, if the mode is **EXTRACT_AND_EXPAND**, all parameter values must be passed in. If the mode is
    * > **EXTRACT_ONLY**, **info** can be empty. When **HKDFSpec** is constructed, pass in **null** to **info**.

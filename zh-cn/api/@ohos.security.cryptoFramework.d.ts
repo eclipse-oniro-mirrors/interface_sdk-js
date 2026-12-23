@@ -243,7 +243,7 @@ declare namespace cryptoFramework {
 
   /**
    * 加解密参数[ParamsSpec]{@link cryptoFramework.ParamsSpec}的子类，封装使用GCM AEAD模式进行加密或解密的参数，需要IV、AAD和认证
-   * 标签。它是[ParamsSpec]{@link cryptoFramework.ParamsSpec}的子类，用于在对称加解密时作为
+   * 标签，用于在对称加解密时作为
    * [init()]{@link cryptoFramework.Cipher.init(opMode: CryptoMode, key: Key, params: ParamsSpec | null)}方法的参数。
    *
    * <br>适用于GCM模式。
@@ -309,7 +309,7 @@ declare namespace cryptoFramework {
 
   /**
    * 加解密参数[ParamsSpec]{@link cryptoFramework.ParamsSpec}的子类，封装使用CCM AEAD模式进行加密或解密的参数，需要IV、AAD和认证
-   * 标签。它是[ParamsSpec]{@link cryptoFramework.ParamsSpec}的子类，用于在对称加解密时作为
+   * 标签，用于在对称加解密时作为
    * [init()]{@link cryptoFramework.Cipher.init(opMode: CryptoMode, key: Key, params: ParamsSpec | null)}方法的参数。
    *
    * <br>适用于CCM模式。
@@ -373,8 +373,7 @@ declare namespace cryptoFramework {
 
   /**
    * 加解密参数[ParamsSpec]{@link cryptoFramework.ParamsSpec}的子类，封装使用ChaCha20-Poly1305 AEAD模式进行加密或解密的参数，
-   * 需要nonce、AAD和认证标签。它是
-   * [ParamsSpec]{@link cryptoFramework.ParamsSpec}的子类，用于在对称加解密时作为
+   * 需要nonce、AAD和认证标签，用于在对称加解密时作为
    * [init()]{@link cryptoFramework.Cipher.init(opMode: CryptoMode, key: Key, params: ParamsSpec | null)}方法的参数。
    *
    * <br>适用于[ChaCha20-Poly1305](docroot://security/CryptoArchitectureKit/crypto-encryption-decryption.md#chacha20)。
@@ -1569,6 +1568,13 @@ declare namespace cryptoFramework {
      *
      * <br>目前使用OpenSSL的RAND_priv_bytes()作为底层能力生成随机密钥。
      *
+     * > **说明：**
+     * >
+     * > 对于HMAC算法的对称密钥，如果在创建对称密钥生成器时指定了具体哈希算法（如"HMAC|SHA256"），则会随机生成与哈希长度一致的二进制密钥
+     * > 数据（如256位的密钥数据）。如果未指定具体哈希算法，如仅指定"HMAC"，则不支持随机生成对称密钥数据，可通过
+     * > [convertKey]{@link cryptoFramework.SymKeyGenerator.convertKey(key: DataBlob)}
+     * > 方式生成对称密钥数据。
+     * >
      * @returns { Promise<SymKey> } Promise对象，返回对称密钥SymKey。
      * @throws { BusinessError } 801 - Capability not supported. [since 26.1.0]
      * @throws { BusinessError } 17620001 - Memory operation failed.
@@ -1984,7 +1990,7 @@ declare namespace cryptoFramework {
     updateSync(input: DataBlob): void;
 
     /**
-     * 完成MAC计算并获取MAC计算结果。使用callback异步回调。
+     * 完成MAC计算并获取结果。使用callback异步回调。
      *
      * @param { AsyncCallback<DataBlob> } callback - 回调函数。当MAC计算成功时，err为undefined，data为获取到的Mac计算结果；否则为
      *     错误对象。
@@ -2000,7 +2006,7 @@ declare namespace cryptoFramework {
     doFinal(callback: AsyncCallback<DataBlob>): void;
 
     /**
-     * 完成MAC计算并获取MAC计算结果。使用Promise异步回调。
+     * 完成MAC计算并获取结果。使用Promise异步回调。
      *
      * @returns { Promise<DataBlob> } Promise对象，返回MAC计算结果。
      * @throws { BusinessError } 801 - Capability not supported. [since 26.1.0]
@@ -2016,7 +2022,7 @@ declare namespace cryptoFramework {
     doFinal(): Promise<DataBlob>;
 
     /**
-     * 通过同步方式完成MAC计算并获取MAC计算结果。
+     * 通过同步方式完成MAC计算并获取结果。
      *
      * <br><br>**说明：**
      * <br>建议优先使用异步API，{@link doFinal}。同步API可能因系统繁忙、高负载等原因耗时较长而阻塞主线程。
@@ -3296,7 +3302,7 @@ declare namespace cryptoFramework {
     doFinalSync(data: DataBlob | null): DataBlob | null;
 
     /**
-     * 设置加解密参数。常用的加解密参数直接通过[createCipher]{@link cryptoFramework.createCipher} 来指定，剩余参数通过本接口指定。
+     * 设置加解密参数。常用的加解密参数通过[createCipher]{@link cryptoFramework.createCipher}指定，剩余参数通过本接口指定。
      * 当前只支持RSA算法。
      *
      * @param { CipherSpecItem } itemType - 用于指定需要设置的加解密参数。
@@ -4251,7 +4257,7 @@ declare namespace cryptoFramework {
     recoverSync(signatureData: DataBlob): DataBlob | null;
 
     /**
-     * 设置验签参数。常用的验签参数直接通过[createVerify]{@link cryptoFramework.createVerify} 来指定，剩余参数通过本接口指定。
+     * 设置验签参数。常用的验签参数通过[createVerify]{@link cryptoFramework.createVerify}指定，剩余参数通过本接口指定。
      *
      * <br>支持RSA算法和SM2算法，从API版本11开始，支持SM2算法设置验签参数。
      *
@@ -4386,7 +4392,7 @@ declare namespace cryptoFramework {
    * <br>支持的规格详见[签名验签规格](docroot://security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md)。
    *
    * @param { string } algName - 指定签名算法。当前支持RSA、ECC、DSA、SM2<sup>10+</sup>，Ed25519<sup>11+</sup>和
-   *     ML-DSA<sup>26.0.0+</sup>。
+   *     ML-DSA（起始版本：26.0.0）。
    *     <br>使用RSA PKCS1模式时需设置摘要；使用RSA PSS模式时需设置摘要和掩码摘要。签名时，通过设置OnlySign参数可传入数据摘要仅作签名。
    *     <br>支持的规格详见
    *     [签名验签规格](docroot://security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md)。
@@ -4412,7 +4418,7 @@ declare namespace cryptoFramework {
    * <br>支持的规格详见[签名验签规格](docroot://security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md)。
    *
    * @param { string } algName - 指定验签算法。当前支持RSA、ECC、DSA、SM2<sup>10+</sup>，Ed25519<sup>11+</sup>和
-   *     ML-DSA<sup>26.0.0+</sup>。
+   *     ML-DSA（起始版本：26.0.0）。
    *     <br>使用RSA PKCS1模式时需设置摘要；使用RSA PSS模式时需设置摘要和掩码摘要。使用RSA算法验签时，设置recover参数可支持验签恢复。
    *     <br>支持的规格详见
    *     [签名验签规格](docroot://security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md)。
@@ -4533,7 +4539,7 @@ declare namespace cryptoFramework {
    *
    * <br>支持的规格详见[密钥协商规格](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。
    *
-   * @param { string } algName - 指定密钥协商算法：目前仅支持ECDH，从API版本11开始，增加支持X25519和DH。<br>支持的规格详见
+   * @param { string } algName - 指定密钥协商算法：支持ECDH密钥协商（字符串参数如"ECC256"等），自API版本11起还支持基于Curve25519的X25519密钥协商（字符串参数"X25519"）以及DH密钥协商（字符串参数如"DH_modp1536"、"DH"等）。<br>支持的规格详见
    *     [密钥协商规格](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。
    * @returns { KeyAgreement } 返回对应算法的KeyAgreement实例。
    * @throws { BusinessError } 401 - [Sync] Invalid parameters. Possible causes:
@@ -6537,7 +6543,7 @@ declare namespace cryptoFramework {
    *
    * > **说明：**
    * >
-   * > key指的是用户输入的最初的密钥材料。根据模式的不同info与salt可以传空，但是不可不传。
+   * > key指的是用户输入的最初的密钥材料。根据模式的不同，info与salt可以传空，但必须传入。
    * >
    * > 例如：EXTRACT_AND_EXPAND模式需要输入全部的值，EXTRACT_ONLY模式info可以为空，在构建HKDFSpec的时候，info传入null值。
    * >
