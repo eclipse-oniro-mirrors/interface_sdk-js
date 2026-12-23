@@ -475,7 +475,7 @@ declare namespace uniformDataStruct {
   }
 
   /**
-   * 描述按需提供拖拽数据的虚拟文件或目录的公共元数据。
+   * 表示虚拟文件或目录的公共元数据。
    *
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
@@ -483,7 +483,7 @@ declare namespace uniformDataStruct {
    */
   interface VirtualBaseItem {
     /**
-     * 节点名称，最多 255 字节，不得为 . 或 ..，不得包含斜杠、反斜杠或空字符。
+     * 节点名称，最多255字节，不能为空、`.`、`..`，也不能包含斜杠、反斜杠或空字符。同一目录下子节点名称不得重复。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -492,7 +492,7 @@ declare namespace uniformDataStruct {
     name: string;
  
     /**
-     * 节点类型。
+     * 节点类型，file为文件类型，dir为目录类型。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -501,7 +501,7 @@ declare namespace uniformDataStruct {
     readonly type: 'file' | 'dir';
  
     /**
-     * 最近修改时间，单位为自 Unix 纪元开始的毫秒数。
+     * 最近的修改时间，以Unix时间戳表示，单位为ms。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -511,7 +511,7 @@ declare namespace uniformDataStruct {
   }
  
   /**
-   * 描述按需提供内容的虚拟文件。起拖时必须声明文件大小。
+   * 表示虚拟文件的基础信息。继承自[VirtualBaseItem]{@link @ohos.data.uniformDataStruct:VirtualBaseItem}。
    *
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
@@ -519,13 +519,14 @@ declare namespace uniformDataStruct {
    */
   interface VirtualFileItem extends VirtualBaseItem {
     /**
-     * 传给虚拟文件回调的文件标识，最多 1024 字节。
+     * 传给虚拟文件回调的文件标识，最多1024字节，不同文件应使用不同id。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     id: string;
+
     /**
      * 文件节点类型。
      *
@@ -534,8 +535,9 @@ declare namespace uniformDataStruct {
      * @since 26.1.0 dynamic&static
      */
     readonly type: 'file';
+
     /**
-     * 必填的文件字节数，必须为非负整数；0 表示真实空文件。
+     * 文件大小，单位为字节。需为非负整数，0表示真实空文件。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -545,7 +547,9 @@ declare namespace uniformDataStruct {
   }
  
   /**
-   * 描述虚拟目录及其可选子节点。目录不要求提供文件大小。
+   * 表示虚拟目录及其可选子节点。目录不要求提供文件大小。继承自[VirtualBaseItem]{@link @ohos.data.uniformDataStruct:VirtualBaseItem}。
+   *
+   * 单棵虚拟文件树最多4096个节点，包含根节点和全部目录、文件节点。根节点深度为0，子节点深度逐层加1，最大深度为64。
    *
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
@@ -553,15 +557,16 @@ declare namespace uniformDataStruct {
    */
   interface VirtualDirItem extends VirtualBaseItem {
     /**
-     * 目录节点类型。
+     * 目录的节点类型。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     readonly type: 'dir';
+
     /**
-     * 落入方枚举目录时可访问的子节点。
+     * 当前目录下的子文件和子目录列表，未设置或为空数组时，表示空目录。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -571,9 +576,12 @@ declare namespace uniformDataStruct {
   }
  
   /**
-   * 虚拟文件或目录的元数据。
+   * 表示虚拟文件或目录的元数据。
    *
-   * @typedef VirtualItemType
+   * 取值类型为下表类型的并集，每个节点可以是虚拟文件或虚拟目录。
+   *
+   * @unionmember { VirtualFileItem }
+   * @unionmember { VirtualDirItem }
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
@@ -581,35 +589,33 @@ declare namespace uniformDataStruct {
   type VirtualItemType = VirtualFileItem | VirtualDirItem;
  
   /**
-   * 获取虚拟文件元数据的回调，不能替代起拖前声明文件大小。
+   * 通过文件id返回对应虚拟文件的信息，如文件名、大小和修改时间。使用Promise异步回调。
    *
-   * @typedef { function } VirtualFileOnStat
-   * @param { string } id - 虚拟文件标识。
-   * @returns { Promise<VirtualFileItem> } 通过 Promise 返回的虚拟文件元数据，必须包含非负的 size。
+   * @param { string } id - 虚拟文件的标识。
+   * @returns { Promise<VirtualFileItem> } Promise对象，返回虚拟文件元数据，其中size必须为非负整数。
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   type VirtualFileOnStat = (id: string) => Promise<VirtualFileItem>;
   /**
-   * 从虚拟文件读取至多 length 字节的回调，单次请求最大为 5 MiB。
+   * 从虚拟文件读取至多length字节，单次请求最大为5MiB。使用Promise异步回调。
    *
-   * @typedef { function } VirtualFileOnRead
-   * @param { string } id - 虚拟文件标识。
-   * @param { long } offset - 从 0 开始计算的读取字节偏移。
-   * @param { int } length - 本次最多读取的字节数。
-   * @returns { Promise<Uint8Array> } 通过 Promise 返回的文件内容，空数组表示文件结束。
+   * @param { string } id - 待读取文件的标识，非空且最多1024字节。
+   * @param { long } offset - 本次读取在文件中的起始位置，单位为字节，从0开始计算。
+   * @param { int } length - 本次最多需要提供的字节数，正常回调中取值为1～5242880（5MiB），且不超过文件剩余大小。返回的数据长度不得超过该值。
+   * @returns { Promise<Uint8Array> } Promise对象，成功时返回读取到的文件内容，空数组表示文件结束；读取失败时应reject，失败不会被视为正常文件结束，也不会回滚此前已成功读取的数据。
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   type VirtualFileOnRead = (id: string, offset: long, length: int) => Promise<Uint8Array>;
+
   /**
-   * 取消指定虚拟文件待处理任务的回调。
+   * 根据文件标识列表取消对应文件的待处理任务。
    *
-   * @typedef { function } VirtualFileOnCancel
-   * @param { Array<string> } idList - 需要取消的虚拟文件标识。
-   * @returns { Promise<void> } 用于返回结果的 Promise。
+   * @param { Array<string> } idList - 需要取消待处理任务的虚拟文件标识列表，可能包含重复id。
+   * @returns { Promise<void> } Promise对象，无返回结果。应用完成取消处理时resolve，处理失败时reject；该结果不改变UDMF的会话清理或读取失败处理。
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
@@ -617,8 +623,7 @@ declare namespace uniformDataStruct {
   type VirtualFileOnCancel = (idList: Array<string>) => Promise<void>;
  
   /**
-   * 定义虚拟文件系统的根节点，以及拖拽落入成功后 UDMF 用于提供数据的回调。
-   * 回调状态仅保留在起拖方进程中，不会通过落入方的数据获取操作返回。
+   * 用于配置虚拟文件或目录的根节点信息，以及获取文件元数据、读取文件内容和取消待处理任务的回调。
    *
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
@@ -633,24 +638,27 @@ declare namespace uniformDataStruct {
      * @since 26.1.0 dynamic&static
      */
     itemInfo: VirtualItemType;
+
     /**
-     * 可选的文件元数据回调，不能替代必填的文件大小。
+     * 文件元数据回调，不能替代必填的文件大小，默认值为空。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onStat?: VirtualFileOnStat;
+
     /**
-     * 按需读取文件内容的回调。
+     * 读取文件内容的回调。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onRead: VirtualFileOnRead;
+
     /**
-     * 可选的取消回调。未设置时，取消操作成功，不向提供方发送回调通知。
+     * 取消回调。默认值为空，为空时，取消操作成功，不向提供方发送回调通知。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -722,7 +730,7 @@ declare namespace uniformDataStruct {
     uriAuthorizationPolicies?: Array<int>;
 
     /**
-     * 按需提供内容的虚拟文件信息。每个文件都必须声明非负的 size。
+     * 提供内容的虚拟文件信息。
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly

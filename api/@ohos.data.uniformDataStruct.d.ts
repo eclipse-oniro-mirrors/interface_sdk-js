@@ -511,7 +511,7 @@ declare namespace uniformDataStruct {
   }
 
   /**
-   * Describes the common metadata of a virtual file system item used for on-demand drag data.
+   * Represents the common metadata of a virtual file or directory.
    *
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
@@ -519,25 +519,26 @@ declare namespace uniformDataStruct {
    */
   interface VirtualBaseItem {
     /**
-     * Item name. The value cannot contain a slash, backslash, **.**, or **..**, and is at most 255 bytes.
+     * Node name, which contains a maximum of 255 bytes. It cannot be empty, `. `, `.. `, or contain slashes,
+     * backslashes, or null characters. The names of subnodes in the same directory must be unique.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     name: string;
- 
+
     /**
-     * Item type.
+     * Node type. file indicates the file type, and dir indicates the directory type.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     readonly type: 'file' | 'dir';
- 
+
     /**
-     * Last modification time, in milliseconds since the Unix epoch.
+     * Latest modification time, expressed in Unix timestamp, in ms.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -545,9 +546,10 @@ declare namespace uniformDataStruct {
      */
     modifyTime: long;
   }
- 
+
   /**
-   * Describes a virtual file whose bytes are provided on demand.
+   * Basic information about a virtual file. Inherited from
+   * [VirtualBaseItem]{@link @ohos.data.uniformDataStruct:VirtualBaseItem}.
    *
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
@@ -555,13 +557,15 @@ declare namespace uniformDataStruct {
    */
   interface VirtualFileItem extends VirtualBaseItem {
     /**
-     * Identifier passed to virtual file callbacks. The value is at most 1024 bytes.
+     * ID of the file transferred to the virtual file for callback. The maximum length is 1024 bytes. Different files
+     * must use different IDs.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     id: string;
+
     /**
      * File item discriminator.
      *
@@ -570,8 +574,9 @@ declare namespace uniformDataStruct {
      * @since 26.1.0 dynamic&static
      */
     readonly type: 'file';
+
     /**
-     * Required file size in bytes. It must be a non-negative integer; zero represents an empty file.
+     * File size, in bytes. The value must be a non-negative integer. The value 0 indicates that the file is empty.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -579,9 +584,12 @@ declare namespace uniformDataStruct {
      */
     size: long;
   }
- 
+
   /**
-   * Describes a virtual directory and its optional child items.
+   * Represents a virtual directory and its optional children. The directory does not require a file size. Inherited
+   * from [VirtualBaseItem]{@link @ohos.data.uniformDataStruct:VirtualBaseItem}. A single virtual file tree can contain
+   * a maximum of 4096 nodes, including the root node, all directories, and file nodes. The depth of the root node is 0,
+   * and the depth of subnodes is increased by 1 layer by layer. The maximum depth is 64.
    *
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
@@ -589,15 +597,17 @@ declare namespace uniformDataStruct {
    */
   interface VirtualDirItem extends VirtualBaseItem {
     /**
-     * Directory item discriminator.
+     * Node type of a directory.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     readonly type: 'dir';
+
     /**
-     * Child items exposed when the target application enumerates this directory.
+     * List of subfiles and subdirectories in the current directory. If this parameter is not set or is an empty array,
+     * the directory is empty.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -605,56 +615,66 @@ declare namespace uniformDataStruct {
      */
     subItems?: Array<VirtualItemType>;
   }
- 
+
   /**
-   * Virtual file or directory metadata.
+   * Represents the metadata of a virtual file or directory. The value type is the union of the following table. Each
+   * node can be a virtual file or virtual directory.
    *
-   * @typedef VirtualItemType
+   * @unionmember { VirtualFileItem }
+   * @unionmember { VirtualDirItem }
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   type VirtualItemType = VirtualFileItem | VirtualDirItem;
- 
+
   /**
-   * Callback that obtains current metadata for a virtual file.
+   * Returns the information about the corresponding virtual file by file ID, such as the file name, size, and
+   * modification time. Use Promise asynchronous callback.
    *
-   * @typedef { function } VirtualFileOnStat
-   * @param { string } id - Identifier of the virtual file.
-   * @returns { Promise<VirtualFileItem> } Virtual file metadata returned through a promise.
+   * @param { string } id - ID of the virtual file.
+   * @returns { Promise<VirtualFileItem> }Promise object that returns the virtual file metadata, where size must be
+   *     a non-negative integer.
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   type VirtualFileOnStat = (id: string) => Promise<VirtualFileItem>;
   /**
-   * Callback that reads at most **length** bytes from a virtual file. A single request is at most 5 MiB.
+   * Reads a maximum of length bytes from a virtual file. The maximum length of a single request is 5 MiB. Use Promise
+   * asynchronous callbacks.
    *
-   * @typedef { function } VirtualFileOnRead
-   * @param { string } id - Identifier of the virtual file.
-   * @param { long } offset - Zero-based byte offset to read.
-   * @param { int } length - Maximum number of bytes to read.
-   * @returns { Promise<Uint8Array> } File bytes returned through a promise. An empty array indicates end of file.
+   * @param { string } id - ID of the file to be read. The value cannot be empty and contains a maximum of 1024 bytes.
+   * @param { long } offset - Start position of the current read in the file. The unit is byte. The value starts from 0.
+   * @param { int } length - Maximum number of bytes that need to be provided. In normal callback, the value ranges
+   *     from 1 to 5242880(5 MiB), and the value cannot exceed the remaining size of the file. The length of the
+   *     returned data cannot exceed this value.
+   * @returns { Promise<Uint8Array> }Promise object. If the operation is successful, the read file content is
+   *     returned. An empty array indicates that the file ends. If the read fails, reject the data. The failure is not
+   *     regarded as the end of the normal file, and the data that has been successfully read is not rolled back.
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   type VirtualFileOnRead = (id: string, offset: long, length: int) => Promise<Uint8Array>;
+
   /**
-   * Callback that cancels pending work for the specified virtual file identifiers.
+   * Cancel the to-be-processed task of the corresponding file based on the file ID list.
    *
-   * @typedef { function } VirtualFileOnCancel
-   * @param { Array<string> } idList - Identifiers of the virtual files to cancel.
-   * @returns { Promise<void> } Promise used to return the result.
+   * @param { Array<string> } idList - ID list of virtual files whose tasks need to be canceled. Duplicate IDs may
+   *     be contained.
+   * @returns { Promise<void> }Promise object. No result is returned. Resolve the application when the cancellation
+   *     processing is complete; reject the application when the processing fails. This result does not change the
+   *     session cleanup or read failure handling of the UDMF.
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
   type VirtualFileOnCancel = (idList: Array<string>) => Promise<void>;
- 
+
   /**
-   * Defines a virtual root and the callbacks used by UDMF to serve it after a successful drag drop.
-   * Callback state remains in the source process and is never returned by a target-side get operation.
+   * This interface is used to configure the root node information of a virtual file or directory, and callbacks for
+   * obtaining file metadata, reading file content, and canceling pending tasks.
    *
    * @syscap SystemCapability.DistributedDataManager.UDMF.Core
    * @stagemodelonly
@@ -669,24 +689,28 @@ declare namespace uniformDataStruct {
      * @since 26.1.0 dynamic&static
      */
     itemInfo: VirtualItemType;
+
     /**
-     * Optional metadata callback used to obtain current file metadata.
+     * File metadata callback. The mandatory file size cannot be replaced. The default value is empty.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onStat?: VirtualFileOnStat;
+
     /**
-     * On-demand read callback.
+     * Callback for reading file content.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onRead: VirtualFileOnRead;
+
     /**
-     * Optional cancellation callback. If omitted, cancellation succeeds without notifying the provider.
+     * Cancel the callback. This parameter is left blank by default. If this parameter is left blank, the cancellation
+     * is successful and no callback notification is sent to the provider.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
@@ -766,7 +790,7 @@ declare namespace uniformDataStruct {
     uriAuthorizationPolicies?: Array<int>;
 
     /**
-     * Virtual file content supplied on demand. Every file must declare a non-negative size.
+     * Provides virtual file information for the content.
      *
      * @syscap SystemCapability.DistributedDataManager.UDMF.Core
      * @stagemodelonly
