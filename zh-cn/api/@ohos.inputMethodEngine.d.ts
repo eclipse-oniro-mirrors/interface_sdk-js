@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2021-2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  */
 
 /**
- * @file 输入法服务
+ * @file 杈撳叆娉曟湇鍔?
  * @kit IMEKit
  */
 import type { AsyncCallback, BusinessError, Callback } from './@ohos.base';
@@ -28,39 +28,39 @@ import { LocalStorage } from '@ohos.arkui.stateManagement';
 
 import { InputMethodExtraConfig } from './@ohos.inputMethod.ExtraConfig';
 /**
- * @ohos.inputMethodEngine模块是面向输入法应用（包括系统输入法和第三方输入法）的服务端API模块，提供了输入法应用与系统输入法框架之间的交互能力。
+ * @ohos.inputMethodEngine妯″潡鏄潰鍚戣緭鍏ユ硶搴旂敤锛堝寘鎷郴缁熻緭鍏ユ硶鍜岀涓夋柟杈撳叆娉曪級鐨勬湇鍔＄API妯″潡锛屾彁渚涗簡杈撳叆娉曞簲鐢ㄤ笌绯荤粺杈撳叆娉曟鏋朵箣闂寸殑浜や簰鑳藉姏銆?
  * <br>
- * <br>本模块是输入法应用的服务端接口，定义了输入法应用在运行期间所需的全部开放能力，包括输入法生命周期管理、软键盘面板的创建与控制、文本编辑操作（插入、删除、选中文本）、光标控制、物理键盘事件监听、安全模式管理、私有数据通信等。
+ * <br>鏈ā鍧楁槸杈撳叆娉曞簲鐢ㄧ殑鏈嶅姟绔帴鍙ｏ紝瀹氫箟浜嗚緭鍏ユ硶搴旂敤鍦ㄨ繍琛屾湡闂存墍闇€鐨勫叏閮ㄥ紑鏀捐兘鍔涳紝鍖呮嫭杈撳叆娉曠敓鍛藉懆鏈熺鐞嗐€佽蒋閿洏闈㈡澘鐨勫垱寤轰笌鎺у埗銆佹枃鏈紪杈戞搷浣滐紙鎻掑叆銆佸垹闄ゃ€侀€変腑鏂囨湰锛夈€佸厜鏍囨帶鍒躲€佺墿鐞嗛敭鐩樹簨浠剁洃鍚€佸畨鍏ㄦā寮忕鐞嗐€佺鏈夋暟鎹€氫俊绛夈€?
  * <br>
- * <br>输入法应用通过本模块可以：1）订阅输入法绑定/解绑事件，感知编辑框的连接与断开；2）创建和管理软键盘面板（固定态、悬浮态、候选态）及状态栏面板，控制面板的显示、隐藏、大小调整、位置移动、沉浸模式等；3）通过InputClient对编辑
- * 框进行文本插入、删除、选中文本、移动光标、发送功能键和扩展编辑动作等操作；4）通过KeyboardDelegate监听物理键盘按键事件、光标位置变化、文本选择变化、文本内容变化、编辑框属性变化等；5）管理安全模式（基础模式/完全访问模
- * 式），支持隐私面板设置；6）与编辑框应用进行私有数据通信和自定义消息通信。
+ * <br>杈撳叆娉曞簲鐢ㄩ€氳繃鏈ā鍧楀彲浠ワ細1锛夎闃呰緭鍏ユ硶缁戝畾/瑙ｇ粦浜嬩欢锛屾劅鐭ョ紪杈戞鐨勮繛鎺ヤ笌鏂紑锛?锛夊垱寤哄拰绠＄悊杞敭鐩橀潰鏉匡紙鍥哄畾鎬併€佹偓娴€併€佸€欓€夋€侊級鍙婄姸鎬佹爮闈㈡澘锛屾帶鍒堕潰鏉跨殑鏄剧ず銆侀殣钘忋€佸ぇ灏忚皟鏁淬€佷綅缃Щ鍔ㄣ€佹矇娴告ā寮忕瓑锛?锛夐€氳繃InputClient瀵圭紪杈?
+ * 妗嗚繘琛屾枃鏈彃鍏ャ€佸垹闄ゃ€侀€変腑鏂囨湰銆佺Щ鍔ㄥ厜鏍囥€佸彂閫佸姛鑳介敭鍜屾墿灞曠紪杈戝姩浣滅瓑鎿嶄綔锛?锛夐€氳繃KeyboardDelegate鐩戝惉鐗╃悊閿洏鎸夐敭浜嬩欢銆佸厜鏍囦綅缃彉鍖栥€佹枃鏈€夋嫨鍙樺寲銆佹枃鏈唴瀹瑰彉鍖栥€佺紪杈戞灞炴€у彉鍖栫瓑锛?锛夌鐞嗗畨鍏ㄦā寮忥紙鍩虹妯″紡/瀹屽叏璁块棶妯?
+ * 寮忥級锛屾敮鎸侀殣绉侀潰鏉胯缃紱6锛変笌缂栬緫妗嗗簲鐢ㄨ繘琛岀鏈夋暟鎹€氫俊鍜岃嚜瀹氫箟娑堟伅閫氫俊銆?
  * <br>
- * <br>当开发输入法应用时使用本模块。本模块需在InputMethodExtensionAbility中使用，适用于系统输入法开发、第三方输入法开发、自定义键盘布局等场景。
+ * <br>褰撳紑鍙戣緭鍏ユ硶搴旂敤鏃朵娇鐢ㄦ湰妯″潡銆傛湰妯″潡闇€鍦↖nputMethodExtensionAbility涓娇鐢紝閫傜敤浜庣郴缁熻緭鍏ユ硶寮€鍙戙€佺涓夋柟杈撳叆娉曞紑鍙戙€佽嚜瀹氫箟閿洏甯冨眬绛夊満鏅€?
  * <br>
- * <br>本模块的核心开放能力由以下关键Interface承载：
+ * <br>鏈ā鍧楃殑鏍稿績寮€鏀捐兘鍔涚敱浠ヤ笅鍏抽敭Interface鎵胯浇锛?
  * <br>
- * | Interface/Class | 说明 |
+ * | Interface/Class | 璇存槑 |
  * |---|---|
- * | InputMethodAbility | 输入法能力对象，是输入法应用的核心入口。提供输入法生命周期事件订阅（绑定/解绑/键盘显示隐藏/子类型切换/安全模式变化等）、面板创建与销毁、安全模式获取等能力。
- * 通过[getInputMethodAbility()]{@link inputMethodEngine.getInputMethodAbility}获取实例。 |
- * | KeyboardDelegate | 键盘代理对象，提供物理键盘按键事件监听、光标位置变化监听、文本选择变化监听、文本内容变化监听、编辑框属性变化监听等能力。通过[getKeyboardDelegate()]{@link inputMethodEngine.getKeyboardDelegate}获取实例。 |
- * | InputClient | 输入客户端对象，提供对编辑框的文本操作能力，包括插入文本、删除文本（前删/后删）、获取光标前后文本、移动光标、选中文本、发送功能键和扩展编辑动作、设置预览文本、发送私有数据、自定义消息通信等。
- * 通过订阅`inputStart`事件在回调中获取实例。 |
- * | KeyboardController | 键盘控制器对象，提供隐藏键盘、退出当前输入类型等能力。通过订阅`inputStart`事件在回调中获取实例。 |
- * | Panel | 输入法面板对象，提供面板页面内容加载、大小调整、位置移动、显示/隐藏、面板状态切换、隐私模式设置、沉浸模式与效果设置、面板矩形区域预设置、热区更新等能力。通过[createPanel()]{@link InputMethodAbility.createPanel}获取实例。 |
- * | MessageHandler | 自定义通信对象，用于接收编辑框应用发送的自定义通信数据，并提供终止通知回调。通过`InputClient.recvMessage()`注册。 |
+ * | InputMethodAbility | 杈撳叆娉曡兘鍔涘璞★紝鏄緭鍏ユ硶搴旂敤鐨勬牳蹇冨叆鍙ｃ€傛彁渚涜緭鍏ユ硶鐢熷懡鍛ㄦ湡浜嬩欢璁㈤槄锛堢粦瀹?瑙ｇ粦/閿洏鏄剧ず闅愯棌/瀛愮被鍨嬪垏鎹?瀹夊叏妯″紡鍙樺寲绛夛級銆侀潰鏉垮垱寤轰笌閿€姣併€佸畨鍏ㄦā寮忚幏鍙栫瓑鑳藉姏銆?
+ * 閫氳繃[getInputMethodAbility()]{@link inputMethodEngine.getInputMethodAbility}鑾峰彇瀹炰緥銆?|
+ * | KeyboardDelegate | 閿洏浠ｇ悊瀵硅薄锛屾彁渚涚墿鐞嗛敭鐩樻寜閿簨浠剁洃鍚€佸厜鏍囦綅缃彉鍖栫洃鍚€佹枃鏈€夋嫨鍙樺寲鐩戝惉銆佹枃鏈唴瀹瑰彉鍖栫洃鍚€佺紪杈戞灞炴€у彉鍖栫洃鍚瓑鑳藉姏銆傞€氳繃[getKeyboardDelegate()]{@link inputMethodEngine.getKeyboardDelegate}鑾峰彇瀹炰緥銆?|
+ * | InputClient | 杈撳叆瀹㈡埛绔璞★紝鎻愪緵瀵圭紪杈戞鐨勬枃鏈搷浣滆兘鍔涳紝鍖呮嫭鎻掑叆鏂囨湰銆佸垹闄ゆ枃鏈紙鍓嶅垹/鍚庡垹锛夈€佽幏鍙栧厜鏍囧墠鍚庢枃鏈€佺Щ鍔ㄥ厜鏍囥€侀€変腑鏂囨湰銆佸彂閫佸姛鑳介敭鍜屾墿灞曠紪杈戝姩浣溿€佽缃瑙堟枃鏈€佸彂閫佺鏈夋暟鎹€佽嚜瀹氫箟娑堟伅閫氫俊绛夈€?
+ * 閫氳繃璁㈤槄`inputStart`浜嬩欢鍦ㄥ洖璋冧腑鑾峰彇瀹炰緥銆?|
+ * | KeyboardController | 閿洏鎺у埗鍣ㄥ璞★紝鎻愪緵闅愯棌閿洏銆侀€€鍑哄綋鍓嶈緭鍏ョ被鍨嬬瓑鑳藉姏銆傞€氳繃璁㈤槄`inputStart`浜嬩欢鍦ㄥ洖璋冧腑鑾峰彇瀹炰緥銆?|
+ * | Panel | 杈撳叆娉曢潰鏉垮璞★紝鎻愪緵闈㈡澘椤甸潰鍐呭鍔犺浇銆佸ぇ灏忚皟鏁淬€佷綅缃Щ鍔ㄣ€佹樉绀?闅愯棌銆侀潰鏉跨姸鎬佸垏鎹€侀殣绉佹ā寮忚缃€佹矇娴告ā寮忎笌鏁堟灉璁剧疆銆侀潰鏉跨煩褰㈠尯鍩熼璁剧疆銆佺儹鍖烘洿鏂扮瓑鑳藉姏銆傞€氳繃[createPanel()]{@link InputMethodAbility.createPanel}鑾峰彇瀹炰緥銆?|
+ * | MessageHandler | 鑷畾涔夐€氫俊瀵硅薄锛岀敤浜庢帴鏀剁紪杈戞搴旂敤鍙戦€佺殑鑷畾涔夐€氫俊鏁版嵁锛屽苟鎻愪緵缁堟閫氱煡鍥炶皟銆傞€氳繃`InputClient.recvMessage()`娉ㄥ唽銆?|
  * <br>
- * <br>输入法应用的典型使用流程涉及多个API的组合调用，核心流程为：获取InputMethodAbility实例 -> 订阅inputStart事件 -> 在回调中获取KeyboardController和InputClient -> 创建
- * Panel -> 加载面板页面内容 -> 通过InputClient操作编辑框文本 -> 通过KeyboardController控制键盘显隐。
+ * <br>杈撳叆娉曞簲鐢ㄧ殑鍏稿瀷浣跨敤娴佺▼娑夊強澶氫釜API鐨勭粍鍚堣皟鐢紝鏍稿績娴佺▼涓猴細鑾峰彇InputMethodAbility瀹炰緥 -> 璁㈤槄inputStart浜嬩欢 -> 鍦ㄥ洖璋冧腑鑾峰彇KeyboardController鍜孖nputClient -> 鍒涘缓
+ * Panel -> 鍔犺浇闈㈡澘椤甸潰鍐呭 -> 閫氳繃InputClient鎿嶄綔缂栬緫妗嗘枃鏈?-> 閫氳繃KeyboardController鎺у埗閿洏鏄鹃殣銆?
  * <br>
  * <br>```javascript
- * <br>以下为阐述调用逻辑的伪代码
+ * <br>浠ヤ笅涓洪槓杩拌皟鐢ㄩ€昏緫鐨勪吉浠ｇ爜
  * <br>
- * <br>// 1. 获取输入法能力对象
+ * <br>// 1. 鑾峰彇杈撳叆娉曡兘鍔涘璞?
  * <br>let inputMethodAbility = inputMethodEngine.getInputMethodAbility();
  * <br>
- * <br>// 2. 获取键盘代理对象，监听物理键盘和编辑框变化事件
+ * <br>// 2. 鑾峰彇閿洏浠ｇ悊瀵硅薄锛岀洃鍚墿鐞嗛敭鐩樺拰缂栬緫妗嗗彉鍖栦簨浠?
  * <br>let keyboardDelegate = inputMethodEngine.getKeyboardDelegate();
  * <br>keyboardDelegate.on('keyDown', (event) => {
  * <br>  return true;
@@ -72,50 +72,50 @@ import { InputMethodExtraConfig } from './@ohos.inputMethod.ExtraConfig';
  * <br>  // do something
  * <br>});
  * <br>
- * <br>// 3. 订阅输入法绑定事件，获取KeyboardController和InputClient
+ * <br>// 3. 璁㈤槄杈撳叆娉曠粦瀹氫簨浠讹紝鑾峰彇KeyboardController鍜孖nputClient
  * <br>inputMethodAbility.on('inputStart', (kbController, inputClient) => {
  * <br>
- * <br>  // 4. 创建输入法面板
+ * <br>  // 4. 鍒涘缓杈撳叆娉曢潰鏉?
  * <br>  let panelInfo = { type: inputMethodEngine.PanelType.SOFT_KEYBOARD, flag: inputMethodEngine.PanelFlag.FLG_FIXED };
  * <br>  let panel = inputMethodAbility.createPanel(context, panelInfo);
  * <br>
- * <br>  // 5. 加载面板页面内容
+ * <br>  // 5. 鍔犺浇闈㈡澘椤甸潰鍐呭
  * <br>  panel.setUiContent('pages/Index');
  * <br>
- * <br>  // 6. 显示面板
+ * <br>  // 6. 鏄剧ず闈㈡澘
  * <br>  panel.show();
  * <br>
- * <br>  // 7. 通过InputClient操作编辑框
+ * <br>  // 7. 閫氳繃InputClient鎿嶄綔缂栬緫妗?
  * <br>  inputClient.insertText('Hello');
  * <br>  inputClient.deleteForward(1);
  * <br>  inputClient.moveCursor(inputMethodEngine.CURSOR_RIGHT);
  * <br>
- * <br>  // 8. 通过KeyboardController隐藏键盘
+ * <br>  // 8. 閫氳繃KeyboardController闅愯棌閿洏
  * <br>  kbController.hide();
  * <br>});
  * <br>
- * <br>// 9. 订阅输入法解绑事件
+ * <br>// 9. 璁㈤槄杈撳叆娉曡В缁戜簨浠?
  * <br>inputMethodAbility.on('inputStop', () => {
- * <br>  // 销毁面板
+ * <br>  // 閿€姣侀潰鏉?
  * <br>  inputMethodAbility.destroyPanel(panel);
  * <br>});
  * <br>```
  * <br> 
- * <br> ## 导入模块
+ * <br> ## 瀵煎叆妯″潡
  * <br>
  * <br>```ts
  * <br>import { inputMethodEngine } from '@kit.IMEKit';
  * <br>``` 
  * <br> 
- * <br> ## 常量
+ * <br> ## 甯搁噺
  * <br>
- * <br>功能键常量值、编辑框常量值及光标常量值，用于输入法应用识别编辑框类型、回车键功能、光标移动方向等属性。输入法应用可根据这些常量值调整键盘布局和输入行为，例如：根据编辑框类型（PATTERN_TEXT/PATTERN_NUMBER等）切换不同的键盘布局，根据回车键功能（ENTER_KEY_TYPE_SEARCH/ENTER_KEY_TYPE_SEND等）调整回车键的显示文本和图标。
+ * <br>鍔熻兘閿父閲忓€笺€佺紪杈戞甯搁噺鍊煎強鍏夋爣甯搁噺鍊硷紝鐢ㄤ簬杈撳叆娉曞簲鐢ㄨ瘑鍒紪杈戞绫诲瀷銆佸洖杞﹂敭鍔熻兘銆佸厜鏍囩Щ鍔ㄦ柟鍚戠瓑灞炴€с€傝緭鍏ユ硶搴旂敤鍙牴鎹繖浜涘父閲忓€艰皟鏁撮敭鐩樺竷灞€鍜岃緭鍏ヨ涓猴紝渚嬪锛氭牴鎹紪杈戞绫诲瀷锛圥ATTERN_TEXT/PATTERN_NUMBER绛夛級鍒囨崲涓嶅悓鐨勯敭鐩樺竷灞€锛屾牴鎹洖杞﹂敭鍔熻兘锛圗NTER_KEY_TYPE_SEARCH/ENTER_KEY_TYPE_SEND绛夛級璋冩暣鍥炶溅閿殑鏄剧ず鏂囨湰鍜屽浘鏍囥€?
  * <br>
- * <br>以下常量按功能分为三类：
+ * <br>浠ヤ笅甯搁噺鎸夊姛鑳藉垎涓轰笁绫伙細
  * <br>
- * <br>- 功能键常量（ENTER_KEY_TYPE系列）：定义编辑框回车键的功能类型，输入法应用可根据功能键类型在软键盘上显示对应的按键标签（如"搜索""发送"等）。
- * <br>- 编辑框常量（PATTERN/OPTION/FLAG/DISPLAY_MODE系列）：定义编辑框的输入类型、输入属性、状态标识和显示模式，输入法应用据此调整键盘布局和输入策略。
- * <br>- 光标常量（CURSOR系列）：定义光标移动方向，用于[moveCursor](#movecursor9)和[moveCursorSync](#movecursorsync10)接口指定光标移动方向。
+ * <br>- 鍔熻兘閿父閲忥紙ENTER_KEY_TYPE绯诲垪锛夛細瀹氫箟缂栬緫妗嗗洖杞﹂敭鐨勫姛鑳界被鍨嬶紝杈撳叆娉曞簲鐢ㄥ彲鏍规嵁鍔熻兘閿被鍨嬪湪杞敭鐩樹笂鏄剧ず瀵瑰簲鐨勬寜閿爣绛撅紙濡?鎼滅储""鍙戦€?绛夛級銆?
+ * <br>- 缂栬緫妗嗗父閲忥紙PATTERN/OPTION/FLAG/DISPLAY_MODE绯诲垪锛夛細瀹氫箟缂栬緫妗嗙殑杈撳叆绫诲瀷銆佽緭鍏ュ睘鎬с€佺姸鎬佹爣璇嗗拰鏄剧ず妯″紡锛岃緭鍏ユ硶搴旂敤鎹璋冩暣閿洏甯冨眬鍜岃緭鍏ョ瓥鐣ャ€?
+ * <br>- 鍏夋爣甯搁噺锛圕URSOR绯诲垪锛夛細瀹氫箟鍏夋爣绉诲姩鏂瑰悜锛岀敤浜嶽moveCursor](#movecursor9)鍜孾moveCursorSync](#movecursorsync10)鎺ュ彛鎸囧畾鍏夋爣绉诲姩鏂瑰悜銆?
  *
  * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @since 8 dynamic
@@ -123,7 +123,7 @@ import { InputMethodExtraConfig } from './@ohos.inputMethod.ExtraConfig';
  */
 declare namespace inputMethodEngine {
   /**
-   * 无功能键。
+   * 鏃犲姛鑳介敭銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -132,8 +132,8 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_UNSPECIFIED: int;
 
   /**
-   * Enter键没有特定的行为。固定为1。
-   * 取值限定为整数。
+   * Enter閿病鏈夌壒瀹氱殑琛屼负銆傚浐瀹氫负1銆?
+   * 鍙栧€奸檺瀹氫负鏁存暟銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -142,7 +142,7 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_NONE: int;
 
   /**
-   * “前往”功能键。
+   * 鈥滃墠寰€鈥濆姛鑳介敭銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -151,7 +151,7 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_GO: int;
 
   /**
-   * “搜索”功能键。
+   * 鈥滄悳绱⑩€濆姛鑳介敭銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -160,7 +160,7 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_SEARCH: int;
 
   /**
-   * “发送”功能键。
+   * 鈥滃彂閫佲€濆姛鑳介敭銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -169,7 +169,7 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_SEND: int;
 
   /**
-   * “下一个”功能键。
+   * 鈥滀笅涓€涓€濆姛鑳介敭銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -178,7 +178,7 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_NEXT: int;
 
   /**
-   * “回车”功能键。
+   * 鈥滃洖杞︹€濆姛鑳介敭銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -187,7 +187,7 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_DONE: int;
 
   /**
-   * “前一个”功能键。
+   * 鈥滃墠涓€涓€濆姛鑳介敭銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -196,7 +196,7 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_PREVIOUS: int;
 
   /**
-   * “换行”功能键。
+   * 鈥滄崲琛屸€濆姛鑳介敭銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 12 dynamic
@@ -205,7 +205,7 @@ declare namespace inputMethodEngine {
   const ENTER_KEY_TYPE_NEWLINE: int;
 
   /**
-   * 无特殊性编辑框。
+   * 鏃犵壒娈婃€х紪杈戞銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -214,7 +214,7 @@ declare namespace inputMethodEngine {
   const PATTERN_NULL: int;
 
   /**
-   * 文本编辑框。
+   * 鏂囨湰缂栬緫妗嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -223,8 +223,8 @@ declare namespace inputMethodEngine {
   const PATTERN_TEXT: int;
 
   /**
-   * 多行编辑框。固定为1。
-   * 取值限定为整数。
+   * 澶氳缂栬緫妗嗐€傚浐瀹氫负1銆?
+   * 鍙栧€奸檺瀹氫负鏁存暟銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -233,7 +233,7 @@ declare namespace inputMethodEngine {
   const PATTERN_MULTILINE: int;
 
   /**
-   * 数字编辑框。
+   * 鏁板瓧缂栬緫妗嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -242,7 +242,7 @@ declare namespace inputMethodEngine {
   const PATTERN_NUMBER: int;
 
   /**
-   * 电话号码编辑框。
+   * 鐢佃瘽鍙风爜缂栬緫妗嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -251,7 +251,7 @@ declare namespace inputMethodEngine {
   const PATTERN_PHONE: int;
 
   /**
-   * 日期编辑框。
+   * 鏃ユ湡缂栬緫妗嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -260,7 +260,7 @@ declare namespace inputMethodEngine {
   const PATTERN_DATETIME: int;
 
   /**
-   * 邮件编辑框。
+   * 閭欢缂栬緫妗嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -269,7 +269,7 @@ declare namespace inputMethodEngine {
   const PATTERN_EMAIL: int;
 
   /**
-   * 超链接编辑框。
+   * 瓒呴摼鎺ョ紪杈戞銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -278,7 +278,7 @@ declare namespace inputMethodEngine {
   const PATTERN_URI: int;
 
   /**
-   * 密码编辑框。
+   * 瀵嗙爜缂栬緫妗嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -287,7 +287,7 @@ declare namespace inputMethodEngine {
   const PATTERN_PASSWORD: int;
 
   /**
-   * 锁屏密码编辑框。
+   * 閿佸睆瀵嗙爜缂栬緫妗嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 11 dynamic
@@ -296,7 +296,7 @@ declare namespace inputMethodEngine {
   const PATTERN_PASSWORD_SCREEN_LOCK: int;
 
   /**
-   * 数字密码编辑框。
+   * 鏁板瓧瀵嗙爜缂栬緫妗嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 11 dynamic
@@ -305,7 +305,7 @@ declare namespace inputMethodEngine {
   const PATTERN_PASSWORD_NUMBER: int;
 
   /**
-   * 用户名编辑框。
+   * 鐢ㄦ埛鍚嶇紪杈戞銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -315,7 +315,7 @@ declare namespace inputMethodEngine {
   const PATTERN_USER_NAME: int;
 
   /**
-   * 新密码编辑框。
+   * 鏂板瘑鐮佺紪杈戞銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -325,7 +325,7 @@ declare namespace inputMethodEngine {
   const PATTERN_NEW_PASSWORD: int;
 
   /**
-   * 带小数点的数字编辑框。
+   * 甯﹀皬鏁扮偣鐨勬暟瀛楃紪杈戞銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -335,7 +335,7 @@ declare namespace inputMethodEngine {
   const PATTERN_NUMBER_DECIMAL: int;
 
   /**
-   * 验证码编辑框。
+   * 楠岃瘉鐮佺紪杈戞銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -345,8 +345,8 @@ declare namespace inputMethodEngine {
   const PATTERN_ONE_TIME_CODE: int;
 
   /**
-   * 数字验证码编辑框。固定为15。
-   * 取值限定为整数。
+   * 鏁板瓧楠岃瘉鐮佺紪杈戞銆傚浐瀹氫负15銆?
+   * 鍙栧€奸檺瀹氫负鏁存暟銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -355,7 +355,7 @@ declare namespace inputMethodEngine {
   const PATTERN_ONE_TIME_CODE_NUMBER: int;
   
   /**
-   * 编辑框处于选择状态。
+   * 缂栬緫妗嗗浜庨€夋嫨鐘舵€併€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -364,7 +364,7 @@ declare namespace inputMethodEngine {
   const FLAG_SELECTING: int;
 
   /**
-   * 编辑框为单行。
+   * 缂栬緫妗嗕负鍗曡銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -373,7 +373,7 @@ declare namespace inputMethodEngine {
   const FLAG_SINGLE_LINE: int;
 
   /**
-   * 编辑框显示为半屏。
+   * 缂栬緫妗嗘樉绀轰负鍗婂睆銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -382,7 +382,7 @@ declare namespace inputMethodEngine {
   const DISPLAY_MODE_PART: int;
 
   /**
-   * 编辑框显示为全屏。
+   * 缂栬緫妗嗘樉绀轰负鍏ㄥ睆銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -391,7 +391,7 @@ declare namespace inputMethodEngine {
   const DISPLAY_MODE_FULL: int;
 
   /**
-   * 允许输入ASCII值。
+   * 鍏佽杈撳叆ASCII鍊笺€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -400,7 +400,7 @@ declare namespace inputMethodEngine {
   const OPTION_ASCII: int;
 
   /**
-   * 不指定编辑框输入属性。
+   * 涓嶆寚瀹氱紪杈戞杈撳叆灞炴€с€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -409,7 +409,7 @@ declare namespace inputMethodEngine {
   const OPTION_NONE: int;
 
   /**
-   * 自动将字符首字母大写。
+   * 鑷姩灏嗗瓧绗﹂瀛楁瘝澶у啓銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -418,7 +418,7 @@ declare namespace inputMethodEngine {
   const OPTION_AUTO_CAP_CHARACTERS: int;
 
   /**
-   * 自动将句子首字母大写。
+   * 鑷姩灏嗗彞瀛愰瀛楁瘝澶у啓銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -427,7 +427,7 @@ declare namespace inputMethodEngine {
   const OPTION_AUTO_CAP_SENTENCES: int;
 
   /**
-   * 允许输入单词。
+   * 鍏佽杈撳叆鍗曡瘝銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -436,7 +436,7 @@ declare namespace inputMethodEngine {
   const OPTION_AUTO_WORDS: int;
 
   /**
-   * 允许输入多行。
+   * 鍏佽杈撳叆澶氳銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -445,7 +445,7 @@ declare namespace inputMethodEngine {
   const OPTION_MULTI_LINE: int;
 
   /**
-   * 半屏样式。
+   * 鍗婂睆鏍峰紡銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -454,7 +454,7 @@ declare namespace inputMethodEngine {
   const OPTION_NO_FULLSCREEN: int;
 
   /**
-   * 光标上移。
+   * 鍏夋爣涓婄Щ銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
@@ -463,7 +463,7 @@ declare namespace inputMethodEngine {
   const CURSOR_UP: int;
 
   /**
-   * 光标下移。
+   * 鍏夋爣涓嬬Щ銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
@@ -472,7 +472,7 @@ declare namespace inputMethodEngine {
   const CURSOR_DOWN: int;
 
   /**
-   * 光标左移。
+   * 鍏夋爣宸︾Щ銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
@@ -481,7 +481,7 @@ declare namespace inputMethodEngine {
   const CURSOR_LEFT: int;
 
   /**
-   * 光标右移。
+   * 鍏夋爣鍙崇Щ銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
@@ -490,7 +490,7 @@ declare namespace inputMethodEngine {
   const CURSOR_RIGHT: int;
 
   /**
-   * 输入法应用窗口风格标识。
+   * 杈撳叆娉曞簲鐢ㄧ獥鍙ｉ鏍兼爣璇嗐€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
@@ -499,37 +499,37 @@ declare namespace inputMethodEngine {
   const WINDOW_TYPE_INPUT_METHOD_FLOAT: int;
 
   /**
-   * 获取输入法能力对象实例[InputMethodAbility]{@link inputMethodEngine.InputMethodAbility}，仅支持输入法应用调用。
+   * 鑾峰彇杈撳叆娉曡兘鍔涘璞″疄渚媅InputMethodAbility]{@link inputMethodEngine.InputMethodAbility}锛屼粎鏀寔杈撳叆娉曞簲鐢ㄨ皟鐢ㄣ€?
    * <br>
-   * <br>输入法应用获取该实例后，可订阅软键盘显示/隐藏请求事件、创建/销毁输入法面板等。
+   * <br>杈撳叆娉曞簲鐢ㄨ幏鍙栬瀹炰緥鍚庯紝鍙闃呰蒋閿洏鏄剧ず/闅愯棌璇锋眰浜嬩欢銆佸垱寤?閿€姣佽緭鍏ユ硶闈㈡澘绛夈€?
    *
-   * @returns { InputMethodAbility } 输入法能力对象。
+   * @returns { InputMethodAbility } 杈撳叆娉曡兘鍔涘璞°€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
    */
   function getInputMethodAbility(): InputMethodAbility;
 
   /**
-   * 获取输入法能力对象实例[InputMethodAbility]{@link inputMethodEngine.InputMethodAbility}，仅支持输入法应用调用。
+   * 鑾峰彇杈撳叆娉曡兘鍔涘璞″疄渚媅InputMethodAbility]{@link inputMethodEngine.InputMethodAbility}锛屼粎鏀寔杈撳叆娉曞簲鐢ㄨ皟鐢ㄣ€?
    * <br>
-   * <br>输入法应用获取该实例后，可订阅软键盘显示/隐藏请求事件、创建/销毁输入法面板等。
+   * <br>杈撳叆娉曞簲鐢ㄨ幏鍙栬瀹炰緥鍚庯紝鍙闃呰蒋閿洏鏄剧ず/闅愯棌璇锋眰浜嬩欢銆佸垱寤?閿€姣佽緭鍏ユ硶闈㈡澘绛夈€?
    *
-   * @returns { InputMethodAbility | null } 输入法能力对象。
+   * @returns { InputMethodAbility | null } 杈撳叆娉曡兘鍔涘璞°€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
    */
   function getInputMethodAbility(): InputMethodAbility | null;
 
   /**
-   * 获取输入法应用客户端实例[InputMethodEngine]{@link inputMethodEngine.InputMethodEngine}（输入法引擎）。
+   * 鑾峰彇杈撳叆娉曞簲鐢ㄥ鎴风瀹炰緥[InputMethodEngine]{@link inputMethodEngine.InputMethodEngine}锛堣緭鍏ユ硶寮曟搸锛夈€?
    * <br>
-   * <br>输入法应用获取该实例后，可订阅软键盘显示/隐藏请求事件等。
+   * <br>杈撳叆娉曞簲鐢ㄨ幏鍙栬瀹炰緥鍚庯紝鍙闃呰蒋閿洏鏄剧ず/闅愯棌璇锋眰浜嬩欢绛夈€?
    * <br>
-   * <br> > **说明：**
+   * <br> > **璇存槑锛?*
    * <br> >
-   * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+   * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
    *
-   * @returns { InputMethodEngine } 输入法应用客户端。
+   * @returns { InputMethodEngine } 杈撳叆娉曞簲鐢ㄥ鎴风銆?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamiconly
    * @deprecated since 9
@@ -538,35 +538,35 @@ declare namespace inputMethodEngine {
   function getInputMethodEngine(): InputMethodEngine;
 
   /**
-   * 获取客户端编辑事件监听代理实例[KeyboardDelegate]{@link inputMethodEngine.KeyboardDelegate}（键盘代理对象）。
+   * 鑾峰彇瀹㈡埛绔紪杈戜簨浠剁洃鍚唬鐞嗗疄渚媅KeyboardDelegate]{@link inputMethodEngine.KeyboardDelegate}锛堥敭鐩樹唬鐞嗗璞★級銆?
    * <br>
-   * <br>输入法应用获取该实例后，可订阅物理键盘按键事件、选中文本变化事件等。
+   * <br>杈撳叆娉曞簲鐢ㄨ幏鍙栬瀹炰緥鍚庯紝鍙闃呯墿鐞嗛敭鐩樻寜閿簨浠躲€侀€変腑鏂囨湰鍙樺寲浜嬩欢绛夈€?
    *
-   * @returns { KeyboardDelegate } 客户端编辑事件监听代理。
+   * @returns { KeyboardDelegate } 瀹㈡埛绔紪杈戜簨浠剁洃鍚唬鐞嗐€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
    */
   function getKeyboardDelegate(): KeyboardDelegate;
 
   /**
-   * 获取客户端编辑事件监听代理实例[KeyboardDelegate]{@link inputMethodEngine.KeyboardDelegate}（键盘代理对象）。
+   * 鑾峰彇瀹㈡埛绔紪杈戜簨浠剁洃鍚唬鐞嗗疄渚媅KeyboardDelegate]{@link inputMethodEngine.KeyboardDelegate}锛堥敭鐩樹唬鐞嗗璞★級銆?
    * <br>
-   * <br>输入法应用获取该实例后，可订阅物理键盘按键事件、选中文本变化事件等。
+   * <br>杈撳叆娉曞簲鐢ㄨ幏鍙栬瀹炰緥鍚庯紝鍙闃呯墿鐞嗛敭鐩樻寜閿簨浠躲€侀€変腑鏂囨湰鍙樺寲浜嬩欢绛夈€?
    *
-   * @returns { KeyboardDelegate | null } 客户端编辑事件监听代理。
+   * @returns { KeyboardDelegate | null } 瀹㈡埛绔紪杈戜簨浠剁洃鍚唬鐞嗐€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
    */
   function getKeyboardDelegate(): KeyboardDelegate | null;
 
   /**
-   * 获取客户端编辑事件监听代理实例[KeyboardDelegate]{@link inputMethodEngine.KeyboardDelegate}。输入法应用获取该实例后，可订阅物理键盘按键事件、选中文本变化事件等。
+   * 鑾峰彇瀹㈡埛绔紪杈戜簨浠剁洃鍚唬鐞嗗疄渚媅KeyboardDelegate]{@link inputMethodEngine.KeyboardDelegate}銆傝緭鍏ユ硶搴旂敤鑾峰彇璇ュ疄渚嬪悗锛屽彲璁㈤槄鐗╃悊閿洏鎸夐敭浜嬩欢銆侀€変腑鏂囨湰鍙樺寲浜嬩欢绛夈€?
    * <br>
-   * <br> > **说明：**
+   * <br> > **璇存槑锛?*
    * <br> >
-   * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+   * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
    * 
-   * @returns { KeyboardDelegate } 客户端编辑事件监听代理。
+   * @returns { KeyboardDelegate } 瀹㈡埛绔紪杈戜簨浠剁洃鍚唬鐞嗐€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamiconly
    * @deprecated since 9
@@ -575,11 +575,11 @@ declare namespace inputMethodEngine {
   function createKeyboardDelegate(): KeyboardDelegate;
 
   /**
-   * 表示私有数据类型，接口参数具体类型根据其功能而定。
+   * 琛ㄧず绉佹湁鏁版嵁绫诲瀷锛屾帴鍙ｅ弬鏁板叿浣撶被鍨嬫牴鎹叾鍔熻兘鑰屽畾銆?
    *
-   * @unionmember { int } 表示值类型为数字。
-   * @unionmember { string } 表示值类型为字符串。
-   * @unionmember { boolean } 表示值类型为布尔值。
+   * @unionmember { int } 琛ㄧず鍊肩被鍨嬩负鏁板瓧銆?
+   * @unionmember { string } 琛ㄧず鍊肩被鍨嬩负瀛楃涓层€?
+   * @unionmember { boolean } 琛ㄧず鍊肩被鍨嬩负甯冨皵鍊笺€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 12 dynamic
    * @since 23 static
@@ -587,10 +587,10 @@ declare namespace inputMethodEngine {
   type CommandDataType = int | string | boolean;
 
   /**
-   * 输入法绑定成功事件的回调函数类型，用于定义inputStart事件触发时执行的回调函数格式。
+   * 杈撳叆娉曠粦瀹氭垚鍔熶簨浠剁殑鍥炶皟鍑芥暟绫诲瀷锛岀敤浜庡畾涔塱nputStart浜嬩欢瑙﹀彂鏃舵墽琛岀殑鍥炶皟鍑芥暟鏍煎紡銆?
    *
-   * @param { KeyboardController } kbController - 回调函数，返回输入法操作相关实例。
-   * @param { InputClient } inputClient - 输入法操作相关实例。
+   * @param { KeyboardController } kbController - 鍥炶皟鍑芥暟锛岃繑鍥炶緭鍏ユ硶鎿嶄綔鐩稿叧瀹炰緥銆?
+   * @param { InputClient } inputClient - 杈撳叆娉曟搷浣滅浉鍏冲疄渚嬨€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
    * @since 23 static
@@ -598,20 +598,20 @@ declare namespace inputMethodEngine {
   export type IMAInputStartCallback = (kbController: KeyboardController, inputClient: InputClient) => void;
 
   /**
-   * 按键按下（keyDown）或按键抬起（keyUp）事件的回调函数类型，用于定义这两类按键事件触发时执行的回调函数格式。
+   * 鎸夐敭鎸変笅锛坘eyDown锛夋垨鎸夐敭鎶捣锛坘eyUp锛変簨浠剁殑鍥炶皟鍑芥暟绫诲瀷锛岀敤浜庡畾涔夎繖涓ょ被鎸夐敭浜嬩欢瑙﹀彂鏃舵墽琛岀殑鍥炶皟鍑芥暟鏍煎紡銆?
    *
-   * @param { KeyEvent } event - 按键事件对象，包含按键码、按键类型、事件时间等按键相关信息。
-   * @returns { boolean } 是否消费该按键事件：返回true表示消费，系统不再向下传递该事件；返回false表示不消费，系统继续处理该事件。
+   * @param { KeyEvent } event - 鎸夐敭浜嬩欢瀵硅薄锛屽寘鍚寜閿爜銆佹寜閿被鍨嬨€佷簨浠舵椂闂寸瓑鎸夐敭鐩稿叧淇℃伅銆?
+   * @returns { boolean } 鏄惁娑堣垂璇ユ寜閿簨浠讹細杩斿洖true琛ㄧず娑堣垂锛岀郴缁熶笉鍐嶅悜涓嬩紶閫掕浜嬩欢锛涜繑鍥瀎alse琛ㄧず涓嶆秷璐癸紝绯荤粺缁х画澶勭悊璇ヤ簨浠躲€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
    */
   export type KeyEventCallback = (event: KeyEvent) => boolean;
 
   /**
-   * 按键事件（keyEvent）的回调函数类型，用于定义keyEvent事件触发时执行的回调函数格式。
+   * 鎸夐敭浜嬩欢锛坘eyEvent锛夌殑鍥炶皟鍑芥暟绫诲瀷锛岀敤浜庡畾涔塳eyEvent浜嬩欢瑙﹀彂鏃舵墽琛岀殑鍥炶皟鍑芥暟鏍煎紡銆?
    *
-   * @param { InputKeyEvent } event - 输入按键事件对象，包含按键编码、事件类型、触发时间等按键事件相关信息。
-   * @returns { boolean } 是否消费该按键事件：返回true表示消费此事件，系统不再向下传递该事件；返回false表示不消费此事件，系统将继续处理该事件。
+   * @param { InputKeyEvent } event - 杈撳叆鎸夐敭浜嬩欢瀵硅薄锛屽寘鍚寜閿紪鐮併€佷簨浠剁被鍨嬨€佽Е鍙戞椂闂寸瓑鎸夐敭浜嬩欢鐩稿叧淇℃伅銆?
+   * @returns { boolean } 鏄惁娑堣垂璇ユ寜閿簨浠讹細杩斿洖true琛ㄧず娑堣垂姝や簨浠讹紝绯荤粺涓嶅啀鍚戜笅浼犻€掕浜嬩欢锛涜繑鍥瀎alse琛ㄧず涓嶆秷璐规浜嬩欢锛岀郴缁熷皢缁х画澶勭悊璇ヤ簨浠躲€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
    * @since 26.1.0 dynamic
@@ -619,11 +619,11 @@ declare namespace inputMethodEngine {
   export type InputKeyEventCallback = (event: InputKeyEvent) => boolean;
 
   /**
-   * 光标上下文变化（cursorContextChange）事件的回调函数类型，用于定义该事件触发时执行的回调函数格式。
+   * 鍏夋爣涓婁笅鏂囧彉鍖栵紙cursorContextChange锛変簨浠剁殑鍥炶皟鍑芥暟绫诲瀷锛岀敤浜庡畾涔夎浜嬩欢瑙﹀彂鏃舵墽琛岀殑鍥炶皟鍑芥暟鏍煎紡銆?
    *
-   * @param { double } x - x为光标上端的x坐标值，单位为px。
-   * @param { double } y - y为光标上端的y坐标值，单位为px。
-   * @param { double } height - height为光标的高度值，单位为px。
+   * @param { double } x - x涓哄厜鏍囦笂绔殑x鍧愭爣鍊硷紝鍗曚綅涓簆x銆?
+   * @param { double } y - y涓哄厜鏍囦笂绔殑y鍧愭爣鍊硷紝鍗曚綅涓簆x銆?
+   * @param { double } height - height涓哄厜鏍囩殑楂樺害鍊硷紝鍗曚綅涓簆x銆?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
    * @since 26.1.0 dynamic
@@ -631,12 +631,12 @@ declare namespace inputMethodEngine {
   export type CursorContextChangeCallback = (x: double, y: double, height: double) => void;
 
   /**
-   * 文本选择范围变化（selectionChange）事件的回调函数类型，用于定义该事件触发时执行的回调函数格式。
+   * 鏂囨湰閫夋嫨鑼冨洿鍙樺寲锛坰electionChange锛変簨浠剁殑鍥炶皟鍑芥暟绫诲瀷锛岀敤浜庡畾涔夎浜嬩欢瑙﹀彂鏃舵墽琛岀殑鍥炶皟鍑芥暟鏍煎紡銆?
    *
-   * @param { int } oldBegin - oldBegin为变化前被选中文本的起始下标。
-   * @param { int } oldEnd - oldEnd为变化前被选中文本的终止下标。
-   * @param { int } newBegin - newBegin为变化后被选中文本的起始下标。
-   * @param { int } newEnd - newEnd为变化后被选中文本的终止下标。
+   * @param { int } oldBegin - oldBegin涓哄彉鍖栧墠琚€変腑鏂囨湰鐨勮捣濮嬩笅鏍囥€?
+   * @param { int } oldEnd - oldEnd涓哄彉鍖栧墠琚€変腑鏂囨湰鐨勭粓姝笅鏍囥€?
+   * @param { int } newBegin - newBegin涓哄彉鍖栧悗琚€変腑鏂囨湰鐨勮捣濮嬩笅鏍囥€?
+   * @param { int } newEnd - newEnd涓哄彉鍖栧悗琚€変腑鏂囨湰鐨勭粓姝笅鏍囥€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
    * @since 26.1.0 dynamic
@@ -644,10 +644,10 @@ declare namespace inputMethodEngine {
   export type SelectionChangeCallback = (oldBegin: int, oldEnd: int, newBegin: int, newEnd: int) => void;
 
   /**
-   * 当输入法面板大小变化时触发的回调。
+   * 褰撹緭鍏ユ硶闈㈡澘澶у皬鍙樺寲鏃惰Е鍙戠殑鍥炶皟銆?
    *
-   * @param { window.Size } size - 当前面板大小，包含宽度和高度。
-   * @param { KeyboardArea } keyboardArea - 当前面板的键盘区域大小。
+   * @param { window.Size } size - 褰撳墠闈㈡澘澶у皬锛屽寘鍚搴﹀拰楂樺害銆?
+   * @param { KeyboardArea } keyboardArea - 褰撳墠闈㈡澘鐨勯敭鐩樺尯鍩熷ぇ灏忋€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @systemapi
    * @since 14 dynamic
@@ -656,10 +656,10 @@ declare namespace inputMethodEngine {
   export type SizeUpdateCallback = (size: window.Size, keyboardArea: KeyboardArea) => void;
 
   /**
-   * 当输入法面板大小变化时触发的回调。
+   * 褰撹緭鍏ユ硶闈㈡澘澶у皬鍙樺寲鏃惰Е鍙戠殑鍥炶皟銆?
    *
-   * @param { window.Size } size - 当前面板大小。
-   * @param { KeyboardArea } [keyboardArea] - 当前面板中可作为键盘区域的大小。当需要获取或监听键盘区域变化时传入此参数，不传入时默认为undefined（不返回键盘区域信息）。
+   * @param { window.Size } size - 褰撳墠闈㈡澘澶у皬銆?
+   * @param { KeyboardArea } [keyboardArea] - 褰撳墠闈㈡澘涓彲浣滀负閿洏鍖哄煙鐨勫ぇ灏忋€傚綋闇€瑕佽幏鍙栨垨鐩戝惉閿洏鍖哄煙鍙樺寲鏃朵紶鍏ユ鍙傛暟锛屼笉浼犲叆鏃堕粯璁や负undefined锛堜笉杩斿洖閿洏鍖哄煙淇℃伅锛夈€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 15 dynamic
    * @since 23 static
@@ -667,9 +667,9 @@ declare namespace inputMethodEngine {
   export type SizeChangeCallback = (size: window.Size, keyboardArea?: KeyboardArea) => void;
 
   /**
-   * 下列API均需使用
+   * 涓嬪垪API鍧囬渶浣跨敤
    * [on('inputStart')]{@link inputMethodEngine.InputMethodAbility.on(type: 'inputStart', callback: (kbController: KeyboardController, inputClient: InputClient) => void)}
-   * 获取到KeyboardController实例后，通过实例调用。
+   * 鑾峰彇鍒癒eyboardController瀹炰緥鍚庯紝閫氳繃瀹炰緥璋冪敤銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -677,9 +677,9 @@ declare namespace inputMethodEngine {
    */
   interface KeyboardController {
     /**
-     * 隐藏输入法。使用callback异步回调。
+     * 闅愯棌杈撳叆娉曘€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { AsyncCallback<void> } callback - 回调函数。当输入法隐藏成功，err为undefined，否则为错误对象。
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋杈撳叆娉曢殣钘忔垚鍔燂紝err涓簎ndefined锛屽惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -690,9 +690,9 @@ declare namespace inputMethodEngine {
     hide(callback: AsyncCallback<void>): void;
 
     /**
-     * 隐藏输入法。使用promise异步回调。
+     * 闅愯棌杈撳叆娉曘€備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -703,13 +703,13 @@ declare namespace inputMethodEngine {
     hide(): Promise<void>;
 
     /**
-     * 隐藏输入法。使用callback异步回调。
+     * 闅愯棌杈撳叆娉曘€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { AsyncCallback<void> } callback - 回调函数。当输入法隐藏成功，err为undefined，否则为错误对象。
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋杈撳叆娉曢殣钘忔垚鍔燂紝err涓簎ndefined锛屽惁鍒欎负閿欒瀵硅薄銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -718,13 +718,13 @@ declare namespace inputMethodEngine {
     hideKeyboard(callback: AsyncCallback<void>): void;
 
     /**
-     * 隐藏输入法。使用promise异步回调。
+     * 闅愯棌杈撳叆娉曘€備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -733,9 +733,9 @@ declare namespace inputMethodEngine {
     hideKeyboard(): Promise<void>;
 
     /**
-     * 退出当前输入类型，仅支持系统配置的默认输入法应用调用。从API版本26.0.1开始，支持提供系统级输入能力的输入法应用调用。使用callback异步回调。
+     * 閫€鍑哄綋鍓嶈緭鍏ョ被鍨嬶紝浠呮敮鎸佺郴缁熼厤缃殑榛樿杈撳叆娉曞簲鐢ㄨ皟鐢ㄣ€備粠API鐗堟湰26.0.1寮€濮嬶紝鏀寔鎻愪緵绯荤粺绾ц緭鍏ヨ兘鍔涚殑杈撳叆娉曞簲鐢ㄨ皟鐢ㄣ€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { AsyncCallback<void> } callback - 回调函数。当退出当前输入类型成功，err为undefined，否则为错误对象。
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋閫€鍑哄綋鍓嶈緭鍏ョ被鍨嬫垚鍔燂紝err涓簎ndefined锛屽惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
      *     a system error, such as null pointer, IPC exception.
      * @throws { BusinessError } 12800010 - not the preconfigured default input method.
@@ -746,9 +746,9 @@ declare namespace inputMethodEngine {
     exitCurrentInputType(callback: AsyncCallback<void>): void;
 
     /**
-     * 退出当前输入类型，仅支持系统配置的默认输入法应用调用。从API版本26.0.1开始，支持提供系统级输入能力的输入法应用调用。使用promise异步回调。
+     * 閫€鍑哄綋鍓嶈緭鍏ョ被鍨嬶紝浠呮敮鎸佺郴缁熼厤缃殑榛樿杈撳叆娉曞簲鐢ㄨ皟鐢ㄣ€備粠API鐗堟湰26.0.1寮€濮嬶紝鏀寔鎻愪緵绯荤粺绾ц緭鍏ヨ兘鍔涚殑杈撳叆娉曞簲鐢ㄨ皟鐢ㄣ€備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
      *     a system error, such as null pointer, IPC exception.
      * @throws { BusinessError } 12800010 - not the preconfigured default input method.
@@ -760,10 +760,10 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * > **说明：**
+   * > **璇存槑锛?*
    * <br> >
-   * <br> > 从 API version 8开始支持，从API version 23开始废弃。
-   * <br> > 下列API均需使用[getInputMethodEngine]{@link inputMethodEngine.getInputMethodEngine}获取到InputMethodEngine实例后，通过实例调用。
+   * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 23寮€濮嬪簾寮冦€?
+   * <br> > 涓嬪垪API鍧囬渶浣跨敤[getInputMethodEngine]{@link inputMethodEngine.getInputMethodEngine}鑾峰彇鍒癐nputMethodEngine瀹炰緥鍚庯紝閫氳繃瀹炰緥璋冪敤銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamiconly
@@ -772,14 +772,14 @@ declare namespace inputMethodEngine {
    */
   interface InputMethodEngine {
     /**
-     * 订阅输入法绑定成功事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曠粦瀹氭垚鍔熶簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从API version 8开始支持，API version 23开始废弃。
+     * <br> > 浠嶢PI version 8寮€濮嬫敮鎸侊紝API version 23寮€濮嬪簾寮冦€?
      *
-     * @param { 'inputStart' } type - 设置监听类型，固定取值为'inputStart'。
-     * @param { function } callback - 回调函数，返回订阅输入法的KeyboardController和TextInputClient实例。
+     * @param { 'inputStart' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'inputStart'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛岃繑鍥炶闃呰緭鍏ユ硶鐨凨eyboardController鍜孴extInputClient瀹炰緥銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 23
@@ -791,14 +791,14 @@ declare namespace inputMethodEngine {
     ): void;
 
     /**
-     * 取消订阅输入法绑定成功事件。
+     * 鍙栨秷璁㈤槄杈撳叆娉曠粦瀹氭垚鍔熶簨浠躲€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从API version 8开始支持，API version 23开始废弃。
+     * <br> > 浠嶢PI version 8寮€濮嬫敮鎸侊紝API version 23寮€濮嬪簾寮冦€?
      *
-     * @param { 'inputStart' } type - 设置监听类型，固定取值为'inputStart'。
-     * @param { function } callback - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'inputStart' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'inputStart'銆?
+     * @param { function } callback - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 23
@@ -810,15 +810,15 @@ declare namespace inputMethodEngine {
     ): void;
 
     /**
-     * 订阅输入法软键盘显示或隐藏事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曡蒋閿洏鏄剧ず鎴栭殣钘忎簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从API version 8开始支持，API version 23开始废弃。
+     * <br> > 浠嶢PI version 8寮€濮嬫敮鎸侊紝API version 23寮€濮嬪簾寮冦€?
      *
-     * @param { 'keyboardShow' | 'keyboardHide' } type - 设置监听类型。<br/>-'keyboardShow'表示显示输入法软键盘。<br/>-'keyboardHide'表示隐藏输
-     *     入法软键盘。
-     * @param { function } callback - 回调函数。
+     * @param { 'keyboardShow' | 'keyboardHide' } type - 璁剧疆鐩戝惉绫诲瀷銆?br/>-'keyboardShow'琛ㄧず鏄剧ず杈撳叆娉曡蒋閿洏銆?br/>-'keyboardHide'琛ㄧず闅愯棌杈?
+     *     鍏ユ硶杞敭鐩樸€?
+     * @param { function } callback - 鍥炶皟鍑芥暟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 23
@@ -827,15 +827,15 @@ declare namespace inputMethodEngine {
     on(type: 'keyboardShow' | 'keyboardHide', callback: () => void): void;
 
     /**
-     * 取消订阅输入法软键盘显示或隐藏事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曡蒋閿洏鏄剧ず鎴栭殣钘忎簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从API version 8开始支持，API version 23开始废弃。
+     * <br> > 浠嶢PI version 8寮€濮嬫敮鎸侊紝API version 23寮€濮嬪簾寮冦€?
      *
-     * @param { 'keyboardShow' | 'keyboardHide' } type - 要取消监听的输入法软键盘事件类型。<br/>-'keyboardShow'表示显示输入法软键盘。<br/>-'
-     *     keyboardHide'表示隐藏输入法软键盘。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'keyboardShow' | 'keyboardHide' } type - 瑕佸彇娑堢洃鍚殑杈撳叆娉曡蒋閿洏浜嬩欢绫诲瀷銆?br/>-'keyboardShow'琛ㄧず鏄剧ず杈撳叆娉曡蒋閿洏銆?br/>-'
+     *     keyboardHide'琛ㄧず闅愯棌杈撳叆娉曡蒋閿洏銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 23
@@ -845,34 +845,34 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * InputMethodAbility是输入法应用的核心能力对象，提供输入法生命周期管理、面板创建与销毁、事件订阅等功能。输入法应用通过
-   * [getInputMethodAbility]{@link inputMethodEngine.getInputMethodAbility}获取该实例。
+   * InputMethodAbility鏄緭鍏ユ硶搴旂敤鐨勬牳蹇冭兘鍔涘璞★紝鎻愪緵杈撳叆娉曠敓鍛藉懆鏈熺鐞嗐€侀潰鏉垮垱寤轰笌閿€姣併€佷簨浠惰闃呯瓑鍔熻兘銆傝緭鍏ユ硶搴旂敤閫氳繃
+   * [getInputMethodAbility]{@link inputMethodEngine.getInputMethodAbility}鑾峰彇璇ュ疄渚嬨€?
    * <br>
-   * <br>核心功能概述：
+   * <br>鏍稿績鍔熻兘姒傝堪锛?
    * <br>
-   * <br>- 生命周期事件订阅：通过on('inputStart')订阅输入法绑定事件获取[KeyboardController]{@link inputMethodEngine.KeyboardController}和
-   * [InputClient]{@link inputMethodEngine.InputClient}实例，通过on('inputStop')订阅输入法解绑事件，通过on('keyboardShow'|'keyboardHide')
-   * 订阅软键盘显示/隐藏事件。
-   * <br>- 面板管理：通过
+   * <br>- 鐢熷懡鍛ㄦ湡浜嬩欢璁㈤槄锛氶€氳繃on('inputStart')璁㈤槄杈撳叆娉曠粦瀹氫簨浠惰幏鍙朳KeyboardController]{@link inputMethodEngine.KeyboardController}鍜?
+   * [InputClient]{@link inputMethodEngine.InputClient}瀹炰緥锛岄€氳繃on('inputStop')璁㈤槄杈撳叆娉曡В缁戜簨浠讹紝閫氳繃on('keyboardShow'|'keyboardHide')
+   * 璁㈤槄杞敭鐩樻樉绀?闅愯棌浜嬩欢銆?
+   * <br>- 闈㈡澘绠＄悊锛氶€氳繃
    * [createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}
-   * 创建输入法面板，通过
+   * 鍒涘缓杈撳叆娉曢潰鏉匡紝閫氳繃
    * [destroyPanel]{@link inputMethodEngine.InputMethodAbility.destroyPanel(panel: Panel, callback: AsyncCallback<void>)}
-   * 销毁面板。createPanel与destroyPanel需配对调用，防止资源泄漏。
-   * <br>- 子类型与安全模式：通过on('setSubtype')订阅输入法子类型变化事件，通过on('securityModeChange')订阅安全模式变化事件，通过
-   * [getSecurityMode]{@link inputMethodEngine.InputMethodAbility.getSecurityMode}获取当前安全模式。
-   * <br>- 私有通信：通过on('privateCommand')订阅应用私有数据事件，用于输入法应用与绑定应用之间的私有数据交互。
-   * <br>- 屏幕与窗口信息：通过on('setCallingWindow')订阅调用方窗口变化事件，通过on('callingDisplayDidChange')订阅屏幕ID变化事件，通过on('discardTypingText')订阅
-   * 丢弃文本事件。
+   * 閿€姣侀潰鏉裤€俢reatePanel涓巇estroyPanel闇€閰嶅璋冪敤锛岄槻姝㈣祫婧愭硠婕忋€?
+   * <br>- 瀛愮被鍨嬩笌瀹夊叏妯″紡锛氶€氳繃on('setSubtype')璁㈤槄杈撳叆娉曞瓙绫诲瀷鍙樺寲浜嬩欢锛岄€氳繃on('securityModeChange')璁㈤槄瀹夊叏妯″紡鍙樺寲浜嬩欢锛岄€氳繃
+   * [getSecurityMode]{@link inputMethodEngine.InputMethodAbility.getSecurityMode}鑾峰彇褰撳墠瀹夊叏妯″紡銆?
+   * <br>- 绉佹湁閫氫俊锛氶€氳繃on('privateCommand')璁㈤槄搴旂敤绉佹湁鏁版嵁浜嬩欢锛岀敤浜庤緭鍏ユ硶搴旂敤涓庣粦瀹氬簲鐢ㄤ箣闂寸殑绉佹湁鏁版嵁浜や簰銆?
+   * <br>- 灞忓箷涓庣獥鍙ｄ俊鎭細閫氳繃on('setCallingWindow')璁㈤槄璋冪敤鏂圭獥鍙ｅ彉鍖栦簨浠讹紝閫氳繃on('callingDisplayDidChange')璁㈤槄灞忓箷ID鍙樺寲浜嬩欢锛岄€氳繃on('discardTypingText')璁㈤槄
+   * 涓㈠純鏂囨湰浜嬩欢銆?
    * <br>
-   * <br>典型调用顺序：
+   * <br>鍏稿瀷璋冪敤椤哄簭锛?
    * <br>
-   * <br>1. 输入法应用在[InputMethodExtensionAbility]{@link @ohos.InputMethodExtensionAbility:InputMethodExtensionAbility}的onCreate生命周期中调用getInputMethodAbility()获取实例。
-   * <br>2. 订阅on('inputStart')事件，在回调中获取KeyboardController和InputClient实例。
-   * <br>3. 在on('inputStart')回调中调用createPanel()创建面板，并调用panel.setUiContent()加载键盘页面。
-   * <br>4. 订阅on('keyboardShow'|'keyboardHide')事件，在回调中调用panel.show()/panel.hide()显示/隐藏面板。
-   * <br>5. 在InputMethodExtensionAbility的onDestroy生命周期中调用destroyPanel()销毁面板，取消所有事件订阅。
+   * <br>1. 杈撳叆娉曞簲鐢ㄥ湪[InputMethodExtensionAbility]{@link @ohos.InputMethodExtensionAbility:InputMethodExtensionAbility}鐨刼nCreate鐢熷懡鍛ㄦ湡涓皟鐢╣etInputMethodAbility()鑾峰彇瀹炰緥銆?
+   * <br>2. 璁㈤槄on('inputStart')浜嬩欢锛屽湪鍥炶皟涓幏鍙朘eyboardController鍜孖nputClient瀹炰緥銆?
+   * <br>3. 鍦╫n('inputStart')鍥炶皟涓皟鐢╟reatePanel()鍒涘缓闈㈡澘锛屽苟璋冪敤panel.setUiContent()鍔犺浇閿洏椤甸潰銆?
+   * <br>4. 璁㈤槄on('keyboardShow'|'keyboardHide')浜嬩欢锛屽湪鍥炶皟涓皟鐢╬anel.show()/panel.hide()鏄剧ず/闅愯棌闈㈡澘銆?
+   * <br>5. 鍦↖nputMethodExtensionAbility鐨刼nDestroy鐢熷懡鍛ㄦ湡涓皟鐢╠estroyPanel()閿€姣侀潰鏉匡紝鍙栨秷鎵€鏈変簨浠惰闃呫€?
    * 
-   * 下列API均需使用[getInputMethodAbility]{@link inputMethodEngine.getInputMethodAbility}获取到InputMethodAbility实例后，通过实例调用。
+   * 涓嬪垪API鍧囬渶浣跨敤[getInputMethodAbility]{@link inputMethodEngine.getInputMethodAbility}鑾峰彇鍒癐nputMethodAbility瀹炰緥鍚庯紝閫氳繃瀹炰緥璋冪敤銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
@@ -880,162 +880,162 @@ declare namespace inputMethodEngine {
    */
   interface InputMethodAbility {
     /**
-     * 订阅输入法绑定成功事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曠粦瀹氭垚鍔熶簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：输入法应用需要在编辑框获得焦点并绑定输入法时，获取KeyboardController和InputClient实例以进行后续的键盘操作和文本交互。
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佸湪缂栬緫妗嗚幏寰楃劍鐐瑰苟缁戝畾杈撳叆娉曟椂锛岃幏鍙朘eyboardController鍜孖nputClient瀹炰緥浠ヨ繘琛屽悗缁殑閿洏鎿嶄綔鍜屾枃鏈氦浜掋€?
      * <br>
-     * <br>使用后效果：当编辑框绑定到输入法应用时，触发回调并返回KeyboardController和InputClient实例。输入法应用可在回调中创建面板、加载键盘页面、订阅KeyboardDelegate事件等。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶紪杈戞缁戝畾鍒拌緭鍏ユ硶搴旂敤鏃讹紝瑙﹀彂鍥炶皟骞惰繑鍥濳eyboardController鍜孖nputClient瀹炰緥銆傝緭鍏ユ硶搴旂敤鍙湪鍥炶皟涓垱寤洪潰鏉裤€佸姞杞介敭鐩橀〉闈€佽闃匥eyboardDelegate浜嬩欢绛夈€?
      *
-     * @param { 'inputStart' } type - 设置监听类型，固定取值为'inputStart'。
-     * @param { function } callback - 回调函数，返回输入法操作相关实例。kbController为键盘控制器实例，用于控制键盘显示/隐藏；inputClient为输入客户端实例，用于与编辑框进行文本交
-     *     互。
+     * @param { 'inputStart' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'inputStart'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛岃繑鍥炶緭鍏ユ硶鎿嶄綔鐩稿叧瀹炰緥銆俴bController涓洪敭鐩樻帶鍒跺櫒瀹炰緥锛岀敤浜庢帶鍒堕敭鐩樻樉绀?闅愯棌锛沬nputClient涓鸿緭鍏ュ鎴风瀹炰緥锛岀敤浜庝笌缂栬緫妗嗚繘琛屾枃鏈氦
+     *     浜掋€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     on(type: 'inputStart', callback: (kbController: KeyboardController, inputClient: InputClient) => void): void;
 
     /**
-     * 取消订阅输入法绑定成功事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曠粦瀹氭垚鍔熶簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'inputStart' } type - 设置监听类型，固定取值为'inputStart'。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'inputStart' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'inputStart'銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     off(type: 'inputStart', callback?: (kbController: KeyboardController, inputClient: InputClient) => void): void;
 
     /**
-     * 订阅停止输入法应用事件。使用callback异步回调。
+     * 璁㈤槄鍋滄杈撳叆娉曞簲鐢ㄤ簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：输入法应用需要在编辑框失去焦点或用户切换输入法时，执行清理操作（如隐藏面板、释放资源）。
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佸湪缂栬緫妗嗗け鍘荤劍鐐规垨鐢ㄦ埛鍒囨崲杈撳叆娉曟椂锛屾墽琛屾竻鐞嗘搷浣滐紙濡傞殣钘忛潰鏉裤€侀噴鏀捐祫婧愶級銆?
      * <br>
-     * <br>使用后效果：当输入法应用被停止绑定时触发回调。输入法应用应在回调中隐藏面板、取消事件订阅、释放InputClient相关资源。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撹緭鍏ユ硶搴旂敤琚仠姝㈢粦瀹氭椂瑙﹀彂鍥炶皟銆傝緭鍏ユ硶搴旂敤搴斿湪鍥炶皟涓殣钘忛潰鏉裤€佸彇娑堜簨浠惰闃呫€侀噴鏀綢nputClient鐩稿叧璧勬簮銆?
      *
-     * @param { 'inputStop' } type - 设置监听类型，固定取值为'inputStop'。
-     * @param { function } callback - 回调函数，无返回参数。
+     * @param { 'inputStop' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'inputStop'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛屾棤杩斿洖鍙傛暟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     on(type: 'inputStop', callback: () => void): void;
 
     /**
-     * 取消订阅停止输入法应用事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄鍋滄杈撳叆娉曞簲鐢ㄤ簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'inputStop' } type - 设置监听类型，固定取值为'inputStop'。
-     * @param { function } callback - 取消订阅的回调函数。
+     * @param { 'inputStop' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'inputStop'銆?
+     * @param { function } callback - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     off(type: 'inputStop', callback: () => void): void;
 
     /**
-     * 订阅设置调用窗口事件。使用callback异步回调。
+     * 璁㈤槄璁剧疆璋冪敤绐楀彛浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：输入法应用需要在绑定应用的窗口发生变化时（如应用切换窗口、多窗口场景），调整面板位置或重新定位。
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佸湪缁戝畾搴旂敤鐨勭獥鍙ｅ彂鐢熷彉鍖栨椂锛堝搴旂敤鍒囨崲绐楀彛銆佸绐楀彛鍦烘櫙锛夛紝璋冩暣闈㈡澘浣嶇疆鎴栭噸鏂板畾浣嶃€?
      * <br>
-     * <br>使用后效果：当调用方窗口发生变化时触发回调，返回新的窗口ID。输入法应用可根据窗口ID调整面板位置。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撹皟鐢ㄦ柟绐楀彛鍙戠敓鍙樺寲鏃惰Е鍙戝洖璋冿紝杩斿洖鏂扮殑绐楀彛ID銆傝緭鍏ユ硶搴旂敤鍙牴鎹獥鍙D璋冩暣闈㈡澘浣嶇疆銆?
      *
-     * @param { 'setCallingWindow' } type - 设置监听类型，固定取值为'setCallingWindow'。
-     * @param { function } callback - 回调函数，参数为调用方窗口的Id。
+     * @param { 'setCallingWindow' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'setCallingWindow'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛屽弬鏁颁负璋冪敤鏂圭獥鍙ｇ殑Id銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     on(type: 'setCallingWindow', callback: (wid: number) => void): void;
 
     /**
-     * 取消订阅设置调用窗口事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄璁剧疆璋冪敤绐楀彛浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'setCallingWindow' } type - 设置监听类型，固定取值为'setCallingWindow'。
-     * @param { function } callback - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'setCallingWindow' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'setCallingWindow'銆?
+     * @param { function } callback - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     off(type: 'setCallingWindow', callback: (wid: number) => void): void;
 
     /**
-     * 订阅输入法软键盘显示或隐藏事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曡蒋閿洏鏄剧ず鎴栭殣钘忎簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：输入法应用需要在软键盘显示/隐藏时，执行相应的界面更新操作（如调整面板布局、更新候选词区域）。
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佸湪杞敭鐩樻樉绀?闅愯棌鏃讹紝鎵ц鐩稿簲鐨勭晫闈㈡洿鏂版搷浣滐紙濡傝皟鏁撮潰鏉垮竷灞€銆佹洿鏂板€欓€夎瘝鍖哄煙锛夈€?
      * <br>
-     * <br>使用后效果：当软键盘显示请求触发时，'keyboardShow'回调被调用，输入法应用应在回调中调用panel.show()显示面板；当软键盘隐藏请求触发时，'keyboardHide'回调被调用，输入法应用应在回调中调用
-     * panel.hide()隐藏面板。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撹蒋閿洏鏄剧ず璇锋眰瑙﹀彂鏃讹紝'keyboardShow'鍥炶皟琚皟鐢紝杈撳叆娉曞簲鐢ㄥ簲鍦ㄥ洖璋冧腑璋冪敤panel.show()鏄剧ず闈㈡澘锛涘綋杞敭鐩橀殣钘忚姹傝Е鍙戞椂锛?keyboardHide'鍥炶皟琚皟鐢紝杈撳叆娉曞簲鐢ㄥ簲鍦ㄥ洖璋冧腑璋冪敤
+     * panel.hide()闅愯棌闈㈡澘銆?
      *
-     * @param { 'keyboardShow' | 'keyboardHide' } type - 设置监听类型。<br/>- 'keyboardShow'表示显示输入法软键盘。<br/>- 'keyboardHide'表示隐
-     *     藏输入法软键盘。
-     * @param { function } callback - 回调函数。
+     * @param { 'keyboardShow' | 'keyboardHide' } type - 璁剧疆鐩戝惉绫诲瀷銆?br/>- 'keyboardShow'琛ㄧず鏄剧ず杈撳叆娉曡蒋閿洏銆?br/>- 'keyboardHide'琛ㄧず闅?
+     *     钘忚緭鍏ユ硶杞敭鐩樸€?
+     * @param { function } callback - 鍥炶皟鍑芥暟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     on(type: 'keyboardShow' | 'keyboardHide', callback: () => void): void;
 
     /**
-     * 取消订阅输入法软键盘显示或隐藏事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曡蒋閿洏鏄剧ず鎴栭殣钘忎簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'keyboardShow' | 'keyboardHide' } type - 设置监听类型。<br/>- 'keyboardShow'表示显示输入法软键盘。<br/>- 'keyboardHide'表示隐
-     *     藏输入法软键盘。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'keyboardShow' | 'keyboardHide' } type - 璁剧疆鐩戝惉绫诲瀷銆?br/>- 'keyboardShow'琛ㄧず鏄剧ず杈撳叆娉曡蒋閿洏銆?br/>- 'keyboardHide'琛ㄧず闅?
+     *     钘忚緭鍏ユ硶杞敭鐩樸€?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     off(type: 'keyboardShow' | 'keyboardHide', callback?: () => void): void;
 
     /**
-     * 订阅设置输入法子类型事件。使用callback异步回调。
+     * 璁㈤槄璁剧疆杈撳叆娉曞瓙绫诲瀷浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：输入法应用需要在子类型（如语言、输入模式）发生变化时，切换到对应的键盘布局或输入逻辑。
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佸湪瀛愮被鍨嬶紙濡傝瑷€銆佽緭鍏ユā寮忥級鍙戠敓鍙樺寲鏃讹紝鍒囨崲鍒板搴旂殑閿洏甯冨眬鎴栬緭鍏ラ€昏緫銆?
      * <br>
-     * <br>使用后效果：当输入法子类型变化时触发回调，返回新的输入法子类型信息。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撹緭鍏ユ硶瀛愮被鍨嬪彉鍖栨椂瑙﹀彂鍥炶皟锛岃繑鍥炴柊鐨勮緭鍏ユ硶瀛愮被鍨嬩俊鎭€?
      *
-     * @param { 'setSubtype' } type - 设置监听类型，固定取值为'setSubtype'。
-     * @param { function } callback - 回调函数，返回设置的输入法子类型（InputMethodSubtype，输入法子类型）。
+     * @param { 'setSubtype' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'setSubtype'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛岃繑鍥炶缃殑杈撳叆娉曞瓙绫诲瀷锛圛nputMethodSubtype锛岃緭鍏ユ硶瀛愮被鍨嬶級銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     on(type: 'setSubtype', callback: (inputMethodSubtype: InputMethodSubtype) => void): void;
 
     /**
-     * 取消订阅设置输入法子类型事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄璁剧疆杈撳叆娉曞瓙绫诲瀷浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'setSubtype' } type - 设置监听类型，固定取值为'setSubtype'。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'setSubtype' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'setSubtype'銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 9 dynamic
      */
     off(type: 'setSubtype', callback?: (inputMethodSubtype: InputMethodSubtype) => void): void;
 
     /**
-     * 订阅输入法安全模式改变类型事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曞畨鍏ㄦā寮忔敼鍙樼被鍨嬩簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：输入法应用需要在安全模式发生变化时（如编辑框切换到密码输入模式、隐私模式等），调整键盘行为（如禁止截图、切换到安全键盘布局等）。
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佸湪瀹夊叏妯″紡鍙戠敓鍙樺寲鏃讹紙濡傜紪杈戞鍒囨崲鍒板瘑鐮佽緭鍏ユā寮忋€侀殣绉佹ā寮忕瓑锛夛紝璋冩暣閿洏琛屼负锛堝绂佹鎴浘銆佸垏鎹㈠埌瀹夊叏閿洏甯冨眬绛夛級銆?
      * <br>
-     * <br>使用后效果：当安全模式变化时触发回调，返回当前的安全模式值。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撳畨鍏ㄦā寮忓彉鍖栨椂瑙﹀彂鍥炶皟锛岃繑鍥炲綋鍓嶇殑瀹夊叏妯″紡鍊笺€?
      *
-     * @param { 'securityModeChange' } type - 设置监听类型，固定取值为'securityModeChange'。
-     * @param { Callback<SecurityMode> } callback - 回调函数，返回当前输入法应用的安全模式。
+     * @param { 'securityModeChange' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'securityModeChange'銆?
+     * @param { Callback<SecurityMode> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炲綋鍓嶈緭鍏ユ硶搴旂敤鐨勫畨鍏ㄦā寮忋€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 11 dynamic
      */
     on(type: 'securityModeChange', callback: Callback<SecurityMode>): void;
 
     /**
-     * 取消订阅输入法安全模式改变类型事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曞畨鍏ㄦā寮忔敼鍙樼被鍨嬩簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'securityModeChange' } type - 设置监听类型，固定取值为'securityModeChange'。
-     * @param { Callback<SecurityMode> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'securityModeChange' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'securityModeChange'銆?
+     * @param { Callback<SecurityMode> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 11 dynamic
      */
     off(type: 'securityModeChange', callback?: Callback<SecurityMode>): void;
 
     /**
-     * 订阅输入法私有数据事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曠鏈夋暟鎹簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：应用与输入法之间需要传递私有数据（如自定义命令、配置信息等）时使用。仅系统默认输入法应用可订阅此事件。
+     * <br>浣跨敤鍦烘櫙锛氬簲鐢ㄤ笌杈撳叆娉曚箣闂撮渶瑕佷紶閫掔鏈夋暟鎹紙濡傝嚜瀹氫箟鍛戒护銆侀厤缃俊鎭瓑锛夋椂浣跨敤銆備粎绯荤粺榛樿杈撳叆娉曞簲鐢ㄥ彲璁㈤槄姝や簨浠躲€?
      * <br>
-     * <br>使用后效果：当绑定应用向输入法发送私有数据时触发回调，返回私有数据记录。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶粦瀹氬簲鐢ㄥ悜杈撳叆娉曞彂閫佺鏈夋暟鎹椂瑙﹀彂鍥炶皟锛岃繑鍥炵鏈夋暟鎹褰曘€?
      *
-     * @param { 'privateCommand' } type - 设置监听类型，固定取值为'privateCommand'。
-     * @param { Callback<Record<string, CommandDataType>> } callback - 回调函数，返回向输入法应用发送的私有数据。
+     * @param { 'privateCommand' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'privateCommand'銆?
+     * @param { Callback<Record<string, CommandDataType>> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炲悜杈撳叆娉曞簲鐢ㄥ彂閫佺殑绉佹湁鏁版嵁銆?
      * @throws { BusinessError } 12800010 - not the preconfigured default input method.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -1043,10 +1043,10 @@ declare namespace inputMethodEngine {
     on(type: 'privateCommand', callback: Callback<Record<string, CommandDataType>>): void;
 
     /**
-     * 取消订阅输入法私有数据事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曠鏈夋暟鎹簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'privateCommand' } type - 设置监听类型，固定取值为'privateCommand'。
-     * @param { Callback<Record<string, CommandDataType>> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'privateCommand' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'privateCommand'銆?
+     * @param { Callback<Record<string, CommandDataType>> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @throws { BusinessError } 12800010 - not the preconfigured default input method.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -1054,14 +1054,14 @@ declare namespace inputMethodEngine {
     off(type: 'privateCommand', callback?: Callback<Record<string, CommandDataType>>): void;
 
     /**
-     * 订阅编辑框对应窗口所在屏幕ID变化事件。使用callback异步回调。
+     * 璁㈤槄缂栬緫妗嗗搴旂獥鍙ｆ墍鍦ㄥ睆骞旾D鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：多屏幕设备场景下，编辑框在不同屏幕间切换时，输入法应用需根据新的屏幕ID调整面板位置和大小。
+     * <br>浣跨敤鍦烘櫙锛氬灞忓箷璁惧鍦烘櫙涓嬶紝缂栬緫妗嗗湪涓嶅悓灞忓箷闂村垏鎹㈡椂锛岃緭鍏ユ硶搴旂敤闇€鏍规嵁鏂扮殑灞忓箷ID璋冩暣闈㈡澘浣嶇疆鍜屽ぇ灏忋€?
      * <br>
-     * <br>使用后效果：当编辑框所在屏幕ID发生变化时触发回调，返回新的屏幕ID。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶紪杈戞鎵€鍦ㄥ睆骞旾D鍙戠敓鍙樺寲鏃惰Е鍙戝洖璋冿紝杩斿洖鏂扮殑灞忓箷ID銆?
      *
-     * @param { 'callingDisplayDidChange' } type - 设置监听类型，固定取值为'callingDisplayDidChange'。
-     * @param { Callback<number> } callback - 回调函数，返回编辑框设置对应窗口屏幕ID。
+     * @param { 'callingDisplayDidChange' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'callingDisplayDidChange'銆?
+     * @param { Callback<number> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炵紪杈戞璁剧疆瀵瑰簲绐楀彛灞忓箷ID銆?
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the capability;
      * 2. The chip does not support the capability; 3. A dependent service feature is not supported.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -1070,49 +1070,49 @@ declare namespace inputMethodEngine {
     on(type: 'callingDisplayDidChange', callback: Callback<number>): void;
 
     /**
-     * 取消订阅编辑框对应窗口所在屏幕ID变化事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄缂栬緫妗嗗搴旂獥鍙ｆ墍鍦ㄥ睆骞旾D鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'callingDisplayDidChange' } type - 设置监听类型，固定取值为'callingDisplayDidChange'。
-     * @param { Callback<number> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'callingDisplayDidChange' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'callingDisplayDidChange'銆?
+     * @param { Callback<number> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 18 dynamic
      */
     off(type: 'callingDisplayDidChange', callback?: Callback<number>): void;
 
     /**
-     * 订阅编辑框应用发送\u201c清空候选词\u201d事件到输入法。使用callback异步回调。
+     * 璁㈤槄缂栬緫妗嗗簲鐢ㄥ彂閫乗u201c娓呯┖鍊欓€夎瘝\u201d浜嬩欢鍒拌緭鍏ユ硶銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：编辑框应用需要通知输入法清空当前候选词列表时使用（如用户切换输入框、提交表单后等场景）。
+     * <br>浣跨敤鍦烘櫙锛氱紪杈戞搴旂敤闇€瑕侀€氱煡杈撳叆娉曟竻绌哄綋鍓嶅€欓€夎瘝鍒楄〃鏃朵娇鐢紙濡傜敤鎴峰垏鎹㈣緭鍏ユ銆佹彁浜よ〃鍗曞悗绛夊満鏅級銆?
      * <br>
-     * <br>使用后效果：当编辑框应用发送清空候选词请求时触发回调，输入法应用应在回调中清空候选词列表和预输入文本。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶紪杈戞搴旂敤鍙戦€佹竻绌哄€欓€夎瘝璇锋眰鏃惰Е鍙戝洖璋冿紝杈撳叆娉曞簲鐢ㄥ簲鍦ㄥ洖璋冧腑娓呯┖鍊欓€夎瘝鍒楄〃鍜岄杈撳叆鏂囨湰銆?
      *
-     * @param { 'discardTypingText' } type - 设置监听类型，固定取值为'discardTypingText'。<br/> - 'discardTypingText'：表示订阅编辑框应用发送“清空候
-     *     选词”事件到输入法。
-     * @param { Callback<void> } callback - 回调函数。
+     * @param { 'discardTypingText' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'discardTypingText'銆?br/> - 'discardTypingText'锛氳〃绀鸿闃呯紪杈戞搴旂敤鍙戦€佲€滄竻绌哄€?
+     *     閫夎瘝鈥濅簨浠跺埌杈撳叆娉曘€?
+     * @param { Callback<void> } callback - 鍥炶皟鍑芥暟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
      */
     on(type: 'discardTypingText', callback: Callback<void>): void;
 
     /**
-     * 取消订阅编辑框应用发送\u201c清空候选词\u201d事件到输入法。使用callback异步回调。
+     * 鍙栨秷璁㈤槄缂栬緫妗嗗簲鐢ㄥ彂閫乗u201c娓呯┖鍊欓€夎瘝\u201d浜嬩欢鍒拌緭鍏ユ硶銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：编辑框应用需要通知输入法清空当前候选词列表时使用（如用户切换输入框、提交表单后等场景）。
+     * <br>浣跨敤鍦烘櫙锛氱紪杈戞搴旂敤闇€瑕侀€氱煡杈撳叆娉曟竻绌哄綋鍓嶅€欓€夎瘝鍒楄〃鏃朵娇鐢紙濡傜敤鎴峰垏鎹㈣緭鍏ユ銆佹彁浜よ〃鍗曞悗绛夊満鏅級銆?
      * <br>
-     * <br>使用后效果：当编辑框应用发送清空候选词请求时触发回调，输入法应用应在回调中清空候选词列表和预输入文本。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶紪杈戞搴旂敤鍙戦€佹竻绌哄€欓€夎瘝璇锋眰鏃惰Е鍙戝洖璋冿紝杈撳叆娉曞簲鐢ㄥ簲鍦ㄥ洖璋冧腑娓呯┖鍊欓€夎瘝鍒楄〃鍜岄杈撳叆鏂囨湰銆?
      *
-     * @param { 'discardTypingText' } type - 设置监听类型，固定取值为'discardTypingText'。<br/> - 'discardTypingText'：表示取消订阅编辑框应用发送“清
-     *     空候选词”事件到输入法。
-     * @param { Callback<void> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'discardTypingText' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'discardTypingText'銆?br/> - 'discardTypingText'锛氳〃绀哄彇娑堣闃呯紪杈戞搴旂敤鍙戦€佲€滄竻
+     *     绌哄€欓€夎瘝鈥濅簨浠跺埌杈撳叆娉曘€?
+     * @param { Callback<void> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
      */
     off(type: 'discardTypingText', callback?: Callback<void>): void;
 
     /**
-     * 获取输入法应用的当前安全模式。
+     * 鑾峰彇杈撳叆娉曞簲鐢ㄧ殑褰撳墠瀹夊叏妯″紡銆?
      *
-     * @returns { SecurityMode } 安全模式。
+     * @returns { SecurityMode } 瀹夊叏妯″紡銆?
      * @throws { BusinessError } 12800004 - not an input method application.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 11 dynamic
@@ -1121,34 +1121,34 @@ declare namespace inputMethodEngine {
     getSecurityMode(): SecurityMode;
 
     /**
-     * 创建输入法面板，仅支持输入法应用在
-     * [InputMethodExtensionAbility]{@link @ohos.InputMethodExtensionAbility:InputMethodExtensionAbility}（输入法扩展能力）类中调用。使
-     * 用callback异步回调。
+     * 鍒涘缓杈撳叆娉曢潰鏉匡紝浠呮敮鎸佽緭鍏ユ硶搴旂敤鍦?
+     * [InputMethodExtensionAbility]{@link @ohos.InputMethodExtensionAbility:InputMethodExtensionAbility}锛堣緭鍏ユ硶鎵╁睍鑳藉姏锛夌被涓皟鐢ㄣ€備娇
+     * 鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>配对调用：
+     * <br>閰嶅璋冪敤锛?
      * <br>
-     * <br>- 调用createPanel()创建面板后，必须在使用完毕后调用
+     * <br>- 璋冪敤createPanel()鍒涘缓闈㈡澘鍚庯紝蹇呴』鍦ㄤ娇鐢ㄥ畬姣曞悗璋冪敤
      * [destroyPanel]{@link inputMethodEngine.InputMethodAbility.destroyPanel(panel: Panel, callback: AsyncCallback<void>)}
-     * 销毁面板以释放资源。
-     * <br>- 未调用destroyPanel()会导致面板资源泄漏，影响系统资源使用。
-     * <br>- 单个输入法应用仅允许创建一个软键盘类型和一个状态栏类型的面板。
+     * 閿€姣侀潰鏉夸互閲婃斁璧勬簮銆?
+     * <br>- 鏈皟鐢╠estroyPanel()浼氬鑷撮潰鏉胯祫婧愭硠婕忥紝褰卞搷绯荤粺璧勬簮浣跨敤銆?
+     * <br>- 鍗曚釜杈撳叆娉曞簲鐢ㄤ粎鍏佽鍒涘缓涓€涓蒋閿洏绫诲瀷鍜屼竴涓姸鎬佹爮绫诲瀷鐨勯潰鏉裤€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 单个输入法应用仅允许创建一个[软键盘类型]{@link inputMethodEngine.PanelType}和一个[状态栏类型]{@link inputMethodEngine.PanelType}的面板。
-     * <br> > 不允许重复创建同类型面板，应复用已有面板，或先销毁已有面板再创建同类型面板。
-     * <br> > 面板创建失败时，动态实现沿用历史错误码1，静态实现沿用错误码12800004。实际失败原因请结合错误信息及原生日志排查。
+     * <br> > 鍗曚釜杈撳叆娉曞簲鐢ㄤ粎鍏佽鍒涘缓涓€涓猍杞敭鐩樼被鍨媇{@link inputMethodEngine.PanelType}鍜屼竴涓猍鐘舵€佹爮绫诲瀷]{@link inputMethodEngine.PanelType}鐨勯潰鏉裤€?
+     * <br> > 涓嶅厑璁搁噸澶嶅垱寤哄悓绫诲瀷闈㈡澘锛屽簲澶嶇敤宸叉湁闈㈡澘锛屾垨鍏堥攢姣佸凡鏈夐潰鏉垮啀鍒涘缓鍚岀被鍨嬮潰鏉裤€?
+     * <br> > 闈㈡澘鍒涘缓澶辫触鏃讹紝鍔ㄦ€佸疄鐜版部鐢ㄥ巻鍙查敊璇爜1锛岄潤鎬佸疄鐜版部鐢ㄩ敊璇爜12800004銆傚疄闄呭け璐ュ師鍥犺缁撳悎閿欒淇℃伅鍙婂師鐢熸棩蹇楁帓鏌ャ€?
      * <br> >
-     * <br> > 输入法面板不支持创建子窗口。例如：不支持使用window.createWindow[设置应用子窗口](docroot://windowmanager/application-window-fa.md#设置应用子窗口)、
+     * <br> > 杈撳叆娉曢潰鏉夸笉鏀寔鍒涘缓瀛愮獥鍙ｃ€備緥濡傦細涓嶆敮鎸佷娇鐢╳indow.createWindow[璁剧疆搴旂敤瀛愮獥鍙(docroot://windowmanager/application-window-fa.md#璁剧疆搴旂敤瀛愮獥鍙?銆?
      * <br> > [bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}
-     * <br> > 、[CustomDialog]{@link CustomDialogController}等接口创建子窗口弹窗。建议开发者采用非子窗的替代方案，如
-     * <br> > [弹出框]{@link @ohos.arkui.advanced.Dialog}、
-     * <br> > [bindMenu]{@link CommonMethod#bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions)}或设置
-     * <br> > showInSubwindow为false。
+     * <br> > 銆乕CustomDialog]{@link CustomDialogController}绛夋帴鍙ｅ垱寤哄瓙绐楀彛寮圭獥銆傚缓璁紑鍙戣€呴噰鐢ㄩ潪瀛愮獥鐨勬浛浠ｆ柟妗堬紝濡?
+     * <br> > [寮瑰嚭妗哴{@link @ohos.arkui.advanced.Dialog}銆?
+     * <br> > [bindMenu]{@link CommonMethod#bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions)}鎴栬缃?
+     * <br> > showInSubwindow涓篺alse銆?
      *
-     * @param { BaseContext } ctx - 当前输入法应用上下文信息。
-     * @param { PanelInfo } info - 输入法面板信息。
-     * @param { AsyncCallback<Panel> } callback - 回调函数。当输入法面板创建成功，err为undefined，data为获取到的Panel对象;否则为错误对象。
+     * @param { BaseContext } ctx - 褰撳墠杈撳叆娉曞簲鐢ㄤ笂涓嬫枃淇℃伅銆?
+     * @param { PanelInfo } info - 杈撳叆娉曢潰鏉夸俊鎭€?
+     * @param { AsyncCallback<Panel> } callback - 鍥炶皟鍑芥暟銆傚綋杈撳叆娉曢潰鏉垮垱寤烘垚鍔燂紝err涓簎ndefined锛宒ata涓鸿幏鍙栧埌鐨凱anel瀵硅薄;鍚﹀垯涓洪敊璇璞°€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800004 - not an input method application.
@@ -1159,26 +1159,26 @@ declare namespace inputMethodEngine {
     createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>): void;
 
     /**
-     * 创建输入法面板，仅支持输入法应用在
-     * [InputMethodExtensionAbility]{@link @ohos.InputMethodExtensionAbility:InputMethodExtensionAbility}类中调用。使用promise异
-     * 步回调。
+     * 鍒涘缓杈撳叆娉曢潰鏉匡紝浠呮敮鎸佽緭鍏ユ硶搴旂敤鍦?
+     * [InputMethodExtensionAbility]{@link @ohos.InputMethodExtensionAbility:InputMethodExtensionAbility}绫讳腑璋冪敤銆備娇鐢╬romise寮?
+     * 姝ュ洖璋冦€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 单个输入法应用仅允许创建一个[软键盘类型]{@link inputMethodEngine.PanelType}和一个[状态栏类型]{@link inputMethodEngine.PanelType}的面板。
-     * <br> > 不允许重复创建同类型面板，应复用已有面板，或先销毁已有面板再创建同类型面板。
-     * <br> > 面板创建失败时，动态实现沿用历史错误码1，静态实现沿用错误码12800004。实际失败原因请结合错误信息及原生日志排查。
+     * <br> > 鍗曚釜杈撳叆娉曞簲鐢ㄤ粎鍏佽鍒涘缓涓€涓猍杞敭鐩樼被鍨媇{@link inputMethodEngine.PanelType}鍜屼竴涓猍鐘舵€佹爮绫诲瀷]{@link inputMethodEngine.PanelType}鐨勯潰鏉裤€?
+     * <br> > 涓嶅厑璁搁噸澶嶅垱寤哄悓绫诲瀷闈㈡澘锛屽簲澶嶇敤宸叉湁闈㈡澘锛屾垨鍏堥攢姣佸凡鏈夐潰鏉垮啀鍒涘缓鍚岀被鍨嬮潰鏉裤€?
+     * <br> > 闈㈡澘鍒涘缓澶辫触鏃讹紝鍔ㄦ€佸疄鐜版部鐢ㄥ巻鍙查敊璇爜1锛岄潤鎬佸疄鐜版部鐢ㄩ敊璇爜12800004銆傚疄闄呭け璐ュ師鍥犺缁撳悎閿欒淇℃伅鍙婂師鐢熸棩蹇楁帓鏌ャ€?
      * <br> >
-     * <br> > 输入法面板不支持创建子窗口。例如：不支持使用window.createWindow[设置应用子窗口](docroot://windowmanager/application-window-fa.md#设置应用子窗口)、
+     * <br> > 杈撳叆娉曢潰鏉夸笉鏀寔鍒涘缓瀛愮獥鍙ｃ€備緥濡傦細涓嶆敮鎸佷娇鐢╳indow.createWindow[璁剧疆搴旂敤瀛愮獥鍙(docroot://windowmanager/application-window-fa.md#璁剧疆搴旂敤瀛愮獥鍙?銆?
      * <br> > [bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}
-     * <br> > 、[CustomDialog]{@link CustomDialogController}等接口创建子窗口弹窗。建议开发者采用非子窗的替代方案，如
-     * <br> > [弹出框]{@link @ohos.arkui.advanced.Dialog}、
-     * <br> > [bindMenu]{@link CommonMethod#bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions)}或设置
-     * <br> > showInSubwindow为false。
+     * <br> > 銆乕CustomDialog]{@link CustomDialogController}绛夋帴鍙ｅ垱寤哄瓙绐楀彛寮圭獥銆傚缓璁紑鍙戣€呴噰鐢ㄩ潪瀛愮獥鐨勬浛浠ｆ柟妗堬紝濡?
+     * <br> > [寮瑰嚭妗哴{@link @ohos.arkui.advanced.Dialog}銆?
+     * <br> > [bindMenu]{@link CommonMethod#bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions)}鎴栬缃?
+     * <br> > showInSubwindow涓篺alse銆?
      *
-     * @param { BaseContext } ctx - 当前输入法应用上下文信息。
-     * @param { PanelInfo } info - 输入法面板信息。
-     * @returns { Promise<Panel> } Promise对象，返回Panel对象。
+     * @param { BaseContext } ctx - 褰撳墠杈撳叆娉曞簲鐢ㄤ笂涓嬫枃淇℃伅銆?
+     * @param { PanelInfo } info - 杈撳叆娉曢潰鏉夸俊鎭€?
+     * @returns { Promise<Panel> } Promise瀵硅薄锛岃繑鍥濸anel瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800004 - not an input method application.
@@ -1189,24 +1189,24 @@ declare namespace inputMethodEngine {
     createPanel(ctx: BaseContext, info: PanelInfo): Promise<Panel>;
 
     /**
-     * 销毁输入法面板。需先通过 
+     * 閿€姣佽緭鍏ユ硶闈㈡澘銆傞渶鍏堥€氳繃 
      * [createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}
-     * 创建面板后调用。使用callback异步回调。
+     * 鍒涘缓闈㈡澘鍚庤皟鐢ㄣ€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>配对调用：
+     * <br>閰嶅璋冪敤锛?
      * <br>
-     * <br>- 必须与
+     * <br>- 蹇呴』涓?
      * [createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}
-     * 方法配合使用，用于销毁由createPanel()创建的输入法面板。
-     * <br>- 销毁的面板必须是已成功创建的面板对象。
-     * <br>- 未正确销毁面板会导致资源泄漏，建议在面板使用完毕后及时调用destroyPanel()释放资源。
+     * 鏂规硶閰嶅悎浣跨敤锛岀敤浜庨攢姣佺敱createPanel()鍒涘缓鐨勮緭鍏ユ硶闈㈡澘銆?
+     * <br>- 閿€姣佺殑闈㈡澘蹇呴』鏄凡鎴愬姛鍒涘缓鐨勯潰鏉垮璞°€?
+     * <br>- 鏈纭攢姣侀潰鏉夸細瀵艰嚧璧勬簮娉勬紡锛屽缓璁湪闈㈡澘浣跨敤瀹屾瘯鍚庡強鏃惰皟鐢╠estroyPanel()閲婃斁璧勬簮銆?
      *
-     * 销毁成功后，面板实例失效，不得复用。销毁旧实例不会移除同类型新面板的注册信息。
-     * 原生层销毁失败时，不会使仍有效的封装对象失效，也不会移除其注册信息，可先处理错误再重试。
-     * 窗口销毁失败沿用现有面板操作的错误码映射，返回错误码1。
+     * 閿€姣佹垚鍔熷悗锛岄潰鏉垮疄渚嬪け鏁堬紝涓嶅緱澶嶇敤銆傞攢姣佹棫瀹炰緥涓嶄細绉婚櫎鍚岀被鍨嬫柊闈㈡澘鐨勬敞鍐屼俊鎭€?
+     * 鍘熺敓灞傞攢姣佸け璐ユ椂锛屼笉浼氫娇浠嶆湁鏁堢殑灏佽瀵硅薄澶辨晥锛屼篃涓嶄細绉婚櫎鍏舵敞鍐屼俊鎭紝鍙厛澶勭悊閿欒鍐嶉噸璇曘€?
+     * 绐楀彛閿€姣佸け璐ユ部鐢ㄧ幇鏈夐潰鏉挎搷浣滅殑閿欒鐮佹槧灏勶紝杩斿洖閿欒鐮?銆?
      *
-     * @param { Panel } panel - 要销毁的面板对象。
-     * @param { AsyncCallback<void> } callback - 回调函数。当输入法面板销毁成功，err为undefined，否则为错误对象。
+     * @param { Panel } panel - 瑕侀攢姣佺殑闈㈡澘瀵硅薄銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋杈撳叆娉曢潰鏉块攢姣佹垚鍔燂紝err涓簎ndefined锛屽惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800008 - Failed to initialize or submit the asynchronous operation.
@@ -1217,22 +1217,22 @@ declare namespace inputMethodEngine {
     destroyPanel(panel: Panel, callback: AsyncCallback<void>): void;
 
     /**
-     * 销毁输入法面板。使用promise异步回调。
+     * 閿€姣佽緭鍏ユ硶闈㈡澘銆備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br>配对调用：
+     * <br>閰嶅璋冪敤锛?
      * <br>
-     * <br>- 必须与
+     * <br>- 蹇呴』涓?
      * [createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}
-     * 方法配合使用，用于销毁由createPanel()创建的输入法面板。
-     * <br>- 销毁的面板必须是已成功创建的面板对象。
-     * <br>- 未正确销毁面板会导致资源泄漏，建议在面板使用完毕后及时调用destroyPanel()释放资源。
+     * 鏂规硶閰嶅悎浣跨敤锛岀敤浜庨攢姣佺敱createPanel()鍒涘缓鐨勮緭鍏ユ硶闈㈡澘銆?
+     * <br>- 閿€姣佺殑闈㈡澘蹇呴』鏄凡鎴愬姛鍒涘缓鐨勯潰鏉垮璞°€?
+     * <br>- 鏈纭攢姣侀潰鏉夸細瀵艰嚧璧勬簮娉勬紡锛屽缓璁湪闈㈡澘浣跨敤瀹屾瘯鍚庡強鏃惰皟鐢╠estroyPanel()閲婃斁璧勬簮銆?
      *
-     * 销毁成功后，面板实例失效，不得复用。销毁旧实例不会移除同类型新面板的注册信息。
-     * 原生层销毁失败时，不会使仍有效的封装对象失效，也不会移除其注册信息，可先处理错误再重试。
-     * 窗口销毁失败沿用现有面板操作的错误码映射，返回错误码1。
+     * 閿€姣佹垚鍔熷悗锛岄潰鏉垮疄渚嬪け鏁堬紝涓嶅緱澶嶇敤銆傞攢姣佹棫瀹炰緥涓嶄細绉婚櫎鍚岀被鍨嬫柊闈㈡澘鐨勬敞鍐屼俊鎭€?
+     * 鍘熺敓灞傞攢姣佸け璐ユ椂锛屼笉浼氫娇浠嶆湁鏁堢殑灏佽瀵硅薄澶辨晥锛屼篃涓嶄細绉婚櫎鍏舵敞鍐屼俊鎭紝鍙厛澶勭悊閿欒鍐嶉噸璇曘€?
+     * 绐楀彛閿€姣佸け璐ユ部鐢ㄧ幇鏈夐潰鏉挎搷浣滅殑閿欒鐮佹槧灏勶紝杩斿洖閿欒鐮?銆?
      *
-     * @param { Panel } panel - 要销毁的面板对象。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { Panel } panel - 瑕侀攢姣佺殑闈㈡澘瀵硅薄銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800008 - Failed to initialize or submit the asynchronous operation.
@@ -1243,141 +1243,141 @@ declare namespace inputMethodEngine {
     destroyPanel(panel: Panel): Promise<void>;
 
     /**
-     * 订阅输入法绑定成功事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曠粦瀹氭垚鍔熶簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { IMAInputStartCallback } callback - 回调函数，返回订阅输入法的KeyboardController和TextInputClient实例。
+     * @param { IMAInputStartCallback } callback - 鍥炶皟鍑芥暟锛岃繑鍥炶闃呰緭鍏ユ硶鐨凨eyboardController鍜孴extInputClient瀹炰緥銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onInputStart(callback: IMAInputStartCallback): void;
     /**
-     * 取消订阅输入法绑定成功事件。
+     * 鍙栨秷璁㈤槄杈撳叆娉曠粦瀹氭垚鍔熶簨浠躲€?
      *
-     * @param { IMAInputStartCallback } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { IMAInputStartCallback } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offInputStart(callback?: IMAInputStartCallback): void;
 
     /**
-     * 订阅停止输入法应用事件。使用callback异步回调。
+     * 璁㈤槄鍋滄杈撳叆娉曞簲鐢ㄤ簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } callback - 系统要求输入法终止输入流程时触发的回调函数，无入参，用于执行输入停止后的清理逻辑（如隐藏键盘、释放资源等）。
+     * @param { Callback<void> } callback - 绯荤粺瑕佹眰杈撳叆娉曠粓姝㈣緭鍏ユ祦绋嬫椂瑙﹀彂鐨勫洖璋冨嚱鏁帮紝鏃犲叆鍙傦紝鐢ㄤ簬鎵ц杈撳叆鍋滄鍚庣殑娓呯悊閫昏緫锛堝闅愯棌閿洏銆侀噴鏀捐祫婧愮瓑锛夈€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onInputStop(callback: Callback<void>): void;
     /**
-     * 取消订阅输入法输入停止（[inputStop]{@link inputMethodEngine.InputMethodAbility.onInputStop(callback: Callback<void>)}）事件，停止监听
-     * 系统要求输入法终止输入流程的触发动作。
+     * 鍙栨秷璁㈤槄杈撳叆娉曡緭鍏ュ仠姝紙[inputStop]{@link inputMethodEngine.InputMethodAbility.onInputStop(callback: Callback<void>)}锛変簨浠讹紝鍋滄鐩戝惉
+     * 绯荤粺瑕佹眰杈撳叆娉曠粓姝㈣緭鍏ユ祦绋嬬殑瑙﹀彂鍔ㄤ綔銆?
      *
-     * @param { Callback<void> } callback - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<void> } callback - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offInputStop(callback: Callback<void>): void;
 
     /**
-     * 订阅设置调用窗口事件。使用callback异步回调。
+     * 璁㈤槄璁剧疆璋冪敤绐楀彛浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<int> } callback - 回调函数，返回调用方窗口的Id。
+     * @param { Callback<int> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炶皟鐢ㄦ柟绐楀彛鐨処d銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onSetCallingWindow(callback: Callback<int>): void;
     /**
-     * 取消订阅编辑框设置调用窗口 ID（
-     * [setCallingWindow]{@link inputMethodEngine.InputMethodAbility.onSetCallingWindow(callback: Callback<int>)}）事件，停止监
-     * 听编辑框设置调用窗口标识的触发动作。
+     * 鍙栨秷璁㈤槄缂栬緫妗嗚缃皟鐢ㄧ獥鍙?ID锛?
+     * [setCallingWindow]{@link inputMethodEngine.InputMethodAbility.onSetCallingWindow(callback: Callback<int>)}锛変簨浠讹紝鍋滄鐩?
+     * 鍚紪杈戞璁剧疆璋冪敤绐楀彛鏍囪瘑鐨勮Е鍙戝姩浣溿€?
      *
-     * @param { Callback<int> } callback - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<int> } callback - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offSetCallingWindow(callback: Callback<int>): void;
 
     /**
-     * 订阅输入法软键盘显示或隐藏事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曡蒋閿洏鏄剧ず鎴栭殣钘忎簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } callback - 回调函数。
+     * @param { Callback<void> } callback - 鍥炶皟鍑芥暟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onKeyboardShow(callback: Callback<void>): void;
     /**
-     * 取消订阅输入法事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曚簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } [callback] - 回调函数。
+     * @param { Callback<void> } [callback] - 鍥炶皟鍑芥暟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offKeyboardShow(callback?: Callback<void>): void;
 
     /**
-     * 订阅输入法软键盘显示或隐藏事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曡蒋閿洏鏄剧ず鎴栭殣钘忎簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } callback - 回调函数。
+     * @param { Callback<void> } callback - 鍥炶皟鍑芥暟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onKeyboardHide(callback: Callback<void>): void;
     /**
-     * 取消订阅输入法键盘隐藏（[keyboardHide]{@link inputMethodEngine.InputMethodAbility.onKeyboardHide(callback: Callback<void>)}）事
-     * 件，停止监听输入法键盘隐藏的触发动作。
+     * 鍙栨秷璁㈤槄杈撳叆娉曢敭鐩橀殣钘忥紙[keyboardHide]{@link inputMethodEngine.InputMethodAbility.onKeyboardHide(callback: Callback<void>)}锛変簨
+     * 浠讹紝鍋滄鐩戝惉杈撳叆娉曢敭鐩橀殣钘忕殑瑙﹀彂鍔ㄤ綔銆?
      *
-     * @param { Callback<void> } [callback] - 系统通知切换输入子类型时触发的特定回调函数。
+     * @param { Callback<void> } [callback] - 绯荤粺閫氱煡鍒囨崲杈撳叆瀛愮被鍨嬫椂瑙﹀彂鐨勭壒瀹氬洖璋冨嚱鏁般€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offKeyboardHide(callback?: Callback<void>): void;
 
     /**
-     * 订阅设置输入法子类型事件。使用callback异步回调。
+     * 璁㈤槄璁剧疆杈撳叆娉曞瓙绫诲瀷浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<InputMethodSubtype> } callback - 回调函数，返回设置的输入法子类型。
+     * @param { Callback<InputMethodSubtype> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炶缃殑杈撳叆娉曞瓙绫诲瀷銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onSetSubtype(callback: Callback<InputMethodSubtype>): void;
     /**
-     * 取消订阅输入法软键盘显示或隐藏事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曡蒋閿洏鏄剧ず鎴栭殣钘忎簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<InputMethodSubtype> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<InputMethodSubtype> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offSetSubtype(callback?: Callback<InputMethodSubtype>): void;
 
     /**
-     * 订阅输入法安全模式改变类型事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曞畨鍏ㄦā寮忔敼鍙樼被鍨嬩簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<SecurityMode> } callback - 回调函数，返回当前输入法应用的安全模式。
+     * @param { Callback<SecurityMode> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炲綋鍓嶈緭鍏ユ硶搴旂敤鐨勫畨鍏ㄦā寮忋€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onSecurityModeChange(callback: Callback<SecurityMode>): void;
     /**
-     * 取消订阅输入法安全模式改变类型事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曞畨鍏ㄦā寮忔敼鍙樼被鍨嬩簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<SecurityMode> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<SecurityMode> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offSecurityModeChange(callback?: Callback<SecurityMode>): void;
 
     /**
-     * 订阅输入法私有数据事件。使用callback异步回调。
+     * 璁㈤槄杈撳叆娉曠鏈夋暟鎹簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<Record<string, CommandDataType>> } callback - 回调函数，返回向输入法应用发送的私有数据。
+     * @param { Callback<Record<string, CommandDataType>> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炲悜杈撳叆娉曞簲鐢ㄥ彂閫佺殑绉佹湁鏁版嵁銆?
      * @throws { BusinessError } 12800010 - not the preconfigured default input method.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onPrivateCommand(callback: Callback<Record<string, CommandDataType>>): void;
     /**
-     * 取消订阅输入法私有数据事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄杈撳叆娉曠鏈夋暟鎹簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<Record<string, CommandDataType>> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<Record<string, CommandDataType>> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @throws { BusinessError } 12800010 - not the preconfigured default input method.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
@@ -1385,9 +1385,9 @@ declare namespace inputMethodEngine {
     offPrivateCommand(callback?: Callback<Record<string, CommandDataType>>): void;
 
     /**
-     * 订阅编辑框对应窗口所在屏幕ID变化。使用callback异步回调。
+     * 璁㈤槄缂栬緫妗嗗搴旂獥鍙ｆ墍鍦ㄥ睆骞旾D鍙樺寲銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<int> } callback - 回调函数，返回编辑框设置对应窗口屏幕ID。
+     * @param { Callback<int> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炵紪杈戞璁剧疆瀵瑰簲绐楀彛灞忓箷ID銆?
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the capability;
      * 2. The chip does not support the capability; 3. A dependent service feature is not supported.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -1395,26 +1395,26 @@ declare namespace inputMethodEngine {
      */
     onCallingDisplayDidChange(callback: Callback<int>): void;
     /**
-     * 取消编辑框对应窗口所在屏幕ID变化。使用callback异步回调。
+     * 鍙栨秷缂栬緫妗嗗搴旂獥鍙ｆ墍鍦ㄥ睆骞旾D鍙樺寲銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<int> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<int> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offCallingDisplayDidChange(callback?: Callback<int>): void;
 
     /**
-     * 订阅编辑框应用发送“清空候选词”事件到输入法。使用callback异步回调。
+     * 璁㈤槄缂栬緫妗嗗簲鐢ㄥ彂閫佲€滄竻绌哄€欓€夎瘝鈥濅簨浠跺埌杈撳叆娉曘€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } callback - 回调函数。
+     * @param { Callback<void> } callback - 鍥炶皟鍑芥暟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onDiscardTypingText(callback: Callback<void>): void;
     /**
-     * 取消订阅编辑框应用发送“清空候选词”事件到输入法。使用callback异步回调。
+     * 鍙栨秷璁㈤槄缂栬緫妗嗗簲鐢ㄥ彂閫佲€滄竻绌哄€欓€夎瘝鈥濅簨浠跺埌杈撳叆娉曘€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<void> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
@@ -1422,13 +1422,13 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 下列API示例中都需使用
+   * 涓嬪垪API绀轰緥涓兘闇€浣跨敤
    * [on('inputStart')]{@link inputMethodEngine.InputMethodEngine.on( type: 'inputStart', callback: (kbController: KeyboardController, textInputClient: TextInputClient) => void )}
-   * 回调获取到TextInputClient实例，再通过此实例调用对应方法。
+   * 鍥炶皟鑾峰彇鍒癟extInputClient瀹炰緥锛屽啀閫氳繃姝ゅ疄渚嬭皟鐢ㄥ搴旀柟娉曘€?
    * <br>
-   * <br> > **说明：**
+   * <br> > **璇存槑锛?*
    * <br> >
-   * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+   * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamiconly
@@ -1437,15 +1437,15 @@ declare namespace inputMethodEngine {
    */
   interface TextInputClient {
     /**
-     * 发送功能键。使用callback异步回调。
+     * 鍙戦€佸姛鑳介敭銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } action - 功能键键值。<br/>- 当值为0时，表示无效按键；<br/>- 当值为1时，表示确认键（即回车键）。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当功能键发送成功，err为undefined，data为true；当功能键发送失败，err为undefined，data为
-     *     false；否则为错误对象。
+     * @param { number } action - 鍔熻兘閿敭鍊笺€?br/>- 褰撳€间负0鏃讹紝琛ㄧず鏃犳晥鎸夐敭锛?br/>- 褰撳€间负1鏃讹紝琛ㄧず纭閿紙鍗冲洖杞﹂敭锛夈€?
+     * @param { AsyncCallback<boolean> } callback - 鍥炶皟鍑芥暟銆傚綋鍔熻兘閿彂閫佹垚鍔燂紝err涓簎ndefined锛宒ata涓簍rue锛涘綋鍔熻兘閿彂閫佸け璐ワ紝err涓簎ndefined锛宒ata涓?
+     *     false锛涘惁鍒欎负閿欒瀵硅薄銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1454,14 +1454,14 @@ declare namespace inputMethodEngine {
     sendKeyFunction(action: number, callback: AsyncCallback<boolean>): void;
 
     /**
-     * 发送功能键。使用promise异步回调。
+     * 鍙戦€佸姛鑳介敭銆備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } action - 功能键键值。<br/>当值为0时，表示无效按键；<br/>当值为1时，表示确认键（即回车键）。
-     * @returns { Promise<boolean> } Promise对象。返回true表示发送功能键成功；返回false表示发送功能键失败。
+     * @param { number } action - 鍔熻兘閿敭鍊笺€?br/>褰撳€间负0鏃讹紝琛ㄧず鏃犳晥鎸夐敭锛?br/>褰撳€间负1鏃讹紝琛ㄧず纭閿紙鍗冲洖杞﹂敭锛夈€?
+     * @returns { Promise<boolean> } Promise瀵硅薄銆傝繑鍥瀟rue琛ㄧず鍙戦€佸姛鑳介敭鎴愬姛锛涜繑鍥瀎alse琛ㄧず鍙戦€佸姛鑳介敭澶辫触銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1470,19 +1470,19 @@ declare namespace inputMethodEngine {
     sendKeyFunction(action: number): Promise<boolean>;
 
     /**
-     * 删除光标前固定长度的文本。使用callback异步回调。
+     * 鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：实现退格键功能、逐字删除输入、删除错误的输入、实现自定义删除逻辑等。
+     * <br>浣跨敤鍦烘櫙锛氬疄鐜伴€€鏍奸敭鍔熻兘銆侀€愬瓧鍒犻櫎杈撳叆銆佸垹闄ら敊璇殑杈撳叆銆佸疄鐜拌嚜瀹氫箟鍒犻櫎閫昏緫绛夈€?
      * <br>
-     * <br> 使用后效果：成功时返回true，编辑框中光标前指定长度的文本被删除。
+     * <br> 浣跨敤鍚庢晥鏋滐細鎴愬姛鏃惰繑鍥瀟rue锛岀紪杈戞涓厜鏍囧墠鎸囧畾闀垮害鐨勬枃鏈鍒犻櫎銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } length - 文本长度。不能小于0。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当光标前固定长度的文本删除成功，err为undefined，data为true；当光标前固定长度的文本删除失败，err为
-     *     undefined，data为false；否则为错误对象。
+     * @param { number } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<boolean> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰鍒犻櫎鎴愬姛锛宔rr涓簎ndefined锛宒ata涓簍rue锛涘綋鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰鍒犻櫎澶辫触锛宔rr涓?
+     *     undefined锛宒ata涓篺alse锛涘惁鍒欎负閿欒瀵硅薄銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1491,15 +1491,15 @@ declare namespace inputMethodEngine {
     deleteForward(length: number, callback: AsyncCallback<boolean>): void;
 
     /**
-     * 删除光标前固定长度的文本。使用promise异步回调。
+     * 鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } length - 文本长度。不能小于0。
-     * @returns { Promise<boolean> } Promise对象。resolve返回true表示删除光标前固定长度的文本成功；resolve返回false表示删除光标前固定长度的文本失败；reject时抛出错误对
-     *     象，表示执行过程中发生错误。
+     * @param { number } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { Promise<boolean> } Promise瀵硅薄銆俽esolve杩斿洖true琛ㄧず鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰鎴愬姛锛況esolve杩斿洖false琛ㄧず鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰澶辫触锛況eject鏃舵姏鍑洪敊璇
+     *     璞★紝琛ㄧず鎵ц杩囩▼涓彂鐢熼敊璇€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1508,18 +1508,18 @@ declare namespace inputMethodEngine {
     deleteForward(length: number): Promise<boolean>;
 
     /**
-     * 删除光标后固定长度的文本。使用callback异步回调。
+     * 鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：实现删除键功能、删除光标后的字符、快速修正输入、实现自定义删除逻辑等。
+     * <br>浣跨敤鍦烘櫙锛氬疄鐜板垹闄ら敭鍔熻兘銆佸垹闄ゅ厜鏍囧悗鐨勫瓧绗︺€佸揩閫熶慨姝ｈ緭鍏ャ€佸疄鐜拌嚜瀹氫箟鍒犻櫎閫昏緫绛夈€?
      * <br>
-     * <br>使用后效果：成功时返回true，编辑框中光标后指定长度的文本被删除。
+     * <br>浣跨敤鍚庢晥鏋滐細鎴愬姛鏃惰繑鍥瀟rue锛岀紪杈戞涓厜鏍囧悗鎸囧畾闀垮害鐨勬枃鏈鍒犻櫎銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } length - 文本长度。不能小于0。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当光标后固定长度的文本删除成功，err为undefined，data为true；否则为错误对象。
+     * @param { number } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<boolean> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰鍒犻櫎鎴愬姛锛宔rr涓簎ndefined锛宒ata涓簍rue锛涘惁鍒欎负閿欒瀵硅薄銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1528,14 +1528,14 @@ declare namespace inputMethodEngine {
     deleteBackward(length: number, callback: AsyncCallback<boolean>): void;
 
     /**
-     * 删除光标后固定长度的文本。使用promise异步回调。
+     * 鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } length - 文本长度。不能小于0。
-     * @returns { Promise<boolean> } Promise对象。返回true表示删除光标后固定长度的文本成功；返回false表示删除光标后固定长度的文本失败。
+     * @param { number } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { Promise<boolean> } Promise瀵硅薄銆傝繑鍥瀟rue琛ㄧず鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰鎴愬姛锛涜繑鍥瀎alse琛ㄧず鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰澶辫触銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1544,18 +1544,18 @@ declare namespace inputMethodEngine {
     deleteBackward(length: number): Promise<boolean>;
 
     /**
-     * 插入文本。使用callback异步回调。
+     * 鎻掑叆鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：插入候选词、插入特殊符号、实现文本自动补全、快速插入常用短语等。
+     * <br>浣跨敤鍦烘櫙锛氭彃鍏ュ€欓€夎瘝銆佹彃鍏ョ壒娈婄鍙枫€佸疄鐜版枃鏈嚜鍔ㄨˉ鍏ㄣ€佸揩閫熸彃鍏ュ父鐢ㄧ煭璇瓑銆?
      * <br>
-     * <br>使用后效果：成功时返回true，文本已插入到编辑框光标位置。
+     * <br>浣跨敤鍚庢晥鏋滐細鎴愬姛鏃惰繑鍥瀟rue锛屾枃鏈凡鎻掑叆鍒扮紪杈戞鍏夋爣浣嶇疆銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { string } text - 文本。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当文本插入成功，err为undefined，data为true；否则为错误对象。
+     * @param { string } text - 鏂囨湰銆?
+     * @param { AsyncCallback<boolean> } callback - 鍥炶皟鍑芥暟銆傚綋鏂囨湰鎻掑叆鎴愬姛锛宔rr涓簎ndefined锛宒ata涓簍rue锛涘惁鍒欎负閿欒瀵硅薄銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1564,14 +1564,14 @@ declare namespace inputMethodEngine {
     insertText(text: string, callback: AsyncCallback<boolean>): void;
 
     /**
-     * 插入文本。使用promise异步回调。
+     * 鎻掑叆鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { string } text - 文本。
-     * @returns { Promise<boolean> } Promise对象。返回true表示插入文本成功；返回false表示插入文本失败。
+     * @param { string } text - 鏂囨湰銆?
+     * @returns { Promise<boolean> } Promise瀵硅薄銆傝繑鍥瀟rue琛ㄧず鎻掑叆鏂囨湰鎴愬姛锛涜繑鍥瀎alse琛ㄧず鎻掑叆鏂囨湰澶辫触銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1580,18 +1580,18 @@ declare namespace inputMethodEngine {
     insertText(text: string): Promise<boolean>;
 
     /**
-     * 获取光标前固定长度的文本。使用callback异步回调。
+     * 鑾峰彇鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：分析已输入文本内容以提供智能补全建议、检查文本格式、实现文本预测功能、实现文本语义分析等。
+     * <br>浣跨敤鍦烘櫙锛氬垎鏋愬凡杈撳叆鏂囨湰鍐呭浠ユ彁渚涙櫤鑳借ˉ鍏ㄥ缓璁€佹鏌ユ枃鏈牸寮忋€佸疄鐜版枃鏈娴嬪姛鑳姐€佸疄鐜版枃鏈涔夊垎鏋愮瓑銆?
      * <br>
-     * <br>使用后效果：成功时返回光标前指定长度的文本字符串，输入法应用可据此更新候选词或输入建议。
+     * <br>浣跨敤鍚庢晥鏋滐細鎴愬姛鏃惰繑鍥炲厜鏍囧墠鎸囧畾闀垮害鐨勬枃鏈瓧绗︿覆锛岃緭鍏ユ硶搴旂敤鍙嵁姝ゆ洿鏂板€欓€夎瘝鎴栬緭鍏ュ缓璁€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } length - 文本长度。不能小于0。
-     * @param { AsyncCallback<string> } callback - 回调函数。当光标前固定长度的文本获取成功，err为undefined，data为获取到的文本；否则为错误对象。
+     * @param { number } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<string> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰鑾峰彇鎴愬姛锛宔rr涓簎ndefined锛宒ata涓鸿幏鍙栧埌鐨勬枃鏈紱鍚﹀垯涓洪敊璇璞°€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1600,14 +1600,14 @@ declare namespace inputMethodEngine {
     getForward(length: number, callback: AsyncCallback<string>): void;
 
     /**
-     * 获取光标前固定长度的文本。使用promise异步回调。
+     * 鑾峰彇鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } length - 文本长度。不能小于0。
-     * @returns { Promise<string> } Promise对象，返回光标前固定长度的文本。
+     * @param { number } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { Promise<string> } Promise瀵硅薄锛岃繑鍥炲厜鏍囧墠鍥哄畾闀垮害鐨勬枃鏈€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1616,14 +1616,14 @@ declare namespace inputMethodEngine {
     getForward(length: number): Promise<string>;
 
     /**
-     * 获取光标后固定长度的文本。使用callback异步回调。
+     * 鑾峰彇鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } length - 文本长度。不能小于0。
-     * @param { AsyncCallback<string> } callback - 回调函数。当光标后固定长度的文本获取成功，err为undefined，data为获取到的文本；否则为错误对象。
+     * @param { number } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<string> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰鑾峰彇鎴愬姛锛宔rr涓簎ndefined锛宒ata涓鸿幏鍙栧埌鐨勬枃鏈紱鍚﹀垯涓洪敊璇璞°€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1632,14 +1632,14 @@ declare namespace inputMethodEngine {
     getBackward(length: number, callback: AsyncCallback<string>): void;
 
     /**
-     * 获取光标后固定长度的文本。使用promise异步回调。
+     * 鑾峰彇鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { number } length - 文本长度。不能小于0。
-     * @returns { Promise<string> } Promise对象，返回光标后固定长度的文本。
+     * @param { number } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { Promise<string> } Promise瀵硅薄锛岃繑鍥炲厜鏍囧悗鍥哄畾闀垮害鐨勬枃鏈€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1648,17 +1648,17 @@ declare namespace inputMethodEngine {
     getBackward(length: number): Promise<string>;
 
     /**
-     * 获取编辑框属性值。使用callback异步回调。
+     * 鑾峰彇缂栬緫妗嗗睘鎬у€笺€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：根据编辑框类型调整输入法界面、根据编辑框配置提供不同的输入建议、实现特定输入逻辑、适配不同类型的输入框等。
+     * <br>浣跨敤鍦烘櫙锛氭牴鎹紪杈戞绫诲瀷璋冩暣杈撳叆娉曠晫闈€佹牴鎹紪杈戞閰嶇疆鎻愪緵涓嶅悓鐨勮緭鍏ュ缓璁€佸疄鐜扮壒瀹氳緭鍏ラ€昏緫銆侀€傞厤涓嶅悓绫诲瀷鐨勮緭鍏ユ绛夈€?
      * <br>
-     * <br>使用后效果：返回编辑框属性信息（包括inputPattern输入类型和enterKeyType回车键类型），输入法应用据此调整键盘布局。
+     * <br>浣跨敤鍚庢晥鏋滐細杩斿洖缂栬緫妗嗗睘鎬т俊鎭紙鍖呮嫭inputPattern杈撳叆绫诲瀷鍜宔nterKeyType鍥炶溅閿被鍨嬶級锛岃緭鍏ユ硶搴旂敤鎹璋冩暣閿洏甯冨眬銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @param { AsyncCallback<EditorAttribute> } callback - 回调函数。当编辑框的属性值获取成功，err为undefined，data为编辑框属性值；否则为错误对象。
+     * @param { AsyncCallback<EditorAttribute> } callback - 鍥炶皟鍑芥暟銆傚綋缂栬緫妗嗙殑灞炴€у€艰幏鍙栨垚鍔燂紝err涓簎ndefined锛宒ata涓虹紪杈戞灞炴€у€硷紱鍚﹀垯涓洪敊璇璞°€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1667,13 +1667,13 @@ declare namespace inputMethodEngine {
     getEditorAttribute(callback: AsyncCallback<EditorAttribute>): void;
 
     /**
-     * 获取编辑框属性值。使用promise异步回调。
+     * 鑾峰彇缂栬緫妗嗗睘鎬у€笺€備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 从 API version 8开始支持，从API version 9开始废弃。
+     * <br> > 浠?API version 8寮€濮嬫敮鎸侊紝浠嶢PI version 9寮€濮嬪簾寮冦€?
      *
-     * @returns { Promise<EditorAttribute> } Promise对象，返回编辑框属性值。
+     * @returns { Promise<EditorAttribute> } Promise瀵硅薄锛岃繑鍥炵紪杈戞灞炴€у€笺€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -1683,53 +1683,53 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * InputClient是输入法客户端对象，代表当前绑定到输入法应用的编辑框客户端。InputClient实例通过InputMethodAbility的
+   * InputClient鏄緭鍏ユ硶瀹㈡埛绔璞★紝浠ｈ〃褰撳墠缁戝畾鍒拌緭鍏ユ硶搴旂敤鐨勭紪杈戞瀹㈡埛绔€侷nputClient瀹炰緥閫氳繃InputMethodAbility鐨?
    * [on('inputStart')]{@link inputMethodEngine.InputMethodAbility.on(type: 'inputStart', callback: (kbController: KeyboardController, inputClient: InputClient) => void)}
-   * 事件回调获取，每个绑定事件对应一个InputClient实例，输入法应用通过该实例与编辑框进行文本交互。
+   * 浜嬩欢鍥炶皟鑾峰彇锛屾瘡涓粦瀹氫簨浠跺搴斾竴涓狪nputClient瀹炰緥锛岃緭鍏ユ硶搴旂敤閫氳繃璇ュ疄渚嬩笌缂栬緫妗嗚繘琛屾枃鏈氦浜掋€?
    * <br>
-   * <br>核心功能概述：
+   * <br>鏍稿績鍔熻兘姒傝堪锛?
    * <br>
-   * <br>- 文本获取：通过[getForward]{@link inputMethodEngine.InputClient.getForward(length: int, callback: AsyncCallback<string>)}
-   * /[getForwardSync]{@link inputMethodEngine.InputClient.getForwardSync}获取光标前的文本，通过
+   * <br>- 鏂囨湰鑾峰彇锛氶€氳繃[getForward]{@link inputMethodEngine.InputClient.getForward(length: int, callback: AsyncCallback<string>)}
+   * /[getForwardSync]{@link inputMethodEngine.InputClient.getForwardSync}鑾峰彇鍏夋爣鍓嶇殑鏂囨湰锛岄€氳繃
    * [getBackward]{@link inputMethodEngine.InputClient.getBackward(length: int, callback: AsyncCallback<string>)}/
-   * [getBackwardSync]{@link inputMethodEngine.InputClient.getBackwardSync}获取光标后的文本，用于分析已输入内容并提供智能补全。
-   * <br>- 文本编辑：通过
+   * [getBackwardSync]{@link inputMethodEngine.InputClient.getBackwardSync}鑾峰彇鍏夋爣鍚庣殑鏂囨湰锛岀敤浜庡垎鏋愬凡杈撳叆鍐呭骞舵彁渚涙櫤鑳借ˉ鍏ㄣ€?
+   * <br>- 鏂囨湰缂栬緫锛氶€氳繃
    * [insertText]{@link inputMethodEngine.InputClient.insertText(text: string, callback: AsyncCallback<boolean>)}/
-   * [insertTextSync]{@link inputMethodEngine.InputClient.insertTextSync}插入文本，通过
+   * [insertTextSync]{@link inputMethodEngine.InputClient.insertTextSync}鎻掑叆鏂囨湰锛岄€氳繃
    * [deleteForward]{@link inputMethodEngine.InputClient.deleteForward(length: int, callback: AsyncCallback<boolean>)}/
-   * [deleteForwardSync]{@link inputMethodEngine.InputClient.deleteForwardSync}删除光标前的文本，通过
+   * [deleteForwardSync]{@link inputMethodEngine.InputClient.deleteForwardSync}鍒犻櫎鍏夋爣鍓嶇殑鏂囨湰锛岄€氳繃
    * [deleteBackward]{@link inputMethodEngine.InputClient.deleteBackward(length: int, callback: AsyncCallback<boolean>)}
-   * /[deleteBackwardSync]{@link inputMethodEngine.InputClient.deleteBackwardSync}删除光标后的文本。
-   * <br>- 功能键与光标：通过
+   * /[deleteBackwardSync]{@link inputMethodEngine.InputClient.deleteBackwardSync}鍒犻櫎鍏夋爣鍚庣殑鏂囨湰銆?
+   * <br>- 鍔熻兘閿笌鍏夋爣锛氶€氳繃
    * [sendKeyFunction]{@link inputMethodEngine.InputClient.sendKeyFunction(action: int, callback: AsyncCallback<boolean>)}
-   * 发送功能键（如回车键），通过
+   * 鍙戦€佸姛鑳介敭锛堝鍥炶溅閿級锛岄€氳繃
    * [moveCursor]{@link inputMethodEngine.InputClient.moveCursor(direction: int, callback: AsyncCallback<void>)}/
-   * [moveCursorSync]{@link inputMethodEngine.InputClient.moveCursorSync}移动光标。
-   * <br>- 选区操作：通过
+   * [moveCursorSync]{@link inputMethodEngine.InputClient.moveCursorSync}绉诲姩鍏夋爣銆?
+   * <br>- 閫夊尯鎿嶄綔锛氶€氳繃
    * [selectByRange]{@link inputMethodEngine.InputClient.selectByRange(range: Range, callback: AsyncCallback<void>)}/
-   * [selectByRangeSync]{@link inputMethodEngine.InputClient.selectByRangeSync}按范围选中文本，通过
+   * [selectByRangeSync]{@link inputMethodEngine.InputClient.selectByRangeSync}鎸夎寖鍥撮€変腑鏂囨湰锛岄€氳繃
    * [selectByMovement]{@link inputMethodEngine.InputClient.selectByMovement(movement: Movement, callback: AsyncCallback<void>)}
-   * /[selectByMovementSync]{@link inputMethodEngine.InputClient.selectByMovementSync}按方向选中文本。
-   * <br>- 编辑框属性：通过
+   * /[selectByMovementSync]{@link inputMethodEngine.InputClient.selectByMovementSync}鎸夋柟鍚戦€変腑鏂囨湰銆?
+   * <br>- 缂栬緫妗嗗睘鎬э細閫氳繃
    * [getEditorAttribute]{@link inputMethodEngine.InputClient.getEditorAttribute(callback: AsyncCallback<EditorAttribute>)}
-   * /[getEditorAttributeSync]{@link inputMethodEngine.InputClient.getEditorAttributeSync()}获取编辑框属性信息（输入类型、回车键类型等），据此调整键
-   * 盘布局。
-   * <br>- 文本预览：通过[setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText}/
-   * [setPreviewTextSync]{@link inputMethodEngine.InputClient.setPreviewTextSync}设置预览文本，通过
+   * /[getEditorAttributeSync]{@link inputMethodEngine.InputClient.getEditorAttributeSync()}鑾峰彇缂栬緫妗嗗睘鎬т俊鎭紙杈撳叆绫诲瀷銆佸洖杞﹂敭绫诲瀷绛夛級锛屾嵁姝よ皟鏁撮敭
+   * 鐩樺竷灞€銆?
+   * <br>- 鏂囨湰棰勮锛氶€氳繃[setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText}/
+   * [setPreviewTextSync]{@link inputMethodEngine.InputClient.setPreviewTextSync}璁剧疆棰勮鏂囨湰锛岄€氳繃
    * [finishTextPreview]{@link inputMethodEngine.InputClient.finishTextPreview}/
-   * [finishTextPreviewSync]{@link inputMethodEngine.InputClient.finishTextPreviewSync}结束文本预览。
-   * <br>- 私有通信：通过[sendPrivateCommand]{@link inputMethodEngine.InputClient.sendPrivateCommand}向应用发送私有命令，通过
+   * [finishTextPreviewSync]{@link inputMethodEngine.InputClient.finishTextPreviewSync}缁撴潫鏂囨湰棰勮銆?
+   * <br>- 绉佹湁閫氫俊锛氶€氳繃[sendPrivateCommand]{@link inputMethodEngine.InputClient.sendPrivateCommand}鍚戝簲鐢ㄥ彂閫佺鏈夊懡浠わ紝閫氳繃
    * [sendMessage]{@link inputMethodEngine.InputClient.sendMessage}/
-   * [recvMessage]{@link inputMethodEngine.InputClient.recvMessage}进行消息通信。
+   * [recvMessage]{@link inputMethodEngine.InputClient.recvMessage}杩涜娑堟伅閫氫俊銆?
    * <br>
-   * <br>注意事项：
+   * <br>娉ㄦ剰浜嬮」锛?
    * <br>
-   * <br>- InputClient实例与当前绑定的编辑框关联，当编辑框失去焦点或输入法解绑时，该实例可能失效。
-   * <br>- 同名Sync后缀接口为同步接口，阻塞主线程，容易影响UI交互，需谨慎使用。
+   * <br>- InputClient瀹炰緥涓庡綋鍓嶇粦瀹氱殑缂栬緫妗嗗叧鑱旓紝褰撶紪杈戞澶卞幓鐒︾偣鎴栬緭鍏ユ硶瑙ｇ粦鏃讹紝璇ュ疄渚嬪彲鑳藉け鏁堛€?
+   * <br>- 鍚屽悕Sync鍚庣紑鎺ュ彛涓哄悓姝ユ帴鍙ｏ紝闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆?
    * <br>
-   * <br>下列API均需使用
+   * <br>涓嬪垪API鍧囬渶浣跨敤
    * [on('inputStart')]{@link inputMethodEngine.InputMethodAbility.on(type: 'inputStart', callback: (kbController: KeyboardController, inputClient: InputClient) => void)}
-   * 获取到InputClient实例后，通过实例调用。
+   * 鑾峰彇鍒癐nputClient瀹炰緥鍚庯紝閫氳繃瀹炰緥璋冪敤銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 9 dynamic
@@ -1737,11 +1737,11 @@ declare namespace inputMethodEngine {
    */
   interface InputClient {
     /**
-     * 发送功能键。使用callback异步回调。
+     * 鍙戦€佸姛鑳介敭銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { int } action - 功能键键值。<br/>- 当值为0时，表示无效按键。<br/>- 当值为1时，表示确认键（即回车键）。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当功能键发送成功，err为undefined，data为true；当功能键发送失败，err为undefined，data为
-     *     false；否则为错误对象。
+     * @param { int } action - 鍔熻兘閿敭鍊笺€?br/>- 褰撳€间负0鏃讹紝琛ㄧず鏃犳晥鎸夐敭銆?br/>- 褰撳€间负1鏃讹紝琛ㄧず纭閿紙鍗冲洖杞﹂敭锛夈€?
+     * @param { AsyncCallback<boolean> } callback - 鍥炶皟鍑芥暟銆傚綋鍔熻兘閿彂閫佹垚鍔燂紝err涓簎ndefined锛宒ata涓簍rue锛涘綋鍔熻兘閿彂閫佸け璐ワ紝err涓簎ndefined锛宒ata涓?
+     *     false锛涘惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -1754,10 +1754,10 @@ declare namespace inputMethodEngine {
     sendKeyFunction(action: int, callback: AsyncCallback<boolean>): void;
 
     /**
-     * 发送功能键。使用promise异步回调。
+     * 鍙戦€佸姛鑳介敭銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { int } action - 功能键键值。<br/>当值为0时，表示无效按键；<br/>当值为1时，表示确认键（即回车键）。
-     * @returns { Promise<boolean> } Promise对象。resolve返回true表示功能键发送成功；resolve返回false表示功能键发送失败；reject时抛出错误对象，表示执行过程中发生错误。
+     * @param { int } action - 鍔熻兘閿敭鍊笺€?br/>褰撳€间负0鏃讹紝琛ㄧず鏃犳晥鎸夐敭锛?br/>褰撳€间负1鏃讹紝琛ㄧず纭閿紙鍗冲洖杞﹂敭锛夈€?
+     * @returns { Promise<boolean> } Promise瀵硅薄銆俽esolve杩斿洖true琛ㄧず鍔熻兘閿彂閫佹垚鍔燂紱resolve杩斿洖false琛ㄧず鍔熻兘閿彂閫佸け璐ワ紱reject鏃舵姏鍑洪敊璇璞★紝琛ㄧず鎵ц杩囩▼涓彂鐢熼敊璇€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -1770,15 +1770,15 @@ declare namespace inputMethodEngine {
     sendKeyFunction(action: int): Promise<boolean>;
 
     /**
-     * 删除光标前固定长度的文本。使用callback异步回调。
+     * 鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：实现退格键功能、逐字删除输入、删除错误的输入、实现自定义删除逻辑等。
+     * <br>浣跨敤鍦烘櫙锛氬疄鐜伴€€鏍奸敭鍔熻兘銆侀€愬瓧鍒犻櫎杈撳叆銆佸垹闄ら敊璇殑杈撳叆銆佸疄鐜拌嚜瀹氫箟鍒犻櫎閫昏緫绛夈€?
      * <br>
-     * <br>使用后效果：成功时返回true，编辑框中光标前指定长度的文本被删除。
+     * <br>浣跨敤鍚庢晥鏋滐細鎴愬姛鏃惰繑鍥瀟rue锛岀紪杈戞涓厜鏍囧墠鎸囧畾闀垮害鐨勬枃鏈鍒犻櫎銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当光标前固定长度的文本删除成功，err为undefined，data为true；当光标前固定长度的文本删除失败，err为
-     *     undefined，data为false；否则为错误对象。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<boolean> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰鍒犻櫎鎴愬姛锛宔rr涓簎ndefined锛宒ata涓簍rue锛涘綋鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰鍒犻櫎澶辫触锛宔rr涓?
+     *     undefined锛宒ata涓篺alse锛涘惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1793,11 +1793,11 @@ declare namespace inputMethodEngine {
     deleteForward(length: int, callback: AsyncCallback<boolean>): void;
 
     /**
-     * 删除光标前固定长度的文本。使用promise异步回调。
+     * 鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @returns { Promise<boolean> } Promise对象。resolve返回true表示删除光标前固定长度的文本成功；resolve返回false表示删除光标前固定长度的文本失败；reject时抛出错误对
-     *     象，表示执行过程中发生错误。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { Promise<boolean> } Promise瀵硅薄銆俽esolve杩斿洖true琛ㄧず鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰鎴愬姛锛況esolve杩斿洖false琛ㄧず鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰澶辫触锛況eject鏃舵姏鍑洪敊璇
+     *     璞★紝琛ㄧず鎵ц杩囩▼涓彂鐢熼敊璇€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1812,15 +1812,15 @@ declare namespace inputMethodEngine {
     deleteForward(length: int): Promise<boolean>;
 
     /**
-     * 删除光标前固定长度的文本。
+     * 鍒犻櫎鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
      * <br> > [deleteForward]{@link inputMethodEngine.InputClient.deleteForward(length: int, callback: AsyncCallback<boolean>)}
-     * <br> > 。
+     * <br> > 銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1835,14 +1835,14 @@ declare namespace inputMethodEngine {
     deleteForwardSync(length: int): void;
 
     /**
-     * 删除光标后固定长度的文本。使用callback异步回调。
+     * 鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：实现删除键功能、删除光标后的字符、快速修正输入、实现自定义删除逻辑等。
+     * <br>浣跨敤鍦烘櫙锛氬疄鐜板垹闄ら敭鍔熻兘銆佸垹闄ゅ厜鏍囧悗鐨勫瓧绗︺€佸揩閫熶慨姝ｈ緭鍏ャ€佸疄鐜拌嚜瀹氫箟鍒犻櫎閫昏緫绛夈€?
      * <br>
-     * <br>使用后效果：成功时返回true，编辑框中光标后指定长度的文本被删除。
+     * <br>浣跨敤鍚庢晥鏋滐細鎴愬姛鏃惰繑鍥瀟rue锛岀紪杈戞涓厜鏍囧悗鎸囧畾闀垮害鐨勬枃鏈鍒犻櫎銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当光标后固定长度的文本删除成功，err为undefined，data为true；否则为错误对象。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<boolean> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰鍒犻櫎鎴愬姛锛宔rr涓簎ndefined锛宒ata涓簍rue锛涘惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1857,11 +1857,11 @@ declare namespace inputMethodEngine {
     deleteBackward(length: int, callback: AsyncCallback<boolean>): void;
 
     /**
-     * 删除光标后固定长度的文本。使用promise异步回调。
+     * 鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @returns { Promise<boolean> } Promise对象。resolve返回true表示删除光标后固定长度的文本成功；resolve返回false表示删除光标后固定长度的文本失败；reject时抛出错误对
-     *     象，表示执行过程中发生错误。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { Promise<boolean> } Promise瀵硅薄銆俽esolve杩斿洖true琛ㄧず鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰鎴愬姛锛況esolve杩斿洖false琛ㄧず鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰澶辫触锛況eject鏃舵姏鍑洪敊璇
+     *     璞★紝琛ㄧず鎵ц杩囩▼涓彂鐢熼敊璇€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1876,14 +1876,14 @@ declare namespace inputMethodEngine {
     deleteBackward(length: int): Promise<boolean>;
 
     /**
-     * 删除光标后固定长度的文本。
+     * 鍒犻櫎鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [deleteBackward]{@link inputMethodEngine.InputClient.deleteBackward(length: int)}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [deleteBackward]{@link inputMethodEngine.InputClient.deleteBackward(length: int)}銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1898,14 +1898,14 @@ declare namespace inputMethodEngine {
     deleteBackwardSync(length: int): void;
 
     /**
-     * 插入文本。使用callback异步回调。
+     * 鎻掑叆鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：插入候选词、插入特殊符号、实现文本自动补全、快速插入常用短语等。
+     * <br>浣跨敤鍦烘櫙锛氭彃鍏ュ€欓€夎瘝銆佹彃鍏ョ壒娈婄鍙枫€佸疄鐜版枃鏈嚜鍔ㄨˉ鍏ㄣ€佸揩閫熸彃鍏ュ父鐢ㄧ煭璇瓑銆?
      * <br>
-     * <br>使用后效果：成功时返回true，文本已插入到编辑框光标位置。
+     * <br>浣跨敤鍚庢晥鏋滐細鎴愬姛鏃惰繑鍥瀟rue锛屾枃鏈凡鎻掑叆鍒扮紪杈戞鍏夋爣浣嶇疆銆?
      *
-     * @param { string } text - 文本内容。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当文本插入成功，err为undefined，data为true；否则为错误对象。
+     * @param { string } text - 鏂囨湰鍐呭銆?
+     * @param { AsyncCallback<boolean> } callback - 鍥炶皟鍑芥暟銆傚綋鏂囨湰鎻掑叆鎴愬姛锛宔rr涓簎ndefined锛宒ata涓簍rue锛涘惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1920,10 +1920,10 @@ declare namespace inputMethodEngine {
     insertText(text: string, callback: AsyncCallback<boolean>): void;
 
     /**
-     * 插入文本。使用promise异步回调。
+     * 鎻掑叆鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { string } text - 文本。
-     * @returns { Promise<boolean> } Promise对象。resolve返回true表示插入文本成功；resolve返回false表示插入文本失败；reject时抛出错误对象，表示执行过程中发生错误。
+     * @param { string } text - 鏂囨湰銆?
+     * @returns { Promise<boolean> } Promise瀵硅薄銆俽esolve杩斿洖true琛ㄧず鎻掑叆鏂囨湰鎴愬姛锛況esolve杩斿洖false琛ㄧず鎻掑叆鏂囨湰澶辫触锛況eject鏃舵姏鍑洪敊璇璞★紝琛ㄧず鎵ц杩囩▼涓彂鐢熼敊璇€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1938,14 +1938,14 @@ declare namespace inputMethodEngine {
     insertText(text: string): Promise<boolean>;
 
     /**
-     * 插入文本。
+     * 鎻掑叆鏂囨湰銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [insertText]{@link inputMethodEngine.InputClient.insertText(text: string)}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [insertText]{@link inputMethodEngine.InputClient.insertText(text: string)}銆?
      *
-     * @param { string } text - 文本内容。
+     * @param { string } text - 鏂囨湰鍐呭銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -1960,13 +1960,13 @@ declare namespace inputMethodEngine {
     insertTextSync(text: string): void;
 
     /**
-     * 获取光标前固定长度的文本。使用callback异步回调。
+     * 鑾峰彇鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：分析已输入文本内容以提供智能补全建议、检查文本格式、实现文本预测功能、实现文本语义分析等。
-     * 使用后效果：成功时返回光标前指定长度的文本字符串，输入法应用可据此更新候选词或输入建议。
+     * <br>浣跨敤鍦烘櫙锛氬垎鏋愬凡杈撳叆鏂囨湰鍐呭浠ユ彁渚涙櫤鑳借ˉ鍏ㄥ缓璁€佹鏌ユ枃鏈牸寮忋€佸疄鐜版枃鏈娴嬪姛鑳姐€佸疄鐜版枃鏈涔夊垎鏋愮瓑銆?
+     * 浣跨敤鍚庢晥鏋滐細鎴愬姛鏃惰繑鍥炲厜鏍囧墠鎸囧畾闀垮害鐨勬枃鏈瓧绗︿覆锛岃緭鍏ユ硶搴旂敤鍙嵁姝ゆ洿鏂板€欓€夎瘝鎴栬緭鍏ュ缓璁€?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @param { AsyncCallback<string> } callback - 回调函数。当光标前固定长度的文本获取成功，err为undefined，data为获取到的文本；否则为错误对象。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<string> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰鑾峰彇鎴愬姛锛宔rr涓簎ndefined锛宒ata涓鸿幏鍙栧埌鐨勬枃鏈紱鍚﹀垯涓洪敊璇璞°€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -1981,10 +1981,10 @@ declare namespace inputMethodEngine {
     getForward(length: int, callback: AsyncCallback<string>): void;
 
     /**
-     * 获取光标前固定长度的文本。使用promise异步回调。
+     * 鑾峰彇鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { int } length - 文本长度。不能小于0
-     * @returns { Promise<string> } Promise对象，返回光标前固定长度的文本。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?
+     * @returns { Promise<string> } Promise瀵硅薄锛岃繑鍥炲厜鏍囧墠鍥哄畾闀垮害鐨勬枃鏈€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -1999,15 +1999,15 @@ declare namespace inputMethodEngine {
     getForward(length: int): Promise<string>;
 
     /**
-     * 获取光标前固定长度的文本。
+     * 鑾峰彇鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getForward]{@link inputMethodEngine.InputClient.getForward(length: int)}
-     * <br> > 。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛[getForward]{@link inputMethodEngine.InputClient.getForward(length: int)}
+     * <br> > 銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @returns { string } 返回光标前固定长度的文本。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { string } 杩斿洖鍏夋爣鍓嶅浐瀹氶暱搴︾殑鏂囨湰銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2022,10 +2022,10 @@ declare namespace inputMethodEngine {
     getForwardSync(length: int): string;
 
     /**
-     * 获取光标后固定长度的文本。使用callback异步回调。
+     * 鑾峰彇鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @param { AsyncCallback<string> } callback - 回调函数。当光标后固定长度的文本获取成功，err为undefined，data为获取到的文本；否则为错误对象。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<string> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰鑾峰彇鎴愬姛锛宔rr涓簎ndefined锛宒ata涓鸿幏鍙栧埌鐨勬枃鏈紱鍚﹀垯涓洪敊璇璞°€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2040,10 +2040,10 @@ declare namespace inputMethodEngine {
     getBackward(length: int, callback: AsyncCallback<string>): void;
 
     /**
-     * 获取光标后固定长度的文本。使用promise异步回调。
+     * 鑾峰彇鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @returns { Promise<string> } Promise对象，返回光标后固定长度的文本。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { Promise<string> } Promise瀵硅薄锛岃繑鍥炲厜鏍囧悗鍥哄畾闀垮害鐨勬枃鏈€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2058,15 +2058,15 @@ declare namespace inputMethodEngine {
     getBackward(length: int): Promise<string>;
 
     /**
-     * 获取光标后固定长度的文本。
+     * 鑾峰彇鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [getBackward]{@link inputMethodEngine.InputClient.getBackward(length: int, callback: AsyncCallback<string>)}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [getBackward]{@link inputMethodEngine.InputClient.getBackward(length: int, callback: AsyncCallback<string>)}銆?
      *
-     * @param { int } length - 文本长度。不能小于0。
-     * @returns { string } 返回光标后固定长度的文本。
+     * @param { int } length - 鏂囨湰闀垮害銆備笉鑳藉皬浜?銆?
+     * @returns { string } 杩斿洖鍏夋爣鍚庡浐瀹氶暱搴︾殑鏂囨湰銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2081,13 +2081,13 @@ declare namespace inputMethodEngine {
     getBackwardSync(length: int): string;
 
     /**
-     * 获取编辑框属性值。使用callback异步回调。
+     * 鑾峰彇缂栬緫妗嗗睘鎬у€笺€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：根据编辑框类型调整输入法界面、根据编辑框配置提供不同的输入建议、实现特定输入逻辑、适配不同类型的输入框等。
+     * <br>浣跨敤鍦烘櫙锛氭牴鎹紪杈戞绫诲瀷璋冩暣杈撳叆娉曠晫闈€佹牴鎹紪杈戞閰嶇疆鎻愪緵涓嶅悓鐨勮緭鍏ュ缓璁€佸疄鐜扮壒瀹氳緭鍏ラ€昏緫銆侀€傞厤涓嶅悓绫诲瀷鐨勮緭鍏ユ绛夈€?
      * <br>
-     * <br>使用后效果：返回编辑框属性信息（包括inputPattern输入类型和enterKeyType回车键类型），输入法应用据此调整键盘布局。
+     * <br>浣跨敤鍚庢晥鏋滐細杩斿洖缂栬緫妗嗗睘鎬т俊鎭紙鍖呮嫭inputPattern杈撳叆绫诲瀷鍜宔nterKeyType鍥炶溅閿被鍨嬶級锛岃緭鍏ユ硶搴旂敤鎹璋冩暣閿洏甯冨眬銆?
      *
-     * @param { AsyncCallback<EditorAttribute> } callback - 回调函数。当编辑框属性值获取成功，err为undefined，data为编辑框属性值；否则为错误对象。
+     * @param { AsyncCallback<EditorAttribute> } callback - 鍥炶皟鍑芥暟銆傚綋缂栬緫妗嗗睘鎬у€艰幏鍙栨垚鍔燂紝err涓簎ndefined锛宒ata涓虹紪杈戞灞炴€у€硷紱鍚﹀垯涓洪敊璇璞°€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2097,13 +2097,13 @@ declare namespace inputMethodEngine {
     getEditorAttribute(callback: AsyncCallback<EditorAttribute>): void;
 
     /**
-     * 获取编辑框属性值。使用callback异步回调。
+     * 鑾峰彇缂栬緫妗嗗睘鎬у€笺€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：根据编辑框类型调整输入法界面、根据编辑框配置提供不同的输入建议、实现特定输入逻辑、适配不同类型的输入框等。
+     * <br>浣跨敤鍦烘櫙锛氭牴鎹紪杈戞绫诲瀷璋冩暣杈撳叆娉曠晫闈€佹牴鎹紪杈戞閰嶇疆鎻愪緵涓嶅悓鐨勮緭鍏ュ缓璁€佸疄鐜扮壒瀹氳緭鍏ラ€昏緫銆侀€傞厤涓嶅悓绫诲瀷鐨勮緭鍏ユ绛夈€?
      * <br>
-     * <br>使用后效果：返回编辑框属性信息（包括inputPattern输入类型和enterKeyType回车键类型），输入法应用据此调整键盘布局。
+     * <br>浣跨敤鍚庢晥鏋滐細杩斿洖缂栬緫妗嗗睘鎬т俊鎭紙鍖呮嫭inputPattern杈撳叆绫诲瀷鍜宔nterKeyType鍥炶溅閿被鍨嬶級锛岃緭鍏ユ硶搴旂敤鎹璋冩暣閿洏甯冨眬銆?
      *
-     * @param { AsyncCallback<EditorAttribute | null> } callback - 回调函数。当编辑框属性值获取成功，err为undefined，data为编辑框属性值；否则为错误对象。
+     * @param { AsyncCallback<EditorAttribute | null> } callback - 鍥炶皟鍑芥暟銆傚綋缂栬緫妗嗗睘鎬у€艰幏鍙栨垚鍔燂紝err涓簎ndefined锛宒ata涓虹紪杈戞灞炴€у€硷紱鍚﹀垯涓洪敊璇璞°€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2113,9 +2113,9 @@ declare namespace inputMethodEngine {
     getEditorAttribute(callback: AsyncCallback<EditorAttribute | null>): void;
 
     /**
-     * 获取编辑框属性值。使用promise异步回调。
+     * 鑾峰彇缂栬緫妗嗗睘鎬у€笺€備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @returns { Promise<EditorAttribute> } Promise对象，返回编辑框属性值。
+     * @returns { Promise<EditorAttribute> } Promise瀵硅薄锛岃繑鍥炵紪杈戞灞炴€у€笺€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2125,9 +2125,9 @@ declare namespace inputMethodEngine {
     getEditorAttribute(): Promise<EditorAttribute>;
 
     /**
-     * 获取编辑框属性值。使用promise异步回调。
+     * 鑾峰彇缂栬緫妗嗗睘鎬у€笺€備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @returns { Promise<EditorAttribute | null> } Promise对象，返回编辑框属性值。
+     * @returns { Promise<EditorAttribute | null> } Promise瀵硅薄锛岃繑鍥炵紪杈戞灞炴€у€笺€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2137,15 +2137,15 @@ declare namespace inputMethodEngine {
     getEditorAttribute(): Promise<EditorAttribute | null>;
 
     /**
-     * 获取编辑框属性值。
+     * 鑾峰彇缂栬緫妗嗗睘鎬у€笺€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
      * <br> > [getEditorAttribute]{@link inputMethodEngine.InputClient.getEditorAttribute(callback: AsyncCallback<EditorAttribute>)}
-     * <br> > 。
+     * <br> > 銆?
      *
-     * @returns { EditorAttribute } 编辑框属性对象。
+     * @returns { EditorAttribute } 缂栬緫妗嗗睘鎬у璞°€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2155,15 +2155,15 @@ declare namespace inputMethodEngine {
     getEditorAttributeSync(): EditorAttribute;
 
     /**
-     * 获取编辑框属性值。
+     * 鑾峰彇缂栬緫妗嗗睘鎬у€笺€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
      * <br> > [getEditorAttribute]{@link inputMethodEngine.InputClient.getEditorAttribute(callback: AsyncCallback<EditorAttribute>)}
-     * <br> > 。
+     * <br> > 銆?
      *
-     * @returns { EditorAttribute | null } 编辑框属性对象。
+     * @returns { EditorAttribute | null } 缂栬緫妗嗗睘鎬у璞°€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2173,14 +2173,14 @@ declare namespace inputMethodEngine {
     getEditorAttributeSync(): EditorAttribute | null;
 
     /**
-     * 移动光标。使用callback异步回调。
+     * 绉诲姩鍏夋爣銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：实现光标移动到特定位置、实现上下左右移动光标功能、实现快速定位、实现自定义光标控制等。
+     * <br>浣跨敤鍦烘櫙锛氬疄鐜板厜鏍囩Щ鍔ㄥ埌鐗瑰畾浣嶇疆銆佸疄鐜颁笂涓嬪乏鍙崇Щ鍔ㄥ厜鏍囧姛鑳姐€佸疄鐜板揩閫熷畾浣嶃€佸疄鐜拌嚜瀹氫箟鍏夋爣鎺у埗绛夈€?
      * <br>
-     * <br>使用后效果：成功时编辑框中的光标按指定方向移动一步。direction取值，1为上移，2为下移，3为左移，4为右移。
+     * <br>浣跨敤鍚庢晥鏋滐細鎴愬姛鏃剁紪杈戞涓殑鍏夋爣鎸夋寚瀹氭柟鍚戠Щ鍔ㄤ竴姝ャ€俤irection鍙栧€硷紝1涓轰笂绉伙紝2涓轰笅绉伙紝3涓哄乏绉伙紝4涓哄彸绉汇€?
      *
-     * @param { int } direction - 光标移动方向。<br/>- 当值为1时，表示向上。<br/>- 当值为2时，表示向下。<br/>- 当值为3时，表示向左。<br/>- 当值为4时，表示向右。不能小于0。
-     * @param { AsyncCallback<void> } callback - 回调函数。当光标移动成功，err为undefined，否则为错误对象。
+     * @param { int } direction - 鍏夋爣绉诲姩鏂瑰悜銆?br/>- 褰撳€间负1鏃讹紝琛ㄧず鍚戜笂銆?br/>- 褰撳€间负2鏃讹紝琛ㄧず鍚戜笅銆?br/>- 褰撳€间负3鏃讹紝琛ㄧず鍚戝乏銆?br/>- 褰撳€间负4鏃讹紝琛ㄧず鍚戝彸銆備笉鑳藉皬浜?銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋鍏夋爣绉诲姩鎴愬姛锛宔rr涓簎ndefined锛屽惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2193,10 +2193,10 @@ declare namespace inputMethodEngine {
     moveCursor(direction: int, callback: AsyncCallback<void>): void;
 
     /**
-     * 移动光标。使用promise异步回调。
+     * 绉诲姩鍏夋爣銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { int } direction - 光标移动方向。<br/>- 当值为1时，表示向上。<br/>- 当值为2时，表示向下。<br/>- 当值为3时，表示向左。<br/>- 当值为4时，表示向右。不能小于0。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { int } direction - 鍏夋爣绉诲姩鏂瑰悜銆?br/>- 褰撳€间负1鏃讹紝琛ㄧず鍚戜笂銆?br/>- 褰撳€间负2鏃讹紝琛ㄧず鍚戜笅銆?br/>- 褰撳€间负3鏃讹紝琛ㄧず鍚戝乏銆?br/>- 褰撳€间负4鏃讹紝琛ㄧず鍚戝彸銆備笉鑳藉皬浜?銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2209,14 +2209,14 @@ declare namespace inputMethodEngine {
     moveCursor(direction: int): Promise<void>;
 
     /**
-     * 移动光标。
+     * 绉诲姩鍏夋爣銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [moveCursor]{@link inputMethodEngine.InputClient.moveCursor(direction: int, callback: AsyncCallback<void>)}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [moveCursor]{@link inputMethodEngine.InputClient.moveCursor(direction: int, callback: AsyncCallback<void>)}銆?
      *
-     * @param { int } direction - 光标移动方向。<br/>- 当值为1时，表示向上。<br/>- 当值为2时，表示向下。<br/>- 当值为3时，表示向左。<br/>- 当值为4时，表示向右。不能小于0。
+     * @param { int } direction - 鍏夋爣绉诲姩鏂瑰悜銆?br/>- 褰撳€间负1鏃讹紝琛ㄧず鍚戜笂銆?br/>- 褰撳€间负2鏃讹紝琛ㄧず鍚戜笅銆?br/>- 褰撳€间负3鏃讹紝琛ㄧず鍚戝乏銆?br/>- 褰撳€间负4鏃讹紝琛ㄧず鍚戝彸銆備笉鑳藉皬浜?銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2229,10 +2229,10 @@ declare namespace inputMethodEngine {
     moveCursorSync(direction: int): void;
 
     /**
-     * 根据索引范围选中文本。使用callback异步回调。
+     * 鏍规嵁绱㈠紩鑼冨洿閫変腑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Range } range - 选中文本的范围。
-     * @param { AsyncCallback<void> } callback - 回调函数。当成功发送选中事件后，err为undefined，否则为错误对象。
+     * @param { Range } range - 閫変腑鏂囨湰鐨勮寖鍥淬€?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋鎴愬姛鍙戦€侀€変腑浜嬩欢鍚庯紝err涓簎ndefined锛屽惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2245,10 +2245,10 @@ declare namespace inputMethodEngine {
     selectByRange(range: Range, callback: AsyncCallback<void>): void;
 
     /**
-     * 根据索引范围选中文本。使用promise异步回调。
+     * 鏍规嵁绱㈠紩鑼冨洿閫変腑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { Range } range - 选中文本的范围。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { Range } range - 閫変腑鏂囨湰鐨勮寖鍥淬€?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2261,15 +2261,15 @@ declare namespace inputMethodEngine {
     selectByRange(range: Range): Promise<void>;
 
     /**
-     * 根据索引范围选中文本。
+     * 鏍规嵁绱㈠紩鑼冨洿閫変腑鏂囨湰銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
      * <br> > [selectByRange]{@link inputMethodEngine.InputClient.selectByRange(range: Range, callback: AsyncCallback<void>)}
-     * <br> > 。
+     * <br> > 銆?
      *
-     * @param { Range } range - 选中文本的范围。
+     * @param { Range } range - 閫変腑鏂囨湰鐨勮寖鍥淬€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2282,10 +2282,10 @@ declare namespace inputMethodEngine {
     selectByRangeSync(range: Range): void;
 
     /**
-     * 根据光标移动方向选中文本。使用callback异步回调。
+     * 鏍规嵁鍏夋爣绉诲姩鏂瑰悜閫変腑鏂囨湰銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Movement } movement - 选中时光标移动的方向。
-     * @param { AsyncCallback<void> } callback - 回调函数。当成功发送选中事件后，err为undefined，否则为错误对象。
+     * @param { Movement } movement - 閫変腑鏃跺厜鏍囩Щ鍔ㄧ殑鏂瑰悜銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋鎴愬姛鍙戦€侀€変腑浜嬩欢鍚庯紝err涓簎ndefined锛屽惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2298,10 +2298,10 @@ declare namespace inputMethodEngine {
     selectByMovement(movement: Movement, callback: AsyncCallback<void>): void;
 
     /**
-     * 根据光标移动方向选中文本。使用promise异步回调。
+     * 鏍规嵁鍏夋爣绉诲姩鏂瑰悜閫変腑鏂囨湰銆備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { Movement } movement - 选中时光标移动的方向。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { Movement } movement - 閫変腑鏃跺厜鏍囩Щ鍔ㄧ殑鏂瑰悜銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2314,14 +2314,14 @@ declare namespace inputMethodEngine {
     selectByMovement(movement: Movement): Promise<void>;
 
     /**
-     * 根据光标移动方向选中文本。
+     * 鏍规嵁鍏夋爣绉诲姩鏂瑰悜閫変腑鏂囨湰銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [selectByMovement]{@link inputMethodEngine.InputClient.selectByMovement(movement: Movement)}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [selectByMovement]{@link inputMethodEngine.InputClient.selectByMovement(movement: Movement)}銆?
      *
-     * @param { Movement } movement - 选中时光标移动的方向。
+     * @param { Movement } movement - 閫変腑鏃跺厜鏍囩Щ鍔ㄧ殑鏂瑰悜銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2334,10 +2334,10 @@ declare namespace inputMethodEngine {
     selectByMovementSync(movement: Movement): void;
 
     /**
-     * 获取光标所在处的文本索引。使用callback异步回调。
+     * 鑾峰彇鍏夋爣鎵€鍦ㄥ鐨勬枃鏈储寮曘€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { AsyncCallback<int> } callback - 回调函数。当文本索引获取成功，err为undefined，index为光标所在处的文本索引；否则err为错误对象，index为
-     *     undefined。
+     * @param { AsyncCallback<int> } callback - 鍥炶皟鍑芥暟銆傚綋鏂囨湰绱㈠紩鑾峰彇鎴愬姛锛宔rr涓簎ndefined锛宨ndex涓哄厜鏍囨墍鍦ㄥ鐨勬枃鏈储寮曪紱鍚﹀垯err涓洪敊璇璞★紝index涓?
+     *     undefined銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2350,9 +2350,9 @@ declare namespace inputMethodEngine {
     getTextIndexAtCursor(callback: AsyncCallback<int>): void;
 
     /**
-     * 获取光标所在处的文本索引。使用promise异步回调。
+     * 鑾峰彇鍏夋爣鎵€鍦ㄥ鐨勬枃鏈储寮曘€備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @returns { Promise<int> } Promise对象，返回光标所在处的文本索引。
+     * @returns { Promise<int> } Promise瀵硅薄锛岃繑鍥炲厜鏍囨墍鍦ㄥ鐨勬枃鏈储寮曘€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2365,14 +2365,14 @@ declare namespace inputMethodEngine {
     getTextIndexAtCursor(): Promise<int>;
 
     /**
-     * 获取光标所在处的文本索引。
+     * 鑾峰彇鍏夋爣鎵€鍦ㄥ鐨勬枃鏈储寮曘€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [getTextIndexAtCursor]{@link inputMethodEngine.InputClient.getTextIndexAtCursor(callback: AsyncCallback<int>)}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [getTextIndexAtCursor]{@link inputMethodEngine.InputClient.getTextIndexAtCursor(callback: AsyncCallback<int>)}銆?
      *
-     * @returns { int } 返回光标所在处的文本索引。
+     * @returns { int } 杩斿洖鍏夋爣鎵€鍦ㄥ鐨勬枃鏈储寮曘€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2385,24 +2385,24 @@ declare namespace inputMethodEngine {
     getTextIndexAtCursorSync(): int;
 
     /**
-     * 发送扩展编辑操作。使用callback异步回调。
+     * 鍙戦€佹墿灞曠紪杈戞搷浣溿€備娇鐢╟allback寮傛鍥炶皟銆?
      *  <br>
-     * <br>使用场景：输入法应用需要触发编辑框的扩展编辑功能。例如：用户点击键盘上的剪切按钮时发送CUT操作；用户点击复制按钮时发送COPY操作；用户点击粘贴按钮时发送PASTE操作；用户点击全选按钮时发送SELECT_ALL操作；自定义
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佽Е鍙戠紪杈戞鐨勬墿灞曠紪杈戝姛鑳姐€備緥濡傦細鐢ㄦ埛鐐瑰嚮閿洏涓婄殑鍓垏鎸夐挳鏃跺彂閫丆UT鎿嶄綔锛涚敤鎴风偣鍑诲鍒舵寜閽椂鍙戦€丆OPY鎿嶄綔锛涚敤鎴风偣鍑荤矘璐存寜閽椂鍙戦€丳ASTE鎿嶄綔锛涚敤鎴风偣鍑诲叏閫夋寜閽椂鍙戦€丼ELECT_ALL鎿嶄綔锛涜嚜瀹氫箟
      * <br>
-     * <br>工具栏中集成编辑快捷操作。
+     * <br>宸ュ叿鏍忎腑闆嗘垚缂栬緫蹇嵎鎿嶄綔銆?
      * <br>
-     * <br> > **说明**
+     * <br> > **璇存槑**
      * <br> >
-     * <br> > 输入法应用调用该接口向编辑框发送扩展编辑操作，编辑框监听相应事件
+     * <br> > 杈撳叆娉曞簲鐢ㄨ皟鐢ㄨ鎺ュ彛鍚戠紪杈戞鍙戦€佹墿灞曠紪杈戞搷浣滐紝缂栬緫妗嗙洃鍚浉搴斾簨浠?
      * <br> > [on('handleExtendAction')]{@link @ohos.inputMethod:inputMethod.InputMethodController.on(type: 'handleExtendAction', callback: (action: ExtendAction) => void)}
-     * <br> > ，从而进一步做出处理。
+     * <br> > 锛屼粠鑰岃繘涓€姝ュ仛鍑哄鐞嗐€?
      * <br> >
-     * <br> > 编辑框响应[ExtendAction]{@link inputMethodEngine.ExtendAction}的PASTE命令时，需要编辑框应用申请
+     * <br> > 缂栬緫妗嗗搷搴擺ExtendAction]{@link inputMethodEngine.ExtendAction}鐨凱ASTE鍛戒护鏃讹紝闇€瑕佺紪杈戞搴旂敤鐢宠
      * <br> > [ohos.permission.READ_PASTEBOARD](docroot://security/AccessToken/restricted-permissions.md#ohospermissionread_pasteboard)
-     * <br> > 权限。
+     * <br> > 鏉冮檺銆?
      *
-     * @param { ExtendAction } action - 要发送的扩展操作。
-     * @param { AsyncCallback<void> } callback - 回调函数。发送成功，err为undefined，否则为错误对象。
+     * @param { ExtendAction } action - 瑕佸彂閫佺殑鎵╁睍鎿嶄綔銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚彂閫佹垚鍔燂紝err涓簎ndefined锛屽惁鍒欎负閿欒瀵硅薄銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2417,20 +2417,20 @@ declare namespace inputMethodEngine {
     sendExtendAction(action: ExtendAction, callback: AsyncCallback<void>): void;
 
     /**
-     * 发送扩展编辑操作。使用promise异步回调。
+     * 鍙戦€佹墿灞曠紪杈戞搷浣溿€備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明**
+     * <br> > **璇存槑**
      * <br> >
-     * <br> > 输入法应用调用该接口向编辑框发送扩展编辑操作，编辑框监听相应事件
+     * <br> > 杈撳叆娉曞簲鐢ㄨ皟鐢ㄨ鎺ュ彛鍚戠紪杈戞鍙戦€佹墿灞曠紪杈戞搷浣滐紝缂栬緫妗嗙洃鍚浉搴斾簨浠?
      * <br> > [on('handleExtendAction')]{@link @ohos.inputMethod:inputMethod.InputMethodController.on(type: 'handleExtendAction', callback: (action: ExtendAction) => void)}
-     * <br> > ，从而进一步做出处理。
+     * <br> > 锛屼粠鑰岃繘涓€姝ュ仛鍑哄鐞嗐€?
      * <br> >
-     * <br> > 编辑框响应[ExtendAction]{@link inputMethodEngine.ExtendAction}的PASTE命令时，需要编辑框应用申请
+     * <br> > 缂栬緫妗嗗搷搴擺ExtendAction]{@link inputMethodEngine.ExtendAction}鐨凱ASTE鍛戒护鏃讹紝闇€瑕佺紪杈戞搴旂敤鐢宠
      * <br> > [ohos.permission.READ_PASTEBOARD](docroot://security/AccessToken/restricted-permissions.md#ohospermissionread_pasteboard)
-     * <br> > 权限。
+     * <br> > 鏉冮檺銆?
      *
-     * @param { ExtendAction } action - 要发送的扩展操作。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { ExtendAction } action - 瑕佸彂閫佺殑鎵╁睍鎿嶄綔銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2445,18 +2445,18 @@ declare namespace inputMethodEngine {
     sendExtendAction(action: ExtendAction): Promise<void>;
 
     /**
-     * 发送私有数据至需要与输入法应用通信的系统其他部分。使用promise异步回调。
+     * 鍙戦€佺鏈夋暟鎹嚦闇€瑕佷笌杈撳叆娉曞簲鐢ㄩ€氫俊鐨勭郴缁熷叾浠栭儴鍒嗐€備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > - 私有数据通道是系统预置输入法应用与系统特定组件（如文本框、桌面应用等）的通信机制，常用于设备级厂商在特定设备上实现自定义的输入法功能。
+     * <br> > - 绉佹湁鏁版嵁閫氶亾鏄郴缁熼缃緭鍏ユ硶搴旂敤涓庣郴缁熺壒瀹氱粍浠讹紙濡傛枃鏈銆佹闈㈠簲鐢ㄧ瓑锛夌殑閫氫俊鏈哄埗锛屽父鐢ㄤ簬璁惧绾у巶鍟嗗湪鐗瑰畾璁惧涓婂疄鐜拌嚜瀹氫箟鐨勮緭鍏ユ硶鍔熻兘銆?
      * <br> >
-     * <br> > - 私有数据规格限制：总大小32KB，数量限制5条。
+     * <br> > - 绉佹湁鏁版嵁瑙勬牸闄愬埗锛氭€诲ぇ灏?2KB锛屾暟閲忛檺鍒?鏉°€?
      * <br> >
-     * <br> > - 私有数据默认发送给文本框，如果需要发送给桌面应用，请在私有数据中携带一条`{'sys_cmd':1}`数据。
+     * <br> > - 绉佹湁鏁版嵁榛樿鍙戦€佺粰鏂囨湰妗嗭紝濡傛灉闇€瑕佸彂閫佺粰妗岄潰搴旂敤锛岃鍦ㄧ鏈夋暟鎹腑鎼哄甫涓€鏉{'sys_cmd':1}`鏁版嵁銆?
      *
-     * @param { Record<string, CommandDataType> } commandData - 私有数据。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { Record<string, CommandDataType> } commandData - 绉佹湁鏁版嵁銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2470,13 +2470,13 @@ declare namespace inputMethodEngine {
     sendPrivateCommand(commandData: Record<string, CommandDataType>): Promise<void>;
 
     /**
-     * 获取当前拉起输入法的输入框所在应用窗口信息。使用promise异步回调。
+     * 鑾峰彇褰撳墠鎷夎捣杈撳叆娉曠殑杈撳叆妗嗘墍鍦ㄥ簲鐢ㄧ獥鍙ｄ俊鎭€備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 本接口仅适用于适配使用[Panel]{@link inputMethodEngine.Panel}作为软键盘窗口的输入法应用。
+     * <br> > 鏈帴鍙ｄ粎閫傜敤浜庨€傞厤浣跨敤[Panel]{@link inputMethodEngine.Panel}浣滀负杞敭鐩樼獥鍙ｇ殑杈撳叆娉曞簲鐢ㄣ€?
      *
-     * @returns { Promise<WindowInfo> } Promise对象，返回拉起输入法的输入框所在应用窗口信息。
+     * @returns { Promise<WindowInfo> } Promise瀵硅薄锛岃繑鍥炴媺璧疯緭鍏ユ硶鐨勮緭鍏ユ鎵€鍦ㄥ簲鐢ㄧ獥鍙ｄ俊鎭€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2488,13 +2488,13 @@ declare namespace inputMethodEngine {
     getCallingWindowInfo(): Promise<WindowInfo>;
 
     /**
-     * 获取当前拉起输入法的输入框所在应用窗口信息。使用promise异步回调。
+     * 鑾峰彇褰撳墠鎷夎捣杈撳叆娉曠殑杈撳叆妗嗘墍鍦ㄥ簲鐢ㄧ獥鍙ｄ俊鎭€備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 本接口仅适用于适配使用[Panel]{@link inputMethodEngine.Panel}作为软键盘窗口的输入法应用。
+     * <br> > 鏈帴鍙ｄ粎閫傜敤浜庨€傞厤浣跨敤[Panel]{@link inputMethodEngine.Panel}浣滀负杞敭鐩樼獥鍙ｇ殑杈撳叆娉曞簲鐢ㄣ€?
      *
-     * @returns { Promise<WindowInfo | null> } Promise对象，返回拉起输入法的输入框所在应用窗口信息。
+     * @returns { Promise<WindowInfo | null> } Promise瀵硅薄锛岃繑鍥炴媺璧疯緭鍏ユ硶鐨勮緭鍏ユ鎵€鍦ㄥ簲鐢ㄧ獥鍙ｄ俊鎭€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2506,13 +2506,13 @@ declare namespace inputMethodEngine {
     getCallingWindowInfo(): Promise<WindowInfo | null>;
 
     /**
-     * 设置预上屏文本。使用promise异步回调。
+     * 璁剧疆棰勪笂灞忔枃鏈€備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { string } text - 预上屏的文本。
-     * @param { Range } range - 替换的文本范围。<br/>- 当值为{ start: -1, end: -1 }时，默认将参数text替换当前预上屏区域全部文本。<br/>- 当start等于end，默认将参
-     *     数text插入start对应的光标位置。<br/>- 当start不等于end，将参数text替换range对应区域的文本。<br/>- 当start与end为其他含有负数值的组合，按照参数错误返回。<br/>- 当输
-     *     入框已有预上屏文本，参数range不得超过预上屏文本范围，否则按照参数错误返回。<br/>- 当输入框无预上屏文本，参数range不得超过输入框文本范围，否则按照参数错误返回。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { string } text - 棰勪笂灞忕殑鏂囨湰銆?
+     * @param { Range } range - 鏇挎崲鐨勬枃鏈寖鍥淬€?br/>- 褰撳€间负{ start: -1, end: -1 }鏃讹紝榛樿灏嗗弬鏁皌ext鏇挎崲褰撳墠棰勪笂灞忓尯鍩熷叏閮ㄦ枃鏈€?br/>- 褰搒tart绛変簬end锛岄粯璁ゅ皢鍙?
+     *     鏁皌ext鎻掑叆start瀵瑰簲鐨勫厜鏍囦綅缃€?br/>- 褰搒tart涓嶇瓑浜巈nd锛屽皢鍙傛暟text鏇挎崲range瀵瑰簲鍖哄煙鐨勬枃鏈€?br/>- 褰搒tart涓巈nd涓哄叾浠栧惈鏈夎礋鏁板€肩殑缁勫悎锛屾寜鐓у弬鏁伴敊璇繑鍥炪€?br/>- 褰撹緭
+     *     鍏ユ宸叉湁棰勪笂灞忔枃鏈紝鍙傛暟range涓嶅緱瓒呰繃棰勪笂灞忔枃鏈寖鍥达紝鍚﹀垯鎸夌収鍙傛暟閿欒杩斿洖銆?br/>- 褰撹緭鍏ユ鏃犻涓婂睆鏂囨湰锛屽弬鏁皉ange涓嶅緱瓒呰繃杈撳叆妗嗘枃鏈寖鍥达紝鍚﹀垯鎸夌収鍙傛暟閿欒杩斿洖銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2526,16 +2526,16 @@ declare namespace inputMethodEngine {
     setPreviewText(text: string, range: Range): Promise<void>;
 
     /**
-     * 设置预上屏文本。
+     * 璁剧疆棰勪笂灞忔枃鏈€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛[setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText}銆?
      *
-     * @param { string } text - 预上屏的文本。
-     * @param { Range } range - 替换的文本范围。<br/>- 当值为{ start: -1, end: -1 }时，默认将参数text替换当前预上屏区域全部文本。<br/>- 当start等于end，默认将参
-     *     数text插入start对应的光标位置。<br/>- 当start不等于end，将参数text替换range对应区域的文本。<br/>- 当start与end为其他含有负数值的组合，按照参数错误返回。<br/>- 当输
-     *     入框已有预上屏文本，参数range不得超过预上屏文本范围，否则按照参数错误返回。<br/>- 当输入框无预上屏文本，参数range不得超过输入框文本范围，否则按照参数错误返回。
+     * @param { string } text - 棰勪笂灞忕殑鏂囨湰銆?
+     * @param { Range } range - 鏇挎崲鐨勬枃鏈寖鍥淬€?br/>- 褰撳€间负{ start: -1, end: -1 }鏃讹紝榛樿灏嗗弬鏁皌ext鏇挎崲褰撳墠棰勪笂灞忓尯鍩熷叏閮ㄦ枃鏈€?br/>- 褰搒tart绛変簬end锛岄粯璁ゅ皢鍙?
+     *     鏁皌ext鎻掑叆start瀵瑰簲鐨勫厜鏍囦綅缃€?br/>- 褰搒tart涓嶇瓑浜巈nd锛屽皢鍙傛暟text鏇挎崲range瀵瑰簲鍖哄煙鐨勬枃鏈€?br/>- 褰搒tart涓巈nd涓哄叾浠栧惈鏈夎礋鏁板€肩殑缁勫悎锛屾寜鐓у弬鏁伴敊璇繑鍥炪€?br/>- 褰撹緭
+     *     鍏ユ宸叉湁棰勪笂灞忔枃鏈紝鍙傛暟range涓嶅緱瓒呰繃棰勪笂灞忔枃鏈寖鍥达紝鍚﹀垯鎸夌収鍙傛暟閿欒杩斿洖銆?br/>- 褰撹緭鍏ユ鏃犻涓婂睆鏂囨湰锛屽弬鏁皉ange涓嶅緱瓒呰繃杈撳叆妗嗘枃鏈寖鍥达紝鍚﹀垯鎸夌収鍙傛暟閿欒杩斿洖銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2549,17 +2549,17 @@ declare namespace inputMethodEngine {
     setPreviewTextSync(text: string, range: Range): void;
 
     /**
-     * 设置带样式的预上屏文本。使用promise异步回调。
+     * 璁剧疆甯︽牱寮忕殑棰勪笂灞忔枃鏈€備娇鐢╬romise寮傛鍥炶皟銆?
      *
-     * @param { string } text - 预上屏文本。
-     * @param { Range } range - 预上屏文本范围。
-     * @param { PreviewTextStyle } style - 预上屏文本的样式。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { string } text - 棰勪笂灞忔枃鏈€?
+     * @param { Range } range - 棰勪笂灞忔枃鏈寖鍥淬€?
+     * @param { PreviewTextStyle } style - 棰勪笂灞忔枃鏈殑鏍峰紡銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      * 1.the edit box is not focused. 2.no edit box is bound to current input method application.
      * 3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800011 - text preview not supported.
-     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
+     * @throws { BusinessError } 12800016 - 杈撳叆娉曞鎴风涓嶅彲缂栬緫銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2567,16 +2567,16 @@ declare namespace inputMethodEngine {
     setPreviewTextWithStyle(text: string, range: Range, style: PreviewTextStyle): Promise<void>;
 
     /**
-     * 设置带样式的预上屏文本。
+     * 璁剧疆甯︽牱寮忕殑棰勪笂灞忔枃鏈€?
      *
-     * @param { string } text - 预上屏文本。
-     * @param { Range } range - 预上屏文本范围。
-     * @param { PreviewTextStyle } style - 预上屏文本的样式。
+     * @param { string } text - 棰勪笂灞忔枃鏈€?
+     * @param { Range } range - 棰勪笂灞忔枃鏈寖鍥淬€?
+     * @param { PreviewTextStyle } style - 棰勪笂灞忔枃鏈殑鏍峰紡銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      * 1.the edit box is not focused. 2.no edit box is bound to current input method application.
      * 3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800011 - text preview not supported.
-     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
+     * @throws { BusinessError } 12800016 - 杈撳叆娉曞鎴风涓嶅彲缂栬緫銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2584,13 +2584,13 @@ declare namespace inputMethodEngine {
     setPreviewTextWithStyleSync(text: string, range: Range, style: PreviewTextStyle): void;
 
     /**
-     * 结束预上屏。使用promise异步回调。
+     * 缁撴潫棰勪笂灞忋€備娇鐢╬romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 若当前输入框已有预上屏状态文本，调用此接口后，预上屏内容将被系统正式上屏。
+     * <br> > 鑻ュ綋鍓嶈緭鍏ユ宸叉湁棰勪笂灞忕姸鎬佹枃鏈紝璋冪敤姝ゆ帴鍙ｅ悗锛岄涓婂睆鍐呭灏嗚绯荤粺姝ｅ紡涓婂睆銆?
      *
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -2602,14 +2602,14 @@ declare namespace inputMethodEngine {
     finishTextPreview(): Promise<void>;
 
     /**
-     * 结束预上屏。
+     * 缁撴潫棰勪笂灞忋€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [finishTextPreview]{@link inputMethodEngine.InputClient.finishTextPreview}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [finishTextPreview]{@link inputMethodEngine.InputClient.finishTextPreview}銆?
      * <br> >
-     * <br> > 若当前输入框已有预上屏状态文本，调用此接口后，预上屏内容将被系统正式上屏。
+     * <br> > 鑻ュ綋鍓嶈緭鍏ユ宸叉湁棰勪笂灞忕姸鎬佹枃鏈紝璋冪敤姝ゆ帴鍙ｅ悗锛岄涓婂睆鍐呭灏嗚绯荤粺姝ｅ紡涓婂睆銆?
      *
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
@@ -2622,22 +2622,22 @@ declare namespace inputMethodEngine {
     finishTextPreviewSync(): void;
 
     /**
-     * 发送自定义通信至已绑定当前输入法应用的编辑框应用。使用Promise异步回调。
+     * 鍙戦€佽嚜瀹氫箟閫氫俊鑷冲凡缁戝畾褰撳墠杈撳叆娉曞簲鐢ㄧ殑缂栬緫妗嗗簲鐢ㄣ€備娇鐢≒romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整体验模式时才能调用。
+     * <br> > 璇ユ帴鍙ｉ渶瑕佺紪杈戞涓庤緭鍏ユ硶缁戝畾骞惰繘鍏ョ紪杈戠姸鎬侊紝涓旇緭鍏ユ硶搴旂敤澶勪簬瀹屾暣浣撻獙妯″紡鏃舵墠鑳借皟鐢ㄣ€?
      * <br> >
-     * <br> > msgId最大限制256B，msgParam最大限制128KB。
+     * <br> > msgId鏈€澶ч檺鍒?56B锛宮sgParam鏈€澶ч檺鍒?28KB銆?
      *
-     * 在ArkTS动态调用中，操作队列已满或排队等待超时时，将中止本次消息发送，并通过Promise拒绝返回BusinessError 12800003。
-     * 请等待操作完成后再发起其他请求。
-     * 异步任务创建失败或框架报告的任务提交失败使用BusinessError 12800008；取消操作时，若没有该操作的专用错误码，也使用此错误码。
-     * 如果无法准备异步输入或结果返回通道，且当前没有待处理的异常，则同步抛出BusinessError 12800008。
+     * 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾搷浣滈槦鍒楀凡婊℃垨鎺掗槦绛夊緟瓒呮椂鏃讹紝灏嗕腑姝㈡湰娆℃秷鎭彂閫侊紝骞堕€氳繃Promise鎷掔粷杩斿洖BusinessError 12800003銆?
+     * 璇风瓑寰呮搷浣滃畬鎴愬悗鍐嶅彂璧峰叾浠栬姹傘€?
+     * 寮傛浠诲姟鍒涘缓澶辫触鎴栨鏋舵姤鍛婄殑浠诲姟鎻愪氦澶辫触浣跨敤BusinessError 12800008锛涘彇娑堟搷浣滄椂锛岃嫢娌℃湁璇ユ搷浣滅殑涓撶敤閿欒鐮侊紝涔熶娇鐢ㄦ閿欒鐮併€?
+     * 濡傛灉鏃犳硶鍑嗗寮傛杈撳叆鎴栫粨鏋滆繑鍥為€氶亾锛屼笖褰撳墠娌℃湁寰呭鐞嗙殑寮傚父锛屽垯鍚屾鎶涘嚭BusinessError 12800008銆?
      *
-     * @param { string } msgId - 需要发送至已绑定当前输入法应用的编辑框应用的自定义数据的标识符。最大长度256字节。超出范围时返回错误码401。
-     * @param { ArrayBuffer } [msgParam] - 需要发送至已绑定当前输入法应用的编辑框应用的自定义数据的消息体。最大大小128KB。超出范围时返回错误码401。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { string } msgId - 闇€瑕佸彂閫佽嚦宸茬粦瀹氬綋鍓嶈緭鍏ユ硶搴旂敤鐨勭紪杈戞搴旂敤鐨勮嚜瀹氫箟鏁版嵁鐨勬爣璇嗙銆傛渶澶ч暱搴?56瀛楄妭銆傝秴鍑鸿寖鍥存椂杩斿洖閿欒鐮?01銆?
+     * @param { ArrayBuffer } [msgParam] - 闇€瑕佸彂閫佽嚦宸茬粦瀹氬綋鍓嶈緭鍏ユ硶搴旂敤鐨勭紪杈戞搴旂敤鐨勮嚜瀹氫箟鏁版嵁鐨勬秷鎭綋銆傛渶澶уぇ灏?28KB銆傝秴鍑鸿寖鍥存椂杩斿洖閿欒鐮?01銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1. Incorrect parameter types. 2. Incorrect parameter length.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
@@ -2656,21 +2656,21 @@ declare namespace inputMethodEngine {
     sendMessage(msgId: string, msgParam?: ArrayBuffer): Promise<void>;
 
     /**
-     * 注册或取消注册Messagehandler。
+     * 娉ㄥ唽鎴栧彇娑堟敞鍐孧essagehandler銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > [MessageHandler]{@link inputMethodEngine.MessageHandler}对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的
-     * <br> > [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}回调函数。
+     * <br> > [MessageHandler]{@link inputMethodEngine.MessageHandler}瀵硅薄鍏ㄥ眬鍞竴锛屽娆℃敞鍐屼粎淇濈暀鏈€鍚庝竴娆℃敞鍐岀殑瀵硅薄鍙婃湁鏁堟€э紝骞惰Е鍙戜笂涓€涓凡娉ㄥ唽瀵硅薄鐨?
+     * <br> > [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}鍥炶皟鍑芥暟銆?
      * <br> >
-     * <br> > 未填写参数，则取消全局已注册的[MessageHandler]{@link inputMethodEngine.MessageHandler}，并会触发被取消注册对象中
-     * <br> > [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}回调函数。
+     * <br> > 鏈～鍐欏弬鏁帮紝鍒欏彇娑堝叏灞€宸叉敞鍐岀殑[MessageHandler]{@link inputMethodEngine.MessageHandler}锛屽苟浼氳Е鍙戣鍙栨秷娉ㄥ唽瀵硅薄涓?
+     * <br> > [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}鍥炶皟鍑芥暟銆?
      *
-     * @param { MessageHandler } [msgHandler] - 该对象将通过
-     *     [onMessage]{@link inputMethodEngine.MessageHandler.onMessage(msgId: string, msgParam?: ArrayBuffer)}接收来自已绑定当前
-     *     输入法应用的编辑框应用所发送的自定义通信数据，并通过[onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}接收终止此对象订阅的消息。
-     *     <br>若不填写此参数，则取消全局已注册的[MessageHandler]{@link inputMethodEngine.MessageHandler}对象，同时触发其
-     *     [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}回调函数。
+     * @param { MessageHandler } [msgHandler] - 璇ュ璞″皢閫氳繃
+     *     [onMessage]{@link inputMethodEngine.MessageHandler.onMessage(msgId: string, msgParam?: ArrayBuffer)}鎺ユ敹鏉ヨ嚜宸茬粦瀹氬綋鍓?
+     *     杈撳叆娉曞簲鐢ㄧ殑缂栬緫妗嗗簲鐢ㄦ墍鍙戦€佺殑鑷畾涔夐€氫俊鏁版嵁锛屽苟閫氳繃[onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}鎺ユ敹缁堟姝ゅ璞¤闃呯殑娑堟伅銆?
+     *     <br>鑻ヤ笉濉啓姝ゅ弬鏁帮紝鍒欏彇娑堝叏灞€宸叉敞鍐岀殑[MessageHandler]{@link inputMethodEngine.MessageHandler}瀵硅薄锛屽悓鏃惰Е鍙戝叾
+     *     [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}鍥炶皟鍑芥暟銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Incorrect parameter types.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -2678,9 +2678,9 @@ declare namespace inputMethodEngine {
      */
     recvMessage(msgHandler?: MessageHandler): void;
     /**
-     * 获取绑定输入法时的附加选项。
+     * 鑾峰彇缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」銆?
      *
-     * @returns { AttachOptions } 返回绑定输入法时的附加选项内容。
+     * @returns { AttachOptions } 杩斿洖缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」鍐呭銆?
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the capability;
      * 2. The chip does not support the capability; 3. A dependent service feature is not supported. [since 19 - 19]
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -2689,19 +2689,19 @@ declare namespace inputMethodEngine {
     getAttachOptions(): AttachOptions;
 
     /**
-     * 获取绑定输入法时的附加选项。
+     * 鑾峰彇缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」銆?
      *
-     * @returns { AttachOptions | null } 返回绑定输入法时的附加选项内容。
+     * @returns { AttachOptions | null } 杩斿洖缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」鍐呭銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     getAttachOptions(): AttachOptions | null;
 
     /**
-     * 订阅绑定输入法时的附加选项变更事件。使用callback异步回调。
+     * 璁㈤槄缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」鍙樻洿浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'attachOptionsDidChange' } type - 绑定输入法时的附加选项变更事件，固定取值为'attachOptionsDidChange'。
-     * @param { Callback<AttachOptions> } callback - 回调函数，返回绑定输入法时的附加选项。
+     * @param { 'attachOptionsDidChange' } type - 缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」鍙樻洿浜嬩欢锛屽浐瀹氬彇鍊间负'attachOptionsDidChange'銆?
+     * @param { Callback<AttachOptions> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炵粦瀹氳緭鍏ユ硶鏃剁殑闄勫姞閫夐」銆?
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the capability;
      * 2. The chip does not support the capability; 3. A dependent service feature is not supported. [since 19 - 19]
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -2709,49 +2709,49 @@ declare namespace inputMethodEngine {
      */
     on(type: 'attachOptionsDidChange', callback: Callback<AttachOptions>): void;
     /**
-     * 取消订阅绑定输入法时的附加选项变更事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」鍙樻洿浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'attachOptionsDidChange' } type - 绑定输入法时的附加选项变更事件，固定取值为'attachOptionsDidChange'。
-     * @param { Callback<AttachOptions> } [callback] - 取消订阅的回调函数。参数不填写时，默认取消订阅type对应的所有回调事件。
+     * @param { 'attachOptionsDidChange' } type - 缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」鍙樻洿浜嬩欢锛屽浐瀹氬彇鍊间负'attachOptionsDidChange'銆?
+     * @param { Callback<AttachOptions> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝榛樿鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 19 dynamic
      */
     off(type: 'attachOptionsDidChange', callback?: Callback<AttachOptions>): void;
 
     /**
-     * 订阅绑定输入法时的附加选项变更事件。使用callback异步回调。
+     * 璁㈤槄缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」鍙樻洿浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<AttachOptions> } callback - 回调函数，返回绑定输入法时的附加选项。
+     * @param { Callback<AttachOptions> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炵粦瀹氳緭鍏ユ硶鏃剁殑闄勫姞閫夐」銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onAttachOptionsDidChange(callback: Callback<AttachOptions>): void;
     /**
-     * 取消订阅附加选项变更（attachOptionsDidChange）事件，停止监听输入法附加配置项的变更动作。
+     * 鍙栨秷璁㈤槄闄勫姞閫夐」鍙樻洿锛坅ttachOptionsDidChange锛変簨浠讹紝鍋滄鐩戝惉杈撳叆娉曢檮鍔犻厤缃」鐨勫彉鏇村姩浣溿€?
      *
-     * @param { Callback<AttachOptions> } [callback] - 可选参数，需取消的目标回调函数：传入指定回调函数实例时，仅取消该回调的订阅；不传入时，取消所有
-     *     attachOptionsDidChange事件的订阅。
+     * @param { Callback<AttachOptions> } [callback] - 鍙€夊弬鏁帮紝闇€鍙栨秷鐨勭洰鏍囧洖璋冨嚱鏁帮細浼犲叆鎸囧畾鍥炶皟鍑芥暟瀹炰緥鏃讹紝浠呭彇娑堣鍥炶皟鐨勮闃咃紱涓嶄紶鍏ユ椂锛屽彇娑堟墍鏈?
+     *     attachOptionsDidChange浜嬩欢鐨勮闃呫€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offAttachOptionsDidChange(callback?: Callback<AttachOptions>): void;
 
     /**
-     * 获取光标前指定长度的富文本。该接口使用promise返回结果。
+     * 鑾峰彇鍏夋爣鍓嶆寚瀹氶暱搴︾殑瀵屾枃鏈€傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      * <br>
-     * <br> > **注意**
+     * <br> > **娉ㄦ剰**
      * <br>
-     * <br> >如果输入法应用当前绑定的编辑框是ArkUI富文本组件，则富文本返回内容。如果绑定的组件不是ArkUI富文本组件，则会桥接到文本实现。
+     * <br> >濡傛灉杈撳叆娉曞簲鐢ㄥ綋鍓嶇粦瀹氱殑缂栬緫妗嗘槸ArkUI瀵屾枃鏈粍浠讹紝鍒欏瘜鏂囨湰杩斿洖鍐呭銆傚鏋滅粦瀹氱殑缁勪欢涓嶆槸ArkUI瀵屾枃鏈粍浠讹紝鍒欎細妗ユ帴鍒版枃鏈疄鐜般€?
      * <br>
-     * <br> >最大可获取的富文本总长度为128KB，超过这个限制将请求失败。
+     * <br> >鏈€澶у彲鑾峰彇鐨勫瘜鏂囨湰鎬婚暱搴︿负128KB锛岃秴杩囪繖涓檺鍒跺皢璇锋眰澶辫触銆?
      *
-     * @param { int } length - 文本长度，不能小于0。
-     *     <br>取值应为[0,4096]内的整数。
-     * @returns { Promise<InputMethodRichText> } Promise用于返回指定长度的光标前富文本。
-     * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
-     *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
-     *     3.ipc由于传输数据量过大或其他原因导致失败。
-     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
+     * @param { int } length - 鏂囨湰闀垮害锛屼笉鑳藉皬浜?銆?
+     *     <br>鍙栧€煎簲涓篬0,4096]鍐呯殑鏁存暟銆?
+     * @returns { Promise<InputMethodRichText> } Promise鐢ㄤ簬杩斿洖鎸囧畾闀垮害鐨勫厜鏍囧墠瀵屾枃鏈€?
+     * @throws { BusinessError } 12800003 - 杈撳叆娉曞鎴风閿欒銆傚彲鑳藉師鍥狅細
+     *     1.缂栬緫妗嗘病鏈夌劍鐐广€?.褰撳墠杈撳叆娉曞簲鐢ㄦ病鏈夌粦瀹氱紪杈戞銆?
+     *     3.ipc鐢变簬浼犺緭鏁版嵁閲忚繃澶ф垨鍏朵粬鍘熷洜瀵艰嚧澶辫触銆?
+     * @throws { BusinessError } 12800016 - 杈撳叆娉曞鎴风涓嶅彲缂栬緫銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2759,21 +2759,21 @@ declare namespace inputMethodEngine {
     getLeftRichText(length: int): Promise<InputMethodRichText>;
 
     /**
-     * 获取光标前指定长度的富文本。
+     * 鑾峰彇鍏夋爣鍓嶆寚瀹氶暱搴︾殑瀵屾枃鏈€?
      * <br>
-     * <br> > **注意**
+     * <br> > **娉ㄦ剰**
      * <br>
-     * <br> >如果输入法应用当前绑定的编辑框是ArkUI富文本组件，则富文本返回内容。如果绑定的组件不是ArkUI富文本组件，则会桥接到文本实现。
+     * <br> >濡傛灉杈撳叆娉曞簲鐢ㄥ綋鍓嶇粦瀹氱殑缂栬緫妗嗘槸ArkUI瀵屾枃鏈粍浠讹紝鍒欏瘜鏂囨湰杩斿洖鍐呭銆傚鏋滅粦瀹氱殑缁勪欢涓嶆槸ArkUI瀵屾枃鏈粍浠讹紝鍒欎細妗ユ帴鍒版枃鏈疄鐜般€?
      * <br>
-     * <br> >最大可获取的富文本总长度为128KB，超过这个限制将请求失败。
+     * <br> >鏈€澶у彲鑾峰彇鐨勫瘜鏂囨湰鎬婚暱搴︿负128KB锛岃秴杩囪繖涓檺鍒跺皢璇锋眰澶辫触銆?
      *
-     * @param { int } length - 文本长度，不能小于0。
-     *     <br>取值应为[0,4096]内的整数。
-     * @returns { InputMethodRichText } 光标前指定长度的富文本。
-     * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
-     *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
-     *     3.ipc由于传输数据量过大或其他原因导致失败。
-     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
+     * @param { int } length - 鏂囨湰闀垮害锛屼笉鑳藉皬浜?銆?
+     *     <br>鍙栧€煎簲涓篬0,4096]鍐呯殑鏁存暟銆?
+     * @returns { InputMethodRichText } 鍏夋爣鍓嶆寚瀹氶暱搴︾殑瀵屾枃鏈€?
+     * @throws { BusinessError } 12800003 - 杈撳叆娉曞鎴风閿欒銆傚彲鑳藉師鍥狅細
+     *     1.缂栬緫妗嗘病鏈夌劍鐐广€?.褰撳墠杈撳叆娉曞簲鐢ㄦ病鏈夌粦瀹氱紪杈戞銆?
+     *     3.ipc鐢变簬浼犺緭鏁版嵁閲忚繃澶ф垨鍏朵粬鍘熷洜瀵艰嚧澶辫触銆?
+     * @throws { BusinessError } 12800016 - 杈撳叆娉曞鎴风涓嶅彲缂栬緫銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2781,21 +2781,21 @@ declare namespace inputMethodEngine {
     getLeftRichTextSync(length: int): InputMethodRichText;
 
     /**
-     * 获取光标后指定长度的富文本。该接口使用promise返回结果。
+     * 鑾峰彇鍏夋爣鍚庢寚瀹氶暱搴︾殑瀵屾枃鏈€傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      * <br>
-     * <br> > **注意**
+     * <br> > **娉ㄦ剰**
      * <br>
-     * <br> >如果输入法应用当前绑定的编辑框是ArkUI富文本组件，则富文本返回内容。如果绑定的组件不是ArkUI富文本组件，则会桥接到文本实现。
+     * <br> >濡傛灉杈撳叆娉曞簲鐢ㄥ綋鍓嶇粦瀹氱殑缂栬緫妗嗘槸ArkUI瀵屾枃鏈粍浠讹紝鍒欏瘜鏂囨湰杩斿洖鍐呭銆傚鏋滅粦瀹氱殑缁勪欢涓嶆槸ArkUI瀵屾枃鏈粍浠讹紝鍒欎細妗ユ帴鍒版枃鏈疄鐜般€?
      * <br>
-     * <br> >最大可获取的富文本总长度为128KB，超过这个限制将请求失败。
+     * <br> >鏈€澶у彲鑾峰彇鐨勫瘜鏂囨湰鎬婚暱搴︿负128KB锛岃秴杩囪繖涓檺鍒跺皢璇锋眰澶辫触銆?
      *
-     * @param { int } length - 文本长度，不能小于0。
-     *     <br>取值应为[0,4096]内的整数。
-     * @returns { Promise<InputMethodRichText> } Promise用于返回指定长度的光标后富文本。
-     * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
-     *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
-     *     3.ipc由于传输数据量过大或其他原因导致失败。
-     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
+     * @param { int } length - 鏂囨湰闀垮害锛屼笉鑳藉皬浜?銆?
+     *     <br>鍙栧€煎簲涓篬0,4096]鍐呯殑鏁存暟銆?
+     * @returns { Promise<InputMethodRichText> } Promise鐢ㄤ簬杩斿洖鎸囧畾闀垮害鐨勫厜鏍囧悗瀵屾枃鏈€?
+     * @throws { BusinessError } 12800003 - 杈撳叆娉曞鎴风閿欒銆傚彲鑳藉師鍥狅細
+     *     1.缂栬緫妗嗘病鏈夌劍鐐广€?.褰撳墠杈撳叆娉曞簲鐢ㄦ病鏈夌粦瀹氱紪杈戞銆?
+     *     3.ipc鐢变簬浼犺緭鏁版嵁閲忚繃澶ф垨鍏朵粬鍘熷洜瀵艰嚧澶辫触銆?
+     * @throws { BusinessError } 12800016 - 杈撳叆娉曞鎴风涓嶅彲缂栬緫銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2803,21 +2803,21 @@ declare namespace inputMethodEngine {
     getRightRichText(length: int): Promise<InputMethodRichText>;
 
     /**
-     * 获取光标后指定长度的富文本。
+     * 鑾峰彇鍏夋爣鍚庢寚瀹氶暱搴︾殑瀵屾枃鏈€?
      * <br>
-     * <br> > **注意**
+     * <br> > **娉ㄦ剰**
      * <br>
-     * <br> >如果输入法应用当前绑定的编辑框是ArkUI富文本组件，则富文本返回内容。如果绑定的组件不是ArkUI富文本组件，则会桥接到文本实现。
+     * <br> >濡傛灉杈撳叆娉曞簲鐢ㄥ綋鍓嶇粦瀹氱殑缂栬緫妗嗘槸ArkUI瀵屾枃鏈粍浠讹紝鍒欏瘜鏂囨湰杩斿洖鍐呭銆傚鏋滅粦瀹氱殑缁勪欢涓嶆槸ArkUI瀵屾枃鏈粍浠讹紝鍒欎細妗ユ帴鍒版枃鏈疄鐜般€?
      * <br>
-     * <br> >最大可获取的富文本总长度为128KB，超过这个限制将请求失败。
+     * <br> >鏈€澶у彲鑾峰彇鐨勫瘜鏂囨湰鎬婚暱搴︿负128KB锛岃秴杩囪繖涓檺鍒跺皢璇锋眰澶辫触銆?
      *
-     * @param { int } length - 文本长度，不能小于0。
-     *     <br>取值应为[0,4096]内的整数。
-     * @returns { InputMethodRichText } 光标后指定长度的富文本。
-     * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
-     *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
-     *     3.ipc由于传输数据量过大或其他原因导致失败。
-     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
+     * @param { int } length - 鏂囨湰闀垮害锛屼笉鑳藉皬浜?銆?
+     *     <br>鍙栧€煎簲涓篬0,4096]鍐呯殑鏁存暟銆?
+     * @returns { InputMethodRichText } 鍏夋爣鍚庢寚瀹氶暱搴︾殑瀵屾枃鏈€?
+     * @throws { BusinessError } 12800003 - 杈撳叆娉曞鎴风閿欒銆傚彲鑳藉師鍥狅細
+     *     1.缂栬緫妗嗘病鏈夌劍鐐广€?.褰撳墠杈撳叆娉曞簲鐢ㄦ病鏈夌粦瀹氱紪杈戞銆?
+     *     3.ipc鐢变簬浼犺緭鏁版嵁閲忚繃澶ф垨鍏朵粬鍘熷洜瀵艰嚧澶辫触銆?
+     * @throws { BusinessError } 12800016 - 杈撳叆娉曞鎴风涓嶅彲缂栬緫銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2826,22 +2826,22 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * KeyboardDelegate是键盘事件监听代理对象，用于输入法应用监听物理键盘按键事件和编辑框文本/光标/选区变化事件。输入法应用通过
-   * [getKeyboardDelegate]{@link inputMethodEngine.getKeyboardDelegate}获取该实例。
-   * <br>核心功能概述：
+   * KeyboardDelegate鏄敭鐩樹簨浠剁洃鍚唬鐞嗗璞★紝鐢ㄤ簬杈撳叆娉曞簲鐢ㄧ洃鍚墿鐞嗛敭鐩樻寜閿簨浠跺拰缂栬緫妗嗘枃鏈?鍏夋爣/閫夊尯鍙樺寲浜嬩欢銆傝緭鍏ユ硶搴旂敤閫氳繃
+   * [getKeyboardDelegate]{@link inputMethodEngine.getKeyboardDelegate}鑾峰彇璇ュ疄渚嬨€?
+   * <br>鏍稿績鍔熻兘姒傝堪锛?
    * <br>
-   * <br>- 物理键盘按键事件：通过on('keyDown'|'keyUp')订阅物理按键的按下/抬起事件，通过on('keyEvent')订阅更完整的按键事件（含组合键信息）。callback返回true表示按键事件被消费，返回false
-   * 表示不消费。
-   * <br>- 光标与选区变化事件：通过on('cursorContextChange')订阅光标位置变化事件，通过on('selectionChange')订阅文本选区变化事件。输入法应用可根据这些事件调整候选词位置或输入策略。
-   * <br>- 文本变化事件：通过on('textChange')订阅编辑框文本内容变化事件，输入法应用可据此更新候选词或输入建议。
-   * <br>- 编辑框属性变化事件：通过on('editorAttributeChanged')订阅编辑框属性变化事件，输入法应用可根据编辑框属性变化动态调整键盘布局。
+   * <br>- 鐗╃悊閿洏鎸夐敭浜嬩欢锛氶€氳繃on('keyDown'|'keyUp')璁㈤槄鐗╃悊鎸夐敭鐨勬寜涓?鎶捣浜嬩欢锛岄€氳繃on('keyEvent')璁㈤槄鏇村畬鏁寸殑鎸夐敭浜嬩欢锛堝惈缁勫悎閿俊鎭級銆俢allback杩斿洖true琛ㄧず鎸夐敭浜嬩欢琚秷璐癸紝杩斿洖false
+   * 琛ㄧず涓嶆秷璐广€?
+   * <br>- 鍏夋爣涓庨€夊尯鍙樺寲浜嬩欢锛氶€氳繃on('cursorContextChange')璁㈤槄鍏夋爣浣嶇疆鍙樺寲浜嬩欢锛岄€氳繃on('selectionChange')璁㈤槄鏂囨湰閫夊尯鍙樺寲浜嬩欢銆傝緭鍏ユ硶搴旂敤鍙牴鎹繖浜涗簨浠惰皟鏁村€欓€夎瘝浣嶇疆鎴栬緭鍏ョ瓥鐣ャ€?
+   * <br>- 鏂囨湰鍙樺寲浜嬩欢锛氶€氳繃on('textChange')璁㈤槄缂栬緫妗嗘枃鏈唴瀹瑰彉鍖栦簨浠讹紝杈撳叆娉曞簲鐢ㄥ彲鎹鏇存柊鍊欓€夎瘝鎴栬緭鍏ュ缓璁€?
+   * <br>- 缂栬緫妗嗗睘鎬у彉鍖栦簨浠讹細閫氳繃on('editorAttributeChanged')璁㈤槄缂栬緫妗嗗睘鎬у彉鍖栦簨浠讹紝杈撳叆娉曞簲鐢ㄥ彲鏍规嵁缂栬緫妗嗗睘鎬у彉鍖栧姩鎬佽皟鏁撮敭鐩樺竷灞€銆?
    * <br>
-   * <br>使用场景：
+   * <br>浣跨敤鍦烘櫙锛?
    * <br>
-   * <br>- 开发物理键盘快捷键处理功能时，订阅on('keyDown'|'keyUp')或on('keyEvent')事件拦截特定按键。
-   * <br>- 需要根据编辑框实时状态（光标、选区、文本、属性）调整输入法行为时，订阅对应的on事件。
+   * <br>- 寮€鍙戠墿鐞嗛敭鐩樺揩鎹烽敭澶勭悊鍔熻兘鏃讹紝璁㈤槄on('keyDown'|'keyUp')鎴杘n('keyEvent')浜嬩欢鎷︽埅鐗瑰畾鎸夐敭銆?
+   * <br>- 闇€瑕佹牴鎹紪杈戞瀹炴椂鐘舵€侊紙鍏夋爣銆侀€夊尯銆佹枃鏈€佸睘鎬э級璋冩暣杈撳叆娉曡涓烘椂锛岃闃呭搴旂殑on浜嬩欢銆?
    * <br>
-   * <br>下列API均需使用[getKeyboardDelegate]{@link inputMethodEngine.getKeyboardDelegate}获取到KeyboardDelegate实例后，通过实例调用。
+   * <br>涓嬪垪API鍧囬渶浣跨敤[getKeyboardDelegate]{@link inputMethodEngine.getKeyboardDelegate}鑾峰彇鍒癒eyboardDelegate瀹炰緥鍚庯紝閫氳繃瀹炰緥璋冪敤銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -2849,91 +2849,91 @@ declare namespace inputMethodEngine {
    */
   interface KeyboardDelegate {
     /**
-     * 订阅硬键盘（即物理键盘）上物理按键的按下或抬起事件。使用callback异步回调。
+     * 璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級涓婄墿鐞嗘寜閿殑鎸変笅鎴栨姮璧蜂簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：实现快捷键功能、拦截特殊按键、处理功能键（如删除、回车等）等。
+     * <br>浣跨敤鍦烘櫙锛氬疄鐜板揩鎹烽敭鍔熻兘銆佹嫤鎴壒娈婃寜閿€佸鐞嗗姛鑳介敭锛堝鍒犻櫎銆佸洖杞︾瓑锛夌瓑銆?
      * <br>
-     * <br>使用后效果：当物理按键按下/抬起时触发回调，回调函数返回按键信息。若按键事件被事件订阅者消费，则callback应返回true，否则返回false。返回true时按键事件不再向编辑框传递，返回false时按键事件继续向编辑框传
-     * 递。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶墿鐞嗘寜閿寜涓?鎶捣鏃惰Е鍙戝洖璋冿紝鍥炶皟鍑芥暟杩斿洖鎸夐敭淇℃伅銆傝嫢鎸夐敭浜嬩欢琚簨浠惰闃呰€呮秷璐癸紝鍒檆allback搴旇繑鍥瀟rue锛屽惁鍒欒繑鍥瀎alse銆傝繑鍥瀟rue鏃舵寜閿簨浠朵笉鍐嶅悜缂栬緫妗嗕紶閫掞紝杩斿洖false鏃舵寜閿簨浠剁户缁悜缂栬緫妗嗕紶
+     * 閫掋€?
      *
-     * @param { 'keyDown' | 'keyUp' } type - 设置监听类型。<br/>- 'keyDown'表示键盘按下。<br/>- 'keyUp'表示键盘抬起。
-     * @param { function } callback - 回调函数，返回按键信息。 若按键事件被事件订阅者消费，则callback应返回true，否则返回false。
+     * @param { 'keyDown' | 'keyUp' } type - 璁剧疆鐩戝惉绫诲瀷銆?br/>- 'keyDown'琛ㄧず閿洏鎸変笅銆?br/>- 'keyUp'琛ㄧず閿洏鎶捣銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛岃繑鍥炴寜閿俊鎭€?鑻ユ寜閿簨浠惰浜嬩欢璁㈤槄鑰呮秷璐癸紝鍒檆allback搴旇繑鍥瀟rue锛屽惁鍒欒繑鍥瀎alse銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
      */
     on(type: 'keyDown' | 'keyUp', callback: (event: KeyEvent) => boolean): void;
 
     /**
-     * 取消订阅硬键盘（即物理键盘）上物理按键的按下或抬起事件。
+     * 鍙栨秷璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級涓婄墿鐞嗘寜閿殑鎸変笅鎴栨姮璧蜂簨浠躲€?
      *
-     * @param { 'keyDown' | 'keyUp' } type - 设置监听类型。<br/>- 'keyDown'表示键盘按下。<br/>- 'keyUp'表示键盘抬起。
-     * @param { function } [callback] - 取消订阅的回调函数，用于取消特定的键盘按键事件订阅。传入callback时取消指定回调的订阅，参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'keyDown' | 'keyUp' } type - 璁剧疆鐩戝惉绫诲瀷銆?br/>- 'keyDown'琛ㄧず閿洏鎸変笅銆?br/>- 'keyUp'琛ㄧず閿洏鎶捣銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁帮紝鐢ㄤ簬鍙栨秷鐗瑰畾鐨勯敭鐩樻寜閿簨浠惰闃呫€備紶鍏allback鏃跺彇娑堟寚瀹氬洖璋冪殑璁㈤槄锛屽弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
      */
     off(type: 'keyDown' | 'keyUp', callback?: (event: KeyEvent) => boolean): void;
 
     /**
-     * 订阅硬键盘（即物理键盘）事件。使用callback异步回调。与on('keyDown'|'keyUp')相比，on('keyEvent')提供更完整的按键事件信息（包含组合键Ctrl/Shift/Alt状态、
-     * unicodeChar等），适用于需要处理组合键或获取更丰富按键信息的场景。
+     * 璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆備笌on('keyDown'|'keyUp')鐩告瘮锛宱n('keyEvent')鎻愪緵鏇村畬鏁寸殑鎸夐敭浜嬩欢淇℃伅锛堝寘鍚粍鍚堥敭Ctrl/Shift/Alt鐘舵€併€?
+     * unicodeChar绛夛級锛岄€傜敤浜庨渶瑕佸鐞嗙粍鍚堥敭鎴栬幏鍙栨洿涓板瘜鎸夐敭淇℃伅鐨勫満鏅€?
      * <br>
-     * <br>使用场景：需要处理组合键（如Ctrl+C、Shift+Enter等）或获取更完整按键信息（如unicodeChar、ctrlKey等）的场景。
+     * <br>浣跨敤鍦烘櫙锛氶渶瑕佸鐞嗙粍鍚堥敭锛堝Ctrl+C銆丼hift+Enter绛夛級鎴栬幏鍙栨洿瀹屾暣鎸夐敭淇℃伅锛堝unicodeChar銆乧trlKey绛夛級鐨勫満鏅€?
      * <br>
-     * <br>使用后效果：当物理按键事件触发时回调被调用。若按键事件被事件订阅者消费，则callback应返回true，否则返回false。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶墿鐞嗘寜閿簨浠惰Е鍙戞椂鍥炶皟琚皟鐢ㄣ€傝嫢鎸夐敭浜嬩欢琚簨浠惰闃呰€呮秷璐癸紝鍒檆allback搴旇繑鍥瀟rue锛屽惁鍒欒繑鍥瀎alse銆?
      *
-     * @param { 'keyEvent' } type - 设置监听类型，固定取值为'keyEvent'。
-     * @param { function } callback - 回调函数，入参为按键事件信息，返回值类型为布尔类型。<br/>- 入参按键事件信息的数据类型为
-     *     [InputKeyEvent]{@link @ohos.multimodalInput.keyEvent:KeyEvent}。<br/>- 若按键事件被事件订阅者消费，则callback应返回true，否则返回
-     *     false。
+     * @param { 'keyEvent' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'keyEvent'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛屽叆鍙備负鎸夐敭浜嬩欢淇℃伅锛岃繑鍥炲€肩被鍨嬩负甯冨皵绫诲瀷銆?br/>-聽鍏ュ弬鎸夐敭浜嬩欢淇℃伅鐨勬暟鎹被鍨嬩负
+     *     [InputKeyEvent]{@link @ohos.multimodalInput.keyEvent:KeyEvent}銆?br/>-聽鑻ユ寜閿簨浠惰浜嬩欢璁㈤槄鑰呮秷璐癸紝鍒檆allback搴旇繑鍥瀟rue锛屽惁鍒欒繑鍥?
+     *     false銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
      */
     on(type: 'keyEvent', callback: (event: InputKeyEvent) => boolean): void;
 
     /**
-     * 取消订阅硬键盘（即物理键盘）事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'keyEvent' } type - 设置监听类型，固定取值为'keyEvent'。
-     * @param { function } [callback] - 取消订阅的回调函数，用于取消特定的键盘事件订阅。传入callback时取消指定回调的订阅，参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'keyEvent' } type - 璁剧疆鐩戝惉绫诲瀷锛屽浐瀹氬彇鍊间负'keyEvent'銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁帮紝鐢ㄤ簬鍙栨秷鐗瑰畾鐨勯敭鐩樹簨浠惰闃呫€備紶鍏allback鏃跺彇娑堟寚瀹氬洖璋冪殑璁㈤槄锛屽弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
      */
     off(type: 'keyEvent', callback?: (event: InputKeyEvent) => boolean): void;
 
     /**
-     * 订阅光标变化事件。使用callback异步回调。
+     * 璁㈤槄鍏夋爣鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：实时更新候选词显示位置、根据光标位置调整输入法界面、实现跟随光标的浮动菜单等。
+     * <br>浣跨敤鍦烘櫙锛氬疄鏃舵洿鏂板€欓€夎瘝鏄剧ず浣嶇疆銆佹牴鎹厜鏍囦綅缃皟鏁磋緭鍏ユ硶鐣岄潰銆佸疄鐜拌窡闅忓厜鏍囩殑娴姩鑿滃崟绛夈€?
      * <br>
-     * <br>使用后效果：当编辑框光标位置发生变化时触发回调，返回光标的x坐标、y坐标和高度信息，输入法应用可据此调整候选词窗口或面板的定位。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶紪杈戞鍏夋爣浣嶇疆鍙戠敓鍙樺寲鏃惰Е鍙戝洖璋冿紝杩斿洖鍏夋爣鐨剎鍧愭爣銆亂鍧愭爣鍜岄珮搴︿俊鎭紝杈撳叆娉曞簲鐢ㄥ彲鎹璋冩暣鍊欓€夎瘝绐楀彛鎴栭潰鏉跨殑瀹氫綅銆?
      *
-     * @param { 'cursorContextChange' } type - 光标变化事件，固定取值为'cursorContextChange'。
-     * @param { function } callback - 回调函数，返回光标信息。<br/>- x为光标上端的x坐标值，单位：px，y为光标上端的y坐标值，单位：px，height为光标的高度值，单位：px。
+     * @param { 'cursorContextChange' } type - 鍏夋爣鍙樺寲浜嬩欢锛屽浐瀹氬彇鍊间负'cursorContextChange'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛岃繑鍥炲厜鏍囦俊鎭€?br/>- x涓哄厜鏍囦笂绔殑x鍧愭爣鍊硷紝鍗曚綅锛歱x锛寉涓哄厜鏍囦笂绔殑y鍧愭爣鍊硷紝鍗曚綅锛歱x锛宧eight涓哄厜鏍囩殑楂樺害鍊硷紝鍗曚綅锛歱x銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
      */
     on(type: 'cursorContextChange', callback: (x: number, y: number, height: number) => void): void;
 
     /**
-     * 取消订阅光标变化事件。
+     * 鍙栨秷璁㈤槄鍏夋爣鍙樺寲浜嬩欢銆?
      *
-     * @param { 'cursorContextChange' } type - 光标变化事件，固定取值为'cursorContextChange'。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'cursorContextChange' } type - 鍏夋爣鍙樺寲浜嬩欢锛屽浐瀹氬彇鍊间负'cursorContextChange'銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
      */
     off(type: 'cursorContextChange', callback?: (x: number, y: number, height: number) => void): void;
 
     /**
-     * 订阅文本选择范围变化事件。使用callback异步回调。
+     * 璁㈤槄鏂囨湰閫夋嫨鑼冨洿鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：监听用户选中文本以提供剪切、复制、粘贴等快捷操作、根据选择文本显示相关建议、实现文本编辑辅助功能等。
+     * <br>浣跨敤鍦烘櫙锛氱洃鍚敤鎴烽€変腑鏂囨湰浠ユ彁渚涘壀鍒囥€佸鍒躲€佺矘璐寸瓑蹇嵎鎿嶄綔銆佹牴鎹€夋嫨鏂囨湰鏄剧ず鐩稿叧寤鸿銆佸疄鐜版枃鏈紪杈戣緟鍔╁姛鑳界瓑銆?
      * <br>
-     * <br>使用后效果：当编辑框中文本选择范围发生变化时触发回调，返回变化前后的选区起始和终止下标。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶紪杈戞涓枃鏈€夋嫨鑼冨洿鍙戠敓鍙樺寲鏃惰Е鍙戝洖璋冿紝杩斿洖鍙樺寲鍓嶅悗鐨勯€夊尯璧峰鍜岀粓姝笅鏍囥€?
      *
-     * @param { 'selectionChange' } type - 文本选择变化事件，固定取值为'selectionChange'。
-     * @param { function } callback - 回调函数，返回文本选择信息。<br/>- oldBegin为变化前被选中文本的起始下标，oldEnd为变化前被选中文本的终止下标。<br/>- newBegin为变
-     *     化后被选中文本的起始下标，newEnd为变化后被选中文本的终止下标。
+     * @param { 'selectionChange' } type - 鏂囨湰閫夋嫨鍙樺寲浜嬩欢锛屽浐瀹氬彇鍊间负'selectionChange'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛岃繑鍥炴枃鏈€夋嫨淇℃伅銆?br/>- oldBegin涓哄彉鍖栧墠琚€変腑鏂囨湰鐨勮捣濮嬩笅鏍囷紝oldEnd涓哄彉鍖栧墠琚€変腑鏂囨湰鐨勭粓姝笅鏍囥€?br/>- newBegin涓哄彉
+     *     鍖栧悗琚€変腑鏂囨湰鐨勮捣濮嬩笅鏍囷紝newEnd涓哄彉鍖栧悗琚€変腑鏂囨湰鐨勭粓姝笅鏍囥€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
      */
@@ -2943,10 +2943,10 @@ declare namespace inputMethodEngine {
     ): void;
 
     /**
-     * 取消订阅文本选择范围变化事件。
+     * 鍙栨秷璁㈤槄鏂囨湰閫夋嫨鑼冨洿鍙樺寲浜嬩欢銆?
      *
-     * @param { 'selectionChange' } type - 文本选择变化事件，固定取值为'selectionChange'。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'selectionChange' } type - 鏂囨湰閫夋嫨鍙樺寲浜嬩欢锛屽浐瀹氬彇鍊间负'selectionChange'銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
      */
@@ -2956,181 +2956,181 @@ declare namespace inputMethodEngine {
     ): void;
 
     /**
-     * 订阅文本内容变化事件。使用callback异步回调。
+     * 璁㈤槄鏂囨湰鍐呭鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：输入法应用需要根据编辑框文本内容变化更新候选词、提供智能输入建议、实现联想输入等。
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佹牴鎹紪杈戞鏂囨湰鍐呭鍙樺寲鏇存柊鍊欓€夎瘝銆佹彁渚涙櫤鑳借緭鍏ュ缓璁€佸疄鐜拌仈鎯宠緭鍏ョ瓑銆?
      * <br>
-     * <br>使用后效果：当编辑框文本内容发生变化时触发回调，返回当前编辑框的完整文本内容。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶紪杈戞鏂囨湰鍐呭鍙戠敓鍙樺寲鏃惰Е鍙戝洖璋冿紝杩斿洖褰撳墠缂栬緫妗嗙殑瀹屾暣鏂囨湰鍐呭銆?
      *
-     * @param { 'textChange' } type - 文本变化事件，固定取值为'textChange'。
-     * @param { function } callback - 回调函数，返回订阅的文本内容。
+     * @param { 'textChange' } type - 鏂囨湰鍙樺寲浜嬩欢锛屽浐瀹氬彇鍊间负'textChange'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛岃繑鍥炶闃呯殑鏂囨湰鍐呭銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
      */
     on(type: 'textChange', callback: (text: string) => void): void;
 
     /**
-     * 取消订阅文本内容变化事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄鏂囨湰鍐呭鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'textChange' } type - 文本变化事件，固定取值为'textChange'。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'textChange' } type - 鏂囨湰鍙樺寲浜嬩欢锛屽浐瀹氬彇鍊间负'textChange'銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
      */
     off(type: 'textChange', callback?: (text: string) => void): void;
 
     /**
-     * 订阅编辑框属性变化事件。使用callback异步回调。
+     * 璁㈤槄缂栬緫妗嗗睘鎬у彉鍖栦簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br>使用场景：输入法应用需要根据编辑框属性变化（如输入类型从文本切换到数字、回车键类型从"搜索"切换到"发送"等）动态调整键盘布局。
+     * <br>浣跨敤鍦烘櫙锛氳緭鍏ユ硶搴旂敤闇€瑕佹牴鎹紪杈戞灞炴€у彉鍖栵紙濡傝緭鍏ョ被鍨嬩粠鏂囨湰鍒囨崲鍒版暟瀛椼€佸洖杞﹂敭绫诲瀷浠?鎼滅储"鍒囨崲鍒?鍙戦€?绛夛級鍔ㄦ€佽皟鏁撮敭鐩樺竷灞€銆?
      * <br>
-     * <br>使用后效果：当编辑框属性发生变化时触发回调，返回变化后的编辑框属性信息（包括inputPattern和enterKeyType），输入法应用可据此重新调整键盘布局。
+     * <br>浣跨敤鍚庢晥鏋滐細褰撶紪杈戞灞炴€у彂鐢熷彉鍖栨椂瑙﹀彂鍥炶皟锛岃繑鍥炲彉鍖栧悗鐨勭紪杈戞灞炴€т俊鎭紙鍖呮嫭inputPattern鍜宔nterKeyType锛夛紝杈撳叆娉曞簲鐢ㄥ彲鎹閲嶆柊璋冩暣閿洏甯冨眬銆?
      *
-     * @param { 'editorAttributeChanged' } type - 编辑框属性变化事件，固定取值为'editorAttributeChanged'。
-     * @param { function } callback - 回调函数，返回变化的编辑框属性。
+     * @param { 'editorAttributeChanged' } type - 缂栬緫妗嗗睘鎬у彉鍖栦簨浠讹紝鍥哄畾鍙栧€间负'editorAttributeChanged'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟锛岃繑鍥炲彉鍖栫殑缂栬緫妗嗗睘鎬с€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
      */
     on(type: 'editorAttributeChanged', callback: (attr: EditorAttribute) => void): void;
 
     /**
-     * 取消订阅编辑框属性变化事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄缂栬緫妗嗗睘鎬у彉鍖栦簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { 'editorAttributeChanged' } type - 编辑框属性变化事件，固定取值为'editorAttributeChanged'。
-     * @param { function } [callback] - 所要取消订阅的回调处理函数。参数不填写时，默认取消订阅type对应的所有回调事件。
+     * @param { 'editorAttributeChanged' } type - 缂栬緫妗嗗睘鎬у彉鍖栦簨浠讹紝鍥哄畾鍙栧€间负'editorAttributeChanged'銆?
+     * @param { function } [callback] - 鎵€瑕佸彇娑堣闃呯殑鍥炶皟澶勭悊鍑芥暟銆傚弬鏁颁笉濉啓鏃讹紝榛樿鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
      */
     off(type: 'editorAttributeChanged', callback?: (attr: EditorAttribute) => void): void;
 
     /**
-     * 订阅硬键盘（即物理键盘）上物理按键的按下或抬起事件。使用callback异步回调。
+     * 璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級涓婄墿鐞嗘寜閿殑鎸変笅鎴栨姮璧蜂簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { KeyEventCallback } callback - 回调函数，返回按键信息。 若按键事件被事件订阅者消费，则callback应返回true，否则返回false。
+     * @param { KeyEventCallback } callback - 鍥炶皟鍑芥暟锛岃繑鍥炴寜閿俊鎭€?鑻ユ寜閿簨浠惰浜嬩欢璁㈤槄鑰呮秷璐癸紝鍒檆allback搴旇繑鍥瀟rue锛屽惁鍒欒繑鍥瀎alse銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onKeyDown(callback: KeyEventCallback): void;
     /**
-     * 取消订阅硬键盘（即物理键盘）上物理按键的按下或抬起事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級涓婄墿鐞嗘寜閿殑鎸変笅鎴栨姮璧蜂簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { KeyEventCallback } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { KeyEventCallback } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offKeyDown(callback?: KeyEventCallback): void;
 
     /**
-     * 订阅硬键盘（即物理键盘）上物理按键的按下或抬起事件。使用callback异步回调。
+     * 璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級涓婄墿鐞嗘寜閿殑鎸変笅鎴栨姮璧蜂簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { KeyEventCallback } callback - 回调函数，返回按键信息。 若按键事件被事件订阅者消费，则callback应返回true，否则返回false。
+     * @param { KeyEventCallback } callback - 鍥炶皟鍑芥暟锛岃繑鍥炴寜閿俊鎭€?鑻ユ寜閿簨浠惰浜嬩欢璁㈤槄鑰呮秷璐癸紝鍒檆allback搴旇繑鍥瀟rue锛屽惁鍒欒繑鍥瀎alse銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onKeyUp(callback: KeyEventCallback): void;
     /**
-     * 取消订阅硬键盘（即物理键盘）上物理按键的按下或抬起事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級涓婄墿鐞嗘寜閿殑鎸変笅鎴栨姮璧蜂簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { KeyEventCallback } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { KeyEventCallback } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offKeyUp(callback?: KeyEventCallback): void;
 
     /**
-     * 订阅硬键盘（即物理键盘）事件。使用callback异步回调。
+     * 璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * | 参数名   | 类型   | 必填 | 说明                                                         |
+     * | 鍙傛暟鍚?  | 绫诲瀷   | 蹇呭～ | 璇存槑                                                         |
      * | -------- | ------ | ---- | ------------------------------------------------------------ |
      * | callback | 
      * [InputKeyEventCallback](docroot://reference/apis-ime-kit/js-apis-inputmethodengine.md#inputkeyeventcallback23) | 
-     * 是 | 回调函数，入参为按键事件信息，返回值类型为布尔类型。
-     * -&nbsp;入参按键事件信息的数据类型为[InputKeyEvent]{@link @ohos.multimodalInput.keyEvent:KeyEvent}。
-     * -&nbsp;若按键事件被事件订阅者消费，则callback应返回true，否则返回false。 |
+     * 鏄?| 鍥炶皟鍑芥暟锛屽叆鍙備负鎸夐敭浜嬩欢淇℃伅锛岃繑鍥炲€肩被鍨嬩负甯冨皵绫诲瀷銆?
+     * -&nbsp;鍏ュ弬鎸夐敭浜嬩欢淇℃伅鐨勬暟鎹被鍨嬩负[InputKeyEvent]{@link @ohos.multimodalInput.keyEvent:KeyEvent}銆?
+     * -&nbsp;鑻ユ寜閿簨浠惰浜嬩欢璁㈤槄鑰呮秷璐癸紝鍒檆allback搴旇繑鍥瀟rue锛屽惁鍒欒繑鍥瀎alse銆?|
      *
-     * @param { InputKeyEventCallback } callback -回调函数，入参为按键事件信息，返回值类型为布尔类型。
-     * <br>- 入参按键事件信息的数据类型为InputKeyEvent。
-     * <br>- 若按键事件被事件订阅者消费，则callback应返回true，否则返回false。
+     * @param { InputKeyEventCallback } callback -鍥炶皟鍑芥暟锛屽叆鍙備负鎸夐敭浜嬩欢淇℃伅锛岃繑鍥炲€肩被鍨嬩负甯冨皵绫诲瀷銆?
+     * <br>- 鍏ュ弬鎸夐敭浜嬩欢淇℃伅鐨勬暟鎹被鍨嬩负InputKeyEvent銆?
+     * <br>- 鑻ユ寜閿簨浠惰浜嬩欢璁㈤槄鑰呮秷璐癸紝鍒檆allback搴旇繑鍥瀟rue锛屽惁鍒欒繑鍥瀎alse銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onKeyEvent(callback: InputKeyEventCallback): void;
     /**
-     * 取消订阅硬键盘（即物理键盘）事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄纭敭鐩橈紙鍗崇墿鐞嗛敭鐩橈級浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { InputKeyEventCallback } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { InputKeyEventCallback } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offKeyEvent(callback?: InputKeyEventCallback): void;
 
     /**
-     * 订阅光标变化事件。使用callback异步回调。
+     * 璁㈤槄鍏夋爣鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { CursorContextChangeCallback } callback - 回调函数，返回光标信息。<br/>-x为光标上端的的x坐标值，单位为px。y为光标上端的y坐标值，单位为px。height为光
-     *     标的高度值，单位为px。
+     * @param { CursorContextChangeCallback } callback - 鍥炶皟鍑芥暟锛岃繑鍥炲厜鏍囦俊鎭€?br/>-x涓哄厜鏍囦笂绔殑鐨剎鍧愭爣鍊硷紝鍗曚綅涓簆x銆倅涓哄厜鏍囦笂绔殑y鍧愭爣鍊硷紝鍗曚綅涓簆x銆俬eight涓哄厜
+     *     鏍囩殑楂樺害鍊硷紝鍗曚綅涓簆x銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onCursorContextChange(callback: CursorContextChangeCallback): void;
     /**
-     * 取消订阅光标上下文变更
+     * 鍙栨秷璁㈤槄鍏夋爣涓婁笅鏂囧彉鏇?
      * [cursorcontextchange]{@link inputMethodEngine.KeyboardDelegate.onCursorContextChange(callback: CursorContextChangeCallback)}
-     * 事件，停止监听编辑框中光标位置及上下文文本的变更动作。
+     * 浜嬩欢锛屽仠姝㈢洃鍚紪杈戞涓厜鏍囦綅缃強涓婁笅鏂囨枃鏈殑鍙樻洿鍔ㄤ綔銆?
      *
-     * @param { CursorContextChangeCallback } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { CursorContextChangeCallback } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offCursorContextChange(callback?: CursorContextChangeCallback): void;
 
     /**
-     * 订阅文本选择范围变化事件。使用callback异步回调。
+     * 璁㈤槄鏂囨湰閫夋嫨鑼冨洿鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { SelectionChangeCallback } callback - 回调函数，返回文本选择信息。<br/>- oldBegin为变化前被选中文本的起始下标，oldEnd为变化前被选中文本的终止下标。<
-     *     br/>- newBegin为变化后被选中文本的起始下标，newEnd为变化后被选中文本的终止下标。
+     * @param { SelectionChangeCallback } callback - 鍥炶皟鍑芥暟锛岃繑鍥炴枃鏈€夋嫨淇℃伅銆?br/>- oldBegin涓哄彉鍖栧墠琚€変腑鏂囨湰鐨勮捣濮嬩笅鏍囷紝oldEnd涓哄彉鍖栧墠琚€変腑鏂囨湰鐨勭粓姝笅鏍囥€?
+     *     br/>- newBegin涓哄彉鍖栧悗琚€変腑鏂囨湰鐨勮捣濮嬩笅鏍囷紝newEnd涓哄彉鍖栧悗琚€変腑鏂囨湰鐨勭粓姝笅鏍囥€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onSelectionChange(callback: SelectionChangeCallback): void;
     /**
-     * 取消订阅文本选择范围变化事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄鏂囨湰閫夋嫨鑼冨洿鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { SelectionChangeCallback } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { SelectionChangeCallback } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offSelectionChange(callback?: SelectionChangeCallback): void;
 
     /**
-     * 订阅文本内容变化事件。使用callback异步回调。
+     * 璁㈤槄鏂囨湰鍐呭鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<string> } callback - 回调函数，返回订阅的文本内容。
+     * @param { Callback<string> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炶闃呯殑鏂囨湰鍐呭銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onTextChange(callback: Callback<string>): void;
     /**
-     * 取消订阅文本内容变化事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄鏂囨湰鍐呭鍙樺寲浜嬩欢銆備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<string> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<string> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     offTextChange(callback?: Callback<string>): void;
 
     /**
-     * 订阅编辑框属性变化事件。使用callback异步回调。
+     * 璁㈤槄缂栬緫妗嗗睘鎬у彉鍖栦簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<EditorAttribute> } callback - 回调函数，返回变化的编辑框属性。
+     * @param { Callback<EditorAttribute> } callback - 鍥炶皟鍑芥暟锛岃繑鍥炲彉鍖栫殑缂栬緫妗嗗睘鎬с€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onEditorAttributeChanged(callback: Callback<EditorAttribute>): void;
     /**
-     * 取消订阅编辑框属性变化事件。使用callback异步回调。
+     * 鍙栨秷璁㈤槄缂栬緫妗嗗睘鎬у彉鍖栦簨浠躲€備娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { Callback<EditorAttribute> } [callback] - 所要取消订阅的回调处理函数。参数不填写时，默认取消订阅type对应的所有回调事件。
+     * @param { Callback<EditorAttribute> } [callback] - 鎵€瑕佸彇娑堣闃呯殑鍥炶皟澶勭悊鍑芥暟銆傚弬鏁颁笉濉啓鏃讹紝榛樿鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
@@ -3138,14 +3138,14 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举，输入法沉浸模式。
+   * 鏋氫妇锛岃緭鍏ユ硶娌夋蹈妯″紡銆?
    * <br>
-   * | 名称         | 值 | 说明               |
+   * | 鍚嶇О         | 鍊?| 璇存槑               |
    * | ------------ | -- | ------------------ |
-   * | NONE_IMMERSIVE | 0 | 不使用沉浸模式。 |
-   * | IMMERSIVE      | 1 | 沉浸模式，由输入法应用确定沉浸模式类型。 |
-   * | LIGHT_IMMERSIVE  | 2 | 浅色沉浸模式。 |
-   * | DARK_IMMERSIVE   | 3 | 深色沉浸模式。 |
+   * | NONE_IMMERSIVE | 0 | 涓嶄娇鐢ㄦ矇娴告ā寮忋€?|
+   * | IMMERSIVE      | 1 | 娌夋蹈妯″紡锛岀敱杈撳叆娉曞簲鐢ㄧ‘瀹氭矇娴告ā寮忕被鍨嬨€?|
+   * | LIGHT_IMMERSIVE  | 2 | 娴呰壊娌夋蹈妯″紡銆?|
+   * | DARK_IMMERSIVE   | 3 | 娣辫壊娌夋蹈妯″紡銆?|
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 15 dynamic
@@ -3153,7 +3153,7 @@ declare namespace inputMethodEngine {
    */
   export enum ImmersiveMode {
     /**
-     * 不使用沉浸模式。
+     * 涓嶄娇鐢ㄦ矇娴告ā寮忋€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -3162,7 +3162,7 @@ declare namespace inputMethodEngine {
     NONE_IMMERSIVE = 0,
 
     /**
-     * 沉浸模式，由输入法应用确定沉浸模式类型。
+     * 娌夋蹈妯″紡锛岀敱杈撳叆娉曞簲鐢ㄧ‘瀹氭矇娴告ā寮忕被鍨嬨€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -3171,7 +3171,7 @@ declare namespace inputMethodEngine {
     IMMERSIVE,
 
     /**
-     * 浅色沉浸模式。
+     * 娴呰壊娌夋蹈妯″紡銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -3180,7 +3180,7 @@ declare namespace inputMethodEngine {
     LIGHT_IMMERSIVE,
 
     /**
-     * 深色沉浸模式。
+     * 娣辫壊娌夋蹈妯″紡銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -3190,12 +3190,12 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举，输入法渐变模式。
+   * 鏋氫妇锛岃緭鍏ユ硶娓愬彉妯″紡銆?
    * <br>
-   * | 名称         | 值 | 说明               |
+   * | 鍚嶇О         | 鍊?| 璇存槑               |
    * | ------------ | -- | ------------------ |
-   * | NONE | 0 | 不使用渐变模式。 |
-   * | LINEAR_GRADIENT | 1 | 线性渐变。 |
+   * | NONE | 0 | 涓嶄娇鐢ㄦ笎鍙樻ā寮忋€?|
+   * | LINEAR_GRADIENT | 1 | 绾挎€ф笎鍙樸€?|
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 20 dynamic
@@ -3203,7 +3203,7 @@ declare namespace inputMethodEngine {
    */
   export enum GradientMode {
     /**
-     * 不使用渐变模式。
+     * 涓嶄娇鐢ㄦ笎鍙樻ā寮忋€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -3211,7 +3211,7 @@ declare namespace inputMethodEngine {
      */
     NONE = 0,
     /**
-     * 线性渐变。
+     * 绾挎€ф笎鍙樸€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -3221,12 +3221,12 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举，输入法流光模式。
+   * 鏋氫妇锛岃緭鍏ユ硶娴佸厜妯″紡銆?
    * <br>
-   * | 名称         | 值 | 说明               |
+   * | 鍚嶇О         | 鍊?| 璇存槑               |
    * | ------------ | -- | ------------------ |
-   * | NONE | 0 | 不使用流光模式。 |
-   * | BACKGROUND_FLUID_LIGHT  | 1 | 开启背景流光模式。系统面板变为透明，流光效果由编辑框宿主应用实现。 |
+   * | NONE | 0 | 涓嶄娇鐢ㄦ祦鍏夋ā寮忋€?|
+   * | BACKGROUND_FLUID_LIGHT  | 1 | 寮€鍚儗鏅祦鍏夋ā寮忋€傜郴缁熼潰鏉垮彉涓洪€忔槑锛屾祦鍏夋晥鏋滅敱缂栬緫妗嗗涓诲簲鐢ㄥ疄鐜般€?|
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @systemapi
@@ -3235,7 +3235,7 @@ declare namespace inputMethodEngine {
    */
   export enum FluidLightMode {
     /**
-     * 不使用流光模式。
+     * 涓嶄娇鐢ㄦ祦鍏夋ā寮忋€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @systemapi
@@ -3245,7 +3245,7 @@ declare namespace inputMethodEngine {
     NONE = 0,
 
     /**
-     * 开启背景流光模式。系统面板变为透明，流光效果由编辑框宿主应用实现。
+     * 寮€鍚儗鏅祦鍏夋ā寮忋€傜郴缁熼潰鏉垮彉涓洪€忔槑锛屾祦鍏夋晥鏋滅敱缂栬緫妗嗗涓诲簲鐢ㄥ疄鐜般€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @systemapi
@@ -3256,7 +3256,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 沉浸效果。
+   * 娌夋蹈鏁堟灉銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 20 dynamic
@@ -3265,7 +3265,7 @@ declare namespace inputMethodEngine {
   interface ImmersiveEffect {
 
     /**
-     * 渐变高度，不能超过屏幕高度的15%。单位：px。
+     * 娓愬彉楂樺害锛屼笉鑳借秴杩囧睆骞曢珮搴︾殑15%銆傚崟浣嶏細px銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -3274,7 +3274,7 @@ declare namespace inputMethodEngine {
     gradientHeight: int;
 
     /**
-     * 渐变模式。
+     * 娓愬彉妯″紡銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -3283,9 +3283,9 @@ declare namespace inputMethodEngine {
     gradientMode: GradientMode;
 
     /**
-     * 流光模式，未填充时默认为NONE。
+     * 娴佸厜妯″紡锛屾湭濉厖鏃堕粯璁や负NONE銆?
      * 
-     * 该属性仅系统应用可以使用。
+     * 璇ュ睘鎬т粎绯荤粺搴旂敤鍙互浣跨敤銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @systemapi
@@ -3296,14 +3296,14 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举，请求键盘输入的原因。
+   * 鏋氫妇锛岃姹傞敭鐩樿緭鍏ョ殑鍘熷洜銆?
    * <br>
-   * | 名称         | 值 | 说明               |
+   * | 鍚嶇О         | 鍊?| 璇存槑               |
    * | ------------ | -- | ------------------ |
-   * | NONE  | 0 | 表示没有特定的原因触发键盘请求。 |
-   * | MOUSE | 1 | 表示键盘请求是由鼠标操作触发的。 |
-   * | TOUCH | 2 | 表示键盘请求是由触摸操作触发的。 |
-   * | OTHER | 20 | 表示键盘请求是由其他原因触发的。 |
+   * | NONE  | 0 | 琛ㄧず娌℃湁鐗瑰畾鐨勫師鍥犺Е鍙戦敭鐩樿姹傘€?|
+   * | MOUSE | 1 | 琛ㄧず閿洏璇锋眰鏄敱榧犳爣鎿嶄綔瑙﹀彂鐨勩€?|
+   * | TOUCH | 2 | 琛ㄧず閿洏璇锋眰鏄敱瑙︽懜鎿嶄綔瑙﹀彂鐨勩€?|
+   * | OTHER | 20 | 琛ㄧず閿洏璇锋眰鏄敱鍏朵粬鍘熷洜瑙﹀彂鐨勩€?|
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 19 dynamic
@@ -3311,7 +3311,7 @@ declare namespace inputMethodEngine {
    */
   export enum RequestKeyboardReason {
     /**
-     * 表示没有特定的原因触发键盘请求。
+     * 琛ㄧず娌℃湁鐗瑰畾鐨勫師鍥犺Е鍙戦敭鐩樿姹傘€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 19 dynamic
@@ -3319,7 +3319,7 @@ declare namespace inputMethodEngine {
      */
     NONE = 0,
     /**
-     * 表示键盘请求是由鼠标操作触发的。
+     * 琛ㄧず閿洏璇锋眰鏄敱榧犳爣鎿嶄綔瑙﹀彂鐨勩€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 19 dynamic
@@ -3327,7 +3327,7 @@ declare namespace inputMethodEngine {
      */
     MOUSE = 1,
     /**
-     * 表示键盘请求是由触摸操作触发的。
+     * 琛ㄧず閿洏璇锋眰鏄敱瑙︽懜鎿嶄綔瑙﹀彂鐨勩€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 19 dynamic
@@ -3335,7 +3335,7 @@ declare namespace inputMethodEngine {
      */
     TOUCH = 2,
     /**
-     * 表示键盘请求是由其他原因触发的。
+     * 琛ㄧず閿洏璇锋眰鏄敱鍏朵粬鍘熷洜瑙﹀彂鐨勩€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 19 dynamic
@@ -3345,44 +3345,44 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * Panel是输入法面板对象，提供面板页面加载、显示/隐藏、尺寸调整、位置移动、模式切换等功能。Panel实例通过InputMethodAbility的
+   * Panel鏄緭鍏ユ硶闈㈡澘瀵硅薄锛屾彁渚涢潰鏉块〉闈㈠姞杞姐€佹樉绀?闅愯棌銆佸昂瀵歌皟鏁淬€佷綅缃Щ鍔ㄣ€佹ā寮忓垏鎹㈢瓑鍔熻兘銆侾anel瀹炰緥閫氳繃InputMethodAbility鐨?
    * [createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}
-   * 接口获取，使用完毕后需调用
+   * 鎺ュ彛鑾峰彇锛屼娇鐢ㄥ畬姣曞悗闇€璋冪敤
    * [destroyPanel]{@link inputMethodEngine.InputMethodAbility.destroyPanel(panel: Panel, callback: AsyncCallback<void>)}
-   * 销毁以释放资源。createPanel与destroyPanel必须配对调用。
+   * 閿€姣佷互閲婃斁璧勬簮銆俢reatePanel涓巇estroyPanel蹇呴』閰嶅璋冪敤銆?
    * <br>
-   * <br>核心功能概述：
+   * <br>鏍稿績鍔熻兘姒傝堪锛?
    * <br>
-   * <br>- 页面加载：通过[setUiContent]{@link inputMethodEngine.Panel.setUiContent(path: string, callback: AsyncCallback<void>)}为面板
-   * 加载键盘页面内容，支持加载普通页面和与LocalStorage关联的页面。
-   * <br>- 显示与隐藏：通过[show]{@link inputMethodEngine.Panel.show(callback: AsyncCallback<void>)}显示面板，通过
-   * [hide]{@link inputMethodEngine.Panel.hide(callback: AsyncCallback<void>)}隐藏面板。面板的显示/隐藏也可通过订阅on('show')/on('hide')事件
-   * 监听状态变化。
-   * <br>- 尺寸与位置调整：通过
-   * [resize]{@link inputMethodEngine.Panel.resize(width: long, height: long, callback: AsyncCallback<void>)}调整面板尺寸，通过
-   * [moveTo]{@link inputMethodEngine.Panel.moveTo(x: int, y: int, callback: AsyncCallback<void>)}移动面板位置，通过
-   * [startMoving]{@link inputMethodEngine.Panel.startMoving}拖拽移动面板，通过
+   * <br>- 椤甸潰鍔犺浇锛氶€氳繃[setUiContent]{@link inputMethodEngine.Panel.setUiContent(path: string, callback: AsyncCallback<void>)}涓洪潰鏉?
+   * 鍔犺浇閿洏椤甸潰鍐呭锛屾敮鎸佸姞杞芥櫘閫氶〉闈㈠拰涓嶭ocalStorage鍏宠仈鐨勯〉闈€?
+   * <br>- 鏄剧ず涓庨殣钘忥細閫氳繃[show]{@link inputMethodEngine.Panel.show(callback: AsyncCallback<void>)}鏄剧ず闈㈡澘锛岄€氳繃
+   * [hide]{@link inputMethodEngine.Panel.hide(callback: AsyncCallback<void>)}闅愯棌闈㈡澘銆傞潰鏉跨殑鏄剧ず/闅愯棌涔熷彲閫氳繃璁㈤槄on('show')/on('hide')浜嬩欢
+   * 鐩戝惉鐘舵€佸彉鍖栥€?
+   * <br>- 灏哄涓庝綅缃皟鏁达細閫氳繃
+   * [resize]{@link inputMethodEngine.Panel.resize(width: long, height: long, callback: AsyncCallback<void>)}璋冩暣闈㈡澘灏哄锛岄€氳繃
+   * [moveTo]{@link inputMethodEngine.Panel.moveTo(x: int, y: int, callback: AsyncCallback<void>)}绉诲姩闈㈡澘浣嶇疆锛岄€氳繃
+   * [startMoving]{@link inputMethodEngine.Panel.startMoving}鎷栨嫿绉诲姩闈㈡澘锛岄€氳繃
    * [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}/
    * [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: PanelRect)}/
-   * [updateRegion]{@link inputMethodEngine.Panel.updateRegion}调整面板区域。
-   * <br>- 模式设置：通过[changeFlag]{@link inputMethodEngine.Panel.changeFlag}切换面板固定态/浮动态，通过
-   * [setPrivacyMode]{@link inputMethodEngine.Panel.setPrivacyMode}设置隐私模式，通过
+   * [updateRegion]{@link inputMethodEngine.Panel.updateRegion}璋冩暣闈㈡澘鍖哄煙銆?
+   * <br>- 妯″紡璁剧疆锛氶€氳繃[changeFlag]{@link inputMethodEngine.Panel.changeFlag}鍒囨崲闈㈡澘鍥哄畾鎬?娴姩鎬侊紝閫氳繃
+   * [setPrivacyMode]{@link inputMethodEngine.Panel.setPrivacyMode}璁剧疆闅愮妯″紡锛岄€氳繃
    * [setImmersiveMode]{@link inputMethodEngine.Panel.setImmersiveMode}/
-   * [getImmersiveMode]{@link inputMethodEngine.Panel.getImmersiveMode}设置/获取沉浸模式。
-   * <br>- 事件监听：通过on('show')/on('hide')/on('sizeChange')监听面板状态变化事件。
+   * [getImmersiveMode]{@link inputMethodEngine.Panel.getImmersiveMode}璁剧疆/鑾峰彇娌夋蹈妯″紡銆?
+   * <br>- 浜嬩欢鐩戝惉锛氶€氳繃on('show')/on('hide')/on('sizeChange')鐩戝惉闈㈡澘鐘舵€佸彉鍖栦簨浠躲€?
    * <br>
-   * <br>面板生命周期：
+   * <br>闈㈡澘鐢熷懡鍛ㄦ湡锛?
    * <br> 
-   * <br>1. 在InputMethodAbility的[createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}中创建Panel实例并指定面板类型和标志位。
-   * <br>2. 调用[setUiContent]{@link inputMethodEngine.Panel.setUiContent(path: string, callback: AsyncCallback<void>)}加载键盘页面内容。
-   * <br>3. 调用[show]{@link inputMethodEngine.Panel.show(callback: AsyncCallback<void>)}显示面板，用户可交互。
-   * <br>4. 根据需要调用resize()、moveTo()、changeFlag()等接口动态调整面板。
-   * <br>5. 使用完毕后调用[destroyPanel]{@link inputMethodEngine.InputMethodAbility.destroyPanel(panel: Panel, callback: AsyncCallback<void>)}销毁面板，释放资源。
+   * <br>1. 鍦↖nputMethodAbility鐨刐createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}涓垱寤篜anel瀹炰緥骞舵寚瀹氶潰鏉跨被鍨嬪拰鏍囧織浣嶃€?
+   * <br>2. 璋冪敤[setUiContent]{@link inputMethodEngine.Panel.setUiContent(path: string, callback: AsyncCallback<void>)}鍔犺浇閿洏椤甸潰鍐呭銆?
+   * <br>3. 璋冪敤[show]{@link inputMethodEngine.Panel.show(callback: AsyncCallback<void>)}鏄剧ず闈㈡澘锛岀敤鎴峰彲浜や簰銆?
+   * <br>4. 鏍规嵁闇€瑕佽皟鐢╮esize()銆乵oveTo()銆乧hangeFlag()绛夋帴鍙ｅ姩鎬佽皟鏁撮潰鏉裤€?
+   * <br>5. 浣跨敤瀹屾瘯鍚庤皟鐢╗destroyPanel]{@link inputMethodEngine.InputMethodAbility.destroyPanel(panel: Panel, callback: AsyncCallback<void>)}閿€姣侀潰鏉匡紝閲婃斁璧勬簮銆?
    * <br>
-   * <br>下列API均需使用
+   * <br>涓嬪垪API鍧囬渶浣跨敤
    * [createPanel]{@link inputMethodEngine.InputMethodAbility.createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback<Panel>)}
-   * 获取到Panel实例后，通过实例调用。
-   * destroyPanel成功销毁后，不得复用该实例，应创建并使用新的面板。
+   * 鑾峰彇鍒癙anel瀹炰緥鍚庯紝閫氳繃瀹炰緥璋冪敤銆?
+   * destroyPanel鎴愬姛閿€姣佸悗锛屼笉寰楀鐢ㄨ瀹炰緥锛屽簲鍒涘缓骞朵娇鐢ㄦ柊鐨勯潰鏉裤€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 10 dynamic
@@ -3390,14 +3390,14 @@ declare namespace inputMethodEngine {
    */
   interface Panel {
     /**
-     * 为当前的输入法面板加载具体页面内容，使用callback异步回调。
+     * 涓哄綋鍓嶇殑杈撳叆娉曢潰鏉垮姞杞藉叿浣撻〉闈㈠唴瀹癸紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { string } path - 具体页面的路径。路径长度建议不超过1024字符。
-     * @param { AsyncCallback<void> } callback - 回调函数。当面板页面内容加载成功，err为undefined，否则err为错误对象。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { string } path - 鍏蜂綋椤甸潰鐨勮矾寰勩€傝矾寰勯暱搴﹀缓璁笉瓒呰繃1024瀛楃銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋闈㈡澘椤甸潰鍐呭鍔犺浇鎴愬姛锛宔rr涓簎ndefined锛屽惁鍒檈rr涓洪敊璇璞°€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3409,14 +3409,14 @@ declare namespace inputMethodEngine {
     setUiContent(path: string, callback: AsyncCallback<void>): void;
 
     /**
-     * 为当前的输入法面板加载具体页面内容，使用Promise异步回调。
+     * 涓哄綋鍓嶇殑杈撳叆娉曢潰鏉垮姞杞藉叿浣撻〉闈㈠唴瀹癸紝浣跨敤Promise寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { string } path - 具体页面的路径。路径长度建议不超过1024字符。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { string } path - 鍏蜂綋椤甸潰鐨勮矾寰勩€傝矾寰勯暱搴﹀缓璁笉瓒呰繃1024瀛楃銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3428,15 +3428,15 @@ declare namespace inputMethodEngine {
     setUiContent(path: string): Promise<void>;
 
     /**
-     * 为当前的输入法面板加载与LocalStorage相关联的具体页面内容，使用callback异步回调。
+     * 涓哄綋鍓嶇殑杈撳叆娉曢潰鏉垮姞杞戒笌LocalStorage鐩稿叧鑱旂殑鍏蜂綋椤甸潰鍐呭锛屼娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { string } path - LocalStorage相关联的具体页面的路径。路径长度建议不超过1024字符。
-     * @param { LocalStorage } storage - 存储单元，为应用程序范围内的可变状态属性和不可变状态属性提供存储。
-     * @param { AsyncCallback<void> } callback - 回调函数。当面板页面内容加载成功，err为undefined，否则err为错误对象。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { string } path - LocalStorage鐩稿叧鑱旂殑鍏蜂綋椤甸潰鐨勮矾寰勩€傝矾寰勯暱搴﹀缓璁笉瓒呰繃1024瀛楃銆?
+     * @param { LocalStorage } storage - 瀛樺偍鍗曞厓锛屼负搴旂敤绋嬪簭鑼冨洿鍐呯殑鍙彉鐘舵€佸睘鎬у拰涓嶅彲鍙樼姸鎬佸睘鎬ф彁渚涘瓨鍌ㄣ€?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋闈㈡澘椤甸潰鍐呭鍔犺浇鎴愬姛锛宔rr涓簎ndefined锛屽惁鍒檈rr涓洪敊璇璞°€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3448,15 +3448,15 @@ declare namespace inputMethodEngine {
     setUiContent(path: string, storage: LocalStorage, callback: AsyncCallback<void>): void;
 
     /**
-     * 为当前面板加载与LocalStorage相关联的具体页面内容，使用Promise异步回调。
+     * 涓哄綋鍓嶉潰鏉垮姞杞戒笌LocalStorage鐩稿叧鑱旂殑鍏蜂綋椤甸潰鍐呭锛屼娇鐢≒romise寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { string } path - 具体页面的路径。路径长度建议不超过1024字符。
-     * @param { LocalStorage } storage - 存储单元，为应用程序范围内的可变状态属性和非可变状态属性提供存储。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { string } path - 鍏蜂綋椤甸潰鐨勮矾寰勩€傝矾寰勯暱搴﹀缓璁笉瓒呰繃1024瀛楃銆?
+     * @param { LocalStorage } storage - 瀛樺偍鍗曞厓锛屼负搴旂敤绋嬪簭鑼冨洿鍐呯殑鍙彉鐘舵€佸睘鎬у拰闈炲彲鍙樼姸鎬佸睘鎬ф彁渚涘瓨鍌ㄣ€?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3468,21 +3468,21 @@ declare namespace inputMethodEngine {
     setUiContent(path: string, storage: LocalStorage): Promise<void>;
 
     /**
-     * 改变当前输入法面板的大小，使用callback异步回调。
+     * 鏀瑰彉褰撳墠杈撳叆娉曢潰鏉跨殑澶у皬锛屼娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明**
+     * <br> > **璇存槑**
      * <br> >
-     * <br> > 面板宽度不超出屏幕宽度，面板高度不高于屏幕高度的0.7倍。
+     * <br> > 闈㈡澘瀹藉害涓嶈秴鍑哄睆骞曞搴︼紝闈㈡澘楂樺害涓嶉珮浜庡睆骞曢珮搴︾殑0.7鍊嶃€?
      * <br> >
-     * <br> > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
+     * <br> > 鎵嬫満鐨凱anelFlag鏄疐LG_FLOATING涓旈潰鏉垮搴﹀湪0~288vp涔嬮棿鏃讹紝闈㈡澘搴曢儴鍔熻兘閿皢闅忛潰鏉垮搴﹀姩鎬佽皟鏁村ぇ灏忥紝涓轰簡淇濊瘉鏈€浣崇敤鎴蜂綋楠岋紝寤鸿闈㈡澘瀹藉害涓嶅皬浜?0vp銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { long } width - 目标面板的宽度，单位为px。该参数应为大于或等于0的整数，不超出屏幕宽度。超出范围时返回错误码401。
-     * @param { long } height - 目标面板的高度，单位为px。该参数应为大于或等于0的整数，不高于屏幕高度的0.7倍。超出范围时返回错误码401。
-     * @param { AsyncCallback<void> } callback - 回调函数。当面板大小改变成功，err为undefined，否则err为错误对象。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { long } width - 鐩爣闈㈡澘鐨勫搴︼紝鍗曚綅涓簆x銆傝鍙傛暟搴斾负澶т簬鎴栫瓑浜?鐨勬暣鏁帮紝涓嶈秴鍑哄睆骞曞搴︺€傝秴鍑鸿寖鍥存椂杩斿洖閿欒鐮?01銆?
+     * @param { long } height - 鐩爣闈㈡澘鐨勯珮搴︼紝鍗曚綅涓簆x銆傝鍙傛暟搴斾负澶т簬鎴栫瓑浜?鐨勬暣鏁帮紝涓嶉珮浜庡睆骞曢珮搴︾殑0.7鍊嶃€傝秴鍑鸿寖鍥存椂杩斿洖閿欒鐮?01銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋闈㈡澘澶у皬鏀瑰彉鎴愬姛锛宔rr涓簎ndefined锛屽惁鍒檈rr涓洪敊璇璞°€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3494,21 +3494,21 @@ declare namespace inputMethodEngine {
     resize(width: long, height: long, callback: AsyncCallback<void>): void;
 
     /**
-     * 改变当前输入法面板的大小，使用Promise异步回调。
+     * 鏀瑰彉褰撳墠杈撳叆娉曢潰鏉跨殑澶у皬锛屼娇鐢≒romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明**
+     * <br> > **璇存槑**
      * <br> >
-     * <br> > 面板宽度不超出屏幕宽度，面板高度不高于屏幕高度的0.7倍。
+     * <br> > 闈㈡澘瀹藉害涓嶈秴鍑哄睆骞曞搴︼紝闈㈡澘楂樺害涓嶉珮浜庡睆骞曢珮搴︾殑0.7鍊嶃€?
      * <br> >
-     * <br> > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
+     * <br> > 鎵嬫満鐨凱anelFlag鏄疐LG_FLOATING涓旈潰鏉垮搴﹀湪0~288vp涔嬮棿鏃讹紝闈㈡澘搴曢儴鍔熻兘閿皢闅忛潰鏉垮搴﹀姩鎬佽皟鏁村ぇ灏忥紝涓轰簡淇濊瘉鏈€浣崇敤鎴蜂綋楠岋紝寤鸿闈㈡澘瀹藉害涓嶅皬浜?0vp銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { long } width - 目标面板的宽度，单位为px。该参数应为大于或等于0的整数，不超出屏幕宽度。超出范围时返回错误码401。
-     * @param { long } height - 目标面板的高度，单位为px。该参数应为大于或等于0的整数，不高于屏幕高度的0.7倍。超出范围时返回错误码401。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { long } width - 鐩爣闈㈡澘鐨勫搴︼紝鍗曚綅涓簆x銆傝鍙傛暟搴斾负澶т簬鎴栫瓑浜?鐨勬暣鏁帮紝涓嶈秴鍑哄睆骞曞搴︺€傝秴鍑鸿寖鍥存椂杩斿洖閿欒鐮?01銆?
+     * @param { long } height - 鐩爣闈㈡澘鐨勯珮搴︼紝鍗曚綅涓簆x銆傝鍙傛暟搴斾负澶т簬鎴栫瓑浜?鐨勬暣鏁帮紝涓嶉珮浜庡睆骞曢珮搴︾殑0.7鍊嶃€傝秴鍑鸿寖鍥存椂杩斿洖閿欒鐮?01銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3520,15 +3520,15 @@ declare namespace inputMethodEngine {
     resize(width: long, height: long): Promise<void>;
 
     /**
-     * 移动面板位置，使用callback异步回调。[面板状态]{@link inputMethodEngine.PanelFlag}为固定态时，不产生实际移动效果。
+     * 绉诲姩闈㈡澘浣嶇疆锛屼娇鐢╟allback寮傛鍥炶皟銆俒闈㈡澘鐘舵€乚{@link inputMethodEngine.PanelFlag}涓哄浐瀹氭€佹椂锛屼笉浜х敓瀹為檯绉诲姩鏁堟灉銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { int } x - 横轴方向移动的值，单位为px。该参数应为整数。值大于0表示右移，小于0表示左移。超出屏幕范围时返回错误码401。
-     * @param { int } y - 纵轴方向移动的值，单位为px。该参数应为整数。值大于0表示下移，小于0表示上移。超出屏幕范围时返回错误码401。
-     * @param { AsyncCallback<void> } callback - 回调函数。当面板位置移动成功，err为undefined，否则err为错误对象。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { int } x - 妯酱鏂瑰悜绉诲姩鐨勫€硷紝鍗曚綅涓簆x銆傝鍙傛暟搴斾负鏁存暟銆傚€煎ぇ浜?琛ㄧず鍙崇Щ锛屽皬浜?琛ㄧず宸︾Щ銆傝秴鍑哄睆骞曡寖鍥存椂杩斿洖閿欒鐮?01銆?
+     * @param { int } y - 绾佃酱鏂瑰悜绉诲姩鐨勫€硷紝鍗曚綅涓簆x銆傝鍙傛暟搴斾负鏁存暟銆傚€煎ぇ浜?琛ㄧず涓嬬Щ锛屽皬浜?琛ㄧず涓婄Щ銆傝秴鍑哄睆骞曡寖鍥存椂杩斿洖閿欒鐮?01銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋闈㈡澘浣嶇疆绉诲姩鎴愬姛锛宔rr涓簎ndefined锛屽惁鍒檈rr涓洪敊璇璞°€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3540,15 +3540,15 @@ declare namespace inputMethodEngine {
     moveTo(x: int, y: int, callback: AsyncCallback<void>): void;
 
     /**
-     * 移动面板位置，使用promise异步回调。[面板状态]{@link inputMethodEngine.PanelFlag}为固定态时，不产生实际移动效果。
+     * 绉诲姩闈㈡澘浣嶇疆锛屼娇鐢╬romise寮傛鍥炶皟銆俒闈㈡澘鐘舵€乚{@link inputMethodEngine.PanelFlag}涓哄浐瀹氭€佹椂锛屼笉浜х敓瀹為檯绉诲姩鏁堟灉銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { int } x - 横轴方向移动的值，值大于0表示右移，单位为px。该参数应为整数。
-     * @param { int } y - 纵轴方向移动的值，值大于0表示下移，单位为px。该参数应为整数。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { int } x - 妯酱鏂瑰悜绉诲姩鐨勫€硷紝鍊煎ぇ浜?琛ㄧず鍙崇Щ锛屽崟浣嶄负px銆傝鍙傛暟搴斾负鏁存暟銆?
+     * @param { int } y - 绾佃酱鏂瑰悜绉诲姩鐨勫€硷紝鍊煎ぇ浜?琛ㄧず涓嬬Щ锛屽崟浣嶄负px銆傝鍙傛暟搴斾负鏁存暟銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3560,7 +3560,7 @@ declare namespace inputMethodEngine {
     moveTo(x: int, y: int): Promise<void>;
 
     /**
-     * 发送移动命令给窗口，使面板进入可拖动状态。不产生实际移动效果，仅在用户通过鼠标拖动面板时才会移动。
+     * 鍙戦€佺Щ鍔ㄥ懡浠ょ粰绐楀彛锛屼娇闈㈡澘杩涘叆鍙嫋鍔ㄧ姸鎬併€備笉浜х敓瀹為檯绉诲姩鏁堟灉锛屼粎鍦ㄧ敤鎴烽€氳繃榧犳爣鎷栧姩闈㈡澘鏃舵墠浼氱Щ鍔ㄣ€?
      *
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
      *     1.input method panel not created. 2.the input method application does not subscribe to related events.
@@ -3575,13 +3575,13 @@ declare namespace inputMethodEngine {
     startMoving(): void;
 
     /**
-     * 获取当前窗口的displayId，使用Promise异步回调。
+     * 鑾峰彇褰撳墠绐楀彛鐨刣isplayId锛屼娇鐢≒romise寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @returns { Promise<long> } Promise对象。返回窗口的displayId。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @returns { Promise<long> } Promise瀵硅薄銆傝繑鍥炵獥鍙ｇ殑displayId銆?
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
      *     1.input method panel not created. 2.the input method application does not subscribe to related events.
      * @throws { BusinessError } 12800013 - window manager service error.
@@ -3592,13 +3592,13 @@ declare namespace inputMethodEngine {
     getDisplayId(): Promise<long>;
 
     /**
-     * 显示当前输入法面板，使用callback异步回调。输入法应用与编辑框绑定成功后可正常调用。
+     * 鏄剧ず褰撳墠杈撳叆娉曢潰鏉匡紝浣跨敤callback寮傛鍥炶皟銆傝緭鍏ユ硶搴旂敤涓庣紪杈戞缁戝畾鎴愬姛鍚庡彲姝ｅ父璋冪敤銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { AsyncCallback<void> } callback - 回调函数。当面板显示成功，err为undefined，否则err为错误对象。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋闈㈡澘鏄剧ず鎴愬姛锛宔rr涓簎ndefined锛屽惁鍒檈rr涓洪敊璇璞°€?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
@@ -3611,13 +3611,13 @@ declare namespace inputMethodEngine {
     show(callback: AsyncCallback<void>): void;
 
     /**
-     * 显示当前输入法面板，使用promise异步回调。输入法应用与编辑框绑定成功后可正常调用。
+     * 鏄剧ず褰撳墠杈撳叆娉曢潰鏉匡紝浣跨敤promise寮傛鍥炶皟銆傝緭鍏ユ硶搴旂敤涓庣紪杈戞缁戝畾鎴愬姛鍚庡彲姝ｅ父璋冪敤銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
@@ -3630,13 +3630,13 @@ declare namespace inputMethodEngine {
     show(): Promise<void>;
 
     /**
-     * 隐藏当前输入法面板，使用callback异步回调。
+     * 闅愯棌褰撳墠杈撳叆娉曢潰鏉匡紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { AsyncCallback<void> } callback - 回调函数。当面板隐藏成功，err为undefined，否则err为错误对象。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { AsyncCallback<void> } callback - 鍥炶皟鍑芥暟銆傚綋闈㈡澘闅愯棌鎴愬姛锛宔rr涓簎ndefined锛屽惁鍒檈rr涓洪敊璇璞°€?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @throws { BusinessError } 12800013 - window manager service error.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -3646,13 +3646,13 @@ declare namespace inputMethodEngine {
     hide(callback: AsyncCallback<void>): void;
 
     /**
-     * 隐藏当前输入法面板，使用promise异步回调。
+     * 闅愯棌褰撳墠杈撳叆娉曢潰鏉匡紝浣跨敤promise寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @throws { BusinessError } 12800013 - window manager service error.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -3662,10 +3662,10 @@ declare namespace inputMethodEngine {
     hide(): Promise<void>;
 
     /**
-     * 监听当前面板显示状态，使用 callback 异步回调。
+     * 鐩戝惉褰撳墠闈㈡澘鏄剧ず鐘舵€侊紝浣跨敤 callback 寮傛鍥炶皟銆?
      *
-     * @param { 'show' } type - 监听当前面板的状态类型，固定取值为'show'。
-     * @param { function } callback - 回调函数。
+     * @param { 'show' } type - 鐩戝惉褰撳墠闈㈡澘鐨勭姸鎬佺被鍨嬶紝鍥哄畾鍙栧€间负'show'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟銆?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -3673,10 +3673,10 @@ declare namespace inputMethodEngine {
     on(type: 'show', callback: () => void): void;
 
     /**
-     * 取消监听当前面板的显示状态，使用callback异步回调。
+     * 鍙栨秷鐩戝惉褰撳墠闈㈡澘鐨勬樉绀虹姸鎬侊紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { 'show' } type - 取消监听当前面板的状态类型，固定取值为'show'。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'show' } type - 鍙栨秷鐩戝惉褰撳墠闈㈡澘鐨勭姸鎬佺被鍨嬶紝鍥哄畾鍙栧€间负'show'銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3686,10 +3686,10 @@ declare namespace inputMethodEngine {
     off(type: 'show', callback?: () => void): void;
 
     /**
-     * 监听当前面板隐藏状态，使用callback异步回调。
+     * 鐩戝惉褰撳墠闈㈡澘闅愯棌鐘舵€侊紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { 'hide' } type - 监听当前面板的状态类型，固定取值为'hide'。
-     * @param { function } callback - 回调函数。
+     * @param { 'hide' } type - 鐩戝惉褰撳墠闈㈡澘鐨勭姸鎬佺被鍨嬶紝鍥哄畾鍙栧€间负'hide'銆?
+     * @param { function } callback - 鍥炶皟鍑芥暟銆?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -3697,10 +3697,10 @@ declare namespace inputMethodEngine {
     on(type: 'hide', callback: () => void): void;
 
     /**
-     * 取消监听当前面板的隐藏状态，使用callback异步回调。
+     * 鍙栨秷鐩戝惉褰撳墠闈㈡澘鐨勯殣钘忕姸鎬侊紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { 'hide' } type - 要取消监听的当前面板状态类型，固定取值为'hide'。
-     * @param { function } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { 'hide' } type - 瑕佸彇娑堢洃鍚殑褰撳墠闈㈡澘鐘舵€佺被鍨嬶紝鍥哄畾鍙栧€间负'hide'銆?
+     * @param { function } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3710,16 +3710,16 @@ declare namespace inputMethodEngine {
     off(type: 'hide', callback?: () => void): void;
 
     /**
-     * 将输入法应用的面板状态改变为其他[PanelFlag]{@link inputMethodEngine.PanelFlag}形态，仅对
-     * [SOFT_KEYBOARD]{@link inputMethodEngine.PanelType}生效。
+     * 灏嗚緭鍏ユ硶搴旂敤鐨勯潰鏉跨姸鎬佹敼鍙樹负鍏朵粬[PanelFlag]{@link inputMethodEngine.PanelFlag}褰㈡€侊紝浠呭
+     * [SOFT_KEYBOARD]{@link inputMethodEngine.PanelType}鐢熸晥銆?
      * <br>
-     * <br> > **注意**
+     * <br> > **娉ㄦ剰**
      * <br> >
-     * <br> > 当目标flag为26.1.0版本新增的FLAG_DETACHED时，仅限SOFT_KEYBOARD类型面板调用，其他类型面板调用时将返回错误码12800027。
+     * <br> > 褰撶洰鏍噁lag涓?6.1.0鐗堟湰鏂板鐨凢LAG_DETACHED鏃讹紝浠呴檺SOFT_KEYBOARD绫诲瀷闈㈡澘璋冪敤锛屽叾浠栫被鍨嬮潰鏉胯皟鐢ㄦ椂灏嗚繑鍥為敊璇爜12800027銆?
      *
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
-     * @param { PanelFlag } flag - 目标面板状态类型。
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     *     鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?@dynamiconly
+     * @param { PanelFlag } flag - 鐩爣闈㈡澘鐘舵€佺被鍨嬨€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3733,10 +3733,10 @@ declare namespace inputMethodEngine {
     changeFlag(flag: PanelFlag): void;
 
     /**
-     * 将输入法应用的面板设置为隐私模式，隐私模式不可被录屏、截屏。
+     * 灏嗚緭鍏ユ硶搴旂敤鐨勯潰鏉胯缃负闅愮妯″紡锛岄殣绉佹ā寮忎笉鍙褰曞睆銆佹埅灞忋€?
      *
      * @permission ohos.permission.PRIVACY_WINDOW
-     * @param { boolean } isPrivacyMode - 是否设置隐私模式。<br/>- 值为true，表示将设置为隐私模式。<br/>- 值为false，表示将设置为非隐私模式。
+     * @param { boolean } isPrivacyMode - 鏄惁璁剧疆闅愮妯″紡銆?br/>- 鍊间负true锛岃〃绀哄皢璁剧疆涓洪殣绉佹ā寮忋€?br/>- 鍊间负false锛岃〃绀哄皢璁剧疆涓洪潪闅愮妯″紡銆?
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
@@ -3749,25 +3749,25 @@ declare namespace inputMethodEngine {
     setPrivacyMode(isPrivacyMode: boolean): void;
 
     /**
-     * 预设置输入法应用横竖屏大小。接口调用完毕表示adjust请求已提交到输入法框架，不表示执行完毕。
+     * 棰勮缃緭鍏ユ硶搴旂敤妯珫灞忓ぇ灏忋€傛帴鍙ｈ皟鐢ㄥ畬姣曡〃绀篴djust璇锋眰宸叉彁浜ゅ埌杈撳叆娉曟鏋讹紝涓嶈〃绀烘墽琛屽畬姣曘€?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€?
      * <br> >
-     * <br> > 此接口为同步接口，接口返回成功仅代表系统侧收到设置的请求，不代表设置完成。如果需要感知执行过程中的异常，建议使用
-     * <br> > [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: PanelRect)}或
-     * <br> > [updatePanelRectSync]{@link inputMethodEngine.Panel.updatePanelRectSync(flag: PanelFlag, rect: PanelRect)}。
+     * <br> > 姝ゆ帴鍙ｄ负鍚屾鎺ュ彛锛屾帴鍙ｈ繑鍥炴垚鍔熶粎浠ｈ〃绯荤粺渚ф敹鍒拌缃殑璇锋眰锛屼笉浠ｈ〃璁剧疆瀹屾垚銆傚鏋滈渶瑕佹劅鐭ユ墽琛岃繃绋嬩腑鐨勫紓甯革紝寤鸿浣跨敤
+     * <br> > [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: PanelRect)}鎴?
+     * <br> > [updatePanelRectSync]{@link inputMethodEngine.Panel.updatePanelRectSync(flag: PanelFlag, rect: PanelRect)}銆?
      * <br> >
-     * <br> > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
+     * <br> > 鎵嬫満鐨凱anelFlag鏄疐LG_FLOATING涓旈潰鏉垮搴﹀湪0~288vp涔嬮棿鏃讹紝闈㈡澘搴曢儴鍔熻兘閿皢闅忛潰鏉垮搴﹀姩鎬佽皟鏁村ぇ灏忥紝涓轰簡淇濊瘉鏈€浣崇敤鎴蜂綋楠岋紝寤鸿闈㈡澘瀹藉害涓嶅皬浜?0vp銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { PanelFlag } flag - 目标面板状态类型。类型为FLG_FIXED或FLG_FLOATING。
-     * @param { PanelRect } rect - 目标面板横屏状态及竖屏状态的横坐标，纵坐标，宽度以及高度。固定态：高度不能超过屏幕高度的70%，宽度不能超过屏幕宽度；悬浮态：高度不能超过屏幕高度，宽度不能超过屏幕宽度。
-     *     超出范围时返回错误码401。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { PanelFlag } flag - 鐩爣闈㈡澘鐘舵€佺被鍨嬨€傜被鍨嬩负FLG_FIXED鎴朏LG_FLOATING銆?
+     * @param { PanelRect } rect - 鐩爣闈㈡澘妯睆鐘舵€佸強绔栧睆鐘舵€佺殑妯潗鏍囷紝绾靛潗鏍囷紝瀹藉害浠ュ強楂樺害銆傚浐瀹氭€侊細楂樺害涓嶈兘瓒呰繃灞忓箷楂樺害鐨?0%锛屽搴︿笉鑳借秴杩囧睆骞曞搴︼紱鎮诞鎬侊細楂樺害涓嶈兘瓒呰繃灞忓箷楂樺害锛屽搴︿笉鑳借秴杩囧睆骞曞搴︺€?
+     *     瓒呭嚭鑼冨洿鏃惰繑鍥為敊璇爜401銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800013 - window manager service error.
@@ -3779,30 +3779,30 @@ declare namespace inputMethodEngine {
     adjustPanelRect(flag: PanelFlag, rect: PanelRect): void;
 
     /**
-     * 预设置输入法应用横竖屏大小、位置、自定义避让区域以及热区。
+     * 棰勮缃緭鍏ユ硶搴旂敤妯珫灞忓ぇ灏忋€佷綅缃€佽嚜瀹氫箟閬胯鍖哄煙浠ュ強鐑尯銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容
-     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}的调用方法，若入参rect
-     * <br> > 仅填写属性landscapeRect和portraitRect，则默认调用
-     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€傛鎺ュ彛鍏煎
+     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}鐨勮皟鐢ㄦ柟娉曪紝鑻ュ叆鍙俽ect
+     * <br> > 浠呭～鍐欏睘鎬andscapeRect鍜宲ortraitRect锛屽垯榛樿璋冪敤
+     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}銆?
      * <br> >
-     * <br> > 此接口为同步接口，接口返回成功仅代表系统侧收到设置的请求，不代表设置完成。如果需要感知执行过程中的异常，建议使用
-     * <br> > [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: EnhancedPanelRect)}或
+     * <br> > 姝ゆ帴鍙ｄ负鍚屾鎺ュ彛锛屾帴鍙ｈ繑鍥炴垚鍔熶粎浠ｈ〃绯荤粺渚ф敹鍒拌缃殑璇锋眰锛屼笉浠ｈ〃璁剧疆瀹屾垚銆傚鏋滈渶瑕佹劅鐭ユ墽琛岃繃绋嬩腑鐨勫紓甯革紝寤鸿浣跨敤
+     * <br> > [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: EnhancedPanelRect)}鎴?
      * <br> > [updatePanelRectSync]{@link inputMethodEngine.Panel.updatePanelRectSync(flag: PanelFlag, rect: EnhancedPanelRect)}
-     * <br> > 。
+     * <br> > 銆?
      * <br> >
-     * <br> > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
+     * <br> > 鎵嬫満鐨凱anelFlag鏄疐LG_FLOATING涓旈潰鏉垮搴﹀湪0~288vp涔嬮棿鏃讹紝闈㈡澘搴曢儴鍔熻兘閿皢闅忛潰鏉垮搴﹀姩鎬佽皟鏁村ぇ灏忥紝涓轰簡淇濊瘉鏈€浣崇敤鎴蜂綋楠岋紝寤鸿闈㈡澘瀹藉害涓嶅皬浜?0vp銆?
      * <br> >
-     * <br> > 当com.ohos.sceneboard进程不存在时，输入法热区生效范围保持和软键盘区域一致。
+     * <br> > 褰揷om.ohos.sceneboard杩涚▼涓嶅瓨鍦ㄦ椂锛岃緭鍏ユ硶鐑尯鐢熸晥鑼冨洿淇濇寔鍜岃蒋閿洏鍖哄煙涓€鑷淬€?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { PanelFlag } flag - 目标面板状态类型。类型为FLG_FIXED或FLG_FLOATING。
-     * @param { EnhancedPanelRect } rect - 目标面板横屏状态及竖屏状态的位置、大小、避让区域以及热区。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { PanelFlag } flag - 鐩爣闈㈡澘鐘舵€佺被鍨嬨€傜被鍨嬩负FLG_FIXED鎴朏LG_FLOATING銆?
+     * @param { EnhancedPanelRect } rect - 鐩爣闈㈡澘妯睆鐘舵€佸強绔栧睆鐘舵€佺殑浣嶇疆銆佸ぇ灏忋€侀伩璁╁尯鍩熶互鍙婄儹鍖恒€?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800013 - window manager service error.
@@ -3815,24 +3815,24 @@ declare namespace inputMethodEngine {
     adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect): void;
 
     /**
-     * 预设置输入法应用横竖屏大小。使用Promise异步回调。
+     * 棰勮缃緭鍏ユ硶搴旂敤妯珫灞忓ぇ灏忋€備娇鐢≒romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€?
      * <br> >
-     * <br> > 此接口为异步接口，接口返回仅代表系统侧收到设置的请求，不代表已完成设置。
+     * <br> > 姝ゆ帴鍙ｄ负寮傛鎺ュ彛锛屾帴鍙ｈ繑鍥炰粎浠ｈ〃绯荤粺渚ф敹鍒拌缃殑璇锋眰锛屼笉浠ｈ〃宸插畬鎴愯缃€?
      * <br> >
-     * <br> > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
+     * <br> > 鎵嬫満鐨凱anelFlag鏄疐LG_FLOATING涓旈潰鏉垮搴﹀湪0~288vp涔嬮棿鏃讹紝闈㈡澘搴曢儴鍔熻兘閿皢闅忛潰鏉垮搴﹀姩鎬佽皟鏁村ぇ灏忥紝涓轰簡淇濊瘉鏈€浣崇敤鎴蜂綋楠岋紝寤鸿闈㈡澘瀹藉害涓嶅皬浜?0vp銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { PanelFlag } flag - 目标面板状态类型。类型为FLG_FIXED或FLG_FLOATING。
-     * @param { PanelRect } rect - 目标面板横屏状态及竖屏状态的横坐标，纵坐标，宽度以及高度。固定态：高度不能超过屏幕高度的70%，宽度不能超过屏幕宽度；悬浮态：高度不能超过屏幕高度，宽度不能超过屏幕宽度。
-     *     超出范围时返回错误码401。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { PanelFlag } flag - 鐩爣闈㈡澘鐘舵€佺被鍨嬨€傜被鍨嬩负FLG_FIXED鎴朏LG_FLOATING銆?
+     * @param { PanelRect } rect - 鐩爣闈㈡澘妯睆鐘舵€佸強绔栧睆鐘舵€佺殑妯潗鏍囷紝绾靛潗鏍囷紝瀹藉害浠ュ強楂樺害銆傚浐瀹氭€侊細楂樺害涓嶈兘瓒呰繃灞忓箷楂樺害鐨?0%锛屽搴︿笉鑳借秴杩囧睆骞曞搴︼紱鎮诞鎬侊細楂樺害涓嶈兘瓒呰繃灞忓箷楂樺害锛屽搴︿笉鑳借秴杩囧睆骞曞搴︺€?
+     *     瓒呭嚭鑼冨洿鏃惰繑鍥為敊璇爜401銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -3842,28 +3842,28 @@ declare namespace inputMethodEngine {
     updatePanelRect(flag: PanelFlag, rect: PanelRect): Promise<void>;
 
     /**
-     * 预设置输入法应用横竖屏大小、位置、自定义避让区域以及热区。使用Promise异步回调。
+     * 棰勮缃緭鍏ユ硶搴旂敤妯珫灞忓ぇ灏忋€佷綅缃€佽嚜瀹氫箟閬胯鍖哄煙浠ュ強鐑尯銆備娇鐢≒romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容
-     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}的调用方法，若入参rect
-     * <br> > 仅填写属性landscapeRect和portraitRect，则默认调用
-     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€傛鎺ュ彛鍏煎
+     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}鐨勮皟鐢ㄦ柟娉曪紝鑻ュ叆鍙俽ect
+     * <br> > 浠呭～鍐欏睘鎬andscapeRect鍜宲ortraitRect锛屽垯榛樿璋冪敤
+     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}銆?
      * <br> >
-     * <br> > 此接口为异步接口，接口返回仅代表系统侧收到设置的请求，不代表已完成设置。
+     * <br> > 姝ゆ帴鍙ｄ负寮傛鎺ュ彛锛屾帴鍙ｈ繑鍥炰粎浠ｈ〃绯荤粺渚ф敹鍒拌缃殑璇锋眰锛屼笉浠ｈ〃宸插畬鎴愯缃€?
      * <br> >
-     * <br> > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
+     * <br> > 鎵嬫満鐨凱anelFlag鏄疐LG_FLOATING涓旈潰鏉垮搴﹀湪0~288vp涔嬮棿鏃讹紝闈㈡澘搴曢儴鍔熻兘閿皢闅忛潰鏉垮搴﹀姩鎬佽皟鏁村ぇ灏忥紝涓轰簡淇濊瘉鏈€浣崇敤鎴蜂綋楠岋紝寤鸿闈㈡澘瀹藉害涓嶅皬浜?0vp銆?
      * <br> >
-     * <br> > 当com.ohos.sceneboard进程不存在时，输入法热区生效范围保持和软键盘区域一致。
+     * <br> > 褰揷om.ohos.sceneboard杩涚▼涓嶅瓨鍦ㄦ椂锛岃緭鍏ユ硶鐑尯鐢熸晥鑼冨洿淇濇寔鍜岃蒋閿洏鍖哄煙涓€鑷淬€?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { PanelFlag } flag - 目标面板状态类型。类型为FLG_FIXED或FLG_FLOATING。
-     * @param { EnhancedPanelRect } rect - 目标面板横屏状态及竖屏状态的位置、大小、避让区域以及热区。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { PanelFlag } flag - 鐩爣闈㈡澘鐘舵€佺被鍨嬨€傜被鍨嬩负FLG_FIXED鎴朏LG_FLOATING銆?
+     * @param { EnhancedPanelRect } rect - 鐩爣闈㈡澘妯睆鐘舵€佸強绔栧睆鐘舵€佺殑浣嶇疆銆佸ぇ灏忋€侀伩璁╁尯鍩熶互鍙婄儹鍖恒€?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3874,26 +3874,26 @@ declare namespace inputMethodEngine {
     updatePanelRect(flag: PanelFlag, rect: EnhancedPanelRect): Promise<void>;
 
     /**
-     * 预设置输入法应用横竖屏大小。
+     * 棰勮缃緭鍏ユ硶搴旂敤妯珫灞忓ぇ灏忋€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: PanelRect)}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: PanelRect)}銆?
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€?
      * <br> >
-     * <br> > 此接口为同步接口，接口返回代表系统侧收到设置的请求，并已完成设置。
+     * <br> > 姝ゆ帴鍙ｄ负鍚屾鎺ュ彛锛屾帴鍙ｈ繑鍥炰唬琛ㄧ郴缁熶晶鏀跺埌璁剧疆鐨勮姹傦紝骞跺凡瀹屾垚璁剧疆銆?
      * <br> >
-     * <br> > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
+     * <br> > 鎵嬫満鐨凱anelFlag鏄疐LG_FLOATING涓旈潰鏉垮搴﹀湪0~288vp涔嬮棿鏃讹紝闈㈡澘搴曢儴鍔熻兘閿皢闅忛潰鏉垮搴﹀姩鎬佽皟鏁村ぇ灏忥紝涓轰簡淇濊瘉鏈€浣崇敤鎴蜂綋楠岋紝寤鸿闈㈡澘瀹藉害涓嶅皬浜?0vp銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { PanelFlag } flag - 目标面板状态类型。类型为FLG_FIXED或FLG_FLOATING。
-     * @param { PanelRect } rect - 目标面板横屏状态及竖屏状态的横坐标，纵坐标，宽度以及高度。固定态：高度不能超过屏幕高度的70%，宽度不能超过屏幕宽度；悬浮态：高度不能超过屏幕高度，宽度不能超过屏幕宽度。
-     *     超出范围时返回错误码401。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { PanelFlag } flag - 鐩爣闈㈡澘鐘舵€佺被鍨嬨€傜被鍨嬩负FLG_FIXED鎴朏LG_FLOATING銆?
+     * @param { PanelRect } rect - 鐩爣闈㈡澘妯睆鐘舵€佸強绔栧睆鐘舵€佺殑妯潗鏍囷紝绾靛潗鏍囷紝瀹藉害浠ュ強楂樺害銆傚浐瀹氭€侊細楂樺害涓嶈兘瓒呰繃灞忓箷楂樺害鐨?0%锛屽搴︿笉鑳借秴杩囧睆骞曞搴︼紱鎮诞鎬侊細楂樺害涓嶈兘瓒呰繃灞忓箷楂樺害锛屽搴︿笉鑳借秴杩囧睆骞曞搴︺€?
+     *     瓒呭嚭鑼冨洿鏃惰繑鍥為敊璇爜401銆?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -3903,30 +3903,30 @@ declare namespace inputMethodEngine {
     updatePanelRectSync(flag: PanelFlag, rect: PanelRect): void;
 
     /**
-     * 预设置输入法应用横竖屏大小、位置、自定义避让区域以及热区。
+     * 棰勮缃緭鍏ユ硶搴旂敤妯珫灞忓ぇ灏忋€佷綅缃€佽嚜瀹氫箟閬胯鍖哄煙浠ュ強鐑尯銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口
-     * <br> > [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: PanelRect)}。
+     * <br> > 鍚屾鎺ュ彛闃诲涓荤嚎绋嬶紝瀹规槗褰卞搷UI浜や簰锛岄渶璋ㄦ厧浣跨敤銆傚缓璁紭鍏堜娇鐢ㄥ搴旂殑寮傛鎺ュ彛
+     * <br> > [updatePanelRect]{@link inputMethodEngine.Panel.updatePanelRect(flag: PanelFlag, rect: PanelRect)}銆?
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容
-     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}的调用方法，若入参rect
-     * <br> > 仅填写属性landscapeRect和portraitRect，则默认调用
-     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€傛鎺ュ彛鍏煎
+     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}鐨勮皟鐢ㄦ柟娉曪紝鑻ュ叆鍙俽ect
+     * <br> > 浠呭～鍐欏睘鎬andscapeRect鍜宲ortraitRect锛屽垯榛樿璋冪敤
+     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}銆?
      * <br> >
-     * <br> > 此接口为同步接口，接口返回代表系统侧收到设置的请求，并已完成设置。
+     * <br> > 姝ゆ帴鍙ｄ负鍚屾鎺ュ彛锛屾帴鍙ｈ繑鍥炰唬琛ㄧ郴缁熶晶鏀跺埌璁剧疆鐨勮姹傦紝骞跺凡瀹屾垚璁剧疆銆?
      * <br> >
-     * <br> > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
+     * <br> > 鎵嬫満鐨凱anelFlag鏄疐LG_FLOATING涓旈潰鏉垮搴﹀湪0~288vp涔嬮棿鏃讹紝闈㈡澘搴曢儴鍔熻兘閿皢闅忛潰鏉垮搴﹀姩鎬佽皟鏁村ぇ灏忥紝涓轰簡淇濊瘉鏈€浣崇敤鎴蜂綋楠岋紝寤鸿闈㈡澘瀹藉害涓嶅皬浜?0vp銆?
      * <br> >
-     * <br> > 当com.ohos.sceneboard进程不存在时，输入法热区生效范围保持和软键盘区域一致。
+     * <br> > 褰揷om.ohos.sceneboard杩涚▼涓嶅瓨鍦ㄦ椂锛岃緭鍏ユ硶鐑尯鐢熸晥鑼冨洿淇濇寔鍜岃蒋閿洏鍖哄煙涓€鑷淬€?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { PanelFlag } flag - 目标面板状态类型。类型为FLG_FIXED或FLG_FLOATING。
-     * @param { EnhancedPanelRect } rect - 目标面板横屏状态及竖屏状态的位置、大小、避让区域以及热区。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { PanelFlag } flag - 鐩爣闈㈡澘鐘舵€佺被鍨嬨€傜被鍨嬩负FLG_FIXED鎴朏LG_FLOATING銆?
+     * @param { EnhancedPanelRect } rect - 鐩爣闈㈡澘妯睆鐘舵€佸強绔栧睆鐘舵€佺殑浣嶇疆銆佸ぇ灏忋€侀伩璁╁尯鍩熶互鍙婄儹鍖恒€?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
@@ -3937,21 +3937,21 @@ declare namespace inputMethodEngine {
     updatePanelRectSync(flag: PanelFlag, rect: EnhancedPanelRect): void;
 
     /**
-     * 更新当前状态下输入法面板内的热区。
+     * 鏇存柊褰撳墠鐘舵€佷笅杈撳叆娉曢潰鏉垮唴鐨勭儹鍖恒€?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€?
      * <br> >
-     * <br> > 此接口为同步接口，接口返回仅代表系统侧收到更新热区的请求，不代表已完成热区更新。
+     * <br> > 姝ゆ帴鍙ｄ负鍚屾鎺ュ彛锛屾帴鍙ｈ繑鍥炰粎浠ｈ〃绯荤粺渚ф敹鍒版洿鏂扮儹鍖虹殑璇锋眰锛屼笉浠ｈ〃宸插畬鎴愮儹鍖烘洿鏂般€?
      * <br> >
-     * <br> > 当com.ohos.sceneboard进程不存在时，输入法热区生效范围保持和软键盘区域一致。
+     * <br> > 褰揷om.ohos.sceneboard杩涚▼涓嶅瓨鍦ㄦ椂锛岃緭鍏ユ硶鐑尯鐢熸晥鑼冨洿淇濇寔鍜岃蒋閿洏鍖哄煙涓€鑷淬€?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { Array<window.Rect> } inputRegion - 面板内接收输入事件的区域。<br/>- 数组大小限制为[1, 4]。<br/>- 传入的热区位置是相对于输入法面板窗口左顶点的位置。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { Array<window.Rect> } inputRegion - 闈㈡澘鍐呮帴鏀惰緭鍏ヤ簨浠剁殑鍖哄煙銆?br/>- 鏁扮粍澶у皬闄愬埗涓篬1, 4]銆?br/>- 浼犲叆鐨勭儹鍖轰綅缃槸鐩稿浜庤緭鍏ユ硶闈㈡澘绐楀彛宸﹂《鐐圭殑浣嶇疆銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800013 - window manager service error.
@@ -3964,22 +3964,22 @@ declare namespace inputMethodEngine {
     updateRegion(inputRegion: Array<window.Rect>): void;
 
     /**
-     * 监听当前面板大小变化，使用callback异步回调。
+     * 鐩戝惉褰撳墠闈㈡澘澶у皬鍙樺寲锛屼娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect()等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景
-     * <br> > ），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€傝緭鍏ユ硶閫氳繃adjustPanelRect()绛夋帴鍙ｅ闈㈡澘澶у皬杩涜璋冭妭鏃讹紝绯荤粺浼氭牴鎹竴瀹氳鍒欐牎楠岃绠楀嚭鏈€缁堢殑鏁板€硷紙渚嬪瓒呭嚭灞忓箷绛夊満鏅?
+     * <br> > 锛夛紝杈撳叆娉曞簲鐢ㄥ彲閫氳繃璇ュ洖璋冭幏鍙栫殑鐪熷疄闈㈡澘澶у皬锛屽畬鎴愭渶缁堢殑闈㈡澘甯冨眬鍒锋柊銆?
      * <br> >
-     * <br> > -  从API version 12-14开始支持，此接口回调函数中仅包含[window.Size]{@link @ohos.window:window.Size}类型的必选参数。
+     * <br> > -  浠嶢PI version 12-14寮€濮嬫敮鎸侊紝姝ゆ帴鍙ｅ洖璋冨嚱鏁颁腑浠呭寘鍚玔window.Size]{@link @ohos.window:window.Size}绫诲瀷鐨勫繀閫夊弬鏁般€?
      * <br> >
-     * <br> > -  从API version 15起，调用
-     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect)}接口后，此
-     * <br> > 接口回调函数增加[KeyboardArea]{@link inputMethodEngine.KeyboardArea}类型的可选参数。
+     * <br> > -  浠嶢PI version 15璧凤紝璋冪敤
+     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect)}鎺ュ彛鍚庯紝姝?
+     * <br> > 鎺ュ彛鍥炶皟鍑芥暟澧炲姞[KeyboardArea]{@link inputMethodEngine.KeyboardArea}绫诲瀷鐨勫彲閫夊弬鏁般€?
      *
-     * @param { 'sizeChange' } type - 监听当前面板的大小是否产生变化，固定值为'sizeChange'。
-     * @param { Callback<window.Size> } callback - 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。 [since 12 - 14]
-     * @param { SizeChangeCallback } callback - 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。 [since 15]
+     * @param { 'sizeChange' } type - 鐩戝惉褰撳墠闈㈡澘鐨勫ぇ灏忔槸鍚︿骇鐢熷彉鍖栵紝鍥哄畾鍊间负'sizeChange'銆?
+     * @param { Callback<window.Size> } callback - 鍥炶皟鍑芥暟銆傝繑鍥炲綋鍓嶈蒋閿洏闈㈡澘鐨勫ぇ灏忥紝鍖呭惈瀹藉害鍜岄珮搴﹀€笺€?[since 12 - 14]
+     * @param { SizeChangeCallback } callback - 鍥炶皟鍑芥暟銆傝繑鍥炲綋鍓嶈蒋閿洏闈㈡澘鐨勫ぇ灏忥紝鍖呭惈瀹藉害鍜岄珮搴﹀€笺€?[since 15]
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -3987,23 +3987,23 @@ declare namespace inputMethodEngine {
     on(type: 'sizeChange', callback: SizeChangeCallback): void;
 
     /**
-     * 取消监听当前面板大小变化，使用callback异步回调。
+     * 鍙栨秷鐩戝惉褰撳墠闈㈡澘澶у皬鍙樺寲锛屼娇鐢╟allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect()等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景
-     * <br> > ），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€傝緭鍏ユ硶閫氳繃adjustPanelRect()绛夋帴鍙ｅ闈㈡澘澶у皬杩涜璋冭妭鏃讹紝绯荤粺浼氭牴鎹竴瀹氳鍒欐牎楠岃绠楀嚭鏈€缁堢殑鏁板€硷紙渚嬪瓒呭嚭灞忓箷绛夊満鏅?
+     * <br> > 锛夛紝杈撳叆娉曞簲鐢ㄥ彲閫氳繃璇ュ洖璋冭幏鍙栫殑鐪熷疄闈㈡澘澶у皬锛屽畬鎴愭渶缁堢殑闈㈡澘甯冨眬鍒锋柊銆?
      * <br> >
-     * <br> > -  从API version 12-14开始支持，此接口回调函数中仅包含[window.Size]{@link @ohos.window:window.Size}类型的必选参数。
+     * <br> > -  浠嶢PI version 12-14寮€濮嬫敮鎸侊紝姝ゆ帴鍙ｅ洖璋冨嚱鏁颁腑浠呭寘鍚玔window.Size]{@link @ohos.window:window.Size}绫诲瀷鐨勫繀閫夊弬鏁般€?
      * <br> >
-     * <br> > -  从API version 15起，调用
-     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect)}接口后，此
-     * <br> > 接口回调函数增加[KeyboardArea]{@link inputMethodEngine.KeyboardArea}类型的可选参数。
+     * <br> > -  浠嶢PI version 15璧凤紝璋冪敤
+     * <br> > [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect)}鎺ュ彛鍚庯紝姝?
+     * <br> > 鎺ュ彛鍥炶皟鍑芥暟澧炲姞[KeyboardArea]{@link inputMethodEngine.KeyboardArea}绫诲瀷鐨勫彲閫夊弬鏁般€?
      *
-     * @param { 'sizeChange' } type - 监听当前面板的大小是否产生变化，固定取值为'sizeChange'。
-     * @param { ?Callback<window.Size> } [callback] - 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。参数不填写时，取消订阅type对应的所有回调事
-     *     件。 [since 12 - 14]
-     * @param { ?SizeChangeCallback } [callback] - 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。参数不填写时，取消订阅type对应的所有回调事件。 [since 15]
+     * @param { 'sizeChange' } type - 鐩戝惉褰撳墠闈㈡澘鐨勫ぇ灏忔槸鍚︿骇鐢熷彉鍖栵紝鍥哄畾鍙栧€间负'sizeChange'銆?
+     * @param { ?Callback<window.Size> } [callback] - 鍥炶皟鍑芥暟銆傝繑鍥炲綋鍓嶈蒋閿洏闈㈡澘鐨勫ぇ灏忥紝鍖呭惈瀹藉害鍜岄珮搴﹀€笺€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨
+     *     浠躲€?[since 12 - 14]
+     * @param { ?SizeChangeCallback } [callback] - 鍥炶皟鍑芥暟銆傝繑鍥炲綋鍓嶈蒋閿洏闈㈡澘鐨勫ぇ灏忥紝鍖呭惈瀹藉害鍜岄珮搴﹀€笺€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?[since 15]
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -4011,16 +4011,16 @@ declare namespace inputMethodEngine {
     off(type: 'sizeChange', callback?: SizeChangeCallback): void;
 
     /**
-     * 通过Panel实例监听当前面板大小变化，在变化发生时通过callback异步回调。
+     * 閫氳繃Panel瀹炰緥鐩戝惉褰撳墠闈㈡澘澶у皬鍙樺寲锛屽湪鍙樺寲鍙戠敓鏃堕€氳繃callback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
-     * 输入法通过[adjustPanelRect](./js-apis-inputmethodengine.md#adjustpanelrect15)等接口对面板大小进行调节时
-     * 系统会根据一定规则校验计算出最终的数值（例如：超出屏幕等场景）。输入法应用可通过该回调获取最终的面板大小，完成最终的面板布局刷新。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€?
+     * 杈撳叆娉曢€氳繃[adjustPanelRect](./js-apis-inputmethodengine.md#adjustpanelrect15)绛夋帴鍙ｅ闈㈡澘澶у皬杩涜璋冭妭鏃?
+     * 绯荤粺浼氭牴鎹竴瀹氳鍒欐牎楠岃绠楀嚭鏈€缁堢殑鏁板€硷紙渚嬪锛氳秴鍑哄睆骞曠瓑鍦烘櫙锛夈€傝緭鍏ユ硶搴旂敤鍙€氳繃璇ュ洖璋冭幏鍙栨渶缁堢殑闈㈡澘澶у皬锛屽畬鎴愭渶缁堢殑闈㈡澘甯冨眬鍒锋柊銆?
      *
-     * @param { 'sizeUpdate' } type - 监听当前面板的大小是否产生变化，固定取值为'sizeUpdate'。
-     * @param { SizeUpdateCallback } callback - 面板大小变化时的回调，参数包含当前软键盘面板的宽度和高度。
+     * @param { 'sizeUpdate' } type - 鐩戝惉褰撳墠闈㈡澘鐨勫ぇ灏忔槸鍚︿骇鐢熷彉鍖栵紝鍥哄畾鍙栧€间负'sizeUpdate'銆?
+     * @param { SizeUpdateCallback } callback - 闈㈡澘澶у皬鍙樺寲鏃剁殑鍥炶皟锛屽弬鏁板寘鍚綋鍓嶈蒋閿洏闈㈡澘鐨勫搴﹀拰楂樺害銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @systemapi
      * @since 14 dynamic
@@ -4028,14 +4028,14 @@ declare namespace inputMethodEngine {
     on(type: 'sizeUpdate', callback: SizeUpdateCallback): void;
 
     /**
-     * 通过Panel实例取消监听当前面板大小变化，停止callback异步回调。
+     * 閫氳繃Panel瀹炰緥鍙栨秷鐩戝惉褰撳墠闈㈡澘澶у皬鍙樺寲锛屽仠姝allback寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
+     * <br> > 浠呯敤浜嶴OFT_KEYBOARD绫诲瀷锛岀姸鎬佷负FLG_FIXED銆丗LG_FLOATING鎴朏LAG_DETACHED鐨勯潰鏉裤€?
      *
-     * @param { 'sizeUpdate' } type - 取消监听当前面板的大小是否产生变化，固定值为'sizeUpdate'。
-     * @param { ?SizeUpdateCallback } [callback] - 回调函数。用于指定要取消监听的回调函数，如果不填则取消所有sizeUpdate监听。
+     * @param { 'sizeUpdate' } type - 鍙栨秷鐩戝惉褰撳墠闈㈡澘鐨勫ぇ灏忔槸鍚︿骇鐢熷彉鍖栵紝鍥哄畾鍊间负'sizeUpdate'銆?
+     * @param { ?SizeUpdateCallback } [callback] - 鍥炶皟鍑芥暟銆傜敤浜庢寚瀹氳鍙栨秷鐩戝惉鐨勫洖璋冨嚱鏁帮紝濡傛灉涓嶅～鍒欏彇娑堟墍鏈塻izeUpdate鐩戝惉銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @systemapi
      * @since 14 dynamic
@@ -4043,13 +4043,13 @@ declare namespace inputMethodEngine {
     off(type: 'sizeUpdate', callback?: SizeUpdateCallback): void;
 
     /**
-     * 设置输入法应用的沉浸模式。只能设置为不使用沉浸模式(NONE_IMMERSIVE)、浅色沉浸模式(LIGHT_IMMERSIVE)或深色沉浸模式(DARK_IMMERSIVE)。
+     * 璁剧疆杈撳叆娉曞簲鐢ㄧ殑娌夋蹈妯″紡銆傚彧鑳借缃负涓嶄娇鐢ㄦ矇娴告ā寮?NONE_IMMERSIVE)銆佹祬鑹叉矇娴告ā寮?LIGHT_IMMERSIVE)鎴栨繁鑹叉矇娴告ā寮?DARK_IMMERSIVE)銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { ImmersiveMode } mode - 沉浸模式。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { ImmersiveMode } mode - 娌夋蹈妯″紡銆?
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Incorrect parameter types; 2.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -4062,13 +4062,13 @@ declare namespace inputMethodEngine {
     setImmersiveMode(mode: ImmersiveMode): void;
 
     /**
-     * 获取输入法应用的沉浸模式。
+     * 鑾峰彇杈撳叆娉曞簲鐢ㄧ殑娌夋蹈妯″紡銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @returns { ImmersiveMode } 沉浸模式。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @returns { ImmersiveMode } 娌夋蹈妯″紡銆?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -4078,25 +4078,25 @@ declare namespace inputMethodEngine {
     getImmersiveMode(): ImmersiveMode;
 
     /**
-     * 设置输入法应用的沉浸效果。
+     * 璁剧疆杈撳叆娉曞簲鐢ㄧ殑娌夋蹈鏁堟灉銆?
      * <br>
-     * <br>- 只有在[启用沉浸式模式]{@link inputMethodEngine.Panel.setImmersiveMode}时，才能使用渐变模式和流光模式。
-     * <br>- 只有在启用渐变模式时，才能使用流光模式。
-     * <br>- 未启用渐变模式时，渐变高度必须为0px。
-     * <br>- 只有系统应用才能设置流光模式。
-     * <br>- 必须先调用以下任一接口，才能调用当前接口：
-     * <br> - [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}(支持API 
+     * <br>- 鍙湁鍦╗鍚敤娌夋蹈寮忔ā寮廬{@link inputMethodEngine.Panel.setImmersiveMode}鏃讹紝鎵嶈兘浣跨敤娓愬彉妯″紡鍜屾祦鍏夋ā寮忋€?
+     * <br>- 鍙湁鍦ㄥ惎鐢ㄦ笎鍙樻ā寮忔椂锛屾墠鑳戒娇鐢ㄦ祦鍏夋ā寮忋€?
+     * <br>- 鏈惎鐢ㄦ笎鍙樻ā寮忔椂锛屾笎鍙橀珮搴﹀繀椤讳负0px銆?
+     * <br>- 鍙湁绯荤粺搴旂敤鎵嶈兘璁剧疆娴佸厜妯″紡銆?
+     * <br>- 蹇呴』鍏堣皟鐢ㄤ互涓嬩换涓€鎺ュ彛锛屾墠鑳借皟鐢ㄥ綋鍓嶆帴鍙ｏ細
+     * <br> - [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: PanelRect)}(鏀寔API 
      * version 12)
-     * <br> - [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect)}(支持
+     * <br> - [adjustPanelRect]{@link inputMethodEngine.Panel.adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect)}(鏀寔
      * API version 15)
-     * <br> - [resize]{@link inputMethodEngine.Panel.resize(width: long, height: long, callback: AsyncCallback<void>)}(支持API
+     * <br> - [resize]{@link inputMethodEngine.Panel.resize(width: long, height: long, callback: AsyncCallback<void>)}(鏀寔API
      * version 10)
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { ImmersiveEffect } effect - 沉浸效果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { ImmersiveEffect } effect - 娌夋蹈鏁堟灉銆?
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the capability;
      * 2. The chip does not support the capability; 3. A dependent service feature is not supported.
      * @throws { BusinessError } 12800002 - input method engine error. Possible causes:
@@ -4113,16 +4113,16 @@ declare namespace inputMethodEngine {
      */
     setImmersiveEffect(effect: ImmersiveEffect): void;
     /**
-     * 设置屏幕常亮。使用Promise异步回调。
+     * 璁剧疆灞忓箷甯镐寒銆備娇鐢≒romise寮傛鍥炶皟銆?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > - 当键盘拉起时设置常亮生效，键盘关闭则自动失效。
+     * <br> > - 褰撻敭鐩樻媺璧锋椂璁剧疆甯镐寒鐢熸晥锛岄敭鐩樺叧闂垯鑷姩澶辨晥銆?
      * <br> >
-     * <br> > - 规范使用该接口：必要场景（例如：语音输入）下，设置该属性为true；退出必要场景后，重置该属性为false；其他场景下，不使用该接口。
+     * <br> > - 瑙勮寖浣跨敤璇ユ帴鍙ｏ細蹇呰鍦烘櫙锛堜緥濡傦細璇煶杈撳叆锛変笅锛岃缃灞炴€т负true锛涢€€鍑哄繀瑕佸満鏅悗锛岄噸缃灞炴€т负false锛涘叾浠栧満鏅笅锛屼笉浣跨敤璇ユ帴鍙ｃ€?
      *
-     * @param { boolean } isKeepScreenOn - 是否设置屏幕常亮。true表示打开屏幕常亮，false表示关闭屏幕常亮。
-     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @param { boolean } isKeepScreenOn - 鏄惁璁剧疆灞忓箷甯镐寒銆倀rue琛ㄧず鎵撳紑灞忓箷甯镐寒锛宖alse琛ㄧず鍏抽棴灞忓箷甯镐寒銆?
+     * @returns { Promise<void> } Promise瀵硅薄锛屾棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -4132,14 +4132,14 @@ declare namespace inputMethodEngine {
     setKeepScreenOn(isKeepScreenOn: boolean): Promise<void>;
 
     /**
-     * 获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+     * 鑾峰彇鎸囧畾灞忓箷褰撳墠鐘舵€侊紙渚嬪锛氭姌鍙犳垨灞曞紑锛変笅锛屽綋鍓嶈緭鍏ユ硶閿洏鐘舵€侊紙渚嬪锛氭偓娴€佸浐瀹氭垨鍒嗙鎬侊級涓嬭緭鍏ユ硶杞敭鐩樼浉瀵圭郴缁熼潰鏉跨殑鍋忕Щ鍖哄煙銆備娇鐢≒romise寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     *     请等待先前操作完成后再重试。 @staticonly
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
-     * @param { number } displayId - 输入法键盘所在屏幕的displayId，可通过[getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}获取
-     * @returns { Promise<SystemPanelInsets> } Promise对象。输入法键盘与系统面板的偏移区域。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     *     璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?@staticonly
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     *     鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?@dynamiconly
+     * @param { number } displayId - 杈撳叆娉曢敭鐩樻墍鍦ㄥ睆骞曠殑displayId锛屽彲閫氳繃[getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}鑾峰彇
+     * @returns { Promise<SystemPanelInsets> } Promise瀵硅薄銆傝緭鍏ユ硶閿洏涓庣郴缁熼潰鏉跨殑鍋忕Щ鍖哄煙銆?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes:
      *     1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED, FLG_FLOATING or FLAG_DETACHED.
@@ -4151,14 +4151,14 @@ declare namespace inputMethodEngine {
     getSystemPanelCurrentInsets(displayId: number): Promise<SystemPanelInsets>;
 
     /**
-     * 获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+     * 鑾峰彇鎸囧畾灞忓箷褰撳墠鐘舵€侊紙渚嬪锛氭姌鍙犳垨灞曞紑锛変笅锛屽綋鍓嶈緭鍏ユ硶閿洏鐘舵€侊紙渚嬪锛氭偓娴€佸浐瀹氭垨鍒嗙鎬侊級涓嬭緭鍏ユ硶杞敭鐩樼浉瀵圭郴缁熼潰鏉跨殑鍋忕Щ鍖哄煙銆備娇鐢≒romise寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     *     请等待先前操作完成后再重试。 @staticonly
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
-     * @param { long } displayId - 输入法键盘所在屏幕的displayId，可通过[getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}获取
-     * @returns { Promise<SystemPanelInsets | null> } Promise对象。输入法键盘与系统面板的偏移区域。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     *     璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?@staticonly
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     *     鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?@dynamiconly
+     * @param { long } displayId - 杈撳叆娉曢敭鐩樻墍鍦ㄥ睆骞曠殑displayId锛屽彲閫氳繃[getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}鑾峰彇
+     * @returns { Promise<SystemPanelInsets | null> } Promise瀵硅薄銆傝緭鍏ユ硶閿洏涓庣郴缁熼潰鏉跨殑鍋忕Щ鍖哄煙銆?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes:
      *     1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED, FLG_FLOATING or FLAG_DETACHED.
@@ -4170,17 +4170,17 @@ declare namespace inputMethodEngine {
     getSystemPanelCurrentInsets(displayId: long): Promise<SystemPanelInsets | null>;
 
     /**
-     * 通过Panel实例设置输入法窗口阴影效果。
+     * 閫氳繃Panel瀹炰緥璁剧疆杈撳叆娉曠獥鍙ｉ槾褰辨晥鏋溿€?
      * <br>
-     * <br> > **说明:**
+     * <br> > **璇存槑:**
      * <br> >
-     * <br> > 不支持[PanelType](./js-apis-inputmethodengine.md#paneltype10)为SOFT_KEYBOARD类型且
-     * [PanelFlag](./js-apis-inputmethodengine.md#panelflag10)状态为FLG_FIXED的面板。
+     * <br> > 涓嶆敮鎸乕PanelType](./js-apis-inputmethodengine.md#paneltype10)涓篠OFT_KEYBOARD绫诲瀷涓?
+     * [PanelFlag](./js-apis-inputmethodengine.md#panelflag10)鐘舵€佷负FLG_FIXED鐨勯潰鏉裤€?
      *
-     * @param { double } radius - 窗口边缘阴影的模糊半径，单位px，取值范围[0.0, +∞)，0.0时关闭窗口边缘阴影。
-     * @param { string } color - 窗口边缘阴影的颜色，十六进制RGB或ARGB格式，不区分大小写，例如`#000000`或`#FF000000`。
-     * @param { double } offsetX - 窗口边缘阴影X轴的偏移量，单位px。正值向右偏移，负值向左偏移。
-     * @param { double } offsetY - 窗口边缘阴影Y轴的偏移量，单位px。正值向下偏移，负值向上偏移。
+     * @param { double } radius - 绐楀彛杈圭紭闃村奖鐨勬ā绯婂崐寰勶紝鍗曚綅px锛屽彇鍊艰寖鍥碵0.0, +鈭?锛?.0鏃跺叧闂獥鍙ｈ竟缂橀槾褰便€?
+     * @param { string } color - 绐楀彛杈圭紭闃村奖鐨勯鑹诧紝鍗佸叚杩涘埗RGB鎴朅RGB鏍煎紡锛屼笉鍖哄垎澶у皬鍐欙紝渚嬪`#000000`鎴朻#FF000000`銆?
+     * @param { double } offsetX - 绐楀彛杈圭紭闃村奖X杞寸殑鍋忕Щ閲忥紝鍗曚綅px銆傛鍊煎悜鍙冲亸绉伙紝璐熷€煎悜宸﹀亸绉汇€?
+     * @param { double } offsetY - 绐楀彛杈圭紭闃村奖Y杞寸殑鍋忕Щ閲忥紝鍗曚綅px銆傛鍊煎悜涓嬪亸绉伙紝璐熷€煎悜涓婂亸绉汇€?
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag.
@@ -4193,17 +4193,17 @@ declare namespace inputMethodEngine {
     setShadow(radius: double, color: string, offsetX: double, offsetY: double): void;
 
     /**
-     * 设置当前面板功能键颜色和功能键的背景颜色。使用Promise异步回调。
+     * 璁剧疆褰撳墠闈㈡澘鍔熻兘閿鑹插拰鍔熻兘閿殑鑳屾櫙棰滆壊銆備娇鐢≒romise寮傛鍥炶皟銆?
      *
-     * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     * 请等待先前操作完成后再重试。
-     * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     * 同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
-     * @param { string | undefined } fillColor - 功能键的颜色，取值范围为[#01000000, #FFFFFFFF] 或 [#000000, #FFFFFF]，不支持具有完全透明Alpha通
-     *     道（#00xxxxxx）的值。
-     * @param { string | undefined } backgroundColor - 功能键的背景颜色，取值范围为[#01000000, #FFFFFFFF] 或 [#000000, #FFFFFF]，不支持具有完全
-     *     透明Alpha通道（#00xxxxxx）的值。
-     * @returns { Promise<void> } Promise对象。无返回结果。
+     * @description 鍦ˋrkTS闈欐€佽皟鐢ㄤ腑锛岄潰鏉夸换鍔￠槦鍒楀凡婊℃垨绛夊緟鎸夊簭鎵ц瓒呮椂鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 璇风瓑寰呭厛鍓嶆搷浣滃畬鎴愬悗鍐嶉噸璇曘€?
+     * @description 鍦ˋrkTS鍔ㄦ€佽皟鐢ㄤ腑锛屾棤娉曡幏寰楅潰鏉挎搷浣滅殑鎵ц椤哄簭鏃讹紝灏嗕腑姝㈡搷浣滃苟杩斿洖BusinessError 12800013銆?
+     * 鍚屾璋冪敤鏃讹紝鑻ュ厛鍓嶆帓闃熺殑鎿嶄綔灏氭湭瀹屾垚锛屽垯绔嬪嵆澶辫触锛屼笉浼氶樆濉濲S绾跨▼绛夊緟锛涜绛夊緟鍏堝墠鎿嶄綔瀹屾垚鍚庡啀閲嶈瘯銆?
+     * @param { string | undefined } fillColor - 鍔熻兘閿殑棰滆壊锛屽彇鍊艰寖鍥翠负[#01000000, #FFFFFFFF] 鎴?[#000000, #FFFFFF]锛屼笉鏀寔鍏锋湁瀹屽叏閫忔槑Alpha閫?
+     *     閬擄紙#00xxxxxx锛夌殑鍊笺€?
+     * @param { string | undefined } backgroundColor - 鍔熻兘閿殑鑳屾櫙棰滆壊锛屽彇鍊艰寖鍥翠负[#01000000, #FFFFFFFF] 鎴?[#000000, #FFFFFF]锛屼笉鏀寔鍏锋湁瀹屽叏
+     *     閫忔槑Alpha閫氶亾锛?00xxxxxx锛夌殑鍊笺€?
+     * @returns { Promise<void> } Promise瀵硅薄銆傛棤杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -4213,18 +4213,18 @@ declare namespace inputMethodEngine {
     setSystemPanelButtonColor(fillColor: string | undefined, backgroundColor: string | undefined): Promise<void>;
 
     /**
-     * 监听当前面板显示状态，使用callback异步回调。
+     * 鐩戝惉褰撳墠闈㈡澘鏄剧ず鐘舵€侊紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } callback - 回调函数。
+     * @param { Callback<void> } callback - 鍥炶皟鍑芥暟銆?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onShow(callback: Callback<void>): void;
     /**
-     * 取消监听当前输入法面板的隐藏状态，使用callback异步回调。
+     * 鍙栨秷鐩戝惉褰撳墠杈撳叆娉曢潰鏉跨殑闅愯棌鐘舵€侊紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<void> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
@@ -4232,18 +4232,18 @@ declare namespace inputMethodEngine {
     offShow(callback?: Callback<void>): void;
 
     /**
-     * 监听当前面板隐藏状态，使用callback异步回调。
+     * 鐩戝惉褰撳墠闈㈡澘闅愯棌鐘舵€侊紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } callback - 回调函数。
+     * @param { Callback<void> } callback - 鍥炶皟鍑芥暟銆?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onHide(callback: Callback<void>): void;
     /**
-     * 取消监听当前面板隐藏状态，使用callback异步回调。
+     * 鍙栨秷鐩戝惉褰撳墠闈㈡澘闅愯棌鐘舵€侊紝浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { Callback<void> } [callback] - 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。
+     * @param { Callback<void> } [callback] - 鍙栨秷璁㈤槄鐨勫洖璋冨嚱鏁般€傚弬鏁颁笉濉啓鏃讹紝鍙栨秷璁㈤槄type瀵瑰簲鐨勬墍鏈夊洖璋冧簨浠躲€?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
@@ -4251,18 +4251,18 @@ declare namespace inputMethodEngine {
     offHide(callback?: Callback<void>): void;
 
     /**
-     * 订阅面板尺寸更新（sizeUpdate）事件，当输入法面板尺寸发生变更时触发该事件，并执行指定的回调函数, 使用callback异步回调。
+     * 璁㈤槄闈㈡澘灏哄鏇存柊锛坰izeUpdate锛変簨浠讹紝褰撹緭鍏ユ硶闈㈡澘灏哄鍙戠敓鍙樻洿鏃惰Е鍙戣浜嬩欢锛屽苟鎵ц鎸囧畾鐨勫洖璋冨嚱鏁? 浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { SizeUpdateCallback } callback - 面板尺寸更新时触发的回调函数，入参为面板尺寸信息对象。
+     * @param { SizeUpdateCallback } callback - 闈㈡澘灏哄鏇存柊鏃惰Е鍙戠殑鍥炶皟鍑芥暟锛屽叆鍙備负闈㈡澘灏哄淇℃伅瀵硅薄銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @systemapi
      * @since 23 static
      */
     onSizeUpdate(callback: SizeUpdateCallback): void;
     /**
-     * 取消订阅面板尺寸更新（sizeUpdate）事件，停止监听输入法面板尺寸的变更动作, 使用callback异步回调。
+     * 鍙栨秷璁㈤槄闈㈡澘灏哄鏇存柊锛坰izeUpdate锛変簨浠讹紝鍋滄鐩戝惉杈撳叆娉曢潰鏉垮昂瀵哥殑鍙樻洿鍔ㄤ綔, 浣跨敤callback寮傛鍥炶皟銆?
      *
-     * @param { SizeUpdateCallback } [callback] - 可选参数，需取消的目标回调函数：传入指定回调函数实例时，仅取消该回调的订阅；不传入时，取消所有sizeUpdate事件的订阅。
+     * @param { SizeUpdateCallback } [callback] - 鍙€夊弬鏁帮紝闇€鍙栨秷鐨勭洰鏍囧洖璋冨嚱鏁帮細浼犲叆鎸囧畾鍥炶皟鍑芥暟瀹炰緥鏃讹紝浠呭彇娑堣鍥炶皟鐨勮闃咃紱涓嶄紶鍏ユ椂锛屽彇娑堟墍鏈塻izeUpdate浜嬩欢鐨勮闃呫€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @systemapi
      * @since 23 static
@@ -4270,18 +4270,18 @@ declare namespace inputMethodEngine {
     offSizeUpdate(callback?: SizeUpdateCallback): void;
 
     /**
-     * 监听当前面板大小变化，使用callback异步回调。
+     * 鐩戝惉褰撳墠闈㈡澘澶у皬鍙樺寲锛屼娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { SizeChangeCallback } callback - 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。
+     * @param { SizeChangeCallback } callback - 鍥炶皟鍑芥暟銆傝繑鍥炲綋鍓嶈蒋閿洏闈㈡澘鐨勫ぇ灏忥紝鍖呭惈瀹藉害鍜岄珮搴﹀€笺€?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onSizeChange(callback: SizeChangeCallback): void;
     /**
-     * 取消监听当前面板大小变化，使用callback异步回调。
+     * 鍙栨秷鐩戝惉褰撳墠闈㈡澘澶у皬鍙樺寲锛屼娇鐢╟allback寮傛鍥炶皟銆?
      *
-     * @param { SizeChangeCallback } [callback] - 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。
+     * @param { SizeChangeCallback } [callback] - 鍥炶皟鍑芥暟銆傝繑鍥炲綋鍓嶈蒋閿洏闈㈡澘鐨勫ぇ灏忥紝鍖呭惈瀹藉害鍜岄珮搴﹀€笺€?
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
@@ -4290,7 +4290,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 输入法软键盘相对系统面板的偏移区域。
+   * 杈撳叆娉曡蒋閿洏鐩稿绯荤粺闈㈡澘鐨勫亸绉诲尯鍩熴€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 21 dynamic
@@ -4298,7 +4298,7 @@ declare namespace inputMethodEngine {
    */
   interface SystemPanelInsets {
     /**
-     * 键盘区域的左边界到系统面板区域左边界的距离，单位为px，该参数为整数。
+     * 閿洏鍖哄煙鐨勫乏杈圭晫鍒扮郴缁熼潰鏉垮尯鍩熷乏杈圭晫鐨勮窛绂伙紝鍗曚綅涓簆x锛岃鍙傛暟涓烘暣鏁般€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 21 dynamic
@@ -4306,7 +4306,7 @@ declare namespace inputMethodEngine {
      */
     readonly left: int;
     /**
-     * 键盘区域的右边界到系统面板区域右边界的距离，单位为px，该参数为整数。
+     * 閿洏鍖哄煙鐨勫彸杈圭晫鍒扮郴缁熼潰鏉垮尯鍩熷彸杈圭晫鐨勮窛绂伙紝鍗曚綅涓簆x锛岃鍙傛暟涓烘暣鏁般€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 21 dynamic
@@ -4314,7 +4314,7 @@ declare namespace inputMethodEngine {
      */
     readonly right: int;
     /**
-     * 键盘区域的下边界到系统面板区域下边界的距离，单位为px，该参数为整数。
+     * 閿洏鍖哄煙鐨勪笅杈圭晫鍒扮郴缁熼潰鏉垮尯鍩熶笅杈圭晫鐨勮窛绂伙紝鍗曚綅涓簆x锛岃鍙傛暟涓烘暣鏁般€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 21 dynamic
@@ -4324,7 +4324,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 编辑框属性值。
+   * 缂栬緫妗嗗睘鎬у€笺€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -4332,7 +4332,7 @@ declare namespace inputMethodEngine {
    */
   interface EditorAttribute {
     /**
-     * 编辑框的文本属性。
+     * 缂栬緫妗嗙殑鏂囨湰灞炴€с€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
@@ -4341,7 +4341,7 @@ declare namespace inputMethodEngine {
     readonly inputPattern: int;
 
     /**
-     * 编辑框的功能属性。
+     * 缂栬緫妗嗙殑鍔熻兘灞炴€с€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
@@ -4350,10 +4350,10 @@ declare namespace inputMethodEngine {
     readonly enterKeyType: int;
 
     /**
-     * 编辑框是否支持预上屏。
+     * 缂栬緫妗嗘槸鍚︽敮鎸侀涓婂睆銆?
      * <br>
-     * <br>- 值为true，表示支持。
-     * <br>- 值为false，表示不支持。
+     * <br>- 鍊间负true锛岃〃绀烘敮鎸併€?
+     * <br>- 鍊间负false锛岃〃绀轰笉鏀寔銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -4362,7 +4362,7 @@ declare namespace inputMethodEngine {
     isTextPreviewSupported: boolean;
 
     /**
-     * 编辑框所属应用包名；该值可能为""，使用该属性时需要考虑为""的场景。
+     * 缂栬緫妗嗘墍灞炲簲鐢ㄥ寘鍚嶏紱璇ュ€煎彲鑳戒负""锛屼娇鐢ㄨ灞炴€ф椂闇€瑕佽€冭檻涓?"鐨勫満鏅€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 14 dynamic
@@ -4371,7 +4371,7 @@ declare namespace inputMethodEngine {
     readonly bundleName?: string;
 
     /**
-     * 输入法沉浸模式。
+     * 杈撳叆娉曟矇娴告ā寮忋€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -4380,7 +4380,7 @@ declare namespace inputMethodEngine {
     readonly immersiveMode?: ImmersiveMode;
 
     /**
-     * 编辑框设置所属窗口ID。
+     * 缂栬緫妗嗚缃墍灞炵獥鍙D銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 18 dynamic
@@ -4389,7 +4389,7 @@ declare namespace inputMethodEngine {
     readonly windowId?: int;
 
     /**
-     * 编辑框设置窗口对应的屏幕ID。如果没有设置windowId，取当前焦点窗口屏幕ID。
+     * 缂栬緫妗嗚缃獥鍙ｅ搴旂殑灞忓箷ID銆傚鏋滄病鏈夎缃畐indowId锛屽彇褰撳墠鐒︾偣绐楀彛灞忓箷ID銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 18 dynamic
@@ -4398,7 +4398,7 @@ declare namespace inputMethodEngine {
     readonly displayId?: long;
 
     /**
-     * 编辑框设置的占位符信息。
+     * 缂栬緫妗嗚缃殑鍗犱綅绗︿俊鎭€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -4407,7 +4407,7 @@ declare namespace inputMethodEngine {
     readonly placeholder?: string;
 
     /**
-     * 编辑框设置的ability名称。
+     * 缂栬緫妗嗚缃殑ability鍚嶇О銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -4416,7 +4416,7 @@ declare namespace inputMethodEngine {
     readonly abilityName?: string;
 
     /**
-     * 编辑框设置大小写模式。如果没有设置或设置非法值，默认不进行任何首字母大写处理。
+     * 缂栬緫妗嗚缃ぇ灏忓啓妯″紡銆傚鏋滄病鏈夎缃垨璁剧疆闈炴硶鍊硷紝榛樿涓嶈繘琛屼换浣曢瀛楁瘝澶у啓澶勭悊銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -4425,7 +4425,7 @@ declare namespace inputMethodEngine {
     readonly capitalizeMode?: CapitalizeMode;
 
     /**
-     * 渐变模式。如果没有设置或设置非法值，默认不使用渐变模式。
+     * 娓愬彉妯″紡銆傚鏋滄病鏈夎缃垨璁剧疆闈炴硶鍊硷紝榛樿涓嶄娇鐢ㄦ笎鍙樻ā寮忋€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -4434,9 +4434,9 @@ declare namespace inputMethodEngine {
     readonly gradientMode?: GradientMode;
 
     /**
-     * 流光模式。未设置或设置非法值时，默认不使用流光模式。
+     * 娴佸厜妯″紡銆傛湭璁剧疆鎴栬缃潪娉曞€兼椂锛岄粯璁や笉浣跨敤娴佸厜妯″紡銆?
      * <br>
-     * <br>该属性仅系统应用可以使用。
+     * <br>璇ュ睘鎬т粎绯荤粺搴旂敤鍙互浣跨敤銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @systemapi
@@ -4446,7 +4446,7 @@ declare namespace inputMethodEngine {
     readonly fluidLightMode?: FluidLightMode;
 
     /**
-     * 输入法扩展信息。
+     * 杈撳叆娉曟墿灞曚俊鎭€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 22 dynamic
@@ -4455,10 +4455,10 @@ declare namespace inputMethodEngine {
     readonly extraConfig?: InputMethodExtraConfig;
 
     /**
-     * 编辑框是否具有完整处理字母、字符、功能等按键的能力。
+     * 缂栬緫妗嗘槸鍚﹀叿鏈夊畬鏁村鐞嗗瓧姣嶃€佸瓧绗︺€佸姛鑳界瓑鎸夐敭鐨勮兘鍔涖€?
      * <br>
-     * <br>- 值为true，表示具备此能力。
-     * <br>- 值为false，表示不具备此能力。
+     * <br>- 鍊间负true锛岃〃绀哄叿澶囨鑳藉姏銆?
+     * <br>- 鍊间负false锛岃〃绀轰笉鍏峰姝よ兘鍔涖€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -4468,7 +4468,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 按键属性值。
+   * 鎸夐敭灞炴€у€笺€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 8 dynamic
@@ -4476,7 +4476,7 @@ declare namespace inputMethodEngine {
    */
   interface KeyEvent {
     /**
-     * 按键的键值。键码值说明参考[KeyCode]{@link @ohos.multimodalInput.keyCode:KeyCode}。
+     * 鎸夐敭鐨勯敭鍊笺€傞敭鐮佸€艰鏄庡弬鑰僛KeyCode]{@link @ohos.multimodalInput.keyCode:KeyCode}銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
@@ -4485,10 +4485,10 @@ declare namespace inputMethodEngine {
     readonly keyCode: int;
 
     /**
-     * 按键事件类型。
+     * 鎸夐敭浜嬩欢绫诲瀷銆?
      * <br>
-     * <br>- 当值为2时，表示按下事件；
-     * <br>- 当值为3时，表示抬起事件。
+     * <br>- 褰撳€间负2鏃讹紝琛ㄧず鎸変笅浜嬩欢锛?
+     * <br>- 褰撳€间负3鏃讹紝琛ㄧず鎶捣浜嬩欢銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
@@ -4498,14 +4498,14 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 输入法面板状态类型枚举。
+   * 杈撳叆娉曢潰鏉跨姸鎬佺被鍨嬫灇涓俱€?
    * <br>
-   * | 名称         | 值 | 说明               |
+   * | 鍚嶇О         | 鍊?| 璇存槑               |
    * | ------------ | -- | ------------------ |
-   * | FLG_FIXED  | 0 | 固定态面板类型。 |
-   * | FLG_FLOATING | 1 | 悬浮态面板类型。 |
-   * | FLAG_CANDIDATE<sup>15+</sup> | 2 | 候选词态面板类型。 |
-   * | FLAG_DETACHED<sup>26.1.0+</sup> | 3 | 分离态面板类型。 |
+   * | FLG_FIXED  | 0 | 鍥哄畾鎬侀潰鏉跨被鍨嬨€?|
+   * | FLG_FLOATING | 1 | 鎮诞鎬侀潰鏉跨被鍨嬨€?|
+   * | FLAG_CANDIDATE<sup>15+</sup> | 2 | 鍊欓€夎瘝鎬侀潰鏉跨被鍨嬨€?|
+   * | FLAG_DETACHED<sup>26.1.0+</sup> | 3 | 鍒嗙鎬侀潰鏉跨被鍨嬨€?|
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 10 dynamic
@@ -4513,9 +4513,9 @@ declare namespace inputMethodEngine {
    */
   export enum PanelFlag {
     /**
-     * 固定态面板类型。
+     * 鍥哄畾鎬侀潰鏉跨被鍨嬨€?
      * <br>
-     * <br><p>提供给 SOFT_KEYBOARD 类型的面板。当该标志被设置时，软键盘将固定在屏幕底部。</p>
+     * <br><p>鎻愪緵缁?SOFT_KEYBOARD 绫诲瀷鐨勯潰鏉裤€傚綋璇ユ爣蹇楄璁剧疆鏃讹紝杞敭鐩樺皢鍥哄畾鍦ㄥ睆骞曞簳閮ㄣ€?/p>
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4524,9 +4524,9 @@ declare namespace inputMethodEngine {
     FLG_FIXED = 0,
 
     /**
-     * 悬浮态面板类型。
+     * 鎮诞鎬侀潰鏉跨被鍨嬨€?
      * <br>
-     * <br><p>提供给 SOFT_KEYBOARD 类型的面板。当该标志被设置时，软键盘处于浮动状态。</p>
+     * <br><p>鎻愪緵缁?SOFT_KEYBOARD 绫诲瀷鐨勯潰鏉裤€傚綋璇ユ爣蹇楄璁剧疆鏃讹紝杞敭鐩樺浜庢诞鍔ㄧ姸鎬併€?/p>
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4535,10 +4535,10 @@ declare namespace inputMethodEngine {
     FLG_FLOATING,
 
     /**
-     * 候选词态面板类型。
+     * 鍊欓€夎瘝鎬侀潰鏉跨被鍨嬨€?
      * <br>
-     * <br><p>提供给 SOFT_KEYBOARD 类型的面板。当该标志被设置时，软键盘为候选窗口，在用户输入编码时显示可能的候选字符。
-     * 候选样式的面板不会被输入法服务自动显示或隐藏。输入法应用开发者需要自行控制面板的显示状态。</p>
+     * <br><p>鎻愪緵缁?SOFT_KEYBOARD 绫诲瀷鐨勯潰鏉裤€傚綋璇ユ爣蹇楄璁剧疆鏃讹紝杞敭鐩樹负鍊欓€夌獥鍙ｏ紝鍦ㄧ敤鎴疯緭鍏ョ紪鐮佹椂鏄剧ず鍙兘鐨勫€欓€夊瓧绗︺€?
+     * 鍊欓€夋牱寮忕殑闈㈡澘涓嶄細琚緭鍏ユ硶鏈嶅姟鑷姩鏄剧ず鎴栭殣钘忋€傝緭鍏ユ硶搴旂敤寮€鍙戣€呴渶瑕佽嚜琛屾帶鍒堕潰鏉跨殑鏄剧ず鐘舵€併€?/p>
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -4547,9 +4547,9 @@ declare namespace inputMethodEngine {
     FLAG_CANDIDATE,
 
     /**
-     * 分离态面板类型。
+     * 鍒嗙鎬侀潰鏉跨被鍨嬨€?
      * <br>
-     * <br><p>提供给 SOFT_KEYBOARD 类型的面板。面板宽度等于屏幕宽度，面板仅可纵向移动。</p>
+     * <br><p>鎻愪緵缁?SOFT_KEYBOARD 绫诲瀷鐨勯潰鏉裤€傞潰鏉垮搴︾瓑浜庡睆骞曞搴︼紝闈㈡澘浠呭彲绾靛悜绉诲姩銆?/p>
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 26.1.0 dynamic&static
@@ -4558,12 +4558,12 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 输入法面板类型枚举。
+   * 杈撳叆娉曢潰鏉跨被鍨嬫灇涓俱€?
    * <br>
-   * | 名称         | 值 | 说明               |
+   * | 鍚嶇О         | 鍊?| 璇存槑               |
    * | ------------ | -- | ------------------ |
-   * | SOFT_KEYBOARD | 0 | 软键盘类型。 |
-   * | STATUS_BAR   | 1 | 状态栏类型。 |
+   * | SOFT_KEYBOARD | 0 | 杞敭鐩樼被鍨嬨€?|
+   * | STATUS_BAR   | 1 | 鐘舵€佹爮绫诲瀷銆?|
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 10 dynamic
@@ -4571,7 +4571,7 @@ declare namespace inputMethodEngine {
    */
   export enum PanelType {
     /**
-     * 软键盘类型。
+     * 杞敭鐩樼被鍨嬨€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4580,7 +4580,7 @@ declare namespace inputMethodEngine {
     SOFT_KEYBOARD = 0,
 
     /**
-     * 状态栏类型。
+     * 鐘舵€佹爮绫诲瀷銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4590,7 +4590,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 输入法面板属性。
+   * 杈撳叆娉曢潰鏉垮睘鎬с€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 10 dynamic
@@ -4598,7 +4598,7 @@ declare namespace inputMethodEngine {
    */
   export interface PanelInfo {
     /**
-     * 面板的类型。
+     * 闈㈡澘鐨勭被鍨嬨€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4607,7 +4607,7 @@ declare namespace inputMethodEngine {
     type: PanelType;
 
     /**
-     * 面板的状态类型。
+     * 闈㈡澘鐨勭姸鎬佺被鍨嬨€?
      *
      * @default FLG_FIXED
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -4618,7 +4618,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 光标的移动方向。
+   * 鍏夋爣鐨勭Щ鍔ㄦ柟鍚戙€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 10 dynamic
@@ -4626,7 +4626,7 @@ declare namespace inputMethodEngine {
    */
   export enum Direction {
     /**
-     * 向上。
+     * 鍚戜笂銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4635,7 +4635,7 @@ declare namespace inputMethodEngine {
     CURSOR_UP = 1,
 
     /**
-     * 向下。
+     * 鍚戜笅銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4644,7 +4644,7 @@ declare namespace inputMethodEngine {
     CURSOR_DOWN,
 
     /**
-     * 向左。
+     * 鍚戝乏銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4653,7 +4653,7 @@ declare namespace inputMethodEngine {
     CURSOR_LEFT,
 
     /**
-     * 向右。
+     * 鍚戝彸銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4663,7 +4663,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 输入法的安全模式，如BASIC或FULL。
+   * 杈撳叆娉曠殑瀹夊叏妯″紡锛屽BASIC鎴朏ULL銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 11 dynamic
@@ -4671,7 +4671,7 @@ declare namespace inputMethodEngine {
    */
   export enum SecurityMode {
     /**
-     * 基础访问模式，基础打字模式，会限制网络访问。
+     * 鍩虹璁块棶妯″紡锛屽熀纭€鎵撳瓧妯″紡锛屼細闄愬埗缃戠粶璁块棶銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 11 dynamic
@@ -4679,7 +4679,7 @@ declare namespace inputMethodEngine {
      */
     BASIC = 0,
     /**
-     * 完全访问模式，不做限制，可以访问网络。
+     * 瀹屽叏璁块棶妯″紡锛屼笉鍋氶檺鍒讹紝鍙互璁块棶缃戠粶銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 11 dynamic
@@ -4689,7 +4689,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 选中的文本范围。
+   * 閫変腑鐨勬枃鏈寖鍥淬€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 10 dynamic
@@ -4697,7 +4697,7 @@ declare namespace inputMethodEngine {
    */
   export interface Range {
     /**
-     * 选中文本的首字符在编辑框的索引值。
+     * 閫変腑鏂囨湰鐨勯瀛楃鍦ㄧ紪杈戞鐨勭储寮曞€笺€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4706,7 +4706,7 @@ declare namespace inputMethodEngine {
     start: int;
 
     /**
-     * 选中文本的末字符在编辑框的索引值。
+     * 閫変腑鏂囨湰鐨勬湯瀛楃鍦ㄧ紪杈戞鐨勭储寮曞€笺€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4716,7 +4716,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 选中文本时，光标移动的方向
+   * 閫変腑鏂囨湰鏃讹紝鍏夋爣绉诲姩鐨勬柟鍚?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 10 dynamic
@@ -4724,7 +4724,7 @@ declare namespace inputMethodEngine {
    */
   export interface Movement {
     /**
-     * 选中文本时，光标的移动方向。
+     * 閫変腑鏂囨湰鏃讹紝鍏夋爣鐨勭Щ鍔ㄦ柟鍚戙€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4734,7 +4734,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 编辑框中文本的扩展编辑操作类型，如剪切、复制等。
+   * 缂栬緫妗嗕腑鏂囨湰鐨勬墿灞曠紪杈戞搷浣滅被鍨嬶紝濡傚壀鍒囥€佸鍒剁瓑銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 10 dynamic
@@ -4742,7 +4742,7 @@ declare namespace inputMethodEngine {
    */
   export enum ExtendAction {
     /**
-     * 全选。
+     * 鍏ㄩ€夈€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4751,7 +4751,7 @@ declare namespace inputMethodEngine {
     SELECT_ALL = 0,
 
     /**
-     * 剪切。
+     * 鍓垏銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4760,7 +4760,7 @@ declare namespace inputMethodEngine {
     CUT = 3,
 
     /**
-     * 复制。
+     * 澶嶅埗銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4769,7 +4769,7 @@ declare namespace inputMethodEngine {
     COPY = 4,
 
     /**
-     * 粘贴。
+     * 绮樿创銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
@@ -4779,7 +4779,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 窗口信息。
+   * 绐楀彛淇℃伅銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 12 dynamic
@@ -4787,7 +4787,7 @@ declare namespace inputMethodEngine {
    */
   export interface WindowInfo {
     /**
-     * 窗口矩形区域。
+     * 绐楀彛鐭╁舰鍖哄煙銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -4796,7 +4796,7 @@ declare namespace inputMethodEngine {
     rect: window.Rect;
 
     /**
-     * 窗口模式类型。
+     * 绐楀彛妯″紡绫诲瀷銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -4806,7 +4806,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 输入法面板位置大小信息。
+   * 杈撳叆娉曢潰鏉夸綅缃ぇ灏忎俊鎭€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 12 dynamic
@@ -4814,7 +4814,7 @@ declare namespace inputMethodEngine {
    */
   export interface PanelRect {
     /**
-     * 横屏状态时输入法面板窗口的位置大小。
+     * 妯睆鐘舵€佹椂杈撳叆娉曢潰鏉跨獥鍙ｇ殑浣嶇疆澶у皬銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -4823,7 +4823,7 @@ declare namespace inputMethodEngine {
     landscapeRect: window.Rect;
 
     /**
-     * 竖屏状态时输入法面板窗口的位置大小。
+     * 绔栧睆鐘舵€佹椂杈撳叆娉曢潰鏉跨獥鍙ｇ殑浣嶇疆澶у皬銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 12 dynamic
@@ -4833,27 +4833,27 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 当输入法框架需要显示预览文本时触发的回调。
+   * 褰撹緭鍏ユ硶妗嗘灦闇€瑕佹樉绀洪瑙堟枃鏈椂瑙﹀彂鐨勫洖璋冦€?
    *
-   * @param { string } msgId - 接收到的自定义通信数据的标识符。
-   * @param { ArrayBuffer } [msgParam] - 接收到的自定义通信数据的消息体。
+   * @param { string } msgId - 鎺ユ敹鍒扮殑鑷畾涔夐€氫俊鏁版嵁鐨勬爣璇嗙銆?
+   * @param { ArrayBuffer } [msgParam] - 鎺ユ敹鍒扮殑鑷畾涔夐€氫俊鏁版嵁鐨勬秷鎭綋銆?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 23 static
    */
   type OnMessageCallback = (msgId: string, msgParam?: ArrayBuffer) => void;
 
   /**
-   * 自定义通信对象。
+   * 鑷畾涔夐€氫俊瀵硅薄銆?
    * <br>
-   * <br> > **说明：**
+   * <br> > **璇存槑锛?*
    * <br> >
-   * <br> > 开发者可通过注册此对象来接收已绑定当前输入法应用的编辑框应用所发送的自定义通信数据，接收到自定义通信数据时会触发此对象中
-   * <br> > [onMessage]{@link inputMethodEngine.MessageHandler.onMessage(msgId: string, msgParam?: ArrayBuffer)}回调函数。
+   * <br> > 寮€鍙戣€呭彲閫氳繃娉ㄥ唽姝ゅ璞℃潵鎺ユ敹宸茬粦瀹氬綋鍓嶈緭鍏ユ硶搴旂敤鐨勭紪杈戞搴旂敤鎵€鍙戦€佺殑鑷畾涔夐€氫俊鏁版嵁锛屾帴鏀跺埌鑷畾涔夐€氫俊鏁版嵁鏃朵細瑙﹀彂姝ゅ璞′腑
+   * <br> > [onMessage]{@link inputMethodEngine.MessageHandler.onMessage(msgId: string, msgParam?: ArrayBuffer)}鍥炶皟鍑芥暟銆?
    * <br> >
-   * <br> > 此对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}回调函
-   * <br> > 数。
+   * <br> > 姝ゅ璞″叏灞€鍞竴锛屽娆℃敞鍐屼粎淇濈暀鏈€鍚庝竴娆℃敞鍐岀殑瀵硅薄鍙婃湁鏁堟€э紝骞惰Е鍙戜笂涓€涓凡娉ㄥ唽瀵硅薄鐨刐onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}鍥炶皟鍑?
+   * <br> > 鏁般€?
    * <br> >
-   * <br> > 若取消注册全局已注册的对象时，会触发被取消对象中[onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}回调函数。
+   * <br> > 鑻ュ彇娑堟敞鍐屽叏灞€宸叉敞鍐岀殑瀵硅薄鏃讹紝浼氳Е鍙戣鍙栨秷瀵硅薄涓璠onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}鍥炶皟鍑芥暟銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 15 dynamic
@@ -4861,29 +4861,29 @@ declare namespace inputMethodEngine {
    */
   interface MessageHandler {
     /**
-     * 接收已绑定当前输入法应用的编辑框应用发送的自定义数据回调函数。
+     * 鎺ユ敹宸茬粦瀹氬綋鍓嶈緭鍏ユ硶搴旂敤鐨勭紪杈戞搴旂敤鍙戦€佺殑鑷畾涔夋暟鎹洖璋冨嚱鏁般€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 当已注册的[MessageHandler]{@link inputMethodEngine.MessageHandler}接收到来自已绑定当前输入法应用的编辑框应用所发送的自定义通信数据时，会触发该回调函数。
+     * <br> > 褰撳凡娉ㄥ唽鐨刐MessageHandler]{@link inputMethodEngine.MessageHandler}鎺ユ敹鍒版潵鑷凡缁戝畾褰撳墠杈撳叆娉曞簲鐢ㄧ殑缂栬緫妗嗗簲鐢ㄦ墍鍙戦€佺殑鑷畾涔夐€氫俊鏁版嵁鏃讹紝浼氳Е鍙戣鍥炶皟鍑芥暟銆?
      * <br> >
-     * <br> > msgId为必选参数，msgParam为可选参数。存在收到仅有msgId自定义数据的可能，需与数据发送方确认自定义数据。
+     * <br> > msgId涓哄繀閫夊弬鏁帮紝msgParam涓哄彲閫夊弬鏁般€傚瓨鍦ㄦ敹鍒颁粎鏈塵sgId鑷畾涔夋暟鎹殑鍙兘锛岄渶涓庢暟鎹彂閫佹柟纭鑷畾涔夋暟鎹€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
      */
     onMessage: OnMessageCallback;
     /**
-     * 监听对象终止回调函数。
+     * 鐩戝惉瀵硅薄缁堟鍥炶皟鍑芥暟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 当应用注册新的[MessageHandler]{@link inputMethodEngine.MessageHandler}对象时，会触发上一个已注册
-     * <br> > [MessageHandler]{@link inputMethodEngine.MessageHandler}对象的
-     * <br> > [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}回调函数。
+     * <br> > 褰撳簲鐢ㄦ敞鍐屾柊鐨刐MessageHandler]{@link inputMethodEngine.MessageHandler}瀵硅薄鏃讹紝浼氳Е鍙戜笂涓€涓凡娉ㄥ唽
+     * <br> > [MessageHandler]{@link inputMethodEngine.MessageHandler}瀵硅薄鐨?
+     * <br> > [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}鍥炶皟鍑芥暟銆?
      * <br> >
-     * <br> > 当应用取消注册时，会触发当前已注册[MessageHandler]{@link inputMethodEngine.MessageHandler}对象的
-     * <br> > [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}回调函数。
+     * <br> > 褰撳簲鐢ㄥ彇娑堟敞鍐屾椂锛屼細瑙﹀彂褰撳墠宸叉敞鍐孾MessageHandler]{@link inputMethodEngine.MessageHandler}瀵硅薄鐨?
+     * <br> > [onTerminated]{@link inputMethodEngine.MessageHandler.onTerminated()}鍥炶皟鍑芥暟銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 23 static
@@ -4891,29 +4891,29 @@ declare namespace inputMethodEngine {
     onTerminated: Callback<void>;
 
     /**
-     * 接收已绑定当前输入法应用的编辑框应用发送的自定义数据回调函数。
+     * 鎺ユ敹宸茬粦瀹氬綋鍓嶈緭鍏ユ硶搴旂敤鐨勭紪杈戞搴旂敤鍙戦€佺殑鑷畾涔夋暟鎹洖璋冨嚱鏁般€?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 当已注册的[MessageHandler](#messagehandler15)接收到来自已绑定当前输入法应用的编辑框应用所发送的自定义通信数据时，会触发该回调函数。
+     * <br> > 褰撳凡娉ㄥ唽鐨刐MessageHandler](#messagehandler15)鎺ユ敹鍒版潵鑷凡缁戝畾褰撳墠杈撳叆娉曞簲鐢ㄧ殑缂栬緫妗嗗簲鐢ㄦ墍鍙戦€佺殑鑷畾涔夐€氫俊鏁版嵁鏃讹紝浼氳Е鍙戣鍥炶皟鍑芥暟銆?
      * <br> >
-     * <br> > msgId为必选参数，msgParam为可选参数。存在收到仅有msgId自定义数据的可能，需与数据发送方确认自定义数据。
+     * <br> > msgId涓哄繀閫夊弬鏁帮紝msgParam涓哄彲閫夊弬鏁般€傚瓨鍦ㄦ敹鍒颁粎鏈塵sgId鑷畾涔夋暟鎹殑鍙兘锛岄渶涓庢暟鎹彂閫佹柟纭鑷畾涔夋暟鎹€?
      *
-     * @param { string } msgId - 接收到的自定义通信数据的标识符。
-     * @param { ArrayBuffer } [msgParam] - 接收到的自定义通信数据的消息体。
+     * @param { string } msgId - 鎺ユ敹鍒扮殑鑷畾涔夐€氫俊鏁版嵁鐨勬爣璇嗙銆?
+     * @param { ArrayBuffer } [msgParam] - 鎺ユ敹鍒扮殑鑷畾涔夐€氫俊鏁版嵁鐨勬秷鎭綋銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
      */
     onMessage(msgId: string, msgParam?: ArrayBuffer): void;
 
     /**
-     * 监听对象终止回调函数。
+     * 鐩戝惉瀵硅薄缁堟鍥炶皟鍑芥暟銆?
      * <br>
-     * <br> > **说明：**
+     * <br> > **璇存槑锛?*
      * <br> >
-     * <br> > 当应用注册新的[MessageHandler](#messagehandler15)对象时，会触发上一个已注册[MessageHandler](#messagehandler15)对象的[onTerminated](#onterminated15)回调函数。
+     * <br> > 褰撳簲鐢ㄦ敞鍐屾柊鐨刐MessageHandler](#messagehandler15)瀵硅薄鏃讹紝浼氳Е鍙戜笂涓€涓凡娉ㄥ唽[MessageHandler](#messagehandler15)瀵硅薄鐨刐onTerminated](#onterminated15)鍥炶皟鍑芥暟銆?
      * <br> >
-     * <br> > 当应用取消注册时，会触发当前已注册[MessageHandler](#messagehandler15)对象的[onTerminated](#onterminated15)回调函数。
+     * <br> > 褰撳簲鐢ㄥ彇娑堟敞鍐屾椂锛屼細瑙﹀彂褰撳墠宸叉敞鍐孾MessageHandler](#messagehandler15)瀵硅薄鐨刐onTerminated](#onterminated15)鍥炶皟鍑芥暟銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -4922,7 +4922,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 增强的输入法面板位置、大小信息，包含自定义避让区域、自定义热区。
+   * 澧炲己鐨勮緭鍏ユ硶闈㈡澘浣嶇疆銆佸ぇ灏忎俊鎭紝鍖呭惈鑷畾涔夐伩璁╁尯鍩熴€佽嚜瀹氫箟鐑尯銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 15 dynamic
@@ -4930,9 +4930,9 @@ declare namespace inputMethodEngine {
    */
   export interface EnhancedPanelRect {
     /**
-     * 横屏状态时输入法面板窗口的位置大小。
+     * 妯睆鐘舵€佹椂杈撳叆娉曢潰鏉跨獥鍙ｇ殑浣嶇疆澶у皬銆?
      * <br>
-     * <br>- 当fullScreenMode不填写或值为false时，此属性为必选。
+     * <br>- 褰揻ullScreenMode涓嶅～鍐欐垨鍊间负false鏃讹紝姝ゅ睘鎬т负蹇呴€夈€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -4940,9 +4940,9 @@ declare namespace inputMethodEngine {
      */
     landscapeRect?: window.Rect;
     /**
-     * 竖屏状态时，输入法面板窗口的位置大小。
+     * 绔栧睆鐘舵€佹椂锛岃緭鍏ユ硶闈㈡澘绐楀彛鐨勪綅缃ぇ灏忋€?
      * <br>
-     * <br>- 当fullScreenMode不填写或值为false时，此属性为必选。
+     * <br>- 褰揻ullScreenMode涓嶅～鍐欐垨鍊间负false鏃讹紝姝ゅ睘鎬т负蹇呴€夈€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -4950,10 +4950,10 @@ declare namespace inputMethodEngine {
      */
     portraitRect?: window.Rect;
     /**
-     * 横屏状态时，面板中的避让线距离面板顶部的距离，单位px。默认值为0。
+     * 妯睆鐘舵€佹椂锛岄潰鏉夸腑鐨勯伩璁╃嚎璺濈闈㈡澘椤堕儴鐨勮窛绂伙紝鍗曚綅px銆傞粯璁ゅ€间负0銆?
      * <br>
-     * <br>- 应用内其他系统组件会对避让线以下的输入法面板区域进行避让。
-     * <br>- 面板为固定态时，避让线到屏幕底部的高度不能超过屏幕高度的70%。当面板高度大于屏幕高度70%时，取默认值0将无法通过此校验，需要开发者手动设置，使得避让线到屏幕底部的高度不超过屏幕高度的70%。
+     * <br>- 搴旂敤鍐呭叾浠栫郴缁熺粍浠朵細瀵归伩璁╃嚎浠ヤ笅鐨勮緭鍏ユ硶闈㈡澘鍖哄煙杩涜閬胯銆?
+     * <br>- 闈㈡澘涓哄浐瀹氭€佹椂锛岄伩璁╃嚎鍒板睆骞曞簳閮ㄧ殑楂樺害涓嶈兘瓒呰繃灞忓箷楂樺害鐨?0%銆傚綋闈㈡澘楂樺害澶т簬灞忓箷楂樺害70%鏃讹紝鍙栭粯璁ゅ€?灏嗘棤娉曢€氳繃姝ゆ牎楠岋紝闇€瑕佸紑鍙戣€呮墜鍔ㄨ缃紝浣垮緱閬胯绾垮埌灞忓箷搴曢儴鐨勯珮搴︿笉瓒呰繃灞忓箷楂樺害鐨?0%銆?
      *
      * @default 0
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -4962,10 +4962,10 @@ declare namespace inputMethodEngine {
      */
     landscapeAvoidY?: int;
     /**
-     * 横屏状态时，面板接收输入事件的区域。
+     * 妯睆鐘舵€佹椂锛岄潰鏉挎帴鏀惰緭鍏ヤ簨浠剁殑鍖哄煙銆?
      * <br>
-     * <br>- 数组大小限制为[1, 4]。默认值为横屏时的面板大小。
-     * <br>- 传入的热区位置是相对于输入法面板窗口左顶点的位置。
+     * <br>- 鏁扮粍澶у皬闄愬埗涓篬1, 4]銆傞粯璁ゅ€间负妯睆鏃剁殑闈㈡澘澶у皬銆?
+     * <br>- 浼犲叆鐨勭儹鍖轰綅缃槸鐩稿浜庤緭鍏ユ硶闈㈡澘绐楀彛宸﹂《鐐圭殑浣嶇疆銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -4973,10 +4973,10 @@ declare namespace inputMethodEngine {
      */
     landscapeInputRegion?: Array<window.Rect>;
     /**
-     * 竖屏状态时，面板中的避让线距离面板顶部的距离，单位px。默认值为0。
+     * 绔栧睆鐘舵€佹椂锛岄潰鏉夸腑鐨勯伩璁╃嚎璺濈闈㈡澘椤堕儴鐨勮窛绂伙紝鍗曚綅px銆傞粯璁ゅ€间负0銆?
      * <br>
-     * <br>- 应用内其他系统组件会对避让线以下的输入法面板区域进行避让。
-     * <br>- 面板为固定态时，避让线到屏幕底部的高度不能超过屏幕高度的70%。当面板高度大于屏幕高度70%时，取默认值0将无法通过此校验，需要开发者手动设置，使得避让线到屏幕底部的高度不超过屏幕高度的70%。
+     * <br>- 搴旂敤鍐呭叾浠栫郴缁熺粍浠朵細瀵归伩璁╃嚎浠ヤ笅鐨勮緭鍏ユ硶闈㈡澘鍖哄煙杩涜閬胯銆?
+     * <br>- 闈㈡澘涓哄浐瀹氭€佹椂锛岄伩璁╃嚎鍒板睆骞曞簳閮ㄧ殑楂樺害涓嶈兘瓒呰繃灞忓箷楂樺害鐨?0%銆傚綋闈㈡澘楂樺害澶т簬灞忓箷楂樺害70%鏃讹紝鍙栭粯璁ゅ€?灏嗘棤娉曢€氳繃姝ゆ牎楠岋紝闇€瑕佸紑鍙戣€呮墜鍔ㄨ缃紝浣垮緱閬胯绾垮埌灞忓箷搴曢儴鐨勯珮搴︿笉瓒呰繃灞忓箷楂樺害鐨?0%銆?
      *
      * @default 0
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -4985,10 +4985,10 @@ declare namespace inputMethodEngine {
      */
     portraitAvoidY?: int;
     /**
-     * 竖屏状态时，面板接收输入事件的区域。
+     * 绔栧睆鐘舵€佹椂锛岄潰鏉挎帴鏀惰緭鍏ヤ簨浠剁殑鍖哄煙銆?
      * <br>
-     * <br>- 数组大小限制为[1, 4]。默认值为竖屏时的面板大小。
-     * <br>- 传入的热区位置是相对于输入法面板窗口左顶点的位置。
+     * <br>- 鏁扮粍澶у皬闄愬埗涓篬1, 4]銆傞粯璁ゅ€间负绔栧睆鏃剁殑闈㈡澘澶у皬銆?
+     * <br>- 浼犲叆鐨勭儹鍖轰綅缃槸鐩稿浜庤緭鍏ユ硶闈㈡澘绐楀彛宸﹂《鐐圭殑浣嶇疆銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -4996,10 +4996,10 @@ declare namespace inputMethodEngine {
      */
     portraitInputRegion?: Array<window.Rect>;
     /**
-     * 是否开启全屏模式。默认值为false。
+     * 鏄惁寮€鍚叏灞忔ā寮忋€傞粯璁ゅ€间负false銆?
      * <br>
-     * <br>- 值为true，landscapeRect和portraitRect可不填写。
-     * <br>- 值为false，landscapeRect和portraitRect为必选属性。
+     * <br>- 鍊间负true锛宭andscapeRect鍜宲ortraitRect鍙笉濉啓銆?
+     * <br>- 鍊间负false锛宭andscapeRect鍜宲ortraitRect涓哄繀閫夊睘鎬с€?
      *
      * @default false
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -5010,7 +5010,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 面板中的键盘区域。
+   * 闈㈡澘涓殑閿洏鍖哄煙銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 15 dynamic
@@ -5018,7 +5018,7 @@ declare namespace inputMethodEngine {
    */
   export interface KeyboardArea {
     /**
-     * 键盘区域的上边界到面板区域上边界的距离，单位为px，该参数为整数。
+     * 閿洏鍖哄煙鐨勪笂杈圭晫鍒伴潰鏉垮尯鍩熶笂杈圭晫鐨勮窛绂伙紝鍗曚綅涓簆x锛岃鍙傛暟涓烘暣鏁般€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -5026,7 +5026,7 @@ declare namespace inputMethodEngine {
      */
     top: int;
     /**
-     * 键盘区域的下边界到面板区域下边界的距离，单位为px，该参数为整数。
+     * 閿洏鍖哄煙鐨勪笅杈圭晫鍒伴潰鏉垮尯鍩熶笅杈圭晫鐨勮窛绂伙紝鍗曚綅涓簆x锛岃鍙傛暟涓烘暣鏁般€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -5034,7 +5034,7 @@ declare namespace inputMethodEngine {
      */
     bottom: int;
     /**
-     * 键盘区域的左边界到面板区域左边界的距离，单位为px，该参数为整数。
+     * 閿洏鍖哄煙鐨勫乏杈圭晫鍒伴潰鏉垮尯鍩熷乏杈圭晫鐨勮窛绂伙紝鍗曚綅涓簆x锛岃鍙傛暟涓烘暣鏁般€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -5042,7 +5042,7 @@ declare namespace inputMethodEngine {
      */
     left: int;
     /**
-     * 键盘区域的右边界到面板区域右边界的距离，单位为px，该参数为整数。
+     * 閿洏鍖哄煙鐨勫彸杈圭晫鍒伴潰鏉垮尯鍩熷彸杈圭晫鐨勮窛绂伙紝鍗曚綅涓簆x锛岃鍙傛暟涓烘暣鏁般€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
@@ -5051,7 +5051,7 @@ declare namespace inputMethodEngine {
     right: int;
   }
   /**
-   * 绑定输入法时的附加选项。
+   * 缁戝畾杈撳叆娉曟椂鐨勯檮鍔犻€夐」銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 19 dynamic
@@ -5059,7 +5059,7 @@ declare namespace inputMethodEngine {
    */
   export interface AttachOptions {
     /**
-     * 该属性由编辑框应用设置，如果没有设置或设置非法值，则默认没有特定的原因触发键盘请求。
+     * 璇ュ睘鎬х敱缂栬緫妗嗗簲鐢ㄨ缃紝濡傛灉娌℃湁璁剧疆鎴栬缃潪娉曞€硷紝鍒欓粯璁ゆ病鏈夌壒瀹氱殑鍘熷洜瑙﹀彂閿洏璇锋眰銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 19 dynamic
@@ -5068,9 +5068,9 @@ declare namespace inputMethodEngine {
     requestKeyboardReason?: RequestKeyboardReason;
 
     /**
-     * 是否使能简单键盘，该属性由编辑框应用设置，true表示使能简单键盘，false表示不使能简单键盘。
+     * 鏄惁浣胯兘绠€鍗曢敭鐩橈紝璇ュ睘鎬х敱缂栬緫妗嗗簲鐢ㄨ缃紝true琛ㄧず浣胯兘绠€鍗曢敭鐩橈紝false琛ㄧず涓嶄娇鑳界畝鍗曢敭鐩樸€?
      * <br>
-     * <br>如果没有设置或设置非法值，则默认不使能简单键盘。
+     * <br>濡傛灉娌℃湁璁剧疆鎴栬缃潪娉曞€硷紝鍒欓粯璁や笉浣胯兘绠€鍗曢敭鐩樸€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -5080,14 +5080,14 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举，定义了文本首字母大写的不同模式。
+   * 鏋氫妇锛屽畾涔変簡鏂囨湰棣栧瓧姣嶅ぇ鍐欑殑涓嶅悓妯″紡銆?
    * <br>
-   * | 名称 | 值 | 说明 |
+   * | 鍚嶇О | 鍊?| 璇存槑 |
    * | -------- | -- | -------- |
-   * | NONE | 0 | 不进行任何首字母大写处理。|
-   * | SENTENCES | 1 | 每个句子的首字母大写。|
-   * | WORDS | 2 | 每个单词的首字母大写。|
-   * | CHARACTERS | 3 | 每个字母都大写。|
+   * | NONE | 0 | 涓嶈繘琛屼换浣曢瀛楁瘝澶у啓澶勭悊銆倈
+   * | SENTENCES | 1 | 姣忎釜鍙ュ瓙鐨勯瀛楁瘝澶у啓銆倈
+   * | WORDS | 2 | 姣忎釜鍗曡瘝鐨勯瀛楁瘝澶у啓銆倈
+   * | CHARACTERS | 3 | 姣忎釜瀛楁瘝閮藉ぇ鍐欍€倈
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @since 20 dynamic
@@ -5095,7 +5095,7 @@ declare namespace inputMethodEngine {
    */
   export enum CapitalizeMode {
     /**
-     * 不进行任何首字母大写处理。
+     * 涓嶈繘琛屼换浣曢瀛楁瘝澶у啓澶勭悊銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -5104,7 +5104,7 @@ declare namespace inputMethodEngine {
     NONE = 0,
 
     /**
-     * 每个句子的首字母大写。
+     * 姣忎釜鍙ュ瓙鐨勯瀛楁瘝澶у啓銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -5113,7 +5113,7 @@ declare namespace inputMethodEngine {
     SENTENCES,
 
     /**
-     * 每个单词的首字母大写。
+     * 姣忎釜鍗曡瘝鐨勯瀛楁瘝澶у啓銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -5122,7 +5122,7 @@ declare namespace inputMethodEngine {
     WORDS,
 
     /**
-     * 每个字母都大写。
+     * 姣忎釜瀛楁瘝閮藉ぇ鍐欍€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 20 dynamic
@@ -5132,7 +5132,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 定义富文本。
+   * 瀹氫箟瀵屾枃鏈€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5140,9 +5140,9 @@ declare namespace inputMethodEngine {
    */
   export interface InputMethodRichText {
     /**
-     * 从富文本中提取纯文本。
+     * 浠庡瘜鏂囨湰涓彁鍙栫函鏂囨湰銆?
      *
-     * @returns { string } 从富文本中提取的纯文本。
+     * @returns { string } 浠庡瘜鏂囨湰涓彁鍙栫殑绾枃鏈€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5150,9 +5150,9 @@ declare namespace inputMethodEngine {
     getString(): string;
 
     /**
-     * 获取组成富文本的span。
+     * 鑾峰彇缁勬垚瀵屾枃鏈殑span銆?
      *
-     * @returns { Array<RichTextSpan> } 组成富文本的span数组。
+     * @returns { Array<RichTextSpan> } 缁勬垚瀵屾枃鏈殑span鏁扮粍銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5161,7 +5161,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 定义富文本中的跨度。
+   * 瀹氫箟瀵屾枃鏈腑鐨勮法搴︺€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5169,9 +5169,9 @@ declare namespace inputMethodEngine {
    */
   export interface RichTextSpan {
     /**
-     * 获取span的类型。
+     * 鑾峰彇span鐨勭被鍨嬨€?
      *
-     * @returns { SpanType } span的类型。
+     * @returns { SpanType } span鐨勭被鍨嬨€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5179,13 +5179,13 @@ declare namespace inputMethodEngine {
     getType(): SpanType;
 
     /**
-     * 获取span的内容。
+     * 鑾峰彇span鐨勫唴瀹广€?
      * <br>
-     * <br> > **注意**
+     * <br> > **娉ㄦ剰**
      * <br>
-     * <br> >如果span类型为图片，则内容为图片插入ArkUI富文本组件时携带的标签信息。
+     * <br> >濡傛灉span绫诲瀷涓哄浘鐗囷紝鍒欏唴瀹逛负鍥剧墖鎻掑叆ArkUI瀵屾枃鏈粍浠舵椂鎼哄甫鐨勬爣绛句俊鎭€?
      *
-     * @returns { string } span的内容。
+     * @returns { string } span鐨勫唴瀹广€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5193,9 +5193,9 @@ declare namespace inputMethodEngine {
     getContent(): string;
 
     /**
-     * 获取富文本中span的范围。
+     * 鑾峰彇瀵屾枃鏈腑span鐨勮寖鍥淬€?
      *
-     * @returns { Range } 富文本中span的范围，由开始和结束位置表示。
+     * @returns { Range } 瀵屾枃鏈腑span鐨勮寖鍥达紝鐢卞紑濮嬪拰缁撴潫浣嶇疆琛ㄧず銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5204,14 +5204,14 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举，富文本中span的类型。<br>
+   * 鏋氫妇锛屽瘜鏂囨湰涓璼pan鐨勭被鍨嬨€?br>
    * <br>
-   * |名称|值|描述|
+   * |鍚嶇О|鍊紎鎻忚堪|
    * | -------- | -- | -------- |
-   * | TEXT | 0 |纯文本。|
-   * |图像|1|图像.|
-   * |符号|2|符号.|
-   * |自定义|3|自定义.|
+   * | TEXT | 0 |绾枃鏈€倈
+   * |鍥惧儚|1|鍥惧儚.|
+   * |绗﹀彿|2|绗﹀彿.|
+   * |鑷畾涔墊3|鑷畾涔?|
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5219,7 +5219,7 @@ declare namespace inputMethodEngine {
    */
   export enum SpanType {
     /**
-     * 纯文本。
+     * 绾枃鏈€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5228,7 +5228,7 @@ declare namespace inputMethodEngine {
     TEXT = 0,
 
     /**
-     * 图片。
+     * 鍥剧墖銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5237,7 +5237,7 @@ declare namespace inputMethodEngine {
     IMAGE = 1,
 
     /**
-     * 符号。
+     * 绗﹀彿銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5246,7 +5246,7 @@ declare namespace inputMethodEngine {
     SYMBOL = 2,
 
     /**
-     * 自定义。
+     * 鑷畾涔夈€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5256,7 +5256,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 定义代理输入法注册选项。
+   * 瀹氫箟浠ｇ悊杈撳叆娉曟敞鍐岄€夐」銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5264,10 +5264,10 @@ declare namespace inputMethodEngine {
    */
   interface RegisterOptions {
     /**
-     * 要代理的编辑框模式范围。每个元素必须是 PATTERN_* 常量之一，例如 [PATTERN_TEXT]{@link inputMethodEngine.PATTERN_TEXT} 或
-     * [PATTERN_NUMBER]{@link inputMethodEngine.PATTERN_NUMBER}。如果未指定此参数，则所有编辑框模式都会被代理。此参数不能为空数组。如果任何元素不是有效的
-     * PATTERN_* 常量，将抛出 401 参数错误。
-     * 默认值：缺省行为：代理所有类型的编辑框。
+     * 瑕佷唬鐞嗙殑缂栬緫妗嗘ā寮忚寖鍥淬€傛瘡涓厓绱犲繀椤绘槸 PATTERN_* 甯搁噺涔嬩竴锛屼緥濡?[PATTERN_TEXT]{@link inputMethodEngine.PATTERN_TEXT} 鎴?
+     * [PATTERN_NUMBER]{@link inputMethodEngine.PATTERN_NUMBER}銆傚鏋滄湭鎸囧畾姝ゅ弬鏁帮紝鍒欐墍鏈夌紪杈戞妯″紡閮戒細琚唬鐞嗐€傛鍙傛暟涓嶈兘涓虹┖鏁扮粍銆傚鏋滀换浣曞厓绱犱笉鏄湁鏁堢殑
+     * PATTERN_* 甯搁噺锛屽皢鎶涘嚭 401 鍙傛暟閿欒銆?
+     * 榛樿鍊硷細缂虹渷琛屼负锛氫唬鐞嗘墍鏈夌被鍨嬬殑缂栬緫妗嗐€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5277,39 +5277,43 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 注册代理输入法。当同进程内的编辑框获焦、触发输入法绑定，且匹配**RegisterOptions**中指定的选项时，该代理输入法激活。
+   * 娉ㄥ唽浠ｇ悊杈撳叆娉曘€傚綋鍚岃繘绋嬪唴鐨勭紪杈戞鑾风劍銆佽Е鍙戣緭鍏ユ硶缁戝畾锛屼笖鍖归厤**RegisterOptions**涓寚瀹氱殑閫夐」鏃讹紝璇ヤ唬鐞嗚緭鍏ユ硶婵€娲汇€?
    *
-   * @param { RegisterOptions } [options] - 注册代理输入方法的选项。
-   *     如果未指定，则代理所有编辑框模式。
-   *     如果再次调用并传入不同的选项，新选项将生效（后设置的覆盖先设置的）。
-   *     <br>默认值：缺省行为：代理所有编辑框。
-   * @returns { Promise<void> } 返回无值的 Promise
+   * @param { RegisterOptions } [options] - 娉ㄥ唽浠ｇ悊杈撳叆鏂规硶鐨勯€夐」銆?
+   *     濡傛灉鏈寚瀹氾紝鍒欎唬鐞嗘墍鏈夌紪杈戞妯″紡銆?
+   *     濡傛灉鍐嶆璋冪敤骞朵紶鍏ヤ笉鍚岀殑閫夐」锛屾柊閫夐」灏嗙敓鏁堬紙鍚庤缃殑瑕嗙洊鍏堣缃殑锛夈€?
+   *     <br>榛樿鍊硷細缂虹渷琛屼负锛氫唬鐞嗘墍鏈夌紪杈戞銆?
+   * @returns { Promise<void> } 杩斿洖鏃犲€肩殑 Promise
+   * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
+   * a system error, such as null pointer, IPC exception.
    * @throws { BusinessError } 12800027 - The caller is not a focused application.
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function registerInAppProxyIme(options?: RegisterOptions): Promise<void>;
+    function registerInAppProxyIme(options?: RegisterOptions): Promise<void>;
 
   /**
-   * 取消由 [registerInAppProxyIme]{@link inputMethodEngine.registerInAppProxyIme} 注册的代理输入法。此 API 具有幂等性：即使未注册任何代理，它也会返回
-   * 成功。
+   * 鍙栨秷鐢?[registerInAppProxyIme]{@link inputMethodEngine.registerInAppProxyIme} 娉ㄥ唽鐨勪唬鐞嗚緭鍏ユ硶銆傛 API 鍏锋湁骞傜瓑鎬э細鍗充娇鏈敞鍐屼换浣曚唬鐞嗭紝瀹冧篃浼氳繑鍥?
+   * 鎴愬姛銆?
    *
-   * @returns { Promise<void> } 返回无值的 Promise。
+   * @returns { Promise<void> } 杩斿洖鏃犲€肩殑 Promise銆?
+   * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
+   * a system error, such as null pointer, IPC exception.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function unregisterInAppProxyIme(): Promise<void>;
+    function unregisterInAppProxyIme(): Promise<void>;
 
   /**
-   * 获取一个[ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility}实例。
-   * 调用者不能是输入法扩展；
+   * 鑾峰彇涓€涓猍ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility}瀹炰緥銆?
+   * 璋冪敤鑰呬笉鑳芥槸杈撳叆娉曟墿灞曪紱
    * <br>
-   * <br>作为代理输入法的调用者可以使用获得的实例订阅输入开始事件等。
+   * <br>浣滀负浠ｇ悊杈撳叆娉曠殑璋冪敤鑰呭彲浠ヤ娇鐢ㄨ幏寰楃殑瀹炰緥璁㈤槄杈撳叆寮€濮嬩簨浠剁瓑銆?
    *
-   * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility**实例。
+   * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility**瀹炰緥銆?
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5318,12 +5322,12 @@ declare namespace inputMethodEngine {
   function getProxyInputMethodAbility(): ProxyInputMethodAbility | null;
 
   /**
-   * 获取一个[ProxyKeyboardDelegate]{@link inputMethodEngine.ProxyKeyboardDelegate}实例。
-   * 调用者不能是输入法扩展；
+   * 鑾峰彇涓€涓猍ProxyKeyboardDelegate]{@link inputMethodEngine.ProxyKeyboardDelegate}瀹炰緥銆?
+   * 璋冪敤鑰呬笉鑳芥槸杈撳叆娉曟墿灞曪紱
    * <br>
-   * <br>作为代理输入法的调用者可以使用实例订阅一个物理键盘事件，文本选择改变事件，以及更多。
+   * <br>浣滀负浠ｇ悊杈撳叆娉曠殑璋冪敤鑰呭彲浠ヤ娇鐢ㄥ疄渚嬭闃呬竴涓墿鐞嗛敭鐩樹簨浠讹紝鏂囨湰閫夋嫨鏀瑰彉浜嬩欢锛屼互鍙婃洿澶氥€?
    *
-   * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate**实例。
+   * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate**瀹炰緥銆?
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5332,10 +5336,10 @@ declare namespace inputMethodEngine {
   function getProxyKeyboardDelegate(): ProxyKeyboardDelegate | null;
 
   /**
-   * 为代理输入法提供“inputStart”的回调。
+   * 涓轰唬鐞嗚緭鍏ユ硶鎻愪緵鈥渋nputStart鈥濈殑鍥炶皟銆?
    *
-   * @param { ProxyTextInputClient } inputClient - 代理文本输入客户端。
-   * @param { ProxyKeyboardController } keyboardController - 代理键盘控制器。
+   * @param { ProxyTextInputClient } inputClient - 浠ｇ悊鏂囨湰杈撳叆瀹㈡埛绔€?
+   * @param { ProxyKeyboardController } keyboardController - 浠ｇ悊閿洏鎺у埗鍣ㄣ€?
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
@@ -5343,8 +5347,8 @@ declare namespace inputMethodEngine {
   export type ProxyInputStartCallback = (inputClient: ProxyTextInputClient, keyboardController: ProxyKeyboardController) => void;
 
   /**
-   * 在以下API示例中，您必须首先使用[onInputStart]{@link inputMethodEngine.ProxyInputMethodAbility.onInputStart}获取
-   * **ProxyTextInputClient**实例，然后使用获取的实例调用API。
+   * 鍦ㄤ互涓婣PI绀轰緥涓紝鎮ㄥ繀椤婚鍏堜娇鐢╗onInputStart]{@link inputMethodEngine.ProxyInputMethodAbility.onInputStart}鑾峰彇
+   * **ProxyTextInputClient**瀹炰緥锛岀劧鍚庝娇鐢ㄨ幏鍙栫殑瀹炰緥璋冪敤API銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5352,11 +5356,11 @@ declare namespace inputMethodEngine {
    */
   interface ProxyTextInputClient {
     /**
-     * 发送功能键。该接口使用promise返回结果。
+     * 鍙戦€佸姛鑳介敭銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { int } action - 功能键动作。
-     *     <br>取值限定为整数。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { int } action - 鍔熻兘閿姩浣溿€?
+     *     <br>鍙栧€奸檺瀹氫负鏁存暟銆?
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5368,11 +5372,11 @@ declare namespace inputMethodEngine {
     sendKeyFunction(action: int): Promise<void>;
 
     /**
-     * 删除光标前的定长文本。该接口使用promise返回结果。
+     * 鍒犻櫎鍏夋爣鍓嶇殑瀹氶暱鏂囨湰銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { int } length - 文本长度，不能小于0。
-     *     <br>取值限定为整数。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { int } length - 鏂囨湰闀垮害锛屼笉鑳藉皬浜?銆?
+     *     <br>鍙栧€奸檺瀹氫负鏁存暟銆?
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5384,11 +5388,11 @@ declare namespace inputMethodEngine {
     deleteForward(length: int): Promise<void>;
 
     /**
-     * 删除光标后的定长文本。该接口使用promise返回结果。
+     * 鍒犻櫎鍏夋爣鍚庣殑瀹氶暱鏂囨湰銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { int } length - 文本长度，不能小于0。
-     *     <br>取值限定为整数。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { int } length - 鏂囨湰闀垮害锛屼笉鑳藉皬浜?銆?
+     *     <br>鍙栧€奸檺瀹氫负鏁存暟銆?
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5400,10 +5404,10 @@ declare namespace inputMethodEngine {
     deleteBackward(length: int): Promise<void>;
 
     /**
-     * 插入文本。该接口使用promise返回结果。
+     * 鎻掑叆鏂囨湰銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { string } text - 要插入的文本。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { string } text - 瑕佹彃鍏ョ殑鏂囨湰銆?
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5415,11 +5419,11 @@ declare namespace inputMethodEngine {
     insertText(text: string): Promise<void>;
 
     /**
-     * 获取光标前特定长度的文本。该接口使用promise返回结果。
+     * 鑾峰彇鍏夋爣鍓嶇壒瀹氶暱搴︾殑鏂囨湰銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { int } length - 文本长度，不能小于0。
-     *     <br>取值限定为整数。
-     * @returns { Promise<string> } Promise用于返回光标前指定长度的文本。
+     * @param { int } length - 鏂囨湰闀垮害锛屼笉鑳藉皬浜?銆?
+     *     <br>鍙栧€奸檺瀹氫负鏁存暟銆?
+     * @returns { Promise<string> } Promise鐢ㄤ簬杩斿洖鍏夋爣鍓嶆寚瀹氶暱搴︾殑鏂囨湰銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5431,11 +5435,11 @@ declare namespace inputMethodEngine {
     getForward(length: int): Promise<string>;
 
     /**
-     * 获取光标后特定长度的文本。该接口使用promise返回结果。
+     * 鑾峰彇鍏夋爣鍚庣壒瀹氶暱搴︾殑鏂囨湰銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { int } length - 文本长度，不能小于0。
-     *     <br>取值限定为整数。
-     * @returns { Promise<string> } Promise用于返回光标后特定长度的文本。
+     * @param { int } length - 鏂囨湰闀垮害锛屼笉鑳藉皬浜?銆?
+     *     <br>鍙栧€奸檺瀹氫负鏁存暟銆?
+     * @returns { Promise<string> } Promise鐢ㄤ簬杩斿洖鍏夋爣鍚庣壒瀹氶暱搴︾殑鏂囨湰銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5447,9 +5451,9 @@ declare namespace inputMethodEngine {
     getBackward(length: int): Promise<string>;
 
     /**
-     * 获取编辑框的属性。该接口使用promise返回结果。
+     * 鑾峰彇缂栬緫妗嗙殑灞炴€с€傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @returns { Promise<EditorAttribute> } Promise用于返回编辑框的属性。
+     * @returns { Promise<EditorAttribute> } Promise鐢ㄤ簬杩斿洖缂栬緫妗嗙殑灞炴€с€?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5460,10 +5464,10 @@ declare namespace inputMethodEngine {
     getEditorAttribute(): Promise<EditorAttribute>;
 
     /**
-     * 移动光标。该接口使用promise返回结果。
+     * 绉诲姩鍏夋爣銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { Direction } direction - 光标移动的方向。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { Direction } direction - 鍏夋爣绉诲姩鐨勬柟鍚戙€?
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5475,10 +5479,10 @@ declare namespace inputMethodEngine {
     moveCursor(direction: Direction): Promise<void>;
 
     /**
-     * 根据指定的范围选择文本。该接口使用promise返回结果。
+     * 鏍规嵁鎸囧畾鐨勮寖鍥撮€夋嫨鏂囨湰銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { Range } range - 所选文本的范围。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { Range } range - 鎵€閫夋枃鏈殑鑼冨洿銆?
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5489,10 +5493,10 @@ declare namespace inputMethodEngine {
     selectByRange(range: Range): Promise<void>;
 
     /**
-     * 根据光标移动方向选择文本。该接口使用promise返回结果。
+     * 鏍规嵁鍏夋爣绉诲姩鏂瑰悜閫夋嫨鏂囨湰銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { Movement } movement - 选中文本时光标移动的方向。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { Movement } movement - 閫変腑鏂囨湰鏃跺厜鏍囩Щ鍔ㄧ殑鏂瑰悜銆?
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5503,9 +5507,9 @@ declare namespace inputMethodEngine {
     selectByMovement(movement: Movement): Promise<void>;
 
     /**
-     * 获取光标所在文本的索引。该接口使用promise返回结果。
+     * 鑾峰彇鍏夋爣鎵€鍦ㄦ枃鏈殑绱㈠紩銆傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @returns { Promise<int> } Promise用于返回结果。
+     * @returns { Promise<int> } Promise鐢ㄤ簬杩斿洖缁撴灉銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5517,10 +5521,10 @@ declare namespace inputMethodEngine {
     getTextIndexAtCursor(): Promise<int>;
 
     /**
-     * 发送扩展编辑操作。该接口使用promise返回结果。
+     * 鍙戦€佹墿灞曠紪杈戞搷浣溿€傝鎺ュ彛浣跨敤promise杩斿洖缁撴灉銆?
      *
-     * @param { ExtendAction } action - 要发送的扩展编辑操作。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { ExtendAction } action - 瑕佸彂閫佺殑鎵╁睍缂栬緫鎿嶄綔銆?
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5533,8 +5537,8 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 您必须首先使用[onInputStart]{@link inputMethodEngine.ProxyInputMethodAbility.onInputStart}获取一个
-   * **ProxyKeyboardController**实例，然后使用该实例调用以下接口。
+   * 鎮ㄥ繀椤婚鍏堜娇鐢╗onInputStart]{@link inputMethodEngine.ProxyInputMethodAbility.onInputStart}鑾峰彇涓€涓?
+   * **ProxyKeyboardController**瀹炰緥锛岀劧鍚庝娇鐢ㄨ瀹炰緥璋冪敤浠ヤ笅鎺ュ彛銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5542,10 +5546,10 @@ declare namespace inputMethodEngine {
    */
   interface ProxyKeyboardController {
     /**
-     * 通知框架自定义键盘已被隐藏。当用户点击上的隐藏按钮时
-     * 自定义键盘时，应用程序调用此接口通知编辑框自定义键盘已隐藏。
+     * 閫氱煡妗嗘灦鑷畾涔夐敭鐩樺凡琚殣钘忋€傚綋鐢ㄦ埛鐐瑰嚮涓婄殑闅愯棌鎸夐挳鏃?
+     * 鑷畾涔夐敭鐩樻椂锛屽簲鐢ㄧ▼搴忚皟鐢ㄦ鎺ュ彛閫氱煡缂栬緫妗嗚嚜瀹氫箟閿洏宸查殣钘忋€?
      *
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @returns { Promise<void> } 涓嶈繑鍥炰换浣曞€肩殑Promise銆?
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
@@ -5557,8 +5561,8 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 在以下API示例中，您必须首先使用[getProxyInputMethodAbility]{@link inputMethodEngine.getProxyInputMethodAbility}来获取一个
-   * **ProxyInputMethodAbility**实例，然后使用获取到的实例调用接口。
+   * 鍦ㄤ互涓婣PI绀轰緥涓紝鎮ㄥ繀椤婚鍏堜娇鐢╗getProxyInputMethodAbility]{@link inputMethodEngine.getProxyInputMethodAbility}鏉ヨ幏鍙栦竴涓?
+   * **ProxyInputMethodAbility**瀹炰緥锛岀劧鍚庝娇鐢ㄨ幏鍙栧埌鐨勫疄渚嬭皟鐢ㄦ帴鍙ｃ€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5566,9 +5570,9 @@ declare namespace inputMethodEngine {
    */
   interface ProxyInputMethodAbility {
     /**
-     * 订阅“inputStart”事件。
+     * 璁㈤槄鈥渋nputStart鈥濅簨浠躲€?
      *
-     * @param { ProxyInputStartCallback } callback - 当编辑框请求代理输入时调用的回调方法。
+     * @param { ProxyInputStartCallback } callback - 褰撶紪杈戞璇锋眰浠ｇ悊杈撳叆鏃惰皟鐢ㄧ殑鍥炶皟鏂规硶銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5576,10 +5580,10 @@ declare namespace inputMethodEngine {
     onInputStart(callback: ProxyInputStartCallback): void;
 
     /**
-     * 取消订阅“inputStart”事件。
+     * 鍙栨秷璁㈤槄鈥渋nputStart鈥濅簨浠躲€?
      *
-     * @param { ProxyInputStartCallback } [callback] - 可选，当编辑框请求
-     *     代理输入法。
+     * @param { ProxyInputStartCallback } [callback] - 鍙€夛紝褰撶紪杈戞璇锋眰
+     *     浠ｇ悊杈撳叆娉曘€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5587,9 +5591,9 @@ declare namespace inputMethodEngine {
     offInputStart(callback?: ProxyInputStartCallback): void;
 
     /**
-     * 订阅'键盘显示'事件。
+     * 璁㈤槄'閿洏鏄剧ず'浜嬩欢銆?
      *
-     * @param { Callback<void> } callback - 显示代理键盘时调用的回调。
+     * @param { Callback<void> } callback - 鏄剧ず浠ｇ悊閿洏鏃惰皟鐢ㄧ殑鍥炶皟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5597,9 +5601,9 @@ declare namespace inputMethodEngine {
     onKeyboardShow(callback: Callback<void>): void;
 
     /**
-     * 取消订阅'键盘显示'事件。
+     * 鍙栨秷璁㈤槄'閿洏鏄剧ず'浜嬩欢銆?
      *
-     * @param { Callback<void> } [callback] - 可选，当显示代理键盘时调用的回调。
+     * @param { Callback<void> } [callback] - 鍙€夛紝褰撴樉绀轰唬鐞嗛敭鐩樻椂璋冪敤鐨勫洖璋冦€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5607,9 +5611,9 @@ declare namespace inputMethodEngine {
     offKeyboardShow(callback?: Callback<void>): void;
 
     /**
-     * 订阅“键盘隐藏”事件。
+     * 璁㈤槄鈥滈敭鐩橀殣钘忊€濅簨浠躲€?
      *
-     * @param { Callback<void> } callback - 隐藏代理键盘时调用的回调。
+     * @param { Callback<void> } callback - 闅愯棌浠ｇ悊閿洏鏃惰皟鐢ㄧ殑鍥炶皟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5617,9 +5621,9 @@ declare namespace inputMethodEngine {
     onKeyboardHide(callback: Callback<void>): void;
 
     /**
-     * 取消订阅“键盘隐藏”事件。
+     * 鍙栨秷璁㈤槄鈥滈敭鐩橀殣钘忊€濅簨浠躲€?
      *
-     * @param { Callback<void> } [callback] - 可选，当代理键盘隐藏时调用的回调。
+     * @param { Callback<void> } [callback] - 鍙€夛紝褰撲唬鐞嗛敭鐩橀殣钘忔椂璋冪敤鐨勫洖璋冦€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5627,11 +5631,11 @@ declare namespace inputMethodEngine {
     offKeyboardHide(callback?: Callback<void>): void;
 
     /**
-     * 订阅“unregister”事件。当框架被动地取消注册代理输入法（例如，当超过注册限制时）。
-     * 收到此回调后，如果应用当前处于焦点状态，需要继续使用代理输入法，它应该立即再次调用registerInAppProxyIme()；
-     * 如果没有聚焦，它应该在重新获得聚焦时重新注册。
+     * 璁㈤槄鈥渦nregister鈥濅簨浠躲€傚綋妗嗘灦琚姩鍦板彇娑堟敞鍐屼唬鐞嗚緭鍏ユ硶锛堜緥濡傦紝褰撹秴杩囨敞鍐岄檺鍒舵椂锛夈€?
+     * 鏀跺埌姝ゅ洖璋冨悗锛屽鏋滃簲鐢ㄥ綋鍓嶅浜庣劍鐐圭姸鎬侊紝闇€瑕佺户缁娇鐢ㄤ唬鐞嗚緭鍏ユ硶锛屽畠搴旇绔嬪嵆鍐嶆璋冪敤registerInAppProxyIme()锛?
+     * 濡傛灉娌℃湁鑱氱劍锛屽畠搴旇鍦ㄩ噸鏂拌幏寰楄仛鐒︽椂閲嶆柊娉ㄥ唽銆?
      *
-     * @param { Callback<void> } callback - 代理输入法被动注销时调用的回调。
+     * @param { Callback<void> } callback - 浠ｇ悊杈撳叆娉曡鍔ㄦ敞閿€鏃惰皟鐢ㄧ殑鍥炶皟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5639,9 +5643,9 @@ declare namespace inputMethodEngine {
     onUnregister(callback: Callback<void>): void;
 
     /**
-     * 取消订阅“unregister”事件。
+     * 鍙栨秷璁㈤槄鈥渦nregister鈥濅簨浠躲€?
      *
-     * @param { Callback<void> } [callback] - 可选，代理输入法被动注销时调用的回调。
+     * @param { Callback<void> } [callback] - 鍙€夛紝浠ｇ悊杈撳叆娉曡鍔ㄦ敞閿€鏃惰皟鐢ㄧ殑鍥炶皟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5650,8 +5654,8 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 在以下API示例中，您必须首先使用[getProxyKeyboardDelegate]{@link inputMethodEngine.getProxyKeyboardDelegate}获取一个
-   * **ProxyKeyboardDelegate**实例，然后使用获取到的实例调用接口。
+   * 鍦ㄤ互涓婣PI绀轰緥涓紝鎮ㄥ繀椤婚鍏堜娇鐢╗getProxyKeyboardDelegate]{@link inputMethodEngine.getProxyKeyboardDelegate}鑾峰彇涓€涓?
+   * **ProxyKeyboardDelegate**瀹炰緥锛岀劧鍚庝娇鐢ㄨ幏鍙栧埌鐨勫疄渚嬭皟鐢ㄦ帴鍙ｃ€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5659,19 +5663,19 @@ declare namespace inputMethodEngine {
    */
   interface ProxyKeyboardDelegate {
     /**
-     * 订阅关键事件。
+     * 璁㈤槄鍏抽敭浜嬩欢銆?
      *
-     * @param { InputKeyEventCallback } callback - 当关键事件发生时调用的回调。
-     *     如果key是事件订阅者处理的，那么回调应该是return true，否则返回false。
+     * @param { InputKeyEventCallback } callback - 褰撳叧閿簨浠跺彂鐢熸椂璋冪敤鐨勫洖璋冦€?
+     *     濡傛灉key鏄簨浠惰闃呰€呭鐞嗙殑锛岄偅涔堝洖璋冨簲璇ユ槸return true锛屽惁鍒欒繑鍥瀎alse銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onKeyEvent(callback: InputKeyEventCallback): void;
     /**
-     * 取消订阅关键事件。
+     * 鍙栨秷璁㈤槄鍏抽敭浜嬩欢銆?
      *
-     * @param { InputKeyEventCallback } [callback] - 可选，当关键事件发生时调用的回调。
+     * @param { InputKeyEventCallback } [callback] - 鍙€夛紝褰撳叧閿簨浠跺彂鐢熸椂璋冪敤鐨勫洖璋冦€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5679,19 +5683,19 @@ declare namespace inputMethodEngine {
     offKeyEvent(callback?: InputKeyEventCallback): void;
 
     /**
-     * 订阅游标上下文更改。
+     * 璁㈤槄娓告爣涓婁笅鏂囨洿鏀广€?
      *
-     * @param { CursorContextChangeCallback } callback - 当游标信息发生变化时调用的回调。
+     * @param { CursorContextChangeCallback } callback - 褰撴父鏍囦俊鎭彂鐢熷彉鍖栨椂璋冪敤鐨勫洖璋冦€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onCursorContextChange(callback: CursorContextChangeCallback): void;
     /**
-     * 取消订阅游标上下文更改。
+     * 鍙栨秷璁㈤槄娓告爣涓婁笅鏂囨洿鏀广€?
      *
-     * @param { CursorContextChangeCallback } [callback] - 可选，当游标信息时调用的回调
-     *     改变。
+     * @param { CursorContextChangeCallback } [callback] - 鍙€夛紝褰撴父鏍囦俊鎭椂璋冪敤鐨勫洖璋?
+     *     鏀瑰彉銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5699,18 +5703,18 @@ declare namespace inputMethodEngine {
     offCursorContextChange(callback?: CursorContextChangeCallback): void;
 
     /**
-     * 订阅选择更改。
+     * 璁㈤槄閫夋嫨鏇存敼銆?
      *
-     * @param { SelectionChangeCallback } callback - 文本选择更改时调用的回调。
+     * @param { SelectionChangeCallback } callback - 鏂囨湰閫夋嫨鏇存敼鏃惰皟鐢ㄧ殑鍥炶皟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onSelectionChange(callback: SelectionChangeCallback): void;
     /**
-     * 取消订阅选择更改。
+     * 鍙栨秷璁㈤槄閫夋嫨鏇存敼銆?
      *
-     * @param { SelectionChangeCallback } [callback] - 可选，当文本选择更改时调用的回调。
+     * @param { SelectionChangeCallback } [callback] - 鍙€夛紝褰撴枃鏈€夋嫨鏇存敼鏃惰皟鐢ㄧ殑鍥炶皟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5718,18 +5722,18 @@ declare namespace inputMethodEngine {
     offSelectionChange(callback?: SelectionChangeCallback): void;
 
     /**
-     * 订阅文本更改。
+     * 璁㈤槄鏂囨湰鏇存敼銆?
      *
-     * @param { Callback<string> } callback - 文本更改时调用的回调。
+     * @param { Callback<string> } callback - 鏂囨湰鏇存敼鏃惰皟鐢ㄧ殑鍥炶皟銆?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onTextChange(callback: Callback<string>): void;
     /**
-     * 取消订阅文本更改。
+     * 鍙栨秷璁㈤槄鏂囨湰鏇存敼銆?
      *
-     * @param { Callback<string> } [callback] - 可选，当文本更改时调用的回调。
+     * @param { Callback<string> } [callback] - 鍙€夛紝褰撴枃鏈洿鏀规椂璋冪敤鐨勫洖璋冦€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5737,18 +5741,18 @@ declare namespace inputMethodEngine {
     offTextChange(callback?: Callback<string>): void;
 
     /**
-     * 订阅输入文本属性更改。
+     * 璁㈤槄杈撳叆鏂囨湰灞炴€ф洿鏀广€?
      *
-     * @param { Callback<EditorAttribute> } callback - 编辑器属性更改时调用的回调。
+     * @param { Callback<EditorAttribute> } callback - 缂栬緫鍣ㄥ睘鎬ф洿鏀规椂璋冪敤鐨勫洖璋冦€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
     onEditorAttributeChanged(callback: Callback<EditorAttribute>): void;
     /**
-     * 取消订阅输入文本属性更改。
+     * 鍙栨秷璁㈤槄杈撳叆鏂囨湰灞炴€ф洿鏀广€?
      *
-     * @param { Callback<EditorAttribute> } [callback] - 可选，当编辑器的属性更改时调用的回调。
+     * @param { Callback<EditorAttribute> } [callback] - 鍙€夛紝褰撶紪杈戝櫒鐨勫睘鎬ф洿鏀规椂璋冪敤鐨勫洖璋冦€?
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5757,7 +5761,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举预上屏文本的下划线样式。
+   * 鏋氫妇棰勪笂灞忔枃鏈殑涓嬪垝绾挎牱寮忋€?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5765,7 +5769,7 @@ declare namespace inputMethodEngine {
    */
   export enum UnderlineStyle {
     /**
-     * 无下划线。
+     * 鏃犱笅鍒掔嚎銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5773,7 +5777,7 @@ declare namespace inputMethodEngine {
      */
     NONE = 0,
     /**
-     * 实线下划线。
+     * 瀹炵嚎涓嬪垝绾裤€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5781,7 +5785,7 @@ declare namespace inputMethodEngine {
      */
     SOLID = 1,
     /**
-     * 波浪线下划线。
+     * 娉㈡氮绾夸笅鍒掔嚎銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5789,7 +5793,7 @@ declare namespace inputMethodEngine {
      */
     WAVY = 2,
     /**
-     * 虚线下划线。
+     * 铏氱嚎涓嬪垝绾裤€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5799,7 +5803,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 预上屏文本的样式。
+   * 棰勪笂灞忔枃鏈殑鏍峰紡銆?
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5807,7 +5811,7 @@ declare namespace inputMethodEngine {
    */
   export interface PreviewTextStyle {
     /**
-     * 下划线样式。
+     * 涓嬪垝绾挎牱寮忋€?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -5815,8 +5819,8 @@ declare namespace inputMethodEngine {
      */
     underlineStyle: UnderlineStyle;
     /**
-     * 下划线颜色，格式为0xRRGGBB。可选参数，不传时下划线颜色应遵循应用主题颜色。若携带透明度，透明度无效，将被编辑器忽略。
-     * 取值限定为整数。默认值：缺省行为：不传递颜色给编辑框，由编辑框处理，默认跟随光标色。
+     * 涓嬪垝绾块鑹诧紝鏍煎紡涓?xRRGGBB銆傚彲閫夊弬鏁帮紝涓嶄紶鏃朵笅鍒掔嚎棰滆壊搴旈伒寰簲鐢ㄤ富棰橀鑹层€傝嫢鎼哄甫閫忔槑搴︼紝閫忔槑搴︽棤鏁堬紝灏嗚缂栬緫鍣ㄥ拷鐣ャ€?
+     * 鍙栧€奸檺瀹氫负鏁存暟銆傞粯璁ゅ€硷細缂虹渷琛屼负锛氫笉浼犻€掗鑹茬粰缂栬緫妗嗭紝鐢辩紪杈戞澶勭悊锛岄粯璁よ窡闅忓厜鏍囪壊銆?
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
