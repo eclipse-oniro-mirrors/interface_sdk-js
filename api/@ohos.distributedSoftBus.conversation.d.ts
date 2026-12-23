@@ -20,10 +20,11 @@
 
 /**
  * The DSoftBus module **conversation** provides APIs for cross-device interaction of apps, including obtaining the
- * trusted device list, and sending and receiving session data. With this module, your app can obtain trusted devices
- * under the same account, register a listener to receive cross-device data, and send data to a specified device through
- * a session channel. This module is applicable to scenarios that require cross-device collaboration and multi-device
- * data transfer, simplifying the development of cross-device interaction.
+ * trusted device list, and sending and receiving session data. With this module,
+ * your app can obtain trusted devices under the same account, register a listener to receive cross-device data, and
+ * send data to a specified device through a session channel. This module is applicable to scenarios that require
+ * cross-device collaboration
+ * and multi-device data transfer, simplifying the development of cross-device interaction.
  *
  * @syscap SystemCapability.Communication.SoftBus.Core
  * @systemapi
@@ -44,7 +45,8 @@ declare namespace conversation {
   interface DeviceNodeInfo {
     /**
      * Network ID of the device, which uniquely identifies a device on a distributed network and is used for device
-     * addressing during data sending. It is an alternative to UDID. Either of them can be used for data sending.
+     * addressing during data sending. It may change with the network topology, and you are advised to obtain the
+     * network ID in real time before use.
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi
@@ -87,9 +89,10 @@ declare namespace conversation {
     nearby: boolean;
 
     /**
-     * UDID of the device, which uniquely identifies a device and is used for device addressing during data sending.
-     * Different from the network ID, the UDID is a permanent and unique ID of a device and does not change with the
-     * network topology. They are alternative to each other and either of them can be used for data sending.
+     * UDID of the device, which uniquely identifies a device and is used for device addressing during data sending. The
+     * UDID is a permanent unique identifier of the device and does not change with the network topology.
+     * This field is valid only when the **ohos.permission.sec.ACCESS_UDID** permission is configured; otherwise, it is
+     * an empty string.
      *
      * @syscap SystemCapability.Communication.SoftBus.Core
      * @systemapi
@@ -114,11 +117,13 @@ declare namespace conversation {
   type DataCallback = (deviceId: string, msg: ArrayBuffer) => void;
 
   /**
-   * Obtains the list of historical trusted devices. Typical use scenarios include querying available target devices
-   * before sending data across devices.
+   * Obtains the trusted device list. Typical use scenarios include querying available target devices before sending
+   * data across devices.
    *
-   * @permission ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
-   * @returns { DeviceNodeInfo[] } Device node information.
+   * @permission ohos.permission.DISTRIBUTED_DATASYNC (mandatory); ohos.permission.sec.ACCESS_UDID (optional)
+   * @returns { DeviceNodeInfo[] } Device node information. The **udid** field in the returned device information is
+   *     valid only when the **ohos.permission.sec.ACCESS_UDID** permission is configured. Otherwise, it is an empty
+   *     string.
    * @throws { BusinessError } 201 - Permission denied. The application does not have the required permission to
    *     access distributed data.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -133,25 +138,31 @@ declare namespace conversation {
 
   /**
    * Sends session data to the target device. The target device must be a trusted device under the same account. The
-   * network ID or UDID of the target device is used for device addressing. Data is sent to the app with the registered
-   * listener on the target device based on the specified bundle name and ability name. Typical use scenarios include
-   * sending collaboration commands across devices.
+   * network ID or UDID of the target device is used for device addressing. Data is sent to the app
+   * with the registered listener on the target device based on the specified bundle name and ability name. Typical use
+   * scenarios include sending collaboration commands across devices.
    *
-   * @permission ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
-   * @param { string } deviceId - Network ID or UDID of the target device, which can be obtained by calling
-   *     [getTrustedDevices()]{@link conversation.getTrustedDevices}. The length of both the network ID and UDID must be
-   *     64 bytes. If an invalid value is passed, error code 401 is returned.
-   * @param { string } bundleName - Name of the target bundle to which data is sent. The value contains 1 to 127 bytes
-   *     and must be the same as the bundle name of the app registered with a listener on the target device by calling
-   *     [registerConversationListener]{@link conversation.registerConversationListener}. If this requirement is not
-   *     met, data cannot be sent to the target app. If an invalid or empty value is passed, error code 401 is returned.
-   * @param { string } abilityName - Name of the target ability to which data is sent. The value contains 1 to 127 bytes
-   *     and must be the same as the ability name of the app registered with a session listener on the target device. If
-   *     this requirement is not met, data cannot be sent to the target app. If an invalid or empty value is passed,
-   *     error code 401 is returned.
-   * @param { ArrayBuffer } msg - Message to be sent. A maximum of 10,240 bytes can be sent at a time. The data
-   *     structure is defined by the application layer protocol. If empty or invalid data is passed, error code 401 is
+   * @permission ohos.permission.DISTRIBUTED_DATASYNC
+   * @param { string } deviceId - Network ID or UDID of the target device. It can be obtained by calling
+   *     [getTrustedDevices()]{@link conversation.getTrustedDevices}. When **UDID** is passed, a wider range of
+   *     cross-device message transmission scenarios is supported.
+   *     When **networkId** is passed, basic message transmission requirements can be met. You are advised to pass
+   *     **UDID** first.
+   *     Both **networkId** and **UDID** must contain 64 bytes. If an invalid value is passed, error code 401 is
    *     returned.
+   * @param { string } bundleName - Name of the target bundle to which data is sent. The value contains 1 to 127
+   *     bytes and must be the same as
+   *     the bundle name of the app registered with a listener on the target device by calling
+   *     [registerConversationListener]{@link conversation.registerConversationListener}.
+   *     If this requirement is not met, data cannot be sent to the target app. If an invalid or empty value is passed,
+   *     error code 401 is returned.
+   * @param { string } abilityName - Name of the target ability to which data is sent. The value contains 1 to 127
+   *     bytes and must be the same as the ability name of the app
+   *     registered with a session listener on the target device. If this requirement is not met, data cannot be sent to
+   *     the target app. If an invalid or empty value is passed, error code 401 is returned.
+   * @param { ArrayBuffer } msg - Message to be sent. A maximum of 10,240 bytes can be sent at a time. The data
+   *     structure is defined by the application layer protocol. If empty or invalid data is passed,
+   *     error code 401 is returned.
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission denied. The application does not have the required permission to
    *     access distributed data.
@@ -178,22 +189,25 @@ declare namespace conversation {
 
   /**
    * Registers a listener to receive data from trusted devices under the same account. When the remote device sends data
-   * to the local device by calling [postConversationData]{@link conversation.postConversationData}, the data is
-   * distributed to the registered callback based on the specified bundle name and ability name. Only one listener can
-   * be registered for the same bundle name and ability name. Duplicate registration will overwrite the previously
-   * registered listener.
+   * to the local device by calling
+   * [postConversationData]{@link conversation.postConversationData},
+   * the data is distributed to the registered callback based on the specified bundle name and ability name. Only one
+   * listener can be registered for the same bundle name and ability name. Duplicate registration
+   * will overwrite the previously registered listener.
    *
-   * **API called in pairs:** This API must be used in pairs with
-   * [unregisterConversationListener]{@link conversation.unregisterConversationListener}, which is called to unregister
-   * the listener to release resources.
+   * **API called in pairs**: This API must be used in pairs with
+   * [unregisterConversationListener]{@link conversation.unregisterConversationListener},
+   * which is called to unregister the listener to release resources.
    *
-   * @permission ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
-   * @param { string } bundleName - Name of the bundle that receives data. The value contains 1 to 127 bytes and must be
-   *     the same as the bundle name of the app. If this requirement is not met, the listener cannot receive data
-   *     correctly. If an invalid or empty value is passed, error code 401 is returned.
-   * @param { string } abilityName - Name of the ability that receives data. The value contains 1 to 127 bytes and must
-   *     be the same as the ability name of the app. If this requirement is not met, the listener cannot receive data
-   *     correctly. If an invalid or empty value is passed, error code 401 is returned.
+   * @permission ohos.permission.DISTRIBUTED_DATASYNC
+   * @param { string } bundleName - Name of the bundle that receives data. The value contains 1 to 127 bytes and
+   *     must be the same as the bundle name of the app.
+   *     If this requirement is not met, the listener cannot receive data correctly. If an invalid or empty value is
+   *     passed, error code 401 is returned.
+   * @param { string } abilityName - Name of the ability that receives data. The value contains 1 to 127 bytes and
+   *     must be the same as the ability name of the app.
+   *     If this requirement is not met, the listener cannot receive data correctly. If an invalid or empty value is
+   *     passed, error code 401 is returned.
    * @param { DataCallback } dataCallback - Callback function used to receive data transferred across devices. If an
    *     invalid value is passed, error code 401 is returned.
    * @throws { BusinessError } 201 - Permission denied. The application does not have the required permission to
@@ -217,20 +231,22 @@ declare namespace conversation {
   /**
    * Unregisters the listener with the specified bundle name and ability name. This API must be used in pairs with
    * [registerConversationListener]{@link conversation.registerConversationListener} to unregister a registered
-   * listener. When the listener is no longer needed, call this API to unregister the listener to release resources. If
-   * the listener is not unregistered, resources will be continuously occupied. Only one listener can be registered for
-   * the same bundle name and ability name. Duplicate registration will overwrite the previously registered listener.
-   * After the listener is unregistered, the listener that is currently in effect will be removed. After this API is
-   * called, the app will no longer receive session data of the specified bundle name and ability name. If no listener
-   * has been registered for the specified bundle name and ability name, this API returns a success message.
+   * listener.
+   * When the listener is no longer needed, call this API to unregister the listener to release resources. Only one
+   * listener can be registered for the same bundle name and ability name.
+   * Duplicate registration will overwrite the previously registered listener. After the listener is unregistered, the
+   * listener that is currently in effect will be removed. After this API is called, the app will no longer receive
+   * session data of the specified bundle name and ability name.
+   * If no listener has been registered for the specified bundle name and ability name, this API returns a success
+   * message.
    *
-   * @permission ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
-   * @param { string } bundleName - Name of the bundle whose listener is to be unregistered. The value contains 1 to 127
-   *     bytes and must be the same as the bundle name used during listener registration. If an invalid or empty value
-   *     is passed, error code 401 is returned.
-   * @param { string } abilityName - Name of the ability whose listener is to be unregistered. The value contains 1 to
-   *     127 bytes and must be the same as the ability name used during listener registration. If an invalid or empty
-   *     value is passed, error code 401 is returned.
+   * @permission ohos.permission.DISTRIBUTED_DATASYNC
+   * @param { string } bundleName - Name of the bundle whose listener is to be unregistered. The value contains 1 to
+   *     127 bytes and must be the same as the bundle name used during listener registration.
+   *     If an invalid or empty value is passed, error code 401 is returned.
+   * @param { string } abilityName - Name of the ability whose listener is to be unregistered. The value contains 1
+   *     to 127 bytes and must be the same as the ability name used during listener registration.
+   *     If an invalid or empty value is passed, error code 401 is returned.
    * @throws { BusinessError } 201 - Permission denied. The application does not have the required permission to
    *     access distributed data.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
