@@ -612,9 +612,9 @@ declare interface EventLocationInfo {
   globalDisplayY?: number;
 
   /**
-   * 获取点击位置相对于当前组件实时位置的左上角坐标。
+   * 获取点击位置相对于当前组件实时位置的左上角坐标。在事件无法提供有效的实时组件坐标时，返回空值，使用前请进行判空处理。
    *
-   * @returns { Coordinate2D } - 点击位置相对于当前组件实时位置的左上角坐标。
+   * @returns { Coordinate2D } 返回Coordinate2D对象，用于表示点击位置相对于当前组件实时位置左上角的二维坐标。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1255,7 +1255,7 @@ interface GestureEvent extends BaseEvent {
 }
 
 /**
- * 定义Gesture接口。
+ * Gesture接口用于配置手势的公共属性，支持设置手势标志和手势响应的输入类型。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1281,7 +1281,7 @@ interface GestureInterface<T> {
   /**
    * 设置手势响应的输入类型。
    *
-   * @param { Array<SourceTool> } types - 手势响应的输入类型。
+   * @param { Array<SourceTool> } types - 手势响应的输入类型数组。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1547,13 +1547,9 @@ interface LongPressGestureInterface extends GestureInterface<LongPressGestureInt
 declare class PanGestureOptions {
 
   /**
-   * 创建滑动手势配置参数对象。通过PanGestureOptions对象接口可以动态修改滑动手势的属性，从而避免通过状态变量修改属性（状态变量修改会导致UI刷新）。
+   * 创建滑动手势配置参数对象。通过PanGestureOptions对象可以动态修改滑动手势的属性，从而避免通过状态变量修改属性导致UI刷新。
    *
-   * @param { object } value - 滑动手势配置参数对象。<br/>fingers用于指定触发滑动的最少手指数，最小为1指， 最大取值为10指。<br/>默认值：1 <br/>direction用于指定触发滑动的手
-   *     势方向，此枚举值支持逻辑与(&)和逻辑或（|）运算。<br/>默认值：PanDirection.All<br/>distance用于指定触发滑动手势事件的最小滑动距离，单位为vp。<br/>手写笔默认值：8，其余输入源默认
-   *     值：5<br/>**说明：**<br/>[Tabs]{@link @global:Tabs}组件滑动与该滑动手势事件同时存在时，可将distance值设为1，使滑动更灵敏，避免造成事件错乱。<br/>当设定的值小于0时，按默认值处理。
-   *     <br/>建议设置合理的滑动距离，滑动距离设置过大时会导致滑动不跟手（响应时延慢）的问题。<br/>当组件应用了[scale]{@link CommonMethod#scale(value: ScaleOptions)}缩放
-   *     变换时，distance的实际识别距离会按照scale比例进行缩放。
+   * @param { object } value - 滑动手势配置参数对象。<br/>fingers用于指定触发滑动的最少手指数，最小为1指，&nbsp;最大取值为10指。<br/>默认值：1<br/>direction用于指定触发滑动的手势方向，此枚举值支持逻辑与(&amp;)和逻辑或（\|）运算。<br/>默认值：PanDirection.All<br/>distance用于指定触发滑动手势事件的最小滑动距离，单位为vp。<br/>取值范围：[0, +∞)<br/>手写笔默认值：8，其余输入源默认值：5<br/>**说明：**<br/>[Tabs]{@link @global:Tabs}组件滑动与该滑动手势事件同时存在时，可将distance值设为1，使滑动更灵敏，避免造成事件错乱。<br/>当设定的值小于0时，按默认值处理。<br/>建议设置合理的滑动距离，滑动距离设置过大时会导致滑动不跟手（响应时延增加）的问题。<br/>当组件应用了[scale]{@link CommonMethod#scale(value: ScaleOptions)}缩放变换时，distance的实际识别距离会按照scale比例进行缩放。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -1573,12 +1569,9 @@ declare class PanGestureOptions {
   setDirection(value: PanDirection);
 
   /**
-   * 设置触发滑动手势事件的最小滑动距离，单位为vp。距离值不宜设置过大，避免因滑动脱手、响应时延过大等问题导致性能劣化，最佳实践请参考：
-   * [减小拖动识别距离](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-application-latency-optimization-cases#section1116134115286)。
+   * 设置触发滑动手势事件的最小滑动距离，单位为vp。建议以手写笔8vp、其余输入源5vp为初始值，根据实际交互场景调整滑动距离；滑动距离增大时，可能出现手势跟随效果变差、响应时延增加等问题，导致性能劣化，最佳实践请参考：[减小拖动识别距离](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-application-latency-optimization-cases#section1116134115286)。
    *
-   * @param { number } value - 触发滑动手势事件的最小滑动距离，单位为vp。<br/>手写笔默认值：8，其余输入源默认值：5<br/>**说明：**<br/>[Tabs组件]{@link @global:Tabs}滑动与该滑动
-   *     手势事件同时存在时，可将distance值设为1，使滑动更灵敏，避免造成事件错乱。<br/>当设定的值小于0时，按默认值处理。<br/>建议设置合理的滑动距离，滑动距离设置过大时会导致滑动不跟手（响应时延慢）的问题。<br/>
-   *     当组件应用了[scale]{@link CommonMethod#scale(value: ScaleOptions)}缩放变换时，distance的实际识别距离会按照scale比例进行缩放。
+   * @param { number } value - 触发滑动手势事件的最小滑动距离，单位为vp。<br>取值范围：[0, +∞)<br>手写笔默认值：8，其余输入源默认值：5<br>**说明：**<br>[Tabs组件]{@link @global:Tabs}滑动与该滑动手势事件同时存在时，可将distance值设为1，使滑动更灵敏，避免滑动手势与Tabs组件滑动事件的响应结果不符合预期。<br>当设定的值小于0时，按默认值处理。<br/>建议设置合理的滑动距离，滑动距离设置过大时会导致滑动不跟手（响应时延增加）的问题。<br>当组件应用了[scale]{@link CommonMethod#scale(value: ScaleOptions)}缩放变换时，distance的实际识别距离会按照scale比例进行缩放。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -1600,7 +1593,7 @@ declare class PanGestureOptions {
   /**
    * 获取滑动方向。
    *
-   * @returns { PanDirection } 滑动方向。
+   * @returns { PanDirection } 当前PanGestureOptions对象中配置的滑动触发方向。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1610,9 +1603,9 @@ declare class PanGestureOptions {
   getDirection(): PanDirection;
 
   /**
-   * 获取触发滑动手势事件的最小滑动距离，单位为vp。
+   * 获取触发滑动手势事件的最小滑动距离。
    *
-   * @returns { number } 滑动手势事件的最小滑动距离。
+   * @returns { number } 当前PanGestureOptions对象中配置的触发滑动手势事件的最小滑动距离，单位为vp。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -2024,7 +2017,13 @@ interface GestureGroupInterface {
 }
 
 /**
- * Defines TapGesture Component.
+ * 支持单击、双击和多次点击事件的识别，适用于为组件绑定点击交互、区分不同点击次数并触发对应业务逻辑的场景。
+ *
+ * >  **说明：**
+ * >
+ * >  从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+ * >
+ * >  当组件同时绑定双击和单击手势且双击手势先绑定时，单击手势会有300ms的延时。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
@@ -2034,7 +2033,13 @@ interface GestureGroupInterface {
 declare const TapGesture: TapGestureInterface;
 
 /**
- * Defines LongPressGesture Component.
+ * 用于触发长按手势事件，触发长按手势的最少手指数为1，默认最短长按时间为500毫秒。可配置duration参数控制最短长按时长，适用于需要通过用户长按操作触发组件交互的场景。
+ *
+ * >  **说明：**
+ * >
+ * > - 本模块首批接口从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+ * >
+ * > - 从API version 18开始，在优先响应系统双指长按手势的设备上，应用的双指长按手势不生效。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
@@ -2044,7 +2049,9 @@ declare const TapGesture: TapGestureInterface;
 declare const LongPressGesture: LongPressGestureInterface;
 
 /**
- * Defines PanGesture Component.
+ * 当滑动距离达到设定的最小值时，触发滑动手势事件。
+ *
+ * 以下场景可以触发滑动手势：
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
@@ -2054,7 +2061,11 @@ declare const LongPressGesture: LongPressGestureInterface;
 declare const PanGesture: PanGestureInterface;
 
 /**
- * Defines SwipeGesture Component.
+ * 用于触发快滑手势，适用于快速翻页、轮播图切换、列表项快速切换等需要识别快速滑动操作的场景，滑动速度需大于速度阈值，默认最小速度为100vp/s。
+ *
+ * >  **说明：**
+ * >
+ * >  从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
@@ -2064,7 +2075,13 @@ declare const PanGesture: PanGestureInterface;
 declare const SwipeGesture: SwipeGestureInterface;
 
 /**
- * Defines PinchGesture Component.
+ * 用于触发捏合手势，常用于实现图片、页面内容等对象的缩放交互。默认使用2指，可通过fingers参数设置参与手势计算的手指数，取值范围为2至5；实际触发手势的手指数量可以多于fingers参数值，但只有最先落下的与fingers相同数目的手指参与手势计算。最小识别距离为5vp。在支持鼠标和键盘输入的设备上，通过“Ctrl+鼠标滚轮”也可以触发捏合手势。
+ *
+ * >  **说明：**
+ * >
+ * >  从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+ * >
+ * >  捏合手势触发成功后，抬起手指直至不再满足触发条件。再次满足条件时，可重新触发捏合手势。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
@@ -2074,7 +2091,11 @@ declare const SwipeGesture: SwipeGestureInterface;
 declare const PinchGesture: PinchGestureInterface;
 
 /**
- * Defines RotationGesture Component.
+ * 用于触发旋转手势，最少需要2指，最多5指，默认最小角度变化为1度，适用于需要识别用户多指旋转操作并实现旋转类交互的场景。该手势不支持通过触控板双指旋转操作触发。
+ *
+ * >  **说明：**
+ * >
+ * >  从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
@@ -2084,7 +2105,11 @@ declare const PinchGesture: PinchGestureInterface;
 declare const RotationGesture: RotationGestureInterface;
 
 /**
- * Defines GestureGroup Component.
+ * 手势识别组合，即两种及以上手势组合为复合手势，支持顺序识别、并发识别和互斥识别，适用于需要在同一组件上组合多个基础手势并控制其识别顺序、并行关系或互斥关系的场景，可帮助开发者实现更复杂的手势交互逻辑。
+ *
+ * >  **说明：**
+ * >
+ * >  从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
@@ -2094,7 +2119,7 @@ declare const RotationGesture: RotationGestureInterface;
 declare const GestureGroup: GestureGroupInterface;
 
 /**
- * 手势处理器的基础类型。
+ * 手势处理器的基础类型，用于承载具体手势处理器的通用配置能力，例如设置手势标志和限定支持的事件输入源。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2202,7 +2227,7 @@ interface TapGestureHandlerOptions extends BaseHandlerOptions {
 }
 
 /**
- * 点击手势处理器对象类型。
+ * 点击手势处理器对象类型，用于识别组件上的点击交互，适用于单击、多击或多指点击等触控场景，并支持配置点击次数、触发手指数等识别条件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2215,7 +2240,7 @@ declare class TapGestureHandler extends GestureHandler<TapGestureHandler> {
   /**
    * 点击手势处理器的构造函数。
    *
-   * @param { TapGestureHandlerOptions } [options] - 点击手势处理器配置参数。
+   * @param { TapGestureHandlerOptions } [options] - 点击手势处理器配置参数。当需要自定义连续点击次数、触发点击的手指数、手指数量校验或点击手势移动阈值时传入；不传入时使用点击手势处理器默认配置，如连续点击次数为1、触发手指数为1、默认不检查触摸屏幕的手指数量。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -2315,7 +2340,7 @@ interface LongPressGestureHandlerOptions extends BaseHandlerOptions {
 }
 
 /**
- * 长按手势处理器对象类型。
+ * 长按手势处理器对象类型，用于识别组件上的长按交互，适用于需要按住后触发操作的场景，并支持配置触发手指数、长按时长、是否连续触发及移动阈值等识别条件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2474,7 +2499,7 @@ interface PanGestureHandlerOptions extends BaseHandlerOptions {
 }
 
 /**
- * 滑动手势处理器对象类型。
+ * 滑动手势处理器对象类型，用于识别组件上的拖动或滑动交互，适用于需要跟随手指移动更新状态的场景，并支持配置触发手指数、滑动方向、最小拖动距离及不同输入源的触发距离。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2621,7 +2646,7 @@ interface SwipeGestureHandlerOptions extends BaseHandlerOptions {
 }
 
 /**
- * 快滑手势处理器对象类型。
+ * 快滑手势处理器对象类型，用于识别组件上的快速滑动交互，适用于需要根据滑动方向或速度触发操作的场景，并支持配置触发手指数、滑动方向和最小速度。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2704,7 +2729,7 @@ interface PinchGestureHandlerOptions extends BaseHandlerOptions {
 }
 
 /**
- * 捏合手势处理器对象类型。
+ * 捏合手势处理器对象类型，用于识别组件上的多指捏合交互，适用于缩放类操作场景，并支持配置触发手指数、最小识别距离及手指数限制等识别条件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2840,7 +2865,7 @@ interface RotationGestureHandlerOptions extends BaseHandlerOptions {
 }
 
 /**
- * 旋转手势处理器对象类型。
+ * 旋转手势处理器对象类型，用于识别组件上的多指旋转交互，适用于需要旋转对象或调整角度的场景，并支持配置触发手指数、最小改变角度及手指数限制等识别条件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2970,7 +2995,7 @@ interface GestureGroupGestureHandlerOptions {
 }
 
 /**
- * 手势组处理器对象类型。
+ * 手势组处理器对象类型，用于将多个手势组合后统一绑定到组件，适用于需要协调单击、双击、长按等多种手势识别顺序或并发关系的场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2995,7 +3020,7 @@ declare class GestureGroupHandler extends GestureHandler<GestureGroupHandler> {
   /**
    * 设置手势组处理器取消回调。顺序组合手势（[GestureMode]{@link GestureMode}.Sequence）取消后触发回调。
    *
-   * @param { Callback<void> } event - 手势组处理器取消回调。
+   * @param { Callback<void> } event - 手势组处理器取消回调，该回调无入参，用于在顺序组合手势取消后接收通知。
    * @returns { GestureGroupHandler } 返回当前手势组处理器对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -3007,7 +3032,7 @@ declare class GestureGroupHandler extends GestureHandler<GestureGroupHandler> {
 }
 
 /**
- * 绑定手势的优先级。
+ * 绑定手势的优先级，适用于多个手势同时绑定时需要控制手势响应先后或处理手势冲突的场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3191,7 +3216,7 @@ declare class EventTargetInfo {
 }
 
 /**
- * 触摸识别器对象。
+ * 触摸识别器对象，支持获取触摸目标信息、取消当前触摸交互以及判断绑定节点是否属于指定组件子树，适用于触摸处理和事件分发控制场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3214,7 +3239,7 @@ declare class TouchRecognizer {
   getEventTargetInfo(): EventTargetInfo;
 
   /**
-   * 向当前触摸识别器发送触摸取消事件的信息。
+   * 向当前触摸识别器发送触摸取消事件，适用于页面状态变化、弹窗打断或业务逻辑需要主动终止当前触摸交互的场景。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -3225,9 +3250,9 @@ declare class TouchRecognizer {
   cancelTouch(): void;
 
   /**
-   * 返回当前触摸识别器绑定节点是否为传入组件的后代节点。
+   * 返回当前触摸识别器绑定节点是否为传入组件的后代节点，适用于触摸处理或手势分发过程中判断事件是否来自目标组件子树的场景。
    *
-   * @param { int } uniqueId - 组件的唯一ID。可以通过[getUniqueId]{@link EventTargetInfo#getUniqueId}接口获取该ID。
+   * @param { int } uniqueId - 组件的唯一ID。可以通过[getUniqueId](#getuniqueid)接口获取该ID。<br>取值无法匹配到组件唯一ID时返回false。
    * @returns { boolean } 当前触摸识别器绑定节点是否为传入组件的后代节点。true表示当前绑定节点为传入组件的后代节点，false表示当前绑定节点非传入组件的后代节点。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -3239,7 +3264,7 @@ declare class TouchRecognizer {
 }
 
 /**
- * 手势识别器对象。
+ * 手势识别器对象，支持查询手势标志、类型、状态、目标组件信息，控制识别器使能状态、阻止当前识别过程并判断绑定节点是否属于指定组件子树，适用于手势识别状态管理和手势竞争处理场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3288,7 +3313,7 @@ declare class GestureRecognizer {
   /**
    * 设置当前手势识别器的使能状态。
    *
-   * @param { boolean } isEnabled - 手势识别器的使能状态。true表示当前手势识别器能够回调应用事件，false表示当前手势识别器不回调应用事件。
+   * @param { boolean } isEnabled - 手势识别器的使能状态。true表示当前手势识别器能够回调应用事件，false表示当前手势识别器不回调应用事件。<br>当前仅支持[PanRecognizer](#panrecognizer12)设置生效。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3357,9 +3382,9 @@ declare class GestureRecognizer {
   getFingerCount(): number;
 
   /**
-   * 返回预设手势是否会检测触摸屏幕上手指识别数量。
+   * 返回预设手势是否会检测触摸屏幕上的手指数量。
    *
-   * @returns { boolean } 预设手势是否会检测触摸屏幕上手指识别数量。当绑定手势事件且会检测触摸屏幕上手指的数量时，返回true。当绑定手势事件且不会检测触摸屏幕上手指的数量时，返回false。
+   * @returns { boolean } 预设手势是否会检测触摸屏幕上的手指数量。当绑定手势事件且会检测触摸屏幕上的手指数量时，返回true。当绑定手势事件且不会检测触摸屏幕上的手指数量时，返回false。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3369,9 +3394,7 @@ declare class GestureRecognizer {
   isFingerCountLimit(): boolean;
 
   /**
-   * 在手指全部抬起前阻止手势识别器参与当前手势识别。如果系统已确定该手势识别器的结果（无论成功与否），调用此接口将无效。此方法与
-   * GestureRecognizer.[setEnabled]{@link GestureRecognizer#setEnabled}(isEnabled: boolean)不同，
-   * [setEnabled]{@link GestureRecognizer#setEnabled}并不会阻止手势识别器对象参与手势识别过程，而只会影响手势对应的回调函数是否执行。
+   * 在手指全部抬起前阻止手势识别器参与当前手势识别，适用于自定义手势竞争、根据业务条件临时放弃当前手势识别的场景。如果系统已确定该手势识别器的结果（无论成功与否），调用此接口将无效。此方法与GestureRecognizer.[setEnabled](#setenabled12)(isEnabled: boolean)不同，[setEnabled](#setenabled12)并不会阻止手势识别器对象参与手势识别过程，而只会影响手势对应的回调函数是否执行。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -3396,7 +3419,7 @@ declare class GestureRecognizer {
 }
 
 /**
- * 点击手势识别器对象，继承自[GestureRecognizer]{@link GestureRecognizer}。
+ * 点击手势识别器对象，继承自[GestureRecognizer](#gesturerecognizer12)，支持获取点击次数阈值，适用于查询单击或多次点击手势的识别配置。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3409,7 +3432,7 @@ declare class TapRecognizer extends GestureRecognizer {
   /**
    * 返回预设点击手势识别器连续点击次数阈值。
    *
-   * @returns { number } 预设点击手势识别器连续点击次数阈值。<br/>取值范围：[0, +∞)
+   * @returns { number } 预设点击手势识别器连续点击次数阈值。<br>取值范围：[1, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3420,7 +3443,7 @@ declare class TapRecognizer extends GestureRecognizer {
 }
 
 /**
- * 长按手势识别器对象，继承于[GestureRecognizer]{@link GestureRecognizer}。
+ * 长按手势识别器对象，继承于[GestureRecognizer](#gesturerecognizer12)，支持查询长按是否重复触发、触发时长阈值和可识别最大移动距离，适用于长按手势识别配置查询场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3455,7 +3478,7 @@ declare class LongPressRecognizer extends GestureRecognizer {
   getDuration(): number;
 
   /**
-   * 获取长按手势识别器识别的手势的最大移动距离。
+   * 获取长按手势识别器可识别的最大移动距离。
    *
    * @returns { number } 长按手势识别器识别的手势的最大移动距离，单位为px。<br/>取值范围：(0, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -3468,7 +3491,7 @@ declare class LongPressRecognizer extends GestureRecognizer {
 }
 
 /**
- * 快滑手势识别器对象，继承于[GestureRecognizer]{@link GestureRecognizer}。
+ * 快滑手势识别器对象，继承于[GestureRecognizer](#gesturerecognizer12)，支持查询快滑手势的速度阈值和滑动方向，适用于快滑手势识别配置查询场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3479,9 +3502,9 @@ declare class LongPressRecognizer extends GestureRecognizer {
 declare class SwipeRecognizer extends GestureRecognizer {
 
   /**
-   * 返回预设快滑手势识别器识别滑动最小速度阈值。
+   * 返回预设快滑手势识别器识别滑动最小速度阈值，默认最小速度为100vp/s。
    *
-   * @returns { number } 预设快滑手势识别器识别滑动最小速度阈值，单位为vp/s。<br/>取值范围：[0, +∞)
+   * @returns { number } 预设快滑手势识别器识别滑动最小速度阈值，单位为vp/s。未配置速度阈值时，返回默认值100vp/s。<br>取值范围：[0, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3504,7 +3527,7 @@ declare class SwipeRecognizer extends GestureRecognizer {
 }
 
 /**
- * 捏合手势识别器对象，继承于[GestureRecognizer]{@link GestureRecognizer}。
+ * 捏合手势识别器对象，继承于[GestureRecognizer](#gesturerecognizer12)，支持查询捏合手势的最小识别距离阈值，适用于缩放类手势识别配置查询场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3528,7 +3551,7 @@ declare class PinchRecognizer extends GestureRecognizer {
 }
 
 /**
- * 旋转手势识别器对象，继承于[GestureRecognizer]{@link GestureRecognizer}。
+ * 旋转手势识别器对象，继承于[GestureRecognizer](#gesturerecognizer12)，支持查询触发旋转手势的最小角度阈值，适用于旋转交互的手势识别配置查询场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3541,8 +3564,7 @@ declare class RotationRecognizer extends GestureRecognizer {
   /**
    * 返回预设旋转手势识别器触发旋转手势最小改变度数阈值。
    *
-   * @returns { number } 预设旋转手势识别器触发旋转手势最小改变度数阈值，单位为deg。<br/>取值范围：
-   *     [0, +∞)<br/>**说明：** <br/>当输入的改变度数的值小于等于0或大于360时，会被转化为默认值，默认值为1。
+   * @returns { number } 预设旋转手势识别器触发旋转手势最小改变度数阈值，单位为deg。<br>取值范围：(0, 360]<br>**说明：** <br>当输入的改变度数的值小于等于0或大于360时，会被转化为默认值，默认值为1。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3553,7 +3575,7 @@ declare class RotationRecognizer extends GestureRecognizer {
 }
 
 /**
- * 手势识别器对象。
+ * 滑动手势识别器对象，继承于[GestureRecognizer](#gesturerecognizer12)，支持查询滑动手势属性、识别方向、最小滑动距离以及不同输入源的滑动阈值，适用于滑动手势识别配置查询场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3600,11 +3622,11 @@ declare class PanRecognizer extends GestureRecognizer {
   getDistance(): number;
 
   /**
-   * 返回滑动手势识别器在不同输入源的情况下触发的最小滑动距离。
-   * 
-   * > **说明：**
+   * 返回滑动手势识别器在不同输入源的情况下触发的最小滑动距离，默认滑动阈值为5vp。
+   *
+   * >  **说明：**
    * >
-   * > 仅支持对通过Pan手势初始化配置修改的设备类型进行阈值查询。对于默认滑动阈值，可通过查询[SourceTool]{@link SourceTool}.Unknown类型获取。其他未主动设置的类型则无法获取。
+   * >  仅支持对通过Pan手势初始化配置修改的设备类型进行阈值查询。对于默认滑动阈值，可通过查询[SourceTool]{@link SourceTool}.Unknown类型获取。其他未主动设置的类型则无法获取。
    *
    * @returns { Map<SourceTool, number> } 不同输入源的滑动手势识别器触发的最小滑动距离。滑动距离的单位：vp
    * @syscap SystemCapability.ArkUI.ArkUI.Full

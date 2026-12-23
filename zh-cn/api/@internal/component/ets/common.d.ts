@@ -2180,18 +2180,16 @@ declare interface Rectangle {
 
 /**
  * 由输入工具类型、触摸位置和大小组成的触摸热区。
- * 
- * > **说明：**
- * >
- * > - 当父组件设置[clip]{@link CommonMethod#clip(value: boolean)}为true时，子组件的响应会受到父组件触摸热区的影响，不在父组件触摸热区内的子组件无法响应手势和事件。
- * >
- * > - 如果触摸热区未配置输入工具类型，触摸位置和大小均采用默认值。
- * >
- * > - x和y的计算结果为正值时，分别代表向右偏移和向下偏移；当计算结果为负值时，分别代表向左偏移和向上偏移。
- * >
- * > - width和height采用string类型时，string需采用小写字符否则不生效，支持calc()的动态计算。指定calc()的入参字符串格式为'宽高缩放比例 ± 宽高增量'，宽高缩放比例为百分比，宽高增量单位为px或
- * > vp。例如'calc(80% + 10vp)'中，80%为宽高缩放比例、10vp为宽高增量。width和height采用LengthMetrics类型且单位为percent时，相对于组件自身宽高进行计算，percent(1)代表1
- * > 00%。当计算结果为负值时，采用默认值。
+ *
+ *   >  **说明：**
+ *   >
+ *   > - 当父组件设置[clip]{@link CommonMethod#clip(value: boolean)}为true时，子组件的响应会受到父组件触摸热区的影响，不在父组件触摸热区内的子组件无法响应手势和事件。
+ *   >
+ *   > - 如果触摸热区未配置输入工具类型、触摸位置或大小，对应项采用默认值。
+ *   >
+ *   > - x和y的计算结果为正值时，分别代表向右偏移和向下偏移；当计算结果为负值时，分别代表向左偏移和向上偏移。
+ *   >
+ *   > - width和height采用string类型时，string需采用小写字符，否则不生效，支持calc()的动态计算。指定calc()的入参字符串格式为'宽高缩放比例 ± 宽高增量'，宽高缩放比例为百分比，宽高增量单位为px或vp；格式不符合要求或使用其他单位时不生效。例如'calc(80% + 10vp)'中，80%为宽高缩放比例、10vp为宽高增量。width和height采用LengthMetrics类型且单位为percent时，相对于组件自身宽高进行计算，percent(1)代表100%。当计算结果为负值时，采用默认值。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -6861,7 +6859,11 @@ declare function lpx2px(value: number): number;
 declare function px2lpx(value: number): number;
 
 /**
- * 焦点控制模块。
+ * 焦点控制模块，用于通过接口主动请求指定组件获焦，适用于需要在代码中主动控制焦点转移的场景。
+ *
+ * > **说明：**
+ * >
+ * > 直接使用focusControl可能导致[UI上下文不明确](docroot://ui/arkts-global-interface.md#ui上下文不明确)的问题，建议使用getUIContext()获取[UIContext]{@link @ohos.arkui.UIContext}实例，并使用[getFocusController]{@link @ohos.arkui.UIContext:UIContext#getFocusController}获取绑定实例的focusControl。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform
@@ -11371,6 +11373,9 @@ declare abstract class TouchPadEvent {
    */
   stopPropagation(): void;
 }
+
+/**
+ * 轴事件的对象说明，继承于BaseEvent。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -11568,7 +11573,7 @@ declare interface AxisEvent extends BaseEvent {
   /**
    * 检测此轴事件是否包含指定的轴类型。
    *
-   * @param { AxisType } axisType - 轴事件的轴类型。
+   * @param { AxisType } axisType - 要检测的轴类型，用于判断当前轴事件是否包含该指定轴类型。
    * @returns { boolean } 此轴事件是否包含指定的轴类型。
    *     <br>true：包含指定的轴类型；false：不包含指定的轴类型。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -11592,12 +11597,10 @@ declare interface AxisEvent extends BaseEvent {
 }
 
 /**
- * 组件区域变化时的回调类型。
+ * 组件尺寸变化时的回调类型。
  *
- * oldValue表示目标元素变化之前的宽高。
- *
- * newValue表示目标元素变化之后的宽高。
- *
+ * @param { SizeOptions } oldValue - 目标元素变化之前的宽高。
+ * @param { SizeOptions } newValue - 目标元素变化之后的宽高。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -11611,10 +11614,9 @@ declare type SizeChangeCallback = (oldValue: SizeOptions, newValue: SizeOptions)
  * 自定义手势识别器判定回调类型。
  *
  * @param { BaseGestureEvent } event - 当前基础手势事件信息。
- * @param { GestureRecognizer } current - 当前即将要响应的识别器对象。
+ * @param { GestureRecognizer } current - 当前即将响应的识别器对象。
  * @param { Array<GestureRecognizer> } recognizers - 响应链上的其他手势识别器对象。
- * @param { Array<TouchRecognizer> } [touchRecognizers] - 响应链上的Touch识别器对象。 默认值为null，表示在当前手势绑定组件及其子孙组件没有可响应的Touch识别
- *     器。 [since 20]
+ * @param { Array<TouchRecognizer> } [touchRecognizers] - 响应链上的触摸识别器对象。未传入时，表示在当前手势绑定组件及其子孙组件没有可响应的触摸识别器。 [since 20]
  * @returns { GestureJudgeResult } 手势是否裁决成功的判定结果。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -11630,7 +11632,7 @@ declare type GestureRecognizerJudgeBeginCallback = (event: BaseGestureEvent, cur
  *
  * @param { GestureRecognizer } current - 当前组件的系统内置手势识别器，当前版本只提供内置的[GestureType]{@link GestureControl.GestureType}.PAN_GESTURE类型的手势识别器。
  * @param { Array<GestureRecognizer> } others - 响应链上更高优先级的其他组件相同类别的手势识别器。
- * @returns { GestureRecognizer } 与current识别器绑定并行关系的某个手势识别器。
+ * @returns { GestureRecognizer } 与current识别器绑定并行关系的某个手势识别器；返回undefined表示不建立并行关系。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -11699,8 +11701,8 @@ declare type TouchTestDoneCallback = (event: BaseGestureEvent, recognizers: Arra
  * 定义在[onGestureCollectIntercept]{@link CommonMethod#onGestureCollectIntercept}中使用的回调类型。
  *
  * @param { Array<GestureRecognizer> } recognizers - 响应链上组件的手势识别器对象。
- * @param { Array<TouchRecognizer> } [touchRecognizers] - 响应链上组件的触摸识别器对象。<br/>默认值为null。
- * @returns { GestureCollectIntervention } 手势收集干预结果。
+ * @param { Array<TouchRecognizer> } [touchRecognizers] - 响应链上组件的触摸识别器对象。<br>默认值为null，表示响应链上没有触摸识别器对象。
+ * @returns { GestureCollectIntervention } 手势收集干预结果。<br>返回值不是GestureCollectIntervention枚举值时，按照GestureCollectIntervention.[CONTINUE]{@link GestureCollectIntervention.CONTINUE}处理。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -11755,9 +11757,7 @@ declare interface PixelMapMock {
 }
 
 /**
- * 当设置[DragResult]{@link DragResult}为DROP_ENABLED后，可设置DragBehavior为复制（COPY）或剪切（MOVE）。当DragBehavior为复制（COPY）时，拖拽对象的角标会显示加
- * 号；为剪切（MOVE）时，拖拽对象的角标不会显示加号。DragBehavior用来向开发者描述数据的处理方式是复制（COPY）还是剪切（MOVE），但无法最终决定对数据的实际处理方式。DragBehavior会通过onDragEnd带
- * 回给数据拖出方，发起拖拽的一方可通过DragBehavior来区分做出的是复制（COPY）还是剪切（MOVE）数据的不同行为。
+ * 当设置[DragResult](#dragresult10枚举说明)为DROP_ENABLED后，可设置DragBehavior为复制（COPY）或剪切（MOVE）。当DragBehavior为复制（COPY）时，拖拽对象的角标会显示加号；为剪切（MOVE）时，拖拽对象的角标不会显示加号。DragBehavior用来向开发者描述数据的处理方式是复制（COPY）还是剪切（MOVE），但无法最终决定对数据的实际处理方式。DragBehavior会通过onDragEnd带回给数据拖出方，发起拖拽的一方可通过DragBehavior区分数据处理方式是复制（COPY）还是剪切（MOVE）。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -12437,7 +12437,7 @@ declare enum EdgeLightMode {
 }
 
 /**
- * 拖拽事件信息。
+ * DragEvent用于表示拖拽事件信息，提供拖拽流程中的事件数据和拖拽动画配置能力，适用于在拖拽各阶段获取或设置拖拽行为。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 14]
@@ -12449,7 +12449,7 @@ declare interface DragEvent {
   /**
    * 当前拖拽点相对于全局屏幕的左上角的X坐标。
    *
-   * @returns { number } 返回当前拖拽点相对于全局屏幕的左上角的X坐标。<br/>单位：vp，取值范围：[0, +∞)
+   * @returns { number } 返回当前拖拽点相对于全局屏幕的左上角的X坐标。<br>单位：vp，取值范围：(-∞, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -12460,7 +12460,7 @@ declare interface DragEvent {
   /**
    * 当前拖拽点相对于全局屏幕的左上角的Y坐标。
    *
-   * @returns { number } 返回当前拖拽点相对于全局屏幕的左上角的Y坐标。<br/>单位：vp，取值范围：[0, +∞)
+   * @returns { number } 返回当前拖拽点相对于全局屏幕的左上角的Y坐标。<br>单位：vp，取值范围：(-∞, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -12518,8 +12518,10 @@ declare interface DragEvent {
 
   /**
    * 当前拖拽点相对于窗口左上角的x轴坐标，单位为vp。
-   * 
+   *
    * > **说明：**
+   * >
+   * > 从API version 7开始支持，从API version 10开始废弃，建议使用[getWindowX](#getwindowx10)替代。
    *
    * @returns { number } 返回当前拖拽点相对于窗口左上角的x轴坐标。<br/>单位：vp
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -12531,8 +12533,10 @@ declare interface DragEvent {
 
   /**
    * 当前拖拽点相对于窗口左上角的y轴坐标，单位为vp。
-   * 
+   *
    * > **说明：**
+   * >
+   * > 从API version 7开始支持，从API version 10开始废弃，建议使用[getWindowY](#getwindowy10)替代。
    *
    * @returns { number } 返回当前拖拽点相对于窗口左上角的y轴坐标。<br/>单位：vp
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -12616,7 +12620,7 @@ declare interface DragEvent {
   autoHideComponentUniqueIds?: int | int[];
 
   /**
-   * 向DragEvent中设置用于拖拽的数据。
+   * 向DragEvent中设置用于拖拽的数据。与[setDataLoadParams](#setdataloadparams20)方法同时使用时，以最后调用的方法为准。
    *
    * @param { UnifiedData } unifiedData - 拖拽相关的数据。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -12756,24 +12760,15 @@ declare interface DragEvent {
   executeDropAnimation(customDropAnimation: Callback<void>): void;
 
   /**
-   * 设置一个跟手变形落位动效执行完成后的回调，该回调由系统在拖拽框架动效结束后触发。使用callback异步回调。
-   * 
+   * 执行跟手变形落位动效，动效执行完成后触发回调，该回调由系统在拖拽框架动效结束后触发。使用callback异步回调。
+   *
    * > **说明：**
    * >
-   * > 1. 该接口仅在[dragAnimationType]{@link DragEvent#dragAnimationType}设置为DragAnimationType.FOLLOW_HAND_MORPH时生效。
-   * >
+   * > 1. 该接口仅在[dragAnimationType](#属性)设置为DragAnimationType.FOLLOW_HAND_MORPH时生效。
    * > 2. 不要在回调中实现与动效无关的逻辑，避免影响执行效率。
    *
-   * @param { Callback<void> } onAnimationFinished - 拖拽框架动效结束后触发的回调。
-   * @param { string } [animationOption] - 落位动效参数。<br> 参数为JSON字符串格式，包含以下字段：<br> **CubicCurveEnable**: boolean，表示是否启用三次曲线
-   *     动画。设置为true时启用三次曲线动画，设置为false时不启用。<br> **SpringEnable**: boolean，表示是否启用弹簧动画。设置为true时启用弹簧动画效果，设置为false时不启用。 <br>
-   *     **dropAnimationCurve**: number[]，表示落位动画曲线参数，其含义由SpringEnable和CubicCurveEnable决定（SpringEnable优先级更高）。当
-   *     SpringEnable为true时，数组长度为3，格式为[response, dampingRatio, blendDuration]，对应
-   *     [curves.springMotion]{@link @ohos.curves:curves.springMotion}的弹簧曲线参数；当SpringEnable为false且CubicCurveEnable为true
-   *     时，数组长度为4，格式为[x1, y1, x2, y2]，对应[curves.cubicBezierCurve]{@link @ohos.curves:curves.cubicBezierCurve}的三次贝塞尔曲线控制点
-   *     参数。<br> **说明：** SpringEnable优先级高于CubicCurveEnable，当两者同时为true时，以弹簧动画为准。当SpringEnable和CubicCurveEnable均未正确设置时，使用默
-   *     认弹簧动效。<br> **dropPosition**: number[]，落位位置坐标。数组长度为2，格式为[x, y]，单位为px，表示拖拽元素落位时的目标位置坐标，取值范围为(-∞, +∞)。<br>
-   *     **dropSize**: number[]，落位尺寸。数组长度为2，格式为[width, height]，单位为px，表示拖拽元素落位时的目标尺寸，取值范围为(0, +∞)。
+   * @param { Callback<void> } onAnimationFinished - 拖拽框架动效结束后触发的回调。仅在[dragAnimationType](#属性)设置为DragAnimationType.FOLLOW_HAND_MORPH时生效。
+   * @param { string } [animationOption] - 落位动效参数。用于在需要自定义跟手变形落位动效的曲线、落位位置或落位尺寸时传入；不传入时，使用系统默认的跟手变形落位动效配置。<br> 参数为JSON字符串格式，包含以下字段：<br> **CubicCurveEnable**: boolean，表示是否启用三次曲线动画。设置为true时启用三次曲线动画，适用于需要自定义贝塞尔曲线控制落位节奏的场景；设置为false时不启用。<br> **SpringEnable**: boolean，表示是否启用弹簧动画。设置为true时启用弹簧动画效果，适用于需要弹性回落效果的场景；设置为false时不启用。 <br> **dropAnimationCurve**: number[]，表示落位动画曲线参数，其含义由SpringEnable和CubicCurveEnable决定（SpringEnable优先级更高）。当SpringEnable为true时，数组长度为3，格式为[response, dampingRatio, blendDuration]，对应[curves.springMotion]{@link @ohos.curves:curves.springMotion}的弹簧曲线参数；当SpringEnable为false且CubicCurveEnable为true时，数组长度为4，格式为[x1, y1, x2, y2]，对应[curves.cubicBezierCurve]{@link @ohos.curves:curves.cubicBezierCurve}的三次贝塞尔曲线控制点参数。<br> **说明：** SpringEnable优先级高于CubicCurveEnable，当两者同时为true时，以弹簧动画为准。当SpringEnable和CubicCurveEnable均未设置为true时，使用默认弹簧动效。<br> **dropPosition**: number[]，落位位置坐标。数组长度为2，格式为[x, y]，单位为px，表示拖拽元素落位时的目标位置坐标，取值范围为(-∞, +∞)。<br> **dropSize**: number[]，落位尺寸。数组长度为2，格式为[width, height]，单位为px，表示拖拽元素落位时的目标尺寸，取值范围为(0, +∞)。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
@@ -12782,7 +12777,7 @@ declare interface DragEvent {
   executeFollowHandMorphDropAnimation(onAnimationFinished: Callback<void>, animationOption?: string): void;
 
   /**
-   * 异步获取拖拽数据，并通知开发者当前数据同步进度，仅支持在onDrop阶段使用。
+   * 异步获取拖拽数据，并通知开发者当前数据同步进度，仅支持在onDrop阶段使用。使用该接口获取数据时，需将[DropOptions](#dropoptions15)中的disableDataPrefetch设置为true，防止拖拽提前获取数据。
    *
    * @param { DataSyncOptions } options - 获取拖拽数据时的参数，包含目标路径、文件冲突选项、进度条类型等。数据传输过程中可使用
    *     [cancelDataLoading]{@link @ohos.arkui.UIContext:DragController#cancelDataLoading}接口取消数据加载。
@@ -12797,7 +12792,7 @@ declare interface DragEvent {
   startDataLoading(options: DataSyncOptions): string;
 
   /**
-   * 获取拖起方包名。
+   * 获取拖起方包名，可用于跨应用拖拽场景中识别数据来源应用，并根据来源应用进行数据接收校验或业务处理。
    *
    * @returns { string } 拖起方的包名。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -12808,7 +12803,7 @@ declare interface DragEvent {
   getDragSource(): string;
 
   /**
-   * 获取是否是跨设备拖拽，跨设备拖拽时为true。
+   * 获取是否是跨设备拖拽，跨设备拖拽时为true，可用于跨设备拖拽场景中区分本机拖拽和跨设备拖拽，并据此调整数据传输、权限校验或提示逻辑。
    *
    * @returns { boolean } 是否是跨设备拖拽，返回true表示是跨设备拖拽，返回false表示不是跨设备拖拽。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -12819,7 +12814,7 @@ declare interface DragEvent {
   isRemote(): boolean;
 
   /**
-   * 获取当前拖拽事件发生时所在的屏幕ID，不支持在[onDragEnd]{@link CommonMethod#onDragEnd}阶段使用。
+   * 获取当前拖拽事件发生时所在的屏幕ID，可用于多屏设备拖拽场景中识别拖拽发生的屏幕并适配目标屏幕处理逻辑，不支持在[onDragEnd](#ondragend10)阶段使用。
    *
    * @returns { number } 当前拖拽事件发生时所在的屏幕ID。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -12831,10 +12826,9 @@ declare interface DragEvent {
   getDisplayId(): number;
 
   /**
-   * 设置起拖方延迟提供数据。使用此方法向系统提供数据加载参数，而不是直接提供完整的数据对象。当用户在目标应用程序上落入时，系统将使用此参数从起拖方请求实际数据。与[setData]{@link DragEvent.setData}方法
-   * 同时使用，以最后调用的方法为准。该接口仅在[onDragStart]{@link CommonMethod#onDragStart}回调中生效。
+   * 设置起拖方延迟提供数据。使用此方法向系统提供数据加载参数，而不是直接提供完整的数据对象。当用户在目标应用上落入时，系统将使用此参数从起拖方请求实际数据。与[setData](#setdata10)方法同时使用，以最后调用的方法为准。该接口仅在[onDragStart](#ondragstart)回调中生效。
    *
-   * @param { DataLoadParams } dataLoadParams - 落入操作时使用的数据加载参数。
+   * @param { DataLoadParams } dataLoadParams - 起拖方延迟提供数据时使用的数据加载参数，用于在目标应用落入时向系统提供实际拖拽数据的加载方式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -12843,9 +12837,11 @@ declare interface DragEvent {
   setDataLoadParams(dataLoadParams: DataLoadParams): void;
 
   /**
-   * 使用系统的内置动效，且该动效只有系统应用可使用。仅支持在onDrop阶段使用。
+   * 使用系统的内置动效，且该动效只有系统应用可使用。仅支持在onDrop阶段使用，适用于系统应用在拖拽释放后需要使用统一内置落位动效的场景。
    *
-   * @param { string } configuration - 动效配置参数，字符串内容为json格式。
+   * **系统接口：** 此接口为系统接口。
+   *
+   * @param { string } configuration - 系统内置拖拽动效的配置参数，字符串内容为JSON格式，用于配置系统内置拖拽动效的执行效果。
    * @throws { BusinessError } 202 - Permission verification failed, application which is not a system application uses
    *     system API.
    * @throws { BusinessError } 801 - Capability not supported.
@@ -12876,7 +12872,7 @@ declare interface DragEvent {
  * 拖拽事件的回调函数。
  *
  * @param { DragEvent } event - event为拖拽事件信息，包括拖拽点坐标。
- * @param { string } [extraParams] - extraParams为拖拽事件额外信息，需要解析为JSON格式。
+ * @param { string } extraParams - extraParams为拖拽事件额外信息，需要解析为JSON格式，参考[extraParams](#extraparams说明)说明。未传入时无额外信息。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -13113,7 +13109,7 @@ declare interface FocusAxisEvent extends BaseEvent {
 }
 
 /**
- * 组件接收表冠事件的数据结构。内容包括时间戳、旋转角速度、旋转角度、表冠动作和阻止事件冒泡。
+ * 组件接收表冠事件的数据结构。内容包括时间戳、旋转角速度、旋转角度、表冠动作和用于阻止事件冒泡的回调。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -18641,7 +18637,7 @@ declare class ProgressMask {
 }
 
 /**
- * 当前屏幕触点所在组件的坐标系、id和尺寸相关信息。
+ * 当前屏幕触点相对于窗口、父组件和子组件的坐标，以及子组件的id、位置和尺寸相关信息。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -19920,7 +19916,7 @@ declare enum MenuPolicy {
 }
 
 /**
- * ImageModifier
+ * 图片组件modifier对象。
  *
  * @typedef { import('../api/arkui/ImageModifier').ImageModifier } ImageModifier
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -19943,7 +19939,7 @@ declare type ImageModifier = import('../api/arkui/ImageModifier').ImageModifier;
 declare type SymbolGlyphModifier = import('../api/arkui/SymbolGlyphModifier').SymbolGlyphModifier;
 
 /**
- * 设置拖拽过程中预览图处理模式及数量角标的显示。
+ * 设置拖拽过程中预览图处理模式、数量角标的显示、背板图样式及过渡效果。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20708,13 +20704,10 @@ declare class CommonMethod<T> {
   ignoreLayoutSafeArea(types?: Array<LayoutSafeAreaType>, edges?: Array<LayoutSafeAreaEdge>): T;
 
   /**
-   * 设置一个或多个触摸热区。从API版本26.0.0开始，未主动设置时[Button]{@link @global:Button}、[Button模式的Toggle]{@link @global:Button模式的Toggle}、[Select]{@link @global:Select}、
-   * [Chip]{@link @ohos.arkui.advanced.Chip}和[ChipGroup]{@link @ohos.arkui.advanced.ChipGroup}组件的触摸热区默认最小高度从28vp变更为32vp。
-   * 该变更仅影响触摸命中范围，不影响组件实际显示高度。
+   * 设置一个或多个触摸热区。调用[responseRegionList](#responseregionlist22)接口时，该接口不再生效。从API版本26.0.0开始，未主动设置时[Button]{@link @global:Button}、[Button模式的Toggle]{@link @global:Button模式的Toggle}、[Select]{@link @global:Select}、[Chip]{@link @ohos.arkui.advanced.Chip}和[ChipGroup]{@link @ohos.arkui.advanced.ChipGroup}组件的触摸热区默认最小高度从28vp变更为32vp。该变更仅影响触摸命中范围，不影响组件实际显示高度。
    *
-   * @param { Array<Rectangle> | Rectangle } value - 触摸热区，包括位置和大小。<br/>默认触摸热区为整个组件，默认值：<br/>{<br/>x：0,<br/>y：0,<br/>
-   *     width：'100%',<br/>height：'100%'<br/>}<br/>
-   * @returns { T } 返回当前组件。
+   * @param { Array<Rectangle> | Rectangle } value - 触摸热区，包括位置和大小。<br>默认触摸热区为整个组件，默认值：<br>{<br>x：0,<br>y：0,<br>width：'100%',<br>height：'100%'<br>}<br>异常值：参数为undefined或null时，按默认值处理。
+   * @returns { T } 返回当前组件，用于支持链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @form [since 9]
@@ -20724,11 +20717,11 @@ declare class CommonMethod<T> {
   responseRegion(value: Array<Rectangle> | Rectangle): T;
 
   /**
-   * 设置一个或多个鼠标触摸热区。
+   * 设置一个或多个鼠标触摸热区。调用[responseRegionList](#responseregionlist22)接口时，该接口不再生效。
    *
    * @param { Array<Rectangle> | Rectangle } value - 鼠标触摸热区，包括位置和大小。<br/>默认触摸热区为整个组件，默认值：<br/>{<br/>x：0,<br/>y：0,<br/>
    *     width：'100%',<br/>height：'100%'<br/>}
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，用于支持链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -20741,9 +20734,8 @@ declare class CommonMethod<T> {
    * 设置组件的触摸热区列表。调用该接口时，[responseRegion]{@link CommonMethod#responseRegion}与
    * [mouseResponseRegion]{@link CommonMethod#mouseResponseRegion}接口不再生效。
    *
-   * @param { Array<ResponseRegion> } regions - 组件的触摸热区数组。<br/>每个触摸热区均包括输入工具类型、位置和大小。<br/>默认值：<br/>
-   *     [{<br/>tool：ResponseRegionSupportedTool.ALL,<br/>x：LengthMetrics.vp(0),<br/>y：LengthMetrics.vp(0),<br/>width：LengthMetrics.percent(1),<br/>height：LengthMetrics.percent(1)<br/>}]
-   * @returns { T } 返回当前组件。
+   * @param { Array<ResponseRegion> } regions - 组件的触摸热区数组。<br>每个触摸热区均包括输入工具类型、位置和大小。<br>默认值：<br>[{<br>tool：ResponseRegionSupportedTool.ALL,<br>x：LengthMetrics.vp(0),<br>y：LengthMetrics.vp(0),<br>width：LengthMetrics.percent(1),<br>height：LengthMetrics.percent(1)<br>}]<br>异常值：参数为undefined或null时，按默认值处理。
+   * @returns { T } 返回当前组件，用于支持链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -20797,9 +20789,11 @@ declare class CommonMethod<T> {
   constraintSize(value: ConstraintSizeOptions): T;
 
   /**
-   * 设置当前组件是否可以响应点击事件、触摸事件等手指交互事件。
+   * 设置当前组件的交互响应能力。
    *
    * > **说明：**
+   * >
+   * > 从API version 7开始支持，从API version 9开始废弃，建议使用[hitTestBehavior]{@link CommonMethod#hitTestBehavior}替代。
    *
    * @param { boolean } value - 设置当前组件是否可以响应点击事件、触摸事件等手指交互事件。
    *    默认值：true，可以响应交互事件。设置为false时，不可以响应交互事件。
@@ -20814,8 +20808,8 @@ declare class CommonMethod<T> {
   /**
    * 设置组件的触摸测试类型。如果组件不设置hitTestBehavior，其默认触摸测试类型为HitTestMode.Default。
    *
-   * @param { HitTestMode } value - 设置当前组件的触摸测试类型。
-   * @returns { T } 返回当前组件。
+   * @param { HitTestMode } value - 设置当前组件的触摸测试模式。
+   * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @crossplatform [since 10]
@@ -20826,14 +20820,10 @@ declare class CommonMethod<T> {
   hitTestBehavior(value: HitTestMode): T;
 
   /**
-   * 设置组件对Agent生成事件的输入管控级别。
+   * 设置组件对Agent生成事件的输入管控级别。Agent生成的事件包括系统Agent生成的事件，以及具有ohos.permission.CONTROL_COMPONENT权限的应用注入的事件。该设置不影响用户生成的输入事件或其他注入事件。
    *
-   * Agent生成的事件包括系统Agent生成的事件，以及具有ohos.permission.CONTROL_COMPONENT权限的应用
-   * 注入的事件。该设置适用于支持的Agent生成输入事件，例如触摸和鼠标事件，不影响用户生成的
-   * 输入事件或其他注入事件。
-   *
-   * @param { AgentControlMode | undefined } value - 系统Agent生成事件的输入管控级别。
-   * @returns { T } 返回当前组件。
+   * @param { AgentControlMode | undefined } value - Agent生成事件的输入管控级别。value为undefined时，表示不设置管控级别，组件对Agent生成事件的处理与未设置该属性时保持一致（默认允许Agent生成事件注入）。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -21924,25 +21914,17 @@ declare class CommonMethod<T> {
 
   /**
    * 点击动作触发该回调。
-   * 
-   * 当触发点击事件的设备类型为键盘或手柄时，事件的[SourceTool]{@link SourceTool}值为Unknown，事件的[SourceType]{@link SourceType}值为KEY或JOYSTICK。
-   * 
-   * 新增distanceThreshold参数，设置点击手势移动阈值。手指移动超出阈值时，点击手势识别失败。
-   * 
-   * 对于无手指移动距离限制的点击场景，建议使用原有接口。若需限制点击时手指移动范围，建议使用该接口。
-   * 
-   * > **说明：**
-   * >
-   * > - 从API version 12开始，在使用卡片能力时，存在以下限制：
-   * > >    1. 如果手指按下的持续时间超过800ms，不能触发点击事件。
-   * > >    2. 如果手指按下后移动位移超过20px，不能触发点击事件。
-   * >
-   * > - 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { function } event - 点击事件的回调函数。
+   * 当触发点击事件的设备类型为键盘或手柄时，事件的[SourceTool]{@link SourceTool}值为Unknown；事件的[SourceType]{@link SourceType}值在键盘触发时为KEY，在手柄触发时为JOYSTICK。
+   *
+   * 新增distanceThreshold参数，设置点击手势移动阈值。手指移动超出阈值时，点击手势识别失败。
+   *
+   * 对于无手指移动距离限制的点击场景，建议使用[onClick](#onclick)接口。若需限制点击时手指移动范围，建议使用该接口。
+   *
+   * @param { function } event - 点击事件的回调函数，用于在点击动作触发时接收ClickEvent事件对象，可通过该对象获取点击位置、触发源等点击事件信息。
    * @param { number } distanceThreshold - 点击事件移动阈值。当设置的值小于等于0时，会被转化为默认值。<br/>默认值：2^31-1<br/>单位：vp<br/>**说明：**<br/>当手指的移
    *     动距离超出开发者预设的移动阈值时，点击识别失败。如果初始化为默认阈值时，手指移动超过组件热区范围，点击识别失败。
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，用于支持链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -21953,11 +21935,10 @@ declare class CommonMethod<T> {
   onClick(event: Callback<ClickEvent>, distanceThreshold: number): T;
 
   /**
-   * 鼠标或手写笔进入或退出组件时，触发hover事件。
+   * 鼠标或手写笔进入或退出组件时，触发悬浮事件。
    *
-   * @param { function } event - 鼠标的状态信息。<br />event表示设置阻塞事件冒泡属性，并获取鼠标或手写笔悬浮的位置坐标，从API version 11开始支持。<br />isHover表示鼠标或
-   *     手写笔是否悬浮在组件上，进入时为true， 离开时为false。
-   * @returns { T } 返回当前组件。
+   * @param { function } event - 鼠标或手写笔进入或退出组件时触发的回调函数。isHover表示鼠标或手写笔是否悬浮在组件上，进入时为true，离开时为false。event为HoverEvent对象，用于获取鼠标或手写笔悬浮的位置坐标，并可设置阻塞事件冒泡属性，从API version 11开始支持。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 11]
    * @atomicservice [since 11]
@@ -21968,8 +21949,8 @@ declare class CommonMethod<T> {
   /**
    * 手写笔悬浮于组件上方时触发悬浮移动事件。
    *
-   * @param { Callback<HoverEvent> } event - 设置阻塞事件冒泡属性，并获取手写笔悬浮的位置坐标。
-   * @returns { T } 返回当前组件。
+   * @param { Callback<HoverEvent> } event - 悬浮移动事件触发时调用的回调函数，回调参数为HoverEvent对象，用于获取手写笔悬浮的位置坐标，并可设置阻塞事件冒泡属性。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -22009,10 +21990,10 @@ declare class CommonMethod<T> {
   onAccessibilityHoverTransparent(callback: AccessibilityTransparentCallback): T;
 
   /**
-   * 设置组件的鼠标悬浮态显示效果。当未设置hoverEffect时，组件默认鼠标悬浮态效果为HoverEffect.Auto。对于应用了悬浮态效果的组件，当鼠标悬浮于组件上并按下时，悬浮态效果会消失；当鼠标松开时，悬浮态效果会恢复。
+   * 设置组件的鼠标悬浮态显示效果。当未设置hoverEffect时，组件默认鼠标悬浮态效果为HoverEffect.Auto。对于设置了悬浮态效果的组件，当鼠标悬浮于组件上并按下时，悬浮态效果会消失；松开鼠标且鼠标指针仍悬浮于组件上方时，悬浮态效果会恢复。
    *
    * @param { HoverEffect } value - 设置当前组件悬浮态下的悬浮效果。
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，支持链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -22021,7 +22002,7 @@ declare class CommonMethod<T> {
   hoverEffect(value: HoverEffect): T;
 
   /**
-   * 当前组件被鼠标按键点击时或者鼠标在组件上悬浮移动时，触发该回调。
+   * 当前组件被鼠标按键点击时或者鼠标在组件上悬浮移动时，或通过触控板触发相同的鼠标操作时，触发该回调。
    *
    * @param { function } event - 返回触发事件时的时间戳、鼠标按键、动作、鼠标位置在整个屏幕上的坐标和相对于当前组件的坐标。
    * @returns { T } 返回当前组件。
@@ -22032,10 +22013,9 @@ declare class CommonMethod<T> {
   onMouse(event: (event: MouseEvent) => void): T;
 
   /**
-   * 手指触摸动作触发该回调。触摸事件默认[冒泡](docroot://ui/arkts-interaction-basic-principles.md#事件冒泡)，会被多个组件消费，如果需阻止冒泡，可参考
-   * [TouchEvent]{@link TouchEvent}的stopPropagation方法。鼠标左键按下时，对应的事件也会转换成触摸事件并触发该回调。
+   * 手指或手写笔触摸动作触发该回调。触摸事件默认[冒泡](docroot://ui/arkts-interaction-basic-principles.md#事件冒泡)，会被多个组件消费，如果需阻止冒泡，可参考[TouchEvent](#touchevent对象说明)的stopPropagation方法。鼠标左键按下时，对应的事件也会转换成触摸事件并触发该回调。
    *
-   * @param { function } event - 获得TouchEvent对象。
+   * @param { function } event - 触摸事件触发时调用的回调函数，用于接收并处理TouchEvent对象。回调参数event表示本次触摸事件的详细信息。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -22071,10 +22051,10 @@ declare class CommonMethod<T> {
   onTouchPadEventIntercept(callback: Callback<TouchPadEvent, HitTestMode> | undefined): T;
 
   /**
-   * 绑定该方法的组件获焦后，按键动作触发该回调。
+   * 绑定该方法的组件获焦后，按键动作触发该回调。onKeyEvent事件默认冒泡，可通过[stopPropagation](#属性)方法阻止事件冒泡。
    *
-   * @param { function } event - 获得KeyEvent对象。
-   * @returns { T } 返回当前组件。
+   * @param { function } event - 按键事件回调函数，用于在组件获焦后接收KeyEvent对象并处理按键事件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -22083,10 +22063,10 @@ declare class CommonMethod<T> {
   onKeyEvent(event: (event: KeyEvent) => void): T;
 
   /**
-   * 当绑定该方法的组件获焦后，按键操作将触发此回调。若此回调的返回值为`true`，则视为按键事件已被处理。
+   * 当绑定该方法的组件获焦后，按键操作将触发此回调。若此回调的返回值为`true`，则视为按键事件已被消费，并阻止事件冒泡，效果等同于调用`stopPropagation`；返回`false`时，视为按键事件未被消费，事件可继续冒泡。
    *
-   * @param { Callback<KeyEvent, boolean> } event - 按键事件的回调。
-   * @returns { T } 返回当前组件。
+   * @param { Callback<KeyEvent, boolean> } event - 按键事件回调函数，用于接收KeyEvent对象并处理按键事件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -22097,13 +22077,13 @@ declare class CommonMethod<T> {
 
   /**
    * 组件获焦以后旋转表冠时触发该回调。
-   * 
+   *
    * > **说明：**
    * >
    * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { Callback<CrownEvent> } event - 获得[CrownEvent]{@link CrownEvent}对象。
-   * @returns { T } 返回当前组件。
+   * @param { Optional<Callback<CrownEvent>> } handler - 获得[CrownEvent]{@link CrownEvent}对象。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -22113,11 +22093,11 @@ declare class CommonMethod<T> {
 
   /**
    * 绑定该方法的组件获焦后，按键动作优先触发该回调。
-   * 
-   * 该回调的返回值为`true`时，视作该按键事件已被消费，后续的事件回调（`keyboardShortcut`、输入法事件、`onKeyEventDispatch`、`onKeyEvent`）会被拦截，不再触发。
    *
-   * @param { Callback<KeyEvent, boolean> } event - 处理按键事件的回调。
-   * @returns { T } 返回当前组件。
+   * 该回调的返回值为`true`时，视作该按键事件已被消费，后续的事件回调（`keyboardShortcut`、输入法事件、`onKeyEventDispatch`、`onKeyEvent`）会被拦截，不再触发；返回`false`时，视作该按键事件未被消费，后续事件回调可继续触发。
+   *
+   * @param { Callback<KeyEvent, boolean> } event - 按键事件预处理回调函数，用于接收KeyEvent对象并在输入法事件前处理按键事件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -22127,12 +22107,12 @@ declare class CommonMethod<T> {
   onKeyPreIme(event: Callback<KeyEvent, boolean>): T;
 
   /**
-   * 对应组件收到按键事件时，会触发该回调，该按键事件不会分发给其子组件。不支持构造KeyEvent进行分发，只支持分发已有的按键事件。
-   * 
-   * 该回调的返回值为`true`时，视作该按键事件已被消费，不会[冒泡](docroot://ui/arkts-interaction-basic-principles.md#事件冒泡)给父组件处理。
+   * 对应组件收到按键事件时，会触发该回调，该按键事件不会分发给其子组件，适用于需要由父组件统一处理按键事件、避免子组件重复响应按键操作的场景。从API version 23开始，支持构造KeyEvent进行分发。API version 22及之前版本，不支持构造KeyEvent进行分发，只支持分发已有的按键事件。
    *
-   * @param { Callback<KeyEvent, boolean> } event - 处理按键事件分发的回调。
-   * @returns { T } 返回当前组件。
+   * 该回调的返回值为`true`时，视作该按键事件已被消费，不会[冒泡](docroot://ui/arkts-interaction-basic-principles.md#事件冒泡)给父组件处理；返回`false`时，视作该按键事件未被消费，可继续冒泡给父组件处理。
+   *
+   * @param { Callback<KeyEvent, boolean> } event - 按键事件分发回调函数，用于接收KeyEvent对象并处理当前组件收到的按键事件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -22142,10 +22122,10 @@ declare class CommonMethod<T> {
   onKeyEventDispatch(event: Callback<KeyEvent, boolean>): T;
 
   /**
-   * 给组件绑定焦点轴事件回调。绑定该方法的组件获焦后，游戏手柄上的摇杆、十字键等的操作会触发该回调。
+   * 给组件绑定焦点轴事件回调。绑定该方法的组件获焦后，游戏手柄上的操纵杆、十字按键等的操作会触发该回调。若组件默认不可获焦，需要先将[focusable]{@link CommonMethod#focusable}属性设置为true来启用焦点轴事件。
    *
-   * @param { Callback<FocusAxisEvent> } event - 焦点轴事件回调。
-   * @returns { T } 返回当前组件。
+   * @param { Callback<FocusAxisEvent> } event - 焦点轴事件回调。绑定该方法的组件获焦后触发。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -22154,9 +22134,9 @@ declare class CommonMethod<T> {
   onFocusAxisEvent(event: Callback<FocusAxisEvent>): T;
 
   /**
-   * 鼠标滚轮滚动或触控板双指轻触滑动、双指捏合时触发该回调。
+   * 当鼠标或触控板等带指针输入设备的指针位于组件区域内时，鼠标滚轮滚动或触控板双指轻触滑动、双指捏合会触发该回调。
    *
-   * @param { Callback<AxisEvent> } event - 获得[AxisEvent]{@link @global:AxisEvent}对象。
+   * @param { Callback<AxisEvent> } event - 轴事件触发时执行的回调函数，用于接收[AxisEvent](#axisevent)对象，该对象包含轴事件的动作类型、坐标、滚动步长等信息。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -22180,10 +22160,9 @@ declare class CommonMethod<T> {
   focusable(value: boolean): T;
 
   /**
-   * 设置组件的自定义焦点走焦逻辑。
+   * 设置组件的自定义焦点走焦逻辑，适用于需要精确控制焦点流向的场景。
    *
-   * @param { FocusMovement } nextStep - 设置当前容器组件的自定义走焦规则。<br/>**说明：**<br/>默认值为重置nextStep为空。<br/>没设置自定义走焦或者设置自定义组件容器不存
-   *     在，仍进行默认走焦规则。
+   * @param { FocusMovement } nextStep - 设置当前组件的自定义走焦规则。<br>**说明：** <br>默认值为重置nextStep为空。<br>未设置自定义走焦规则，或自定义走焦规则中设置的目标组件不存在时，仍按照默认走焦规则进行走焦。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -22194,16 +22173,9 @@ declare class CommonMethod<T> {
   nextFocus(nextStep: Optional<FocusMovement>): T;
 
   /**
-   * 设置当前容器组件的tabStop，可决定焦点在走焦时是否会停留在当前容器。
+   * 设置当前容器组件的tabStop，可决定焦点在走焦时是否会停留在当前容器。未设置时，tabStop默认为false，走焦时焦点不会因tabStop停留在当前容器。
    *
-   * @param { boolean } isTabStop - 设置当前容器组件是否为走焦可停留容器，true表示当前容器组件为走焦可停留容器，false表示当前容器组件不是走焦可停留容器。<br/>**说明：**<br/>1.配
-   *     置tabStop需要确保是容器组件且有可获焦的孩子组件，默认容器组件不能直接获焦。<br/>2.通过[requestFocus]{@link @ohos.arkui.UIContext:FocusController#requestFocus}请求焦
-   *     点，如果是容器组件且配置tabStop，焦点能够停留在容器组件，如果未配置tabStop，即使整条焦点链上有配置了tabStop的组件，该组件依然能获取到焦点。<br/>3.配置tabStop的容器不允许嵌
-   *     套超过2层。<br/>tabStop走焦规则：<br/>1.通过tab键和方向键走焦，焦点会停留在配置了tabStop的组件上，如果焦点停留在配置了tabStop的容器内部时，可以走焦到容器内部的下一个可获焦
-   *     组件，如果焦点停留在配置了tabStop的容器外部是，可以走焦到容器外的下一个可获焦组件。<br/>2.当焦点停留在tabStop上时，按Enter键可以走焦到内部第一个可获焦组件，按Esc能够将焦点
-   *     退回到不超过当前[层级页面](docroot://ui/arkts-common-events-focus-event.md#基础概念)根容器的上一个配置了tabStop的组件，按空格键可以响应该容器的onClick事件。<br/>3.不建
-   *     议根容器配置tabStop。如果根容器配置了tabStop，通过[clearFocus]{@link @ohos.arkui.UIContext:FocusController#clearFocus}将焦点清理到根容器，再按Enter键会重新走回内部上
-   *     一次获焦组件，通过Esc键将焦点清理到根容器，再按Enter键会走焦到内部第一个可获焦组件。
+   * @param { boolean } isTabStop - 设置当前容器组件是否为走焦可停留容器。true表示当前容器组件为走焦可停留容器，false表示当前容器组件不是走焦可停留容器。<br>**说明：** <br>1.配置tabStop需要确保是容器组件且有可获焦的子组件，默认容器组件不能直接获焦。<br> 2.通过[requestFocus]{@link @ohos.arkui.UIContext:FocusController#requestFocus}请求焦点，如果是容器组件且配置tabStop，焦点能够停留在容器组件，如果目标容器组件未配置tabStop，即使整条焦点链上有配置了tabStop的组件，目标组件依然能获取到焦点。<br>3.配置tabStop的容器不允许嵌套超过2层。<br>tabStop走焦规则：<br>1.通过tab键和方向键走焦，焦点会停留在配置了tabStop的组件上，如果焦点停留在配置了tabStop的容器内部时，可以走焦到容器内部的下一个可获焦组件，如果焦点停留在配置了tabStop的容器外部时，可以走焦到容器外的下一个可获焦组件。<br>2.当焦点停留在tabStop上时，按Enter键可以走焦到内部第一个可获焦组件，按ESC能够将焦点退回到不超过当前[层级页面](docroot://ui/arkts-common-events-focus-event.md#基础概念)根容器的上一个配置了tabStop的组件，按空格键可以响应该容器的onClick事件。<br>3.不建议根容器配置tabStop。如果根容器配置了tabStop，通过[clearFocus]{@link @ohos.arkui.UIContext:FocusController#clearFocus}将焦点清理到根容器，再按Enter键会重新走回内部上一次获焦组件，通过ESC键将焦点清理到根容器，再按Enter键会走焦到内部第一个可获焦组件。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -22217,7 +22189,7 @@ declare class CommonMethod<T> {
    * 当前组件获取焦点时触发的回调。
    *
    * @param { function } event - onFocus的回调函数，表示组件已获焦。
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -22229,7 +22201,7 @@ declare class CommonMethod<T> {
    * 当前组件失去焦点时触发的回调。
    *
    * @param { function } event - onBlur的回调函数，表示组件已失焦。
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -22238,18 +22210,13 @@ declare class CommonMethod<T> {
   onBlur(event: () => void): T;
 
   /**
-   * 自定义组件tab键走焦能力。当组件未设置tabIndex时，默认按照预设的焦点移动规则进行焦点移动。
-   * 
-   * > **说明：**
-   * >
-   * > - tabIndex只能够自定义Tab键走焦，若想同时自定义方向键等走焦能力，建议使用[nextFocus]{@link CommonMethod#nextFocus}。
+   * 设置组件的Tab键走焦能力。当组件未设置tabIndex时，默认按照预设的焦点移动规则进行焦点移动。
    *
-   * @param { number } index - 自定义组件tab键走焦能力。若有配置了tabIndex大于0的组件，则tab键走焦只会在tabIndex大于0的组件内按照tabIndex的值从小到大并循环依次走焦。若没有配置
-   *     tabIndex大于0的组件，则tabIndex等于0的组件按照组件预设的走焦规则走焦。<br />[UiExtension]{@link @ohos.arkui.uiExtension:uiExtension}组件未适配
-   *     tabIndex，在含有[UiExtension]{@link @ohos.arkui.uiExtension:uiExtension}组件的
-   *     [层级页面](docroot://ui/arkts-common-events-focus-event.md#基础概念)使用tabIndex会导致走焦错乱。<br />- tabIndex >= 0：表示元素是可聚焦的，并
-   *     且可以通过tab键走焦来访问到该元素。<br />- tabIndex < 0（通常是tabIndex = -1）：表示元素是可聚焦的，但是不能通过tab键走焦来访问到该元素。<br/> **说明：**<br/>
-   *     tabIndex与focusScopeId不能混用。
+   * >  **说明：**
+   * >
+   * >  - tabIndex只能够自定义Tab键走焦，若想同时自定义方向键等走焦能力，建议使用[nextFocus](#nextfocus18)。
+   *
+   * @param { number } index - 设置组件的Tab键走焦顺序索引值。若有配置了tabIndex大于0的组件，则Tab键走焦只会在tabIndex大于0的组件内按照tabIndex的值从小到大并循环依次走焦。若没有配置tabIndex大于0的组件，则tabIndex等于0的组件按照组件预设的走焦规则走焦。<br>[UiExtension]{@link @ohos.arkui.uiExtension:uiExtension}组件未适配tabIndex，在含有[UiExtension]{@link @ohos.arkui.uiExtension:uiExtension}组件的[层级页面](docroot://ui/arkts-common-events-focus-event.md#基础概念)使用tabIndex会导致走焦错乱。<br>- tabIndex大于0：表示元素是可聚焦的，并且可以通过Tab键走焦来访问到该元素。<br>- tabIndex等于0：表示元素是可聚焦的，当层级页面不存在tabIndex大于0的节点时，可以通过Tab键走焦来访问到该元素。<br>- tabIndex小于0（通常是tabIndex等于-1）：表示元素是可聚焦的，但是不能通过Tab键走焦来访问到该元素。<br> **说明：**<br>tabIndex与focusScopeId不能混用，否则会导致走焦结果不符合预期。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -22259,11 +22226,11 @@ declare class CommonMethod<T> {
   tabIndex(index: number): T;
 
   /**
-   * 设置当前组件是否为当前[层级页面](docroot://ui/arkts-common-events-focus-event.md#基础概念)上的默认焦点。当未设置defaultFocus时，组件默认不为当前层级页面的默认焦点。
-   * 
-   * > **说明：**
+   * 设置当前组件是否为当前[层级页面](docroot://ui/arkts-common-events-focus-event.md#基础概念)上的默认焦点。当未设置defaultFocus时，组件默认不为当前层级页面的默认焦点。与[groupDefaultFocus](#groupdefaultfocus9)的区别：defaultFocus作用于层级页面范围，groupDefaultFocus作用于容器获焦范围；两者可同时使用但生效范围不同。
+   *
+   * >  **说明：**
    * >
-   * > 可以设置默认焦点的页面指的是支持页面路由或是弹窗类的容器组件，例如Page、NaviDestination、NavBar、PopUp、Dialog等。
+   * >  可以设置默认焦点的页面指的是支持页面路由或是弹窗类的容器组件，例如Page、NavDestination、NavBar、PopUp、Dialog等。
    *
    * @param { boolean } value - 设置当前组件是否为当前[层级页面](docroot://ui/arkts-common-events-focus-event.md#基础概念)上的默认焦点，仅在初次创建的
    *     层级页面第一次进入时生效。<br/>**说明：** <br/>值为true则表示为默认焦点，值为false时无效。<br/>若层级页面内无任何组件设置defaultFocus(true)，
@@ -22335,7 +22302,7 @@ declare class CommonMethod<T> {
   focusScopeId(id: string, isGroup?: boolean): T;
 
   /**
-   * 设置当前容器组件的id标识，以及是否为焦点组。新增参数arrowStepOut，用于设置能否使用方向键走焦出当前焦点组。
+   * 设置当前容器组件的id标识，以及是否为焦点组。通过新增参数arrowStepOut设置能否使用方向键走焦出当前焦点组。
    *
    * @param { string } id - 设置当前容器组件的id标识。<br/>**说明：** <br/>单个
    *     [层级页面](docroot://ui/arkts-common-events-focus-event.md#基础概念)下，id标识全局唯一，不可重复。
@@ -22434,14 +22401,14 @@ declare class CommonMethod<T> {
 
   /**
    * 绑定手势。
-   * 
+   *
    * > **说明：**
    * >
    * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
    * @param { GestureType } gesture - 绑定的手势类型。
-   * @param { GestureMask } mask - 事件响应设置。<br/>默认值：GestureMask.Normal
-   * @returns { T } 返回当前组件。
+   * @param { GestureMask } mask - 事件响应设置。当需要控制是否屏蔽子组件手势时传入该参数：GestureMask.Normal表示不屏蔽子组件手势，适用于父组件手势响应后仍允许子组件手势按默认规则参与识别的场景；GestureMask.IgnoreInternal表示屏蔽子组件手势，适用于希望父组件绑定的手势响应并忽略子组件手势的场景。不传入时默认值为GestureMask.Normal。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -22451,17 +22418,18 @@ declare class CommonMethod<T> {
 
   /**
    * 绑定优先识别手势。
-   * 
+   *
    * 1. 默认情况下，子组件优先识别通过gesture绑定的手势，当父组件配置priorityGesture时，父组件优先识别priorityGesture绑定的手势。
-   * 2. 绑定长按手势时，设置触发长按的最短时间小的组件会优先响应，会忽略priorityGesture设置。
-   * 
+   *
+   * 2. 绑定长按手势时，触发长按的最短时间较短的手势会优先响应，并忽略priorityGesture设置。
+   *
    * > **说明：**
    * >
    * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { GestureType } gesture - 绑定的手势对象。
+   * @param { GestureType } gesture - 绑定的手势对象。绑定长按手势时，触发长按的最短时间较短的手势会优先响应，并忽略priorityGesture设置。
    * @param { GestureMask } mask - 事件响应设置。<br/>默认值：GestureMask.Normal
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -22471,14 +22439,14 @@ declare class CommonMethod<T> {
 
   /**
    * 绑定可与子组件手势同时触发的手势。手势事件为非冒泡事件。父组件设置parallelGesture时，父子组件相同的手势事件都可以触发，实现类似冒泡效果。
-   * 
+   *
    * > **说明：**
    * >
    * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
    * @param { GestureType } gesture - 绑定的手势对象。
-   * @param { GestureMask } mask - 事件响应设置。<br/>默认值：GestureMask.Normal
-   * @returns { T } 返回当前组件。
+   * @param { GestureMask } mask - 事件响应设置。当需要配置父子组件手势同时触发时，可传入该参数控制是否屏蔽子组件手势：GestureMask.Normal表示不屏蔽子组件手势，适用于父子组件手势都需要响应的场景；GestureMask.IgnoreInternal表示屏蔽子组件手势，适用于只希望父组件parallelGesture绑定的手势响应的场景。不传入时默认值为GestureMask.Normal。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -23537,7 +23505,7 @@ declare class CommonMethod<T> {
    * > 回调的调用时机有可能发生在组件布局渲染后。
    *
    * @param { function } event - onAppear事件的回调函数，表示组件已挂载显示。
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @form [since 9]
@@ -23547,10 +23515,10 @@ declare class CommonMethod<T> {
   onAppear(event: () => void): T;
 
   /**
-   * 组件从组件树卸载时触发此回调。
+   * 组件消失时触发此回调。
    *
-   * @param { function } event - onDisAppear事件的回调函数，表示组件已卸载消失。
-   * @returns { T } 返回当前组件。
+   * @param { function } event - onDisAppear事件的回调函数，表示组件已消失。
+   * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @form [since 9]
@@ -23593,21 +23561,20 @@ declare class CommonMethod<T> {
 
   /**
    * 组件区域变化时触发该回调。仅会响应由布局变化所导致的组件大小、位置发生变化时的回调。
-   * 
+   *
    * 由绘制变化所导致的渲染属性变化不会响应回调，如[translate]{@link CommonMethod#translate(value: TranslateOptions)}、
    * [offset]{@link CommonMethod#offset}、[markAnchor]{@link CommonMethod#markAnchor}、
    * [scale]{@link CommonMethod#scale(value: ScaleOptions)}、[transform]{@link CommonMethod#transform(value: object)}。若组件
    * 自身位置由绘制变化决定也不会响应回调，如[bindSheet]{@link CommonMethod#bindSheet}。
-   * 
+   *
    * > **说明：**
    * >
    * > 当组件同时绑定onAreaChange事件和[position]{@link CommonMethod#position}属性时，onAreaChange事件响应设置
    * > [Position]{@link Position}类型的position属性变化，不响应设置[Edges]{@link Edges}和[LocalizedEdges]{@link LocalizedEdges}
    * > 类型的position属性变化。
    *
-   * @param { function } event - 返回目标元素位置信息变化情况，oldValue为目标元素变化之前的宽高以及目标元素相对父元素和页面左上角的坐标位置。newValue为目标元素变化之后的宽高以及目标元素相对父
-   *     元素和页面左上角的坐标位置。
-   * @returns { T } 返回当前组件。
+   * @param { function } event - 组件区域变化时触发的回调，oldValue为目标元素变化之前的宽高、相对于父元素的坐标，以及目标元素左上角在当前窗口坐标系中的位置坐标。newValue为目标元素变化之后的宽高、相对于父元素的坐标，以及目标元素左上角在当前窗口坐标系中的位置坐标。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -23616,12 +23583,15 @@ declare class CommonMethod<T> {
   onAreaChange(event: (oldValue: Area, newValue: Area) => void): T;
 
   /**
-   * 组件区域变化时触发该回调，可通过[AreaChangeOptions]{@link AreaChangeOptions}中的expectedUpdateInterval设置触发回调的间隔。仅会响应由布局变化所导致的组件大小、位置发
-   * 生变化时的回调。
+   * 组件区域变化时触发该回调，可通过[AreaChangeOptions](#areachangeoptions)中的expectedUpdateInterval设置触发回调的间隔。仅会响应由布局变化所导致的组件大小、位置发生变化时的回调。由绘制变化所导致的渲染属性变化不会响应回调，如[translate]{@link CommonMethod#translate(value: TranslateOptions)}、[offset]{@link CommonMethod#offset}、[markAnchor]{@link CommonMethod#markAnchor}、[scale]{@link CommonMethod#scale(value: ScaleOptions)}、[transform]{@link CommonMethod#transform(value: object)}。若组件自身位置由绘制变化决定也不会响应回调，如[bindSheet]{@link CommonMethod#bindSheet}。
+   *
+   * >  **说明：**
+   * >
+   * > 当组件同时绑定onAreaChange事件和[position]{@link CommonMethod#position}属性时，onAreaChange事件响应设置[Position]{@link Position}类型的position属性变化，不响应设置[Edges]{@link Edges}和[LocalizedEdges]{@link LocalizedEdges}类型的position属性变化。
    *
    * @param { AreaChangeCallback } event - onAreaChange事件的回调函数。组件显示的尺寸、位置发生变化时触发该回调。
-   * @param { AreaChangeOptions } [options] - 区域变化相关的参数。缺省时，expectedUpdateInterval时间间隔按照0处理。
-   * @returns { T } 返回当前组件。
+   * @param { AreaChangeOptions } [options] - 区域变化相关的配置参数，用于设置区域变化回调的计算时间间隔。可通过expectedUpdateInterval设置回调触发间隔，单位为ms；未传入options时，expectedUpdateInterval按照默认值1000处理。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -23750,9 +23720,8 @@ declare class CommonMethod<T> {
   /**
    * 设置组件的堆叠顺序。
    *
-   * @param { number } value - 同一容器中兄弟组件显示层级关系。zIndex值越大，显示层级越高，即zIndex值大的组件会覆盖在zIndex值小的组件上方。当不涉及新增或减少兄弟节点，动态改变zIndex时会
-   *     在zIndex改变前层级顺序的基础上进行稳定排序。
-   * @returns { T } 返回当前组件。
+   * @param { number } value - 同一容器中兄弟组件显示层级关系。zIndex值越大，显示层级越高，即zIndex值大的组件会覆盖在zIndex值小的组件上方；不同容器内的组件无法根据zIndex值改变跨容器显示层级。当不涉及新增或减少兄弟节点，动态改变zIndex时会在zIndex改变前层级顺序的基础上进行稳定排序；涉及新增或减少兄弟节点时，zIndex值越大，显示层级越高，zIndex值相等时将按声明顺序显示，即后声明的组件会覆盖在先声明的组件上方。
+   * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @crossplatform [since 10]
@@ -23959,8 +23928,8 @@ declare class CommonMethod<T> {
   /**
    * 设置组件是否可交互。当未设置enabled时，组件默认可交互。
    *
-   * @param { boolean } value - 值为true表示组件可交互，响应点击等操作。<br/>值为false表示组件不可交互，不响应点击等操作。
-   * @returns { T } 返回当前组件。
+   * @param { boolean } value - 值为true表示组件可交互，响应交互操作。<br>值为false表示组件不可交互，不响应交互操作。
+   * @returns { T } 返回当前组件，支持链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @crossplatform [since 10]
@@ -24101,11 +24070,11 @@ declare class CommonMethod<T> {
   clickEffect(effect: Optional<ClickEffect | null>): T;
 
   /**
-   * 设置组件是否启用默认点击音效。是否能够发音依赖设备声音相关的设置，如静音模式下不会播放音效。
+   * 设置组件是否启用默认点击音效，适用于需要控制组件点击反馈音效或自定义播放点击音效的场景。是否能够播放音效还依赖设备声音相关的设置，如静音模式下不会播放音效。禁用默认点击音效后，开发者可以在onClick回调中调用音频相关接口自定义播放音效。
    *
    * @param { boolean | undefined } enabled - 设置此组件是否启用默认点击音效。
    *    true表示启用默认点击音效；false表示禁用默认点击音效。值为undefined时，启用默认点击音效。
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -24191,11 +24160,10 @@ declare class CommonMethod<T> {
   onDrop(event: (event: DragEvent, extraParams?: string) => void): T;
 
   /**
-   * 绑定此事件的组件可作为拖拽释放目标，当在本组件范围内停止拖拽行为时，触发回调。如果开发者没有在onDrop中主动调用event.[setResult]{@link DragEvent#setResult}()设置拖拽接收的结果，若
-   * 拖拽组件为系统支持默认拖入的组件，以系统实际处理数据结果为准，其它组件则系统按照数据接收成功处理。
+   * 绑定此事件的组件可作为拖拽释放目标，当在本组件范围内停止拖拽行为时，触发回调。如果开发者没有在onDrop中主动调用event.[setResult](#setresult10)()设置拖拽接收的结果，对于系统支持的默认可拖入组件，处理结果以系统实际处理的数据为准；对于其他组件，系统默认按数据接收成功处理。
    *
-   * @param { OnDragEventCallback } eventCallback - 回调函数。
-   * @param { DropOptions } [dropOptions] - 落入过程的参数。
+   * @param { OnDragEventCallback } eventCallback - 拖拽释放事件的回调函数，用于在组件作为拖拽释放目标并触发onDrop时接收拖拽事件信息。
+   * @param { DropOptions } [dropOptions] - 落入过程的参数。当需要配置拖拽落入过程行为（如禁用数据预获取）时传入；不传入时使用默认落入配置，默认提前获取拖拽数据。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -24220,24 +24188,12 @@ declare class CommonMethod<T> {
   onDragEnd(event: (event: DragEvent, extraParams?: string) => void): T;
 
   /**
-   * 设置该组件上允许落入的数据类型。如果未设置allowDrop，组件将默认接受所有数据类型。
+   * 设置该组件上允许落入的数据类型。如果未设置allowDrop，组件将默认接受所有数据类型；如果已设置allowDrop，仅允许符合指定数据类型的拖入数据落入该组件，不符合指定数据类型的数据将被拒绝落入，不会触发[onDrop]{@link CommonMethod#onDrop(event: (event: DragEvent, extraParams?: string) => void)}事件。
    *
-   * @param { Array<UniformDataType> } value - Types of data that can be dropped to the component. Since API version 12,
-   *     this parameter can be set to **null** to make the component reject all data types. Starting from API version 2
-   *     3, this parameter can be set to an application-defined data type string array Array<string> is supported. While
-   *     there is no strict format requirement for the string, it should not duplicate the format of standard types in
-   *     **UniformDataType**. You are advised to define them based on the principle of being easy to remember and
-   *     distinguish. [since 10 - 11]
-   * @param { Array<UniformDataType> | null } value - Types of data that can be dropped to the component. Since API
-   *     version 12, this parameter can be set to **null** to make the component reject all data types. Starting from
-   *     API version 23, this parameter can be set to an application-defined data type string array Array<string> is
-   *     supported. While there is no strict format requirement for the string, it should not duplicate the format of
-   *     standard types in **UniformDataType**. You are advised to define them based on the principle of being easy to
-   *     remember and distinguish. [since 12 - 22]
-   * @param { Array<UniformDataType> | null | Array<string> } value - 设置该组件上允许落入的数据类型。从API version 12开始，允许设置成null使该组件不接受
-   *     所有的数据类型。从API version 23开始，支持设置自定义数据类型Array<string>，自定义数据类型为应用自行定义的数据类型字符串，字符串无明确格式要求，但不应与UniformDataType标准类型格式重
-   *     复，建议以易记易区分为原则来定义。 [since 23]
-   * @returns { T } 返回当前组件。
+   * @param { Array<UniformDataType> } value - 设置该组件上允许落入的数据类型。从API version 12开始，允许设置成null使该组件不接受所有的数据类型。从API version 23开始，支持设置自定义数据类型Array\<string>，自定义数据类型为应用自行定义的数据类型字符串，字符串无明确格式要求，但不应与UniformDataType标准类型格式重复，以防与标准类型产生混淆，建议以易记易区分为原则来定义。 [since 10 - 11]
+   * @param { Array<UniformDataType> | null } value - 设置该组件上允许落入的数据类型。从API version 12开始，允许设置成null使该组件不接受所有的数据类型。从API version 23开始，支持设置自定义数据类型Array\<string>，自定义数据类型为应用自行定义的数据类型字符串，字符串无明确格式要求，但不应与UniformDataType标准类型格式重复，以防与标准类型产生混淆，建议以易记易区分为原则来定义。 [since 12 - 22]
+   * @param { Array<UniformDataType> | null | Array<string> } value - 设置该组件上允许落入的数据类型。从API version 12开始，允许设置成null使该组件不接受所有的数据类型。从API version 23开始，支持设置自定义数据类型Array\<string>，自定义数据类型为应用自行定义的数据类型字符串，字符串无明确格式要求，但不应与UniformDataType标准类型格式重复，以防与标准类型产生混淆，建议以易记易区分为原则来定义。 [since 23]
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -24250,7 +24206,7 @@ declare class CommonMethod<T> {
    * 设置该组件是否允许拖拽。默认情况下，组件不允许拖拽。
    *
    * @param { boolean } value - 设置该组件是否允许进行拖拽。true表示允许拖拽，false表示不允许拖拽。
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform [since 11]
@@ -24261,6 +24217,10 @@ declare class CommonMethod<T> {
 
   /**
    * 设置组件浮起和拖拽过程中的预览图。
+   *
+   * > **说明：**
+   * >
+   * > 在[attributeModifier]{@link CommonMethod#attributeModifier}中调用该接口时，不支持为preview参数传入[CustomBuilder]{@link CustomBuilder}类型的值，也不支持设置[DragItemInfo]{@link DragItemInfo}中的builder字段。
    *
    * @param { CustomBuilder | DragItemInfo } value - Preview image displayed during component drag operations. It only
    *    applies to [onDragStart]{@link CommonMethod#onDragStart} drag mode.<br>If the component supports drag and drop
@@ -24290,7 +24250,7 @@ declare class CommonMethod<T> {
    *    推荐优先使用 [DragItemInfo]{@link DragItemInfo}中的[PixelMap]{@link @ohos.multimedia.image:image.PixelMap}方式。<br/> 当传入类
    *    型为string的id时，则将id对应组件的截图作为预览图。如果id对应的组件无法查找到，或者id对应的组件[Visibility]{@link Visibility}属性设置成None/Hidden，则对组件自身进行截图
    *    作为拖拽预览图。目前截图不含有亮度、阴影、模糊和旋转等视觉效果。 [since 12]
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform [since 12]
@@ -24300,28 +24260,15 @@ declare class CommonMethod<T> {
   dragPreview(value: CustomBuilder | DragItemInfo | string): T;
 
   /**
-   * 自定义组件拖拽过程中的预览图，仅用于设置浮起效果或者禁用浮起效果。
+   * 设置组件浮起和拖拽过程中的预览图，支持通过config参数配置预览图是否仅用于浮起效果、是否延迟创建等。
    *
    * > **说明：**
    * >
-   * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   * > 在[attributeModifier]{@link CommonMethod#attributeModifier}中调用该接口时，不支持为preview参数传入[CustomBuilder]{@link CustomBuilder}类型的值，也不支持设置[DragItemInfo]{@link DragItemInfo}中的builder字段。
    *
-   * @param { CustomBuilder | DragItemInfo | string } preview - 设置组件浮起和拖拽过程中的预览图，仅在
-   *    [onDragStart]{@link CommonMethod#onDragStart}拖拽方式中有效。<br/>当组件支持拖拽并同时设置
-   *    [bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}
-   *    的预览图时，则长按浮起的预览图以
-   *    [bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}
-   *    设置的预览图为准。开发者在[onDragStart]{@link CommonMethod#onDragStart}中返回的背板图优先级低于
-   *    [dragPreview]{@link CommonMethod#dragPreview(value: CustomBuilder | DragItemInfo | string)}设置的预览图，当设置了
-   *    [dragPreview]{@link CommonMethod#dragPreview(value: CustomBuilder | DragItemInfo | string)}预览图时，拖拽过程中的背板图使用
-   *    [dragPreview]{@link CommonMethod#dragPreview(value: CustomBuilder | DragItemInfo | string)}预览图。由于
-   *    [CustomBuilder]{@link CustomBuilder}需要离线渲染之后才能使用，因此存在一定的性能开销和时延，
-   *    推荐优先使用 [DragItemInfo]{@link DragItemInfo}中的[PixelMap]{@link @ohos.multimedia.image:image.PixelMap}方式。<br/> 当传入类
-   *    型为string的id时，则将id对应组件的截图作为预览图。如果id对应的组件无法查找到，或者id对应的组件[Visibility]{@link Visibility}属性设置成None/Hidden，则对组件自身进行截图
-   *    作为拖拽预览图。目前截图不含有亮度、阴影、模糊和旋转等视觉效果。
-   * @param { PreviewConfiguration } config - 对自定义拖拽过程中的预览图进行配置。<br/>只对
-   *    [dragPreview]{@link CommonMethod#dragPreview(value: CustomBuilder | DragItemInfo | string)}中的预览生效。
-   * @returns { T } 返回当前组件。
+   * @param { CustomBuilder | DragItemInfo | string } preview - 设置组件浮起和拖拽过程中的预览图，仅在[onDragStart]{@link CommonMethod#onDragStart}拖拽方式中有效。<br>当组件支持拖拽并同时设置[bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}的预览图时，则长按浮起的预览图以[bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}设置的预览图为准。开发者在[onDragStart]{@link CommonMethod#onDragStart}中返回的背板图优先级低于[dragPreview](#dragpreview11)设置的预览图，当设置了[dragPreview](#dragpreview11)预览图时，拖拽过程中的背板图使用[dragPreview](#dragpreview11)预览图。由于[CustomBuilder]{@link CustomBuilder}需要离线渲染之后才能使用，因此会增加预览图生成的性能开销和时延，推荐优先使用 [DragItemInfo]{@link DragItemInfo}中的[PixelMap]{@link @ohos.multimedia.image:image.PixelMap}方式。<br> 当传入类型为string的id时，则将id对应组件的截图作为预览图。如果id对应的组件无法查找到，或者id对应的组件[Visibility]{@link Visibility}属性设置成None/Hidden，则对组件自身进行截图作为拖拽预览图。目前截图不含有亮度、阴影、模糊和旋转等视觉效果。
+   * @param { PreviewConfiguration } config - 对自定义拖拽过程中的预览图进行配置，仅对[dragPreview](#dragpreview15)中的预览生效。当需要配置预览图是否仅用于浮起效果、是否延迟创建等自定义预览行为时传入该参数；不传入时，使用系统默认的拖拽预览行为，即预览图不限制仅用于浮起效果且不延迟创建预览图。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -24331,15 +24278,15 @@ declare class CommonMethod<T> {
   dragPreview(preview: CustomBuilder | DragItemInfo | string, config?: PreviewConfiguration): T;
 
   /**
-   * 设置拖拽过程中预览图处理模式，数量角标的显示以及预览图浮起的交互模式。不支持onItemDragStart拖拽方式。
-   * 
+   * 设置拖拽过程中预览图处理模式，数量角标的显示以及预览图浮起的交互模式。不支持通过Grid的[onItemDragStart]{@link GridAttribute#onItemDragStart}拖拽GridItem，也不支持通过List的[onItemDragStart]{@link ListAttribute#onItemDragStart}拖拽ListItem。
+   *
    * > **说明：**
    * >
    * > 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { DragPreviewOptions } value - 设置拖拽过程中预览图处理模式及数量角标的显示。
-   * @param { DragInteractionOptions } options - 设置拖拽过程中预览图浮起的交互模式。<br/>默认值：空 [since 12]
-   * @returns { T } 返回当前组件。
+   * @param { DragPreviewOptions } value - 设置拖拽过程中预览图处理模式、数量角标的显示、背板图样式及浮起与拖拽预览图过渡效果。
+   * @param { DragInteractionOptions } options - 设置拖拽过程中预览图浮起的交互模式。当需要启用多选聚拢、默认点按效果、禁用浮起、边缘自动滚屏或震动反馈等交互能力时传入该参数；不传入该参数时，拖拽交互按[DragInteractionOptions](#draginteractionoptions12)中各字段的默认值处理。 [since 12]
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform [since 12]
@@ -24355,7 +24302,7 @@ declare class CommonMethod<T> {
    * >
    * > 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { Callback<PreDragStatus> } callback - 回调函数。
+   * @param { Callback<PreDragStatus> } callback - 拖拽发起前状态变化的回调函数，用于接收当前拖拽手势触发前所处阶段。回调参数为PreDragStatus，表示拖拽发起前的各阶段状态。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -24366,35 +24313,22 @@ declare class CommonMethod<T> {
   onPreDrag(callback: Callback<PreDragStatus>): T;
 
   /**
-   * 在当前组件上，增加遮罩文本或者叠加自定义组件以及[ComponentContent]{@link ComponentContent}作为该组件的浮层。浮层的定位同样基于当前组件进行计算。浮层不通过组件树进行渲染，部分接口（例如
-   * [getRectangleById]{@link api\@ohos.arkui.ComponentUtils#getRectangleById}）不支持获取浮层中
-   * 的组件。
+   * 在当前组件上，增加遮罩文本、叠加自定义组件或将[ComponentContent](#componentcontent12)作为该组件的浮层。浮层的定位同样基于当前组件进行计算。浮层不通过组件树进行渲染，[getRectangleById]{@link @ohos.arkui.UIContext:ComponentUtils#getRectangleById}等获取组件信息的接口不支持获取浮层中的组件。
    *
-   * > **说明：**
+   * >**说明：**
    * >
-   * > - overlay会将浮层组件覆盖在所绑定的组件上方，阻塞用户对浮层下方组件的所有交互操作。若需用户可操作下方组件，应在浮层builder的最外层组件上配置`.hitTestBehavior(HitTestMode.Transparent)`。
-   * 此配置在通过浮层实现水印时尤其重要，因为水印显示不应妨碍用户对下层组件的操作。
-   * > - 多次调用overlay接口时，如果同时传入string类型和
-   * > [CustomBuilder]{@link CustomBuilder}类型，或者同时传入string类型和
-   * > [ComponentContent]{@link ComponentContent}类型，浮层内容会叠加显示。
+   * > - overlay会将浮层组件覆盖在所绑定的组件上方，阻塞用户对浮层下方组件的所有交互操作。若需用户可操作下方组件，应参照[示例2（通过builder设置浮层）](#示例2通过builder设置浮层)中的实现，在浮层builder的最外层组件上配置`.hitTestBehavior(HitTestMode.Transparent)`。此配置在通过浮层实现水印时尤其重要，因为水印显示不应妨碍用户对下层组件的操作。
+   * >
+   * > - 多次调用overlay接口时，如果同时传入string类型和[CustomBuilder]{@link CustomBuilder}类型，或者同时传入string类型和[ComponentContent](#componentcontent12)类型，浮层内容会叠加显示。
    *
-   * @param { string } value - Content of the overlay, which can be text or a custom component.<br>**NOTE**<br>When the
-   *     overlay is a custom component, it cannot obtain focus through sequential keyboard navigation. Using
-   *     **CustomBuilder** will cause the overlay content to be destroyed and recreated on page refresh, which may incur
-   *     performance overhead. For scenarios with frequent page updates, using **ComponentContent** is
-   *     recommended. [since 7 - 9]
+   * @param { string } value - 遮罩文本内容、自定义组件构造函数或组件内容的实体封装。<br/>**说明：**<br/>自定义组件作为浮层时，不支持键盘走焦到自定义组件中。通过CustomBuilder设置浮层时，浮层中的内容会在页面刷新时销毁并重新创建，存在性能损耗，页面频繁刷新的场景推荐使用ComponentContent方式设置浮层。 [since 7 - 9]
    * @param { object } options - Options for positioning the overlay.<br>**NOTE**<br>In versions earlier than API
    *     version 12, **options** is defined as follows:<br>{<br>align?: [Alignment]{@link Alignment}, <br>offset?: {x?:
    *     number, y?: number}<br>} [since 7 - 11]
-   * @param { string | CustomBuilder } value - Content of the overlay, which can be text or a custom component.<br>
-   *     **NOTE**<br>When the overlay is a custom component, it cannot obtain focus through sequential keyboard
-   *     navigation. Using **CustomBuilder** will cause the overlay content to be destroyed and recreated on page
-   *     refresh, which may incur performance overhead. For scenarios with frequent page updates, using
-   *     **ComponentContent** is recommended. [since 10 - 11]
-   * @param { string | CustomBuilder | ComponentContent } value - 遮罩文本内容或自定义组件构造函数。<br/>**说明：**<br/>自定义组件作为浮层时，不支持键盘走焦到自
-   *     定义组件中。通过CustomBuilder设置浮层时，浮层中的内容会在页面刷新时销毁并重新创建，存在一定的性能损耗，页面频繁刷新的场景推荐使用ComponentContent方式设置浮层。 [since 12]
+   * @param { string | CustomBuilder } value - 遮罩文本内容、自定义组件构造函数或组件内容的实体封装。<br/>**说明：**<br/>自定义组件作为浮层时，不支持键盘走焦到自定义组件中。通过CustomBuilder设置浮层时，浮层中的内容会在页面刷新时销毁并重新创建，存在性能损耗，页面频繁刷新的场景推荐使用ComponentContent方式设置浮层。 [since 10 - 11]
+   * @param { string | CustomBuilder | ComponentContent } value - 遮罩文本内容、自定义组件构造函数或组件内容的实体封装。<br/>**说明：**<br/>自定义组件作为浮层时，不支持键盘走焦到自定义组件中。通过CustomBuilder设置浮层时，浮层中的内容会在页面刷新时销毁并重新创建，存在性能损耗，页面频繁刷新的场景推荐使用ComponentContent方式设置浮层。 [since 12]
    * @param { OverlayOptions } [options] - 浮层的定位。当需要自定义浮层相对于组件的方位或偏移量时传入该参数；不传入时，浮层默认按照`align`的默认值`TopStart`定位，
-   * 并使用默认偏移量`offset: { x: 0, y: 0 }`，显示在组件左上角。<br/>**说明：**<br/>API version 12之前，options: <br/>{<br/>align?: 
+   * 并使用默认偏移量`offset: { x: 0, y: 0 }`，显示在组件左上角。<br/>**说明：**<br/>API version 12之前，options: <br/>{<br/>align?:
    *     [Alignment]{@link Alignment}, <br/>offset?: {x?: number, y?: number}<br/>} [since 12]
    * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -24406,8 +24340,11 @@ declare class CommonMethod<T> {
   overlay(value: string | CustomBuilder | ComponentContent, options?: OverlayOptions): T;
 
   /**
-   * 为绑定该属性的组件，在窗口顶部标题栏相应分栏创建由ToolBarItem构成的工具栏，分栏位置由绑定该属性的组件所在分栏决定。CustomBuilder必须由ToolBarItem构成，该工具栏才能生效。
-   * 适用于在分栏导航场景下，需要在标题栏区域集成快捷操作入口（如收藏、分享、编辑等操作按钮）的应用。
+   * 为绑定该属性的组件，在窗口顶部标题栏相应分栏创建由[ToolBarItem]{@link ToolBarItem}构成的工具栏，分栏位置由绑定该属性的组件所在分栏决定。[CustomBuilder]{@link CustomBuilder}必须由[ToolBarItem]{@link ToolBarItem}构成，该工具栏才能生效。适用于在分栏导航场景下，需要在标题栏区域集成快捷操作入口（如收藏、分享、编辑等操作按钮）的应用。
+   *
+   * > **说明：**
+   * >
+   * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
    * @param { CustomBuilder } value - 为当前组件配置CustomBuilder类型的自定义工具栏。CustomBuilder必须由ToolBarItem构成，该工具栏才能生效。
    * @returns { T } 返回当前组件。
@@ -25298,12 +25235,13 @@ declare class CommonMethod<T> {
   bindSheet(isShow: boolean, builder: CustomBuilder, options?: SheetOptions): T;
 
   /**
-   * 设置组件不同状态下的样式。
+   * 设置组件不同状态的样式。
    *
    * > **说明：**
    * >
    * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
-   * @param { StateStyles } State-specific styles for the component.
+   *
+   * @param { StateStyles } value - 设置组件不同状态的样式。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -25335,29 +25273,23 @@ declare class CommonMethod<T> {
 
   /**
    * 组件可见区域变化时触发该回调。开发指导及常见问题请参考[感知组件可见性](docroot://ui/arkts-manage-components-visibility.md)指南。
-   * 
+   *
    * > **说明：**
    * >
-   * > - 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   * >- 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    * >
-   * > - 仅提供自身节点相对于所有祖先节点（直到window边界）的相对裁切面积与自身面积的比值及其变化趋势。
+   * >- 仅提供自身节点相对于所有祖先节点（直到window边界）的相对裁切面积与自身面积的比值及其变化趋势。
    * >
-   * > - 不支持兄弟组件对自身节点的遮挡计算，不支持所有祖先的兄弟节点对自身节点的遮挡计算，不支持窗口遮挡计算，不支持组件旋转计算，如[Stack]{@link @global:Stack}、[Z序控制]{@link CommonMethod#zIndex}、
-   * > [rotate]{@link CommonMethod#rotate(value: RotateOptions)}等。
+   * >- 不支持兄弟组件对自身节点的遮挡计算，不支持所有祖先的兄弟节点对自身节点的遮挡计算，不支持窗口遮挡计算，不支持组件旋转计算，如[Stack]{@link @global:Stack}、[Z序控制]{@link CommonMethod#zIndex}、[rotate]{@link CommonMethod#rotate(value: RotateOptions)}等。
    * >
-   * > - 不支持非挂树节点的可见面积变化计算。例如，预加载的节点、通过[overlay]{@link CommonMethod#overlay}能力挂载的自定义节点。
+   * >- 不支持非挂树节点的可见面积变化计算。例如，预加载的节点、通过[overlay]{@link CommonMethod#overlay}能力挂载的自定义节点。
    * >
-   * > - 不支持[scale]{@link CommonMethod#scale(value: ScaleOptions)}属性，如果想要支持
-   * > [scale]{@link CommonMethod#scale(value: ScaleOptions)}，则需使用
-   * > [onVisibleAreaChange<sup>22+</sup>]{@link CommonMethod#onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback, measureFromViewport: boolean)}
-   * > ，将measureFromViewport设置为true。
+   * >- 不支持[scale]{@link CommonMethod#scale(value: ScaleOptions)}属性，如需支持[scale]{@link CommonMethod#scale(value: ScaleOptions)}，则需使用[onVisibleAreaChange<sup>22+</sup>](#onvisibleareachange22)，将measureFromViewport设置为true。
    *
-   * @param { Array<number> } ratios - 阈值数组。其中，每个阈值代表组件可见面积（即组件在屏幕显示区的面积，只计算父组件内的面积，超出父组件部分不会计算）与组件自身面积的比值。当组件可见面积与自身面积的
-   *     比值接近阈值时，均会触发该回调。每个阈值的取值范围为[0.0, 1.0]，如果开发者设置的阈值小于0.0，则实际取值为0.0；如果设置的阈值大于1.0，则实际取值为1.0。<br/>**说明：** <br/>当数值接近边界
-   *     0和1时，将会按照误差不超过0.001的规则进行舍入。例如，0.9997会被近似为1。
+   * @param { Array<number> } ratios - 阈值数组。其中，每个阈值代表组件可见面积（即组件在屏幕显示区的面积，只计算父组件内的面积，超出父组件部分不会计算）与组件自身面积的比值。当组件可见面积与自身面积的比值在变化中，达到所设阈值时，均会触发该回调。每个阈值的取值范围为[0.0, 1.0]，如果开发者设置的阈值小于0.0，则实际取值为0.0；如果设置的阈值大于1.0，则实际取值为1.0。<br>**说明：** <br>当数值接近边界0和1时，将会按照误差不超过0.001的规则进行舍入。例如，0.9997会被近似为1。
    * @param { function } event - 组件可见区域变化事件的回调。 [since 9 - 12]
    * @param { VisibleAreaChangeCallback } event - 组件可见区域变化事件的回调。 [since 13]
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -25369,9 +25301,7 @@ declare class CommonMethod<T> {
    * 组件可见区域变化时触发该回调。可以通过measureFromViewport设置可见区域计算模式。开发指导及常见问题请参考
    * [感知组件可见性](docroot://ui/arkts-manage-components-visibility.md)指南。
    *
-   * @param { Array<number> } ratios - 阈值数组。其中，每个阈值代表组件可见面积与组件自身面积的比值。当组件可见面积与自身面积的比值接近阈值时，均会触发该回调。每个阈值的取值范围为[0.0, 1.0]，
-   *     如果开发者设置的阈值小于0.0，则实际取值为0.0；如果设置的阈值大于1.0，则实际取值为1.0。<br/>**说明：**<br/>当数值接近边界0和1时，将会按照误差不超过0.001的规则进行舍入。例如，0.9997会被
-   *     近似为1。
+   * @param { Array<number> } ratios - 阈值数组。其中，每个阈值代表组件可见面积与组件自身面积的比值。当组件可见面积与自身面积的比值在变化中，达到所设阈值时，均会触发该回调。每个阈值的取值范围为[0.0, 1.0]，如果开发者设置的阈值小于0.0，则实际取值为0.0；如果设置的阈值大于1.0，则实际取值为1.0。<br>**说明：**<br>当数值接近边界0和1时，将会按照误差不超过0.001的规则进行舍入。例如，0.9997会被近似为1。
    * @param { VisibleAreaChangeCallback } event - 组件可见区域变化事件的回调。
    * @param { boolean } measureFromViewport - 设置可见区域计算模式。<br/>当measureFromViewport设置为true时，系统在计算该组件的可见区域时，会考虑父组件的
    *     [clip]{@link CommonMethod#clip(value: boolean)} 属性设置。如果父组件的[clip]{@link CommonMethod#clip(value: boolean)}为
@@ -25379,7 +25309,7 @@ declare class CommonMethod<T> {
    *     true，则组件超出父组件的区域会被裁剪，无法显示，因此会被视为不可见区域进行计算。而当measureFromViewport设置为false时，则不考虑
    *     [clip]{@link CommonMethod#clip(value: boolean)}的影响，直接将组件超出父组件的部分视为不可见区域。<br/>measureFromViewport设置为true时，祖先节点设置
    *     [scale]{@link CommonMethod#scale(value: ScaleOptions)}属性，组件可见比例会被正确计算。
-   * @returns { T } 返回当前组件。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25389,16 +25319,15 @@ declare class CommonMethod<T> {
   onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback, measureFromViewport: boolean): T;
 
   /**
-   * 设置onVisibleAreaApproximateChange事件的回调参数，限制它的执行间隔。
-   * 
+   * 设置onVisibleAreaApproximateChange事件的回调参数，限制回调的执行间隔。
+   *
    * > **说明：**
    * >
    * > 从API version 23开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { VisibleAreaEventOptions } options - 可见区域变化相关的参数。
-   * @param { VisibleAreaChangeCallback | undefined } event - onVisibleAreaChange事件的回调函数。当组件可见面积与自身面积的比值接近options中设置的阈值时
-   *     触发该回调。
-   * @returns { T } 返回当前组件。
+   * @param { VisibleAreaEventOptions } options - 可见区域变化相关的配置参数，用于设置可见区域回调阈值、期望计算间隔以及可见区域计算模式。
+   * @param { VisibleAreaChangeCallback | undefined } event - onVisibleAreaApproximateChange事件的回调函数。当组件可见面积与自身面积的比值达到options中设置的阈值时触发该回调，可见区域比例计算间隔由options中的expectedUpdateInterval参数决定。传入undefined表示不设置该回调。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25555,12 +25484,12 @@ declare class CommonMethod<T> {
   pixelStretchEffect(options: Optional<PixelStretchEffectOptions>): T;
 
   /**
-   * 设置组件的自定义组合键。
+   * 设置组件的自定义组合键。快捷键的响应、绑定和不生效场景需满足下文[快捷键使用注意事项](#快捷键使用注意事项)和[禁止绑定的系统快捷键](#禁止绑定的系统快捷键)中的约束。
    *
-   * @param { string | FunctionKey } value - 热键的单个字符（可以通过键盘输入的字符）或[FunctionKey]{@link @global:FunctionKey}。<br />空字符串意为取消快捷键绑定。<br/>
-   * @param { Array<ModifierKey> } keys - 热键组合。<br />仅当value为[FunctionKey]{@link @global:FunctionKey}的情况下keys的值可以为空。<br/>
-   * @param { function } [action] - 组合快捷键触发成功后的自定义事件回调。
-   * @returns { T } 返回当前组件。
+   * @param { string | FunctionKey } value - 热键的单个字符（可以通过键盘输入的字符）或[FunctionKey]{@link @global:FunctionKey}。<br>空字符串意为取消快捷键绑定；绑定了多个快捷键的组件不能解除绑定快捷键。<br>当value有多个字符时，不绑定组合键，先前绑定的组合键仍然有效。<br>
+   * @param { Array<ModifierKey> } keys - 热键组合。<br>仅当value为[FunctionKey]{@link @global:FunctionKey}的情况下keys的值可以为空。<br>当keys有重复的控制键时，不绑定组合键，先前绑定的组合键仍然有效。<br>
+   * @param { function } [action] - 组合快捷键触发成功后的自定义事件回调。若未设置该参数，则组合快捷键行为与click行为一致。<br>
+   * @returns { T } 返回当前组件，用于支持后续链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -25981,17 +25910,17 @@ declare class CommonMethod<T> {
   attributeModifier(modifier: AttributeModifier<T>): T;
 
   /**
-   * 动态设置组件绑定的手势，适用于需要根据组件状态或用户操作动态切换手势绑定的场景。
-   * 若在当次手势操作过程中触发了组件上的手势动态切换，该切换效果在当次手势结束（所有手指抬起）后的下一次手势操作中生效。
+   * 动态设置组件绑定的手势，适用于需要根据组件状态或用户操作动态切换手势绑定的场景。若在当次手势操作过程中触发了组件上的手势动态切换，该切换效果在当次手势结束（所有手指抬起）后的下一次手势操作中生效。
    *
-   * 说明：
-   * gestureModifier不支持自定义组件。
-   * 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   * >  **说明：**
+   * >
+   * >  gestureModifier不支持自定义组件。
+   * >
+   * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { GestureModifier } modifier 动态设置当前组件的手势绑定，支持if/else语法。
-   *    modifier: 手势修改器，开发者需自定义class实现GestureModifier接口。
-   * @returns { T }
-      * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @param { GestureModifier } modifier - 动态设置当前组件的手势绑定，支持if/else语法。<br>本参数为手势修改器，开发者需自定义class实现GestureModifier接口。
+   * @returns { T } 返回当前组件。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -26028,12 +25957,12 @@ declare class CommonMethod<T> {
 
   /**
    * 为组件绑定自定义手势判定回调。当手势即将成功时，触发用户定义的回调获取结果。
-   * 
+   *
    * > **说明：**
    * >
    * > 在Text组件中使用该接口时，不支持对点击事件进行自定义手势判定。
    *
-   * @param { function } callback - A callback instance used when a gesture bound to this component will be accepted.
+   * @param { function } callback - 自定义手势判定回调。当手势即将成功时触发，用于根据手势信息和基础手势事件决定是否继续响应手势。其中gestureInfo表示当前手势的类型、标识等信息，event表示当前手势事件信息；返回GestureJudgeResult用于指定手势判定结果。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -26058,17 +25987,9 @@ declare class CommonMethod<T> {
 
   /**
    * 给组件绑定自定义手势识别器判定回调。
-   * 
-   * 新增exposeInnerGesture参数作为是否将ArkUI系统组合组件的内置组件的手势暴露给开发者的标识。当该标识置为true时，将ArkUI系统组合组件的内置组件的手势暴露给开发者。
-   * 
-   * 对于不需要将ArkUI系统组合组件的内置组件的手势暴露给开发者的场景，建议采用原有
-   * [onGestureRecognizerJudgeBegin]{@link onGestureRecognizerJudgeBegin(callback: GestureRecognizerJudgeBeginCallback)}
-   * 接口。若要求将ArkUI系统组合组件的内置组件的手势暴露给开发者，建议使用该接口并将exposeInnerGesture设置为true。
    *
-   * @param { GestureRecognizerJudgeBeginCallback } callback - 自定义手势识别器判定回调，当绑定到该组件的手势即将成功时，会触发用户定义的回调来获取结果。
-   * @param { boolean } exposeInnerGesture - 暴露内部手势标识。<br/>默认值：false<br/>**说明：** <br/>如果是组合组件，此参数设置true，回调中的current参数则会包含组合组件内部的手势识别器。<br>
-   *     当前仅支持[Tabs]{@link tabs}，其他组件请不要设置此参数。<br/>设置为false时，功能与原接口[onGestureRecognizerJudgeBegin]{@link onGestureRecognizerJudgeBegin(callback: GestureRecognizerJudgeBeginCallback)}
-   *     相同。
+   * @param { GestureRecognizerJudgeBeginCallback } callback - 给组件绑定自定义手势识别器判定回调，当绑定到该组件的手势即将成功时，会触发用户定义的回调来获取结果。
+   * @param { boolean } exposeInnerGesture - 暴露内部手势标识。<br>**说明：** <br>如果目标组件是组合组件，将此参数设置为true时，回调中的current参数会包含组合组件内部的手势识别器。<br>当前仅支持[Tabs]{@link @global:Tabs}，其他组件请不要设置此参数为true。<br>设置为false时，功能与原接口[onGestureRecognizerJudgeBegin](#ongesturerecognizerjudgebegin)相同。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -26079,11 +26000,11 @@ declare class CommonMethod<T> {
   onGestureRecognizerJudgeBegin(callback: GestureRecognizerJudgeBeginCallback, exposeInnerGesture: boolean): T;
 
   /**
-   * 提供系统内置手势与响应链上其他组件的手势设置并行关系的回调事件。此接口对应的C API接口为
-   * [setInnerGestureParallelTo](docroot://reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#setinnergestureparallelto)。
+   * 提供系统内置手势与响应链上其他组件的手势设置并行关系的回调事件。此接口对应的C API接口为[setInnerGestureParallelTo](docroot://reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#setinnergestureparallelto)。
    *
-   * @param { ShouldBuiltInRecognizerParallelWithCallback } callback - 系统内置手势与响应链上其他组件的手势设置并行关系的回调事件，当该组件进行触摸碰撞测试时，
-   *     会触发用户定义的回调来形成手势并行关系。
+   * 当前该接口不支持将系统组合组件中的内置手势（如[Tabs]{@link @global:Tabs}组件等）与其他手势设置并行关系。
+   *
+   * @param { ShouldBuiltInRecognizerParallelWithCallback } callback - 系统内置手势与响应链上其他组件的手势设置并行关系的回调事件，当该组件进行[触摸测试](docroot://ui/arkts-interaction-basic-principles.md#触摸测试)时，会触发用户定义的回调来形成手势并行关系。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -26094,11 +26015,9 @@ declare class CommonMethod<T> {
   shouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback): T;
 
   /**
-   * 提供手势与响应链上其他组件的手势设置并行关系的回调事件。使用callback异步回调。此接口对应的C API接口为
-   * [setGestureParallelTo](docroot://reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-3.md#setgestureparallelto)。
+   * 提供非内置手势与响应链上其他组件的手势设置并行关系的回调事件，使用callback异步回调。此接口对应的C API接口为[setGestureParallelTo](docroot://reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-3.md#setgestureparallelto)。
    *
-   * @param { ShouldRecognizerParallelWithCallback } callback - A callback instance used when a component is doing
-   *     touch test.
+   * @param { ShouldRecognizerParallelWithCallback } callback - 手势与响应链上其他组件的手势设置并行关系的回调事件，当该组件进行[触摸测试](docroot://ui/arkts-interaction-basic-principles.md#触摸测试)时，会触发用户定义的回调来形成手势并行关系。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -26111,13 +26030,8 @@ declare class CommonMethod<T> {
   /**
    * 设置组件是否独占事件。
    *
-   * @param { boolean } monopolize - 组件是否独占事件。true表示组件独占事件，false表示组件不独占事件。
-   *    默认值：false
-   *    说明：
-   *    1、如果第一根手指触发了组件事件独占，在抬起前又按下了一根手指，则第二根手指的交互继续处于组件独占状态，依次类推。
-   *    2、如果开发者通过[parallelGesture]{@link parallelGesture(gesture: GestureType, mask?: GestureMask)}绑定了与子组件同时触发的手势，如PanGesture，子组件设置了独占控制且首个响应事件，则父组件的手势不会响应。
-   * @returns { T }
-   返回当前组件。
+   * @param { boolean } monopolize - 组件是否独占事件。true表示组件独占事件，false表示组件不独占事件。<br>默认值：false<br>**说明：**<br>1. 如果第一根手指触发了组件事件独占，在抬起前又按下了一根手指，则第二根手指的交互继续处于组件独占状态，依次类推。<br>2. 如果开发者通过[parallelGesture]{@link CommonMethod#parallelGesture}绑定了与子组件同时触发的手势，如[PanGesture]{@link PanGesture}，子组件设置了独占控制且首个响应事件，则父组件的手势不会响应。
+   * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -26131,8 +26045,8 @@ declare class CommonMethod<T> {
    *
    * > **说明：**
    * >
-   * > - 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
-   * 
+   * > 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   *
    * @param { Callback<TouchEvent, HitTestMode> } callback - 自定义事件拦截回调。在做[触摸测试](docroot://ui/arkts-interaction-basic-principles.md#触摸测试)时回调此函数。
    * 通过返回值设置组件的HitTestMode。使用TouchEvent中的touches属性前，需先校验其是否为空。
    * @returns { T } 返回当前组件。
@@ -26145,19 +26059,15 @@ declare class CommonMethod<T> {
   onTouchIntercept(callback: Callback<TouchEvent, HitTestMode>): T;
 
   /**
-   * 组件区域变化时触发该回调。仅会响应由布局变化所导致的组件尺寸发生变化时的回调。
-   * 
-   * > **说明：**
-   * >
-   * > 1. 该接口在布局发生变化时触发，由于计算精度的关系，其返回值可能与真实物理尺寸存在细微的差异。
-   * >
-   * > 2. onSizeChange是布局过程中触发的同步回调，直接在其中更改状态变量存在被纳入动画闭包的风险。具体而言，动画会对比动画前的布局与动画闭包后的布局，若onSizeChange的回调在动画前的布局中同步触发，那么
-   * > onSizeChange回调中所做的变更将与动画闭包中的变更一同纳入动画过程。为了避免此类问题，可在onSizeChange中使用延迟时间为0的
-   * > [setTimeout]{@link @global:setTimeout}或
-   * > [postFrameCallback]{@link @ohos.arkui.UIContext:UIContext#postFrameCallback}，将UI处理逻辑
-   * > 延后至异步执行。
+   * 组件尺寸变化时触发该回调。该回调仅在布局变化导致组件尺寸发生变化时触发。
    *
-   * @param { SizeChangeCallback } event - 目标元素变化前后的尺寸。
+   * >**说明：**
+   * >
+   * > 1. 该接口在布局变化导致组件尺寸发生变化时触发，由于计算精度的关系，回调参数中的尺寸值可能与真实物理尺寸存在差异。
+   * >
+   * > 2. onSizeChange是布局过程中触发的同步回调，直接在其中更改状态变量存在被纳入动画闭包的风险。具体而言，动画会对比动画前的布局与动画闭包后的布局，若onSizeChange的回调在动画前的布局中同步触发，那么onSizeChange回调中所做的变更将与动画闭包中的变更一同纳入动画过程。为了避免此类问题，可在onSizeChange中使用延迟时间为0ms的[setTimeout]{@link @global:setTimeout}或[postFrameCallback]{@link @ohos.arkui.UIContext:UIContext#postFrameCallback}，将UI处理逻辑延后至异步执行。
+   *
+   * @param { SizeChangeCallback } event - 组件尺寸变化时触发的回调函数，用于获取目标元素变化前后的尺寸。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -26198,7 +26108,7 @@ declare class CommonMethod<T> {
   onTouchTestDone(callback: TouchTestDoneCallback): T;
 
   /**
-   * 在当前节点及更高优先级节点上的事件和手势被收集完成后触发该回调。该回调可用于干预事件和手势的收集结果。使用callback异步回调。
+   * 在当前节点及更高优先级节点上的事件和手势被收集完成后触发该回调。该回调可用于干预事件和手势的收集结果。
    *
    * @param { GestureCollectInterceptCallback } callback - 组件进行触摸测试时使用的回调函数。在当前节点及更高优先级节点上的事件和手势收集完成后执行，以干预收集结果。
    * @returns { T } 返回当前组件。
@@ -26212,13 +26122,11 @@ declare class CommonMethod<T> {
 
   /**
    * 绑定此事件的组件可作为具有悬停检测功能的拖拽响应目标。当拖拽对象悬停在目标上时，触发回调通知。此时只有一个目标可以成为响应方，并且子组件始终具有更高的响应优先级。
-   * 
+   *
    * 关于悬停检测的触发机制及详细使用方法，请参考开发指南[支持悬停检测](docroot://ui/arkts-common-events-drag-event.md#支持悬停检测)。
    *
    * @param { Callback<SpringLoadingContext> | null } callback - 悬停检测回调函数，当值为null时禁用悬停检测。
-   * @param { DragSpringLoadingConfiguration } [configuration] - 悬停检测配置信息，为undefined时取
-   *     [DragSpringLoadingConfiguration]{@link @ohos.arkui.dragController:dragController#DragSpringLoadingConfiguration}
-   *     默认值。
+   * @param { DragSpringLoadingConfiguration } [configuration] - 悬停检测配置信息。当需要自定义悬停检测的触发时长、更新间隔或通知次数等行为时传入；不传入或为undefined时取[DragSpringLoadingConfiguration]{@link @ohos.arkui.dragController:dragController#DragSpringLoadingConfiguration}默认值。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -26380,14 +26288,10 @@ declare class CommonMethod<T> {
   accessibilityNextFocusId(nextId: string, nextFocusParams : AccessibilityNextFocusParams | undefined): T;
 
   /**
-   * 设置组件智慧手势响应行为配置。
+   * 设置组件智慧手势响应行为。该属性仅用于声明组件是否响应智慧手势，不会直接触发点击、滚动、翻页或返回等动作。
    *
-   * @param { SmartGestureShortcutOptions } [options] - 组件智慧手势响应配置。
-   *    SmartGestureShortcutOptions中enabled用于配置组件是否响应智慧手势。
-   *    selectable用于设置组件被智慧手势操作选中后是否展示并保留选中态。
-   *    action用于设置智慧手势响应优先级，当前仅支持GestureShortcut.PRIMARY，会使组件在智慧手势的滑动，点击等操作中作为首选响应目标。
-   *    建议显式传入，避免因缺省配置导致预期不一致，缺省配置处理参考[SmartGestureShortcutOptions]{@link SmartGestureShortcutOptions}。
-   * @returns { T } 返回当前组件。
+   * @param { SmartGestureShortcutOptions } [options] - 组件智慧手势响应配置。<br>SmartGestureShortcutOptions中enabled用于配置组件是否响应智慧手势。<br>selectable用于设置组件被智慧手势操作选中后是否展示并保留选中态。<br>action用于设置智慧手势响应优先级，当前仅支持GestureShortcut.PRIMARY，会使组件在智慧手势支持的操作中作为首选响应目标，例如滑动、点击。<br>建议显式传入，避免因缺省配置导致预期不一致，缺省配置处理参考[SmartGestureShortcutOptions](#smartgestureshortcutoptions)。
+   * @returns { T } 返回当前组件，用于链式调用属性方法。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -26516,7 +26420,7 @@ declare const CommonInstance: CommonAttribute;
 declare const Common: CommonInterface;
 
 /**
- * 定义CustomBuilder类型。
+ * 组件属性方法参数可使用CustomBuilder类型来自定义UI描述。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
@@ -26527,9 +26431,9 @@ declare const Common: CommonInterface;
 declare type CustomBuilder = (() => any) | void;
 
 /**
- * 定义带参数的CustomBuilder类型
+ * 自定义UI描述，相比于CustomBuilder，本接口支持传入一个参数。
  *
- * @param { T } t - 函数参数
+ * @param { T } t - 生成用户自定义组件，在使用时结合[@Builder](docroot://ui/state-management/arkts-builder.md)使用，并允许传入一个参数。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -26542,11 +26446,9 @@ declare type CustomBuilderT<T> = (t: T) => void;
 /**
  * 浮层的定位。
  *
- * > **说明：**
+ * >  **说明：**
  * >
- * > 为规范匿名对象的定义，API 12版本修改了此处的元素定义。其中，保留了历史匿名对象的起始版本信息，会出现外层元素@since版本号高于内层元素版本号的情况，但这不影响接口的使用。
- * >
- * > align和offset都设置时，效果重叠，浮层相对于组件方位定位后，再基于当前位置的左上角进行偏移。
+ * >  为规范匿名对象的定义，API version 12修改了此处的元素定义。其中，保留了历史匿名对象的起始版本信息，会出现外层元素@since版本号高于内层元素版本号的情况，但这不影响接口的使用。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -26585,9 +26487,9 @@ declare interface OverlayOptions {
 /**
  * 设置浮层基于自身左上角的偏移量。浮层默认处于组件左上角。
  *
- * > **说明：**
+ * >  **说明：**
  * >
- * > 为规范匿名对象的定义，API 12版本修改了此处的元素定义。其中，保留了历史匿名对象的起始版本信息，会出现外层元素@since版本号高于内层元素版本号的情况，但这不影响接口的使用。
+ * >  为规范匿名对象的定义，API version 12修改了此处的元素定义。其中，保留了历史匿名对象的起始版本信息，会出现外层元素@since版本号高于内层元素版本号的情况，但这不影响接口的使用。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30248,10 +30150,10 @@ declare interface Callback<T, V = void> {
 }
 
 /**
- * hover事件的回调类型。
+ * 悬浮事件的回调类型。
  *
- * @param { boolean } isHover - 是否处于hover状态，true表示处于hover状态，false表示不在hover状态。
- * @param { HoverEvent} event - 获取鼠标或手写笔悬浮的位置坐标。
+ * @param { boolean } isHover - 是否处于悬浮状态，true 表示处于悬浮状态，false 表示不处于悬浮状态。
+ * @param { HoverEvent } event - 鼠标或手写笔悬浮事件对象，用于提供悬浮位置坐标等事件信息。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -30290,7 +30192,7 @@ declare type AccessibilityCallback = (isHover: boolean, event: AccessibilityHove
 declare type AccessibilityTransparentCallback = (event: TouchEvent) => void;
 
 /**
- * 关于区域变化相关的参数。
+ * 关于可见区域变化相关的参数。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30352,7 +30254,7 @@ declare interface VisibleAreaEventOptions {
  * 组件可见区域变化事件的回调类型。
  *
  * @param { boolean } isVisible - 视组件的可见面积与自身面积的比值与上一次回调相比的情况而定，比值变大为true，比值变小为false。 [since 12 - 12]
- * @param { number } currentRatio - 触发回调时，组件可见面积与自身面积的比值。
+ * @param { number } currentRatio - 触发回调时，组件可见面积与自身面积的比值，取值范围为[0.0, 1.0]。
  * @param { boolean } isExpanding - 视组件的可见面积与自身面积的比值与上一次回调相比的情况而定，比值变大为true，比值变小为false。 [since 13]
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30363,7 +30265,7 @@ declare interface VisibleAreaEventOptions {
 declare type VisibleAreaChangeCallback = (isExpanding: boolean, currentRatio: number) => void;
 
 /**
- * 用于设置基础事件回调。方法入参为undefined的时候，重置对应的事件回调。
+ * 用于设置组件基础事件回调，覆盖点击、触摸、显示/消失、按键、焦点、悬浮、鼠标、组件区域变化和可见区域变化等事件；方法入参为undefined时，重置对应的事件回调，适用于集中配置和清理组件基础事件处理逻辑的场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30374,9 +30276,9 @@ declare type VisibleAreaChangeCallback = (isExpanding: boolean, currentRatio: nu
 declare interface UICommonEvent {
 
   /**
-   * 设置[点击事件]{@link CommonMethod#onClick(event: (event: ClickEvent) => void)}的回调。
+   * 设置[点击事件]{@link CommonMethod#onClick(event: (event: ClickEvent) => void)}的回调。当callback为undefined时，重置点击事件的回调。
    *
-   * @param { Callback<ClickEvent> | undefined } callback - 点击事件的回调函数。
+   * @param { Callback<ClickEvent> | undefined } callback - 点击事件的回调函数，签名为 (event: ClickEvent) => void，用于在组件触发点击事件时接收点击事件对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30386,9 +30288,9 @@ declare interface UICommonEvent {
   setOnClick(callback: Callback<ClickEvent> | undefined): void;
 
   /**
-   * 设置[触摸事件]{@link CommonMethod#onTouch(event: (event: TouchEvent) => void)}的回调。
+   * 设置[触摸事件]{@link CommonMethod#onTouch(event: (event: TouchEvent) => void)}的回调。当callback为undefined时，重置触摸事件的回调。
    *
-   * @param { Callback<TouchEvent> | undefined } callback - 触摸事件的回调函数。
+   * @param { Callback<TouchEvent> | undefined } callback - 触摸事件的回调函数，签名为 (event: TouchEvent) => void，用于在组件触发触摸事件时接收触摸事件对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30398,9 +30300,9 @@ declare interface UICommonEvent {
   setOnTouch(callback: Callback<TouchEvent> | undefined): void;
 
   /**
-   * 设置[onAppear]{@link CommonMethod#onAppear}挂载显示事件的回调。
+   * 设置[onAppear]{@link CommonMethod#onAppear}挂载显示事件的回调。当callback为undefined时，重置挂载显示事件的回调。
    *
-   * @param { Callback<void> | undefined } callback - 挂载显示事件的回调函数。
+   * @param { Callback<void> | undefined } callback - 挂载显示事件的回调函数，签名为 () => void，用于组件挂载显示时触发。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30410,9 +30312,9 @@ declare interface UICommonEvent {
   setOnAppear(callback: Callback<void> | undefined): void;
 
   /**
-   * 设置[onDisAppear]{@link CommonMethod#onDisAppear}卸载消失事件的回调。
+   * 设置[onDisappear]{@link CommonMethod#onDisAppear}卸载消失事件的回调。当callback为undefined时，重置卸载消失事件的回调。
    *
-   * @param { Callback<void> | undefined } callback - 卸载消失事件的回调。
+   * @param { Callback<void> | undefined } callback - 卸载消失事件的回调函数，签名为 () => void，用于组件卸载消失时触发。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30422,9 +30324,9 @@ declare interface UICommonEvent {
   setOnDisappear(callback: Callback<void> | undefined): void;
 
   /**
-   * 设置[按键事件]{@link CommonMethod}的回调。
+   * 设置[按键事件]{@link CommonMethod}的回调。当callback为undefined时，重置按键事件的回调。
    *
-   * @param { Callback<KeyEvent> | undefined } callback - 按键事件的回调函数。
+   * @param { Callback<KeyEvent> | undefined } callback - 按键事件的回调函数，签名为 (event: KeyEvent) => void，用于在组件触发按键事件时接收按键事件对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30434,9 +30336,9 @@ declare interface UICommonEvent {
   setOnKeyEvent(callback: Callback<KeyEvent> | undefined): void;
 
   /**
-   * 设置[onFocus]{@link CommonMethod#onFocus}获焦事件的回调。
+   * 设置[onFocus]{@link CommonMethod#onFocus}获焦事件的回调。当callback为undefined时，重置获焦事件的回调。
    *
-   * @param { Callback<void> | undefined } callback - 获焦事件的回调。
+   * @param { Callback<void> | undefined } callback - 获焦事件的回调函数，签名为 () => void，用于组件获得焦点时触发。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30446,9 +30348,9 @@ declare interface UICommonEvent {
   setOnFocus(callback: Callback<void> | undefined): void;
 
   /**
-   * 设置[onBlur]{@link CommonMethod#onBlur}失焦事件的回调。
+   * 设置[onBlur]{@link CommonMethod#onBlur}失焦事件的回调。当callback为undefined时，重置失焦事件的回调。
    *
-   * @param { Callback<void> | undefined } callback - 失焦事件的回调。
+   * @param { Callback<void> | undefined } callback - 失焦事件的回调函数，签名为 () => void，用于组件失去焦点时触发。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30458,9 +30360,9 @@ declare interface UICommonEvent {
   setOnBlur(callback: Callback<void> | undefined): void;
 
   /**
-   * 设置[onHover]{@link CommonMethod#onHover}悬浮事件的回调。
+   * 设置[onHover]{@link CommonMethod#onHover}悬浮事件的回调。当callback为undefined时，重置悬浮事件的回调。
    *
-   * @param { HoverCallback | undefined } callback - 悬浮事件的回调函数。
+   * @param { HoverCallback | undefined } callback - 悬浮事件的回调函数，签名为 (isHover: boolean, event: HoverEvent) => void，用于组件进入或退出悬浮状态时接收悬浮状态和事件对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30470,9 +30372,9 @@ declare interface UICommonEvent {
   setOnHover(callback: HoverCallback | undefined): void;
 
   /**
-   * 设置[onMouse]{@link CommonMethod#onMouse}鼠标事件的回调。
+   * 设置[onMouse]{@link CommonMethod#onMouse}鼠标事件的回调。当callback为undefined时，重置鼠标事件的回调。
    *
-   * @param { Callback<MouseEvent> | undefined } callback - 鼠标事件的回调函数。
+   * @param { Callback<MouseEvent> | undefined } callback - 鼠标事件的回调函数，签名为 (event: MouseEvent) => void，用于在组件触发鼠标事件时接收鼠标事件对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30482,9 +30384,9 @@ declare interface UICommonEvent {
   setOnMouse(callback: Callback<MouseEvent> | undefined): void;
 
   /**
-   * 设置[onSizeChange]{@link CommonMethod#onSizeChange}组件区域变化事件的回调。
+   * 设置[onSizeChange]{@link CommonMethod#onSizeChange}组件区域变化事件的回调。当callback为undefined时，重置组件区域变化事件的回调。
    *
-   * @param { SizeChangeCallback | undefined } callback - 组件区域变化事件的回调函数。
+   * @param { SizeChangeCallback | undefined } callback - 组件区域变化事件的回调函数，签名为 (oldValue: SizeOptions, newValue: SizeOptions) => void，用于在组件区域尺寸发生变化时接收变化前后的尺寸信息。其中 oldValue 表示变化前的尺寸信息，newValue 表示变化后的尺寸信息。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30494,12 +30396,10 @@ declare interface UICommonEvent {
   setOnSizeChange(callback: SizeChangeCallback | undefined): void;
 
   /**
-   * 设置限制回调间隔的
-   * [onVisibleAreaChange]{@link CommonMethod#onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback)}
-   * 可见区域变化事件的回调。
+   * 设置限制回调间隔的[onVisibleAreaChange]{@link CommonMethod#onVisibleAreaChange}可见区域变化事件的回调。当event为undefined时，重置可见区域变化事件的回调。
    *
-   * @param { VisibleAreaEventOptions } options - 可见区域变化相关的参数。
-   * @param { VisibleAreaChangeCallback | undefined } event - 可见区域变化事件的回调函数。当组件可见面积与自身面积的比值接近options中设置的阈值时触发该回调。
+   * @param { VisibleAreaEventOptions } options - 可见区域变化事件的配置参数，用于设置可见面积比例阈值和期望更新间隔；当前接口的可见区域回调阈值默认包含0，当组件可见面积与自身面积的比值接近实际生效的阈值时触发 event 回调。
+   * @param { VisibleAreaChangeCallback | undefined } event - 可见区域变化事件的回调函数，签名为 (isExpanding: boolean, currentRatio: number) => void。当组件可见面积与自身面积的比值接近options中设置的阈值时触发该回调，其中 isExpanding 表示可见区域比例是否正在增大，currentRatio 表示当前可见面积与组件自身面积的比值。为undefined时，重置可见区域变化事件的回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30594,7 +30494,7 @@ declare interface UIScrollableCommonEvent extends UICommonEvent {
 }
 
 /**
- * 用于设置组件绑定的手势。
+ * 用于设置组件绑定的手势，支持为组件动态添加普通手势或并行手势，并可按手势标志移除或清除已绑定的手势，适用于运行时调整组件手势交互的场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30605,11 +30505,11 @@ declare interface UIScrollableCommonEvent extends UICommonEvent {
 declare interface UIGestureEvent {
 
   /**
-   * 添加手势。
+   * 添加手势。与addParallelGesture相比，addGesture用于为组件添加普通手势；当需要绑定可与子组件手势同时触发的手势时，建议使用addParallelGesture。
    *
-   * @param { GestureHandler<T> } gesture - 手势处理器对象。
-   * @param { GesturePriority } priority - 绑定手势的优先级。<br>默认值：GesturePriority.NORMAL
-   * @param { GestureMask } mask - 事件响应设置。<br>默认值：GestureMask.Normal
+   * @param { GestureHandler<T> } gesture - 要添加到当前组件的手势处理器对象，用于定义绑定到当前组件的普通手势行为。
+   * @param { GesturePriority } priority - 绑定手势的优先级。GesturePriority.NORMAL表示普通优先级，适用于按默认手势识别顺序处理的场景；GesturePriority.PRIORITY表示高优先级，适用于需要当前组件手势优先识别的场景。不传入时默认值为GesturePriority.NORMAL。
+   * @param { GestureMask } mask - 事件响应设置。GestureMask.Normal表示按默认事件响应策略处理，适用于当前组件手势按默认规则响应的场景；GestureMask.IgnoreInternal表示忽略内部或子组件手势响应，适用于需要避免子组件手势参与响应的场景。不传入时默认值为GestureMask.Normal。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30621,8 +30521,8 @@ declare interface UIGestureEvent {
   /**
    * 绑定可与子组件手势同时触发的手势。
    *
-   * @param { GestureHandler<T> } gesture - 手势处理器对象。
-   * @param { GestureMask } mask - 事件响应设置。<br>默认值：GestureMask.Normal
+   * @param { GestureHandler<T> } gesture - 要绑定到当前组件的手势处理器对象，用于定义可与子组件手势同时触发的手势行为。
+   * @param { GestureMask } mask - 是否屏蔽子组件手势。GestureMask.Normal表示不屏蔽子组件的手势，按照默认手势识别顺序进行识别；GestureMask.IgnoreInternal表示屏蔽子组件的手势，包括子组件上系统内置的手势，适用于绑定并行手势时需要避免子组件手势参与识别的场景。不传入时默认值为GestureMask.Normal。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30632,9 +30532,9 @@ declare interface UIGestureEvent {
   addParallelGesture<T>(gesture: GestureHandler<T>, mask?: GestureMask): void;
 
   /**
-   * 移除该组件上通过modifier绑定的设置为指定标志的手势。
+   * 移除该组件上通过modifier绑定且设置了指定标志的手势，适用于组件交互模式切换或业务状态变化时取消某个已标记手势的场景。
    *
-   * @param { string } tag - 手势处理器标志。
+   * @param { string } tag - 要移除的手势处理器标志，用于匹配并移除当前组件上通过 modifier 绑定且设置了该标志的手势。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30644,7 +30544,7 @@ declare interface UIGestureEvent {
   removeGestureByTag(tag: string): void;
 
   /**
-   * 清除该组件上通过modifier绑定的所有手势。
+   * 清除该组件上通过modifier绑定的所有手势，适用于组件交互模式切换或需要禁用全部动态手势的场景。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -30656,7 +30556,7 @@ declare interface UIGestureEvent {
 }
 
 /**
- * 开发者需要自定义class实现GestureModifier接口。
+ * GestureModifier用于封装组件手势的动态设置逻辑。开发者需自定义class实现GestureModifier接口，并在applyGesture中根据需要设置或切换组件绑定的手势。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30667,11 +30567,11 @@ declare interface UIGestureEvent {
 declare interface GestureModifier {
 
   /**
-   * 手势更新函数。
+   * 手势应用函数，适用于需要根据组件状态或用户操作动态切换手势绑定的场景。
    *
-   * 开发者可根据需要自定义实现该方法，对组件设置需要绑定的手势，支持使用if/else语法进行动态设置。若在当次手势操作过程中触发了组件上的手势动态切换，该切换效果在当次手势结束（所有手指抬起）后的下一次手势操作中生效。
+   * 开发者可根据需要自定义实现该方法，通过调用UIGestureEvent的[addGesture()]{@link UIGestureEvent#addGesture}方法对组件设置需要绑定的手势，支持使用if/else语法进行动态设置。若在当次手势操作过程中触发了组件上的手势动态切换，该切换效果在当次手势结束（所有手指抬起）后的下一次手势操作中生效。
    *
-   * @param { UIGestureEvent } event - UIGestureEvent对象，用于设置组件需要绑定的手势。
+   * @param { UIGestureEvent } event - 手势事件对象，用于设置组件需要绑定的手势。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -30704,13 +30604,7 @@ declare interface SelectionOptions {
 }
 
 /**
- * 设置对应的按键对应的走焦目的组件，缺省则遵循默认走焦规则。
- * 
- * > **说明：**
- * >
- * > 直接使用focusControl可能导致[UI上下文不明确](docroot://ui/arkts-global-interface.md#ui上下文不明确)的问题，建议使用getUIContext()获取
- * > [UIContext]{@link @ohos.arkui.UIContext:UIContext}实例，并使用
- * > [getFocusController]{@link @ohos.arkui.UIContext:UIContext#getFocusController}获取绑定实例的focusControl。
+ * 设置按键对应的走焦目的组件，缺省则遵循默认走焦规则。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30905,7 +30799,7 @@ declare interface DateRange {
 }
 
 /**
- * 输入事件拦截结果接口，用于监听器回调[InputEventListener]{@link InputEventListener}返回是否拦截的决策。
+ * 输入事件拦截结果接口，用于监听器回调[InputEventListener](#inputeventlistener)返回是否阻止事件传递的决策。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30933,16 +30827,14 @@ declare interface InputEventInterceptResult {
 
 /**
  * 输入事件监听器标识对象。
- * 
+ *
  * 此对象由系统创建并返回，作为监听器的唯一标识。
- * 
+ *
  * > **说明：**
  * >
  * > - 对象为空对象，不包含任何可访问的成员。
- * >
- * > - 开发者无法主动构造此对象，只能通过[addLocalInputEventMonitor]{@link @ohos.arkui.UIContext:UIContext.addLocalInputEventMonitor}接口注册获取。
- * >
- * > - 用于后续解除注册时验证身份。
+ * > - 开发者无法主动构造此对象，只能通过[addLocalInputEventMonitor()]{@link @ohos.arkui.UIContext:UIContext#addLocalInputEventMonitor}接口注册获取。
+ * > - 用于后续调用[removeLocalInputEventMonitor()]{@link @ohos.arkui.UIContext:UIContext#removeLocalInputEventMonitor}解除注册时验证身份。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -30954,20 +30846,12 @@ declare interface InputEventMonitor {}
 
 /**
  * 原始输入事件包装器类。
- * 
+ *
  * 提供统一的接口来访问不同类型的输入事件，确保类型安全和向后兼容性。
- * 
+ *
  * 此类封装了原始的MouseEvent、TouchEvent或KeyEvent对象，并通过类型安全的方法访问。
- * 
- * 此类为抽象类，开发者无法自行创建实例。系统会在触发输入事件监听器时自动创建实例并传递回调函数。
- * 
- * > **说明：**
- * >
- * > 由于监听器在事件派发给具体组件之前执行，事件中的一些字段将无法提供有效值：如触发对象[target]{@link EventTarget}、相对于组件的坐标
- * > [x]{@link MouseEvent#x}和[y]{@link MouseEvent#y}、[getCurrentLocalPosition]{@link TouchObject#getCurrentLocalPosition}和
- * > [stopPropagation]{@link TouchEvent#stopPropagation}方法、TouchEvent的[preventDefault]{@link TouchEvent#preventDefault}和
- * > [getHistoricalPoints]{@link TouchEvent#getHistoricalPoints}方法以及KeyEvent的[metaKey]{@link KeyEvent#metaKey}属性和
- * > [getModifierKeyState]{@link KeyEvent#getModifierKeyState}方法。
+ *
+ * 此类为抽象类，开发者无法自行创建实例。系统会在触发输入事件监听器时自动创建实例，并将实例传递给回调函数。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -31016,7 +30900,7 @@ declare abstract class RawInputEventWrapper {
   /**
    * 获取鼠标事件。
    *
-   * @returns { MouseEvent | null } 获取鼠标事件，如果是鼠标事件则返回事件对象，否则返回null。
+   * @returns { MouseEvent | null } 获取鼠标事件，如果是鼠标事件则返回事件对象，否则返回null。由于监听器在事件分发给具体组件之前执行，返回的MouseEvent中触发对象target、相对于组件的坐标x和y等字段无法提供有效值。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -31028,7 +30912,7 @@ declare abstract class RawInputEventWrapper {
   /**
    * 获取触摸事件。
    *
-   * @returns { TouchEvent | null } 获取触摸事件，如果是触摸事件则返回事件对象，否则返回null。
+   * @returns { TouchEvent | null } 获取触摸事件，如果是触摸事件则返回事件对象，否则返回null。由于监听器在事件分发给具体组件之前执行，返回的TouchEvent中getCurrentLocalPosition、stopPropagation、preventDefault和getHistoricalPoints等方法无法提供有效值。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -31040,7 +30924,7 @@ declare abstract class RawInputEventWrapper {
   /**
    * 获取按键事件。
    *
-   * @returns { KeyEvent | null } 获取按键事件，如果是触摸事件则返回事件对象，否则返回null。
+   * @returns { KeyEvent | null } 获取按键事件，如果是按键事件则返回事件对象，否则返回null。由于监听器在事件分发给具体组件之前执行，返回的KeyEvent中metaKey属性和getModifierKeyState方法无法提供有效值。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -31052,21 +30936,14 @@ declare abstract class RawInputEventWrapper {
 
 /**
  * 输入事件监听器回调函数类型。
- * 
+ *
  * > **说明：**
  * >
  * > - RawInputEventWrapper是抽象类，开发者无法使用`new`运算符创建实例。
- * >
  * > - 系统会在事件触发时自动创建实例并通过此参数传递给回调函数。
- * >
- * > - 当前回调参数event仅会封装以下原始输入事件类型：
- * > [MouseEvent]{@link MouseEvent}、[TouchEvent]{@link TouchEvent}、[KeyEvent]{@link KeyEvent}。开发者可通过
- * > [asMouseEvent]{@link RawInputEventWrapper#asMouseEvent}、[asTouchEvent]{@link RawInputEventWrapper#asTouchEvent}、
- * > [asKeyEvent]{@link RawInputEventWrapper#asKeyEvent}获取对应事件对象。
- * >
+ * > - 当前回调参数event仅会封装以下原始输入事件类型：[MouseEvent]{@link MouseEvent}、[TouchEvent]{@link TouchEvent}、[KeyEvent]{@link KeyEvent}。开发者可通过[asMouseEvent()](#asmouseevent)、[asTouchEvent()](#astouchevent)、[asKeyEvent()](#askeyevent)获取对应事件对象。
  * > - 请勿在回调中执行耗时操作（如复杂计算或网络请求），否则可能导致应用卡顿。
- * >
- * > - 监听器在UI线程中同步执行会直接阻塞事件处理流程。建议只进行简单的判断和计算。
+ * > - 监听器在UI线程中同步执行会直接阻塞事件处理流程。建议仅执行不会阻塞UI线程的本地条件判断和简单计算。
  *
  * @param { RawInputEventWrapper } event - 输入事件包装器，系统自动创建和传递，开发者无需手动创建。
  * @returns { InputEventInterceptResult } 事件拦截结果。
