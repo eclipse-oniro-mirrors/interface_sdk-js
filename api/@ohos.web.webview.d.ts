@@ -6881,7 +6881,7 @@ declare namespace webview {
      *     <br>If the value is less than 0, the value **0** is used. If the value is greater than the height of the
      *     **Web** component, the height of the **Web** component is used.
      * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
-     * @throws { BusinessError } 801 - This functionality is not supported. Possible causes:
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     <br>1. The hardware does not support the capability;
      *     <br>2. The chip does not support the capability;
      *     <br>3. A dependent service feature is not supported.
