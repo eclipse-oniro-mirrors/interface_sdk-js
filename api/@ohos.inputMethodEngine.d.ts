@@ -995,7 +995,7 @@ declare namespace inputMethodEngine {
      * failure cause based on the error information and native logs. <br>> <br> > The input method panel does not
      * support creating sub-windows. For example, the window.createWindow [Setting Application Subwindow](
      * docroot://windowmanager/application-window-fa.md# Setting Application Subwindow), <br> > [bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}
-     * <br> >, and [CustomDialog]{@link ./@internal/component/ets/custom_dialog_controller} interfaces cannot be used to
+     * <br> >, and [CustomDialog]{@link CustomDialogController} interfaces cannot be used to
      * create subwindow pop-up windows. You are advised to use a non-subwindow alternative, for example, <br> > [pop-up]
      * {@link @ohos.arkui.advanced.Dialog}, <br> >
      * [bindMenu]{@link CommonMethod#bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions)}, or
@@ -1027,7 +1027,7 @@ declare namespace inputMethodEngine {
      
      * [Setting Application Subwindow](docroot://windowmanager/application-window-fa.md# Setting Application Subwindow),
      * <br> > [bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}
-     * <br> >, and [CustomDialog]{@link ./@internal/component/ets/custom_dialog_controller} interface cannot be used to
+     * <br> >, and [CustomDialog]{@link CustomDialogController} interface cannot be used to
      * create subwindow pop-up windows. You are advised to use a non-subwindow alternative, for example, <br> > [pop-up]
      * {@link @ohos.arkui.advanced.Dialog}, <br> >
      * [bindMenu]{@link CommonMethod#bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions)}, or
