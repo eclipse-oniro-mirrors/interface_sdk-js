@@ -781,7 +781,7 @@ declare namespace cryptoFramework {
      *
      * @param { string } format - Format of the key. Supports EC keys, with the format value 'PKCS8' supported.
      *     <br>Since API version 26.0.0, RSA keys are supported, with the format values 'PKCS1' and 'PKCS8' supported.
-     *     <br>Since API version 26.0.0, ML-DSA and ML-KEM keys are supported, with the format value 'X509' supported.
+     *     <br>Since API version 26.0.0, ML-DSA and ML-KEM keys are supported, with the format value 'PKCS8' supported.
      * @returns { DataBlob } Private key data in DER encoding.
      * @throws { BusinessError } 401 - [Sync] Invalid parameters. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
@@ -2730,7 +2730,7 @@ declare namespace cryptoFramework {
     SM2_USER_ID_UINT8ARR = 105,
 
     /**
-     * Indicates whether deterministic signing is used for the ML-DSA signing and verifying process.
+     * Indicates whether deterministic signing is used for the ML-DSA signing and verifying process. If not set, the default value is **false**.
      *
      * @syscap SystemCapability.Security.CryptoFramework.Signature
      * @stagemodelonly
@@ -2740,7 +2740,7 @@ declare namespace cryptoFramework {
     ML_DSA_DETERMINISTIC_BOOL = 106,
 
     /**
-     * Indicates the mu parameter value for the ML-DSA signing and verifying process.
+     * Indicates the mu parameter value for the ML-DSA signing and verifying process. If not set, the default value is **false**. If set to **true**, the data to be signed must be a 64-byte hash.
      *
      * @syscap SystemCapability.Security.CryptoFramework.Signature
      * @stagemodelonly
@@ -2750,7 +2750,7 @@ declare namespace cryptoFramework {
     ML_DSA_MU_BOOL = 107,
 
     /**
-     * Indicates the context data for the ML-DSA signing and verifying process.
+     * Indicates the context data for the ML-DSA signing and verifying process. The maximum length is 255 bytes. It is used to identify the signing and verification scenario. This parameter does not take effect when ML_DSA_MU_BOOL is set to **true**. If not set, the default value is an empty string.
      *
      * @syscap SystemCapability.Security.CryptoFramework.Signature
      * @stagemodelonly

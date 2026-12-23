@@ -993,7 +993,7 @@ declare namespace cert {
     getSignatureAlgName(): string;
 
     /**
-     * 表示获取X.509证书签名算法的对象标识符OID（Object Identifier）。OID是由国际标准组织（ISO）的名称注册机构分配。
+     * 表示获取X.509证书签名算法的对象标识符OID（Object Identifier）。OID是由国际标准化组织（ISO）的名称注册机构分配。
      *
      * @returns { string } 表示签名算法OID。当长度超过127字节时会被截断。
      * @throws { BusinessError } 19020001 - Memory malloc failed.

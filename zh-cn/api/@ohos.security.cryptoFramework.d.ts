@@ -2570,7 +2570,7 @@ declare namespace cryptoFramework {
     SM2_USER_ID_UINT8ARR = 105,
 
     /**
-     * 指示ML-DSA签名和验证过程中是否使用确定性签名。
+     * 表示ML-DSA签名和验证过程中是否使用确定性签名。不设置时默认值为false。
      *
      * @syscap SystemCapability.Security.CryptoFramework.Signature
      * @stagemodelonly
@@ -2580,7 +2580,7 @@ declare namespace cryptoFramework {
     ML_DSA_DETERMINISTIC_BOOL = 106,
 
     /**
-     * 指示ML-DSA签名和验证过程中的mu参数值。
+     * 表示ML-DSA签名和验证过程中的mu参数值。不设置时默认值为false，设置为true时，待签名数据需是64字节的哈希。
      *
      * @syscap SystemCapability.Security.CryptoFramework.Signature
      * @stagemodelonly
@@ -2590,7 +2590,7 @@ declare namespace cryptoFramework {
     ML_DSA_MU_BOOL = 107,
 
     /**
-     * 指示ML-DSA签名和验证过程中的上下文数据。
+     * 表示ML-DSA签名和验证过程中的上下文数据。最大长度为255字节，用于标识签名验签场景，该参数在设置ML_DSA_MU_BOOL为true时无效，不设置时默认值为空字符串。
      *
      * @syscap SystemCapability.Security.CryptoFramework.Signature
      * @stagemodelonly
@@ -4539,8 +4539,9 @@ declare namespace cryptoFramework {
    *
    * <br>支持的规格详见[密钥协商规格](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。
    *
-   * @param { string } algName - 指定密钥协商算法：支持ECDH密钥协商（字符串参数如"ECC256"等），自API版本11起还支持基于Curve25519的X25519密钥协商（字符串参数"X25519"）以及DH密钥协商（字符串参数如"DH_modp1536"、"DH"等）。<br>支持的规格详见
-   *     [密钥协商规格](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。
+   * @param { string } algName - 指定密钥协商算法：支持ECDH密钥协商（字符串参数如"ECC256"等），
+   *     自API版本11起还支持基于Curve25519的X25519密钥协商（字符串参数"X25519"）以及DH密钥协商（字符串参数如"DH_modp1536"、"DH"等）。
+   *     <br>支持的规格详见[密钥协商规格](docroot://security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。
    * @returns { KeyAgreement } 返回对应算法的KeyAgreement实例。
    * @throws { BusinessError } 401 - [Sync] Invalid parameters. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
