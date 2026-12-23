@@ -2498,7 +2498,7 @@ declare interface TextPickerDialogOptionsExt extends TextPickerOptions {
    * **System API:** This is a system API.
    *
    * **Note:** When the value is **DISTORTION_AUTO**, the
-   * [MaterialType.IMMERSIVE]{@link MaterialType#IMMERSIVE} material type must be set
+   * [ImmersiveMaterial]{@link ImmersiveMaterial} material type must be set
    * for the effect to take effect, and the distortion effect is automatically applied based on the device performance
    * tier and the immersive light sensation configuration in system settings. It takes effect on high-tier devices
    * when the immersive light sensation configuration is Strong or Balanced, and does not take effect when it is Weak;
@@ -2522,7 +2522,7 @@ declare interface TextPickerDialogOptionsExt extends TextPickerOptions {
    * **System API:** This is a system API.
    *
    * **Note:** When the value is **EDGELIGHT_AUTO**, the
-   * [MaterialType.IMMERSIVE]{@link MaterialType#IMMERSIVE} material type must be set
+   * [ImmersiveMaterial]{@link ImmersiveMaterial} material type must be set
    * for the effect to take effect, and the edge light effect is automatically applied based on the device performance
    * tier and the immersive light sensation configuration in system settings. It takes effect on high-tier devices
    * when the immersive light sensation configuration is Strong or Balanced, and does not take effect when it is Weak;
