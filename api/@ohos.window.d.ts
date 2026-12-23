@@ -5714,6 +5714,7 @@ declare namespace window {
      * If WindowPosition.TOP, the current window will be at the top of all application main windows.
      * If WindowPosition.BOTTOM, the current window will be at the bottom of all application main windows.
      *
+     * @permission ohos.permission.CONTROL_DEVICE
      * @default WindowPosition.TOP
      * @syscap SystemCapability.Window.SessionManager
      * @stagemodelonly

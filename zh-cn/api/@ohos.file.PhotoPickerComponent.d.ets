@@ -879,6 +879,25 @@ export declare class PickerOptions extends photoAccessHelper.BaseSelectOptions {
    * @since 23 dynamic
    */
   isSlidingSupported?: boolean;
+  
+  /**
+   * 是否开启宫格页的日期分组视图。
+   * 开启后宫格中的资产按日粒度分段显示，同一开关对组件内所有相册统一生效。搜索结果宫格、
+   * 推荐标签宫格不支持按照日粒度分段显示。
+   * 开启本视图后宫格捏合操作
+   * [gridPinchMode]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#gridPinchMode}
+   * 配置不生效。
+   * 与排序方式的关系：配置
+   * [sortType]{@link @ohos.file.photoAccessHelper:photoAccessHelper.BaseSelectOptions#sortType}后，
+   * 按拍摄时间或添加时间排序时分组跟随显示，按文件名称或文件大小排序时则不会跟随显示。
+   * true表示开启，false表示不开启，默认值为false。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  isDateGroupView?: boolean; 
 
   /**
    * Picker宫格页滑动到边缘处的滑动效果。
@@ -1446,6 +1465,19 @@ export declare class UpdatablePickerConfigs {
    * @since 23 dynamic
    */
   isSlidingSupported?: boolean;
+    
+ /**
+   * 是否开启宫格页的日期分组视图，true表示开启，false表示不开启。本属性支持在Picker
+   * 组件生命周期内更新，更新后立即生效。
+   *
+   * 默认值：undefined。
+   *
+   * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+ isDateGroupView?: boolean;
 
   /**
    * 图片选择器组件宫格页滑动到边缘处的滑动效果。

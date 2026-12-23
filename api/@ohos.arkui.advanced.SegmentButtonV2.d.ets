@@ -78,12 +78,12 @@ export declare enum SegmentButtonV2InteractionMode {
 
 /**
  * Defines segmented button item options.
- * 
+ *
  * > **Description**
  * >
  * > 1. If both **symbol** and **icon** are configured, **symbol** takes precedence.
  * >
- * > 2. If both **symbol** and **symbolModifier** are configured with HM Symbol resources, the resources specified by 
+ * > 2. If both **symbol** and **symbolModifier** are configured with HM Symbol resources, the resources specified by
  * > **symbolModifier** take precedence.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -96,7 +96,7 @@ export declare enum SegmentButtonV2InteractionMode {
 export interface SegmentButtonV2ItemOptions {
     /**
      * Text of the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -109,7 +109,7 @@ export interface SegmentButtonV2ItemOptions {
 
     /**
      * Image icon of the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -122,7 +122,7 @@ export interface SegmentButtonV2ItemOptions {
 
     /**
      * HM Symbol icon of the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -135,11 +135,11 @@ export interface SegmentButtonV2ItemOptions {
 
     /**
      * Whether the segmented button item is available.
-     * 
+     *
      * Default value: **true**
-     * 
+     *
      * **true**: available; **false**: unavailable.
-     * 
+     *
      * If the value is **undefined**, the default value is used.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -152,7 +152,7 @@ export interface SegmentButtonV2ItemOptions {
 
     /**
      * Text modifier for the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -165,7 +165,7 @@ export interface SegmentButtonV2ItemOptions {
 
     /**
      * Style modifier for the image icon of the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -178,7 +178,7 @@ export interface SegmentButtonV2ItemOptions {
 
     /**
      * Style modifier for the HM Symbol icon of the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -192,9 +192,9 @@ export interface SegmentButtonV2ItemOptions {
     /**
      * Accessibility text of the segmented button item. For details, see
      * [accessibilityText]{@link CommonMethod#accessibilityText(value: string)}.
-     * 
+     *
      * Default value: **""**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -206,11 +206,11 @@ export interface SegmentButtonV2ItemOptions {
     accessibilityText?: ResourceStr;
 
     /**
-     * [Accessibility description]{@link CommonMethod#accessibilityDescription(value: string)} of the segmented button 
+     * [Accessibility description]{@link CommonMethod#accessibilityDescription(value: string)} of the segmented button
      * item.
-     * 
+     *
      * Default value: **""**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -224,9 +224,9 @@ export interface SegmentButtonV2ItemOptions {
     /**
      * Accessibility level of the segmented button item. For details, see
      * [accessibilityLevel]{@link CommonMethod#accessibilityLevel}.
-     * 
+     *
      * Default value: **"auto"**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -280,7 +280,7 @@ export type OnSelectedIndexesChange = (selectedIndexes: number[]) => void;
 export declare class SegmentButtonV2Item {
     /**
      * Text of the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -294,7 +294,7 @@ export declare class SegmentButtonV2Item {
 
     /**
      * Image icon of the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -308,7 +308,7 @@ export declare class SegmentButtonV2Item {
 
     /**
      * HM Symbol icon of the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -322,11 +322,11 @@ export declare class SegmentButtonV2Item {
 
     /**
      * Whether the segmented button item is enabled.
-     * 
+     *
      * Default value: **true**
-     * 
+     *
      * **true**: enabled. **false**: disabled.
-     * 
+     *
      * If the value is **undefined**, the default value is used.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -340,7 +340,7 @@ export declare class SegmentButtonV2Item {
 
     /**
      * Text modifier for the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -354,7 +354,7 @@ export declare class SegmentButtonV2Item {
 
     /**
      * Image icon modifier for the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -368,7 +368,7 @@ export declare class SegmentButtonV2Item {
 
     /**
      * HM Symbol icon modifier for the segmented button item.
-     * 
+     *
      * Default value: **undefined**
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -382,9 +382,9 @@ export declare class SegmentButtonV2Item {
 
     /**
      * [Accessibility text]{@link CommonMethod#accessibilityText(value: string)} of the segmented button item.
-     * 
+     *
      * Default value: **""**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -397,11 +397,11 @@ export declare class SegmentButtonV2Item {
     accessibilityText?: ResourceStr;
 
     /**
-     * [Accessibility description]{@link CommonMethod#accessibilityDescription(value: string)} of the segmented button 
+     * [Accessibility description]{@link CommonMethod#accessibilityDescription(value: string)} of the segmented button
      * item.
-     * 
+     *
      * Default value: **""**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -415,11 +415,11 @@ export declare class SegmentButtonV2Item {
 
     /**
      * Accessibility level of the segmented button item [accessibilityLevel]{@link CommonMethod#accessibilityLevel}.
-     * 
+     *
      * Default value: **"auto"**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
-     * 
+     *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @crossplatform
@@ -513,9 +513,9 @@ export declare class SegmentButtonV2Items extends Array<SegmentButtonV2Item> {
 export declare struct TabSegmentButtonV2 {
     /**
      * Items of the segmented button.
-     * 
+     *
      * When the value is **undefined**, no option information is displayed.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -531,9 +531,9 @@ export declare struct TabSegmentButtonV2 {
     /**
      * Index of the selected option in the segmented button. The first item is numbered 0, and subsequent items increase
      * sequentially.
-     * 
+     *
      * Value range: [0, items length - 1]
-     * 
+     *
      * When the value is **undefined**, no option is selected. When a valid value (including **0**) is passed, the
      * option at the corresponding index is selected. When the value is greater than items length - 1, the item at index
      * items length - 1 is selected. When the value is less than 0, the item at index 0 is selected.
@@ -582,16 +582,16 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Minimum font scale multiplier for the text size of the segmented button item.
-     * 
+     *
      * Value range: [0, 1]
-     * 
+     *
      * Default value: **0**
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * If the set minimum font scale value is less than 0, the value **0** is used. If the set minimum font scale value
      * is greater than 1, the value **1** is used. Abnormal values do not take effect by default.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -605,16 +605,16 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Maximum font scale multiplier for the text size of the segmented button item.
-     * 
+     *
      * Value range: [1, 2]
-     * 
+     *
      * Default value: **1**
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * If the set value is less than 1, the value **1** is used. If the set value is greater than 2, the value **2** is
      * used. Abnormal values do not take effect by default.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -628,15 +628,15 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Spacing between segmented button items.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `LengthMetrics.vp(0)`
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * Percentage types are not supported. Abnormal values are processed as the default value.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -650,17 +650,17 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Font size of the unselected option in the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `14fp`
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * Percentage types are not supported. Abnormal values are processed as the default value.
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontSize** attribute, **itemFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -674,17 +674,17 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Font size of the selected option in the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `14fp`
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * Percentage types are not supported. Abnormal values are processed as the default value.
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontSize** attribute, **itemSelectedFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -698,15 +698,15 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Font color of the unselected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontColor** attribute, **itemFontColor** does not take effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -724,15 +724,15 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Font color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontColor** attribute, **itemSelectedFontColor** does not take effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -750,15 +750,15 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Font weight of the unselected option in the segmented button.
-     * 
+     *
      * Default value: **FontWeight.Medium**
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontWeight** attribute, **itemFontWeight** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -772,16 +772,16 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Font weight of the selected option in the segmented button.
-     * 
+     *
      * Default value: **FontWeight.Medium**
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontWeight** attribute, **itemSelectedFontWeight** does not take
      * effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -795,13 +795,13 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Corner radius of the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `$r('sys.float.segment_button_v2_selected_corner_radius')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -815,11 +815,11 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Background color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.segment_button_v2_tab_selected_item_background')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -833,18 +833,18 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Size of the image icon in the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `{ width: LengthMetrics.vp(24), height: LengthMetrics.vp(24) }`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **iconModifier**\/**width** or **height** attribute, **itemIconSize** does not take
      * effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -858,15 +858,15 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Icon color of the unselected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **iconModifier**\/**fillColor** attribute, **itemIconFillColor** does not take effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -884,16 +884,16 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Icon color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **iconModifier**\/**fillColor** attribute, **itemSelectedIconFillColor** does not take
      * effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -911,17 +911,17 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Size of the HM Symbol type icon in the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `20fp`
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * Percentage types are not supported. Abnormal values are processed as the default value.
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontSize** attribute, **itemSymbolFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -935,15 +935,15 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Color of the HM Symbol type icon for the unselected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontColor** attribute, **itemSymbolFontColor** does not take effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -961,16 +961,16 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Color of the HM Symbol type icon for the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontColor** attribute, **itemSelectedSymbolFontColor** does not take
      * effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -988,17 +988,17 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Minimum height of the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value:
-     * 
+     *
      * When there are only text-only or icon-only options:
      * `$r('sys.float.segment_button_v2_singleline_selected_height')`; when there are mixed icon and text items:
      * `$r('sys.float.segment_button_v2_doubleline_selected_height')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1012,12 +1012,12 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Padding of the segmented button item.
-     * 
-     * Default value: 
+     *
+     * Default value:
      * `{ top: LengthMetrics.resource($r('sys.float.padding_level2')), bottom: LengthMetrics.resource($r('sys.float.padding_level2')), start: LengthMetrics.resource($r('sys.float.padding_level4')), end: LengthMetrics.resource($r('sys.float.padding_level4')) }`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1031,11 +1031,11 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Shadow of the segmented button item.
-     * 
+     *
      * Default value: **ShadowStyle.OUTER_DEFAULT_XS**
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1049,11 +1049,11 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Background color of the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.segment_button_v2_tab_button_background')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1067,9 +1067,9 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Blur material of the segmented button background.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1083,9 +1083,9 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Blur material parameters of the segmented button background.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1099,9 +1099,9 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Background effect parameters of the segmented button.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1115,13 +1115,13 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Corner radius of the segmented button background.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `$r('sys.float.segment_button_v2_background_corner_radius')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1135,15 +1135,15 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Minimum height of the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: when there are only text-only or icon-only options:
      * `$r('sys.float.segment_button_v2_singleline_background_height')`; when there are mixed icon and text items:
      * `$r('sys.float.segment_button_v2_doubleline_background_height')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1157,13 +1157,13 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Padding of the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `$r('sys.float.padding_level1')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1177,11 +1177,11 @@ export declare struct TabSegmentButtonV2 {
 
     /**
      * Layout direction of the segmented button.
-     * 
+     *
      * Default value: **Direction.Auto**
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1310,9 +1310,9 @@ export declare struct TabSegmentButtonV2 {
 export declare struct CapsuleSegmentButtonV2 {
     /**
      * Items of the segmented button.
-     * 
+     *
      * When the value is **undefined**, no item information is displayed.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1328,9 +1328,9 @@ export declare struct CapsuleSegmentButtonV2 {
     /**
      * Index of the selected option in the segmented button. The first item is numbered 0, and subsequent items are
      * numbered sequentially.
-     * 
+     *
      * Value range: [0, items length - 1]
-     * 
+     *
      * When the value is **undefined**, no option is selected. When a valid value (including **0**) is passed, the
      * option at the corresponding index is selected. When the value is greater than items length - 1, the item at index
      * items length - 1 is selected. When the value is less than 0, the item at index 0 is selected.
@@ -1379,16 +1379,16 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Minimum font scale multiplier for the text size of the segmented button item.
-     * 
+     *
      * Value range: [0, 1]
-     * 
+     *
      * Default value: **0**
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * If the set minimum font scale value is less than 0, the value **0** is used. If the set minimum font scale value
      * is greater than 1, the value **1** is used. Abnormal values do not take effect by default.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1402,16 +1402,16 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Maximum font scale multiplier for the text size of the segmented button item.
-     * 
+     *
      * Value range: [1, 2]
-     * 
+     *
      * Default value: **1**
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * If the set value is less than 1, the value **1** is used. If the set value is greater than 2, the value **2** is
      * used. Abnormal values do not take effect by default.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1425,15 +1425,15 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Spacing between segmented button items.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `LengthMetrics.vp(0)`
-     * 
+     *
      * **Note:**
-     * 
+     *
      * Percentage types are not supported. Abnormal values are handled as the default value.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1447,15 +1447,15 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Font color of the unselected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontColor** attribute, **itemFontColor** does not take effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -1473,15 +1473,15 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Font color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_on_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontColor** attribute, **itemSelectedFontColor** does not take effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -1499,17 +1499,17 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Font size of the unselected option in the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `14fp`
-     * 
+     *
      * **Note:**
-     * 
+     *
      * Percentage types are not supported. Abnormal values are handled as the default value.
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontSize** attribute, **itemFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1523,17 +1523,17 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Font size of the selected option in the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `14fp`
-     * 
+     *
      * **Note:**
-     * 
+     *
      * Percentage types are not supported. Abnormal values are handled as the default value.
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontSize** attribute, **itemSelectedFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1547,15 +1547,15 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Font weight of the unselected option in the segmented button.
-     * 
+     *
      * Default value: **FontWeight.Medium**
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontWeight** attribute, **itemFontWeight** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1569,16 +1569,16 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Font weight of the selected option in the segmented button.
-     * 
+     *
      * Default value: **FontWeight.Medium**
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontWeight** attribute, **itemSelectedFontWeight** does not take
      * effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1592,13 +1592,13 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Corner radius of the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `$r('sys.float.segment_button_v2_selected_corner_radius')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1612,11 +1612,11 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Background color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.comp_background_emphasize')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1630,18 +1630,18 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Size of the image icon in the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `{ width: LengthMetrics.vp(24), height: LengthMetrics.vp(24) }`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **iconModifier**\/**width** or **height** attribute, **itemIconSize** does not take
      * effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1655,15 +1655,15 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Icon color of the unselected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **iconModifier**\/**fillColor** attribute, **itemIconFillColor** does not take effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -1681,16 +1681,16 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Icon color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_on_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **iconModifier**\/**fillColor** attribute, **itemSelectedIconFillColor** does not take
      * effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -1708,17 +1708,17 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Size of the HM Symbol-type icon in the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `20fp`
-     * 
+     *
      * **Note:**
-     * 
+     *
      * Percentage types are not supported. Abnormal values are handled as the default value.
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontSize** attribute, **itemSymbolFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1732,15 +1732,15 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * HM Symbol-type icon color of the unselected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontColor** attribute, **itemSymbolFontColor** does not take effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -1758,16 +1758,16 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * HM Symbol-type icon color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_on_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * **Note:**
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontColor** attribute, **itemSelectedSymbolFontColor** does not take
      * effect.
-     * 
+     *
      * When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses
      * a special system resource that supports color inversion, and the color automatically adapts to the inverted color
      * of the material background.
@@ -1785,17 +1785,17 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Minimum height of the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value:
-     * 
+     *
      * When there are only text-only or icon-only options:
      * `$r('sys.float.segment_button_v2_singleline_selected_height')`; when there are mixed icon and text items:
      * `$r('sys.float.segment_button_v2_doubleline_selected_height')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1809,12 +1809,12 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Padding of the segmented button item.
-     * 
-     * Default value: 
+     *
+     * Default value:
      * `{ top: LengthMetrics.resource($r('sys.float.padding_level2')), bottom: LengthMetrics.resource($r('sys.float.padding_level2')), start: LengthMetrics.resource($r('sys.float.padding_level4')), end: LengthMetrics.resource($r('sys.float.padding_level4')) }`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1828,11 +1828,11 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Shadow of the segmented button item.
-     * 
+     *
      * Default value: **ShadowStyle.OUTER_DEFAULT_XS**
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1846,11 +1846,11 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Background color of the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.segment_button_v2_tab_button_background')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1864,9 +1864,9 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Blur material of the segmented button background.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1880,9 +1880,9 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Blur material parameters of the segmented button background.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1896,9 +1896,9 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Background effect parameters of the segmented button.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1912,13 +1912,13 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Corner radius of the segmented button background.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `$r('sys.float.segment_button_v2_background_corner_radius')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1932,15 +1932,15 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Minimum height of the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: when there are only text-only or icon-only options:
      * `$r('sys.float.segment_button_v2_singleline_background_height')`; when there are mixed icon and text items:
      * `$r('sys.float.segment_button_v2_doubleline_background_height')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1954,13 +1954,13 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Padding of the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `$r('sys.float.padding_level1')`
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1974,11 +1974,11 @@ export declare struct CapsuleSegmentButtonV2 {
 
     /**
      * Layout direction of the segmented button.
-     * 
+     *
      * Default value: **Direction.Auto**
-     * 
+     *
      * If the value is out of range, the default value is used.
-     * 
+     *
      * This member is read-only and cannot be changed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2099,9 +2099,9 @@ export declare struct CapsuleSegmentButtonV2 {
 export declare struct MultiCapsuleSegmentButtonV2 {
     /**
      * Items of the segmented button.
-     * 
+     *
      * When the value is **undefined**, no option information is displayed.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2117,16 +2117,16 @@ export declare struct MultiCapsuleSegmentButtonV2 {
     /**
      * Indexes for the selected items of the segmented button. The first item is numbered 0, and subsequent items are
      * numbered sequentially.
-     * 
+     *
      * When the value is **undefined**, no option is selected.
-     * 
+     *
      * NOTE
-     * 
+     *
      * Only valid button numbers are supported (the first button is numbered 0, and subsequent buttons are numbered
      * sequentially. Value range: [0, items length - 1]). If no item is selected, an empty array `[]` can be passed.
      * When an invalid number (less than 0 or greater than items length - 1) is passed, the corresponding option is not
      * selected.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2169,16 +2169,16 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Minimum font scale factor for the text size of segmented button items.
-     * 
+     *
      * Value range: [0, 1]
-     * 
+     *
      * Default value: **0**
-     * 
+     *
      * NOTE
-     * 
+     *
      * When the set minimum font scale value is less than 0, the value **0** is used. When the set minimum font scale
      * value is greater than 1, the value **1** is used. Abnormal values do not take effect by default.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2192,16 +2192,16 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Maximum font scale factor for the text size of segmented button items.
-     * 
+     *
      * Value range: [1, 2]
-     * 
+     *
      * Default value: **1**
-     * 
+     *
      * NOTE
-     * 
+     *
      * When the set value is less than 1, the value **1** is used. When the set value is greater than 2, the value **2**
      * is used. Abnormal values do not take effect by default.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2215,15 +2215,15 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Space between segmented button items.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: **LengthMetrics.vp(1)**
-     * 
+     *
      * **NOTE**
-     * 
+     *
      * Percentage values are not supported. If an invalid value is set, the default value is used.
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2237,15 +2237,15 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Font color of unselected options in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontColor** attribute, **itemFontColor** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2259,15 +2259,15 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Font color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_on_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontColor** attribute, **itemSelectedFontColor** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2281,17 +2281,17 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Font size of unselected options in the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `14fp`
-     * 
+     *
      * NOTE
-     * 
+     *
      * Percentage type is not supported. Abnormal values are processed as the default value.
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontSize** attribute, **itemFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2305,17 +2305,17 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Font size of the selected option in the segmented button.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `14fp`
-     * 
+     *
      * NOTE
-     * 
+     *
      * Percentage type is not supported. Abnormal values are processed as the default value.
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontSize** attribute, **itemSelectedFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2329,15 +2329,15 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Font weight of unselected options in the segmented button.
-     * 
+     *
      * Default value: **FontWeight.Medium**
-     * 
+     *
      * Values outside the value range are processed as the default value.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontWeight** attribute, **itemFontWeight** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2351,16 +2351,16 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Font weight of the selected option in the segmented button.
-     * 
+     *
      * Default value: **FontWeight.Medium**
-     * 
+     *
      * Values outside the value range are processed as the default value.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **textModifier**\/**fontWeight** attribute, **itemSelectedFontWeight** does not take
      * effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2374,13 +2374,13 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Border radius of segmented button items.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: **$r('sys.float.segment_button_v2_multi_corner_radius')**
-     * 
+     *
      * If the value is out of the range, the default value is used.
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2394,11 +2394,11 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Background color of unselected segmented button items.
-     * 
+     *
      * Default value: **$r('sys.color.segment_button_v2_multi_capsule_button_background')**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2412,9 +2412,9 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Background effect of segmented button items.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2425,12 +2425,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
      */
     @Param
     readonly itemBackgroundEffect?: BackgroundEffectOptions;
-    
+
     /**
      * Background blur style of segmented button items.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2441,12 +2441,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
      */
     @Param
     readonly itemBackgroundBlurStyle?: BlurStyle;
-    
+
     /**
      * Background blur style options of segmented button items.
-     * 
+     *
      * Default value: **undefined**
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2460,11 +2460,11 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Background color of the selected segmented button item.
-     * 
+     *
      * Default value: **$r('sys.color.comp_background_emphasize')**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2478,17 +2478,17 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Size of image icons in segmented button items.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `{ width: LengthMetrics.vp(24), height: LengthMetrics.vp(24) }`
-     * 
+     *
      * Values outside the value range are processed as the default value.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **iconModifier**\/**width** or height attribute, **itemIconSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2502,15 +2502,15 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Icon color of unselected options in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **iconModifier**\/**fillColor** attribute, **itemIconFillColor** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2524,16 +2524,16 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Icon color of the selected option in the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_on_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **iconModifier**\/**fillColor** attribute, **itemSelectedIconFillColor** does not take
      * effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2547,17 +2547,17 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Size of HM Symbol-type icons in segmented button items.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value: `20fp`
-     * 
+     *
      * NOTE
-     * 
+     *
      * Percentage type is not supported. Abnormal values are processed as the default value.
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontSize** attribute, **itemSymbolFontSize** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2571,15 +2571,15 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Color of HM Symbol-type icons in unselected options of the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_secondary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontColor** attribute, **itemSymbolFontColor** does not take effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2593,16 +2593,16 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Color of HM Symbol-type icons in the selected option of the segmented button.
-     * 
+     *
      * Default value: `$r('sys.color.font_on_primary')`
-     * 
+     *
      * When the value is **undefined**, the default value is used.
-     * 
+     *
      * NOTE
-     * 
+     *
      * When **items** sets the **symbolModifier**\/**fontColor** attribute, **itemSelectedSymbolFontColor** does not take
      * effect.
-     * 
+     *
      * This member is read-only and cannot be modified.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2616,16 +2616,16 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
      /**
      * Minimum height of the segmented button item.
-     * 
+     *
      * Value range: [0, +∞)
-     * 
+     *
      * Default value:
-     * 
+     *
      * **$r('sys.float.segment_button_v2_singleline_selected_height')** for text-only buttons and icon-only buttons, and
      * **$r('sys.float.segment_button_v2_doubleline_selected_height')** for text+icon buttons.
-     * 
+     *
      * If the value is out of the range, the default value is used.
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2639,12 +2639,12 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Padding of the segmented button item.
-     * 
-     * Default value: 
+     *
+     * Default value:
      * **{top: LengthMetrics.resource ($r('sys.float.padding_level2')), bottom: LengthMetrics.resource ($r('sys.float.padding_level2')), start: LengthMetrics.resource($r('sys.float.padding_level4')), end: LengthMetrics.resource($r('sys.float.padding_level4'))}**
-     * 
+     *
      * If the value is **undefined**, the default value is used.
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2658,11 +2658,11 @@ export declare struct MultiCapsuleSegmentButtonV2 {
 
     /**
      * Language direction of the segmented button.
-     * 
+     *
      * Default value: **Direction.Auto**
-     * 
+     *
      * If the value is out of the range, the default value is used.
-     * 
+     *
      * This property is read-only.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full

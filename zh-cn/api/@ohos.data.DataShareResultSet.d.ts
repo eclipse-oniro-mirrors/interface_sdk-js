@@ -416,4 +416,37 @@ export default interface DataShareResultSet {
    * @since 23 static
    */
   getDataType(columnIndex: int): DataType;
+
+  /**
+   * 获取指定行中所有列的值。调用getRows会自动移动到结果集当前行到本次获取结束位置的下一行。
+   *
+   * @param { int } maxCount - 指定需要获取的最大行数。
+   * @param { int } position - 表示获取数据的起始位置。默认从当前行开始获取。
+   * @returns { Promise<ValuesBucket[]> } 返回获取指定行的所有列数据。
+   * @throws { BusinessError } 202 - Not System Application.
+   * @throws { BusinessError } 15600000 - Internal error. Possible causes: System error.
+   * @throws { BusinessError } 15600001 - The DataShareResultSet instance is already closed.
+   * @throws { BusinessError } 15600002 - The DataShareResultSet is empty or the row index is out of bounds.
+   * @throws { BusinessError } 15600003 - Invalid arguments. Possible causes: The input arguments are out of the valid range.
+   * @syscap SystemCapability.DistributedDataManager.DataShare.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  getRows(maxCount: int, position?: int): Promise<ValuesBucket[]>;
+
+  /**
+   * 获取当前行所有列的值。
+   *
+   * @returns { ValuesBucket } 返回当前行中所有列的值。
+   * @throws { BusinessError } 202 - Not System Application.
+   * @throws { BusinessError } 15600000 - Internal error. Possible causes: System error.
+   * @throws { BusinessError } 15600001 - The DataShareResultSet instance is already closed.
+   * @throws { BusinessError } 15600002 - The DataShareResultSet is empty or the row index is out of bounds.
+   * @syscap SystemCapability.DistributedDataManager.DataShare.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  getRow(): ValuesBucket;
 }

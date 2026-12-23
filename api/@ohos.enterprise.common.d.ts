@@ -508,7 +508,16 @@ declare namespace common {
      * @stagemodelonly
      * @since 26.0.1
      */
-    SUPER_PRIVACY = 9
+    SUPER_PRIVACY = 9,
+
+    /**
+     * Enhanced information capacity
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    ADVANCED_MESSAGE = 10
   }
 
   /**

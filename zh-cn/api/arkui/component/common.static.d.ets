@@ -2296,6 +2296,7 @@ export declare interface VerticalAlignParam {
      * 设置作为锚点的组件的id值。
      *
      * Anonymous Object Rectification
+     *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -2305,6 +2306,7 @@ export declare interface VerticalAlignParam {
      * 设置相对于锚点组件的纵向对齐方式。
      *
      * Anonymous Object Rectification
+     *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -2324,6 +2326,7 @@ export declare interface HorizontalAlignParam {
      * 设置作为锚点的组件的id值。
      *
      * Anonymous Object Rectification
+     *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -2333,6 +2336,7 @@ export declare interface HorizontalAlignParam {
      * 设置相对于锚点组件的水平对齐方式。
      *
      * Anonymous Object Rectification
+     *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -2524,7 +2528,6 @@ export declare interface LocalizedAlignRuleOptions {
 /**
  * 定义链的风格，支持attributeModifier动态设置属性方法。
  *
- * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -4367,7 +4370,6 @@ export declare enum SafeAreaType {
 /**
  * 扩展安全区域的边缘。
  *
- * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -4577,7 +4579,6 @@ export declare enum LayoutSafeAreaType {
 /**
  * 扩展安全区域的边缘。
  *
- * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -4935,8 +4936,6 @@ export declare class LayoutPolicy {
     /**
      * 当前组件自适应父组件布局时，其大小与父组件内容区相等，不包括padding，border和safeAreaPadding。适用于需要组件填满父容器内容区的场景，例如列表项、卡片容器等。
      *
-     * @readonly
-     * @static
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4946,8 +4945,6 @@ export declare class LayoutPolicy {
     /**
      * 当前组件自适应子组件（内容）时，其大小与子组件（内容）相等，并且其大小受父组件内容区大小约束。适用于需要根据内容自动调整大小但不能超出父容器的场景，例如文本容器、弹窗内容区等。
      *
-     * @readonly
-     * @static
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4957,8 +4954,6 @@ export declare class LayoutPolicy {
     /**
      * 当前组件自适应子组件（内容）时，其大小与子组件（内容）相等，并且其大小不受父组件内容区大小约束。适用于需要根据内容自动调整大小且可以超出父容器的场景，例如悬浮提示、下拉菜单等。
      *
-     * @readonly
-     * @static
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -15628,7 +15623,6 @@ export declare interface MotionBlurOptions {
 /**
  * 父组件（自定义组件）布局信息。
  *
- * @extends SizeResult
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -15817,7 +15811,6 @@ export declare interface SizeResult {
 /**
  * 测量后的组件布局信息。
  *
- * @extends SizeResult
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static

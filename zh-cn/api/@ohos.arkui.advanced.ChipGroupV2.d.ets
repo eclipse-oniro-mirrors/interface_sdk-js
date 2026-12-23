@@ -59,7 +59,7 @@ import {
 import uiMaterial from './@ohos.arkui.uiMaterial';
 
 /**
- * ChipGroupV2ItemConfig定义每个ChipV2的非通用属性配置。
+ * ChipGroupV2ItemConfig定义每个ChipV2的特定属性配置。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -347,9 +347,9 @@ export declare class ChipGroupV2Item {
   public closeIcon?: ChipV2CloseConfig;
 
   /**
-   * ChipGroupV2中ChipV2项的无障碍描述。此描述用于向用户详细解释ChipGroupV2中ChipV2项，开发人员应为ChipGroupV2中ChipV2项的属性提供较为详尽的文本说明，以协助用户理解即将执行的操作及
-   * 其可能产生的结果，特别是当这些结果无法仅从ChipGroupV2中ChipV2项的属性和无障碍文本中直接获知时。如果ChipGroupV2中ChipV2项同时具备文本属性和无障碍说明属性，当ChipGroupV2中ChipV2
-   * 项被选中时，系统将首先播报ChipGroupV2中ChipV2项的文本属性，随后播报无障碍说明属性的内容。
+   * 无障碍描述。用于向用户详细解释组件，开发人员应为该属性提供较为详尽的文本说明，以协助用户理解即将执行的操作及
+   * 其可能产生的结果，特别是当这些结果无法仅从组件的属性和无障碍文本中直接获知时。如果组件同时具备文本属性和无障碍说明属性，
+   * 当组件被选中时，系统将首先播报组件的文本属性，随后播报无障碍说明属性的内容。
    *
    * 默认值：空字符串。
    *
@@ -365,17 +365,17 @@ export declare class ChipGroupV2Item {
   public accessibilityDescription?: ResourceStr;
 
   /**
-   * ChipGroupV2中ChipV2项无障碍重要性。用于控制ChipGroupV2中ChipV2项是否可被无障碍辅助服务所识别。
+   * 无障碍重要性。用于控制组件是否可被无障碍辅助服务所识别。
    *
    * 支持的值为：
    *
-   * "auto"：ChipGroupV2中ChipV2项会转换为"yes"。
+   * "auto"：当前组件会转换为"yes"。
    *
-   * "yes"：ChipGroupV2中ChipV2项可被无障碍辅助服务所识别。
+   * "yes"：当前组件可被无障碍辅助服务所识别。
    *
-   * "no"：ChipGroupV2中ChipV2项不可被无障碍辅助服务所识别。
+   * "no"：当前组件不可被无障碍辅助服务所识别。
    *
-   * "no-hide-descendants"：ChipGroupV2中ChipV2项及其所有子组件不可被无障碍辅助服务所识别。
+   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。
    * 
    * 传入不在支持范围内的值时，按默认值处理。
    *
@@ -407,7 +407,7 @@ export declare class ChipGroupV2Item {
 }
 
 /**
- * ChipGroupV2Items定义了ChipGroupV2项的数组类。
+ * ChipGroupV2Items定义了ChipGroupV2项的数组类，继承自Array<ChipGroupV2Item>。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -517,7 +517,8 @@ export interface ChipGroupV2ItemStyleConfig {
   selectedBackgroundColor?: ColorMetrics;
 
   /**
-   * 设置组件系统材质样式。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
+   * 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。
+   * 不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
    * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
    * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
    * [materialFilter]{@link CommonMethod#materialFilter}。
@@ -563,7 +564,7 @@ export interface ChipGroupV2ItemStyleConfig {
 }
 
 /**
- * ChipGroupV2ItemStyleConfig定义了ChipV2的共通属性配置。
+ * ChipGroupV2ItemStyle定义了ChipV2的共通属性类。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -653,7 +654,8 @@ export declare class ChipGroupV2ItemStyle {
   public selectedBackgroundColor?: ColorMetrics;
 
   /**
-   * 设置组件系统材质样式。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
+   * 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。
+   * 不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
    * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
    * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
    * [materialFilter]{@link CommonMethod#materialFilter}。
@@ -670,7 +672,8 @@ export declare class ChipGroupV2ItemStyle {
   public backgroundSystemMaterial?: uiMaterial.Material;
 
   /**
-   * 设置组件选中状态下的系统材质样式。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。不同材质具有不同的效果，能够影响组件的背景色
+   * 设置组件选中状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。
+   * 设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。不同材质具有不同的效果，能够影响组件的背景色
    * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
    * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
    * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
@@ -796,7 +799,7 @@ export interface ChipGroupV2SpaceConfig {
 @ObservedV2
 export declare class ChipGroupV2Space {
   /**
-   * ChipV2与ChipV2之间的间距（不支持百分比）。
+   * ChipV2与ChipV2之间的间距（不支持百分比）。增大间距会使相邻ChipV2之间更分散，整体布局更宽松；减小间距会使ChipV2更紧凑。
    *
    * 取值范围：
    *
@@ -1168,8 +1171,8 @@ export declare class ChipGroupV2Padding {
 }
 
 /**
- * ChipGroupV2IconGroupSuffix用于在ChipGroupV2组件最右侧显示自定义内容，
- 支持配置Image图标、Symbol图标或Symbol图标配置项，以及图标背景材质样式，适用于需要在标签组尾部添加额外操作入口的场景。
+ * ChipGroupV2IconGroupSuffix用于在ChipGroupV2组件最右侧显示自定义内容，支持配置Image图标、Symbol图标或Symbol图标配置项，
+ * 以及图标背景材质样式，适用于需要在标签组尾部添加额外操作入口的场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1198,7 +1201,8 @@ export declare struct ChipGroupV2IconGroupSuffix {
   items: Array<ChipGroupV2IconItemConfig | SymbolGlyphModifier | ChipGroupV2SymbolItemConfig>;
 
   /**
-   * 设置组件系统材质样式。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
+   * 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。
+   * 不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
    * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
    * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
    * [materialFilter]{@link CommonMethod#materialFilter}。
@@ -1281,7 +1285,7 @@ export declare struct ChipGroupV2 {
    * 值为undefined时，按默认值处理。
    *
    * 图标填充色（[fillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}和
-   * [activatedFillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}）的设置与对应的字体颜色保持一致：未选中状态下fillColor与
+   * [activatedFillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}）的设置与对应的文字颜色保持一致：未选中状态下fillColor与
    * [fontColor]{@link ChipGroupV2ItemStyleConfig}保持一致，选中状态下activatedFillColor与
    * [selectedFontColor]{@link ChipGroupV2ItemStyleConfig}保持一致。如果需要设置不同的颜色，可以在传入items时使用
    * [prefixSymbolIcon]{@link ChipGroupV2ItemConfig}和[suffixSymbolIcon]{@link ChipGroupV2ItemConfig}。
@@ -1403,7 +1407,10 @@ export declare struct ChipGroupV2 {
   onChange?: Callback<Array<number>>;
 
   /**
-   * ChipGroupV2Items变更回调方法。
+   * ChipGroupV2Items变更回调方法，用于响应items变化。当需要感知ChipGroupV2内容变化并同步业务数据时传入此回调。<br>
+   * 触发场景：用户关闭[ChipV2]{@link @ohos.arkui.advanced.ChipV2:ChipV2}导致ChipV2被删除时触发，开发者主动修改items时不会触发该回调。
+   * 回调参数为当前生效的items数组，组件不修改开发者传入的items，仅通知生效的数组。<br>
+   * 默认值：undefined，不触发事件。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

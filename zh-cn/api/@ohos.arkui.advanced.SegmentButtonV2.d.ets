@@ -436,6 +436,8 @@ export declare class SegmentButtonV2Item {
    * 检查分段按钮选项是否已配置文本和图标。与[hasHybrid]{@link SegmentButtonV2Items#hasHybrid}的区别：hasHybrid用于检查整个选项集合是否包含图文混合选项，本接口用于检查单个选
    * 项是否已配置文本和图标。
    *
+   * @returns { boolean } 选项是否有图文混合配置。<br>
+   *     true：有图文混合配置；false：无图文混合配置。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -471,7 +473,9 @@ export declare class SegmentButtonV2Items extends Array<SegmentButtonV2Item> {
 
   /**
    * 是否包含图文混合选项。
-   *
+   * 
+   * @returns { boolean } 是否包含图文混合选项。<br>
+   *     true：有图文混合选项；false：无图文混合选项。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -698,7 +702,7 @@ export declare struct TabSegmentButtonV2 {
   /**
    * 配置分段按钮非选中选项的字体颜色。
    *
-   * 默认值：`$r('sys.color.font_secondary')`
+   * 默认值：`$r('sys.color.font_primary')`
    *
    * 值为undefined时，按默认值处理。
    *
@@ -1170,13 +1174,12 @@ export declare struct TabSegmentButtonV2 {
   readonly backgroundSystemMaterial?: uiMaterial.Material;
 
   /**
-   * 设置分段按钮的拖拽交互模式。
-   *
-   * 未配置时，启用系统材质的场景使用跟手拖拽，非系统材质场景使用普通拖拽，保持原有行为。
-   * 非系统材质场景显式设置普通拖拽、系统材质场景显式设置跟手拖拽，均保持原有行为。
-   * 非系统材质场景设置跟手拖拽时，不新增材质形变或点光源。
-   * 系统材质场景设置普通拖拽时，仅改变拖拽位移和选中更新方式；材质外观、背板缩放、微量位移、选中项形变及已配置光效保持原有行为。
-   * 未配置、undefined或非法值均使用默认模式。
+   * 分段按钮的拖拽交互模式。<br>
+   * 默认值：undefined<br>未设置、值为undefined或非法值时，配置了backgroundSystemMaterial则使用跟手拖拽，否则使用普通拖拽。<br>
+   * 切换拖拽模式不改变原材质外观、背景板缩放和微量位移、选中项形变或配置的光源效果。未配置backgroundSystemMaterial时，跟手拖拽不会增加材质效果。<br>
+   * 拖拽不触发onItemClicked。<br>
+   * 选中项更新通过$selectedIndex回调通知，需要由父组件更新selectedIndex，或使用!!进行双向绑定。<br>
+   * 该成员只读，不支持更改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

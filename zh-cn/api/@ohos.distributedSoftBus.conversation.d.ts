@@ -108,7 +108,7 @@ declare namespace conversation {
   /**
    * 获取可信设备列表。典型使用场景包括：跨设备数据发送前查询可用目标设备。
    *
-   * @permission 必选权限ohos.permission.DISTRIBUTED_DATASYNC，可选权限ohos.permission.sec.ACCESS_UDID。
+   * @permission ohos.permission.DISTRIBUTED_DATASYNC (mandatory); ohos.permission.sec.ACCESS_UDID (optional)
    * @returns { DeviceNodeInfo[] } 获取到的设备信息列表。配置了`ohos.permission.sec.ACCESS_UDID`权限时，返回的设备信息中的`udid`字段才有效，否则为空字符串。
    * @throws { BusinessError } 201 - Permission denied. The application does not have the required permission to
    *     access distributed data.

@@ -797,7 +797,7 @@ declare namespace restrictions {
     PRINT = 4,
 
     /**
-     * MTP client capability (including read and write capabilities). Currently, it is supported only on PC/2-in-1
+     * MTP client capability (including write capabilities only). Currently, it is supported only on PC/2-in-1
      * devices. MTP allows users to linearly access media files on mobile devices. After the device MTP client
      * capability ([FeatureForDevice.MTP_CLIENT]{@link restrictions.FeatureForDevice}) is disabled, disabling the MTP
      * client write capability for a specific user will result in a policy conflict.

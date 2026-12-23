@@ -45,6 +45,10 @@ interface RowSplitInterface {
  * 
  * 支持[通用事件]{@link CommonMethod}。
  *
+ * > **说明：**
+ * >
+ * > RowSplit组件形状裁剪的默认值为true。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
  * @atomicservice [since 11]
@@ -57,8 +61,10 @@ declare class RowSplitAttribute extends CommonMethod<RowSplitAttribute> {
    * 
    * > **说明：**
    * >
-   * > 初始化后，动态修改margin、border、padding通用属性导致子组件宽度大于相邻分割线间距的异常情况下，不支持拖动分割线改变子组件的宽度。
-   *
+   * > - 初始化后，动态修改margin、border、padding通用属性导致子组件宽度大于相邻分割线间距的异常情况下，不支持拖动分割线改变子组件的宽度。
+   * >
+   * > - RowSplit的分割线可以改变左右两边子组件的宽度，子组件可改变宽度的范围取决于子组件的最大最小宽度。分割线拖动时，会实时计算子组件的宽度，
+   * >   当达到子组件设置的最小宽度或最大宽度限制时，分割线将停止移动。
    * @param { boolean } value - 分割线是否可拖拽。设置为true时表示分割线可拖拽，设置为false时表示分割线不可拖拽。
    *     <br>默认值：false 
    *     <br>非法值：按默认值处理。

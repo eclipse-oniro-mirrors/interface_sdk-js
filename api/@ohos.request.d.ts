@@ -3524,9 +3524,17 @@ declare namespace request {
        */
       on(event: 'progress', callback: (progress: Progress) => void): void;
       /**
-       * Enables the specified callback.
+       * Subscribes to task progress change events. This API uses an asynchronous callback to return the result.
        *
-       * @param { ProgressCallback } callback - callback function with a `Progress` argument.
+       * The callback is invoked while the task is being executed (for example, during an upload or download),
+       * each time the task progress changes (for example, when the processed data size changes). It is not
+       * invoked before the task starts, nor after the task is completed, fails, or is removed. To listen for
+       * these events, use
+       * [onCompleted]{@link onCompleted(callback: ProgressCallback)}, [onFailed]{@link onFailed(callback: ProgressCallback)},
+       * or [onRemove]{@link onRemove(callback: ProgressCallback)}.
+       *
+       * @param { ProgressCallback } callback - Callback invoked when the task progress changes during task
+       *     execution. The `Progress` argument carries the current task progress.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @since 23 static
        */

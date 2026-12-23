@@ -346,8 +346,7 @@ declare interface VideoOptions {
    * string格式可用于加载网络视频和本地视频，常用于加载网络视频。
    * 
    * - 支持网络视频地址，网络视频地址支持的格式见[流媒体支持的格式](docroot://media/media/streaming-media-playback-development-guide.md#流媒体支持的格式)。
-   * - 支持file://路径前缀的字符串，即应用沙箱URI（见[uriOrPath]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}）：file://<bundleName
-   * >/<sandboxPath>。用于读取应用沙箱路径内的资源。需要保证目录包路径下的文件有可读权限。
+   * - 支持file://路径前缀的字符串，即应用沙箱URI（见[uriOrPath]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}）：file://<bundleName>/<sandboxPath>。用于读取应用沙箱路径内的资源。需要保证目录包路径下的文件有可读权限。
    * 
    * 默认值：空字符串
    * 
@@ -554,6 +553,9 @@ declare class VideoController {
 
   /**
    * 请求全屏播放。
+   * > **说明：**
+   * >
+   * > Video组件自带的全屏功能仅将视频内容设为全屏，显示默认控制器，无法显示自定义标题或控制器。如需其他功能，用户需自行实现全屏功能。
    *
    * @param { boolean } value - 是否全屏（填充满应用窗口）播放。
    *     <br>true：请求全屏播放；false：不请求全屏播放。
@@ -787,10 +789,13 @@ interface VideoInterface {
 declare class VideoAttribute extends CommonMethod<VideoAttribute> {
   /**
    * 设置视频是否静音，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
+   * > **说明：**
+   * >
+   * > Video组件在未设置静音的情况下，开始播放时会抢占音频焦点。如需静音播放不抢占音频焦点，应在开始播放前设置静音。
    *
-   * @param { boolean } value - 视频是否静音。
-   *     <br>true：开启静音；false：关闭静音。
-   *     <br>默认值：false
+   * @param { boolean } value - 视频是否静音。<br/>
+   *     true：开启静音；false：关闭静音。<br/>
+   *     默认值：false
    * @returns { VideoAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -817,12 +822,16 @@ declare class VideoAttribute extends CommonMethod<VideoAttribute> {
 
   /**
    * 设置控制视频播放的控制栏是否显示，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
+   * > **说明：**
+   * >
+   * > Video组件自带的控制栏样式无法自定义。如需自定义控制栏，可将controls属性设置为false并自行实现控制栏的样式或功能。
+   * > 参考<!--RP1-->[视频播放](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/VideoPlay)<!--RP1End-->。
    *
-   * @param { boolean } value - 控制视频播放的控制栏是否显示。
-   *     <br>true：控制栏显示；false：控制栏不显示。
-   *     <br>默认值：true
-   *     <br>**说明：**
-   *     <br>如需使用[enableAnalyzer]{@link VideoAttribute#enableAnalyzer}功能进行AI分析，需设置为false使用自定义控制栏。
+   * @param { boolean } value - 控制视频播放的控制栏是否显示。<br/>
+   *     true：控制栏显示；false：控制栏不显示。<br/>
+   *     默认值：true<br/>
+   *     **说明：**<br/>
+   *     如需使用[enableAnalyzer]{@link VideoAttribute#enableAnalyzer}功能进行AI分析，需设置为false使用自定义控制栏。
    * @returns { VideoAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -1021,7 +1030,9 @@ declare class VideoAttribute extends CommonMethod<VideoAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   * > - 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   * > - 当前仅在使用自定义控制栏([controls]{@link VideoAttribute#controls}属性设置为false)时支持该功能。
+   * > - 该特性依赖设备能力。
    *
    * @param { boolean } enable - 是否启用AI分析功能。
    *     <br>true：开启AI分析功能；false：关闭AI分析功能。
@@ -1091,21 +1102,12 @@ declare class VideoAttribute extends CommonMethod<VideoAttribute> {
  * 
  * > **说明：**
  * >
- * > 该组件从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
- * > <br>
- * >
- * > Video组件只提供简单的视频播放功能，无法支撑复杂的视频播控场景。复杂开发场景推荐使用[AVPlayer]{@link @ohos.multimedia.media:media.AVPlayer}播控API和
- * > [XComponent]{@link @global:XComponent}组件开发。
- * > <br>
- * >
- * > Video组件在使用[expandSafeArea]{@link CommonMethod#expandSafeArea}扩展安全区域时，组件视频显示内容区域不支持扩展。
- * 
- * ## 权限列表
- * 
- * 使用网络视频时，需要申请权限ohos.permission.INTERNET。具体申请方式请参考[声明权限](docroot://security/AccessToken/declare-permissions.md)。
- * 
+ * > - Video组件只提供简单的视频播放功能，无法支撑复杂的视频播控场景。复杂开发场景推荐使用[AVPlayer]{@link @ohos.multimedia.media:media.AVPlayer}播控API和[XComponent]{@link @global:XComponent}组件开发。
+ * > - 使用网络视频时，需要申请权限ohos.permission.INTERNET。具体申请方式请参考[声明权限](docroot://security/AccessToken/declare-permissions.md)。
+ * > - Video组件在使用[expandSafeArea]{@link CommonMethod#expandSafeArea}扩展安全区域时，组件视频显示内容区域不支持扩展。
+ *
  * ## 子组件
- * 
+ *
  * 不支持子组件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full

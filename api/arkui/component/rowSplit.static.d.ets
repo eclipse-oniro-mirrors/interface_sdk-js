@@ -75,7 +75,6 @@ export declare interface RowSplitAttribute extends CommonMethod {
  */
 @ComponentBuilder
 export declare function RowSplit(
-    
     content_?: CustomBuilder,
 ): RowSplitAttribute
 

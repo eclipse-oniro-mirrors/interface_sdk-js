@@ -2047,8 +2047,7 @@ declare namespace deviceSettings {
    * @permission ohos.permission.ENTERPRISE_MANAGE_SETTINGS
    * @param { SettingsItem } item - Type of the policy to set. Only **SCREEN_OFF_DC**, **SCREEN_OFF_AC**,
    *     **POWER_POLICY_DC**, and **POWER_POLICY_AC** are supported.
-   * @param { number } accountId - User ID, which must be greater than or equal to 100.
-   *     <br>If **accountId** is less than 100, error code 9200006 is returned.
+   * @param { number } accountId - Account ID. The value range is greater than or equal to 0.
    * @param { string } value - device settings policy.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -2111,8 +2110,7 @@ declare namespace deviceSettings {
    * @permission ohos.permission.ENTERPRISE_MANAGE_SETTINGS
    * @param { SettingsItem } item - Type of the policy to obtain. Only **SCREEN_OFF_DC**, **SCREEN_OFF_AC**,
    *     **POWER_POLICY_DC**, and **POWER_POLICY_AC** are supported.
-   * @param { number } accountId - User ID, which must be greater than or equal to 100.
-   *     <br>If **accountId** is less than 100, error code 9200006 is returned.
+   * @param { number } accountId - The value range is greater than or equal to 0.
    * @returns { string } device settings policy.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.

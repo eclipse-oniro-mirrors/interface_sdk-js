@@ -570,7 +570,12 @@ export declare abstract class SoftShadowConfig {
  */
 export declare class PCFConfig extends SoftShadowConfig {
   /**
-   * Get sample radius around the shadow edge, the unit is pixel.
+   * Sampling radius, which determines the blur range of the shadow edge. A larger radius produces a softer shadow edge.
+   * An excessively large sampling radius causes the shadow to be overly blurred and lose its shape characteristics.
+   * The default value is 5.0.
+   * Value range: >= 0.
+   * <br>- If this parameter is set to 0, PCF sampling is not performed and no shadow effect is produced.
+   * <br>- If this parameter is set to undefined, the default value 5.0 is restored for rendering.
    *
    * @returns { double | undefined }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -580,7 +585,12 @@ export declare class PCFConfig extends SoftShadowConfig {
   get shadowSampleRadius(): double | undefined;
 
   /**
-   * Set sample radius around the shadow edge at pixel-level.
+   * Sampling radius, which determines the blur range of the shadow edge. A larger radius produces a softer shadow edge.
+   * An excessively large sampling radius causes the shadow to be overly blurred and lose its shape characteristics.
+   * The default value is 5.0.
+   * Value range: >= 0.
+   * <br>- If this parameter is set to 0, PCF sampling is not performed and no shadow effect is produced.
+   * <br>- If this parameter is set to undefined, the default value 5.0 is restored for rendering.
    *
    * @param { double | undefined } value
    * @default 5.0
@@ -591,8 +601,13 @@ export declare class PCFConfig extends SoftShadowConfig {
   set shadowSampleRadius(value: double | undefined);
 
   /**
-   * Get the sample count number from shadow map used to render a shadow pixel.
-   * The value must be a positive integer.
+   * Number of samples, which determines how many times the shadow map is sampled per pixel.
+   * A larger number produces higher shadow quality but incurs greater performance overhead.
+   * The default value is 16.
+   * Value range: 0 to 64.
+   * <br>- A value beyond this range is automatically clamped to the nearest valid boundary value (for example, 65 is processed as 64).
+   * <br>- If this parameter is set to 0, PCF sampling is not performed and no shadow effect is produced.
+   * <br>- If this parameter is set to undefined, the default value 16 is restored for rendering.
    *
    * @returns { int | undefined }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -602,8 +617,13 @@ export declare class PCFConfig extends SoftShadowConfig {
   get shadowSampleCount(): int | undefined;
 
   /**
-   * Set the sample count number from shadow map used to render a shadow pixel.
-   * Values outside the range are ignored and the previous value is retained.
+   * Number of samples, which determines how many times the shadow map is sampled per pixel.
+   * A larger number produces higher shadow quality but incurs greater performance overhead.
+   * The default value is 16.
+   * Value range: 0 to 64.
+   * <br>- A value beyond this range is automatically clamped to the nearest valid boundary value (for example, 65 is processed as 64).
+   * <br>- If this parameter is set to 0, PCF sampling is not performed and no shadow effect is produced.
+   * <br>- If this parameter is set to undefined, the default value 16 is restored for rendering.
    *
    * @param { int | undefined } value
    * @default 16
@@ -760,7 +780,8 @@ export declare class Scene {
    * Obtains a node by path.
    *
    * @param { string } path - Path in the scene node tree. Each layer is separated by a slash (/).
-   * @param { NodeType } type - Expected type of the node to be returned. The default value is null.
+   * @param { NodeType } type - Expected node type. Pass this parameter when you need to ensure that a node of a specific type is returned.
+   *     If this parameter is not passed, the first node found on the path is returned (without type restriction). The default value is undefined.
    * @returns { Node | null } Returns the instance of the requested node.
    *     Returns null if not found or if the type of the found node does not match the passed parameter.
    * @syscap SystemCapability.ArkUi.Graphics3D
