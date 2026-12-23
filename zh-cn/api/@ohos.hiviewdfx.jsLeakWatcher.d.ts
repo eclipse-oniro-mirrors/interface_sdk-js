@@ -354,6 +354,7 @@ declare namespace jsLeakWatcher {
    *     <br>值约束：1: 非null值
    *     2: 非undefined值
    *     3: 非原始类型值。
+   * @throws { BusinessError } 10801004 - Parameter invalid. The input parameter cannot be extended to add a marker.
    * @syscap SystemCapability.HiviewDFX.HiChecker
    * @FaAndStageModel
    * @since 26.1.0 dynamiconly
