@@ -133,13 +133,13 @@ declare namespace url {
          * > 若查找一个不存在的键值对名称时返回值为undefined。
          *
          * @param { string } name - 指定键值对的名称。
-         * @returns { string | undefined } 返回第一个值，如果没找到，返回 undefined。
+         * @returns { string | null } 返回第一个值，如果没找到，返回 null。
          * @syscap SystemCapability.Utils.Lang
          * @since 7 dynamiconly
          * @deprecated since 9
          * @useinstead ohos.url.URLParams.get
          */
-        get(name: string): string | undefined;
+        get(name: string): string | null;
 
         /**
          * 判断一个指定的键名对应的值是否存在。
@@ -348,13 +348,13 @@ declare namespace url {
          * > 若查找一个不存在的键值对名称时返回值为undefined。
          *
          * @param { string } name - 指定键名。
-         * @returns { string | undefined } 返回第一个值，如果没找到，返回 undefined。
+         * @returns { string | null } 返回第一个值，如果没找到，返回 null。
          * @syscap SystemCapability.Utils.Lang
          * @crossplatform [since 10]
          * @atomicservice [since 11]
          * @since 9 dynamic
          */
-        get(name: string): string | undefined;
+        get(name: string): string | null;
 
         /**
          * 根据指定的键获取第一个键值对的值。

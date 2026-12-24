@@ -117,13 +117,13 @@ declare namespace url {
          * Returns the first value associated to the given search parameter.
          *
          * @param { string } name - The name of the key-value pair to get
-         * @returns { string | undefined } Returns the first value found by name. If no value is found, undefined is returned.
+         * @returns { string | null } Returns the first value found by name. If no value is found, null is returned.
          * @syscap SystemCapability.Utils.Lang
          * @since 7 dynamiconly
          * @deprecated since 9
          * @useinstead ohos.url.URLParams.get
          */
-        get(name: string): string | undefined;
+        get(name: string): string | null;
 
         /**
          * Returns a Boolean that indicates whether a parameter with the specified name exists.
@@ -333,13 +333,13 @@ declare namespace url {
          * Obtains the value of the first key-value pair based on the specified key.
          *
          * @param { string } name - Key specified to obtain the value.
-         * @returns { string | undefined } Returns the first value found by name. If no value is found, undefined is returned.
+         * @returns { string | null } Returns the first value found by name. If no value is found, null is returned.
          * @syscap SystemCapability.Utils.Lang
          * @crossplatform [since 10]
          * @atomicservice [since 11]
          * @since 9 dynamic
          */
-        get(name: string): string | undefined;
+        get(name: string): string | null;
 
         /**
          * Obtains the value of the first key-value pair based on the specified key.
