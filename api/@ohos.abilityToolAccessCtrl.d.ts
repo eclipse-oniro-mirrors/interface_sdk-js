@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @file Tool Access Control Management
  * @kit AbilityKit
@@ -20,10 +21,9 @@
 import { Permissions }  from './permissions';
 import abilityAccessCtrl from './@ohos.abilityAccessCtrl';
 /**
- * This module provides permission management capabilities for tools (CLI commands and APIs), including permission
- * query, user authorization, and remote authorization. Permission query is used to check the permission status of
- * tools, user authorization grants permissions to tools based on user decisions, and remote authorization enables
- * cross-device permission management through a ticket mechanism.
+ * The tool access control module provides permission management capabilities for tools(CLI commands and APIs),
+ * including permission query, user authorization, and remote authorization. This module interface is used to query the
+ * permission status of CLI commands or APIs, authorize tool permissions, or manage remote devices.
  *
  * @syscap SystemCapability.Security.Asset
  * @FaAndStageModel
@@ -31,7 +31,7 @@ import abilityAccessCtrl from './@ohos.abilityAccessCtrl';
  */
 declare namespace abilityToolAccessCtrl {
   /**
-   * CLI command information.
+   * Command line interface (CLI) command information.
    *
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -39,7 +39,8 @@ declare namespace abilityToolAccessCtrl {
    */
   interface CliCmdInfo {
     /**
-     * CLI main command name.
+     * Specifies the name of a CLI command. Enter the CLI command name supported by the system, for example,
+     * ohos-batteryManager. The value contains a maximum of 512 bytes and cannot be empty.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -48,7 +49,8 @@ declare namespace abilityToolAccessCtrl {
     cliCmdName: string;
 
     /**
-     * CLI subcommand name.
+     * Specifies the name of a CLI subcommand. Enter the name of the subcommand supported by the specified CLI command,
+     * for example,'total-energy'. The value contains a maximum of 512 bytes and can be an empty string.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -58,7 +60,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Interaction params for remote control
+   * Indicates the remote control interaction parameter.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -67,7 +69,8 @@ declare namespace abilityToolAccessCtrl {
    */
   interface RemoteControlParams {
     /**
-     * Anti-replay challenge.
+     * Anti-replay challenge value, which is used to prevent replay attacks. The valid challenge value is obtained
+     * through the generateControlledDevicePackage interface. Default value: an empty string.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -76,7 +79,8 @@ declare namespace abilityToolAccessCtrl {
      */
     challenge?: string;
     /**
-     * Remote control ticket for trusted devices.
+     * Remote control credential of a trusted device, which is used for authentication of trusted devices under the same
+     * account in remote control scenarios. Default value: an empty string.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -85,7 +89,7 @@ declare namespace abilityToolAccessCtrl {
      */
     remoteControlTicket?: string;
     /**
-     * Device name of controlled device.
+     * Indicates the name of the controlled device. Default value: an empty string.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -94,7 +98,7 @@ declare namespace abilityToolAccessCtrl {
      */
     controlledDeviceName?: string;
     /**
-     * Device name of controller device.
+     * Indicates the name of the master device. Default value: an empty string.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -103,7 +107,8 @@ declare namespace abilityToolAccessCtrl {
      */
     controllerDeviceName?: string;
     /**
-     * Extra message required for signature verification.
+     * Additional information required for signature authentication, such as the package name and module name of the
+     * invoker. Default value: an empty string.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -113,7 +118,7 @@ declare namespace abilityToolAccessCtrl {
     signVerifyMsg?: string;
   }
   /**
-   * Permission query information.
+   * Indicates the permission query information.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -123,7 +128,7 @@ declare namespace abilityToolAccessCtrl {
   interface PermissionQuery {
 
     /**
-     * Operation information list.
+     * Indicates the operation information list, which specifies the CLI command or API to be queried.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -133,7 +138,9 @@ declare namespace abilityToolAccessCtrl {
     operationInfo: OperationInfo[];
 
     /**
-     * Whether a ticket is required.
+     * Indicates whether to generate a ticket for local or remote authorization. The value true indicates that a ticket
+     * needs to be generated, and the value false indicates that a ticket does not need to be generated. If this
+     * parameter is set to true, ticket information is returned only when the query is successful. Default value: false.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -143,8 +150,10 @@ declare namespace abilityToolAccessCtrl {
     needTicket?: boolean;
 
     /**
-     * Credential expiration time, in milliseconds. The value must be greater than 0.
-     * Value restriction: The value must be greater than 0.
+     * Ticket expiration time, in milliseconds. This parameter is valid only when needTicket is set to true. The value
+     * ranges from 1 to 60000(60 seconds) in common authorization scenarios. The value ranges from 1 to 86400000(24
+     * hours) in long-term remote authorization scenarios. If the value exceeds the maximum, the error code 24010000 is
+     * returned. The default value is 10000.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -154,7 +163,8 @@ declare namespace abilityToolAccessCtrl {
     ticketExpireTimeMs?: long;
 
     /**
-     * Remote device information.
+     * Remote device information, including the device role, device ID, and domain ID. Used in remote authorization
+     * scenarios.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -164,8 +174,8 @@ declare namespace abilityToolAccessCtrl {
     remoteInfo?: RemoteInfo;
 
     /**
-     * Caller token ID.
-     * Value range: (-∞,+∞).
+     * TokenId of the invoking process. To query or authorize other processes, you can specify the tokenId of the target
+     * process. If this parameter is not transferred, the tokenId of the invoker process is obtained by default.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -175,7 +185,7 @@ declare namespace abilityToolAccessCtrl {
     callerTokenId?: long;
 
     /**
-     * Domain ID.
+     * Domain ID. If this parameter is not transferred, the current domain ID of the caller is used by default.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -185,7 +195,8 @@ declare namespace abilityToolAccessCtrl {
     domainId?: string;
 
     /**
-     * Task identity.
+     * Task ID, which is used for task authentication of agent commands. You can run the generateTaskIdentity command to
+     * obtain the value. Default value: null.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -196,7 +207,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Remote device information.
+   * Indicates the information about the remote device.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -206,7 +217,7 @@ declare namespace abilityToolAccessCtrl {
   interface RemoteInfo {
 
     /**
-     * Device role.
+     * Indicates whether a device is a master device or a controlled device.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -216,7 +227,7 @@ declare namespace abilityToolAccessCtrl {
     role: Role;
 
     /**
-     * Remote device ID.
+     * Remote device ID, which uniquely identifies a remote device.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -236,7 +247,8 @@ declare namespace abilityToolAccessCtrl {
     domainId: string;
 
     /**
-     * interaction params in remote control.
+     * Interaction parameters in remote control, including the anti-replay challenge value and remote control
+     * credential.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -247,7 +259,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Operation information.
+   * Indicates the operation information.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -256,7 +268,7 @@ declare namespace abilityToolAccessCtrl {
    */
   interface OperationInfo {
     /**
-     * Operation type.
+     * Operation type, which indicates whether the operation is a CLI command or an API interface.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -266,7 +278,9 @@ declare namespace abilityToolAccessCtrl {
     operationType: OperationType;
 
     /**
-     * Operation detail information.
+     * Operation details. When operationType is set to CLI, the value of info is CliCmdInfo. When operationType is set
+     * to API, info indicates the permission name. If the value of operationType does not match the value of info, the
+     * parameter is incorrect.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -277,7 +291,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Permission information.
+   * Indicates the permission information.
    *
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -286,7 +300,7 @@ declare namespace abilityToolAccessCtrl {
   interface PermissionInfo {
 
     /**
-     * Permission name.
+     * Permission name. Valid permission names can be queried in the application permission list.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -304,7 +318,9 @@ declare namespace abilityToolAccessCtrl {
     permissionStatus: abilityAccessCtrl.PermissionStatus;
 
     /**
-     * Authorization status information.
+     * Authorization status information. This parameter is used as an output parameter. When PermissionInfo is used as
+     * an input parameter, this parameter does not need to be transferred. If PermissionInfo is transferred, it is
+     * ignored. Default value: undefined.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -315,7 +331,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Authorization status information.
+   * Indicates the authorization status.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -324,7 +340,9 @@ declare namespace abilityToolAccessCtrl {
    */
   interface AuthStatusInfo {
     /**
-     * Authorization status.
+     * Authorization status. When this parameter is used as an input parameter, this parameter does not need to be
+     * transferred. If this parameter is transferred, it will be ignored. When used as an output parameter, this
+     * parameter returns the actual authorization status, indicating the permission authorization result.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -334,8 +352,10 @@ declare namespace abilityToolAccessCtrl {
     authStatus?: AuthStatus;
 
     /**
-     * Authorization flag.
-     * Value range: (-∞,+∞).
+     * Authorization flag, which is used to identify the attributes(such as authorization type and authorization
+     * persistence) related to permission authorization. This parameter does not need to be transferred when it is used
+     * as an input parameter. If it is transferred, it will be ignored. The default value is 0. The actual authorization
+     * flag is returned when it is used as an output parameter.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -346,7 +366,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Permission query result.
+   * Indicates the permission query result.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -356,7 +376,8 @@ declare namespace abilityToolAccessCtrl {
   interface PermissionQueryResult {
 
     /**
-     * Whether a dialog is required.
+     * Indicates whether a pop-up window is required. The value true indicates that a pop-up window is required to
+     * request user authorization. The value false indicates that a pop-up window is not required.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -366,7 +387,7 @@ declare namespace abilityToolAccessCtrl {
     needDialog: boolean;
 
     /**
-     * Permission result list.
+     * Permission status result list.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -376,7 +397,8 @@ declare namespace abilityToolAccessCtrl {
     permissionResults: PermissionInfo[];
 
     /**
-     * Ticket information.
+     * Ticket information. When the input parameter permissionQuery.needTicket is set to true and the query is
+     * successful, ticket information is returned.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -387,7 +409,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Ticket information.
+   * Indicates the ticket information.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -397,7 +419,7 @@ declare namespace abilityToolAccessCtrl {
   interface TicketInfo {
 
     /**
-     * Ticket message.
+     * Ticket message, which is used to transfer authorization information, prompt information, and status description.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -407,7 +429,7 @@ declare namespace abilityToolAccessCtrl {
     message: string;
 
     /**
-     * Challenge value.
+     * Challenge value, which is used to verify the validity of a ticket.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -417,7 +439,7 @@ declare namespace abilityToolAccessCtrl {
     challenge: string;
 
     /**
-     * Ticket string.
+     * Ticket character string, which is used for permission verification.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -428,7 +450,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Remote authorization package.
+   * Indicates a remote authorization package.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -438,7 +460,7 @@ declare namespace abilityToolAccessCtrl {
   interface RemoteAuthPackage {
 
     /**
-     * Remote message.
+     * Remote message, which is used to transmit remote authorization information.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -448,7 +470,7 @@ declare namespace abilityToolAccessCtrl {
     remoteMessage: string;
 
     /**
-     * Challenge value.
+     * Anti-replay challenge value, which is used to verify the validity of a ticket.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -458,7 +480,7 @@ declare namespace abilityToolAccessCtrl {
     challenge: string;
 
     /**
-     * Ticket string.
+     * Ticket character string, which is used for permission verification.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -469,7 +491,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * User authorization result.
+   * Indicates the user authorization result.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -479,7 +501,7 @@ declare namespace abilityToolAccessCtrl {
   interface UserAuthResult {
 
     /**
-     * Permission information list.
+     * Permission information list, including the permission name and authorization status.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -500,7 +522,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Remote user authorization results.
+   * Indicates the authorization result of a remote user.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -510,7 +532,7 @@ declare namespace abilityToolAccessCtrl {
   interface RemoteUserAuthResults {
 
     /**
-     * Authorization result list.
+     * Authorization result list, including permission names and authorization results.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -520,7 +542,7 @@ declare namespace abilityToolAccessCtrl {
     results: RemoteUserAuthItem[];
 
     /**
-     * Permission query information.
+     * Permission query information, which is used to associate the authorization result with the query request.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -531,7 +553,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Remote user authorization item.
+   * Indicates the remote user license.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -541,7 +563,7 @@ declare namespace abilityToolAccessCtrl {
   interface RemoteUserAuthItem {
 
     /**
-     * Permission name.
+     * Permission name. Valid permission names can be queried in the application permission list.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -551,7 +573,9 @@ declare namespace abilityToolAccessCtrl {
     permission: string;
 
     /**
-     * Authorization result.
+     * Authorization result, indicating the authorization status of the permission. The value can be DENIED(User Not
+     * Authorized), GRATENED(Authorized), NOT_DETERMINED(Not Authorized), Invalid(Invalid Permission), or RESTRICTED(
+     * Restricted).
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -562,7 +586,8 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Parameters for the ticket.
+   * Indicates the parameter for generating a ticket. All fields are optional. Use the default values for the fields
+   * that are not transferred.
    *
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -571,8 +596,8 @@ declare namespace abilityToolAccessCtrl {
   interface TicketParams {
 
     /**
-     * Ticket expiration time in milliseconds.
-     * Unit: milliseconds.
+     * Ticket expiration time, in milliseconds. The value ranges from 1 to 60000(60 seconds). The default value is
+     * 10000.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -582,7 +607,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Ticket query result.
+   * Indicates the ticket query result.
    *
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -591,7 +616,8 @@ declare namespace abilityToolAccessCtrl {
   interface TicketQueryResult {
 
     /**
-     * Permission result list.
+     * Permission status result list. When the user has not granted the required permissions for the CLI tool, the list
+     * of permissions that need to be granted and their status are returned.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -600,7 +626,9 @@ declare namespace abilityToolAccessCtrl {
     permissionResults: PermissionInfo[];
 
     /**
-     * Ticket information.
+     * Ticket character string, which is used for permission verification. When the user has granted all required
+     * permissions, the authenticated ticket is returned. This item is an empty string when the user has not authorized
+     * the ownership limit.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -610,7 +638,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Authorization status.
+   * Enumerated authorization status.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -629,7 +657,7 @@ declare namespace abilityToolAccessCtrl {
     REQUIRE_AUTH = 0,
 
     /**
-     * Forbidden.
+     * Authorization is prohibited.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -649,7 +677,7 @@ declare namespace abilityToolAccessCtrl {
     AUTHORIZED = 2,
 
     /**
-     * Restricted by policy, authorization not allowed.
+     * The current authorization is denied due to system or policy restrictions.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -659,7 +687,7 @@ declare namespace abilityToolAccessCtrl {
     RESTRICTED = 3,
 
     /**
-     * Remote authorization restricted by policy.
+     * Remote First, permissions cannot be granted in remote authorization scenarios.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -670,7 +698,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Device role.
+   * Indicates the enumeration of device roles.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -679,7 +707,7 @@ declare namespace abilityToolAccessCtrl {
    */
   enum Role {
     /**
-     * Master device.
+     * Control device, which initiates remote control.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -689,7 +717,7 @@ declare namespace abilityToolAccessCtrl {
     CONTROLLER = 0x01,
 
     /**
-     * Charged equipment.
+     * A controlled device that receives remote control instructions.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -700,7 +728,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Operation type.
+   * Indicates the operation type enumeration.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -709,7 +737,7 @@ declare namespace abilityToolAccessCtrl {
    */
   enum OperationType {
     /**
-     * CLI operation.
+     * Command-line interface (CLI) operation.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -730,7 +758,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Remote grant status.
+   * Indicates the enumeration of the remote authorization status.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -739,7 +767,7 @@ declare namespace abilityToolAccessCtrl {
    */
   enum RemoteGrantStatus {
     /**
-     * Enable remote grant.
+     * Enable remote authorization to allow the device to grant permissions to the remote device.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -749,7 +777,7 @@ declare namespace abilityToolAccessCtrl {
     ENABLE = 0x01,
 
     /**
-     * Disable remote grant.
+     * Remote authorization is disabled. Remote authorization is not allowed.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -760,7 +788,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Control permission status.
+   * Indicates the enumeration of application control permission status.
    *
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -768,7 +796,7 @@ declare namespace abilityToolAccessCtrl {
    */
   enum ControlAppStatus {
     /**
-     * Control permission is allowed.
+     * The control permission is granted.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -796,7 +824,8 @@ declare namespace abilityToolAccessCtrl {
    */
   interface TaskIdentity {
     /**
-     * Task attributes.
+     * Task attribute, which is a JSON character string, including the taskId, taskExpireTime, executeType, and
+     * allowScreenLockExecution fields.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -835,7 +864,7 @@ declare namespace abilityToolAccessCtrl {
    */
   enum ExecuteType {
     /**
-     * Instant task.
+     * Immediate task: The task is executed immediately.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -844,7 +873,7 @@ declare namespace abilityToolAccessCtrl {
      */
     INSTANT = 0x01,
     /**
-     * Delayed task.
+     * Delayed task: The task is delayed when specified conditions are met.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -855,7 +884,8 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Task identity input info used to generate TaskIdentity.
+   * Input parameter of the task ID, including the task ID, expiration time, and execution type. This parameter is used
+   * to generate the challenge value or task ID.
    *
    * @syscap SystemCapability.Security.Asset
    * @systemapi
@@ -873,8 +903,8 @@ declare namespace abilityToolAccessCtrl {
      */
     taskId: string;
     /**
-     * Task expire time.
-     * Unit: seconds.
+     * Time when a task expires. The unit is second. Value range: -1 or a positive integer. - 1 indicates that there is
+     * no expiration time.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -901,7 +931,7 @@ declare namespace abilityToolAccessCtrl {
      */
     allowScreenLockExecution: boolean;
     /**
-     * Auth token of trusted device.
+     * Authentication credential for trusted holdings. The value contains a maximum of 4096 bytes. Default value: null.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -910,8 +940,8 @@ declare namespace abilityToolAccessCtrl {
      */
     authToken?: Uint8Array;
     /**
-     * Validity period of the trusted possession authentication credential.
-     *The unit is millisecond. Value range: (0, 86400000].
+     * Validity period of the trusted possession authentication credential. The unit is millisecond. Value range:(0,
+     * 86400000]. Default value: 600000.
      *
      * @syscap SystemCapability.Security.Asset
      * @systemapi
@@ -922,7 +952,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Information about an application.
+   * Indicates application information.
    *
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -930,7 +960,7 @@ declare namespace abilityToolAccessCtrl {
    */
   interface AppInfo {
     /**
-     * Bundle name of the application.
+     * Application package name, which uniquely identifies an application.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -938,7 +968,8 @@ declare namespace abilityToolAccessCtrl {
      */
     bundleName: string;
     /**
-     * Index of the application.
+     * Application twin index. The value 0 indicates the main application, and a value greater than 0 indicates the
+     * corresponding twin application.
      *
      * @syscap SystemCapability.Security.Asset
      * @FaAndStageModel
@@ -948,7 +979,7 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Control permission status result of the application.
+   * Indicates the query result of the application control permission status.
    *
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -975,14 +1006,17 @@ declare namespace abilityToolAccessCtrl {
   }
 
   /**
-   * Query tool permissions based on specified operations.
-   * This function is used to check the permission status of the CLI command or API specified in the permission query.
-   * For each operation, it returns the permission status, authorization status, and whether a user dialog is required.
-   * When needTicket is set to true, remote authorization generates a credential.
+   * This interface is used to query tool permissions based on specified operations. Checks the permission status of the
+   * CLI command or API specified in the operationInfo attribute of the input parameter permissionQuery, and returns the
+   * permission status, authorization status, and whether a user pop-up window is required for each operation. When
+   * permissionQuery.needTicket is set to true, a ticket is generated for remote authorization. Use Promise asynchronous
+   * callbacks.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
-   * @param { PermissionQuery } permissionQuery - Permission query information.
-   * @returns { Promise<PermissionQueryResult> }Promise object that returns ${PermissionQueryResult}.
+   * @param { PermissionQuery } permissionQuery - Permission query information, including the operation information
+   *     list, whether to generate tickets, and remote device information.
+   * @returns { Promise<PermissionQueryResult> }Promise object, which returns the permission query result, including
+   *     whether a pop-up window is required, permission status information, and ticket information.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1002,13 +1036,15 @@ declare namespace abilityToolAccessCtrl {
   export function requestToolPermissions(permissionQuery: PermissionQuery): Promise<PermissionQueryResult>;
 
   /**
-   * Grant tool permissions based on user authorization results.
-   * This function determines the permissions granted to the tool (CLI command or API) based on the user's authorization.
-   * After the authorization is successful, a credential is generated for permission verification.
+   * Grant permissions to tools(CLI commands or API interfaces) based on user authorization results. After the
+   * authorization is successful, a ticket that can be used for permission verification is generated. Use Promise
+   * asynchronous callback.
    *
    * @permission ohos.permission.MANAGE_TOOL_RUNTIME_PERMISSIONS
-   * @param { UserAuthResult[] } userAuthResult - User authorization result list.
-   * @returns { Promise<TicketInfo[]> }Promise object, which returns ${TicketInfo[]}.
+   * @param { UserAuthResult[] } userAuthResult - User authorization result list, including permission information
+   *     and permission query information.
+   * @returns { Promise<TicketInfo[]> }Promise object, which returns the ticket information list generated after
+   *     successful authorization.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1029,13 +1065,15 @@ declare namespace abilityToolAccessCtrl {
   export function grantToolPermissionsByUser(userAuthResult: UserAuthResult[]): Promise<TicketInfo[]>;
 
   /**
-   * Generate the authorization package of the main control device.
-   * Generate a remote authorization package based on the remote user authorization result.
-   * The generated package can be sent to the controlled device for permission verification.
+   * On the control device, generate a remote authorization result package. The generated package can be sent to the
+   * controlled device. After the integrity check is complete, the permission is granted. Use Promise asynchronous
+   * callback.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
-   * @param { RemoteUserAuthResults[] } remoteUserAuthResult - Remote user authorization result list.
-   * @returns { Promise<RemoteAuthPackage[]> }Promise object that returns ${RemoteAuthPackage[]}.
+   * @param { RemoteUserAuthResults[] } remoteUserAuthResult - List of remote user authorization results, including
+   *     authorization results and permission information.
+   * @returns { Promise<RemoteAuthPackage[]> }Promise object, which returns the list of remote authorization result
+   *     packages.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1054,13 +1092,15 @@ declare namespace abilityToolAccessCtrl {
     Promise<RemoteAuthPackage[]>;
 
   /**
-   * Generate the authorization package of the controlled device.
-   * Generate a remote authorization package based on the permission query list.
-   * The generated package can be sent to the master device for permission verification.
+   * The controlled device generates a remote authorization request packet according to the permission query list. The
+   * generated package can be sent to the control device. After the integrity check is complete, the control device
+   * initiates user authorization confirmation. Use Promise asynchronous callbacks.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
-   * @param { PermissionQuery[] } permissionQuery - Permission query list.
-   * @returns { Promise<RemoteAuthPackage[]> }Promise object that returns ${RemoteAuthPackage[]}.
+   * @param { PermissionQuery[] } permissionQuery - Permission query list, including CLI and API operation
+   *     information and remote authorization interaction information.
+   * @returns { Promise<RemoteAuthPackage[]> }Promise object, which returns the list of remote authorization request
+   *     packages.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1078,14 +1118,15 @@ declare namespace abilityToolAccessCtrl {
   export function generateControlledDevicePackage(permissionQuery: PermissionQuery[]): Promise<RemoteAuthPackage[]>;
 
   /**
-   * Verify the authorization package from the master device.
-   * Verify the remote authorization package sent by the master device.
-   * Validate ticket and remote device information to ensure that authorization is legitimate.
+   * Verify the remote authorization result packet sent by the control device, and check the message credential and
+   * remote device information to ensure that the authorization result is valid. Use Promise asynchronous callbacks.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
-   * @param { RemoteAuthPackage[] } ticketInfo - Remote authorization package list.
-   * @param { RemoteInfo } remoteInfo - Remote device information.
-   * @returns { Promise<boolean[]> }Promise object that returns ${boolean[]}.
+   * @param { RemoteAuthPackage[] } ticketInfo - List of remote authorization result packages, including remote
+   *     messages, anti-replay challenge values, and message integrity credentials.
+   * @param { RemoteInfo } remoteInfo - Remote device information, including the device role, device ID, and domain ID.
+   * @returns { Promise<boolean[]> }Promise object. If true is returned, the verification is successful. If false is
+   *     returned, the verification fails.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1103,13 +1144,14 @@ declare namespace abilityToolAccessCtrl {
     Promise<boolean[]>;
 
   /**
-   * Verify the authorization package of the controlled device.
-   * Verify the remote authorization package sent by the controlled device.
-   * Validate the ticket to ensure that the authorization is legitimate.
+   * Verify the authorization request packet sent by the controlled device and check the message credential to ensure
+   * that the authorization request is valid. Use Promise asynchronous callbacks.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
-   * @param { RemoteAuthPackage[] } ticketInfo - Remote authorization package list.
-   * @returns { Promise<boolean[]> } Promise used to return ${boolean[]}.
+   * @param { RemoteAuthPackage[] } ticketInfo - List of remote authorization request packets, including remote
+   *     messages, anti-replay challenge values, and message integrity credentials.
+   * @returns { Promise<boolean[]> }Promise object. If true is returned, the verification is successful. If false is
+   *     returned, the verification fails.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1126,13 +1168,12 @@ declare namespace abilityToolAccessCtrl {
   export function verifyControlledDevicePackage(ticketInfo: RemoteAuthPackage[]): Promise<boolean[]>;
 
   /**
-   * Gets the remote grant status.
-   * This function queries whether the remote authorization feature is enabled or disabled.
-   * When enabled, the device can grant permissions to remote devices;
-   *    when disabled, remote authorization is not allowed.
+   * Query the enabling status of the remote authorization function. When this function is enabled, the device can
+   * initiate remote authorization. When this function is disabled, remote authorization is not allowed. Use Promise
+   * asynchronous callbacks.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
-   * @returns { Promise<RemoteGrantStatus> }Promise object that returns ${RemoteGrantStatus}.
+   * @returns { Promise<RemoteGrantStatus> }Promise object, which returns the status of the remote authorization switch.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1147,13 +1188,12 @@ declare namespace abilityToolAccessCtrl {
   export function getRemoteGrantStatus(): Promise<RemoteGrantStatus>;
 
   /**
-   * Updates the remote grant status.
-   * This function enables or disables the remote authorization feature.
-   * When enabled, the device can grant permissions to remote devices;
-   *    when disabled, remote authorization is not allowed.
+   * Updates the status of the remote authorization function, and enables or disables the remote authorization function.
+   * When this function is enabled, the device can initiate remote authorization. When this function is disabled, remote
+   * authorization is not allowed. Use Promise asynchronous callbacks.
    *
    * @permission ohos.permission.MANAGE_TOOL_RUNTIME_PERMISSIONS
-   * @param { RemoteGrantStatus } remoteGrantStatus - Remote grant status to be set.
+   * @param { RemoteGrantStatus } remoteGrantStatus - The remote authorization status to set.
    * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -1170,18 +1210,18 @@ declare namespace abilityToolAccessCtrl {
   export function updateRemoteGrantStatus(remoteGrantStatus: RemoteGrantStatus): Promise<void>;
 
   /**
-   * Obtain the execution authentication ticket for CLI tools.
-   * This function retrieves the execution authentication ticket for CLI tools and their subcommands.
-   * If the user has not yet authorized the permissions required by CLI tools,
-   *    a list of permissions requiring authorization along with their status will be returned.
-   * If all permissions required by CLI tools have been authorized by the user,
-   *    the authenticated ticket will be returned.
+   * Obtain the execution authentication ticket of the CLI tool. Input the CLI command list. If the user has not
+   * authorized the required permissions of the CLI tool, the list of permissions to be authorized and their status are
+   * returned. If the user has granted all required permissions, the authenticated ticket is returned. Use Promise
+   * asynchronous callbacks.
    *
    * @permission ohos.permission.EXEC_PUBLIC_CLI_TOOL
-   * @param { CliCmdInfo[] } cliCmdInfos - CLI command list.
-   *
-   * @param { TicketParams } ticketParams - Parameters used to generate credentials.
-   * @returns { Promise<TicketQueryResult> }Promise object, return ${TicketQueryResult}
+   * @param { CliCmdInfo[] } cliCmdInfos - Indicates the CLI command list, which specifies the CLI commands and
+   *     subcommands that need to obtain the authentication ticket. The array contains a maximum of 300 characters.
+   * @param { TicketParams } ticketParams - Optional parameter for generating a ticket, including the ticket
+   *     expiration time.
+   * @returns { Promise<TicketQueryResult> }Promise object, which returns the ticket query result, including the
+   *     permission status information and ticket character string.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 24010000 - Invalid parameter. TicketExpireTime exceeds 60s, etc.
@@ -1197,13 +1237,13 @@ declare namespace abilityToolAccessCtrl {
   export function requestToolTicket(cliCmdInfos: CliCmdInfo[], ticketParams: TicketParams): Promise<TicketQueryResult>;
 
   /**
-   * Generate the task-based authentication identity for agent commands.
-   * This function generates a authentication identity based on caller identity and basic task attributes,
-   * such as task ID and task expire time.
+   * Generates a task ID for an agent command. The function generates the ID based on the identity of the caller and
+   * basic task attributes, such as the task ID and task expiration time. Use Promise asynchronous callbacks.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
-   * @param { TaskIdentityInfo } taskIdentityInfo - Task identity info to generate authentication identity.
-   * @returns { Promise<TaskIdentity> }Promise object that returns ${TaskIdentity}.
+   * @param { TaskIdentityInfo } taskIdentityInfo - Information about the task whose ID is to be generated.
+   * @returns { Promise<TaskIdentity> }Promise object, which returns the generated task ID(TaskIdentity), including
+   *     the task attributes, ID information, and challenge value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1219,8 +1259,8 @@ declare namespace abilityToolAccessCtrl {
   export function generateTaskIdentity(taskIdentityInfo: TaskIdentityInfo): Promise<TaskIdentity>;
 
   /**
-   * Task authentication ID of the batch deregistration proxy command.
-   * This function is used to cancel task authentication IDs in batches and delete the local cache of task attributes.
+   * Task ID of the batch cancellation agent command and the local cache of task attributes are deleted. Use Promise
+   * asynchronous callbacks.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
    * @param { string[] } taskId - ID list of tasks to be canceled. The maximum length of the list is 100.
@@ -1240,19 +1280,24 @@ declare namespace abilityToolAccessCtrl {
   export function revokeTaskIdentity(taskId: string[]): Promise<void>;
 
   /**
-   * This API is used to query the control permission status of a specified application.
-   * This function checks whether each application in the input list is allowed or denied
-   * Controlled by external tools. The result list corresponds to the input order.
+   * This interface is used to query the control permission status of a specified application. Use Promise asynchronous
+   * callback. Check whether each application in the input list is allowed or denied by an external tool. The result
+   * list corresponds to the input list in one-to-one order. Use Promise asynchronous callback.
    *
    * @permission ohos.permission.CONTROL_DEVICE
-   * @param { AppInfo[] } appInfo - Application information list.
-   *
-   * @returns { Promise<ControlAppStatusResult[]> }Promise object that returns ${ControlAppStatusResult[]}.
+   * @param { AppInfo[] } appInfo - Indicates the application information list, which specifies the application
+   *     whose control permission status needs to be queried.
+   * @returns { Promise<ControlAppStatusResult[]> }Promise object, which returns the result list of control
+   *     permission status, which corresponds to the input list sequence.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 24010000 - Invalid parameter. appInfo is empty, bundleName is invalid, etc.
-   * @throws { BusinessError } 24010001 - Service is abnormal. possible cause: IPC failed.
-   * @throws { BusinessError } 24010002 - Common internal error. possible cause: dependent service unavailable,
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 24010000 - Invalid parameter. AppInfo is empty, bundleName is invalid, etc.
+   * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
+   * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
    *     resource access failure, etc.
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -1261,21 +1306,27 @@ declare namespace abilityToolAccessCtrl {
   export function queryControlAppStatus(appInfo: AppInfo[]): Promise<ControlAppStatusResult[]>;
 
   /**
-   * Request the control permission of a specified application from a user.
-   * This function pops up a user dialog box to obtain the control authorization decision for each application.
-   * The returned result reflects the user's decision to allow or deny each application.
+   * This interface is used to request the control permission of a specified application from a user. The user dialog
+   * box is displayed to obtain the control authorization decision of the user for each application. The returned result
+   * reflects the user's decision to allow or reject each application and corresponds to the sequence of the input list.
+   * Use Promise asynchronous callbacks.
    *
    * @permission ohos.permission.CONTROL_DEVICE
-   * @param { Context } context - Context object for displaying the
-   * user dialog.
-   * @param { AppInfo[] } appInfo - Application information list.
-   * @returns { Promise<ControlAppStatusResult[]> }Promise object that returns ${ControlAppStatusResult[]}.
+   * @param { Context } context - Application context.
+   * @param { AppInfo[] } appInfo - Indicates the application information list, which specifies the application for
+   *     which the control permission needs to be requested.
+   * @returns { Promise<ControlAppStatusResult[]> }Promise object, which returns the result list of control
+   *     permission status, which corresponds to the input list sequence.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 24010000 - Invalid parameter. context is invalid, appInfo is empty,
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 24010000 - Invalid parameter. Context is invalid, appInfo is empty,
    *     bundleName is invalid, etc.
-   * @throws { BusinessError } 24010001 - Service is abnormal. possible cause: IPC failed.
-   * @throws { BusinessError } 24010002 - Common internal error. possible cause: dependent service unavailable,
+   * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
+   * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
    *     resource access failure, etc.
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -1284,12 +1335,11 @@ declare namespace abilityToolAccessCtrl {
   export function requestControlAppPermissionFromUser(context: Context, appInfo: AppInfo[]):
     Promise<ControlAppStatusResult[]>;
   /**
-   * Generate a challenge value for the task authentication token.
-   * This function generates challenge values based on task identity information.
+   * Generate challenge values based on task identity information. Use Promise asynchronous callbacks.
    *
    * @permission ohos.permission.QUERY_TOOL_PERMISSIONS
    * @param { TaskIdentityInfo } taskIdentityInfo - Task identity info to generate challenge.
-   * @returns { Promise<Uint8Array> }Promise object, which returns the challenge value in the format of ${Uint8Array}.
+   * @returns { Promise<Uint8Array> }Promise object, which returns the challenge value in Uint8Array format.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1311,6 +1361,10 @@ declare namespace abilityToolAccessCtrl {
    * @permission ohos.permission.CONTROL_DEVICE
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
    * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
    *     resource access failure, etc.
@@ -1329,7 +1383,11 @@ declare namespace abilityToolAccessCtrl {
    * @param { ResultCallback } callback - Callback function for receiving the simulated click operation result.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 24010000 - Invalid parameter. callback is invalid.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 24010000 - Invalid parameter. Callback is invalid.
    * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
    * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
    *     resource access failure, etc.
