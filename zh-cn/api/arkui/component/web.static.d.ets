@@ -1583,6 +1583,8 @@ export declare enum ProtectedResourceType {
     /**
      * The video capture resource, such as camera.
      *
+     * 需要权限： ohos.permission.CAMERA。
+     *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 static
      */
@@ -1590,12 +1592,16 @@ export declare enum ProtectedResourceType {
     /**
      * The audio capture resource, such as microphone.
      *
+     * 需要权限： ohos.permission.MICROPHONE。
+     *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 static
      */
     AUDIO_CAPTURE = 'TYPE_AUDIO_CAPTURE',
     /**
      * 传感器资源，例如加速度传感器。
+     *
+     * 需要权限： ohos.permission.ACCELEROMETER、ohos.permission.GYROSCOPE。
      *
      * 23
      *
@@ -6627,6 +6633,10 @@ export declare interface WebAttribute extends CommonMethod {
     default enableFollowSystemFontWeight(follow: boolean | undefined): this;
     /**
      * 设置是否支持应用对接到播控中心。当属性没有显式设置时，默认支持应用对接到播控中心。
+     *
+     * > **说明：**
+     * >
+     * > - 当enabled为false时，Web音视频不接入播控中心。若应用退至后台后，网页音频继续播放，Web组件代理申请AUDIO_PLAYBACK类型长时任务。API版本26.0.0及以上，系统会在通知栏显示对应的[长时任务](docroot://task-management/continuous-task.md)通知；删除该通知会停止对应的长时任务。
      *
      * @param { boolean | undefined } enabled 是
      * @returns { WebAttribute }

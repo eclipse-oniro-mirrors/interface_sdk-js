@@ -2184,6 +2184,8 @@ declare enum ProtectedResourceType {
   /**
    * 视频捕获资源，例如相机。
    *
+   * 需要权限： ohos.permission.CAMERA。
+   *
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 11]
    * @atomicservice [since 11]
@@ -2194,6 +2196,8 @@ declare enum ProtectedResourceType {
   /**
    * 音频捕获资源，例如麦克风。
    *
+   * 需要权限： ohos.permission.MICROPHONE。
+   *
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 11]
    * @atomicservice [since 11]
@@ -2203,6 +2207,8 @@ declare enum ProtectedResourceType {
 
   /**
    * 传感器资源，例如加速度传感器。
+   *
+   * 需要权限： ohos.permission.ACCELEROMETER、ohos.permission.GYROSCOPE。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @atomicservice
@@ -8953,6 +8959,10 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   /**
    * 设置是否支持应用对接到播控中心。当属性没有显式设置时，默认支持应用对接到播控中心。
    *
+   * > **说明：**
+   * >
+   * > - 当enabled为false时，Web音视频不接入播控中心。若应用退至后台后，网页音频继续播放，Web组件代理申请AUDIO_PLAYBACK类型长时任务。API版本26.0.0及以上，系统会在通知栏显示对应的[长时任务](docroot://task-management/continuous-task.md)通知；删除该通知会停止对应的长时任务。
+   *
    * @param { boolean } enabled - 设置是否支持应用对接到播控中心。
    *     <br>true表示支持应用对接到播控中心，false表示不支持应用对接到播控中心。
    *     <br>传入undefined或null时为true。
@@ -9500,7 +9510,6 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > - 只有视频元素发出的全屏请求才会响应。
    * >
    * > - 该接口在PC/2in1设备中无效果，在其他设备中可正常调用。
-   * > 26.0.0
    *
    * @param { boolean } enabled - 设置Web组件是否开启覆盖式全屏播放功能。
    *     <br>true 表示开启该功能。
@@ -9519,7 +9528,6 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > **说明：**
    * >
    * > - 当前只支持HLS流媒体视频。
-   * > 26.0.0
    *
    * @param { boolean } enabled - 设置Web组件是否开启媒体资源网络请求代理功能。
    *     <br>true表示开启该功能。
