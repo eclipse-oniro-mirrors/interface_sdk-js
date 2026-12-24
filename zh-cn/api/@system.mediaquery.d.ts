@@ -46,7 +46,6 @@ export interface MediaQueryEvent {
 export interface MediaQueryList {
   /**
    * 序列化媒体查询条件。
-   * 该参数为只读。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @atomicservice [since 11]
@@ -56,7 +55,6 @@ export interface MediaQueryList {
 
   /**
    * 匹配结果。 true表示满足查询条件，false表示不满足查询条件。
-   * 该参数为只读。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @atomicservice [since 11]
@@ -66,7 +64,6 @@ export interface MediaQueryList {
 
   /**
    * 匹配结果发生变化时的执行函数。matches表示是否匹配媒体查询条件，true满足查询条件，false不满足查询条件。
-   * 该参数为只读。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @atomicservice [since 11]
@@ -77,7 +74,7 @@ export interface MediaQueryList {
   /**
    * 给MediaQueryList添加回调函数，回调函数应在onShow生命周期之前添加，即需要在onInit或onReady生命周期里添加。
    *
-   * @param { function } callback - 匹配条件发生变化时触发的回调。
+   * @param { function } callback - 匹配条件发生变化的响应函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @atomicservice [since 11]
    * @since 3 dynamic
@@ -87,7 +84,7 @@ export interface MediaQueryList {
   /**
    * 移除MediaQueryList中的回调函数。
    *
-   * @param { function } callback - 匹配条件发生变化时触发的回调。
+   * @param { function } callback - 匹配条件发生变化的响应函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @atomicservice [since 11]
    * @since 3 dynamic
@@ -96,7 +93,6 @@ export interface MediaQueryList {
 }
 
 /**
- * 提供根据不同媒体类型定义不同的样式。
  * 定义MediaQuery接口。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full

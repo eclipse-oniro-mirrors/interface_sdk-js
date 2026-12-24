@@ -76,7 +76,10 @@ export interface ContainerReaderInfo {
  */
 export interface BreakpointOptions {
   /**
-   * 宽度断点值数组。数组必须为单调递增数组。<br/>默认值：[320, 600, 840, 1440]，单位vp，与窗口宽度断点默认值一致。<br/>**说明：**<br/>最多可支持5个断点，即数组最大长度为4。
+   * 宽度断点阈值数组。数组必须为单调递增数组。<br/>
+   * 默认值：[320, 600, 840, 1440]，单位vp，与窗口宽度断点默认值一致。<br/>
+   * **说明：** <br/>
+   * 最多可支持5个断点，即数组最大长度为4。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -87,7 +90,10 @@ export interface BreakpointOptions {
    */
   width?: Array<double>;
   /**
-   * 高度断点值数组，高度断点值是组件高度与宽度的比值。无单位。数组必须为单调递增数组。<br/>默认值：[0.8, 1.2]，与窗口高度断点默认值一致。<br/>**说明：**<br/>最多支持3个断点，即数组最大长度为2。
+   * 高度断点阈值数组，高度断点阈值是组件高度与宽度的比值。无单位。数组必须为单调递增数组。<br/>
+   * 默认值：[0.8, 1.2]，与窗口高度断点默认值一致。<br/>
+   * **说明：** <br/>
+   * 最多支持3个断点，即数组最大长度为2。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

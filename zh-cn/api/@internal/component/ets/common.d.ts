@@ -5170,8 +5170,6 @@ declare interface AlignRuleOption {
 }
 
 /**
- * 定义相对容器的水平对齐规则。
- *
  * @interface LocalizedHorizontalAlignParam
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -5207,8 +5205,6 @@ declare interface LocalizedHorizontalAlignParam {
 }
 
 /**
- * 定义相对容器的纵向对齐规则。
- *
  * @interface LocalizedVerticalAlignParam
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -5244,8 +5240,6 @@ declare interface LocalizedVerticalAlignParam {
 }
 
 /**
- * 相对布局组件中子组件的对齐规则。
- *
  * @interface LocalizedAlignRuleOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -8460,7 +8454,7 @@ declare enum SafeAreaType {
   SYSTEM = 0,
 
   /**
-   * 设备的非安全区域，例如刘海屏或挖孔屏区域。
+   * 设备的非安全区域，例如刘海屏或挖孔屏区域。未添加Metadata配置项时，CUTOUT类型不生效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -8593,9 +8587,9 @@ declare enum SafeAreaInsetAlignment {
 /**
  * 单个边缘内容及其布局配置。
  *
- * 边缘内容以设置safeAreaInset的组件扣除border和普通padding后的区域为定位基准；主体内容是该组件原有的子组件。top、bottom的占用
- * 为根组件实测高度（含上下margin）加spacing，start、end的占用为根组件实测宽度（含左右margin）加spacing。spacing在内容测量后
- * 计入占用，只增加向内预留的空间，不改变边缘内容的测量范围或附着位置。参见示例1。
+ * 边缘内容以设置safeAreaInset的组件扣除border和普通padding后的区域为定位基准；主体内容是该组件原有的子组件。top、
+ * bottom的占用为根组件实测高度（含上下margin）加spacing，start、end的占用为根组件实测宽度（含左右margin）加spacing。
+ * spacing在内容测量后计入占用，只增加向内预留的空间，不改变边缘内容的测量范围或附着位置。参见示例1。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @systemapi
@@ -8606,12 +8600,9 @@ declare enum SafeAreaInsetAlignment {
  */
 declare interface SafeAreaInsetEdgeConfig {
   /**
-   * 用于创建该边内容的必填构建函数。
-   * 构建结果为空时清除该边，不影响其他有效边。
-   * 该边预留的空间等于内容在垂直于附着边方向上的实测尺寸加上 `spacing`。
-   *
-   * 每边 builder 应生成一个根组件，可以是普通组件或自定义组件。
-   * 多个组件应由容器组成单根；多根构建结果不作保证。
+   * 用于创建该边内容的必填构建函数。构建结果为空时清除该边，不影响其他有效边。
+   * 该边预留的空间等于内容在垂直于附着边方向上的实测尺寸加上spacing。每边builder应生成一个根组件，
+   * 可以是普通组件或自定义组件。多个组件应由容器组成单根；多根构建结果不作保证。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -8623,10 +8614,8 @@ declare interface SafeAreaInsetEdgeConfig {
   content: CustomBuilder;
 
   /**
-   * 边缘内容与主体内容之间、指向容器内部的间隔。
-   * 支持的单位为 vp、px、fp、lpx，取值须为非负有限值；不支持百分比或资源值。
-   * 默认值：`0vp`。省略或传入非法值时回退为 `0vp`，不清除有效内容。
-   * 间隔在内容测量之后计入占用，不预先扣减内容的测量空间。
+   * 边缘内容与主体内容之间、指向容器内部的间隔。支持的单位为vp、px、fp、lpx，取值须为非负有限值；不支持百分比或资源值。
+   * 默认值：0vp。省略或传入非法值时回退为0vp，不清除有效内容。间隔在内容测量之后计入占用，不预先扣减内容的测量空间。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -8638,9 +8627,8 @@ declare interface SafeAreaInsetEdgeConfig {
   spacing?: LengthMetrics;
 
   /**
-   * 内容沿附着边的对齐方式。
-   * 默认值：`SafeAreaInsetAlignment.CENTER`。
-   * 省略或传入非法值时回退为 `SafeAreaInsetAlignment.CENTER`，不清除有效内容。
+   * 内容沿附着边的对齐方式。默认值：SafeAreaInsetAlignment.CENTER。
+   * 省略或传入非法值时回退为SafeAreaInsetAlignment.CENTER，不清除有效内容。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -8655,7 +8643,10 @@ declare interface SafeAreaInsetEdgeConfig {
 /**
  * 组件四边的完整边缘内容配置。
  *
- * 各边内容独立测量、定位，不会在交角处自动避让。内容尺寸或对齐位置使其相交时，会发生重叠；可通过调整内容尺寸或对齐方式避免重叠。参见示例2。
+ * 各边内容独立测量、定位，不会在交角处自动避让。内容尺寸或对齐位置使其相交时，会发生重叠；
+ * 可通过调整内容尺寸或对齐方式避免重叠。参见示例2。
+ *
+ * **系统接口：** 此接口为系统接口。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @systemapi
@@ -8666,9 +8657,8 @@ declare interface SafeAreaInsetEdgeConfig {
  */
 declare interface SafeAreaInsetOptions {
   /**
-   * 附着在物理上边的内容配置。
-   * 默认值：`undefined`，不设置该边内容。
-   * 省略该边、传入 `undefined`、`null` 或非法边配置时清除该边原有内容，不影响其他有效边。
+   * 附着在物理上边的内容配置。默认值：undefined，不设置该边内容。省略该边、传入undefined、
+   * null或非法边配置时清除该边原有内容，不影响其他有效边。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -8680,9 +8670,8 @@ declare interface SafeAreaInsetOptions {
   top?: SafeAreaInsetEdgeConfig;
 
   /**
-   * 附着在逻辑结束边的内容配置：从左到右布局时为右边，从右到左布局时为左边。
-   * 默认值：`undefined`，不设置该边内容。
-   * 省略该边、传入 `undefined`、`null` 或非法边配置时清除该边原有内容，不影响其他有效边。
+   * 附着在逻辑结束边的内容配置：从左到右布局时为右边，从右到左布局时为左边。默认值：undefined，不设置该边内容。
+   * 省略该边、传入undefined、null或非法边配置时清除该边原有内容，不影响其他有效边。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -8694,9 +8683,8 @@ declare interface SafeAreaInsetOptions {
   end?: SafeAreaInsetEdgeConfig;
 
   /**
-   * 附着在物理下边的内容配置。
-   * 默认值：`undefined`，不设置该边内容。
-   * 省略该边、传入 `undefined`、`null` 或非法边配置时清除该边原有内容，不影响其他有效边。
+   * 附着在物理下边的内容配置。默认值：undefined，不设置该边内容。省略该边、传入undefined、
+   * null或非法边配置时清除该边原有内容，不影响其他有效边。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -8708,9 +8696,8 @@ declare interface SafeAreaInsetOptions {
   bottom?: SafeAreaInsetEdgeConfig;
 
   /**
-   * 附着在逻辑起始边的内容配置：从左到右布局时为左边，从右到左布局时为右边。
-   * 默认值：`undefined`，不设置该边内容。
-   * 省略该边、传入 `undefined`、`null` 或非法边配置时清除该边原有内容，不影响其他有效边。
+   * 附着在逻辑起始边的内容配置：从左到右布局时为左边，从右到左布局时为右边。默认值：undefined，不设置该边内容。
+   * 省略该边、传入undefined、null或非法边配置时清除该边原有内容，不影响其他有效边。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -8734,7 +8721,8 @@ declare interface SafeAreaInsetOptions {
 declare enum LayoutSafeAreaType {
 
   /**
-   * 设置后，组件的布局范围可扩展至组件级安全区([safeAreaPadding]{@link CommonMethod#safeAreaPadding})和页面级安全区（状态栏、导航栏、挖孔区）。
+   * 设置后，组件的布局范围可扩展至组件级安全区（[safeAreaPadding()]{@link CommonMethod#safeAreaPadding}）
+   * 和页面级安全区（状态栏、导航栏、挖孔区）。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -8746,7 +8734,7 @@ declare enum LayoutSafeAreaType {
 }
 
 /**
- * 扩展安全区域的边缘。
+ * 扩展布局安全区域的边缘。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -8823,7 +8811,7 @@ declare enum LayoutSafeAreaEdge {
   HORIZONTAL = 5,
 
   /**
-   * 全部区域。
+   * 全部边缘。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -9809,8 +9797,7 @@ declare interface BorderImageOption {
  *
  * > **说明：**
  * >
- * > - LayoutPolicy支持设置三种布局策略：matchParent（自适应父组件布局）、wrapContent（根据内容自适应但不超过父组件尺寸的布局）和fixAtIdealSize（根据内容自适应，可能超过父组件尺寸的布局
- * > ）。具体示例代码参见[设置布局策略](docroot://reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#示例5设置布局策略)。
+ * > - LayoutPolicy支持设置三种布局策略：matchParent（自适应父组件布局）、wrapContent（根据内容自适应但不超过父组件尺寸的布局）和fixAtIdealSize（根据内容自适应，可能超过父组件尺寸的布局）。具体示例代码参见[设置布局策略](docroot://reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#示例5设置布局策略)。
  * >
  * > - wrapContent和fixAtIdealSize场景，组件无法通过内容确定大小时，如果组件大小有默认值，则按照默认值进行测算，组件最终以默认大小显示；如果没有默认值，则按照宽高(0,0)进行测算，组件最终以零尺寸显示。
  * >
@@ -9819,8 +9806,7 @@ declare interface BorderImageOption {
  * >
  * > - LayoutPolicy的设置会被constraintSize约束，即当同时设置LayoutPolicy和constraintSize时，constraintSize的约束优先生效。
  * >
- * > - 从API version 15开始，仅Row和Column组件的width和height属性支持设置LayoutPolicy类型参数，其他组件设置LayoutPolicy类型参数后与不设置宽度或高度表现一致；从API
- * > version 20开始，所有基础组件均支持设置LayoutPolicy类型参数。
+ * > - 从API version 15开始，仅Row和Column组件的width和height属性支持设置LayoutPolicy类型参数，其他组件设置LayoutPolicy类型参数后与不设置宽度或高度表现一致；从API version 20开始，所有基础组件均支持设置LayoutPolicy类型参数。
  * >
  * > - 当Row、Column、Flex组件主轴尺寸自适应子组件，且子组件A仅交叉轴设置matchParent时，API版本26.0.0之前，子组件A不参与Row、Column、Flex组件的主轴尺寸测量过程，此时Row、Column
  * > 、Flex组件主轴方向不自适应子组件A的尺寸；从API版本26.0.0开始，子组件A会参与Row、Column、Flex组件的主轴尺寸测量过程，此时Row、Column、Flex组件主轴方向会自适应子组件A的尺寸。交叉轴方向同理。
@@ -20566,18 +20552,20 @@ declare class CommonMethod<T> {
   width(widthValue: Length | LayoutPolicy): T;
 
   /**
-   * 设置组件自身的高度，缺省时使用子组件自身内容需要的高度。若子组件的高大于父组件的高，则子组件会溢出显示在父组件外部。
-   * 
+   * 设置组件自身的高度，缺省时使用子组件自身内容需要的高度。若子组件的高大于父组件的高，
+   * 则子组件会溢出显示在父组件外部。
+   *
    * 从API version 10开始，该接口支持calc计算特性。
    *
    * >  **说明：**
    * >
-   * > - 在[Row]{@link @global:Row}、[Column]{@link @global:Column}、[RelativeContainer]{@link @global:RelativeContainer}组件中，height设置auto表示自适应子组件。
+   * >  在[Row]{@link @global:Row}、[Column]{@link @global:Column}、
+   * > [RelativeContainer]{@link @global:RelativeContainer}组件中，width、height设置auto表示自适应子组件。
    *
-   * @param { Length } value - 要设置的组件高度。
-   *     <br>单位：vp
-   *     <br>设置百分比时，以父容器的高度作为基础值。
-   *     <br>异常值：参数为undefined时，属性设置不生效；其它异常值时，height属性恢复到不配置时的默认行为。
+   * @param { Length } value - 要设置的组件高度。<br/>
+   *     单位：vp<br/>
+   *     设置百分比时，以父容器的高度作为基础值。<br/>
+   *     异常值：参数为undefined时，属性设置不生效；其它异常值时，height属性恢复到不配置时的默认行为。
    * @returns { T } 返回当前组件对象，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -20658,8 +20646,8 @@ declare class CommonMethod<T> {
    * > - 设置expandSafeArea()时，不传参，走默认值处理；设置expandSafeArea([],[])时，相当于入参是空数组，此时expandSafeArea属性设置无效。
    * >
    * > - 组件设置expandSafeArea生效的条件为：
-   * >  1.type为SafeAreaType.KEYBOARD时默认生效，表现为组件不避让键盘。<br/>
-   * >  2.设置其他type时，仅当组件边界与安全区域重合，组件才能延伸到安全区域下。例如：设备顶部状态栏高度100，组件在屏幕中的绝对位置需要为0 <= y <= 100。
+   * >  1. type为SafeAreaType.KEYBOARD时默认生效，表现为组件不避让键盘。<br/>
+   * >  2. 设置其他type时，仅当组件边界与安全区域重合，组件才能延伸到安全区域下。例如：设备顶部状态栏高度100，组件在屏幕中的绝对位置需要为0 <= y <= 100。
    * >
    * > - 组件延伸到避让区时，在避让区的事件如点击事件等可能会被系统拦截，优先给状态栏等系统组件响应。
    * >
@@ -20694,17 +20682,23 @@ declare class CommonMethod<T> {
    *
    * >  **说明：**
    * >
-   * > 忽略布局安全区边缘的组件，如果其宽度或高度设置了 [LayoutPolicy.matchParent]{@link LayoutPolicy.matchParent}，其大小和位置都会改变，否则仅改变其位置。
+   * > 忽略布局安全区边缘的组件，如果其宽度或高度设置了[LayoutPolicy.matchParent]{@link LayoutPolicy.matchParent}，
+   * > 其大小和位置都会改变，否则仅改变其位置。
    * >
    * > 依据safeAreaPadding累积功能，组件可扩展其安全区边缘到所有能感知的连续安全区域。
    * >
-   * > 滚动类组件的子元素忽略布局安全区边缘时在滚动方向不考虑滚动组件自身及其父组件的安全区域，包括：List、ArcListItem、Grid、WaterFlow、Swiper和Tabs。
+   * > 滚动类组件的子元素忽略布局安全区边缘时在滚动方向不考虑滚动组件自身及其父组件的安全区域，包括：List、ArcListItem、
+   * > Grid、WaterFlow、Swiper和Tabs。
    * >
-   * > 忽略布局安全区属性.ignoreLayoutSafeArea和忽略渲染安全区属性.expandSafeArea都设置时，.ignoreLayoutSafeArea先生效，.expandSafeArea在前者基础上再生效。
+   * > 忽略布局安全区属性.ignoreLayoutSafeArea和忽略渲染安全区属性.expandSafeArea都设置时，.ignoreLayoutSafeArea先生效，
+   * > .expandSafeArea在前者基础上再生效。
    *
    * @param { Array<LayoutSafeAreaType> } [types] - 扩展布局安全区域的类型。<br/>
-   *     默认值：[LayoutSafeAreaType.SYSTEM]，扩展至所有安全区域，比如：状态栏，导航栏和组件级安全区（safeAreaPadding）。<br/>非法值：按默认值处理。
-   * @param { Array<LayoutSafeAreaEdge> } [edges] - 扩展布局安全区的边缘，并且支持镜像能力。<br />默认值：[LayoutSafeAreaEdge.ALL]，扩展组件所有边缘。<br/>
+   *     默认值：[LayoutSafeAreaType.SYSTEM]，扩展至系统安全区域，例如：状态栏、导航栏、
+   *     挖孔区和组件级安全区（[safeAreaPadding()]{@link CommonMethod#safeAreaPadding}）。<br/>
+   *     非法值：按默认值处理。
+   * @param { Array<LayoutSafeAreaEdge> } [edges] - 扩展布局安全区域的边缘，并且支持镜像能力。<br/>
+   *     默认值：[LayoutSafeAreaEdge.ALL]，扩展组件所有边缘。<br/>
    *     非法值：按默认值处理。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -20937,17 +20931,31 @@ declare class CommonMethod<T> {
   padding(value: Padding | Length | LocalizedPadding): T;
 
   /**
-   * 设置安全区边距属性。允许容器向自身添加组件级安全区域，供子组件延伸，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。与padding不同，
-   * safeAreaPadding用于设置组件级安全区域供子组件延伸使用，而padding用于设置组件内容区域的内边距，两者可同时设置、分别生效。
+   * 设置安全区边距属性。允许容器向自身添加组件级安全区域，供子组件延伸，支持
+   * [attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。与padding不同，
+   * safeAreaPadding用于设置组件级安全区域供子组件延伸使用，而padding用于设置组件内容区域的内边距，两者可同时设置、
+   * 分别生效。
    *
    * > **说明：**
    * >
    * > 从API version 18开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { Padding | LengthMetrics | LocalizedPadding } paddingValue - 设置组件的安全区边距，用于在组件内部创建组件级安全区域供子组件延伸使用。
-   *     <br>默认值：0
-   *     <br>单位：vp
-   *     <br>paddingValue设置百分比时，上下左右内边距均以父容器的width作为基础值。
+   * > **说明：**
+   * >
+   * > 当父辈和祖先容器设置了组件级安全区域时，子组件可以感知并利用该区域，
+   * > 称该区域为累计安全区延伸（accumulatedSafeAreaExpand，下文简称SAE），表示子组件在四个方向上各可延伸的长度。
+   * > 当祖辈与更上一级祖辈的safeAreaPadding相邻接（即未被margin、border、padding分隔）时，SAE将递归地向外累积，
+   * > 直至不存在相邻的更外层safeAreaPadding或递归至页面容器外。系统级避让区域（如状态栏、导航条、挖孔区等，
+   * > 详情参见安全区域中的说明）可视为页面容器特有的safeAreaPadding，同样参与该延伸范围的计算。
+   * >
+   * > 通过与其他属性配合使用，可对上述计算得到的组件级安全区区域加以利用。例如，对子组件设置
+   * > [ignoreLayoutSafeArea]{@link CommonMethod#ignoreLayoutSafeArea}属性，即可利用SAE延伸组件的布局范围。
+   *
+   * @param { Padding | LengthMetrics | LocalizedPadding } paddingValue - 设置组件的安全区边距，
+   *     用于在组件内部创建组件级安全区域供子组件延伸使用。<br/>
+   *     默认值：0 <br/>
+   *     单位：vp<br/>
+   *     paddingValue设置百分比时，上下左右内边距均以父容器的width作为基础值。
    * @returns { T } 返回当前组件对象，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -20961,20 +20969,22 @@ declare class CommonMethod<T> {
   /**
    * 在组件的一个或多个边缘放置自定义内容，并按其实际占用为主体内容留出组件级安全区域。
    *
-   * 适用于边缘工具栏、操作区或占位内容。再次调用时整体替换四边配置，未提供的边不保留旧内容。未提供的边指本次options中省略对应属性的边。
+   * 适用于边缘工具栏、操作区或占位内容。再次调用时整体替换四边配置，未提供的边不保留旧内容。
+   * 未提供的边指本次options中省略对应属性的边。
    *
-   * 基本用法参见示例1，与滚动容器组合使用参见示例4。多边内容的布局与重叠说明参见[SafeAreaInsetOptions]{@link SafeAreaInsetOptions}。
+   * 基本用法参见示例1，与滚动容器组合使用参见示例4。多边内容的布局与重叠说明参见
+   * [SafeAreaInsetOptions]{@link SafeAreaInsetOptions}。
    *
-   * 内容从宿主普通padding的内边界附着；同宿主同物理边的有效安全区取已有[safeAreaPadding]{@link CommonMethod#safeAreaPadding}与边缘内容占用的较大值，
-   * 不将两者相加。跨祖先和系统安全区沿用既有safeAreaPadding的累计规则。
+   * 内容从宿主普通padding的内边界附着；同宿主同物理边的有效安全区取已有
+   * [safeAreaPadding]{@link CommonMethod#safeAreaPadding}与边缘内容占用的较大值，不将两者相加。
+   * 跨祖先和系统安全区沿用既有[safeAreaPadding]{@link CommonMethod#safeAreaPadding}的累计规则。
    *
    * 组件采用自适应尺寸时，top、bottom对应的有效组件级安全区域计入高度，start、end对应的有效组件级安全区域计入宽度。
    * 自适应高度的计算参见示例5。
    *
-   * @param { SafeAreaInsetOptions } [options] - 四边完整配置。默认值：`undefined`，重置四边。
-   *     传入 `null`、非对象或没有有效边的对象时也重置四边。
-   *     单边结构或 `content` 非法、构建结果为空时只清除该边；`spacing` 非法时回退为 `0vp`，
-   *     `alignment` 非法时回退为 `SafeAreaInsetAlignment.CENTER`，两者均不清除该边的有效内容。
+   * @param { SafeAreaInsetOptions } [options] - 四边完整配置。默认值：undefined，重置四边。传入null、
+   *     非对象或没有有效边的对象时也重置四边。单边结构或content非法、构建结果为空时只清除该边；spacing非法时回退为0vp，
+   *     alignment非法时回退为SafeAreaInsetAlignment.CENTER，两者均不清除该边的有效内容。
    * @returns { T } 当前组件。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -23674,17 +23684,17 @@ declare class CommonMethod<T> {
    * 设置后组件会根据比例扩展占据父容器的剩余空间。当父容器为Column、Row时，需设置主轴方向的尺寸。
    * Column和Row在未设置主轴尺寸（width/height/size）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，
    * 此时可能影响flexGrow的剩余空间分配效果。设置该属性会触发二次布局，
-   * 在对性能有严格要求的场景下建议使用[layoutWeight]{@link CommonMethod#layoutWeight}替代。
+   * 在对性能有严格要求的场景下建议使用[layoutWeight()]{@link CommonMethod#layoutWeight}替代。
    *
    * @param { number } value - 设置父容器在主轴方向（行布局为水平方向，列布局为垂直方向）
    *     上的剩余空间分配给此属性所在组件的比例。值为0表示不参与剩余空间分配，保持原有尺寸；值大于0时，
    *     按照比例分配父容器的剩余空间，值越大分配的空间越多。<br/>
    *     取值范围：[0, +∞)<br/>
    *     默认值：0<br/>
-   *     父容器为[Column]{@link @global:Column}、[Row]{@link @global:Row}时，需设置主轴方向的尺寸（width/height/size），
+   *     父容器为[Column]{@link @global:Column}、[Row]{@link @global:Row}时，需设置主轴方向的尺寸（[width()]{@link CommonMethod#width}/[height()]{@link CommonMethod#height}/[size()]{@link CommonMethod#size}），
    *     否则可能影响flexGrow的剩余空间分配效果。<br/>
-   *     [constraintSize]{@link CommonMethod#constraintSize}限制组件的尺寸范围，当flexGrow扩展后的组件尺寸超出constraintSize的最大限制时，
-   *     会被constraintSize约束。<br/>
+   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围，
+   *     当flexGrow扩展后的组件尺寸超出constraintSize的最大限制时，会被constraintSize约束。<br/>
    *     设置异常值时，该属性为默认值。
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -23697,22 +23707,27 @@ declare class CommonMethod<T> {
   flexGrow(value: number): T;
 
   /**
-   * 设置父容器空间不足时，压缩尺寸分配给此属性所在组件的比例。仅作为Flex、Column、Row和DynamicLayout容器的子组件时支持设置此属性。
-   * 当父容器为Column、Row时，父容器需设置主轴方向的尺寸（即width/height/size），此时flexShrink才生效。
+   * 设置父容器空间不足时，压缩尺寸分配给此属性所在组件的比例。仅作为Flex、Column、
+   * Row和DynamicLayout容器的子组件时支持设置此属性。当父容器为Column、Row时，
+   * 父容器需设置主轴方向的尺寸（即width/height/size），此时flexShrink才生效。
    * Column和Row在未设置主轴尺寸（width/height/size）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，
-   * 此时flexShrink不生效。设置该属性会触发二次布局，在对性能有严格要求的场景下建议使用[layoutWeight]{@link CommonMethod#layoutWeight}替代。
-   * > **说明：**
+   * 此时flexShrink不生效。设置该属性会触发二次布局，在对性能有严格要求的场景下建议使用
+   * [layoutWeight()]{@link CommonMethod#layoutWeight}替代。
+   *
+   * >  **说明：**
    * >
-   * > 使用[getInspectorByKey]{@link getInspectorByKey}获取flexShrink属性时，如果该节点未设置flexShrink属性，默认返回1（与Flex容器的默认值一致，
-   * > 与Column、Row容器的默认值0不同）。
+   * >  使用[getInspectorByKey()]{@link getInspectorByKey}获取flexShrink属性时，如果该节点未设置flexShrink属性，
+   * > 默认返回1（与Flex容器的默认值一致，与Column、Row容器的默认值0不同）。
    *
    * @param { number } value - 设置父容器空间不足时，压缩尺寸分配给此属性所在组件的比例。值为0表示该组件不参与压缩；
    *     值大于0时，按照比例压缩，值越大压缩量越大。<br/>
    *     父容器为[Column]{@link @global:Column}、[Row]{@link @global:Row}时，默认值：0，取值范围：[0, +∞)。<br/>
    *     父容器为[Flex]{@link @global:Flex}时，默认值：1，取值范围：[0, +∞)。<br/>
-   *     [constraintSize]{@link CommonMethod#constraintSize}限制组件的尺寸范围。[Column]{@link @global:Column}和[Row]{@link @global:Row}
-   *     即使设置了[constraintSize]{@link CommonMethod#constraintSize}，在父容器未设置主轴尺寸（[width]{@link CommonMethod#width}/[height]{@link CommonMethod#height}/[size]{@link CommonMethod#size}）时仍遵守默认布局行为，
-   *     在主轴上自适应子组件尺寸，此时flexShrink不生效。<br/>
+   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围。
+   *     [Column]{@link @global:Column}和[Row]{@link @global:Row}即使设置了
+   *     [constraintSize()]{@link CommonMethod#constraintSize}，在父容器未设置主轴尺寸（
+   *     [width()]{@link CommonMethod#width}/[height()]{@link CommonMethod#height()}/[size()]{@link CommonMethod#size}）
+   *     时仍遵守默认布局行为，在主轴上自适应子组件尺寸，此时flexShrink不生效。<br/>
    *     设置异常值时，该属性为默认值。
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -23736,8 +23751,8 @@ declare class CommonMethod<T> {
    *     或'auto'。传入不符合要求的字符串时，按默认值'auto'处理。<br/>
    *     number：取值范围(0,+∞)，单位为vp（virtual pixel，虚拟像素）。<br/>
    *     设置异常值时，该属性按默认值'auto'处理。<br/>
-   *     [constraintSize]{@link CommonMethod#constraintSize}限制组件的尺寸范围，当flexBasis设置的基准尺寸超出constraintSize的限制范围时，
-   *     会被constraintSize约束。
+   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围，
+   *     当flexBasis设置的基准尺寸超出constraintSize的限制范围时，会被constraintSize约束。
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -23771,7 +23786,7 @@ declare class CommonMethod<T> {
 
   /**
    * 单独设置Stack组件中子组件的对齐方式，仅当父组件为Stack时生效。与align属性同时使用时，layoutGravity优先级更高，
-   * 支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
+   * 支持[attributeModifier()]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { LocalizedAlignment } alignment - 指定设置在Stack组件中子组件的对齐规则。<br/>
    *     默认值：LocalizedAlignment.CENTER 。说明：当传入异常值时，按默认值处理。
@@ -23850,7 +23865,7 @@ declare class CommonMethod<T> {
   sharedTransition(id: string, options?: sharedTransitionOptions): T;
 
   /**
-   * 设置当前组件绘制区域内主轴方向上的布局，支持[attributeModifier]{@link attributeModifier}动态设置属性方法。
+   * 设置当前组件绘制区域内主轴方向上的布局，支持[attributeModifier()]{@link attributeModifier}动态设置属性方法。
    *
    * @param { Direction } value - 设置当前组件绘制区域内主轴方向上的布局。<br/>属性配置为auto的时候，按照系统语言方向进行布局。<br/>该属性在Column组件上不生效。<br/>默认值：Direction.Auto
    *     <br/>direction取undefined或null时按默认值处理。
@@ -23865,7 +23880,7 @@ declare class CommonMethod<T> {
   direction(value: Direction): T;
 
   /**
-   * 设置当前组件绘制区域内的子组件的对齐方式，支持[attributeModifier]{@link attributeModifier}动态设置属性方法。
+   * 设置当前组件绘制区域内的子组件的对齐方式，支持[attributeModifier()]{@link attributeModifier}动态设置属性方法。
    *
    * @param { Alignment } value - 设置当前组件绘制区域内的子组件的对齐方式。<br/>
    *     只在[Stack]{@link Stack}、[FolderStack]{@link FolderStack}、[Shape]{@link Shape}、[Button]{@link Button}、
@@ -23878,7 +23893,7 @@ declare class CommonMethod<T> {
    *     [MenuItem]{@link StMenuItemack}、[Toggle]{@link Toggle}、[Checkbox]{@link Checkbox}、[NodeContainer]{@link
    *     NodeContainer}中生效，其中和文本相关的组件[Marquee]{@link Marquee}、[Text]{@link Text}、
    *     [TextArea]{@link TextArea}、[TextInput]{@link TextInput}、[RichEditor]{@link RichEditor}、
-   *     [Hyperlink]{@link Hyperlink}的align结果参考[textAlign]{@link textAlign}。<br/>
+   *     [Hyperlink]{@link Hyperlink}的align结果参考[textAlign()]{@link textAlign}。<br/>
    *     不支持textAlign属性的组件则无法设置水平方向的文字对齐。<br/>
    *     默认值：Alignment.Center<br/>
    *     **说明：** <br/>
@@ -23894,7 +23909,7 @@ declare class CommonMethod<T> {
   align(value: Alignment): T;
 
   /**
-   * 设置当前组件绘制区域内的子组件的对齐方式，增加支持镜像的能力，支持[attributeModifier]{@link attributeModifier}
+   * 设置当前组件绘制区域内的子组件的对齐方式，增加支持镜像的能力，支持[attributeModifier()]{@link attributeModifier}
    * 动态设置属性方法。
    *
    * @param { Alignment | LocalizedAlignment } alignment - 设置当前组件绘制区域内的子组件的对齐方式，
@@ -23928,26 +23943,30 @@ declare class CommonMethod<T> {
   align(alignment: Alignment | LocalizedAlignment): T;
 
   /**
-   * 绝对定位，确定子组件相对父组件内容区的位置，支持[attributeModifier]{@link attributeModifier}动态设置属性方法。
+   * 绝对定位，确定子组件相对父组件内容区的位置，支持[attributeModifier()]{@link attributeModifier}动态设置属性方法。
    *
    * > **说明：**
    * >
    * > - position对位置的影响作用在组件的尺寸测量完成之后。
-   * > - 当父组件为[Row]{@link @global:Row}、[Column]{@link @global:Column}或[Flex]{@link
-   * Flex}时，设置position的子组件不占位。在上述场景中，如果父组件包含的所有子组件均设置了position，此时父组件尺寸无法通过其他子组件确定，将基于尺寸(0, 0)进行布局测算。
-   * > - Position类型基于父组件内容区左上角确定位置；Edges类型基于父组件内容区四边确定位置，top/left/right/bottom分别为组件各边距离父组件内容区相应边的边距，通过边距来确定组件相对于父组件内容区的位置；
-   * >   LocalizedEdges类型基于父组件内容区四边确定位置，支持镜像模式。
+   * > - 当父组件为[Row]{@link @global:Row}、[Column]{@link @global:Column}或[Flex]{@link Flex}时，设置position的子组件不占位。在上述场景中，如果父组件包含的所有子组件均设置了position，
+   * > 此时父组件尺寸无法通过其他子组件确定，将基于尺寸(0, 0)进行布局测算。
+   * > - Position类型基于父组件内容区左上角确定位置；Edges类型基于父组件内容区四边确定位置，
+   * > top/left/right/bottom分别为组件各边距离父组件内容区相应边的边距，通过边距来确定组件相对于父组件内容区的位置；
+   * > LocalizedEdges类型基于父组件内容区四边确定位置，支持镜像模式。
    * > - 本属性适用于置顶显示、悬浮按钮等组件在父组件中位置固定的场景。
    * > - 本属性不支持在宽高为零的布局组件上设置。
-   * > - 当父组件为[RelativeContainer]{@link @global:RelativeContainer}，且子组件设置了alignRules属性时，子组件的position属性不生效。
+   * > - 当父组件为[RelativeContainer]{@link @global:RelativeContainer}，且子组件设置了alignRules属性时，
+   * > 子组件的position属性不生效。
    * > - 若本属性所在组件的父组件未设置固定宽高，那么本组件会参考第一个设置固定宽高的祖先组件进行绝对定位。
    *
-   * @param { Position } value - 绝对定位，确定子组件相对父组件内容区的位置，父组件内容区的大小为
-   *     父组件大小减去[border]{@link border}、[padding]{@link padding}、[safeAreaPadding]{@link safeAreaPadding}后提供给子组件可布局的内容区域大小。
-   *     <br/>设置异常值时该属性不生效。[since 7 - 11]
-   * @param { Position | Edges | LocalizedEdges } value - 绝对定位，确定子组件相对父组件内容区的位置，父组件内容区的大小为
-   *     父组件大小减去[border]{@link border}、[padding]{@link padding}、[safeAreaPadding]{@link safeAreaPadding}后提供给子组件可布局的内容区域大小。
-   *     <br/>设置异常值时该属性不生效。[since 12]
+   * @param { Position } value - 绝对定位，确定子组件相对父组件内容区的位置，
+   *     父组件内容区的大小为父组件大小减去[border()]{@link CommonMethod#border}、[padding()]{@link CommonMethod#padding}、
+   *     [safeAreaPadding()]{@link CommonMethod#safeAreaPadding}后提供给子组件可布局的内容区域大小。<br/>
+   *     设置异常值时该属性不生效。[since 12]
+   * @param { Position | Edges | LocalizedEdges } value - 绝对定位，确定子组件相对父组件内容区的位置，
+   *     父组件内容区的大小为父组件大小减去[border()]{@link border}、[padding()]{@link padding}、
+   *     [safeAreaPadding()]{@link safeAreaPadding}后提供给子组件可布局的内容区域大小。<br/>
+   *     设置异常值时该属性不生效。[since 12]
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -23958,7 +23977,7 @@ declare class CommonMethod<T> {
   position(value: Position | Edges | LocalizedEdges): T;
 
   /**
-   * 设置元素在位置定位时的锚点，支持[attributeModifier]{@link attributeModifier}动态设置属性方法。
+   * 设置元素在位置定位时的锚点，支持[attributeModifier()]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { Position } value - 设置元素在位置定位时的锚点，基于position或offset的初始位置，进行进一步的偏移调整。
    * <br/>设置.position({x: value1, y: value2}).markAnchor({x: value3, y: value4})，效果等于设置.position({x: value1 - value3, y: value2 - value4})，offset同理。
@@ -23982,20 +24001,20 @@ declare class CommonMethod<T> {
   markAnchor(value: Position | LocalizedPosition): T;
 
   /**
-   * 相对偏移，组件相对原本的布局位置进行偏移。和position一起使用时，position生效，offset不生效，支持[attributeModifier]{@link attributeModifier}动态设置属性方法。
+   * 相对偏移，组件相对原本的布局位置进行偏移。和position一起使用时，position生效，offset不生效，支持[attributeModifier()]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { Position } value - 相对偏移，组件基于原本的布局位置进行偏移。offset属性不影响父组件布局，仅在绘制时调整位置。
-   * <br/>Position类型基于组件自身左上角偏移。
-   * <br/>API version 9及以前，默认值为：{x: 0, y: 0}
-   * <br/>默认单位：vp
-   * <br/>API version 10：无默认值。
-   * <br/>设置异常值时该属性不生效。[since 7 - 11]
+   *     <br/>Position类型基于组件自身左上角偏移。
+   *     <br/>API version 9及以前，默认值为：{x: 0, y: 0}
+   *     <br/>默认单位：vp
+   *     <br/>API version 10：无默认值。
+   *     <br/>设置异常值时该属性不生效。[since 7 - 11]
    * @param { Position | Edges | LocalizedEdges } value - 相对偏移，组件基于原本的布局位置进行偏移。offset属性不影响父组件布局，仅在绘制时调整位置。
-   * <br/>Position类型基于组件自身左上角偏移，Edges类型基于组件自身四边偏移。 offset属性设置{x: x, y: y}与设置{left: x, top: y}以及{right: -x, bottom: -y}效果相同，类型LocalizedEdges支持镜像模式：LTR模式下start等同于x，RTL模式下start等同于-x。
-   * <br/>API version 9及以前，默认值为：{x: 0, y: 0}
-   * <br/>默认单位：vp
-   * <br/>API version 10：无默认值。
-   * <br/>设置异常值时该属性不生效。[since 12]
+   *     <br/>Position类型基于组件自身左上角偏移，Edges类型基于组件自身四边偏移。 offset属性设置{x: x, y: y}与设置{left: x, top: y}以及{right: -x, bottom: -y}效果相同，类型LocalizedEdges支持镜像模式：LTR模式下start等同于x，RTL模式下start等同于-x。
+   *     <br/>API version 9及以前，默认值为：{x: 0, y: 0}
+   *     <br/>默认单位：vp
+   *     <br/>API version 10：无默认值。
+   *     <br/>设置异常值时该属性不生效。[since 12]
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -24044,8 +24063,7 @@ declare class CommonMethod<T> {
   }): T;
 
   /**
-   * 指定设置在相对布局组件中子组件的对齐规则，仅当父组件为[RelativeContainer]{@link @global:RelativeContainer}时生效，支持[attributeModifier]{@link
-   * attributeModifier}动态设置属性方法。
+   * 指定设置在相对布局组件中子组件的对齐规则，仅当父组件为[RelativeContainer]{@link @global:RelativeContainer}时生效，支持[attributeModifier()]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { AlignRuleOption } value - 指定设置在相对布局组件中子组件的对齐规则。
    * @returns { T } 返回当前组件。
@@ -24058,9 +24076,9 @@ declare class CommonMethod<T> {
   alignRules(value: AlignRuleOption): T;
 
   /**
-   * 指定设置在相对布局组件中子组件的对齐规则，仅当父组件为[RelativeContainer]{@link
-   * RelativeContainer}时生效。该方法水平方向上以start和end分别替代原方法的left和right，以便在RTL模式下能镜像显示，建议使用该方法指定设置在相对布局组件中子组件的对齐规则，支持
-   * [attributeModifier]{@link attributeModifier}动态设置属性方法。
+   * 指定设置在相对布局组件中子组件的对齐规则，仅当父组件为[RelativeContainer]{@link RelativeContainer}时生效。
+   * 该方法水平方向上以start和end分别替代原方法的left和right，以便在RTL模式下能镜像显示，建议使用该方法指定设置在相对布局组件中子组件的对齐规则，支持
+   * [attributeModifier()]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { LocalizedAlignRuleOptions } alignRule - 指定设置在相对布局组件中子组件的对齐规则。
    * @returns { T } 返回当前组件。
@@ -26748,7 +26766,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   constructor();
 
   /**
-   * 设置边框颜色，支持attributeModifier动态设置属性方法，不设置时，默认边框透明度为0，即无边框。
+   * 设置边框颜色，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法，不设置时，默认边框透明度为0，即无边框。
    *
    * @param { ResourceColor } value - 边框颜色。
    *     <br>默认值：Color.Transparent<br/>
@@ -26764,7 +26782,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   stroke(value: ResourceColor): T;
 
   /**
-   * 设置填充区域的颜色，支持attributeModifier动态设置属性方法，异常值按照默认值处理。与通用属性foregroundColor同时设置时，后设置的属性生效。
+   * 设置填充区域的颜色，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法，异常值按照默认值处理。与通用属性foregroundColor同时设置时，后设置的属性生效。
    *
    * @param { ResourceColor } value - 填充区域颜色。
    *     <br>默认值：Color.Black
@@ -26780,12 +26798,14 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   fill(value: ResourceColor): T;
 
   /**
-   * 设置边框绘制起点的偏移量，支持attributeModifier动态设置属性方法。异常值undefined和null按照默认值处理，NaN和Infinity会导致strokeDashArray失效。
+   * 设置边框绘制起点的偏移量，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。异常值undefined和null按照默认值处理，
+   * NaN和Infinity会导致strokeDashArray失效。
    *
-   * @param { number | string } value - 边框绘制起点的偏移量。
-   *     <br>默认值：0
-   *     <br/>默认单位：vp
-   *     <br>异常值undefined和null按照默认值处理，NaN和Infinity会导致strokeDashArray失效。
+   * @param { number | string } value - 边框绘制起点的偏移量。<br/>
+   *     默认值：0<br/>
+   *     默认单位：vp <br/>
+   *     string类型可以显式指定像素单位（如'10px'、'10vp'），不指定单位时默认单位vp（如'10'等同于10vp）。<br/>
+   *     异常值undefined和null按照默认值处理，NaN和Infinity会导致strokeDashArray失效。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -26797,7 +26817,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   strokeDashOffset(value: number | string): T;
 
   /**
-   * 设置边框端点绘制样式，支持attributeModifier动态设置属性方法。
+   * 设置边框端点绘制样式，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { LineCapStyle } value - 边框端点绘制样式。
    *     <br>默认值：LineCapStyle.Butt
@@ -26813,7 +26833,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   strokeLineCap(value: LineCapStyle): T;
 
   /**
-   * 设置边框拐角绘制样式，支持attributeModifier动态设置属性方法。
+   * 设置边框拐角绘制样式，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { LineJoinStyle } value - 边框拐角绘制样式。
    *     <br>默认值：LineJoinStyle.Miter
@@ -26829,7 +26849,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   strokeLineJoin(value: LineJoinStyle): T;
 
   /**
-   * 设置斜接长度与边框宽度比值的极限值，支持attributeModifier动态设置属性方法。斜接长度表示外边框外边交点到内边交点的距离，边框宽度即strokeWidth属性的值。
+   * 设置斜接长度与边框宽度比值的极限值，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。斜接长度表示外边框外边交点到内边交点的距离，边框宽度即strokeWidth属性的值。
    * 该属性取值需在strokeLineJoin属性取值LineJoinStyle.Miter时生效。该属性的合法值范围应当大于等于1.0，当取值范围在[0,1)时按1.0处理，其余异常值undefined、null和NaN按默认值处理，Infinity会导致stroke失效。
    *
    * @param { number | string } value - 斜接长度与边框宽度比值的极限值。
@@ -26846,7 +26866,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   strokeMiterLimit(value: number | string): T;
 
   /**
-   * 设置边框透明度，支持attributeModifier动态设置属性方法。该属性的取值范围是[0.0, 1.0]，若给定值小于0.0，则取值为0.0；若给定值大于1.0，则取值为1.0。
+   * 设置边框透明度，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。该属性的取值范围是[0.0, 1.0]，若给定值小于0.0，则取值为0.0；若给定值大于1.0，则取值为1.0。
    *
    * @param { number | string | Resource } value - 边框透明度。
    *     <br>默认值：stroke接口设置的透明度。
@@ -26862,7 +26882,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   strokeOpacity(value: number | string | Resource): T;
 
   /**
-   * 设置填充区域透明度，支持attributeModifier动态设置属性方法。
+   * 设置填充区域透明度，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { number | string | Resource } value - 填充区域透明度。<br/>
    *     **说明：**<br/>
@@ -26882,7 +26902,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   fillOpacity(value: number | string | Resource): T;
 
   /**
-   * 设置边框宽度，支持attributeModifier动态设置属性方法。该属性若为string类型，暂不支持百分比，百分比按照1px处理。
+   * 设置边框宽度，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。该属性若为string类型，暂不支持百分比，百分比按照1px处理。
    *
    * @param { Length } value - 边框宽度，取值范围≥0。
    *     <br>默认值：1
@@ -26898,7 +26918,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   strokeWidth(value: Length): T;
 
   /**
-   * 设置是否开启抗锯齿效果，支持attributeModifier动态设置属性方法。
+   * 设置是否开启抗锯齿效果，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
    *
    * @param { boolean } value - 是否开启抗锯齿效果。
    *     <br>true：开启抗锯齿；false：关闭抗锯齿。
@@ -26915,7 +26935,7 @@ declare class CommonShapeMethod<T> extends CommonMethod<T> {
   antiAlias(value: boolean): T;
 
   /**
-   * 设置边框的虚线长度和虚线间隙长度，支持attributeModifier动态设置属性方法。取值范围≥0。异常值将按默认值处理。
+   * 设置边框的虚线长度和虚线间隙长度，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。取值范围≥0。异常值将按默认值处理。
    *
    * @param { Array<any> } value - 定义边框的虚线模式的数组，数组元素交替表示线段长度和间隙长度。<br/>
    *     默认值：[]（空数组）<br/>
