@@ -250,8 +250,6 @@ declare class FolderStackAttribute extends CommonMethod<FolderStackAttribute> {
 }
 
 /**
- * FolderStack悬停事件参数，例如设备折叠状态、是否悬停态、应用旋转角度和窗口模式枚举。
- *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @atomicservice

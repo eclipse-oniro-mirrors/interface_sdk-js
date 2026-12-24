@@ -102,12 +102,12 @@ interface SegmentButtonTextItem {
 }
 
 /**
-* 图标按钮信息。
-*
-* > **说明：**
-* >
-* > 未选中态的图标`icon`和选中态的图标`selectedIcon`都需设置，单独设置无效。
-*
+ * 图标按钮信息。
+ *
+ * >**说明：**
+ * >
+ * >未选中态的图标`icon`和选中态的图标`selectedIcon`都需设置，单独设置无效。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -117,10 +117,8 @@ interface SegmentButtonTextItem {
  */
 interface SegmentButtonIconItem {
   /**
-   * 未选中态的按钮图标。
-   *
-   * 值为undefined时，不显示图标。
-   *
+   * 未选中态的按钮图标。<br/>
+   * 值为undefined时，不显示图标。<br/>
    * **说明：** icon和selectedIcon需同时设置，单独设置无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -132,10 +130,8 @@ interface SegmentButtonIconItem {
   icon: ResourceStr;
 
   /**
-   * 未选中态按钮图标的无障碍文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 未选中态按钮图标的无障碍文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -148,10 +144,8 @@ interface SegmentButtonIconItem {
   iconAccessibilityText?: ResourceStr;
 
   /**
-   * 选中态的按钮图标。
-   *
-   * 值为undefined时，不显示图标。
-   *
+   * 选中态的按钮图标。<br/>
+   * 值为undefined时，不显示图标。<br/>
    * **说明：** icon和selectedIcon需同时设置，单独设置无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -163,10 +157,8 @@ interface SegmentButtonIconItem {
   selectedIcon: ResourceStr;
 
   /**
-   * 选中态按钮图标的无障碍文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 选中态按钮图标的无障碍文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -179,20 +171,13 @@ interface SegmentButtonIconItem {
   selectedIconAccessibilityText?: ResourceStr;
 
   /**
-   * 无障碍重要性，控制当前组件是否可被无障碍辅助服务识别。
-   *
-   * 支持的值为：
-   *
-   * "auto"：当前组件可被无障碍辅助服务所识别。
-   *
-   * "yes"：当前组件可被无障碍辅助服务所识别。
-   *
-   * "no"：当前组件不可被无障碍辅助服务所识别。
-   *
-   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。
-   *
-   * 默认值："auto"
-   *
+   * 无障碍重要性，用于控制当前组件是否可被无障碍辅助服务所识别。<br/>
+   * 支持的值为：<br/>
+   * "auto"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "yes"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "no"：当前组件不可被无障碍辅助服务所识别。<br/>
+   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。<br/>
+   * 默认值："auto"<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default "auto"
@@ -205,11 +190,11 @@ interface SegmentButtonIconItem {
   accessibilityLevel?: string;
 
   /**
-   * 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件
-   * 既拥有文本属性又拥有无障碍说明属性，则组件被选中时，先播报组件的文本属性，再播报无障碍说明属性的内容。
-   *
-   * 默认值：空字符串。
-   *
+   * 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，
+  * 帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，
+  * 尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件既拥有文本属性又拥有无障碍说明属性，则组件被选中时，
+  * 先播报组件的文本属性，再播报无障碍说明属性的内容。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -223,12 +208,12 @@ interface SegmentButtonIconItem {
 }
 
 /**
-* 图标与文本按钮信息。
-*
-* > **说明：**
-* >
-* > 未选中态的图标`icon`和选中态的图标`selectedIcon`都需设置，单独设置无效。
-*
+ * 图标与文本按钮信息。
+ *
+ * >**说明：**
+ * >
+ * >未选中态的图标`icon`和选中态的图标`selectedIcon`都需设置，单独设置无效。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -238,10 +223,8 @@ interface SegmentButtonIconItem {
  */
 interface SegmentButtonIconTextItem {
   /**
-   * 未选中态的按钮图标。
-   *
-   * 值为undefined时，不显示图标。
-   *
+   * 未选中态的按钮图标。<br/>
+   * 值为undefined时，不显示图标。<br/>
    * **说明：** icon和selectedIcon需同时设置，单独设置无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -253,10 +236,8 @@ interface SegmentButtonIconTextItem {
   icon: ResourceStr;
 
   /**
-   * 未选中态按钮图标的无障碍文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 未选中态按钮图标的无障碍文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -269,10 +250,8 @@ interface SegmentButtonIconTextItem {
   iconAccessibilityText?: ResourceStr;
 
   /**
-   * 选中态的按钮图标。
-   *
-   * 值为undefined时，不显示图标。
-   *
+   * 选中态的按钮图标。<br/>
+   * 值为undefined时，不显示图标。<br/>
    * **说明：** icon和selectedIcon需同时设置，单独设置无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -284,10 +263,8 @@ interface SegmentButtonIconTextItem {
   selectedIcon: ResourceStr;
 
   /**
-   * 选中态按钮图标的无障碍文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 选中态按钮图标的无障碍文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -300,8 +277,7 @@ interface SegmentButtonIconTextItem {
   selectedIconAccessibilityText?: ResourceStr;
 
   /**
-   * 按钮文本。
-   *
+   * 按钮文本。<br/>
    * 值为undefined时，不显示文本内容。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -313,20 +289,13 @@ interface SegmentButtonIconTextItem {
   text: ResourceStr;
 
   /**
-   * 无障碍重要性，控制当前组件是否可被无障碍辅助服务识别。
-   *
-   * 支持的值为：
-   *
-   * "auto"：当前组件可被无障碍辅助服务所识别。
-   *
-   * "yes"：当前组件可被无障碍辅助服务所识别。
-   *
-   * "no"：当前组件不可被无障碍辅助服务所识别。
-   *
-   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。
-   *
-   * 默认值："auto"
-   *
+   * 无障碍重要性，用于控制当前组件是否可被无障碍辅助服务所识别。<br/>
+   * 支持的值为：<br/>
+   * "auto"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "yes"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "no"：当前组件不可被无障碍辅助服务所识别。<br/>
+   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。<br/>
+   * 默认值："auto"<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default "auto"
@@ -339,11 +308,11 @@ interface SegmentButtonIconTextItem {
   accessibilityLevel?: string;
 
   /**
-   * 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件
-   * 既拥有文本属性又拥有无障碍说明属性，则组件被选中时，先播报组件的文本属性，再播报无障碍说明属性的内容。
-   *
-   * 默认值：空字符串。
-   *
+   * 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，
+   * 帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，
+   * 尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件既拥有文本属性又拥有无障碍说明属性，
+   * 则组件被选中时，先播报组件的文本属性，再播报无障碍说明属性的内容。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -373,7 +342,7 @@ interface SegmentButtonIconTextItem {
 declare type DimensionNoPercentage = PX | VP | FP | LPX | Resource;
 
 /**
- * 定义分段按钮的拖拽交互模式。
+ * 拖拽交互模式枚举，用于设置单选分段按钮的拖拽方式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -383,7 +352,8 @@ declare type DimensionNoPercentage = PX | VP | FP | LPX | Resource;
  */
 declare enum SegmentButtonInteractionMode {
   /**
-   * 启用跟手拖拽。非系统材质场景仅启用跟手拖拽动画。
+   * 跟手拖拽。从当前选中项开始拖拽时，选中项背景连续跟随手指移动，选中项下标在拖拽过程中保持不变，在手指抬起时更新。
+   * 未配置backgroundSystemMaterial时，开启该模式不会增加材质形变或光源效果。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -394,7 +364,8 @@ declare enum SegmentButtonInteractionMode {
   FOLLOWING_DRAG = 0,
 
   /**
-   * 启用普通拖拽。仅改变拖拽位移和选中更新方式；系统材质的外观、形变及已配置光效保持原有行为。
+   * 普通拖拽。从当前选中项开始拖拽时，选中项背景按选项位置过渡，选中项下标在手指拖拽跨项时更新。
+   * 配置backgroundSystemMaterial时，保留原材质反馈（包括配置的光源效果）。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -439,8 +410,8 @@ declare enum BorderRadiusMode {
 }
 
 /**
-* 定义分段按钮组件的可自定义的属性。
-*
+ * 定义分段按钮组件的可自定义的属性。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -450,10 +421,8 @@ declare enum BorderRadiusMode {
  */
 interface CommonSegmentButtonOptions {
   /**
-   * 按钮未选中态的文本颜色。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_text_secondary')
-   *
+   * 按钮未选中态的文本颜色。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_text_secondary')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -465,14 +434,10 @@ interface CommonSegmentButtonOptions {
   fontColor?: ResourceColor;
 
   /**
-   * 按钮选中态的文本颜色。
-   *
-   * 默认值：
-   *
-   * type为"tab"时，默认值为`$r('sys.color.ohos_id_color_text_primary')`。
-   *
-   * type为"capsule"时，默认值为`$r('sys.color.ohos_id_color_foreground_contrary')`。
-   *
+   * 按钮选中态的文本颜色。<br/>
+   * 默认值：<br/>
+   * type为"tab"时，默认值为`$r('sys.color.ohos_id_color_text_primary')`。<br/>
+   * type为"capsule"时，默认值为`$r('sys.color.ohos_id_color_foreground_contrary')`。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -484,12 +449,9 @@ interface CommonSegmentButtonOptions {
   selectedFontColor?: ResourceColor;
 
   /**
-   * 按钮未选中态的字体大小（不支持百分比设置）。
-   *
-   * 默认值：$r('sys.float.ohos_id_text_size_body2')
-   *
-   * 单位：fp
-   *
+   * 按钮未选中态的字体大小（不支持百分比设置）。<br/>
+   * 默认值：$r('sys.float.ohos_id_text_size_body2')<br/>
+   * 单位：fp<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default $r('sys.float.ohos_id_text_size_body2')
@@ -502,12 +464,9 @@ interface CommonSegmentButtonOptions {
   fontSize?: DimensionNoPercentage;
 
   /**
-   * 按钮选中态的字体大小（不支持百分比设置）。
-   *
-   * 默认值：$r('sys.float.ohos_id_text_size_body2')
-   *
-   * 单位：fp
-   *
+   * 按钮选中态的字体大小（不支持百分比设置）。<br/>
+   * 默认值：$r('sys.float.ohos_id_text_size_body2')<br/>
+   * 单位：fp<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default $r('sys.float.ohos_id_text_size_body2')
@@ -520,10 +479,8 @@ interface CommonSegmentButtonOptions {
   selectedFontSize?: DimensionNoPercentage;
 
   /**
-   * 按钮未选中态的字体粗细。
-   *
-   * 默认值：FontWeight.Regular
-   *
+   * 按钮未选中态的字体粗细。<br/>
+   * 默认值：FontWeight.Regular<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default FontWeight.Regular
@@ -536,10 +493,8 @@ interface CommonSegmentButtonOptions {
   fontWeight?: FontWeight;
 
   /**
-   * 按钮选中态的字体粗细。
-   *
-   * 默认值：FontWeight.Medium
-   *
+   * 按钮选中态的字体粗细。<br/>
+   * 默认值：FontWeight.Medium<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default FontWeight.Medium
@@ -552,10 +507,8 @@ interface CommonSegmentButtonOptions {
   selectedFontWeight?: FontWeight;
 
   /**
-   * 背景板颜色。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_button_normal')
-   *
+   * 背景板颜色。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_button_normal')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default $r('sys.color.ohos_id_color_button_normal')
@@ -568,14 +521,10 @@ interface CommonSegmentButtonOptions {
   backgroundColor?: ResourceColor;
 
   /**
-   * 按钮选中态的背景板颜色。
-   *
-   * 默认值：
-   *
-   * type为"tab"时，默认值为`$r('sys.color.segment_button_checked_foreground_color')`。
-   *
-   * type为"capsule"时，默认值为`$r('sys.color.ohos_id_color_emphasize')`。
-   *
+   * 按钮选中态的背景板颜色。<br/>
+   * 默认值：<br/>
+   * type为"tab"时，默认值为`$r('sys.color.segment_button_checked_foreground_color')`。<br/>
+   * type为"capsule"时，默认值为`$r('sys.color.ohos_id_color_emphasize')`。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -587,16 +536,11 @@ interface CommonSegmentButtonOptions {
   selectedBackgroundColor?: ResourceColor;
 
   /**
-   * 图片尺寸。
-   *
-   * 默认值：{ width: 24, height: 24 }
-   *
-   * 单位：vp
-   *
-   * 值为undefined时，按默认值处理。
-   *
-   * **说明：**
-   *
+   * 图片尺寸。<br/>
+   * 默认值：{ width: 24, height: 24 }<br/>
+   * 单位：vp<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * **说明：**<br/>
    * `imageSize`属性仅对图标按钮和图标+文本按钮生效，对纯文本按钮无效果。
    *
    * @default SizeOptions { width: 24, height: 24 }
@@ -609,16 +553,11 @@ interface CommonSegmentButtonOptions {
   imageSize?: SizeOptions;
 
   /**
-   * 按钮内边距。
-   *
-   * 默认值：
-   *
-   * 仅图标按钮和仅文字按钮默认值：`{ top: 4, right: 8, bottom: 4, left: 8 }`
-   *
-   * 图标+文本按钮默认值：`{ top: 6, right: 8, bottom: 6, left: 8 }`
-   *
-   * 单位：vp
-   *
+   * 按钮内边距。<br/>
+   * 默认值：<br/>
+   * 仅图标按钮和仅文字按钮默认值：`{ top: 4, right: 8, bottom: 4, left: 8 }`<br/>
+   * 图标+文本按钮默认值：`{ top: 6, right: 8, bottom: 6, left: 8 }`<br/>
+   * 单位：vp<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default 仅图标按钮和仅文字按钮默认值：`{ top: 4, right: 8, bottom: 4, left: 8 }`
@@ -632,16 +571,12 @@ interface CommonSegmentButtonOptions {
   buttonPadding?: Padding | Dimension;
 
   /**
-   * 按钮内边距，支持随布局方向（LTR/RTL）自适应。
-   *
-   * 默认值：
-   *
-   * 仅图标按钮和仅文字按钮默认值：
-   * `{ top: LengthMetrics.vp(4), end: LengthMetrics.vp(8), bottom: LengthMetrics.vp(4), start: LengthMetrics.vp(8) }`
-   *
-   * 图标+文本按钮默认值：
-   * `{ top: LengthMetrics.vp(6), end: LengthMetrics.vp(8), bottom: LengthMetrics.vp(6), start: LengthMetrics.vp(8) }`
-   *
+   * 按钮内边距，支持随布局方向（LTR/RTL）自适应。<br/>
+   * 默认值：<br/>
+   * 仅图标按钮和仅文字按钮默认值：`{ top: LengthMetrics.vp(4), end: LengthMetrics.vp(8), bottom: LengthMetrics.vp(4),
+   * start: LengthMetrics.vp(8) }`<br/>
+   * 图标+文本按钮默认值：`{ top: LengthMetrics.vp(6), end: LengthMetrics.vp(8), bottom: LengthMetrics.vp(6), start:
+   * LengthMetrics.vp(8) }`<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default 仅图标按钮和仅文字按钮默认值：
@@ -657,12 +592,9 @@ interface CommonSegmentButtonOptions {
   localizedButtonPadding?: LocalizedPadding;
 
   /**
-   * 文本内边距。
-   *
-   * 默认值：0
-   *
-   * 单位：vp
-   *
+   * 文本内边距。<br/>
+   * 默认值：0<br/>
+   * 单位：vp<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default 0
@@ -675,12 +607,9 @@ interface CommonSegmentButtonOptions {
   textPadding?: Padding | Dimension;
 
   /**
-   * 文本内边距，支持随布局方向（LTR/RTL）自适应。
-   *
-   * 默认值：0
-   *
-   * 单位：vp
-   *
+   * 文本内边距，支持随布局方向（LTR/RTL）自适应。<br/>
+   * 默认值：0<br/>
+   * 单位：vp<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -692,10 +621,8 @@ interface CommonSegmentButtonOptions {
   localizedTextPadding?: LocalizedPadding;
 
   /**
-   * 背景模糊材质。
-   *
-   * 默认值：BlurStyle.NONE
-   *
+   * 背景模糊材质。<br/>
+   * 默认值：BlurStyle.NONE<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -707,10 +634,8 @@ interface CommonSegmentButtonOptions {
   backgroundBlurStyle?: BlurStyle;
 
   /**
-   * 布局方向。
-   *
-   * 默认值：Direction.Auto
-   *
+   * 布局方向。<br/>
+   * 默认值：Direction.Auto<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -722,10 +647,8 @@ interface CommonSegmentButtonOptions {
   direction?: Direction;
 
   /**
-   * 边框圆角模式，用于控制圆角计算方式。
-   *
-   * 默认值：BorderRadiusMode.DEFAULT
-   *
+   * 边框圆角模式，用于控制圆角计算方式。<br/>
+   * 默认值：BorderRadiusMode.DEFAULT<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default BorderRadiusMode.Default
@@ -738,18 +661,13 @@ interface CommonSegmentButtonOptions {
   borderRadiusMode?: BorderRadiusMode;
 
   /**
-   * 分段按钮整体容器的边框圆角半径。
-   *
-   * **说明：**
-   *
-   * 此属性仅在borderRadiusMode为BorderRadiusMode.CUSTOM时生效。
-   *
-   * 对于胶囊类多选分段按钮（type为"capsule"且multiply为true），此属性不生效，需要用itemBorderRadius配置圆角。
-   *
-   * 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，不支持百分比设置。超出最大值时自动修正为最大值，使用百分比时按默认值处理。
-   *
-   * 默认值：`$r('sys.float.segmentbutton_container_shape')`
-   *
+   * 分段按钮整体容器的边框圆角半径。<br/>
+   * **说明：**<br/>
+   * 此属性仅在borderRadiusMode为BorderRadiusMode.CUSTOM时生效。<br/>
+   * 对于胶囊类多选分段按钮（type为"capsule"且multiply为true），此属性不生效，需要用itemBorderRadius配置圆角。<br/>
+   * 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，不支持百分比设置。超出最大值时自动修正为最大值，
+   * 使用百分比时按默认值处理。<br/>
+   * 默认值：`$r('sys.float.segmentbutton_container_shape')`<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -761,18 +679,13 @@ interface CommonSegmentButtonOptions {
   backgroundBorderRadius?: LengthMetrics;
 
   /**
-   * 分段按钮中按钮项的边框圆角半径。
-   *
-   * **说明：**
-   *
-   * 此属性仅在borderRadiusMode为BorderRadiusMode.CUSTOM时生效。
-   *
-   * 对于胶囊类多选分段按钮（type为"capsule"且multiply为true），只能控制两端的选项圆角。
-   *
-   * 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，不支持百分比设置。超出最大值时自动修正为最大值，使用百分比时按默认值处理。
-   *
-   * 默认值：`$r('sys.float.segmentbutton_selected_background_shape')`
-   *
+   * 分段按钮中按钮项的边框圆角半径。<br/>
+   * **说明：**<br/>
+   * 此属性仅在borderRadiusMode为BorderRadiusMode.CUSTOM时生效。<br/>
+   * 对于胶囊类多选分段按钮（type为"capsule"且multiply为true），只能控制两端的选项圆角。<br/>
+   * 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，不支持百分比设置。超出最大值时自动修正为最大值，
+   * 使用百分比时按默认值处理。<br/>
+   * 默认值：`$r('sys.float.segmentbutton_selected_background_shape')`<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -784,14 +697,13 @@ interface CommonSegmentButtonOptions {
   itemBorderRadius?: LengthMetrics;
 
   /**
-   * 分段按钮组件的背景板的系统材质。不同系统材质具有不同的属性，产生不同的效果。传入材质后，SegmentButton的动效发生改变。
-   *
-   * 对于胶囊类多选分段按钮（即type为"capsule"且multiply为true），该属性不生效。
-   *
-   * 默认值：无材质效果。
-   *
-   * 从API版本26.0.0开始，除胶囊类多选分段按钮（即type为"capsule"且multiply为true）外，backgroundSystemMaterial设置自动反色的系统材质时，fontColor和
-   * selectedFontColor使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。
+   * 分段按钮组件的背景板的系统材质。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，
+   * 沉浸光感效果才会生效。不同系统材质具有不同的属性，产生不同的效果。传入材质后，SegmentButton的动效发生改变。<br/>
+   * 对于胶囊类多选分段按钮（即type为"capsule"且multiply为true），该属性不生效。<br/>
+   * 默认值：无材质效果。<br/>
+   * 从API版本26.0.0开始，除胶囊类多选分段按钮（即type为\"capsule\"且multiply为true）外，
+   * backgroundSystemMaterial设置自动反色的系统材质时，fontColor和selectedFontColor使用支持反色的特殊系统资源，
+   * 颜色自动适配到材质背景色的反色。
    *
    * @type { ?uiMaterial.Material } material - System-styled material. [since 23 - 24]
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -805,13 +717,13 @@ interface CommonSegmentButtonOptions {
   backgroundSystemMaterial?: uiMaterial.Material;
 
   /**
-   * 设置分段按钮的拖拽交互模式。
-   *
-   * 未配置时，启用系统材质的场景使用跟手拖拽，非系统材质场景使用普通拖拽，保持原有行为。
-   * 非系统材质场景显式设置普通拖拽、系统材质场景显式设置跟手拖拽，均保持原有行为。
-   * 非系统材质场景设置跟手拖拽时，不新增材质形变或点光源。
-   * 系统材质场景设置普通拖拽时，仅改变拖拽位移和选中更新方式；材质外观、背板缩放、微量位移、选中项形变及已配置光效保持原有行为。
-   * 未配置、undefined或非法值均使用默认模式。多选模式下该参数不生效。
+   * 分段按钮的拖拽交互模式。<br/>
+   * 默认值：undefined<br/>
+   * 未设置、值为undefined或非法值时，配置了backgroundSystemMaterial则使用跟手拖拽，否则使用普通拖拽。<br/>
+   * 切换拖拽模式不改变原材质外观、背景板缩放和微量位移、选中项形变或配置的光源效果。未配置backgroundSystemMaterial时，
+   * 跟手拖拽不会增加材质效果。<br/>
+   * 拖拽不触发onItemClicked。<br/>
+   * 该属性在胶囊类多选分段按钮（type为"capsule"且multiply为true）中不生效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -970,8 +882,8 @@ interface TabSegmentButtonOptions extends TabSegmentButtonConstructionOptions {
 }
 
 /**
-* 胶囊类分段按钮选项。继承自[CapsuleSegmentButtonConstructionOptions]{@link CapsuleSegmentButtonConstructionOptions}。
-*
+ * 胶囊类分段按钮选项。继承自[CapsuleSegmentButtonConstructionOptions]{@link CapsuleSegmentButtonConstructionOptions}。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -981,7 +893,7 @@ interface TabSegmentButtonOptions extends TabSegmentButtonConstructionOptions {
  */
 interface CapsuleSegmentButtonOptions extends CapsuleSegmentButtonConstructionOptions {
   /**
-   * 类型为页签类分段按钮。
+   * 类型为胶囊类分段按钮。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -993,11 +905,11 @@ interface CapsuleSegmentButtonOptions extends CapsuleSegmentButtonConstructionOp
 }
 
 /**
-* 构造参数用于SegmentButtonItemOptions。
-*
- * > **说明：**
+ * 构造参数用于SegmentButtonItemOptions。
+ *
+ * >**说明：**
  * >
- * > 未选中态的图标`icon`和选中态的图标`selectedIcon`都需设置，单独设置无效。
+ * >未选中态的图标`icon`和选中态的图标`selectedIcon`都需设置，单独设置无效。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1008,10 +920,9 @@ interface CapsuleSegmentButtonOptions extends CapsuleSegmentButtonConstructionOp
  */
 interface SegmentButtonItemOptionsConstructorOptions {
   /**
-   * 未选中态的按钮图标。
-   *
-   * 值为undefined时，不显示图标。
-   *
+   * 未选中态的按钮图标。<br/>
+   * 默认值：不显示未选中态的按钮图标。<br/>
+   * 值为undefined时，按默认值处理。<br/>
    * **说明：** icon和selectedIcon需同时设置，单独设置无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1023,10 +934,8 @@ interface SegmentButtonItemOptionsConstructorOptions {
   icon?: ResourceStr;
 
   /**
-   * 未选中态按钮图标的无障碍文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 未选中态按钮图标的无障碍文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -1039,10 +948,9 @@ interface SegmentButtonItemOptionsConstructorOptions {
   iconAccessibilityText?: ResourceStr;
 
   /**
-   * 选中态的按钮图标。
-   *
-   * 值为undefined时，不显示图标。
-   *
+   * 选中态的按钮图标。<br/>
+   * 默认值：不显示选中态的按钮图标。<br/>
+   * 值为undefined时，按默认值处理。<br/>
    * **说明：** icon和selectedIcon需同时设置，单独设置无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1054,10 +962,8 @@ interface SegmentButtonItemOptionsConstructorOptions {
   selectedIcon?: ResourceStr;
 
   /**
-   * 选中态按钮图标的无障碍文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 选中态按钮图标的无障碍文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -1070,9 +976,9 @@ interface SegmentButtonItemOptionsConstructorOptions {
   selectedIconAccessibilityText?: ResourceStr;
 
   /**
-   * 按钮文本。
-   *
-   * 值为undefined时，不显示文本内容。
+   * 按钮文本。<br/>
+   * 默认值：空字符串。<br/>
+   * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1083,20 +989,13 @@ interface SegmentButtonItemOptionsConstructorOptions {
   text?: ResourceStr;
 
   /**
-   * 无障碍重要性，控制当前组件是否可被无障碍辅助服务识别。
-   *
-   * 支持的值为：
-   *
-   * "auto"：当前组件可被无障碍辅助服务所识别。
-   *
-   * "yes"：当前组件可被无障碍辅助服务所识别。
-   *
-   * "no"：当前组件不可被无障碍辅助服务所识别。
-   *
-   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。
-   *
-   * 默认值："auto"
-   *
+   * 无障碍重要性，用于控制当前组件是否可被无障碍辅助服务所识别。<br/>
+   * 支持的值为：<br/>
+   * "auto"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "yes"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "no"：当前组件不可被无障碍辅助服务所识别。<br/>
+   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。<br/>
+   * 默认值："auto"<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default "auto"
@@ -1109,11 +1008,11 @@ interface SegmentButtonItemOptionsConstructorOptions {
   accessibilityLevel?: string;
 
   /**
-   * 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件
-   * 既拥有文本属性又拥有无障碍说明属性，则组件被选中时，先播报组件的文本属性，再播报无障碍说明属性的内容。
-   *
-   * 默认值：空字符串。
-   *
+   * 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，
+  * 帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，
+  * 尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件既拥有文本属性又拥有无障碍说明属性，则组件被选中时，
+  * 先播报组件的文本属性，再播报无障碍说明属性的内容。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -1127,8 +1026,8 @@ interface SegmentButtonItemOptionsConstructorOptions {
 }
 
 /**
-* 分段按钮中的按钮选项。
-*
+ * 分段按钮中的按钮选项。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1139,12 +1038,9 @@ interface SegmentButtonItemOptionsConstructorOptions {
 @Observed
 declare class SegmentButtonItemOptions {
   /**
-   * 未选中态的按钮图标。
-   *
-   * 默认值：不显示未选中态的按钮图标。
-   *
-   * 值为undefined时，按默认值处理。
-   *
+   * 未选中态的按钮图标。<br/>
+   * 默认值：不显示未选中态的按钮图标。<br/>
+   * 值为undefined时，按默认值处理。<br/>
    * **说明：** icon和selectedIcon需同时设置，单独设置无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1156,10 +1052,8 @@ declare class SegmentButtonItemOptions {
   icon?: ResourceStr;
 
   /**
-   * 未选中态按钮图标的无障碍文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 未选中态按钮图标的无障碍文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -1172,12 +1066,9 @@ declare class SegmentButtonItemOptions {
   iconAccessibilityText?: ResourceStr;
 
   /**
-   * 选中态的按钮图标。
-   *
-   * 默认值：不显示选中态按钮图标。
-   *
-   * 值为undefined时，按默认值处理。
-   *
+   * 选中态的按钮图标。<br/>
+   * 默认值：不显示选中态按钮图标。<br/>
+   * 值为undefined时，按默认值处理。<br/>
    * **说明：** icon和selectedIcon需同时设置，单独设置无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1189,10 +1080,8 @@ declare class SegmentButtonItemOptions {
   selectedIcon?: ResourceStr;
 
   /**
-   * 选中态按钮图标的无障碍文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 选中态按钮图标的无障碍文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -1205,10 +1094,8 @@ declare class SegmentButtonItemOptions {
   selectedIconAccessibilityText?: ResourceStr;
 
   /**
-   * 按钮文本。
-   *
-   * 默认值：空字符串。
-   *
+   * 按钮文本。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1220,20 +1107,13 @@ declare class SegmentButtonItemOptions {
   text?: ResourceStr;
 
   /**
-   * 无障碍重要性，控制当前组件是否可被无障碍辅助服务识别。
-   *
-   * 支持的值为：
-   *
-   * "auto"：当前组件可被无障碍辅助服务所识别。
-   *
-   * "yes"：当前组件可被无障碍辅助服务所识别。
-   *
-   * "no"：当前组件不可被无障碍辅助服务所识别。
-   *
-   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。
-   *
-   * 默认值："auto"
-   *
+   * 无障碍重要性，用于控制当前组件是否可被无障碍辅助服务所识别。<br/>
+   * 支持的值为：<br/>
+   * "auto"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "yes"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "no"：当前组件不可被无障碍辅助服务所识别。<br/>
+   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。<br/>
+   * 默认值："auto"<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default "auto"
@@ -1246,11 +1126,11 @@ declare class SegmentButtonItemOptions {
   accessibilityLevel?: string;
 
   /**
-   * 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件
-   * 既拥有文本属性又拥有无障碍说明属性，则组件被选中时，先播报组件的文本属性，再播报无障碍说明属性的内容。
-   *
-   * 默认值：空字符串。
-   *
+   * 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，
+   * 帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，
+   * 尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件既拥有文本属性又拥有无障碍说明属性，
+   * 则组件被选中时，先播报组件的文本属性，再播报无障碍说明属性的内容。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default ""
@@ -1294,7 +1174,12 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
   /**
    * 构造函数。
    *
-   * @param { SegmentButtonItemTuple } elements - 用于初始化数组的按钮信息元组，包含2到5个按钮选项元素，每个元素定义一个按钮的图标、文本等属性。
+   * >**说明：**
+   * >
+   * >SegmentButtonItemOptionsArray仅支持保存2到5个按钮信息元素。
+   *
+   * @param { SegmentButtonItemTuple } elements - 用于初始化数组的按钮信息元组，包含2到5个按钮选项元素，
+   *     每个元素定义一个按钮的图标、文本等属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1306,8 +1191,12 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
   /**
    * 在数组末尾添加新的元素，返回添加元素后数组的长度。
    *
-   * @param { SegmentButtonItemArray } items - 被添加的按钮信息数组。
-   *     <br>默认值：不传入任何按钮信息元素。
+   * > **说明：**
+   * >
+   * > 分段按钮组件数组仅支持保存2到5个按钮信息。当传入的元素数量导致数组超过5个，操作不执行并返回当前数组的长度。
+   *
+   * @param { SegmentButtonItemArray } items - 被添加的按钮信息数组。<br/>
+   *     默认值：不传入任何按钮信息元素。
    * @returns { number } 添加元素后数组的长度。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1319,6 +1208,10 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
 
   /**
    * 移除数组末尾最后一个元素，返回被移除的元素。
+   *
+   * > **说明：**
+   * >
+   * > 分段按钮组件数组仅支持保存2到5个按钮信息。若移除后按钮数量少于2个，操作不执行并返回undefined，数组保持不变。
    *
    * @returns { SegmentButtonItemOptions | undefined } 被移除的元素。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1332,6 +1225,10 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
   /**
    * 移除数组开头第一个元素，返回被移除的元素。
    *
+   * > **说明：**
+   * >
+   * > 分段按钮组件数组仅支持保存2到5个按钮信息。若移除后按钮数量少于2个，操作不执行并返回undefined，数组保持不变。
+   *
    * @returns { SegmentButtonItemOptions | undefined } 被移除的元素。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1344,8 +1241,12 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
   /**
    * 在数组开头添加新的元素，返回添加元素后数组的长度。
    *
-   * @param { SegmentButtonItemArray } items - 添加的按钮信息数组。
-   *     <br>默认值：不传入任何按钮信息元素。
+   * > **说明：**
+   * >
+   * > 分段按钮组件数组仅支持保存2到5个按钮信息。当传入的元素数量导致数组超过5个，操作不执行并返回当前数组的长度。
+   *
+   * @param { SegmentButtonItemArray } items - 添加的按钮信息数组。<br/>
+   *     默认值：不传入任何按钮信息元素。
    * @returns { number } 添加元素后数组的长度。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1358,10 +1259,16 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
   /**
    * 在数组中，删除从start位置开始的deleteCount数量的元素，并插入items中的元素，返回一个包含了被删除的元素的数组。
    *
+   * > **说明：**
+   * >
+   * > 分段按钮组件数组仅保存2到5个按钮信息。若操作结果会导致按钮数量少于2个或多于5个，操作将不执行并返回空数组。
+   * > 若删除操作导致数量少于2个，或添加操作导致数量超过5个，整个splice操作将不会生效，数组保持原状态。
+   *
    * @param { number } start - 删除元素的起始位置，从0开始计数。
-   * @param { number | undefined } deleteCount - 删除元素的数量，取值范围大于等于0。若deleteCount超过数组剩余长度，则删除从start位置开始的所有剩余元素。
-   * @param { SegmentButtonItemOptions[] } items - 从start开始要加入到数组中的元素。
-   *     <br>默认值：不指定任何元素，将从数组中删除元素。
+   * @param { number | undefined } deleteCount - 删除元素的数量，取值范围大于等于0。若deleteCount超过数组剩余长度，
+   *     则删除从start位置开始的所有剩余元素。
+   * @param { SegmentButtonItemOptions[] } items - 从start开始要加入到数组中的元素。<br/>
+   *     默认值：不指定任何元素，将从数组中删除元素。
    * @returns { SegmentButtonItemOptions[] } 返回包含了被删除的元素的数组。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1374,7 +1281,12 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
   /**
    * 创建一个SegmentButtonItemOptionsArray对象。与构造函数接受相同的参数，功能一致，可根据编码习惯选择使用。
    *
-   * @param { SegmentButtonItemTuple } elements - 用于初始化数组的按钮信息元组，包含2到5个按钮选项元素，每个元素定义一个按钮的图标、文本等属性。
+   * >**说明：**
+   * >
+   * >SegmentButtonItemOptionsArray仅支持保存2到5个按钮信息元素。
+   *
+   * @param { SegmentButtonItemTuple } elements - 用于初始化数组的按钮信息元组，包含2到5个按钮选项元素，
+  *     每个元素定义一个按钮的图标、文本等属性。
    * @returns { SegmentButtonItemOptionsArray } 返回创建的SegmentButtonItemOptionsArray对象，用于保存按钮信息的数组。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1386,12 +1298,11 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
 }
 
 /**
- * 分段按钮选项类，用于提供初始数据和自定义属性。
- *
- * > **说明：**
+ * >**说明：**
  * >
  * > 不支持设置字体类型。
- * > 分段按钮选项类用于提供初始数据和自定义属性。
+ *
+ * 分段按钮选项类用于提供初始数据和自定义属性。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1403,7 +1314,10 @@ declare class SegmentButtonItemOptionsArray extends Array<SegmentButtonItemOptio
 @Observed
 declare class SegmentButtonOptions {
   /**
-   * 类型为页签类分段按钮。
+   * 分段按钮组件的类型。<br/>
+   * **说明：**<br/>
+   * "tab"：页签类分段按钮，适用于页面或内容区域的切换场景。<br/>
+   * "capsule"：胶囊类分段按钮，适用于单选或多选的选择场景。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1414,14 +1328,10 @@ declare class SegmentButtonOptions {
   type: "tab" | "capsule";
 
   /**
-   * 分段按钮组件是否可以多选。
-   *
-   * true：可多选；false：不可多选。
-   *
-   * 页签类分段按钮（type为"tab"）时，multiply强制为false，设置true不生效。
-   *
-   * 默认值： false
-   *
+   * 分段按钮组件是否可以多选。<br/>
+   * true：可多选；false：不可多选。<br/>
+   * 页签类分段按钮（type为"tab"）时，multiply强制为false，设置true不生效。<br/>
+   * 默认值： false<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1444,11 +1354,8 @@ declare class SegmentButtonOptions {
   buttons: SegmentButtonItemOptionsArray;
 
   /**
-   * 按钮未选中态的文本颜色。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_text_secondary')
-   *
-   * 值为undefined时，按默认值处理。
+   * 分段按钮组件的按钮未选中态的文本颜色。<br/>
+   * 值为undefined时，颜色为$r('sys.color.ohos_id_color_text_secondary')。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1459,15 +1366,9 @@ declare class SegmentButtonOptions {
   fontColor: ResourceColor;
 
   /**
-   * 按钮选中态的文本颜色。
-   *
-   * 默认值：
-   *
-   * type为"tab"时，默认值为`$r('sys.color.ohos_id_color_text_primary')`。
-   *
-   * type为"capsule"时，默认值为`$r('sys.color.ohos_id_color_foreground_contrary')`。
-   *
-   * 值为undefined时，按默认值处理。
+   * 分段按钮组件的按钮选中态的文本颜色。<br/>
+   * 值为undefined时，type为"tab"时，颜色为`$r('sys.color.ohos_id_color_text_primary')`。<br/>
+   * type为"capsule"时，颜色为`$r('sys.color.ohos_id_color_foreground_contrary')`。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1478,10 +1379,8 @@ declare class SegmentButtonOptions {
   selectedFontColor: ResourceColor;
 
   /**
-   * 分段按钮组件的按钮未选中态的字体大小，不支持百分比设置。
-   *
-   * 单位：fp
-   *
+   * 分段按钮组件的按钮未选中态的字体大小，不支持百分比设置。<br/>
+   * 单位：fp<br/>
    * 值为undefined时，字体大小为$r('sys.float.ohos_id_text_size_body2')。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1493,10 +1392,8 @@ declare class SegmentButtonOptions {
   fontSize: DimensionNoPercentage;
 
   /**
-   * 分段按钮组件的按钮选中态的字体大小，不支持百分比设置。
-   *
-   * 单位：fp
-   *
+   * 分段按钮组件的按钮选中态的字体大小，不支持百分比设置。<br/>
+   * 单位：fp<br/>
    * 值为undefined时，字体大小为$r('sys.float.ohos_id_text_size_body2')。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1508,8 +1405,7 @@ declare class SegmentButtonOptions {
   selectedFontSize: DimensionNoPercentage;
 
   /**
-   * 分段按钮组件的按钮未选中态的字体粗细。
-   *
+   * 分段按钮组件的按钮未选中态的字体粗细。<br/>
    * 值为undefined时，字体粗细为FontWeight.Regular。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1521,8 +1417,7 @@ declare class SegmentButtonOptions {
   fontWeight: FontWeight;
 
   /**
-   * 分段按钮组件的按钮选中态的字体粗细。
-   *
+   * 分段按钮组件的按钮选中态的字体粗细。<br/>
    * 值为undefined时，字体粗细为FontWeight.Medium。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1534,8 +1429,7 @@ declare class SegmentButtonOptions {
   selectedFontWeight: FontWeight;
 
   /**
-   * 分段按钮组件的背景板颜色。
-   *
+   * 分段按钮组件的背景板颜色。<br/>
    * 值为undefined时，背景板颜色为$r('sys.color.ohos_id_color_button_normal')。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1547,15 +1441,9 @@ declare class SegmentButtonOptions {
   backgroundColor: ResourceColor;
 
   /**
-   * 按钮选中态的背景板颜色。
-   *
-   * 默认值：
-   *
-   * type为"tab"时，默认值为`$r('sys.color.segment_button_checked_foreground_color')`。
-   *
-   * type为"capsule"时，默认值为`$r('sys.color.ohos_id_color_emphasize')`。
-   *
-   * 值为undefined时，按默认值处理。
+   * 分段按钮组件的按钮选中态背景板颜色。<br/>
+   * 值为undefined时，type为"tab"时，背景板颜色为`$r('sys.color.segment_button_checked_foreground_color')`。<br/>
+   * type为"capsule"时，背景板颜色为`$r('sys.color.ohos_id_color_emphasize')`。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1566,14 +1454,10 @@ declare class SegmentButtonOptions {
   selectedBackgroundColor: ResourceColor;
 
   /**
-   * 分段按钮组件的图片尺寸。
-   *
-   * 值为undefined时，图片尺寸为{ width: 24, height: 24 }。
-   *
-   * 单位：vp
-   *
-   * **说明：**
-   *
+   * 分段按钮组件的图片尺寸。<br/>
+   * 值为undefined时，图片尺寸为{ width: 24, height: 24 }。<br/>
+   * 单位：vp <br/>
+   * **说明：**<br/>
    * `imageSize`属性对仅图标按钮和图标+文本按钮生效，对纯文本按钮无效果。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1585,12 +1469,9 @@ declare class SegmentButtonOptions {
   imageSize: SizeOptions;
 
   /**
-   * 分段按钮组件的按钮内边距。
-   *
-   * 值为undefined时，仅图标按钮和仅文字按钮内边距：`{ top: 4, right: 8, bottom: 4, left: 8 }`
-   *
-   * 图标+文本按钮内边距：`{ top: 6, right: 8, bottom: 6, left: 8 }`
-   *
+   * 分段按钮组件的按钮内边距。<br/>
+   * 值为undefined时，仅图标按钮和仅文字按钮内边距：`{ top: 4, right: 8, bottom: 4, left: 8 }`<br/>
+   * 图标+文本按钮内边距：`{ top: 6, right: 8, bottom: 6, left: 8 }` <br/>
    * 单位：vp
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1602,16 +1483,12 @@ declare class SegmentButtonOptions {
   buttonPadding: Padding | Dimension;
 
   /**
-   * 分段按钮组件的按钮内边距，支持随布局方向（LTR/RTL）自适应。
-   *
-   * 默认值：
-   *
-   * 仅图标按钮和仅文字按钮默认值：
-   * `{ top: LengthMetrics.vp(4), end: LengthMetrics.vp(8), bottom: LengthMetrics.vp(4), start: LengthMetrics.vp(8) }`
-   *
-   * 图标+文本按钮默认值：
-   * `{ top: LengthMetrics.vp(6), end: LengthMetrics.vp(8), bottom: LengthMetrics.vp(6), start: LengthMetrics.vp(8) }`
-   *
+   * 分段按钮组件的按钮内边距，支持随布局方向（LTR/RTL）自适应。<br/>
+   * 默认值：<br/>
+   * 仅图标按钮和仅文字按钮默认值：`{ top: LengthMetrics.vp(4), end: LengthMetrics.vp(8), bottom: LengthMetrics.vp(4),
+   * start: LengthMetrics.vp(8) }`<br/>
+   * 图标+文本按钮默认值：`{ top: LengthMetrics.vp(6), end: LengthMetrics.vp(8), bottom: LengthMetrics.vp(6), start:
+   * LengthMetrics.vp(8) }`<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1623,10 +1500,8 @@ declare class SegmentButtonOptions {
   localizedButtonPadding?: LocalizedPadding;
 
   /**
-   * 分段按钮组件的文本内边距。
-   *
-   * 值为undefined时，文本内边距为0。
-   *
+   * 分段按钮组件的文本内边距。<br/>
+   * 值为undefined时，文本内边距为0。<br/>
    * 单位：vp
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1638,12 +1513,9 @@ declare class SegmentButtonOptions {
   textPadding: Padding | Dimension;
 
   /**
-   * 文本内边距，支持随布局方向（LTR/RTL）自适应。
-   *
-   * 默认值：0
-   *
-   * 单位：vp
-   *
+   * 文本内边距，支持随布局方向（LTR/RTL）自适应。<br/>
+   * 默认值：0<br/>
+   * 单位：vp<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1655,10 +1527,8 @@ declare class SegmentButtonOptions {
   localizedTextPadding?: LocalizedPadding;
 
   /**
-   * 背景模糊材质。
-   *
-   * 默认值：BlurStyle.NONE
-   *
+   * 分段按钮组件的背景模糊材质。<br/>
+   * 默认值：BlurStyle.NONE<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1670,14 +1540,10 @@ declare class SegmentButtonOptions {
   backgroundBlurStyle: BlurStyle;
 
   /**
-   * 分段按钮组件的背景板的系统材质。不同系统材质具有不同的属性，产生不同的效果。传入材质后，SegmentButton的动效发生改变。
-   *
-   * 对于胶囊类多选分段按钮（即type为"capsule"且multiply为true），该属性不生效。
-   *
+   * 分段按钮组件的背景板的系统材质。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，
+   * 沉浸光感效果才会生效。不同系统材质具有不同的属性，产生不同的效果。传入材质后，SegmentButton的动效发生改变。<br/>
+   * 对于胶囊类多选分段按钮（即type为"capsule"且multiply为true），该属性不生效。<br/>
    * 默认值：无材质效果。
-   *
-   * 从API版本26.0.0开始，除胶囊类多选分段按钮（即type为"capsule"且multiply为true）外，backgroundSystemMaterial设置自动反色的系统材质时，fontColor和
-   * selectedFontColor使用支持反色的特殊系统资源，颜色自动适配到材质背景色的反色。
    *
    * @type { ?uiMaterial.Material } material - System-styled material. [since 23 - 24]
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1691,13 +1557,13 @@ declare class SegmentButtonOptions {
   backgroundSystemMaterial?: uiMaterial.Material;
 
   /**
-   * 设置分段按钮的拖拽交互模式。
-   *
-   * 未配置时，启用系统材质的场景使用跟手拖拽，非系统材质场景使用普通拖拽，保持原有行为。
-   * 非系统材质场景显式设置普通拖拽、系统材质场景显式设置跟手拖拽，均保持原有行为。
-   * 非系统材质场景设置跟手拖拽时，不新增材质形变或点光源。
-   * 系统材质场景设置普通拖拽时，仅改变拖拽位移和选中更新方式；材质外观、背板缩放、微量位移、选中项形变及已配置光效保持原有行为。
-   * 未配置、undefined或非法值均使用默认模式。多选模式下该参数不生效。
+   * 分段按钮的拖拽交互模式。<br/>
+   * 默认值：undefined<br/>
+   * 未设置、值为undefined或非法值时，配置了backgroundSystemMaterial则使用跟手拖拽，否则使用普通拖拽。<br/>
+   * 切换拖拽模式不改变原材质外观、背景板缩放和微量位移、选中项形变或配置的光源效果。未配置backgroundSystemMaterial时，
+   * 跟手拖拽不会增加材质效果。<br/>
+   * 拖拽不触发onItemClicked。<br/>
+   * 该属性在胶囊类多选分段按钮（type为"capsule"且multiply为true）中不生效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1758,10 +1624,8 @@ declare class SegmentButtonOptions {
   static capsule(options: CapsuleSegmentButtonConstructionOptions): SegmentButtonOptions;
 
   /**
-   * 布局方向。
-   *
-   * 默认值：Direction.Auto
-   *
+   * 分段按钮组件的布局方向。<br/>
+   * 默认值：Direction.Auto<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1773,10 +1637,8 @@ declare class SegmentButtonOptions {
   direction?: Direction;
 
   /**
-   * 边框圆角模式，用于控制圆角计算方式。
-   *
-   * 默认值：BorderRadiusMode.DEFAULT
-   *
+   * 边框圆角模式，用于控制圆角计算方式。<br/>
+   * 默认值：BorderRadiusMode.DEFAULT<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default BorderRadiusMode.Default
@@ -1789,18 +1651,13 @@ declare class SegmentButtonOptions {
   borderRadiusMode?: BorderRadiusMode;
 
   /**
-   * 分段按钮整体容器的边框圆角半径。
-   *
-   * **说明：**
-   *
-   * 此属性仅在borderRadiusMode为BorderRadiusMode.CUSTOM时生效。
-   *
-   * 对于胶囊类多选分段按钮（type为"capsule"且multiply为true），此属性不生效，需要用itemBorderRadius配置圆角。
-   *
-   * 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，不支持百分比设置。超出最大值时自动修正为最大值，使用百分比时按默认值处理。
-   *
-   * 默认值：`$r('sys.float.segmentbutton_container_shape')`
-   *
+   * 分段按钮整体容器的边框圆角半径。<br/>
+   * **说明：**<br/>
+   * 此属性仅在borderRadiusMode为BorderRadiusMode.CUSTOM时生效。<br/>
+   * 对于胶囊类多选分段按钮（type为"capsule"且multiply为true），此属性不生效，需要用itemBorderRadius配置圆角。<br/>
+   * 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，不支持百分比设置。超出最大值时自动修正为最大值，
+   * 使用百分比时按默认值处理。<br/>
+   * 默认值：`$r('sys.float.segmentbutton_container_shape')`<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1812,18 +1669,13 @@ declare class SegmentButtonOptions {
   backgroundBorderRadius?: LengthMetrics;
 
   /**
-   * 分段按钮中按钮项的边框圆角半径。
-   *
-   * **说明：**
-   *
-   * 此属性仅在borderRadiusMode为BorderRadiusMode.CUSTOM时生效。
-   *
-   * 对于胶囊类多选分段按钮（type为"capsule"且multiply为true），只能控制两端的选项圆角。
-   *
-   * 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，不支持百分比设置。超出最大值时自动修正为最大值，使用百分比时按默认值处理。
-   *
-   * 默认值：`$r('sys.float.segmentbutton_selected_background_shape')`
-   *
+   * 分段按钮中按钮项的边框圆角半径。<br/>
+   * **说明：**<br/>
+   * 此属性仅在borderRadiusMode为BorderRadiusMode.CUSTOM时生效。<br/>
+   * 对于胶囊类多选分段按钮（type为"capsule"且multiply为true），只能控制两端的选项圆角。<br/>
+   * 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，不支持百分比设置。超出最大值时自动修正为最大值，
+   * 使用百分比时按默认值处理。<br/>
+   * 默认值：`$r('sys.float.segmentbutton_selected_background_shape')`<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1836,14 +1688,12 @@ declare class SegmentButtonOptions {
 }
 
 /**
- * 创建页签类分段按钮或胶囊类分段按钮。
- *
  * > **说明：**
  * >
- * > - 分段按钮不支持[通用属性]{@link CommonMethod}。分段按钮使用当前区域可使用的最大宽度作为组件宽度，并且根据按钮个数平均分配每个按钮宽度；
- * >   分段按钮高度根据按钮内容（文本及图片）自动适应，其最小高度为28vp。
+ * > - 分段按钮不支持[通用属性]{@link CommonMethod}。分段按钮使用当前区域可使用的最大宽度作为组件宽度，
+ * > 并且根据按钮个数平均分配每个按钮宽度；分段按钮高度根据按钮内容（文本及图片）自动适应，其最小高度为28vp。
  * >
- * > - 使用**@Prop**装饰的属性为可选参数，仅在与**@Require**装饰器一起使用时，才必须在构造时传入。
+ * > - @Prop装饰的属性为可选参数，仅当与@Require装饰器联合使用时，才必须在构造时传入对应参数。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1854,7 +1704,8 @@ declare class SegmentButtonOptions {
 @Component
 declare struct SegmentButton {
   /**
-   * 分段按钮的配置选项，用于设置按钮的类型（页签类或胶囊类）、外观样式（颜色、字体、尺寸等）、按钮内容和选中状态等属性。
+   * 分段按钮的配置选项，用于设置按钮的类型（页签类或胶囊类）、外观样式（颜色、字体、尺寸等）、
+   * 按钮内容和选中状态等属性。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1866,12 +1717,10 @@ declare struct SegmentButton {
   options: SegmentButtonOptions;
 
   /**
-   * 分段按钮的选中项编号，第一项的编号为0，之后顺序增加。
-   *
-   * **说明：**
-   *
-   * `selectedIndexes`使用[@Link装饰器：父子双向同步](docroot://ui/state-management/arkts-link.md)，仅支持有效的按钮编号（第一个按钮编号为0，之后按顺序累加，最大编号为按钮数量减1），
-   * 传入无效编号时该编号不生效。如没有选中项可传入空数组`[]`。
+   * 分段按钮的选中项编号，第一项的编号为0，之后顺序增加。<br/>
+   * **说明：**<br/>
+   * `selectedIndexes`使用[@Link装饰器：父子双向同步](docroot://ui/state-management/arkts-link.md)，仅支持有效的按钮编号（第一个按钮编号为0，之后按顺序累加，
+   * 最大编号为按钮数量减1），传入无效编号时该编号不生效。如没有选中项可传入空数组`[]`。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1883,12 +1732,10 @@ declare struct SegmentButton {
   selectedIndexes: number[];
 
   /**
-   * 分段按钮选项文字的最大字体放大倍数，用于限制字体缩放上限。当需要控制字体放大倍数以适应特定UI布局或避免文字过大时传入此参数。
-   *
-   * 取值范围：[1, 2]
-   *
-   * 当设置的值小于1时，按值为1处理，设置的值大于2时，按值为2处理。
-   *
+   * 分段按钮选项文字的最大字体放大倍数，用于限制字体缩放上限。
+   * 当需要控制字体放大倍数以适应特定UI布局或避免文字过大时传入此参数。<br/>
+   * 取值范围：[1, 2]<br/>
+   * 当设置的值小于1时，按值为1处理，设置的值大于2时，按值为2处理。<br/>
    * 默认值：1
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1912,10 +1759,8 @@ declare struct SegmentButton {
   onItemClicked?: Callback<number>;
 
   /**
-   * 设置当通过变量修改selectedIndexes值时，是否开启分段按钮的属性动画。
-   *
-   * true表示开启分段按钮的属性动画；false表示不开启分段按钮的属性动画。
-   *
+   * 设置当通过变量修改selectedIndexes值时，是否开启分段按钮的属性动画。<br/>
+   * true表示开启分段按钮的属性动画；false表示不开启分段按钮的属性动画。<br/>
    * 默认值：false
    *
    * @default false
