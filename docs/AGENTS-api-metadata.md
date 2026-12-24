@@ -4,7 +4,7 @@
 > [schema](./api-metadata/arkts-api-metadata.schema.json)、
 > [example](./api-metadata/arkts-api-metadata.example.yaml)。
 >
-> 该格式属于 interface_sdk-js 仓 API 知识库的一部分，用于描述 API 的语言结构、
+> 该格式属于 interface_sdk-js 仓 ArkTS API 知识库的一部分，用于描述 API 的语言结构、
 > JSDoc 契约、设备能力、开放级别和确认状态，供 spec 生成、`.d.ts`/`.d.ets`
 > 生成和后续一致性校验复用。
 

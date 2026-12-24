@@ -1,21 +1,21 @@
 # API common contract integration
 
-This repository consumes shared ArkTS/C API contract semantics from the external `ohos-design-api-common-contract` skill.
+This repository consumes the shared API common knowledge layer from the external `ohos-design-api-common-contract` skill.
 
 The skill owns:
 
-- counterpart status and reciprocal binding rules;
+- cross-language counterpart relationship status and reciprocal binding rules represented by the `counterpart` field;
 - shared API version and availability rules;
-- shared device support and behavior-difference rules;
+- shared multi-device support and behavior-difference rules;
 - shared difference categories;
 - shared API documentation principles;
 - shared declaration-evidence principles;
 - shared migration principles;
 - the abstract language-provider protocol.
 
-This repository owns only the ArkTS representation of those rules. It must not redefine the shared version, device, difference-category, or counterpart semantics.
+This repository owns only the ArkTS API provider representation of those rules. It must not redefine the shared version, multi-device, difference-category, or cross-language counterpart semantics. ArkTS language syntax and type-system semantics remain external ArkTS language knowledge and are resolved through the ODK routing index.
 
-When generating or validating ArkTS API metadata, load the shared skill first, then apply the ArkTS metadata schema, JSDoc rules, and other language-specific rules from this repository.
+When generating or validating ArkTS API metadata, load the shared skill first, close all hit ArkTS language routes, then apply the ArkTS metadata schema, JSDoc rules, and other language-specific rules from this repository.
 
 If the skill is not installed, install it with:
 

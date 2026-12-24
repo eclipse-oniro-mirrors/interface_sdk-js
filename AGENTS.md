@@ -37,16 +37,16 @@ docs/                         # 文档（AGENTS-*.md 知识库；build-pipeline/
 | `.d.ets` | ArkTS 声明文件 |
 | `.static.d.ets` | ArkTS-Sta API 声明文件 |
 
-## API Design Knowledge Index
+## API Design Knowledge Index（知识分类）
 
 AI agents and tools must use this root `AGENTS.md` as the stable knowledge entry.
 They must not assume or hardcode repository-internal paths; if a document moves,
 update only the links in this index.
 
-| Knowledge area | Required when | Entry |
+| 知识分类 | Required when | Entry |
 |----------------|---------------|-------|
 | JSDoc / declaration-comment rules | every API design or validation task | [AGENTS-jsdoc-rules.md](./docs/AGENTS-jsdoc-rules.md) |
-| ArkTS language knowledge | ArkTS syntax, type-system semantics, or TS→ArkTS migration is needed | External: ODK ArkTS routing index (`ts-to-arkts`, `syntax-spec`, feature keys) |
+| External ArkTS language knowledge | ArkTS syntax, type-system semantics, or TS→ArkTS migration is needed | External: ODK ArkTS routing index (`ts-to-arkts`, `syntax-spec`, feature keys) |
 | ArkTS API metadata format and schema | generating, validating, or consuming ArkTS metadata | [AGENTS-api-metadata.md](./docs/AGENTS-api-metadata.md) |
 | ArkTS-Sta API declaration and SDK packaging rules | `.static.d.ets`, ArkTS-Sta/Dyn API declaration decisions, or ArkTS-Sta SDK packaging concerns | [AGENTS-arkts-sta.md](./docs/AGENTS-arkts-sta.md) |
 | Build pipeline & SDK packaging internals | working on `build/ohos/sdk` scripts, GN-gen flow, interface-source split, or SDK artifact layout | [AGENTS-build-pipeline.md](./docs/AGENTS-build-pipeline.md) |
@@ -61,9 +61,10 @@ Consumers must resolve those artifacts through
 [AGENTS-api-metadata.md](./docs/AGENTS-api-metadata.md), not by hardcoding their
 paths.
 
-Load the API common contract skill first: it owns shared API version, availability,
-and device-difference semantics. Then load only the language-specific API areas
-required by the task; the declaration-comment and applicable metadata-schema
+Load the API common contract skill first: it owns shared API version and availability,
+multi-device support and behavior differences, and cross-language counterpart
+relationships. For ArkTS API design work, close all hit ArkTS language routes before
+reading the ArkTS API provider rules. The declaration-comment and applicable metadata-schema
 entries are mandatory for API contract generation. A deterministic shared rule,
 such as the system-release-to-API-version mapping, must be used directly and
 cited as the evidence source; do not ask the developer to reconfirm a fact
@@ -72,7 +73,8 @@ already resolved by that rule.
 ArkTS language syntax and type-system semantics are not indexed in this
 repository. For ArkTS API work, resolve them through the ODK ArkTS routing
 index (`ts-to-arkts`, `syntax-spec`, and feature-specific keys). This repository
-indexes only API declaration, metadata, JSDoc, and SDK packaging rules.
+indexes only ArkTS API provider rules: API declaration, metadata, JSDoc, and SDK packaging
+rules.
 
 The SDK build pipeline knowledge (GN generation, interface-source split,
 assembly, packaging/install) is indexed under

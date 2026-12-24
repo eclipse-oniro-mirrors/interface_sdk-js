@@ -1,6 +1,6 @@
 # ArkTS-Sta API declaration and SDK packaging rules
 
-> 本文档承载 `interface_sdk-js` 的 ArkTS-Sta API 声明、metadata/JSDoc 与 SDK 打包规则，供 AI 在 spec / implement 阶段参考。ArkTS 语言语法和类型系统语义不属于本文档。
+> 本文档承载 interface_sdk-js 的 ArkTS-Sta API 知识：`interface_sdk-js` 的 ArkTS-Sta API 声明、metadata/JSDoc 与 SDK 打包规则，供 AI 在 spec / implement 阶段参考。ArkTS 语言语法和类型系统语义属于 ArkTS 语言知识，不属于本文档。
 
 ---
 
@@ -8,11 +8,13 @@
 
 Before reading this guide, load ArkTS language knowledge through the ODK ArkTS
 routing index: `ts-to-arkts` first, then `syntax-spec` for ArkTS-Sta, and
-feature-specific keys such as `taihe`, `ani`, or `napi` when applicable. This
+feature-specific keys such as `taihe`, `ani`, or `napi` when applicable. Load
+Load the API common contract skill before these routes; load this ArkTS-Sta API provider guide
+after all hit ArkTS language routes are closed. This
 guide owns only repository-specific API declaration and SDK packaging rules; it
 does not redefine ArkTS syntax or type-system semantics and does not require the
 legacy `arkts-static-spec` skill. Shared API version, availability, and
-device-difference semantics are resolved by the API common contract skill; this
+multi-device support and behavior-difference semantics are resolved by the API common contract skill; this
 guide describes only their ArkTS declaration and SDK packaging representation.
 
 ---
