@@ -1,5 +1,5 @@
 # Illustrative ArkTS API metadata example. Names are fictional and do not declare a public SDK API.
-schemaVersion: "1.0.0"
+schemaVersion: "1.1.0"
 language: arkts
 source:
   repository: interface_sdk-js
@@ -296,6 +296,14 @@ apis:
           kind: reference
     overloadGroup: null
     errorCodes: []
+    counterpart:
+      status: bound
+      targets:
+        - language: c
+          apiId: sample.create
+          differences:
+            - error-reporting
+            - type-mapping
   - kind: constructor
     id: sample.processor.constructor
     parentId: sample.processor
@@ -871,7 +879,6 @@ apis:
     isReadonly: false
     isStatic: false
     defaultValue: null
-    initializer: null
     accessors: []
   - kind: decorator
     id: sample.observable

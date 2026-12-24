@@ -25,20 +25,28 @@ ArkTS API 元数据不是把所有声明压缩到一个 flat 对象，而是按�
 |------|------|
 | `docs/api-metadata/arkts-api-metadata.schema.json` | JSON Schema 2020-12 格式定义 |
 | `docs/api-metadata/arkts-api-metadata.example.yaml` | 覆盖 ArkTS 主要 API 类型的样例 |
+| `docs/api-metadata/validate.sh` | 元数据 schema、示例与边界样例校验入口 |
 | `docs/AGENTS-api-metadata.md` | 本说明文档 |
 
 当前版本：
 
 ```text
-schemaVersion: 1.0.0
+schemaVersion: 1.1.0
 ```
 
 修改不兼容字段时必须递增主版本；新增可选字段可以递增次版本。
+`1.1.0` 相对 `1.0.0` 新增可选的 `counterpart` 字段，属于兼容新增。
+
+校验命令：
+
+```bash
+./docs/api-metadata/validate.sh
+```
 
 ## 3. 顶层结构
 
 ```yaml
-schemaVersion: "1.0.0"
+schemaVersion: "1.1.0"
 language: arkts
 source:
   repository: interface_sdk-js
@@ -86,6 +94,9 @@ apis:
         function: ...
         scenario: ...
         effect: ...
+    counterpart:
+      status: none
+      targets: []
     parameters: []
     returnType:
       text: Promise<void>
@@ -120,12 +131,31 @@ apis:
 | `deprecated` / `useInstead` | 否 | 废弃信息 |
 | `annotations` | 否 | 装饰器或注解 |
 | `description` | 是 | 双语 API 描述，三要素必填 |
+| `counterpart` | 否 | 跨语言对应关系（counterpart）；缺失表示未收敛，不等于无对应关系 |
 | `deviceSupport` | 否 | 支持设备列表 |
 | `deviceDifferences` | 否 | 设备行为差异 |
 | `specRefs` | 否 | 关联 AC / BR / SC |
 | `confirmation` | 否 | 事实性字段确认记录 |
 | `attributionParts` | 否 | 归属部件 |
 | `tagType` / `parentArkTs` | 否 | ArkTS 动静态标记 |
+
+`counterpart` 的 ArkTS 元数据表示如下：
+
+```yaml
+counterpart:
+  status: bound
+  targets:
+    - language: c
+      apiId: sample.create
+      differences:
+        - error-reporting
+        - type-mapping
+```
+
+该字段只承载共享跨语言对应关系在 ArkTS metadata 中的结构化表示。状态取值、
+差异类别、目标存在性、双向互指和“无对应关系”的确认规则由 API common contract
+skill 定义；本仓 schema 只做结构校验，不复定义共享语义。`status: none` 仅用于
+已确认没有跨语言对应关系的 API，缺失字段表示该关系尚未收敛。
 
 `description` 使用结构化三要素/五要素：
 
@@ -246,6 +276,8 @@ function、method、constructor 输出为 `method`，本格式拆为 `function`�
 - `since`、权限、平台支持、设备差异等事实性字段必须保留 `confirmation`。
 - 生成器不得用既有声明文件填补元数据缺口；缺口应回溯到 spec 阶段补充确认。
 - 校验器应先检查 schema，再比较元数据与声明文件/JSDoc。
+- `counterpart` 的共享语义和双向互指校验由 API common contract skill 提供；
+  本仓只负责 ArkTS metadata 字段的表示和结构校验。
 - 语法和类型正确性仍由本仓工具链与 CI 负责，元数据校验不替代编译检查。
 
 ## 8. 最小校验规则
@@ -267,3 +299,6 @@ function、method、constructor 输出为 `method`，本格式拆为 `function`�
 14. property 名称必须匹配 `^[A-Za-z_$][A-Za-z0-9_$]*$`。
 15. `typeAlias.aliasKind` 不得为 `object`；对象形态应改为 `interface`。
 16. 不得出现计算属性、数字属性名、字符串属性名或条件编译块。
+17. `counterpart.status=bound` 时必须提供非空 `targets`；
+    `counterpart.status=none` 时 `targets` 必须为空；缺失 `counterpart`
+    表示未收敛，不得自动补成 `none`。

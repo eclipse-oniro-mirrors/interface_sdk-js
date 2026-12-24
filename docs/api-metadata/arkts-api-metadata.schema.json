@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "language": {
       "const": "arkts"
@@ -244,6 +244,9 @@
         "description": {
           "$ref": "#/$defs/localizedApiDescription"
         },
+        "counterpart": {
+          "$ref": "#/$defs/counterpart"
+        },
         "deviceSupport": {
           "type": "array",
           "items": {
@@ -414,6 +417,105 @@
         }
       ],
       "unevaluatedProperties": false
+    },
+    "counterpart": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "bound",
+            "none"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "language",
+              "apiId",
+              "differences"
+            ],
+            "properties": {
+              "language": {
+                "type": "string",
+                "enum": [
+                  "c"
+                ]
+              },
+              "apiId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "differences": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "error-reporting",
+                    "asynchronous-result",
+                    "event-registration",
+                    "memory-management",
+                    "threading",
+                    "type-mapping",
+                    "naming",
+                    "platform-context",
+                    "other"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "targets"
+            ],
+            "properties": {
+              "targets": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targets": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
     },
     "namespaceKind": {
       "type": "object",

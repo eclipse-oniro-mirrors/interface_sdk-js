@@ -8,8 +8,7 @@
 
 Before reading this guide, load ArkTS language knowledge through the ODK ArkTS
 routing index: `ts-to-arkts` first, then `syntax-spec` for ArkTS-Sta, and
-feature-specific keys such as `taihe`, `ani`, or `napi` when applicable. Load
-Load the API common contract skill before these routes; load this ArkTS-Sta API provider guide
+feature-specific keys such as `taihe`, `ani`, or `napi` when applicable. Load the API common contract skill before these routes; load this ArkTS-Sta API provider guide
 after all hit ArkTS language routes are closed. This
 guide owns only repository-specific API declaration and SDK packaging rules; it
 does not redefine ArkTS syntax or type-system semantics and does not require the
@@ -68,6 +67,7 @@ import lang from './@arkts.lang.static'
 | `.static.d.ets` | `arkts/` 或 `arkts/builtin/static/` | ArkTS-Sta API 声明文件 |
 
 ArkTS-Sta 声明文件的两种主要位置：
+
 - `arkts/@arkts.{module}.static.d.ets` — 模块级静态 API
 - `arkts/builtin/static/{Type}.static.d.ets` — 内建类型静态 API
 
@@ -122,6 +122,7 @@ ArkTS-Sta 声明文件的两种主要位置：
 提供动态接口的同时，**应该同时提供对应的静态接口**。如需废弃，原则上也应当同时废弃。
 
 以下情况可以**仅提供动态接口**：
+
 - 仅支持 FA 模型接口（标记 `@famodelonly`）
 - 专为 ArkTS 动态类型本身设计的接口（如 `@Sendable` 相关接口、动态 import、worker）
 - 废弃且有替代接口（标记 `@useinstead` 标签）
@@ -132,12 +133,14 @@ ArkTS-Sta 声明文件的两种主要位置：
   4. LiteWearable 保留接口（通过 `@reserved ["liteWearable"]` 标记）
 
 以下情况可以**仅提供静态接口**：
+
 - 专为 ArkTS-Sta 本身设计的接口（如基于 ArkTS-Sta 多线程能力的 ParallelizeUI）
 - ArkTS-Sta 高级组件的 build 方法
 
 ### 4.2 静态接口定义和行为原则上和动态接口一致
 
 为最小化 ArkTS-Sta 和 ArkTS-Dyn 的差异，降低开发者学习成本：
+
 - 静态接口定义和行为**原则上和对应的动态接口一致**
 - 无法保持一致的，尽可能做到**按映射规则映射**
 - 无法完全按规则映射的，尽可能**减少静态接口和动态接口之间的定义和行为差异**
@@ -602,11 +605,13 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 新增或修改 ArkTS-Sta API 声明文件时，逐项检查：
 
 ### 文件结构
+
 - [ ] `.static.d.ets` 文件首行为 `'use static';`
 - [ ] 包含 Apache 2.0 版权声明头
 - [ ] 文件级 `@file` 和 `@kit` 标签
 
 ### 动静态一致性
+
 - [ ] 动态接口和静态接口同时新增/废弃（或满足仅单端的例外条件）
 - [ ] 静态接口定义和行为原则上与动态接口一致
 - [ ] 优先复用动态接口声明（`@since N dynamic&static`）
@@ -614,6 +619,7 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 - [ ] 动静态行为差异用 `[staticonly]` / `[dynamiconly]` 标注
 
 ### 类型规范
+
 - [ ] 所有导出实体有显式类型标注
 - [ ] 使用具体数值类型（`int`/`long`/`double`）而非 `number`
 - [ ] **禁止使用 `any`**——使用 `Record` 或 `RecordData` 替代
@@ -621,6 +627,7 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 - [ ] 变长参数使用 `FixedArray<RecordData>` 而非 `...args: any[]`
 
 ### 命名与签名
+
 - [ ] 接口命名避开 ArkTS 关键字
 - [ ] 命名正确性高于与动态接口的一致性
 - [ ] 唯一区分重载的参数是泛型/常量的函数已重命名
@@ -628,15 +635,18 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 - [ ] get/set 分开实现的方法已定义为 accessor
 
 ### Interface 设计
+
 - [ ] 回调方法定义为属性（`fn: () => void`）
 - [ ] 系统提供的方法定义为成员函数（`fn(): void`）
 
 ### JSDoc 与版本
+
 - [ ] 每个 API 有完整 JSDoc（按 [AGENTS-jsdoc-rules.md](./AGENTS-jsdoc-rules.md) 规范）
 - [ ] `@since` 标记正确（设计态用 `dynamic&static` / `static` / `dynamic`）
 - [ ] `@syscap` 标签已填写
 
 ### 兼容性
+
 - [ ] 修改已有 API 时检查二进制兼容性
 - [ ] 异常设计正确性高于与动态接口的一致性
 - [ ] 静态接口数据类型按预期设计定义
