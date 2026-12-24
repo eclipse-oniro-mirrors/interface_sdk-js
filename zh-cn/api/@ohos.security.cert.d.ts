@@ -993,7 +993,7 @@ declare namespace cert {
     getSignatureAlgName(): string;
 
     /**
-     * 表示获取X.509证书签名算法的对象标识符（OID）。OID由国际标准化组织（ISO）分配。
+     * 表示获取X.509证书签名算法的对象标识符OID（Object Identifier）。OID是由国际标准化组织（ISO）的名称注册机构分配。
      *
      * @returns { string } 表示签名算法OID。当长度超过127字节时会被截断。
      * @throws { BusinessError } 19020001 - Memory malloc failed.
@@ -2778,9 +2778,9 @@ declare namespace cert {
      *
      * > **说明：**
      * >
-     * > - 始终使用系统当前时间校验ocsp响应的有效期，并允许前后5分钟的时间容差。
-     * > - 始终使用系统当前时间校验ocsp签名者证书链的有效期。
-     * > - 允许ocsp响应缺少nonce和nextUpdate。
+     * > - 始终使用系统当前时间校验OCSP响应的有效期，并允许前后5分钟的时间容差。
+     * > - 始终使用系统当前时间校验OCSP签名者证书链的有效期。
+     * > - 允许OCSP响应缺少nonce和nextUpdate。
      *
      * @syscap SystemCapability.Security.Cert
      * @stagemodelonly
@@ -3467,7 +3467,7 @@ declare namespace cert {
     matchAllSubjectAltNames?: boolean;
 
     /**
-     * 指定证书颁发机构密钥。
+     * 指定证书颁发机构密钥标识符。
      *
      * @syscap SystemCapability.Security.Cert
      * @crossplatform
@@ -4873,7 +4873,7 @@ declare namespace cert {
 
     /**
      * 表示是否允许尝试从网络下载缺失的中间CA证书。 true表示允许；false表示不允许。默认值为false。
-     * <br>下载地址将从证书AIA扩展中获取，仅支持http，如需使用网络下载，需申请ohos.permission.INTERNET权限。配置方式请参见
+     * <br>下载地址将从证书AIA扩展中获取，仅支持HTTP，如需使用网络下载，需申请ohos.permission.INTERNET权限。配置方式请参见
      * [声明权限](docroot://security/AccessToken/declare-permissions.md)。
      *
      * @default false
@@ -5051,7 +5051,7 @@ declare namespace cert {
   }
 
   /**
-   * 表示Cms内容类型的枚举。
+   * 表示CMS内容类型的枚举。
    *
    * @syscap SystemCapability.Security.Cert
    * @crossplatform
@@ -5084,7 +5084,7 @@ declare namespace cert {
   }
 
   /**
-   * 表示Cms内容数据格式的枚举。
+   * 表示CMS内容数据格式的枚举。
    *
    * @syscap SystemCapability.Security.Cert
    * @crossplatform
@@ -5216,7 +5216,7 @@ declare namespace cert {
   }
 
   /**
-   * 表示Cms签名者的配置选项。
+   * 表示CMS签名者的配置选项。
    *
    * @syscap SystemCapability.Security.Cert
    * @crossplatform
@@ -5526,7 +5526,7 @@ declare namespace cert {
     contentDataFormat?: CmsContentDataFormat;
 
     /**
-     * Cms最终数据的输出格式。默认为DER。
+     * CMS最终数据的输出格式。默认为DER。
      *
      * @default CmsFormat.DER
      * @syscap SystemCapability.Security.Cert
@@ -5538,7 +5538,7 @@ declare namespace cert {
     outFormat?: CmsFormat;
 
     /**
-     * Cms最终数据是否不包含原始数据。默认为false。true为不包含，false为包含。
+     * CMS最终数据是否不包含原始数据。默认为false。true为不包含，false为包含。
      *
      * @default false
      * @syscap SystemCapability.Security.Cert
@@ -5690,7 +5690,7 @@ declare namespace cert {
     doFinal(data: Uint8Array, options?: CmsGeneratorOptions): Promise<Uint8Array | string>;
 
     /**
-     * 用于获取CMS消息，例如CMS签名数据或CMS封装数据。
+     * 用于获取CMS最终数据，例如CMS签名数据或CMS封装数据。
      *
      * @param { Uint8Array } data - Cms操作的内容。
      * @param { CmsGeneratorOptions } [options] - Cms操作的配置选项。
