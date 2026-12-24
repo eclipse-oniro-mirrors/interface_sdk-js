@@ -17,7 +17,12 @@ const YAML = require('yaml');
 
 const schemaPath = path.join(process.cwd(), 'docs/api-metadata/arkts-api-metadata.schema.json');
 const examplePath = path.join(process.cwd(), 'docs/api-metadata/arkts-api-metadata.example.yaml');
+const commonContractPath = path.join(process.cwd(), 'docs/AGENTS-api-common-contract.md');
 const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+const commonContract = fs.readFileSync(commonContractPath, 'utf8');
+assert.match(commonContract, /https:\/\/gitcode\.com\/openharmony-sig\/agents/);
+assert.doesNotMatch(commonContract, /openharmonyinsight\/openharmony-skills/);
+assert.match(commonContract, /--global[\s\S]*--yes/);
 const example = YAML.parse(fs.readFileSync(examplePath, 'utf8'));
 const ajv = new Ajv2020({allErrors: true, strict: false});
 const validate = ajv.compile(schema);

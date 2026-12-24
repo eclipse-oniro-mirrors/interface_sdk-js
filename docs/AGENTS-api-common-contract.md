@@ -24,7 +24,8 @@ npx @openharmonyinsight/skills@latest add \
   https://gitcode.com/openharmony-sig/agents \
   --skill ohos-design-api-common-contract \
   --agent codex \
-  --global
+  --global \
+  --yes
 ```
 
 Replace `codex` with the current agent name. Do not start API contract generation until this prerequisite is loaded.
