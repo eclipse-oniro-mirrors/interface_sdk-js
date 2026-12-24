@@ -70,7 +70,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    *     required to call the API. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -115,7 +117,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    *     required to call the API. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -158,7 +162,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    *     required to call the API. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -215,7 +221,8 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000136 - The UIAbility is prohibited from launching itself via App Linking. [since 23]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -415,7 +422,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16200001 - The caller has been released.
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -468,7 +477,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -519,7 +530,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16200001 - The caller has been released.
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -558,7 +571,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000004 - Cannot start an invisible component. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly
@@ -588,7 +603,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000004 - Cannot start an invisible component. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly
@@ -628,7 +645,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000004 - Cannot start an invisible component. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly
@@ -667,7 +686,9 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000004 - Cannot start an invisible component. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly
@@ -1356,7 +1377,8 @@ declare class ServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
