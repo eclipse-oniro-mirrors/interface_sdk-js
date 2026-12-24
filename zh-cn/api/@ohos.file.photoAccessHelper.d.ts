@@ -2070,7 +2070,7 @@ declare namespace photoAccessHelper {
      *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1. The member parameter is invalid, must be a valid member key.
+     *     <br>The member parameter is invalid, must be a valid member key.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The fd parameter is not a valid number, please check if it is a valid file descriptor returned by
      *     getReadOnlyFd().
@@ -2898,7 +2898,7 @@ declare namespace photoAccessHelper {
      *     <br>5. PhotoAsset is a photo in the trash or a hidden photo.
      *     <br>6. The title does not meet the parameter specifications.
      *     <br>7. This operation is not supported for assets in shared albums.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the
      *     logs.Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -2922,7 +2922,7 @@ declare namespace photoAccessHelper {
      *     <br>2. The original file format is not within the supported range.
      *     <br>3. The original file is a temporary file or is being edited.
      *     <br>4. This operation is not supported for assets in shared albums.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the
      *     logs.Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -2949,7 +2949,7 @@ declare namespace photoAccessHelper {
      *     <br>2. The original file format is not within the supported range.
      *     <br>3. The original file is a temporary file or is being edited.
      *     <br>4. This operation is not supported for assets in shared albums.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the
      *     logs.Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -5807,7 +5807,7 @@ declare namespace photoAccessHelper {
      *     <br>1. Unsupported attribute.
      *     <br>2. The attrs size exceed 20.
      *     <br>3. Empty or duplicate attribute.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -5882,7 +5882,7 @@ declare namespace photoAccessHelper {
      *     <br>4. The object is not a valid instance.
      *     <br>5. PhotoAccessHelper object is not a valid instance obtained through the proper API.
      *     <br>6. The callback parameter type does not match, expected AsyncCallback.
-     *     <br>7. Invalid ffetchColumns: contains unknown column name.
+     *     <br>7. Invalid fetchColumns: contains unknown column name.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The FetchOptions parameter is invalid, the predicates property is not a valid data predicates object.
      *     <br>2. The predicates in FetchOptions contain invalid content or operations,
@@ -5915,7 +5915,7 @@ declare namespace photoAccessHelper {
      *     <br>3. The object is not a valid instance.
      *     <br>4. The predicates parameter is invalid, not of predicates type.
      *     <br>5. Invalid predicate, please check the predicates in FetchOptions content or operation.
-     *     <br>6. Failed to parse ffetchColumns array.
+     *     <br>6. Failed to parse fetchColumns array.
      *     <br>7. Failed to create boolean result.
      *     <br>8. Sandbox query failed: internal error.
      *     <br>9. File operation failed.
@@ -6076,7 +6076,7 @@ declare namespace photoAccessHelper {
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 10]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1. System internal error, possible causes:
+     *     <br>1. System internal error, Possible causes:
      *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      *     <br>2. The number of arguments is invalid.
      *     <br>3. The argument list is empty.
@@ -6751,6 +6751,7 @@ declare namespace photoAccessHelper {
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 12 dynamic
@@ -7677,7 +7678,7 @@ declare namespace photoAccessHelper {
      *     <br>3. The object is not a valid instance to get asset object.
      *     <br>4. The PhotoAsset is not a valid PhotoAsset object.
      *     <br>5. Check whether it is a hidden or recycled album.
-     *     <br>6. Check whether it Iis not a MEDIA_TYPE_IMAGE or MEDIA_TYPE_VIDEO.
+     *     <br>6. Check whether it is not a MEDIA_TYPE_IMAGE or MEDIA_TYPE_VIDEO.
      *     <br>7. Ordinary assets invalid.
      *     <br>8. Registration has reached the limit.
      *     <br>9. Failed to create a reference for the callback.
@@ -8909,10 +8910,9 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
      *     <br>1. Asset to be cloned has been deleted or hidden.
      *     <br>2. The Target Album does not exist.
-     *     <br>3. Insufficient system space.
-     *     <br>4. Automatic renaming is not supported.
-     *     <br>5. The clone task is interrupted.
-     *     <br>6. This operation is not supported for assets in shared albums.
+     *     <br>3. Automatic renaming is not supported.
+     *     <br>4. The clone task is interrupted.
+     *     <br>5. This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 23800205 - Insufficient system space. [since 26.1.0]
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
@@ -9751,7 +9751,7 @@ declare namespace photoAccessHelper {
     CLOUD_ENHANCEMENT = 1
   }
   /**
-   * 资产的来源
+   * 资产的来源类型。
    *
    * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
    * @systemapi
@@ -9760,7 +9760,7 @@ declare namespace photoAccessHelper {
    */
   export enum AssetSourceType {
     /**
-     * 来自媒体库自身的图片
+     * 来自媒体库自身的图片。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -9769,7 +9769,7 @@ declare namespace photoAccessHelper {
      */
     MEDIA = 0,
     /**
-     * 来自文管公共目录的图片
+     * 来自文管公共目录的图片。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -11566,7 +11566,9 @@ declare namespace photoAccessHelper {
     /**
      * 用于恢复上次退出时PhotoPicker现场的信息。
      *
-     * 上次完成选择时photoPicker将返回contextRecoveryInfo给应用，应用可使用返回的contextRecoveryInfo，在下次启动时恢复上次使用picker，最后浏览的宫格界面。
+     * 当用户完成选择时，返回的[PhotoSelectResult]{@link @ohos.filr.PhotoAccessHelper#PhotoSelectResult}
+     * 中将包含退出图片选择器时的上下文信息`contextRecoveryInfo`。
+     * 若应用希望在下次启动图片选择器时，恢复上次退出时的选择状态，可将`contextRecoveryInfo`设置到PhotoSelectOptions中。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
@@ -12706,7 +12708,7 @@ declare namespace photoAccessHelper {
      *     <br>2. IPC communication error, please retry.
      *     <br>3. System memory insufficient, please retry.
      *     <br>4. System internal error, possible causes:
-     *     (1) Database exception. (2) File system exception. (3) PC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
      */
@@ -12943,7 +12945,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The asset parameter is not a valid PhotoAsset object.
      *     <br>2. System memory insufficient, please retry.
-     *     <br>3. PC timeout, please retry.
+     *     <br>3. IPC timeout, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 12]
      * @since 11 dynamic
@@ -13359,8 +13361,11 @@ declare namespace photoAccessHelper {
     /**
      * 设置视频的二阶段增强处理类型。
      *
+     * @permission ohos.permission.WRITE_IMAGEVIDEO
      * @param { VideoEnhancementType } videoEnhancementType - The type of video enhancement
      * @param { string } photoId - The photo id of video
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
@@ -13617,7 +13622,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
      *     <br>The asset is not exist.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -13643,7 +13648,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
      *     <br>The asset is not exist.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -14386,7 +14391,7 @@ declare namespace photoAccessHelper {
      * 恢复默认封面。
      *
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -14408,7 +14413,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
      *     <br>The album is not exist.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -14435,7 +14440,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
      *     <br>The album is not exist.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -14466,8 +14471,8 @@ declare namespace photoAccessHelper {
      *     <br>1. Unsupported AlbumAttribute for the album.
      *     <br>2. Unsupported AlbumOperationType for the AlbumAttribute.
      *     <br>3. Other operation limit.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
-     *     <br>Possible causes:1. Database corrupted.2. The file system is abnormal.3. The IPC request timed out.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     <br>Possible causes: 1. Database corrupted. 2. The file system is abnormal. 3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @stagemodelonly
@@ -14913,8 +14918,8 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
      *     <br>1. The context is null.
      *     <br>2. The albums are not share album.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
-     *     <br>Possible causes:1. Database corrupted.2. The file system is abnormal.3. The IPC request timed out.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
+     *     <br>Possible causes: 1. Database corrupted. 2. The file system is abnormal. 3. The IPC request timed out.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
      * @stagemodelonly
@@ -14979,7 +14984,7 @@ declare namespace photoAccessHelper {
      */
     displayName: string;
     /**
-     * 图片资产文件大小，单位：字节。
+     * 图片资产文件大小，单位：字节（byte）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -14988,7 +14993,7 @@ declare namespace photoAccessHelper {
      */
     size: long;
     /**
-     * 添加了图片资产数据，单位：秒。
+     * 添加了图片资产数据，单位：秒（s）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -14997,7 +15002,7 @@ declare namespace photoAccessHelper {
      */
     dateAdded: long;
     /**
-     * 更改了图片资产数据，单位：秒。
+     * 更改了图片资产数据，单位：秒（s）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15006,7 +15011,7 @@ declare namespace photoAccessHelper {
      */
     dateModified: long;
     /**
-     * 视频类型的图片资产时长，单位：毫秒。
+     * 视频类型的图片资产时长，单位：毫秒（ms）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15015,7 +15020,7 @@ declare namespace photoAccessHelper {
      */
     duration: int;
     /**
-     * 图片资产的像素宽度，单位：像素。
+     * 图片资产的像素宽度，单位：像素（px）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15024,7 +15029,7 @@ declare namespace photoAccessHelper {
      */
     width: int;
     /**
-     * 图片资产的像素高度，单位：像素。
+     * 图片资产的像素高度，单位：像素（px）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15033,7 +15038,7 @@ declare namespace photoAccessHelper {
      */
     height: int;
     /**
-     * 图片资产拍照后存入本地时间，单位：秒。
+     * 图片资产拍照后存入本地时间，单位：秒（s）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15150,7 +15155,7 @@ declare namespace photoAccessHelper {
      */
     pending: boolean;
     /**
-     * 图片资产数据添加后经过时间，单位：毫秒。
+     * 图片资产数据添加后经过时间，单位：毫秒（ms）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15159,7 +15164,7 @@ declare namespace photoAccessHelper {
      */
     dateAddedMs: long;
     /**
-     * 文件修改时的Unix时间戳。单位为毫秒。
+     * 文件修改时的Unix时间戳。单位为毫秒（ms）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15168,7 +15173,7 @@ declare namespace photoAccessHelper {
      */
     dateModifiedMs: long;
     /**
-     * 图片资产数据进回收站后经过时间，单位：毫秒。
+     * 图片资产数据进回收站后经过时间，单位：毫秒（ms）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15231,7 +15236,7 @@ declare namespace photoAccessHelper {
      */
     thmSize: string;
     /**
-     * 图片资产的缩略图状态改变后经过时间，单位：毫秒。
+     * 图片资产的缩略图状态改变后经过时间，单位：毫秒（ms）。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
@@ -15907,7 +15912,7 @@ declare namespace photoAccessHelper {
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
-     * @throws { BusinessError } 23800301 - Internal system error.It is recommended to retry and check the logs.
+     * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     Possible causes:
      *     <br>1. Database corrupted.
      *     <br>2. The file system is abnormal.
@@ -16099,7 +16104,7 @@ declare namespace photoAccessHelper {
      *
      * @permission ohos.permission.WRITE_IMAGEVIDEO
      * @param { string } subTitle - 需要设置的时刻副标题内容。
-     * @returns { Promise<void> } Returns void
+     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -17399,7 +17404,7 @@ declare namespace photoAccessHelper {
     readonly percent: int;
 
     /**
-     * 自动通知原因。
+     * 自动暂停原因。
      *
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @systemapi
