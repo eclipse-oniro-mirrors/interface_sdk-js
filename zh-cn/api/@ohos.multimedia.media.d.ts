@@ -8754,7 +8754,7 @@ declare namespace media {
      * @syscap SystemCapability.Multimedia.Media.VideoPlayer
      * @since 8 dynamiconly
      * @deprecated since 9
-     * @useinstead null
+     * @useinstead @ohos.multimedia.media:media.AVPlayer.surfaceId
      */
     setDisplaySurface(surfaceId: string, callback: AsyncCallback<void>): void;
     /**
@@ -8773,7 +8773,7 @@ declare namespace media {
      * @syscap SystemCapability.Multimedia.Media.VideoPlayer
      * @since 8 dynamiconly
      * @deprecated since 9
-     * @useinstead null
+     * @useinstead @ohos.multimedia.media:media.AVPlayer.surfaceId
      */
     setDisplaySurface(surfaceId: string): Promise<void>;
     /**
