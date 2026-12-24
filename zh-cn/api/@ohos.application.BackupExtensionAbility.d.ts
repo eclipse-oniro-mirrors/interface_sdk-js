@@ -95,17 +95,17 @@ declare class BackupExtensionAbility {
    *
    * @param { string } backupInfo 备份时框架传递给应用的扩展信息，参数为JSON格式字符串。
    * @returns { string | Promise<string> } 同步返回自定义备份结果的JSON格式字符串，异步返回Promise<string>。
-   * <br>**返回值示例**
-   * <br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`
-   * <br>**字段说明**
-   * <br>`resultInfo`为数组，每个元素表示一个结果项。框架根据`type`字段识别结果类型。
-   * 当`type`为`"ErrorInfo"`时，该结果项用于上报应用的业务处理结果，包含以下三个字段：
-   * <br>`type`（string）：结果类型，取值为`"ErrorInfo"`，区分大小写。
-   * <br>`errorCode`（number）：业务码。
-   * <br>`errorInfo`（string）：错误描述。
-   * <br>示例中，`errorCode`为`0`且`errorInfo`为空字符串，表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。
-   * <br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。
-   * 返回空字符串`''`时，框架会尝试调用onBackup。
+   *     <br>**返回值示例**
+   *     <br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`
+   *     <br>**字段说明**
+   *     <br>`resultInfo`为数组，每个元素表示一个结果项。框架根据`type`字段识别结果类型。
+   *     当`type`为`"ErrorInfo"`时，该结果项用于上报应用的业务处理结果，包含以下三个字段：
+   *     <br>`type`（string）：结果类型，取值为`"ErrorInfo"`，区分大小写。
+   *     <br>`errorCode`（number）：业务码。
+   *     <br>`errorInfo`（string）：错误描述。
+   *     <br>示例中，`errorCode`为`0`且`errorInfo`为空字符串，表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。
+   *     <br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。
+   *     返回空字符串`''`时，框架会尝试调用onBackup。
    * @syscap SystemCapability.FileManagement.StorageService.Backup
    * @StageModelOnly
    * @since 12 dynamic
@@ -130,17 +130,17 @@ declare class BackupExtensionAbility {
    * @param { BundleVersion } bundleVersion 恢复时应用数据所在的版本信息。
    * @param { string } restoreInfo 恢复时框架传递给应用的扩展信息，参数为JSON格式字符串。
    * @returns { string | Promise<string> } 同步返回自定义恢复结果的JSON格式字符串，异步返回Promise<string>。
-   * <br>**返回值示例**
-   * <br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`
-   * <br>**字段说明**
-   * <br>`resultInfo`为数组，每个元素表示一个结果项。框架根据`type`字段识别结果类型。
-   * 当`type`为`"ErrorInfo"`时，该结果项用于上报应用的业务处理结果，包含以下三个字段：
-   * <br>`type`（string）：结果类型，取值为`"ErrorInfo"`，区分大小写。
-   * <br>`errorCode`（number）：业务码。
-   * <br>`errorInfo`（string）：错误描述。
-   * <br>示例中，`errorCode`为`0`且`errorInfo`为空字符串，表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。
-   * <br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。
-   * 返回空字符串`''`时，框架会尝试调用onRestore。
+   *     <br>**返回值示例**
+   *     <br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`
+   *     <br>**字段说明**
+   *     <br>`resultInfo`为数组，每个元素表示一个结果项。框架根据`type`字段识别结果类型。
+   *     当`type`为`"ErrorInfo"`时，该结果项用于上报应用的业务处理结果，包含以下三个字段：
+   *     <br>`type`（string）：结果类型，取值为`"ErrorInfo"`，区分大小写。
+   *     <br>`errorCode`（number）：业务码。
+   *     <br>`errorInfo`（string）：错误描述。
+   *     <br>示例中，`errorCode`为`0`且`errorInfo`为空字符串，表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。
+   *     <br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。
+   *     返回空字符串`''`时，框架会尝试调用onRestore。
    * @syscap SystemCapability.FileManagement.StorageService.Backup
    * @StageModelOnly
    * @since 12 dynamic
