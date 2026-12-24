@@ -53,7 +53,7 @@ declare namespace autoStartupManager {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Sync] The parameter check failed. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameters types.
    * @throws { BusinessError } 16000050 - Failed to connect to the system service.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -94,7 +94,7 @@ declare namespace autoStartupManager {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Sync] The parameter check failed. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameters types.
    * @throws { BusinessError } 16000050 - Failed to connect to the system service.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -135,7 +135,7 @@ declare namespace autoStartupManager {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Async] The parameter check failed. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameters types.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
@@ -164,7 +164,7 @@ declare namespace autoStartupManager {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Async] The parameter check failed. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameters types.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
@@ -194,7 +194,7 @@ declare namespace autoStartupManager {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Async] The parameter check failed. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameters types.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
@@ -220,7 +220,7 @@ declare namespace autoStartupManager {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Async] The parameter check failed. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameters types.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
@@ -249,7 +249,7 @@ declare namespace autoStartupManager {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Async] The parameter check failed. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameters types.
    * @throws { BusinessError } 16000050 - Failed to connect to the system service.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -272,7 +272,7 @@ declare namespace autoStartupManager {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Async] The parameter check failed. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameters types.
    * @throws { BusinessError } 16000050 - Failed to connect to the system service.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core

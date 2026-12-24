@@ -98,7 +98,7 @@ declare namespace privacyManager {
    * @param { AddPermissionUsedRecordOptions } [options] - 添加权限使用记录可选参数，用于指定敏感权限使用类型和扩展身份。当需要区分权限访问方式（如通过Picker或安全控件访问）或标识调用方扩展身份时传入此参数。[since 12]
    *     <br>默认值：结构内每个属性的默认值请参考[AddPermissionUsedRecordOptions]{@link privacyManager.AddPermissionUsedRecordOptions}。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -145,7 +145,7 @@ declare namespace privacyManager {
    * @param { int } failCount - 访问失败的次数。传入无效值时返回错误码12100001。
    *     <br>取值限定为整数。取值约束：取值必须为非负整数。
    * @param { AsyncCallback<void> } callback - 回调函数。当添加使用记录成功时，err为undefined；否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -177,7 +177,7 @@ declare namespace privacyManager {
    * @permission ohos.permission.PERMISSION_USED_STATS
    * @param { PermissionUsedRequest } request - 查询权限使用记录的请求。
    * @returns { Promise<PermissionUsedResponse> } Promise对象，返回查询的权限使用记录。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -198,7 +198,7 @@ declare namespace privacyManager {
    * @permission ohos.permission.PERMISSION_USED_STATS
    * @param { PermissionUsedRequest } request - 查询权限使用记录的请求。
    * @param { AsyncCallback<PermissionUsedResponse> } callback - 回调函数。当查询记录成功，err为undefined，data为获取到的权限使用记录；否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -228,7 +228,7 @@ declare namespace privacyManager {
    * @param { Permissions } permissionName - 需要使用的权限名称。传入无效值时返回错误码12100001。
    *     <br>取值约束：权限名长度不能超过256个字符。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -271,7 +271,7 @@ declare namespace privacyManager {
    *     <br>默认值：NORMAL_TYPE。
    *     <br>Default value: NORMAL_TYPE.
    * @returns { Promise<void> } Promise对象，无返回结果
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -369,7 +369,7 @@ declare namespace privacyManager {
    * @param { Permissions } permissionName - 需要使用的权限名称。传入无效值时返回错误码12100001。
    *     <br>取值约束：权限名长度不能超过256个字符。
    * @param { AsyncCallback<void> } callback - 回调函数。当开始使用权限成功时，err为undefined；否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -409,7 +409,7 @@ declare namespace privacyManager {
    * @param { Permissions } permissionName - 需要停止使用的权限名称。传入无效值时返回错误码12100001。
    *     <br>取值约束：权限名长度不能超过256个字符。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -441,7 +441,7 @@ declare namespace privacyManager {
    * @param { Permissions } permissionName - 需要停止使用的权限名称。传入无效值时返回错误码12100001。
    *     <br>取值约束：权限名长度不能超过256个字符。
    * @param { AsyncCallback<void> } callback - 回调函数。当停止使用权限成功时，err为undefined；否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -517,7 +517,7 @@ declare namespace privacyManager {
    * @param { Array<Permissions> } permissionList - 订阅的权限名列表。为空时表示订阅所有的权限使用状态变化。传入无效值时返回错误码12100001。
    *     <br>取值约束：数组长度不能超过1024。
    * @param { Callback<ActiveChangeResponse> } callback - 回调函数，返回订阅指定权限使用状态变更事件的对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -589,7 +589,7 @@ declare namespace privacyManager {
    *     Callback<ActiveChangeResponse>)}
    *     传入的callback一致；不传入此参数时，将批量删除permissionList下的所有回调函数。
    *     <br>取值约束：数组长度不能超过1024。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -1498,7 +1498,7 @@ declare namespace privacyManager {
    *     (error code 12100004).
    *     <br>The value should be an integer. Default value: -1, indicating no response based on process lifecycle.
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -1530,7 +1530,7 @@ declare namespace privacyManager {
    * @permission ohos.permission.PERMISSION_RECORD_TOGGLE
    * @param { boolean } status - 权限使用记录开关状态。true为开，false为关。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_RECORD_TOGGLE".
