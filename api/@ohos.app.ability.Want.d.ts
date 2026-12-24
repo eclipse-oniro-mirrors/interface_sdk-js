@@ -145,7 +145,7 @@ export default class Want {
    * the application's UID in the bundle information. The value is a number.
    * - **ohos.param.callerAppCloneIndex**: clone index of the caller. The value is of the numeric type.
    * - **component.startup.newRules**: enabled status of the new control rule. The value is of the Boolean type.
-   * - **moduleName**: module name of the caller. The value is a string.
+   * - **moduleName**: module name of the launched party. The value is a string.
    * - **ohos.ability.params.abilityRecoveryRestart**: support for ability restart upon fault recovery. The value is of 
    * the Boolean type.
    * - **ohos.extra.param.key.showMode**: mode to show the atomic service startup. The value is an enumerated value of 
@@ -200,7 +200,7 @@ export default class Want {
    * the application's UID in the bundle information. The value is a number.
    * - **ohos.param.callerAppCloneIndex**: clone index of the caller. The value is of the numeric type.
    * - **component.startup.newRules**: enabled status of the new control rule. The value is of the Boolean type.
-   * - **moduleName**: module name of the caller. The value is a string.
+   * - **moduleName**: module name of the launched party. The value is a string.
    * - **ohos.ability.params.abilityRecoveryRestart**: support for ability restart upon fault recovery. The value is of 
    * the Boolean type.
    * - **ohos.extra.param.key.showMode**: mode to show the atomic service startup. The value is an enumerated value of 
