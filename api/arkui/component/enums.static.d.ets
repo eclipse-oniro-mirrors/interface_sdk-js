@@ -5606,6 +5606,51 @@ export declare enum ImmersiveStrategy {
 }
 
 /**
+ * Enumerates the phases of a touchpad event.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum TouchPadEventPhase {
+  /**
+   * A contact begins.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  BEGIN = 0,
+
+  /**
+   * A contact moves.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  MOVE = 1,
+
+  /**
+   * A contact ends.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  END = 2,
+
+  /**
+   * A contact is canceled.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  CANCEL = 3
+}
+
+/**
  * Defines the clip mode for the shadow when it is not filled.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full

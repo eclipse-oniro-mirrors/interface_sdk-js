@@ -48,7 +48,7 @@ import { StyledString } from "./styledString";
 import { CustomBuilder, WrappedBuilder, CustomBuilderT } from './builder';
 import { RecordData } from '../../@ohos.base';
 import curves from '../../@ohos.curves';
-import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, VibrancyMode } from './enums';
+import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, TouchPadEventPhase, VibrancyMode } from './enums';
 import matrix4 from '../../@ohos.matrix4';
 import { AvoidanceMode } from './select';
 import uiMaterial from '../../@ohos.arkui.uiMaterial';
@@ -3413,7 +3413,16 @@ export declare enum SourceType {
      * @stagemodelonly
      * @since 23 static
      */
-    JOYSTICK = 5
+    JOYSTICK = 5,
+
+    /**
+     * 触控板的原始触点输入。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    TOUCHPAD_TOUCH = 6
 }
 /**
  * 定义输入源对应的工具类型。
@@ -5807,6 +5816,234 @@ export declare interface TouchEvent extends BaseEvent {
      */
     eventHandleId?: int;
 }
+
+/**
+ * 描述原始触控板事件中的单个触点。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface TouchPadEventContact {
+    /**
+     * 触点的唯一标识。该标识在触点开始接触至结束接触或取消期间保持不变。
+     * 取值限定为整数。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    id: int;
+    /**
+     * 触点阶段。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    phase: TouchPadEventPhase;
+    /**
+     * 触点在触控板逻辑坐标范围内归一化后的X轴位置。
+     * 取值范围：[0,1]。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    positionX: double;
+    /**
+     * 触点在触控板逻辑坐标范围内归一化后的Y轴位置。
+     * 取值范围：[0,1]。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    positionY: double;
+}
+
+/**
+ * 描述原始触摸板事件。该事件独立于触摸、鼠标、轴和系统手势事件。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare abstract class TouchPadEvent {
+    /**
+     * 事件时间戳，表示事件发生时距离系统启动的时间间隔。
+     * 单位为：纳秒。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    timestamp: long;
+    /**
+     * 事件的输入源。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    source: SourceType;
+    /**
+     * 事件的输入工具。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    sourceTool: SourceTool;
+    /**
+     * 触发事件的触控板设备ID。
+     * 取值应≥0。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceId: int;
+    /**
+     * 光标在当前应用屏幕坐标系中的X坐标。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    displayX: double;
+    /**
+     * 光标在当前应用屏幕坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    displayY: double;
+    /**
+     * 光标在当前应用窗口坐标系中的X坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    windowX: double;
+    /**
+     * 光标在当前应用窗口坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    windowY: double;
+    /**
+     * 光标在事件响应组件坐标系中的X坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    x: double;
+    /**
+     * 光标在事件响应组件坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    y: double;
+    /**
+     * 光标在事件响应组件坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    globalDisplayX: double;
+    /**
+     * 光标在全局坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    globalDisplayY: double;
+    /**
+     * 触摸板的宽度。
+     * 单位为：mm。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceWidth: double;
+    /**
+     * 触摸板的高度。
+     * 单位为：mm。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceHeight: double;
+    /**
+     * 当前事件上报的全部触点。触点数量取决于硬件能力，对外接口不设置固定上限。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    contacts: TouchPadEventContact[];
+    /**
+     * 本次发生变化并触发事件的触点信息。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    changedContact: TouchPadEventContact;
+    /**
+     * 触发事件的元素对象的显示区域。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    target: EventTarget;
+    /**
+     * 事件发生的屏幕ID。
+     * 取值限定为整数。默认值：0。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    targetDisplayId?: int;
+    /**
+     * 获取功能键按压状态。支持Ctrl、Alt和Shift功能键。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    getModifierKeyState: ModifierKeyStateGetter;
+    /**
+     * 停止当前触控板事件在ArkUI节点事件链中的传播。该操作不影响触摸、鼠标、轴事件或系统手势事件。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    stopPropagation(): void;
+}
+
 /**
  * 轴事件的对象说明，继承于[BaseEvent]{@link BaseEvent}。
  *
@@ -12979,6 +13216,28 @@ export declare interface CommonMethod {
      * @since 23 static
      */
     default onTouch(event: ((event: TouchEvent) => void) | undefined): this;
+    /**
+     * 上报原始触控板事件时触发。
+     *
+     * @param { Callback<TouchPadEvent> | undefined } event - 接收[TouchPadEvent]{@link TouchPadEvent}对象的回调。
+     *     传入**undefined**表示取消注册回调。
+     * @returns { this } - 返回当前组件。
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default onTouchPadEvent(event: Callback<TouchPadEvent> | undefined): this;
+    /**
+     * 绑定触控板事件命中测试的拦截回调。返回的HitTestMode决定组件在当前触控板事件链中的命中测试行为，不影响触摸、鼠标、轴事件或系统手势事件链。
+     *
+     * @param { Callback<TouchPadEvent, HitTestMode> | undefined } callback - 触控板事件命中测试期间触发的回调。
+     *     传入undefined表示取消注册回调。
+     * @returns { this } - 当前组件。
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default onTouchPadEventIntercept(callback: Callback<TouchPadEvent, HitTestMode> | undefined): this;
     /**
      * 绑定该方法的组件获焦后，按键动作触发该回调。
      *
