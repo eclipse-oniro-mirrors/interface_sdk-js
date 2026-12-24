@@ -49,7 +49,7 @@ declare interface LaunchServiceInformation {
 
   /**
    * LaunchService进程的pid。0表示进程未启动，大于0时表示正在运行的进程的pid。
-   * 取值限定为整数。
+   * 取值限定为非负整数。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly

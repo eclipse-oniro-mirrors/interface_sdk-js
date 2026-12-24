@@ -41,7 +41,7 @@ declare interface LaunchServiceProcessStateData {
 
   /**
    * PID of the LaunchService process. The value 0 indicates that the process is not running. A value greater than 0
-   * indicates that the process is running. The value must be an integer.
+   * indicates that the process is running. The value must be a non-negative integer.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly

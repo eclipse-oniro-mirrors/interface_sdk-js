@@ -46,7 +46,7 @@ declare interface LaunchServiceInformation {
 
   /**
    * PID of the LaunchService process. The value 0 indicates that the process is not started. A value greater than 0
-   * indicates the PID of the running process. The value must be an integer.
+   * indicates the PID of the running process. The value must be a non-negative integer.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static

@@ -51,7 +51,7 @@ declare interface LaunchServiceDescriptor {
 
   /**
    * User ID. If this parameter is not specified, the current user is used by default.
-   * The value should be an integer.
+   * The value must be a non-negative integer.
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -61,7 +61,7 @@ declare interface LaunchServiceDescriptor {
 
   /**
    * Index of the application twin. The value ranges from 0 to 1000. The default value 0 indicates the main application.
-   * The value must be an integer.
+   * The value must be a non-negative integer.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
