@@ -4600,6 +4600,7 @@ export declare interface BaseEvent {
 /**
  * Border image option
  *
+ * @interface BorderImageOption
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
