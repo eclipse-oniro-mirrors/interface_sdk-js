@@ -6024,7 +6024,7 @@ declare enum WebKeyboardAvoidMode {
   OVERLAYS_CONTENT = 2,
 
   /**
-   * Web组件的软键盘避让行为将跟随UIcontext设置的[KeyboardAvoidMode]{@link @ohos.arkui.UIContext:KeyboardAvoidMode}模式，Web组件不再处理组件的避让。
+   * Web组件的软键盘避让行为将跟随UIContext设置的[KeyboardAvoidMode]{@link @ohos.arkui.UIContext:KeyboardAvoidMode}模式，Web组件不再处理组件的避让。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @since 22 dynamic
