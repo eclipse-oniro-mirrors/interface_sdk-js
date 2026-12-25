@@ -205,15 +205,14 @@ declare namespace dlpPermission {
      */
     export interface AccessedDLPFileInfo {
         /**
-         * URI of the DLP file. The value contains a maximum of 4095 bytes. If the value is out of range, error code 
-         * 19100001 is thrown.
+         * URI of the DLP file. The value contains a maximum of 4095 bytes.
          *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @since 10
          */
         uri: string;
         /**
-         * Time when the file was last opened. The value must be greater than or equal to 0. Unit: s.
+         * Time when the file was last opened. Unit: s.
          *
          * @syscap SystemCapability.Security.DataLossPrevention
          * @since 10
@@ -1265,7 +1264,7 @@ declare namespace dlpPermission {
          */
         actionUponExpiry?: ActionType;
         /**
-         * System account ID. This parameter is left empty by default. The value contains a maximum of 255 bytes. If the
+         * File ID. This parameter is left empty by default. The value contains a maximum of 255 bytes. If the
          * value is out of range, error code 401 is thrown.
          *
          * @syscap SystemCapability.Security.DataLossPrevention
