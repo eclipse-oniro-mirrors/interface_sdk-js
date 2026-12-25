@@ -12853,6 +12853,36 @@ declare namespace window {
     setParentWindow(windowId: int): Promise<void>;
 
     /**
+     * 将当前子窗口绑定到同一应用不同进程的主窗口下。绑定后，子窗口跟随主窗口的生命周期(显示、隐藏和销毁)。
+     *
+     * UIExtension创建的子窗口、独立子窗口不支持此API。
+     *
+     * @param { int } parentWindowId - 父窗口ID，必须为同应用其他进程创建的主窗。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 1300002 - This window state is abnormal. Possible cause:
+     *     <br>1. The window is not created or destroyed;
+     *     <br>2. Internal task error.
+     * @throws { BusinessError } 1300003 - This window manager service works abnormally.
+     * @throws { BusinessError } 1300004 - Unauthorized operation. Possible cause:
+     *     The caller is not a subwindow, or the subwindow is an independent subwindow or a
+     *     UIExtension subwindow.
+     * @throws { BusinessError } 1300009 - The parent window is invalid. Possible cause:
+     *     <br>1. The parent window does not exist or has been destroyed;
+     *     <br>2. The parent window is in the same process as the subwindow;
+     *     <br>3. The parent window is not a main window, or does not belong to the same application as the subwindow
+     *     application with the subwindow;
+     *     <br>4. The previous parent window of the subwindow has been destroyed.
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bindWindowCrossProcess(parentWindowId: int): Promise<void>;
+
+    /**
      * 获取子窗口的父窗口。
      *
      * @returns { Window } 子窗口的父窗口对象。
