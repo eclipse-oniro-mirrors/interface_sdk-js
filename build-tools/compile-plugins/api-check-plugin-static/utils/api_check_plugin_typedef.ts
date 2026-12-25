@@ -79,13 +79,14 @@ export interface ProjectConfig extends ApiCheckConfig {
   bundleType: string;
   compileSdkVersion: number;
   compatibleSdkVersion: number;
-  originCompatibleSdkVersion?: number;
+  originCompatibleSdkVersion?: number | string;
   compileSdkPath: string;
   externalApiPaths: string[];
+  lspExternalApiPath?: string;
   buildSdkPath: string;
   nativeDependencies: string[];
   aceSoPath: string;
-  permissions: ConfigPermission;
+  permissions?: ConfigPermission | string[];
   sdkConfigPaths: string;
   projectPath: string;
   aceModuleJsonPath: string;
@@ -143,7 +144,9 @@ export interface SdkConfig {
 }
 
 export interface GlobalObject {
-  projectConfig: ProjectConfig
+  projectConfig: ProjectConfig;
+  isLspMode: boolean;
+  currentProgram?: arkts.Program;
 }
 
 export interface PermissionVaildCalcInfo {
