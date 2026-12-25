@@ -420,6 +420,7 @@ declare class Decimal {
    * 返回一个新的Decimal对象，其值是此Decimal值的自然指数。
    *
    * @returns { Decimal } 返回自然指数运算后的Decimal对象实例。
+   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -459,7 +460,6 @@ declare class Decimal {
    * 返回一个新的Decimal对象，其值是此Decimal的余弦值。输入值以弧度为单位。
    *
    * @returns { Decimal } 返回计算余弦值的Decimal对象实例。
-   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -472,7 +472,6 @@ declare class Decimal {
    * 返回一个新的Decimal对象，其值是此Decimal的正弦值。
    *
    * @returns { Decimal } 返回计算正弦值的Decimal对象实例。
-   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -485,7 +484,6 @@ declare class Decimal {
    * 返回一个新的Decimal对象，其值是此Decimal的正切值。
    *
    * @returns { Decimal } 返回计算正切值的Decimal对象实例。
-   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1443,6 +1441,7 @@ declare class Decimal {
    *
    * @param { Value } n - 需要求自然指数的值。
    * @returns { Decimal } 返回自然指数运算后的Decimal对象实例。
+   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1513,7 +1512,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 以弧度为单位的值。
    * @returns { Decimal } 返回n的余弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1527,7 +1525,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 以弧度为单位的值。
    * @returns { Decimal } 返回n的正弦值对应的Decimal对象实例。
-   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1541,7 +1538,6 @@ declare class Decimal {
    *
    * @param { Value } n {double | string | Decimal} 以弧度为单位的值。
    * @returns { Decimal } 返回n的正切值对应的Decimal对象实例。
-   * @throws { BusinessError } 10200060 - Precision limit exceeded.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
    * @atomicservice
@@ -1746,7 +1742,6 @@ declare class Decimal {
    * @param { Value } significantDigits {number} 随机值保留的有效数字。取值范围为[0, 1e9]的整数。[since 12 - 17]
    * @param { double } significantDigits 随机值保留的有效数字。取值范围为[0, 1e9]的整数。[since 18]
    * @returns { Decimal } 大于等于0小于1的随机值的Decimal对象实例。
-   * @throws { BusinessError } 10200001 - The value of `significantDigits` is out of range.
    * @throws { BusinessError } 10200061 - Crypto unavailable.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
