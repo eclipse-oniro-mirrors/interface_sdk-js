@@ -98,7 +98,8 @@ declare class AppServiceExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16000071 - App clone is not supported.

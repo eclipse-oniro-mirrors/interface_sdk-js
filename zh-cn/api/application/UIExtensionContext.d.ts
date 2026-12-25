@@ -79,7 +79,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -126,7 +128,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -176,7 +180,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -229,7 +235,8 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
@@ -279,7 +286,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -334,7 +343,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -391,7 +402,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -696,7 +709,8 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -775,7 +789,8 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -816,7 +831,8 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
