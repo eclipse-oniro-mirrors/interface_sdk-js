@@ -142,5 +142,115 @@ expectInvalid('property with null initializer', (data) => {
   api.initializer = null;
 });
 
+// --- tagType pairing (R2/R3/R4 are schema-enforced; R1/R5 are cross-item) ---
+assert.deepEqual(
+  schema.$defs.apiObject.properties.pairedArkTSDynAPIs.items,
+  {type: 'string', minLength: 1},
+);
+assert.deepEqual(
+  schema.$defs.apiObject.properties.pairedArkTSStaAPIs.items,
+  {type: 'string', minLength: 1},
+);
+
+expectInvalid('dynamic tagType without pairedArkTSStaAPIs', (data) => {
+  data.apis[0].tagType = 'dynamic';
+});
+
+expectInvalid('static tagType without pairedArkTSDynAPIs', (data) => {
+  data.apis[0].tagType = 'static';
+});
+
+expectInvalid('dynamic tagType with the wrong-direction field', (data) => {
+  data.apis[0].tagType = 'dynamic';
+  data.apis[0].pairedArkTSDynAPIs = [data.apis[1].id];
+});
+
+expectInvalid('static tagType with the wrong-direction field', (data) => {
+  data.apis[0].tagType = 'static';
+  data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
+});
+
+expectInvalid('dynamic-only tagType with a pairing field', (data) => {
+  data.apis[0].tagType = 'dynamic-only';
+  data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
+});
+
+expectInvalid('dynamic-and-static tagType with a pairing field', (data) => {
+  data.apis[0].tagType = 'dynamic-and-static';
+  data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
+});
+
+expectInvalid('pairing field without tagType', (data) => {
+  data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
+});
+
+expectValidCase('paired dynamic and static declarations', (data) => {
+  data.apis[0].tagType = 'dynamic';
+  data.apis[1].tagType = 'static';
+  data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
+  data.apis[1].pairedArkTSDynAPIs = [data.apis[0].id];
+});
+
+expectValidCase('N:M pairing is allowed', (data) => {
+  data.apis[0].tagType = 'dynamic';
+  data.apis[1].tagType = 'static';
+  data.apis[2].tagType = 'static';
+  data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id, data.apis[2].id];
+  data.apis[1].pairedArkTSDynAPIs = [data.apis[0].id];
+  data.apis[2].pairedArkTSDynAPIs = [data.apis[0].id];
+});
+
+// R1 (existence) and R5 (reciprocity) are cross-item rules.
+function pairingIssues(data) {
+  const byId = new Map(data.apis.map((api) => [api.id, api]));
+  const issues = [];
+  const forward = [
+    ['pairedArkTSStaAPIs', 'static', 'pairedArkTSDynAPIs'],
+    ['pairedArkTSDynAPIs', 'dynamic', 'pairedArkTSStaAPIs'],
+  ];
+  for (const api of data.apis) {
+    for (const [field, expectedTagType, reverseField] of forward) {
+      for (const targetId of api[field] || []) {
+        const target = byId.get(targetId);
+        if (!target) {
+          issues.push(`${api.id}: ${field} references unknown API ${targetId}`);
+          continue;
+        }
+        if (target.tagType !== expectedTagType) {
+          issues.push(`${api.id}: ${field} target ${targetId} must be ${expectedTagType}`);
+        }
+        if (!(target[reverseField] || []).includes(api.id)) {
+          issues.push(`${api.id}: ${field} target ${targetId} does not point back`);
+        }
+      }
+    }
+  }
+  return issues;
+}
+
+assert.deepEqual(pairingIssues(example), [], 'example pairing must be closed');
+
+{
+  const dangling = structuredClone(example);
+  dangling.apis[0].tagType = 'dynamic';
+  dangling.apis[0].pairedArkTSStaAPIs = ['missing.api'];
+  assert.ok(
+    pairingIssues(dangling).some((issue) => issue.includes('references unknown API')),
+    'R1 must reject dangling pairing references',
+  );
+}
+
+{
+  const oneWay = structuredClone(example);
+  oneWay.apis[0].tagType = 'dynamic';
+  oneWay.apis[1].tagType = 'static';
+  oneWay.apis[0].pairedArkTSStaAPIs = [oneWay.apis[1].id];
+  oneWay.apis[1].pairedArkTSDynAPIs = [];
+  assert.ok(
+    pairingIssues(oneWay).some((issue) => issue.includes('does not point back')),
+    'R5 must reject one-way pairing',
+  );
+}
+
 console.log('ArkTS API metadata validation passed.');
 NODE

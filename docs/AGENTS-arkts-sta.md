@@ -572,13 +572,20 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 
 API metadata 用 `tagType` 表达每个 API 的动静态归属。五个取值的含义：
 
-| `tagType` | 含义 | 配对声明 |
+| `tagType` | 含义 | 配对字段 |
 |---|---|---|
-| `dynamic-and-static` | ArkTS-Dyn API 与 ArkTS-Sta API **复用同一套声明**，打包时该声明同时进入两套 SDK | 不需要，自身即两用 |
-| `dynamic` | 本条声明是 ArkTS-Dyn API；同一能力**必须**另有一条 ArkTS-Sta 声明与之配对。两种语法存在差异，这两条声明无法复用同一套定义 | 必须存在 `static` 声明 |
-| `static` | 本条声明是 ArkTS-Sta API；同一能力**必须**另有一条 ArkTS-Dyn 声明与之配对 | 必须存在 `dynamic` 声明 |
-| `dynamic-only` | 该能力**只**提供 ArkTS-Dyn API，不提供 ArkTS-Sta API | 无 |
-| `static-only` | 该能力**只**提供 ArkTS-Sta API，不提供 ArkTS-Dyn API | 无 |
+| `dynamic-and-static` | ArkTS-Dyn API 与 ArkTS-Sta API **复用同一套声明**，打包时该声明同时进入两套 SDK | 两个配对字段都必须缺省 |
+| `dynamic` | 本条声明是 ArkTS-Dyn API；同一能力**必须**另有一条 ArkTS-Sta 声明与之配对。两种语法存在差异，这两条声明无法复用同一套定义 | `pairedArkTSStaAPIs` 必填且非空 |
+| `static` | 本条声明是 ArkTS-Sta API；同一能力**必须**另有一条 ArkTS-Dyn 声明与之配对 | `pairedArkTSDynAPIs` 必填且非空 |
+| `dynamic-only` | 该能力**只**提供 ArkTS-Dyn API，不提供 ArkTS-Sta API | 两个配对字段都必须缺省 |
+| `static-only` | 该能力**只**提供 ArkTS-Sta API，不提供 ArkTS-Dyn API | 两个配对字段都必须缺省 |
+
+配对字段的名字本身表达了方向，因此不能混用：
+
+| 字段 | 出现在 | 指向 |
+|---|---|---|
+| `pairedArkTSStaAPIs` | `tagType: dynamic` 的声明 | 配对的 ArkTS-Sta 声明 |
+| `pairedArkTSDynAPIs` | `tagType: static` 的声明 | 配对的 ArkTS-Dyn 声明 |
 
 `tagType` 与设计态 `@since` 标记的对应关系：
 
@@ -591,6 +598,22 @@ API metadata 用 `tagType` 表达每个 API 的动静态归属。五个取值的
 | `static-only` | `@since N static`，且不存在配对声明 |
 
 > **注意**：`@since N dynamic` / `@since N static` 只说明**该条声明进入哪套 SDK**，不说明该能力是否另有配对声明。因此区分 `dynamic` 与 `dynamic-only`（以及 `static` 与 `static-only`）时，必须结合配对声明是否存在来判断，不能只看单条声明的 `@since` 标记。
+
+### 8.5 动静态配对闭包规则
+
+配对是 **N:M** 关系，不是一对一：一条 ArkTS-Dyn 声明可能对应多条 ArkTS-Sta 声明（例如动态侧用 `on(type)` 表达多个事件，静态侧拆成多个 `onXxx`），反之亦然。因此闭包只校验**关系结构**，不校验签名或命名是否等价——后者属于 §4.2 的人工评审范围。
+
+| 规则 | 内容 | 由谁校验 |
+|---|---|---|
+| R1 存在性 | 配对字段里的每个 API ID 必须存在于同一 metadata 文件 | 可执行校验 |
+| R2 方向 | 字段名必须与 `tagType` 方向一致；两个字段不得同时出现 | JSON Schema |
+| R3 非空 | `dynamic` / `static` 的配对字段必须非空 | JSON Schema |
+| R4 缺省 | `dynamic-only` / `static-only` / `dynamic-and-static` 不得出现配对字段 | JSON Schema |
+| R5 互指 | A 列出 B，B 必须也列出 A | 可执行校验 |
+
+R1 与 R5 是跨条目规则，JSON Schema 表达不了，由接口仓校验脚本和 ODK 校验器实现。
+
+**不做的校验**：不要求两侧数量相等（N:M 合法），不要求签名一致（语法本身不同），不要求命名一致（静态侧常需改名为 `onXX`）。
 
 ---
 

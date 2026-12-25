@@ -296,6 +296,24 @@
             ""
           ]
         },
+        "pairedArkTSDynAPIs": {
+          "description": "ArkTS-Dyn declarations paired with this ArkTS-Sta declaration. Required when tagType is static.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pairedArkTSStaAPIs": {
+          "description": "ArkTS-Sta declarations paired with this ArkTS-Dyn declaration. Required when tagType is dynamic.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "annotation": {
           "$ref": "#/$defs/annotationKind"
         },
@@ -415,6 +433,113 @@
               "$ref": "#/$defs/decoratorKind"
             }
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "tagType": {
+                "const": "dynamic"
+              }
+            },
+            "required": [
+              "tagType"
+            ]
+          },
+          "then": {
+            "required": [
+              "pairedArkTSStaAPIs"
+            ],
+            "properties": {
+              "pairedArkTSStaAPIs": {
+                "minItems": 1
+              }
+            },
+            "not": {
+              "required": [
+                "pairedArkTSDynAPIs"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tagType": {
+                "const": "static"
+              }
+            },
+            "required": [
+              "tagType"
+            ]
+          },
+          "then": {
+            "required": [
+              "pairedArkTSDynAPIs"
+            ],
+            "properties": {
+              "pairedArkTSDynAPIs": {
+                "minItems": 1
+              }
+            },
+            "not": {
+              "required": [
+                "pairedArkTSStaAPIs"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tagType": {
+                "enum": [
+                  "dynamic-only",
+                  "static-only",
+                  "dynamic-and-static"
+                ]
+              }
+            },
+            "required": [
+              "tagType"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "pairedArkTSStaAPIs"
+                  ]
+                },
+                {
+                  "required": [
+                    "pairedArkTSDynAPIs"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "pairedArkTSStaAPIs"
+                ]
+              },
+              {
+                "required": [
+                  "pairedArkTSDynAPIs"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "tagType"
+            ]
+          }
         }
       ],
       "unevaluatedProperties": false
