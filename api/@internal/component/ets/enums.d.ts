@@ -6742,6 +6742,7 @@ declare enum EdgeLightPosition {
  * input events.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
  * @stagemodelonly
  * @crossplatform
  * @atomicservice

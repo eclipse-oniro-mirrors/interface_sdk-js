@@ -20837,6 +20837,7 @@ declare class CommonMethod<T> {
    * @param { AgentControlMode | undefined } value - 系统Agent生成事件的输入管控级别。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice

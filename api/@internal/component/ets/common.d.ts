@@ -21127,6 +21127,7 @@ declare class CommonMethod<T> {
    * @param { AgentControlMode | undefined } value - Input control level for System Agent-generated events.
    * @returns { T } Current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice

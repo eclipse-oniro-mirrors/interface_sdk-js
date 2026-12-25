@@ -5284,6 +5284,7 @@ export declare enum InputEventInterceptAction {
  * input events.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
  * @stagemodelonly
  * @since 26.1.0 static
  */

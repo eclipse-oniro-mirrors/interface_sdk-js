@@ -5235,6 +5235,7 @@ export declare enum RawInputEventType {
  * 注入的事件。管控仅适用于此类Agent生成的输入事件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
  * @stagemodelonly
  * @since 26.1.0 static
  */
