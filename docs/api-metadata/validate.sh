@@ -142,7 +142,7 @@ expectInvalid('property with null initializer', (data) => {
   api.initializer = null;
 });
 
-// --- tagType pairing (R2/R3/R4 are schema-enforced; R1/R5 are cross-item) ---
+// --- ArkTSDynStaType pairing (R2/R3/R4 are schema-enforced; R1/R5 are cross-item) ---
 assert.deepEqual(
   schema.$defs.apiObject.properties.pairedArkTSDynAPIs.items,
   {type: 'string', minLength: 1},
@@ -152,49 +152,49 @@ assert.deepEqual(
   {type: 'string', minLength: 1},
 );
 
-expectInvalid('dynamic tagType without pairedArkTSStaAPIs', (data) => {
-  data.apis[0].tagType = 'dynamic';
+expectInvalid('dynamic ArkTSDynStaType without pairedArkTSStaAPIs', (data) => {
+  data.apis[0].ArkTSDynStaType = 'dynamic';
 });
 
-expectInvalid('static tagType without pairedArkTSDynAPIs', (data) => {
-  data.apis[0].tagType = 'static';
+expectInvalid('static ArkTSDynStaType without pairedArkTSDynAPIs', (data) => {
+  data.apis[0].ArkTSDynStaType = 'static';
 });
 
-expectInvalid('dynamic tagType with the wrong-direction field', (data) => {
-  data.apis[0].tagType = 'dynamic';
+expectInvalid('dynamic ArkTSDynStaType with the wrong-direction field', (data) => {
+  data.apis[0].ArkTSDynStaType = 'dynamic';
   data.apis[0].pairedArkTSDynAPIs = [data.apis[1].id];
 });
 
-expectInvalid('static tagType with the wrong-direction field', (data) => {
-  data.apis[0].tagType = 'static';
+expectInvalid('static ArkTSDynStaType with the wrong-direction field', (data) => {
+  data.apis[0].ArkTSDynStaType = 'static';
   data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
 });
 
-expectInvalid('dynamic-only tagType with a pairing field', (data) => {
-  data.apis[0].tagType = 'dynamic-only';
+expectInvalid('dynamic-only ArkTSDynStaType with a pairing field', (data) => {
+  data.apis[0].ArkTSDynStaType = 'dynamic-only';
   data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
 });
 
-expectInvalid('dynamic-and-static tagType with a pairing field', (data) => {
-  data.apis[0].tagType = 'dynamic-and-static';
+expectInvalid('dynamic-and-static ArkTSDynStaType with a pairing field', (data) => {
+  data.apis[0].ArkTSDynStaType = 'dynamic-and-static';
   data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
 });
 
-expectInvalid('pairing field without tagType', (data) => {
+expectInvalid('pairing field without ArkTSDynStaType', (data) => {
   data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
 });
 
 expectValidCase('paired dynamic and static declarations', (data) => {
-  data.apis[0].tagType = 'dynamic';
-  data.apis[1].tagType = 'static';
+  data.apis[0].ArkTSDynStaType = 'dynamic';
+  data.apis[1].ArkTSDynStaType = 'static';
   data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id];
   data.apis[1].pairedArkTSDynAPIs = [data.apis[0].id];
 });
 
 expectValidCase('N:M pairing is allowed', (data) => {
-  data.apis[0].tagType = 'dynamic';
-  data.apis[1].tagType = 'static';
-  data.apis[2].tagType = 'static';
+  data.apis[0].ArkTSDynStaType = 'dynamic';
+  data.apis[1].ArkTSDynStaType = 'static';
+  data.apis[2].ArkTSDynStaType = 'static';
   data.apis[0].pairedArkTSStaAPIs = [data.apis[1].id, data.apis[2].id];
   data.apis[1].pairedArkTSDynAPIs = [data.apis[0].id];
   data.apis[2].pairedArkTSDynAPIs = [data.apis[0].id];
@@ -216,7 +216,7 @@ function pairingIssues(data) {
           issues.push(`${api.id}: ${field} references unknown API ${targetId}`);
           continue;
         }
-        if (target.tagType !== expectedTagType) {
+        if (target.ArkTSDynStaType !== expectedTagType) {
           issues.push(`${api.id}: ${field} target ${targetId} must be ${expectedTagType}`);
         }
         if (!(target[reverseField] || []).includes(api.id)) {
@@ -232,7 +232,7 @@ assert.deepEqual(pairingIssues(example), [], 'example pairing must be closed');
 
 {
   const dangling = structuredClone(example);
-  dangling.apis[0].tagType = 'dynamic';
+  dangling.apis[0].ArkTSDynStaType = 'dynamic';
   dangling.apis[0].pairedArkTSStaAPIs = ['missing.api'];
   assert.ok(
     pairingIssues(dangling).some((issue) => issue.includes('references unknown API')),
@@ -242,8 +242,8 @@ assert.deepEqual(pairingIssues(example), [], 'example pairing must be closed');
 
 {
   const oneWay = structuredClone(example);
-  oneWay.apis[0].tagType = 'dynamic';
-  oneWay.apis[1].tagType = 'static';
+  oneWay.apis[0].ArkTSDynStaType = 'dynamic';
+  oneWay.apis[1].ArkTSDynStaType = 'static';
   oneWay.apis[0].pairedArkTSStaAPIs = [oneWay.apis[1].id];
   oneWay.apis[1].pairedArkTSDynAPIs = [];
   assert.ok(

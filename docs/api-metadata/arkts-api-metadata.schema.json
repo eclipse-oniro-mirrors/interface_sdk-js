@@ -277,7 +277,7 @@
             "minLength": 1
           }
         },
-        "tagType": {
+        "ArkTSDynStaType": {
           "enum": [
             "static",
             "dynamic",
@@ -297,7 +297,7 @@
           ]
         },
         "pairedArkTSDynAPIs": {
-          "description": "ArkTS-Dyn declarations paired with this ArkTS-Sta declaration. Required when tagType is static.",
+          "description": "ArkTS-Dyn declarations paired with this ArkTS-Sta declaration. Required when ArkTSDynStaType is static.",
           "type": "array",
           "uniqueItems": true,
           "items": {
@@ -306,7 +306,7 @@
           }
         },
         "pairedArkTSStaAPIs": {
-          "description": "ArkTS-Sta declarations paired with this ArkTS-Dyn declaration. Required when tagType is dynamic.",
+          "description": "ArkTS-Sta declarations paired with this ArkTS-Dyn declaration. Required when ArkTSDynStaType is dynamic.",
           "type": "array",
           "uniqueItems": true,
           "items": {
@@ -437,12 +437,12 @@
         {
           "if": {
             "properties": {
-              "tagType": {
+              "ArkTSDynStaType": {
                 "const": "dynamic"
               }
             },
             "required": [
-              "tagType"
+              "ArkTSDynStaType"
             ]
           },
           "then": {
@@ -464,12 +464,12 @@
         {
           "if": {
             "properties": {
-              "tagType": {
+              "ArkTSDynStaType": {
                 "const": "static"
               }
             },
             "required": [
-              "tagType"
+              "ArkTSDynStaType"
             ]
           },
           "then": {
@@ -491,7 +491,7 @@
         {
           "if": {
             "properties": {
-              "tagType": {
+              "ArkTSDynStaType": {
                 "enum": [
                   "dynamic-only",
                   "static-only",
@@ -500,7 +500,7 @@
               }
             },
             "required": [
-              "tagType"
+              "ArkTSDynStaType"
             ]
           },
           "then": {
@@ -537,7 +537,7 @@
           },
           "then": {
             "required": [
-              "tagType"
+              "ArkTSDynStaType"
             ]
           }
         }

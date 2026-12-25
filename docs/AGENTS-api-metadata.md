@@ -137,7 +137,7 @@ apis:
 | `specRefs` | 否 | 关联 AC / BR / SC |
 | `confirmation` | 否 | 事实性字段确认记录 |
 | `attributionParts` | 否 | 归属部件 |
-| `tagType` / `parentArkTs` | 否 | ArkTS 动静态标记；`tagType` 五个取值（`dynamic-and-static` / `dynamic` / `static` / `dynamic-only` / `static-only`）的语义见 [AGENTS-arkts-sta.md](./AGENTS-arkts-sta.md) §8.4 |
+| `ArkTSDynStaType` / `parentArkTs` | 否 | ArkTS 动静态标记；`ArkTSDynStaType` 五个取值（`dynamic-and-static` / `dynamic` / `static` / `dynamic-only` / `static-only`）的语义见 [AGENTS-arkts-sta.md](./AGENTS-arkts-sta.md) §8.4 |
 
 `counterpart` 的 ArkTS 元数据表示如下：
 
@@ -247,14 +247,14 @@ oh-api-definition 的解析结果偏 flat，ArkTS 元数据按下表迁移：
 | `permission` | `permissions` |
 | `note` / `notesCn` | `description.en` / `description.zh` |
 | `annotations` | `annotations` |
-| `tagType` / `parentArkTs` | `tagType` / `parentArkTs` |
+| `ArkTSDynStaType` / `parentArkTs` | `ArkTSDynStaType` / `parentArkTs` |
 | `interfaceLevel` | `accessLevel` 或平台开放级别 |
 | `attributionParts` | `attributionParts` |
 | `concurrentSafe` / `staticConcurrentSafe` | method/function `concurrency` |
 | `deviceModels` | `deviceSupport` |
 | `deviceModelDiff` | `deviceDifferences` |
 
-当前格式不包含 `associationList`。本格式是正向 SDD 契约，不从存量 `.d.ts` 逆向重建元数据。ArkTS 动静态能力由每个 API 的 `tagType` /
+当前格式不包含 `associationList`。本格式是正向 SDD 契约，不从存量 `.d.ts` 逆向重建元数据。ArkTS 动静态能力由每个 API 的 `ArkTSDynStaType` /
 `parentArkTs` 表达；若未来需要生成动静态分离声明，应先设计显式关联结构，再同步
 schema 与本文档。
 

@@ -568,11 +568,11 @@ SDK 打包发布后，工具会根据设计态标记拆分：
 recoverAssets(assets: Array<PhotoAsset>): void;
 ```
 
-### 8.4 `tagType` 取值语义
+### 8.4 `ArkTSDynStaType` 取值语义
 
-API metadata 用 `tagType` 表达每个 API 的动静态归属。五个取值的含义：
+API metadata 用 `ArkTSDynStaType` 表达每个 API 的动静态归属。五个取值的含义：
 
-| `tagType` | 含义 | 配对字段 |
+| `ArkTSDynStaType` | 含义 | 配对字段 |
 |---|---|---|
 | `dynamic-and-static` | ArkTS-Dyn API 与 ArkTS-Sta API **复用同一套声明**，打包时该声明同时进入两套 SDK | 两个配对字段都必须缺省 |
 | `dynamic` | 本条声明是 ArkTS-Dyn API；同一能力**必须**另有一条 ArkTS-Sta 声明与之配对。两种语法存在差异，这两条声明无法复用同一套定义 | `pairedArkTSStaAPIs` 必填且非空 |
@@ -584,12 +584,12 @@ API metadata 用 `tagType` 表达每个 API 的动静态归属。五个取值的
 
 | 字段 | 出现在 | 指向 |
 |---|---|---|
-| `pairedArkTSStaAPIs` | `tagType: dynamic` 的声明 | 配对的 ArkTS-Sta 声明 |
-| `pairedArkTSDynAPIs` | `tagType: static` 的声明 | 配对的 ArkTS-Dyn 声明 |
+| `pairedArkTSStaAPIs` | `ArkTSDynStaType: dynamic` 的声明 | 配对的 ArkTS-Sta 声明 |
+| `pairedArkTSDynAPIs` | `ArkTSDynStaType: static` 的声明 | 配对的 ArkTS-Dyn 声明 |
 
-`tagType` 与设计态 `@since` 标记的对应关系：
+`ArkTSDynStaType` 与设计态 `@since` 标记的对应关系：
 
-| `tagType` | 设计态 `@since` 标记 |
+| `ArkTSDynStaType` | 设计态 `@since` 标记 |
 |---|---|
 | `dynamic-and-static` | `@since N dynamic&static` |
 | `dynamic` | `@since N dynamic`，且存在配对的 `@since N static` 声明 |
@@ -606,7 +606,7 @@ API metadata 用 `tagType` 表达每个 API 的动静态归属。五个取值的
 | 规则 | 内容 | 由谁校验 |
 |---|---|---|
 | R1 存在性 | 配对字段里的每个 API ID 必须存在于同一 metadata 文件 | 可执行校验 |
-| R2 方向 | 字段名必须与 `tagType` 方向一致；两个字段不得同时出现 | JSON Schema |
+| R2 方向 | 字段名必须与 `ArkTSDynStaType` 方向一致；两个字段不得同时出现 | JSON Schema |
 | R3 非空 | `dynamic` / `static` 的配对字段必须非空 | JSON Schema |
 | R4 缺省 | `dynamic-only` / `static-only` / `dynamic-and-static` 不得出现配对字段 | JSON Schema |
 | R5 互指 | A 列出 B，B 必须也列出 A | 可执行校验 |
