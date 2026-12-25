@@ -3725,6 +3725,10 @@ declare namespace webview {
      *     <br>最大长度为128。
      *     <br>不能包含路径分隔符。
      *     <br>该值不能为空。
+     * @throws { BusinessError } 17100025 - Engine already initialized.
+     *     The suffix must be set before the web engine is initialized.
+     * @throws { BusinessError } 17100026 - Data directory suffix has already been set.
+     *     Only one suffix can be set per process.
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
