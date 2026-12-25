@@ -176,15 +176,19 @@ declare namespace audio {
   function getAudioManager(): AudioManager;
 
   /**
-   * Creates an AudioCapturer instance. This API uses an asynchronous callback to return the result.
+   * Creates an audio capturer. This API uses an asynchronous callback to return the result.
    *
-   * @param { AudioCapturerOptions } options - Capturer configurations.
-   * @param { AsyncCallback<AudioCapturer> } callback - Callback used to return the result. If the operation is
-   *     successful, **err** is **undefined** and **data** is the AudioCapturer instance obtained; otherwise, **err** is
-   *     an error object. If the operation fails, an error object with one of the following error codes is returned:<br>
+   * If {@link audio.SourceType} in the **options** parameter is set to the audio source for microphone recording, the
+   * **ohos.permission.MICROPHONE** permission is required.
+   *
+   * @param { AudioCapturerOptions } options - Audio capturer configurations.
+   * @param { AsyncCallback<AudioCapturer> } callback - Callback used to return the result. If the operation
+   *     successfully, **err** is **undefined**, and
+   *     **data** is the audio capturer object obtained; otherwise, **err** is an error object. If the operation fails,
+   *     an error object with either of the following error codes is returned:
+   *     Error code 6800101: indicates that a mandatory parameter is null or the parameter type is incorrect.
    *     Error code 6800301: indicates a parameter verification exception, permission verification exception, or system
-   *     processing exception. For details, see system logs.<br>Error code 6800101: indicates that a mandatory parameter
-   *     is null or the parameter type is incorrect.
+   *     processing exception. For details, see system logs.
    * @syscap SystemCapability.Multimedia.Audio.Capturer
    * @crossplatform [since 12]
    * @atomicservice [since 26.1.0]
@@ -212,15 +216,18 @@ declare namespace audio {
   function createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCallback<AudioCapturer | null>): void;
 
   /**
-   * Creates an AudioCapturer instance. This API uses a promise to return the result.
+   * Creates an audio capturer. This API uses a promise to return the result.
    *
-   * @param { AudioCapturerOptions } options - Capturer configurations.
+   * If {@link audio.SourceType} in the **options** parameter is set to the audio source for microphone recording, the
+   * **ohos.permission.MICROPHONE** permission is required.
+   *
+   * @param { AudioCapturerOptions } options - Audio capturer configurations.
    * @returns { Promise<AudioCapturer> } Promise used to return the result. If the operation is successful, an
-   *     AudioCapturer instance is returned; otherwise, an error object with either of the following error codes is
+   *     **AudioCapturer** instance is returned; otherwise, an error object with either of the following error codes is
    *     returned:
-   *     <br>Error code 6800301: indicates a parameter verification exception, permission verification exception, or system
+   *     Error code 6800101: indicates that a mandatory parameter is null or the parameter type is incorrect.
+   *     Error code 6800301: indicates a parameter verification exception, permission verification exception, or system
    *     processing exception. For details, see system logs.
-   *     <br>Error code 6800101: indicates that a mandatory parameter is null or the parameter type is incorrect.
    * @syscap SystemCapability.Multimedia.Audio.Capturer
    * @crossplatform [since 12]
    * @atomicservice [since 26.1.0]
