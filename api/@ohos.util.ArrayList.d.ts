@@ -190,8 +190,8 @@ declare class ArrayList<T> {
    * Replaces all elements in this ArrayList with new elements, and returns the new ones.
    *
    * @param { function } callbackFn - Callback invoked for the replacement.
-   * @param { Object } [thisArg] - Value of **this** to use when **callbackFn** is invoked. The default value is
-   *     **undefined**.
+   * @param { Object } [thisArg] - Value of **this** to use when **callbackFn** is invoked. The default value is this
+   *     instance.
    * @throws { BusinessError } 10200011 - The replaceAllElements method cannot be bound.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 10]
@@ -215,8 +215,8 @@ declare class ArrayList<T> {
    * Uses a callback to traverse each element in the **ArrayList** instance.
    *
    * @param { function } callbackFn - Callback invoked for the replacement.
-   * @param { Object } [thisArg] - Value of **this** to use when **callbackFn** is invoked. The default value is
-   *     **undefined**.
+   * @param { Object } [thisArg] - Value of **this** to use when **callbackFn** is invoked. The default value is this
+   *     instance.
    * @throws { BusinessError } 10200011 - The forEach method cannot be bound.
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 10]
