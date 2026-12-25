@@ -1047,7 +1047,7 @@ declare type LengthMetricsUnit = import('../api/arkui/Graphics').LengthMetricsUn
 declare type LengthMetrics = import('../api/arkui/Graphics').LengthMetrics;
 
 /**
- * 定义混合颜色。
+ * 用于表示支持HDR的颜色，提供通过曝光系数创建HDR色彩、查询色彩空间及获取RGB颜色分量等能力，适用于HDR色彩处理与颜色属性配置的场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

@@ -1441,7 +1441,11 @@ declare const Extend: MethodDecorator
   & ((value: any) => MethodDecorator) & ExtendVersionDecorator;
 
 /**
- * @AnimatableExtend装饰器用于自定义可动画的属性方法，该装饰器内定义的函数在动画过程中会被逐帧调用，直到动画结束。
+ * @AnimatableExtend装饰器用于自定义可动画的属性方法，该装饰器内定义的函数需要配合animation属性使用，且必须在animation属性前调用，改变该属性值时才能使animation属性的动画效果生效。在动画过程中该函数会被逐帧调用，直到动画结束。该装饰器的常见用途有： 1. 使不可动画属性变为可动画属性，自定义数据运算规则使得属性能进行插值运算（即在动画起始值与终止值之间，按一定规则计算每一帧的中间值），再由动画驱动属性从起点值逐渐过渡到终点值。 2. 使属性逐帧变化，实现逐帧布局的效果。 - 可动画属性：属性方法在animation属性前调用时，改变该属性的值可使animation属性的动画效果生效，产生动画过渡效果。例如height、width、backgroundColor、translate属性，以及Text组件的fontSize属性等。 - 不可动画属性：属性方法在animation属性前调用时，改变该属性的值不能使animation属性的动画效果生效，属性突变无动画过渡效果。例如Polyline组件的points属性等。
+ *
+ * > **说明：**
+ * >
+ * > - 使用@AnimatableExtend装饰的属性方法时，该方法需在同一组件的animation属性之前调用，动画过渡效果才能生效。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -4272,7 +4276,7 @@ declare interface AnimateParam {
  */
 interface ICurve {
   /**
-   * 插值曲线的插值计算函数，可以通过传入的归一化时间参数返回当前的插值。
+   * 插值曲线的插值计算函数，可以通过传入的归一化时间参数返回当前的插值。对于springMotion、responsiveSpringMotion、interpolatingSpring等物理曲线，时间不能归一化，调用interpolate函数无法获得有效插值。
    *
    * @param { number } fraction - 当前的归一化时间参数。
    *     <br>取值范围：[0,1]
@@ -18596,6 +18600,10 @@ declare class ProgressMask {
   /**
    * 更新进度遮罩的进度值。
    *
+   * 使用说明：
+   * - 需先通过mask()方法将ProgressMask对象应用到组件上，调用此方法后遮罩的进度值会动态更新。
+   * - 若ProgressMask尚未通过mask()方法应用到组件，调用此方法仅更新ProgressMask对象的内部状态，不会产生可见的遮罩效果变化。
+   *
    * @param { number } value - 进度遮罩的当前值。
    *     <br>取值范围：[0.0, +∞)。传入负数时自动修正为0。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -18608,6 +18616,10 @@ declare class ProgressMask {
 
   /**
    * 更新进度遮罩的颜色。
+   *
+   * 使用说明：
+   * - 需先通过mask()方法将ProgressMask对象应用到组件上，调用此方法后遮罩颜色会动态更新。
+   * - 若ProgressMask尚未通过mask()方法应用到组件，调用此方法仅更新ProgressMask对象的内部状态，不会产生可见的遮罩效果变化。
    *
    * @param { ResourceColor } value - 进度遮罩的颜色。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -20249,7 +20261,7 @@ declare interface InvertOptions {
 }
 
 /**
- * 导入CircleShape类型对象。
+ * 用于clipShape和maskShape接口的圆形形状。 继承自BaseShape。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20261,7 +20273,7 @@ declare interface InvertOptions {
 declare type CircleShape = import('../api/@ohos.arkui.shape').CircleShape;
 
 /**
- * 导入EllipseShape类型对象。
+ * 用于clipShape和maskShape接口的椭圆形状。 继承自BaseShape。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20273,7 +20285,7 @@ declare type CircleShape = import('../api/@ohos.arkui.shape').CircleShape;
 declare type EllipseShape = import('../api/@ohos.arkui.shape').EllipseShape;
 
 /**
- * 导入PathShape类型对象。
+ * 用于clipShape和maskShape接口的路径形状，继承自CommonShapeMethod。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20285,7 +20297,7 @@ declare type EllipseShape = import('../api/@ohos.arkui.shape').EllipseShape;
 declare type PathShape = import('../api/@ohos.arkui.shape').PathShape;
 
 /**
- * 导入RectShape类型对象。
+ * 用于clipShape和maskShape接口的矩形形状。 继承自BaseShape。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20335,7 +20347,7 @@ declare type Optional<T> = T | undefined;
 declare type TipsMessageType = ResourceStr | StyledString;
 
 /**
- * 为普通方法导入Matrix4Transit类型对象。
+ * 矩阵对象。支持通过链式调用translate、scale、rotate、skew等方法组合多种变换效果。
  * @typedef { import('../api/@ohos.matrix4').default.Matrix4Transit } Matrix4Transit
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -21226,6 +21238,8 @@ declare class CommonMethod<T> {
    * > [backgroundEffect]{@link CommonMethod#backgroundEffect(options: BackgroundEffectOptions)}均为背景模糊接口，提供不同级别的模糊自定义能力：
    * > backgroundBlurStyle通过枚举值快速设置预定义模糊样式；backdropBlur支持自定义模糊半径和灰阶参数；backgroundEffect支持自定义模糊半径、亮度、饱和度和颜色等更多参数。同一组件上同时设置
    * > 多个背景模糊接口时，仅最后一个设置的接口生效，之前的模糊效果会被覆盖。
+   * >
+   * > - 当通过backgroundBlurStyle中的inactiveColor指定背景色时，不建议再通过backgroundColor设置背景色。
    *
    * @param { BlurStyle } value - 背景模糊样式。模糊样式中封装了模糊半径、蒙版颜色、蒙版透明度、饱和度、亮度五个参数。
    * @param { BackgroundBlurStyleOptions } options - 背景模糊选项，用于配置模糊激活策略和不生效时的背景色。不传入时使用默认激活策略
@@ -22618,7 +22632,7 @@ declare class CommonMethod<T> {
    * >
    * > - 该属性需要在开始状态将motionBlur的参数radius设置为0，否则冷启动时会有非预期效果。
    * >
-   * > - 该属性需要与动画的[AnimateParam]{@link AnimateParam}对象说明)的
+   * > - 该属性需要与动画的[AnimateParam]{@link AnimateParam}的
    * > onFinish参数配合使用，需要在运动模糊动画结束后将motionBlur的参数radius置为0，否则会产生非预期效果。
    * >
    * > - 使用该属性时，不要频繁更改同一个组件的模糊半径，否则会产生非预期效果。比如示例中的动画，频繁点击会出现模糊效果偶尔失效的情况。
@@ -23053,6 +23067,10 @@ declare class CommonMethod<T> {
    * 
    * 未设置时，默认不使用祖先组件UnionEffectContainer的融合效果。
    *
+   * > **说明：**
+   * >
+   * > - 多次调用该接口传入GravityCenterOptions参数时，仅最后一次设置的引力中心参数生效。
+   *
    * @param { boolean | undefined } value - 表示是否使用祖先组件UnionEffectContainer的融合效果。
    *     <br>取值为true时，当前组件使用祖先组件UnionEffectContainer的融合效果，在祖先组件UnionEffectContainer计算形状时会作为UnionEffectContainer的一部分；若当前组件不存在祖先
    *     UnionEffectContainer，则设置useUnionEffect为true不产生融合效果。
@@ -23092,6 +23110,12 @@ declare class CommonMethod<T> {
 
   /**
    * 为组件添加背景模糊效果，对组件背后的视觉内容进行采样和模糊处理，支持自定义设置模糊半径和灰阶参数。
+   *
+   * > **说明：**
+   * >
+   * > - backgroundBlurStyle、blur和backdropBlur为实时模糊接口，会每帧进行实时渲染，性能负载较高。当模糊内容和模糊半径都不需要变化时，建议使用静态模糊接口blur。
+   * >
+   * > - backgroundBlurStyle、blur和backdropBlur为实时接口，每帧执行实时渲染，性能负载较大。当模糊内容与模糊半径均无需变动时，推荐采用静态模糊接口blur。最佳实践请参考对比动态模糊与静态模糊中的使用场景。
    *
    * @param { number } value - 为当前组件添加背景模糊效果，入参为模糊半径，模糊半径越大越模糊，为0时不模糊。传入负数时，自动修正为0。
    *     <br>取值范围：[0, +∞)
@@ -25911,6 +25935,10 @@ declare class CommonMethod<T> {
   /**
    * 设置宽高动画过程中的组件内容填充方式。在宽高动画过程中，renderFit决定动画终态内容与动画中间尺寸组件的对齐和缩放方式。未设置时，保持动画终态的内容大小，并且内容始终与组件保持左上角对齐。
    *
+   * > **说明：**
+   * >
+   * > - 对于TEXTURE和SURFACE类型的XComponent组件，当不设置renderFit属性时，取默认值为RenderFit.RESIZE_FILL。 对于SURFACE类型的XComponent组件，背景色设置为不透明的纯黑色，在API version 18之前，其renderFit通用属性仅支持设置为RenderFit.RESIZE_FILL，设置其他RenderFit枚举值时不生效，仍按RenderFit.RESIZE_FILL方式渲染；在API version 18及之后，支持所有的RenderFit枚举值。 对于使用ArkUI NDK接口创建的XComponent组件，不支持使用属性获取函数getAttribute获取其renderFit属性值。 以上说明同样适用于renderFit接口。
+   *
    * @param { RenderFit } fitMode - 设置宽高动画过程中的组件内容填充方式。详见[RenderFit]{@link RenderFit}。对于背景色设置为不透明的纯黑色的SURFACE类型
    *     XComponent组件，在API version 18之前仅支持设置为RenderFit.RESIZE_FILL。不设置时默认保持动画终态内容大小且与组件左上角对齐（RenderFit.TOP_LEFT）。
    * @returns { T } 返回当前组件，用于链式调用。
@@ -26186,7 +26214,7 @@ declare class CommonMethod<T> {
   /**
    * 设置组件是否使用反色能力。
    * 该接口需要设置为组件的第一个属性。
-   * @param { boolean } value - value表示组件是否使用反色能力。
+   * @param { boolean } value - 组件是否允许使用反色能力。true：组件允许使用反色能力；false：组件不允许使用反色能力。
    * @returns { T }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -27750,7 +27778,7 @@ declare type Blender = import('../api/@ohos.graphics.uiEffect').default.Blender;
 declare type ComponentContent<T = Object> = import('../api/arkui/ComponentContent').ComponentContent<T>;
 
 /**
- * 主题对象。
+ * 当前生效的主题风格对象，可从onWillApplyTheme中获取。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

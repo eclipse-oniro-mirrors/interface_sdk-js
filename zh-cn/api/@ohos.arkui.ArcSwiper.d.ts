@@ -493,7 +493,7 @@ declare class ArcSwiperAttribute extends CommonMethod<ArcSwiperAttribute> {
   /**
    * 切换动画结束时触发该回调。
    *
-   * 当ArcSwiper切换动效结束时触发，包括动画过程中手势中断或通过[SwiperController]{@link SwiperController}调用finishAnimation。参数为动画结束后的index值，多列
+   * 当ArcSwiper切换动效结束时触发，包括动画过程中手势中断或通过[ArcSwiperController]{@link ArcSwiperController}调用finishAnimation。参数为动画结束后的index值，多列
    * ArcSwiper时，index为最左侧组件的索引。
    *
    * @param { Optional<AnimationEndHandler> } handler - 切换动画结束时触发该回调。
@@ -559,7 +559,7 @@ declare class ArcSwiperAttribute extends CommonMethod<ArcSwiperAttribute> {
 }
 
 /**
-* 弧形滑块视图容器，提供子组件滑动轮播显示的能力。
+* 弧形滑块视图容器，提供子组件滑动轮播显示的能力，适用于可穿戴设备等圆形屏幕场景，并支持弧形圆点指示器、自定义切换动画和旋转表冠控制等能力。
 *
  * @syscap SystemCapability.ArkUI.ArkUI.Circle
  * @crossplatform

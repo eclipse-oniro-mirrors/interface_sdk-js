@@ -69,7 +69,7 @@ interface StepperInterface {
 declare class StepperAttribute extends CommonMethod<StepperAttribute> {
 
   /**
-   * 点击完成标签时的回调。
+   * 步骤导航器最后一个StepperItem的nextLabel被点击时，并且ItemState属性为Normal时，触发该回调。
    *
    * @param { function } callback - 当**Stepper**中最后一个**StepperItem**的**nextLabel**被点击，并且**ItemState**属性为**Normal**时调用。
    * @returns { StepperAttribute }
@@ -83,7 +83,7 @@ declare class StepperAttribute extends CommonMethod<StepperAttribute> {
   onFinish(callback: () => void): StepperAttribute;
 
   /**
-   * 点击跳过标签时的回调。
+   * 当前显示的StepperItem状态为ItemState.Skip时，nextLabel被点击时触发该回调。
    *
    * @param { function } callback - 当前显示的**StepperItem**状态为**ItemState.Skip**时，**nextLabel**被点击时调用。
    * @returns { StepperAttribute }
@@ -97,7 +97,7 @@ declare class StepperAttribute extends CommonMethod<StepperAttribute> {
   onSkip(callback: () => void): StepperAttribute;
 
   /**
-   * 点击切换标签时的回调。
+   * 点击当前StepperItem的prevLabel进行步骤切换时触发该回调；或点击当前StepperItem的nextLabel，当前页面不为步骤导航器最后一个StepperItem且ItemState属性为Normal时，触发该回调。
    *
    * @param { function } callback - 页面切换时触发的回调。<br/>prevIndex: 切换前的步骤页索引值。<br>取值范围：
    *     [0, +∞)。<br/>index: 切换后的步骤页（前一页或者下一页）索引值。
@@ -113,7 +113,7 @@ declare class StepperAttribute extends CommonMethod<StepperAttribute> {
   onChange(callback: (prevIndex: number, index: number) => void): StepperAttribute;
 
   /**
-   * 点击下一步标签时的回调。
+   * 点击StepperItem的nextLabel切换下一步骤时，当前页面不为步骤导航器最后一个StepperItem且ItemState属性为Normal时，触发该回调。
    *
    * @param { function } callback - 页面切换时触发的回调。<br/>index: 当前步骤页索引值。<br/>pendingIndex: 下一步骤页索引值。
    * @returns { StepperAttribute }
@@ -127,7 +127,7 @@ declare class StepperAttribute extends CommonMethod<StepperAttribute> {
   onNext(callback: (index: number, pendingIndex: number) => void): StepperAttribute;
 
   /**
-   * 点击上一步标签时的回调。
+   * 点击StepperItem的prevLabel切换上一步骤时触发该回调。
    *
    * @param { function } callback - 页面切换时触发的回调。<br/>index: 当前步骤页索引值。<br/>pendingIndex: 上一步骤页索引值。
    * @returns { StepperAttribute }

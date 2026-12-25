@@ -139,7 +139,7 @@ interface AlphabetIndexerInterface {
 /**
 * 索引项被选中时触发的事件。
 *
- * @param { number } index - selected index
+ * @param { number } index - 当前选中索引项的索引。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -151,7 +151,7 @@ declare type OnAlphabetIndexerSelectCallback  = (index: number) => void;
 /**
 * 提示弹窗二级索引项被选中时触发的事件。
 *
- * @param { number } index - selected index
+ * @param { number } index - 当前选中的提示弹窗二级索引项的索引。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -163,8 +163,8 @@ declare type OnAlphabetIndexerPopupSelectCallback = (index: number) => void;
 /**
 * [usingPopup]{@link AlphabetIndexerAttribute#usingPopup}设置值为true，索引项被选中时触发的事件。
 *
- * @param { number } index - selected index
- * @returns { Array<string> } string array corresponding to the index
+ * @param { number } index - 当前选中索引项的索引。
+ * @returns { Array<string> } 索引项对应的提示弹窗二级索引字符串数组，此字符串数组在弹窗中竖排显示，字符串列表最多显示5个，超出部分可以滑动显示。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -235,7 +235,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
   /**
    * 设置提示弹窗一级索引项文本颜色。
    *
-   * @param { ResourceColor } value - 提示弹窗一级索引项文本颜色。<br/>默认值：0xFF007DFF，显示为蓝色。
+   * @param { ResourceColor } value - 提示弹窗一级索引项文本颜色。<br/>默认值：0xFF007DFF，显示为不透明的蓝色。
    * @returns { AlphabetIndexerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -532,8 +532,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
   /**
    * 设置索引项背板圆角半径。
    *
-   * @param { number } value - 设置索引项背板圆角半径。<br/>。
-   *     <br>单位为：vp。
+   * @param { number } value - 设置索引项背板圆角半径。<br/>默认值：8vp<br/>不支持百分比，小于0时按照0设置。<br/>索引条背板圆角自适应变化（索引项圆角半径+4vp）。
    * @returns { AlphabetIndexerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -595,6 +594,10 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
 * > **说明：**
 * >
 * > >  从API version 12开始，触控反馈默认开启；使用前请按[enableHapticFeedback]{@link AlphabetIndexerAttribute#enableHapticFeedback}的说明配置振动权限。
+* >
+* > - 一级索引项：索引条上的字母索引，如'#'、'A'、'B'、'C'等。
+* >
+* > - 二级索引项：提示弹窗中显示的具体内容列表项，通过onRequestPopupData回调返回。
 *
 * ###### 子组件
 *

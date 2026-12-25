@@ -63,7 +63,7 @@ declare class SwiperController {
   showPrevious();
 
   /**
-   * 翻至指定页面。
+   * 翻至指定页面。翻页带动效切换过程，时长通过Swiper的duration属性设置。
    *
    * @param { number } index - 指定页面在Swiper中的索引值。<br/>**说明：** <br/>设置的值小于0或大于最大页面索引时，取0。
    * @param { boolean } useAnimation - 设置翻至指定页面时是否有动效，true表示有动效，false表示没有动效。<br/>默认值：false。
@@ -173,8 +173,7 @@ declare class SwiperController {
    * > [customContentTransition]{@link SwiperAttribute#customContentTransition}会在布局前触发，由于真实的拖拽距离可能在布局时被调整，在传入拖拽距离过大时，触发事
    * > 件时的返回的节点显示信息可能与布局结果不一致。
    *
-   * @param { number } offset - 需要模拟拖拽的拖拽距离。<br/>正数表示向布局起点拖拽；负数表示向布局终点方向拖拽。
-   *     <br>单位为：vp。
+   * @param { number } offset - 需要模拟拖拽的拖拽距离。<br/>正数表示向主轴起点方向拖拽（横向布局时向左，纵向布局时向上）；负数表示向主轴终点方向拖拽（横向布局时向右，纵向布局时向下）。<br/>单位：vp<br/>取值范围：(-∞, +∞)
    * @returns { boolean } 是否消费传入的拖拽距离。<br/>true表示消费任意传入的拖拽距离；false表示当前没有在模拟拖拽中，或者已经拖拽到边界，没有消费传入的拖拽距离。<br/>设置0为不可消费的拖拽距离。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -294,7 +293,7 @@ declare class Indicator<T> {
    * 导航点底部相对于Swiper的位置，并可通过ignoreSize属性忽略导航点大小。
    *
    * @param { LengthMetrics | Length } bottom - 设置导航点底部相对于Swiper的位置。<br/>未设置top和bottom时，进行自适应大小布局，按照指示器本身大小和Swiper的大小，在交
-   *     叉轴方向上，位于底部，效果与设置bottom=0一致。<br/>设置为0时：按照0位置布局计算。<br/>优先级：低于top属性。<br/>取值范围：[0,Swiper高度-导航点区域高度]，超出该范围时，取最近的边界值。
+   *     叉轴方向上，位于底部，效果与设置bottom=0一致。<br/>设置为0时：按照0位置布局计算。<br/>优先级：低于top属性。<br/>取值范围：[0,Swiper高度-导航点区域高度]，超出该范围时，取最近的边界值。<br/>单位参考Length类型的说明。
    * @param { boolean } ignoreSize - 设置是否忽略导航点本身大小，默认false。<br/>设置为true时，忽略导航点大小，可以将导航点更靠近Swiper底部；设置为false时，不忽略导航点大小，导航点按默认大小布局。使用方法可以参考
    *     [示例9演示导航点space与bottom](docroot://reference/apis-arkui/arkui-ts/ts-container-swiper.md#示例9演示导航点space与bottom)。<br
    *     /> 说明：[数字导航点]{@link DigitIndicator}ignoreSize属性，不生效的场景如下：<br/> •  当[vertical]{@link SwiperAttribute#vertical} 设
@@ -401,7 +400,7 @@ declare class DotIndicator extends Indicator<DotIndicator> {
   /**
    * Swiper组件圆点导航指示器的宽。
    *
-   * @param { Length } value - 设置Swiper组件圆点导航指示器的宽，不支持设置百分比。<br/>默认值：6<br/>单位：vp<br/>取值范围：(0, +∞)
+   * @param { Length } value - 设置Swiper组件圆点导航指示器的宽，不支持设置百分比。<br/>默认值：6<br/>单位：vp<br/>取值范围：(0, +∞)，超出范围时按照默认值处理。
    * @returns { DotIndicator } 返回当前圆点指示器，用于支持链式调用配置其他导航点属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -415,7 +414,7 @@ declare class DotIndicator extends Indicator<DotIndicator> {
   /**
    * Swiper组件圆点导航指示器的高。
    *
-   * @param { Length } value - 设置Swiper组件圆点导航指示器的高，不支持设置百分比。<br/>默认值：6<br/>单位：vp<br/>取值范围：(0, +∞)
+   * @param { Length } value - 设置Swiper组件圆点导航指示器的高，不支持设置百分比。<br/>默认值：6<br/>单位：vp<br/>取值范围：(0, +∞)，超出范围时按照默认值处理。
    * @returns { DotIndicator } 返回当前圆点指示器，用于支持链式调用配置其他导航点属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -429,7 +428,7 @@ declare class DotIndicator extends Indicator<DotIndicator> {
   /**
    * 选中Swiper组件圆点导航指示器的宽。
    *
-   * @param { Length } value - 设置选中Swiper组件圆点导航指示器的宽，不支持设置百分比。<br/>默认值：6<br/>单位：vp<br/>取值范围：(0, +∞)
+   * @param { Length } value - 设置选中Swiper组件圆点导航指示器的宽，不支持设置百分比。<br/>默认值：6<br/>单位：vp<br/>取值范围：(0, +∞)，超出范围时按照默认值处理。
    * @returns { DotIndicator } 返回当前圆点指示器，用于支持链式调用配置其他导航点属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -443,7 +442,7 @@ declare class DotIndicator extends Indicator<DotIndicator> {
   /**
    * 选中Swiper组件圆点导航指示器的高。
    *
-   * @param { Length } value - 设置选中Swiper组件圆点导航指示器的高，不支持设置百分比。<br/>默认值：6<br/>单位：vp<br/>取值范围：(0, +∞)
+   * @param { Length } value - 设置选中Swiper组件圆点导航指示器的高，不支持设置百分比。<br/>默认值：6<br/>单位：vp<br/>取值范围：(0, +∞)，超出范围时按照默认值处理。
    * @returns { DotIndicator } 返回当前圆点指示器，用于支持链式调用配置其他导航点属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -515,7 +514,7 @@ declare class DotIndicator extends Indicator<DotIndicator> {
   /**
    * 设置Swiper圆点导航点间距。
    *
-   * @param { LengthMetrics } space - 设置圆点导航点间距，不支持设置百分比。<br/>默认值：PC/2in1设备上为10，其他设备为8。<br/>单位：vp<br/>取值范围：[0, +∞)
+   * @param { LengthMetrics } space - 设置圆点导航点间距，不支持设置百分比。<br/>默认值：PC/2in1设备上为10，其他设备为8。<br/>单位：vp<br/>取值范围：[0, +∞)，设置小于0的值时按照默认值处理。
    * @returns { DotIndicator } 返回当前圆点指示器，用于支持链式调用配置其他导航点属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -530,7 +529,7 @@ declare class DotIndicator extends Indicator<DotIndicator> {
    * 设置导航点图标。
    *
    * @param { Array<IndicatorIconInfo> } iconList - 需要设置的导航点索引。
-   * @returns { DotIndicator } 返回DotIndicator。
+   * @returns { DotIndicator } 返回当前圆点指示器，用于支持链式调用配置其他圆点样式属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1627,6 +1626,12 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
    * > false。
    * >
    * > - 从API version 18开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   * >
+   * > - 当Swiper子组件个数小于等于Swiper组件内容区内显示的节点总个数(totalDisplayCount = DisplayCount + prevMargin? (1 : 0) + nextMargin? (1 : 0))时，一般按照非循环模式布局处理，此时，前后边距对应子组件不显示，但依然会在视窗内占位。Swiper组件按照totalDisplayCount个数判断测算规格。例外情况如下：
+   * >
+   * > - 当Swiper子组件个数等于Swiper组件内容区内显示的节点总个数且prevMargin和nextMargin都生效时，设置loop为true支持循环。
+   * >
+   * > - 当Swiper子组件个数等于Swiper组件DisplayCount数 + 1，且prevMargin和nextMargin至少一个生效时，在非按组翻页模式下设置loop为true，会生成截图占位组件(如果使用图片异步加载等显示耗时较长的组件可能不能正确生成截图，不建议在该场景开启循环)，支持循环。
    *
    * 当导航点样式设定为圆形导航点，视窗内显示子元素数量大于1（多页场景）<!--RP1--><!--RP1End-->，显示导航点数量情况如下表：
    *
@@ -1760,6 +1765,12 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
   /**
    * 当选中元素改变时触发该回调，返回值为当前选中的元素的索引值。
    *
+   * > **说明：**
+   * >
+   * > - onSelected回调中不可修改swiper的index属性，不可调用SwiperController.changeIndex()、SwiperController.showNext()和SwiperController.showPrevious()方法。
+   * >
+   * > - 与onChange的区别：onSelected在选中状态改变时立即触发，onChange在动画结束后触发。
+   *
    * @param { Callback<number> } event - 当前选中元素的索引。
    * @returns { SwiperAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1803,7 +1814,7 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
    *
    * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { Length } value - 前边距。不支持设置百分比。<br/>默认值：0
+   * @param { Length } value - 前边距。不支持设置百分比。<br/>默认值：0<br/>单位参考Length类型的说明。
    * @param { boolean } [ignoreBlank] - 非loop场景下首页不显示prevMargin。在非loop场景下，设置为true时，首页不显示空白的prevMargin，首页的左边缘与Swiper视窗左边缘
    *     对齐；设置false时，首页显示空白prevMargin，首页的左边缘与Swiper视窗左边缘的距离为prevMargin。<br/>默认值：false <br/>**说明：**<br/>首页场景下，prevMargin和
    *     nextMargin的值相加作为右边边距显示后一个页面。 [since 12]
@@ -1831,7 +1842,7 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
    *
    * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { Length } value - 后边距。不支持设置百分比。<br/>默认值：0
+   * @param { Length } value - 后边距。不支持设置百分比。<br/>默认值：0<br/>单位参考Length类型的说明。
    * @param { boolean } [ignoreBlank] - 非loop场景下尾页不显示nextMargin。在非loop场景下，设置为true时，尾页不显示空白的nextMargin，尾页的右边缘与Swiper视窗右边缘
    *     对齐；设置false时，尾页显示空白nextMargin，尾页的右边缘与Swiper视窗右边缘的距离为nextMargin。<br/>默认值：false <br/>**说明：**<br/>尾页场景下，prevMargin和
    *     nextMargin的值相加作为左边边距显示前一个页面。 [since 12]
@@ -1898,6 +1909,10 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
    * 切换动画结束时触发该回调。
    *
    * 当Swiper切换动效结束时触发，包括动画过程中手势中断，通过SwiperController调用finishAnimation。
+   *
+   * > **说明：**
+   * >
+   * > - 当翻页动画时长为0时，只有以下场景会触发该回调：滑动翻页、自动轮播、调用SwiperController.showNext()和SwiperController.showPrevious()接口以及手指点击导航点翻页。
    *
    * @param { function } event - Callback triggered when the page transition animation ends. [since 9 - 17]
    * @param { OnSwiperAnimationEndCallback } event - 切换动画结束时触发的回调。 [since 18]
@@ -2030,7 +2045,7 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
    *
    * 3. 对于滚动鼠标滚轮和使用键盘方向键进行焦点移动的场景，每次翻页操作都会触发一次该事件，翻页是否被允许将根据事件的返回值来决定。
    *
-   * @param { ContentWillScrollCallback } handler - Swiper滑动时触发的回调。
+   * @param { ContentWillScrollCallback } handler - Swiper滑动时触发的回调，返回true表示允许滑动，false表示不允许滑动。
    * @returns { SwiperAttribute } the attribute of the swiper.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2243,7 +2258,7 @@ declare interface SwiperContentWillScrollResult {
 /**
 * Swiper滑动时触发的回调，参数可参考[SwiperContentTransitionProxy]{@link SwiperContentTransitionProxy}中的说明。
 *
- * @param { number } selectedIndex - 当前选中页面的索引。
+ * @param { number } selectedIndex - index页面相对于Swiper主轴起始位置（selectedIndex对应页面的起始位置）的移动比例。
  * @param { number } index - 视窗内页面的索引。
  * @param { number } position - 视窗内页面的索引。
  * @param { number } mainAxisLength - 视窗内页面的索引。

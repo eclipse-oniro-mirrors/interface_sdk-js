@@ -153,7 +153,7 @@ export interface ComposeTitleBarV2MenuItemParams {
   accessibilityDescription?: ResourceStr;
 }
 /**
- * 菜单项类，用于定义标题栏左侧头像或右侧菜单项。
+ * 菜单项类，用于定义标题栏左侧头像或右侧菜单项。当作为item属性使用时，该菜单项仅作为头像展示，因不具备交互功能，不支持设置isEnabled、action和symbolStyle属性；当作为menuItems属性使用时，该菜单项支持所有属性。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

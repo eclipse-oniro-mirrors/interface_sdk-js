@@ -621,7 +621,7 @@ export declare class ToolBarV2Modifier {
    * 设置工具栏的高度。
    * 调用该方法可自定义绘制，此高度不包含分割线高度。
    *
-   * @param { LengthMetrics } height - ToolBarV2的高度。
+   * @param { LengthMetrics } height - 工具栏高度。<br/>默认单位：vp。<br/>工具栏高度默认为56vp（不包含分割线）。
    * @returns { ToolBarV2Modifier } 设置高度后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -634,7 +634,7 @@ export declare class ToolBarV2Modifier {
    * 设置工具栏的背景色。
    * 调用该方法可自定义绘制。
    *
-   * @param { ColorMetrics } backgroundColor - ToolBarV2的背景色。
+   * @param { ColorMetrics } backgroundColor - 工具栏背景色。<br/>默认背景色为$r('sys.color.ohos_id_color_toolbar_bg')。
    * @returns { ToolBarV2Modifier } 设置背景色后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -647,7 +647,7 @@ export declare class ToolBarV2Modifier {
    * 设置工具栏的左右内边距。
    * 调用该方法可自定义绘制。
    *
-   * @param { LengthMetrics } padding - 左右内边距。
+   * @param { LengthMetrics } padding - 工具栏左右内边距，仅在子项数量小于5个时生效，超过则设置值无效。<br/>默认单位：vp。<br/>当子项数量少于5个时，工具栏默认左右内边距为24vp；当子项数量达到或超过5个时，工具栏默认左右内边距为0vp。
    * @returns { ToolBarV2Modifier } 设置内边距后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -659,7 +659,7 @@ export declare class ToolBarV2Modifier {
   /**
    * 设置是否显示按压态效果。
    *
-   * @param { boolean } stateEffect - 按压态效果。
+   * @param { boolean } stateEffect - 工具栏是否显示按压态效果。<br/>true为显示按压态效果，false为移除按压态效果。默认为true。
    * @returns { ToolBarV2Modifier } 设置按压态效果后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2208,8 +2208,8 @@ export declare class AdvancedToolBarV2Modifier {
    *
    * 默认值：undefined。值为undefined或未设置时，水平排列。
    *
-   * @param { Axis } value - 方向值。
-   * @returns { AdvancedToolBarV2Modifier } 返回用于链接的此修饰符。
+   * @param { Axis } value - 布局方向。水平布局（Axis.Horizontal）时子项按行排列，垂直布局（Axis.Vertical）时子项按列排列。
+   * @returns { AdvancedToolBarV2Modifier } 返回该modifier对象，可用于链式调用其他方法。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

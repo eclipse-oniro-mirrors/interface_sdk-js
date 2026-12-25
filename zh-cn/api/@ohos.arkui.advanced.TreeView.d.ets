@@ -164,7 +164,7 @@ export declare class TreeListenerManager {
    * @crossplatform [since 22]
    * @atomicservice [since 11]
    * @since 10 dynamic
-   * @return treeListener object
+   * @return 返回获取到的监听器。
    */
   getTreeListener(): TreeListener;
 }

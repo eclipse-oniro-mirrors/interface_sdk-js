@@ -75,7 +75,7 @@ declare enum PanelMode {
  * 
  * > **说明：**
  * >
- * > 从API version 7开始支持，从API version 12开始废弃。
+ * > 从API version 7开始支持，从API version 12开始废弃。建议使用SheetSize替代。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
@@ -139,7 +139,7 @@ declare enum PanelType {
  * 
  * > **说明：**
  * >
- * > 从API version 10开始支持，从API version 12开始废弃。
+ * > 从API version 10开始支持，从API version 12开始废弃。建议使用SheetSize替代。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
@@ -219,7 +219,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 7开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 7开始支持，从API version 12开始废弃。建议使用SheetOptions中的preferType替代。
    *
    * @param { PanelMode } value - 设置可滑动面板的初始状态。
    *     <br>Minibar类型默认值：PanelMode.Mini；其余类型默认值：PanelMode.Half
@@ -240,7 +240,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 7开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 7开始支持，从API version 12开始废弃。建议使用SheetOptions中的preferType替代。
    *
    * @param { PanelType } value - 设置可滑动面板的类型。
    *     <br>默认值：PanelType.Foldable
@@ -259,7 +259,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 7开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 7开始支持，从API version 12开始废弃。建议使用SheetOptions中的dragBar替代。
    *
    * @param { boolean } value - 设置是否存在控制条，true表示存在，false表示不存在。
    *     <br>默认值：true
@@ -279,7 +279,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 10开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 10开始支持，从API version 12开始废弃。建议使用SheetOptions中的height替代。
    *
    * @param {Dimension | PanelHeight} value - 指定PanelType.CUSTOM状态下的高度。
    *     <br>默认值：0
@@ -300,7 +300,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 7开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 7开始支持，从API version 12开始废弃。建议使用SheetOptions中的height替代。
    *
    * @param { number | string } value - 指定PanelMode.Full状态下的高度。
    *     <br>默认值：当前组件主轴大小减去8vp空白区
@@ -324,7 +324,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * >
    * > 此属性仅在type为Foldable或Temporary时生效。当type为Minibar时，Half模式不生效，halfHeight设置无效。
    * >
-   * > 从API version 7开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 7开始支持，从API version 12开始废弃。建议使用SheetOptions中的height替代。
    *
    * @param { number | string } value - 指定PanelMode.Half状态下的高度。
    *     <br>默认值：当前组件主轴大小的一半。
@@ -348,7 +348,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * >
    * > 此属性仅在type为Minibar或Foldable时生效。当type为Temporary时，Mini模式不生效，miniHeight设置无效。
    * >
-   * > 从API version 7开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 7开始支持，从API version 12开始废弃。建议使用SheetOptions中的height替代。
    *
    * @param { number | string } value - 指定PanelMode.Mini状态下的高度。
    *     <br>默认值：48
@@ -370,7 +370,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 7开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 7开始支持，从API version 12开始废弃。建议使用SheetOptions中的isShow替代。
    *
    * @param { boolean } value - 当滑动面板弹出时调用，true显示面板，false不显示面板。 
    *     <br>默认值：true
@@ -391,7 +391,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 9开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 9开始支持，从API version 12开始废弃。建议使用SheetOptions中的maskColor替代。
    *
    * @param { ResourceColor } color - 指定Panel的背景蒙层。
    *     <br>默认值：'#08182431'
@@ -410,7 +410,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 10开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 10开始支持，从API version 12开始废弃。建议使用SheetOptions中的showClose替代。
    *
    * @param { boolean } value - 设置是否显示关闭图标，true表示显示，false表示不显示。
    *     <br>默认值：false
@@ -479,7 +479,7 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
    * 
    * > **说明：**
    * >
-   * > 从API version 9开始支持，从API version 12开始废弃。建议使用
+   * > 从API version 9开始支持，从API version 12开始废弃。建议使用SheetOptions中的onHeightDidChange替代。
    *
    * @param { function } callback
    * @returns { PanelAttribute }

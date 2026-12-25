@@ -244,7 +244,7 @@ export declare class MultiNavPathStack extends NavPathStack {
    * 将当前页面栈栈顶退出，将指定的NavDestination页面信息入栈，新页面的分栏策略继承原栈顶页面的策略，通过NavigationOptions设置页面栈操作选项。
    *
    * @param { NavPathInfo } info - NavDestination页面的信息。
-   * @param { NavigationOptions } [options] - 页面栈操作选项。仅支持其中的animated字段。
+   * @param { NavigationOptions } [options] - 页面栈操作选项。仅支持其中的animated字段，使用其他字段将被忽略。省略时使用默认动画配置。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -257,7 +257,7 @@ export declare class MultiNavPathStack extends NavPathStack {
    * 将当前页面栈栈顶退出，将name指定的页面入栈，新页面的分栏策略继承原栈顶页面的策略。
    *
    * @param { string } name - NavDestination页面名称。
-   * @param { Object } param - NavDestination页面详细参数。
+   * @param { Object } param - NavDestination页面详细参数，用于向目标页面传递自定义数据。具体字段规格请参考NavDestination相关文档。
    * @param { boolean } [animated] - 是否支持转场动画。<br/>默认值：true<br/>true：支持转场动画。<br/>false：不支持转场动画。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -333,9 +333,7 @@ export declare class MultiNavPathStack extends NavPathStack {
    *
    * @param { string } name - NavDestination页面名称。
    * @param { boolean } [animated] - 是否支持转场动画。<br/>默认值：true<br/>true：支持转场动画。<br/>false：不支持转场动画。
-   * @returns { number } Returns the index of the first navigation destination page that matches **name** from the
-   *     bottom of the navigation stack; returns **-1** if no such a page is found.
-   *     <br>Value range: [-1, +∞).
+   * @returns { number } 如果栈中存在名为name的NavDestination页面，则返回由栈底开始第一个名为name的NavDestination页面的索引，否则返回-1。<br/>取值范围：[-1, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -350,9 +348,7 @@ export declare class MultiNavPathStack extends NavPathStack {
    * @param { string } name - NavDestination页面名称。
    * @param { Object } result - 页面自定义处理结果。具体内容由开发者自定义，建议包含明确的业务标识和处理结果数据。该结果将传递给入栈时设置的onPop回调函数。
    * @param { boolean } [animated] - 是否支持转场动画。<br/>默认值：true<br/>true：支持转场动画。<br/>false：不支持转场动画。
-   * @returns { number } Returns the index of the first navigation destination page that matches **name** from the
-   *     bottom of the navigation stack; returns **-1** if no such a page is found.
-   *     <br>Value range: [-1, +∞).
+   * @returns { number } 如果栈中存在名为name的NavDestination页面，则返回由栈底开始第一个名为name的NavDestination页面的索引，否则返回-1。<br/>取值范围：[-1, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -502,8 +498,7 @@ export declare class MultiNavPathStack extends NavPathStack {
    * 获取全部名为name的NavDestination页面的位置索引。
    *
    * @param { string } name - NavDestination页面名称。
-   * @returns { Array<number> } Indexes of all the matching navigation destination pages.
-   *     <br>Value range of the number type: [0, +∞).
+   * @returns { Array<number> } 返回全部名为name的NavDestination页面的位置索引。<br/>number类型的取值范围：[0, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -515,8 +510,7 @@ export declare class MultiNavPathStack extends NavPathStack {
   /**
    * 获取栈大小。
    *
-   * @returns { number } Stack size.
-   *     <br>Value range: [0, +∞).
+   * @returns { number } 返回栈大小。<br/>取值范围：[0, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

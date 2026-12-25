@@ -430,7 +430,7 @@ export class Router {
    *
    * @param { number } index - 返回目标页面的索引值，从0开始计数（注意：与[getStateByIndex](#getstatebyindex12)的index参数不同，后者从1开始计数）。
    *     <br>取值范围：[0, +∞)。如果index超出页面栈范围或不存在对应页面，则不响应用户操作。
-   * @param { Object } [params] - 页面返回时携带的参数。不传入时不携带参数。
+   * @param { Object } [params] - 页面返回时携带的参数。不传入时不携带参数。携带的参数可通过目标页面的getParams方法接收。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -545,7 +545,7 @@ export class Router {
   showAlertBeforeBackPage(options: router.EnableAlertOptions): void;
 
   /**
-   * 禁用页面返回询问对话框。适用于用户已完成保存操作可以安全返回、页面状态切换后不再需要返回确认、需要动态控制返回行为等场景。
+   * 禁用页面返回询问对话框。适用于用户已完成保存操作可以安全返回、页面状态切换后不再需要返回确认、需要动态控制返回行为等场景。与showAlertBeforeBackPage()方法成对使用：调用showAlertBeforeBackPage()开启对话框后，可在适当时机调用本方法关闭对话框。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -558,7 +558,7 @@ export class Router {
   /**
    * 获取发起跳转的页面往当前页传入的参数。参数在页面跳转时通过RouterOptions或NamedRouterOptions的params字段传递。
    *
-   * @returns { Object } 发起跳转的页面往当前页传入的参数。
+   * @returns { Object } 返回上一页面通过params字段传递的参数对象，开发者可以通过该对象获取到跳转时传入的具体数据。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -2773,7 +2773,7 @@ export class UIObserver {
   /**
    * 通过Swiper组件的id监听Swiper内容的切换事件。使用callback异步回调。
    *
-   * @param { observer.ObserverOptions } config - 指定监听的Swiper组件信息。
+   * @param { observer.ObserverOptions } config - 指定监听的Swiper组件信息，用于通过id等属性标识需要监听内容切换事件的Swiper组件。
    * @param { Callback<SwiperContentInfo> } callback - 回调函数。携带SwiperContentInfo，返回Swiper内容切换的信息。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -3425,7 +3425,7 @@ export class DynamicSyncScene {
    * 
    * 最终结果不一定是设置的帧率，会由系统能力做综合决策，尽量满足开发者的设置帧率。
    *
-   * @param { ExpectedFrameRateRange } range - The range of frameRate.
+   * @param { ExpectedFrameRateRange } range - 设置期望的帧率范围。其中min表示期望的最小帧率，max表示期望的最大帧率，expected表示期望的最优帧率，需满足min ≤ expected ≤ max。<br/>默认值：{min: 0, max: 120, expected: 120}
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -3436,7 +3436,7 @@ export class DynamicSyncScene {
   /**
    * 获取期望帧率范围。
    *
-   * @returns { ExpectedFrameRateRange } The range of frameRate.
+   * @returns { ExpectedFrameRateRange } 当前动态同步场景配置的期望帧率范围，包含期望的最小帧率(min)、期望的最大帧率(max)和期望的最优帧率(expected)信息。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -5477,7 +5477,7 @@ export class UIContext {
   getOverlayManagerOptions(): OverlayManagerOptions;
 
   /**
-   * 定义Animator类。
+   * 创建Animator动画结果对象。
    *
    * @param { AnimatorOptions } options - 定义动画选项。
    * @returns { AnimatorResult } Animator结果接口。

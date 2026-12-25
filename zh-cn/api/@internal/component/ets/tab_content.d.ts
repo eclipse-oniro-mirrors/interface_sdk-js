@@ -693,7 +693,7 @@ declare class SubTabBarStyle {
    * 设置选中子页签的下划线风格。子页签的下划线风格仅在水平模式下有效。
    *
    * @param { IndicatorStyle } value - 选中子页签的下划线风格对象，用于设置下划线的颜色、高度、宽度、圆角半径等样式。
-   * @returns { SubTabBarStyle } 返回SubTabBarStyle对象本身。
+   * @returns { SubTabBarStyle } 返回SubTabBarStyle对象本身，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -904,7 +904,7 @@ declare class BottomTabBarStyle {
    *
    * @param { boolean } value - 底部页签的图片、文字是否可以对称借用左右底部页签的空余位置中的最小值。
    *      传入true启用对称借用功能（当需要优化页签布局、充分利用空间时选择），传入false禁用对称借用功能（当需要保持页签固定布局、避免页签内容位置变化时选择）。<br/>默认值：false。
-   * @returns { BottomTabBarStyle } 返回BottomTabBarStyle对象本身。
+   * @returns { BottomTabBarStyle } 返回BottomTabBarStyle对象本身，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -989,6 +989,22 @@ declare class TabContentAttribute extends CommonMethod<TabContentAttribute> {
    *
    * 设置的内容超出tabBar页签时进行裁切。
    *
+   * > **说明：**
+   * >
+   * > - TabContent组件不支持设置通用宽度属性，其宽度默认为Tabs父组件的宽度。
+   * >
+   * > - TabContent组件不支持设置通用高度属性，其高度由Tabs父组件高度与TabBar组件高度决定。
+   * >
+   * > - vertical属性为false时，上述2个限制交换。
+   * >
+   * > - TabContent组件不支持内容过长时页面的滑动，如需页面滑动，可嵌套List使用。
+   * >
+   * > - 建议对Tabs组件的所有TabContent子组件的tabBar属性，采用统一的参数类型。
+   * >
+   * > - 若TabContent内部有可获焦组件，Tabs组件内TabContent组件和TabBar组件之间的走焦，仅支持通过键盘的方向键控制。
+   * >
+   * > - TabBar的属性动态修改后，会重新进行渲染，更新相关属性并重置所有页签位置。
+   *
    * @param { string | Resource | { icon?: string | Resource; text?: string | Resource } } value [since 7 - 7]
    * @param { string | Resource | CustomBuilder | { icon?: string | Resource; text?: string | Resource } }
    *     value [since 8 - 17]
@@ -1036,12 +1052,7 @@ declare class TabContentAttribute extends CommonMethod<TabContentAttribute> {
    * 设置的内容超出TabBar页签时进行裁切。
    *
    * @param { ComponentContent | SubTabBarStyle | BottomTabBarStyle | string | Resource | CustomBuilder | TabBarOptions
-   *     } content - Content displayed on the tab bar.<br>**ComponentContent**: encapsulation of the component content,
-   *     which can be customized.<br>**SubTabBarStyle**: subtab style.<br>**BottomTabBarStyle**: style of the bottom and
-   *     side tabs. The bottom style does not have the underline effect.<br>**string**: string type.<br>**Resource**:
-   *     resource reference for importing strings from system or application resources.<br>**CustomBuilder**: builder
-   *     that can take components as arguments.<br>**TabBarOptions**: options for configuring images and text content on
-   *     the tabs.
+   *     } content - TabBar上显示内容。<br/>ComponentContent： 组件内容的实体封装，可以设置自定义内容。<br/>**说明：**<br/>1.自定义内容不支持labelStyle属性。<br/>2.自定义内容超出页签范围，则不显示超出部分。<br/>3.自定义内容小于页签范围，则会居中对齐。<br/>4.自定义内容异常或无可用显示组件，则显示空白。<br/>SubTabBarStyle： 子页签样式。<br/>BottomTabBarStyle： 底部页签和侧边页签样式，底部样式没有下划线效果。<br/>string： 字符串类型。<br/>Resource： 资源引用类型，引入系统资源或者应用资源中的字符串。<br/>CustomBuilder： 构造器，内部可以传入组件。<br/>TabBarOptions： 设置页签内的图片和文字内容。
    * @returns { TabContentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

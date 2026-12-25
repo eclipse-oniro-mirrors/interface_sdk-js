@@ -173,7 +173,7 @@ export declare class EditableLeftIconV2 {
   /**
    * EditableLeftIconV2的构造函数。
    *
-   * @param { EditableLeftIconV2Options } [options] - 左侧图标配置选项。
+   * @param { EditableLeftIconV2Options } [options] - 左侧图标配置选项。<br/>默认值：undefined，不传入时使用默认配置。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -217,7 +217,7 @@ export declare interface EditableTitleV2Options {
 }
 
 /**
- * 标题配置类。
+ * 标题配置类，使用@ObservedV2装饰器，支持状态观察。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -408,7 +408,7 @@ export declare interface EditableTitleBarMenuItemV2Options {
 }
 
 /**
- * 菜单项配置类。
+ * 菜单项配置类，使用@ObservedV2装饰器，支持状态观察。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -573,7 +573,7 @@ export declare class EditableTitleBarMenuItemV2 {
 }
 
 /**
- * 左侧图像项类型别名。
+ * 左侧头像项类型别名。左侧头像不支持配置无障碍属性。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

@@ -357,7 +357,7 @@ export declare class RectShape extends BaseShape<RectShape> {
    *     <br> 类型为number时取值范围是[0, +∞)，string时是[Length]{@link Length}。
    *     <br>单位：vp
    *     <br>取值为异常值时按照0vp处理。
-   * @returns { RectShape } 返回设置圆角半径后的RectShape对象，可用于链式调用继续配置矩形形状。
+   * @returns { RectShape } 返回设置圆角半径宽度后的RectShape对象，可用于链式调用继续配置矩形形状。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -392,7 +392,7 @@ export declare class RectShape extends BaseShape<RectShape> {
    *     <br> 类型为number时取值范围是[0, +∞)，string时是[Length]{@link Length}。
    *     <br>单位：vp
    *     <br>取值为异常值时按照0vp处理。
-   * @returns { RectShape } 返回设置圆角半径宽度后的RectShape对象，可用于链式调用继续配置矩形形状。
+   * @returns { RectShape } 返回设置圆角半径后的RectShape对象，可用于链式调用继续配置矩形形状。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

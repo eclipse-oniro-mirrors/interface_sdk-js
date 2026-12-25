@@ -19,7 +19,7 @@
  */
 
 /**
-* 材质
+* 系统材质模块。在设置tabBar悬浮样式系统材质属性时使用其中的ImmersiveMaterial类型。
 *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -317,6 +317,10 @@ declare class TabsController {
 
   /**
    * 控制Tabs切换到指定页签。在需要通过按钮、下拉菜单或其他控件实现页签跳转功能时使用，例如点击“上一页”/“下一页”按钮切换页签。
+   *
+   * > **说明：**
+   * >
+   * > - 当animationMode设置为AnimationMode.NO_ANIMATION时，调用此接口切换TabContent时默认动画不生效，可通过设置animationDuration为0实现不带动画切换。
    *
    * @param { number } value - 页签在Tabs里的索引值，索引值从0开始。取值范围：[0, 页签总数-1]。设置范围外的值时按0处理。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -976,7 +980,7 @@ declare type OnTabsGestureSwipeCallback = (index: number, extraInfo: TabsAnimati
 *
  * @param { number } from - 动画开始时，当前页面的index值，索引从0开始。<br/>取值范围：[0, 页签总数-1]，当设置的值超过索引值或小于0时无转场动画。
  * @param { number } to - 动画开始时，目标页面的index值，索引从0开始。<br/>取值范围：[0, 页签总数-1]，当设置的值超过索引值或小于0时无转场动画。
- * @returns { TabContentAnimatedTransition | undefined } Information about the custom tab switching animation.
+ * @returns { TabContentAnimatedTransition | undefined } 自定义切换动画相关信息。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -988,7 +992,7 @@ declare type TabsCustomContentTransitionCallback = (from: number, to: number) =>
 /**
 * 自定义Tabs页面切换拦截事件能力，新页面即将显示时触发的回调。
 *
- * @param { number } currentIndex - 当前显示页面的index索引，索引从0开始计算。
+ * @param { number } currentIndex - 将要显示的新页面的index索引，索引从0开始计算。
  * @param { number } comingIndex - 将要显示的新页面的index索引。
  * @returns { boolean } 当回调函数handler的返回值为true时，Tabs可以切换到新页面。<br/>当回调函数handler的返回值为false时，Tabs无法切换到新页面，仍然显示原来页面内容。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1008,7 +1012,7 @@ declare type OnTabsContentWillChangeCallback = (currentIndex: number, comingInde
 * >
 * > - 若动画曲线为弹簧插值曲线，从第0页切换到第1页的动画过程中，可能会因为离手时的位置和速度，先过滑到第2页，再回弹到第1页，该过程中每帧会对视窗内第1页和第2页触发回调。
 *
- * @param { number } selectedIndex - 当前选中页面的索引。例如，当前选中的页签索引为0，从第0页切换到第1页的动画过程中，每一次回调的selectedIndex都为0。
+ * @param { number } selectedIndex - index页面相对于Tabs主轴起始位置（selectedIndex对应页面的起始位置）的移动比例。例如，一个横向Tabs中，当前选中的页签索引为0，从第0页往左切换到第1页的动画过程中，若刚好有一帧第0页和第1页分别占用视窗的30%和70%时，当前帧会触发两次回调。其中，第一次回调的position为-0.7，表示当前帧第0页在Tabs主轴起始位置的左侧，且第0页左侧位置距离Tabs主轴起始位置为视窗的70%，即第0页往左移动了视窗70%的距离。第二次回调的position为0.3，表示当前帧第1页在Tabs主轴起始位置的右侧，且第1页左侧位置距离Tabs主轴起始位置为视窗的30%，实际上第1页也是往左移动了视窗70%的距离。
  * @param { number } index - 视窗内页面的索引。例如，页面滑动过程中，视窗内有第0页和第1页两页时，每帧会触发两次回调。其中，第一次回调的index为0，第二次回调的index为1。
  * @param { number } position - 视窗内页面的索引。例如，页面滑动过程中，视窗内有第0页和第1页两页时，每帧会触发两次回调。其中，第一次回调的index为0，第二次回调的index为1。
  * @param { number } mainAxisLength - 视窗内页面的索引。例如，页面滑动过程中，视窗内有第0页和第1页两页时，每帧会触发两次回调。其中，第一次回调的index为0，第二次回调的index为1。
@@ -1346,7 +1350,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   barMode(value: BarMode, options?: ScrollableBarModeOptions): TabsAttribute;
 
   /**
-   * 设置TabBar的宽度值。设置为小于0或大于Tabs宽度值时，按默认值显示。设置为负值或undefined时按默认值处理。
+   * 设置TabBar的宽度值。设置为小于0或大于Tabs宽度值时，按默认值显示。该接口也可以设置Tabs侧边页签栏的宽度，具体情况请参考sidebarWidth接口的说明。
    *
    * @param { number } value - Width of the tab bar.<br>Default value:<br>If the tab bar has the **vertical** attribute
    *     set to **false** and does not have [SubTabBarStyle]{@link SubTabBarStyle} or
@@ -1475,7 +1479,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   animationMode(mode: Optional<AnimationMode>): TabsAttribute;
 
   /**
-   * 设置边缘滑动效果。
+   * 设置边缘滑动效果。当滑动到边缘时，根据设置的边缘效果类型执行相应的回弹动作：Spring模式使用弹簧曲线实现弹性回弹效果，Fade模式使用渐变透明度实现视觉反馈，None模式不执行任何边缘效果。边缘效果的触发条件为滑动内容超出容器边界。
    *
    * > **说明：**
    *
@@ -1621,6 +1625,10 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
 
   /**
    * 在页面跟手滑动过程中，逐帧触发该回调，用于监听当前显示页面的实时滑动状态。
+   *
+   * > **说明：**
+   * >
+   * > - 当使用customContentTransition自定义切换动画时，此事件不触发。
    *
    * @param { function } handler - Triggered on a frame-by-frame basis during swipe gestures for tab
    *     switching. [since 11 - 17]
@@ -1865,7 +1873,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * 为页签栏启用浮动样式。
    *
-   * @param { Optional<FloatingTabBarStyle> } style - 页签栏的浮动样式
+   * @param { Optional<FloatingTabBarStyle> } style - TabBar的悬浮样式配置。<br/>设置undefined时，取消悬浮样式，恢复默认样式。
    * @returns { TabsAttribute } - 选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
