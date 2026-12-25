@@ -29,7 +29,7 @@
  * ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED，仅向MDM应用开放；PC/2in1设备可使用该权限或
  * ohos.permission.SUPPORT_APP_SERVICE_EXTENSION（仅向企业普通应用开放），满足一项即可。申请方式参考权限申请指导。
  * 其中，ohos.permission.SUPPORT_APP_SERVICE_EXTENSION从API version 26.1.0起已停止开放申请，
- * 此前已获授该权限的应用仍可继续在PC/2in1设备上使用。<!--RP14--><!--RP14End-->
+ * 此前已获授该权限的应用仍可继续在PC/2in1设备上使用。
  * - 为保障系统安全性和稳定性，防止AppServiceExtensionAbility滥用系统资源，系统对其能力进行管控，不支持@ohos.window (窗口)。
  * 
  * ## 生命周期
