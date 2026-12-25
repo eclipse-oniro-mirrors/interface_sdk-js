@@ -7761,7 +7761,8 @@ declare namespace relationalStore {
 
     /**
      * 在已打开端云同步，并且网络状态正常的条件下，注册自动同步进度通知，自动同步进行时调用回调。
-     * 一次同步过程中可能多次回调，{@link relationalStore.ProgressDetails.schedule}字段表示同步处于开始、进行中还是结束阶段。
+     * 一次同步过程中可能多次回调，{@link @ohos.data.relationalStore:relationalStore.ProgressDetails.schedule}字段
+     * 表示同步处于开始、进行中还是结束阶段。
      *
      * @param { 'autoSyncProgress' } event - 取值为'autoSyncProgress'，表示自动同步进度通知。
      * @param { Callback<ProgressDetails> } progress - 用于返回[ProgressDetails]{@link relationalStore.ProgressDetails}结果的回调
@@ -7780,7 +7781,8 @@ declare namespace relationalStore {
 
     /**
      * 注册数据库的自动同步回调。当数据库自动同步进度发生变化时，将调用回调。
-     * 一次同步过程中可能多次回调，{@link relationalStore.ProgressDetails.schedule}字段表示同步处于开始、进行中还是结束阶段。
+     * 一次同步过程中可能多次回调，{@link @ohos.data.relationalStore:relationalStore.ProgressDetails.schedule}字段
+     * 表示同步处于开始、进行中还是结束阶段。
      *
      * @param { Callback<ProgressDetails> } progress - 回调函数，返回同步过程的详细信息。
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -8401,7 +8403,8 @@ declare namespace relationalStore {
      * 与[beginTransaction]{@link relationalStore.RdbStore.beginTransaction}的区别在于：createTransaction接口会返回一个事务对象，不同事务对象之间是隔
      * 离的。使用事务对象进行插入、删除或更新数据等操作，无法被注册数据变更通知[on('dataChange')]{@link relationalStore.RdbStore.onDataChange}监听到。
      * 
-     * 一个store最多支持同时存在四个并发事务连接（每个事务对象占用一个连接），超过后会返回14800015错误码，此时需要检查是否持有事务对象时间过长或并发事务过多，若确认无法通过上述优化解决问题，建议等待现有事务释放后，再尝试新建事务对象。
+     * 一个store最多支持同时存在四个并发事务连接（每个事务对象占用一个连接），超过后会返回14800015错误码，此时需要检查是否
+     * 持有事务对象时间过长或并发事务过多，若确认无法通过上述优化解决问题，建议等待现有事务释放后，再尝试新建事务对象。
      * 
      * 优先使用createTransaction，不再推荐使用beginTransaction。
      *

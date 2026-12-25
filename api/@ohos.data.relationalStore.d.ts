@@ -7679,8 +7679,9 @@ declare namespace relationalStore {
      * Registers a callback for automatic sync progress.
      *
      * <br>The callback is invoked during automatic sync when device-cloud sync is enabled and the network is available.
-     * The callback may be invoked multiple times during one sync. The {@link ProgressDetails.schedule} field indicates
-     * whether the sync is beginning, in progress, or finished.
+     * The callback may be invoked multiple times during one sync. The
+     * {@link @ohos.data.relationalStore:relationalStore.ProgressDetails.schedule} field indicates whether the sync is
+     * beginning, in progress, or finished.
      *
      * @param { 'autoSyncProgress' } event - Indicates the event must be string 'autoSyncProgress'.
      * @param { Callback<ProgressDetails> } progress -
@@ -7702,8 +7703,8 @@ declare namespace relationalStore {
      * Registers a callback for automatic sync progress of the database.
      *
      * <br>The callback is invoked when the automatic sync progress changes, and may be invoked multiple times during
-     * one sync. The {@link ProgressDetails.schedule} field indicates whether the sync is beginning, in progress, or
-     * finished.
+     * one sync. The {@link @ohos.data.relationalStore:relationalStore.ProgressDetails.schedule} field indicates
+     * whether the sync is beginning, in progress, or finished.
      *
      * @param { Callback<ProgressDetails> } progress - Callback used to return the {@link ProgressDetails} result. It is
      *     invoked when the automatic sync progress changes.
