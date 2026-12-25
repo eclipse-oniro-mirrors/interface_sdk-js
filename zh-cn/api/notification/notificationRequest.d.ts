@@ -273,7 +273,7 @@ export interface NotificationRequest {
   content: NotificationContent;
 
   /**
-   * 条件对象。默认为空。 
+   * 条件对象。默认为空。
    *
    * @syscap SystemCapability.Notification.Notification
    * @systemapi
@@ -810,7 +810,7 @@ export interface NotificationRequest {
   representativeBundle?: BundleOption;
 
   /**
-   * 创建通知的代理包信息。默认为空。 
+   * 创建通知的代理包信息。默认为空。
    *
    * @syscap SystemCapability.Notification.Notification
    * @systemapi
