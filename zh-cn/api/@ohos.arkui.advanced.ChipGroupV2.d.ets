@@ -224,6 +224,9 @@ export interface ChipGroupV2ItemConfig {
 
 /**
  * ChipGroupV2Item定义了ChipGroupV2组件中的单个操作块项。
+ * > **说明：**
+ * >
+ * > 1. 如果需要在显示后缀图标（suffixIcon或suffixSymbolIcon）的同时支持关闭功能，建议在suffixIcon或suffixSymbolIcon的点击事件中实现删除逻辑，或使用其他交互方式替代。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1184,8 +1187,6 @@ export declare struct ChipGroupV2IconGroupSuffix {
 }
 
 /**
- * 创建ChipGroupV2组件。
- *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1225,21 +1226,11 @@ export declare struct ChipGroupV2 {
   $items?: Callback<ChipGroupV2Items>;
 
   /**
-   * ChipV2的style属性，如颜色、大小等，参考[ChipGroupV2ItemStyle]{@link ChipGroupV2ItemStyle}类型。
-   *
-   * 默认值：
-   *
-   * { size: ChipV2Size.NORMAL, backgroundColor: $r('sys.color.ohos_id_color_button_normal'), fontColor: $r('
-   * sys.color.ohos_id_color_text_primary'), selectedFontColor: $r('sys.color.ohos_id_color_text_primary_contrary'), 
-   * selectedBackgroundColor: $r('sys.color.ohos_id_color_emphasize') }
-   *
-   * 值为undefined时，按默认值处理。
-   *
-   * 图标填充色（[fillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}和
-   * [activatedFillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}）的设置与对应的文字颜色保持一致：未选中状态下fillColor与
-   * [fontColor]{@link ChipGroupV2ItemStyleConfig}保持一致，选中状态下activatedFillColor与
-   * [selectedFontColor]{@link ChipGroupV2ItemStyleConfig}保持一致。如果需要设置不同的颜色，可以在传入items时使用
-   * [prefixSymbolIcon]{@link ChipGroupV2ItemConfig}和[suffixSymbolIcon]{@link ChipGroupV2ItemConfig}。
+   * ChipV2的style属性，如颜色、大小等，参考[ChipGroupV2ItemStyle]{@link ChipGroupV2ItemStyle}类型。<br/>
+   * 默认值：<br/>
+   * { size: ChipV2Size.NORMAL, backgroundColor: $r('sys.color.ohos_id_color_button_normal'), [fontColor]{@link ChipGroupV2ItemStyleConfig}: $r('sys.color.ohos_id_color_text_primary'), [selectedFontColor]{@link ChipGroupV2ItemStyleConfig}: $r('sys.color.ohos_id_color_text_primary_contrary'), selectedBackgroundColor: $r('sys.color.ohos_id_color_emphasize') }<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 图标填充色（[fillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}和[activatedFillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}）的设置与对应的文字颜色保持一致：未选中状态下[fillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}与[fontColor]{@link ChipGroupV2ItemStyleConfig}保持一致，选中状态下[activatedFillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}与[selectedFontColor]{@link ChipGroupV2ItemStyleConfig}保持一致。如果需要设置不同的颜色，可以在传入items时使用[prefixSymbolIcon]{@link ChipGroupV2ItemConfig}和[suffixSymbolIcon]{@link ChipGroupV2ItemConfig}。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

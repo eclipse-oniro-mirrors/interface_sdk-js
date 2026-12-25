@@ -118,18 +118,14 @@ declare namespace mediaquery {
 
   /**
    * 设置媒体查询的查询条件，并返回对应的监听句柄。
-   * 
+   *
    * > **说明：** 
    * >
-   * > - matchMediaSync需先通过[UIContext]{@link @ohos.arkui.UIContext}中的
-   * > [getMediaQuery]{@link UIContext#getMediaQuery}方法获取
-   * > [MediaQuery]{@link @ohos.arkui.UIContext}对象，然后通过该对象进行调用。
+   * > - matchMediaSync需先通过[UIContext]{@link @ohos.arkui.UIContext}中的[getMediaQuery]{@link UIContext#getMediaQuery}()方法获取[MediaQuery]{@link @ohos.arkui.UIContext}对象，然后通过该对象进行调用。
    * >
-   * > - 从API version 10开始，可以通过使用[UIContext]{@link @ohos.arkui.UIContext}中的
-   * > [getMediaQuery]{@link UIContext#getMediaQuery}方法获取当前UI上下文关联的
-   * > [MediaQuery]{@link @ohos.arkui.UIContext}对象。
+   * > - 从API version 10开始，可以通过使用[UIContext]{@link @ohos.arkui.UIContext}中的[getMediaQuery]{@link UIContext#getMediaQuery}()方法获取当前UI上下文关联的[MediaQuery]{@link @ohos.arkui.UIContext}对象。
    *
-   * @param { string } condition - 媒体查询的匹配条件，具体可参考[媒体查询语法规则](docroot://ui/arkts-layout-development-media-query.md#语法规则)。
+   * @param { string } condition - 媒体查询的匹配条件，具体可参考媒体查询语法规则。
    * @returns { MediaQueryListener } 媒体事件监听句柄，用于注册和注销监听回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]

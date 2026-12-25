@@ -71,8 +71,7 @@ interface FolderStackInterface {
    * 折叠屏悬停布局容器，继承自[Stack]{@link @global:Stack}，通过配置upperItems实现折叠屏悬停能力。当设备处于悬停态时，指定子组件自动移至上半屏，其他组件堆叠在下半屏。
    *
    * @param { object } value - 悬停态时需要移到上半屏的子组件ID。 [since 11 - 17]
-   * @param { FolderStackOptions } [options] - FolderStack的配置项，用于设置悬停态时需要移到上半屏的子组件。当需要使用折叠屏悬停能力时，通过upperItems数组指定子组件id；不
-   *     传入时FolderStack作为普通Stack组件使用，不启用悬停能力，upperItems默认为空数组。 [since 18]
+   * @param { FolderStackOptions } [options] - FolderStack的配置项，用于设置悬停态时需要移到上半屏的子组件。当需要使用折叠屏悬停能力时，通过upperItems数组指定子组件id；不传入时FolderStack作为普通Stack组件使用，不启用悬停能力，upperItems默认为空数组。 [since 18]
    * @returns { FolderStackAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

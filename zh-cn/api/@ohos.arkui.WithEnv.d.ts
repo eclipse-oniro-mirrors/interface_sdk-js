@@ -45,11 +45,8 @@ export declare class WithEnvAttribute {
    * > 也可通过应用配置中的fontSizeMaxScale等全局配置生效。
    * > 最终生效值为WritableEnvKey.FONT_SCALE设置值在各限制范围内的取值。
    *
-   * @param { WritableSystemEnvKey<T> } key - 系统环境变量键。
-   *     当前正式支持WritableEnvKey.FONT_SCALE和WritableEnvKey.DIRECTION。
-   * @param { T } value - 系统环境变量值。value的类型T对应WritableSystemEnvKey&lt;T&gt;中的类型T。
-   *     当`key`为`WritableEnvKey.FONT_SCALE`时，`value`类型为number。当`key`为`WritableEnvKey.DIRECTION`时，
-   *     `value`类型为Direction。
+   * @param { WritableSystemEnvKey<T> } key - 系统环境变量键。当前正式支持WritableEnvKey.FONT_SCALE和WritableEnvKey.DIRECTION。
+   * @param { T } value - 系统环境变量值。value的类型T对应WritableSystemEnvKey&lt;T&gt;中的类型T。当`key`为`WritableEnvKey.FONT_SCALE`时，`value`类型为number。当`key`为`WritableEnvKey.DIRECTION`时，`value`类型为Direction。
    * @returns { WithEnvAttribute } WithEnvAttribute对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
