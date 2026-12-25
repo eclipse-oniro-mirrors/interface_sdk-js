@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openharmony.io/schemas/api-metadata/arkts-api-metadata-1.0.0.json",
+  "$id": "https://openharmony.io/schemas/api-metadata/arkts-api-metadata-2.0.0.json",
   "title": "OpenHarmony ArkTS API metadata",
   "description": "Structured metadata for ArkTS API declarations. The format is designed for .d.ts/.d.ets generation, validation, and semantic comparison.",
   "type": "object",
@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.1.0"
+      "const": "2.0.0"
     },
     "language": {
       "const": "arkts"
@@ -135,7 +135,8 @@
         "permissions",
         "platform",
         "applicationModel",
-        "description"
+        "description",
+        "counterpart"
       ],
       "properties": {
         "kind": {
@@ -420,6 +421,7 @@
     },
     "counterpart": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "status"
       ],

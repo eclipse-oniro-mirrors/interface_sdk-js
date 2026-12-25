@@ -31,11 +31,11 @@ ArkTS API 元数据不是把所有声明压缩到一个 flat 对象，而是按�
 当前版本：
 
 ```text
-schemaVersion: 1.1.0
+schemaVersion: 2.0.0
 ```
 
 修改不兼容字段时必须递增主版本；新增可选字段可以递增次版本。
-`1.1.0` 相对 `1.0.0` 新增可选的 `counterpart` 字段，属于兼容新增。
+`2.0.0` 相对 `1.0.0` 将 `counterpart` 设为必填，属于不兼容变更：每个 API 必须显式声明跨语言对应关系，缺失不再是合法状态。
 
 校验命令：
 
@@ -46,7 +46,7 @@ schemaVersion: 1.1.0
 ## 3. 顶层结构
 
 ```yaml
-schemaVersion: "1.1.0"
+schemaVersion: "2.0.0"
 language: arkts
 source:
   repository: interface_sdk-js
@@ -131,7 +131,7 @@ apis:
 | `deprecated` / `useInstead` | 否 | 废弃信息 |
 | `annotations` | 否 | 装饰器或注解 |
 | `description` | 是 | 双语 API 描述，三要素必填 |
-| `counterpart` | 否 | 跨语言对应关系（counterpart）；缺失表示未收敛，不等于无对应关系 |
+| `counterpart` | 是 | 跨语言对应关系（counterpart）；必须显式声明 `bound` 或 `none`，缺失即不合法 |
 | `deviceSupport` | 否 | 支持设备列表 |
 | `deviceDifferences` | 否 | 设备行为差异 |
 | `specRefs` | 否 | 关联 AC / BR / SC |

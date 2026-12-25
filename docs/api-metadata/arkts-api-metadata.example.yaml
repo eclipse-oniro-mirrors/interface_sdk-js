@@ -1,5 +1,5 @@
 # Illustrative ArkTS API metadata example. Names are fictional and do not declare a public SDK API.
-schemaVersion: "1.1.0"
+schemaVersion: "2.0.0"
 language: arkts
 source:
   repository: interface_sdk-js
@@ -39,6 +39,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Provides sample APIs.
@@ -82,6 +85,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Processes sample data.
@@ -135,6 +141,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines sample options.
@@ -176,6 +185,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Declares a sample UI state struct.
@@ -214,6 +226,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Runs the processor.
@@ -328,6 +343,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Constructs a processor.
@@ -371,6 +389,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Indicates whether the processor is enabled.
@@ -413,6 +434,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Stores sample tags.
@@ -458,6 +482,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines the sample limit.
@@ -498,6 +525,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines sample modes.
@@ -536,6 +566,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Indicates fast mode.
@@ -573,6 +606,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Indicates normal mode.
@@ -610,6 +646,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines a sample value type.
@@ -653,6 +692,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Gets the sample size.
@@ -693,6 +735,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines a callable sample interface.
@@ -738,6 +783,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Constructs sample options.
@@ -783,6 +831,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines a sample index signature.
@@ -824,6 +875,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines a sample annotation.
@@ -863,6 +917,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines the validation policy.
@@ -904,6 +961,9 @@ apis:
       form:
         enabled: false
     applicationModel: stage-only
+    counterpart:
+      status: none
+      targets: []
     description:
       en:
         function: Defines a sample decorator.

@@ -49,8 +49,10 @@ function expectInvalid(label, mutate) {
   assert.equal(valid, false, `${label} should fail closed`);
 }
 
-assert.equal(schema.properties.schemaVersion.const, '1.1.0');
+assert.equal(schema.properties.schemaVersion.const, '2.0.0');
 assert.equal(schema.$defs.apiObject.properties.counterpart.$ref, '#/$defs/counterpart');
+assert.ok(schema.$defs.apiObject.required.includes('counterpart'), 'counterpart must be required');
+assert.equal(schema.$defs.counterpart.additionalProperties, false);
 assert.deepEqual(schema.$defs.counterpart.properties.status.enum, ['bound', 'none']);
 assert.equal(schema.$defs.counterpart.properties.targets.uniqueItems, true);
 assert.deepEqual(schema.$defs.counterpart.properties.targets.items.properties.language.enum, ['c']);
@@ -73,14 +75,14 @@ assert.deepEqual(
 
 expectValid('official metadata example', example);
 
-const counterpartApi = example.apis.find((api) => api.counterpart);
+const counterpartApi = example.apis.find((api) => api.counterpart?.status === 'bound');
 assert.ok(counterpartApi, 'example should contain a counterpart binding');
 assert.equal(counterpartApi.counterpart.status, 'bound');
 assert.deepEqual(counterpartApi.counterpart.targets, [
   {language: 'c', apiId: 'sample.create', differences: ['error-reporting', 'type-mapping']},
 ]);
 
-expectValidCase('optional counterpart may be absent', (data) => {
+expectInvalid('missing counterpart must be rejected', (data) => {
   const api = data.apis.find((item) => item.counterpart);
   delete api.counterpart;
 });
@@ -90,13 +92,13 @@ expectValidCase('confirmed none counterpart', (data) => {
 });
 
 expectInvalid('duplicate counterpart targets describe the same API', (data) => {
-  const api = data.apis.find((item) => item.counterpart);
+  const api = data.apis.find((item) => item.counterpart?.status === 'bound');
   const [firstTarget] = api.counterpart.targets;
   api.counterpart.targets.push(structuredClone(firstTarget));
 });
 
 expectInvalid('same-language counterpart target', (data) => {
-  const api = data.apis.find((item) => item.counterpart);
+  const api = data.apis.find((item) => item.counterpart?.status === 'bound');
   api.counterpart.targets = api.counterpart.targets.map((target) => ({
     ...target,
     language: 'arkts',
