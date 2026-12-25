@@ -5336,11 +5336,12 @@ declare interface LocalizedAlignRuleOptions {
 }
 
 /**
- * 定义链的风格，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
- * > **说明：**
+ * 定义链的风格，支持[attributeModifier]{@link CommonMethod#attributeModifier}()动态设置属性方法。
+ *
+ * >  **说明：**
  * >
- * > 使用链时，RelativeContainer会为链中的相互依赖的组件定义一个大小计算顺序，大小计算完成后再确定使用ChainStyle的位置。
- * > 因此使用SPREAD或PACKED风格时，只以链头组件为锚点进行布局的非链组件A和链中其他节点有相同布局优先级，当组件A的id的字典排序靠前时，此时组件A的alignRules先于链的ChainStyle生效。
+ * >  使用链时，RelativeContainer会为链中的相互依赖的组件定义一个大小计算顺序，大小计算完成后再确定使用ChainStyle的位置。因此使用SPREAD或PACKED风格时，只以链头组件为锚点进行布局的非链组件A和链中其他节点有相同布局优先级，当组件A的id的字典排序靠前时，此时组件A的alignRules先于链的ChainStyle生效。
+ *
  * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -5351,7 +5352,7 @@ declare interface LocalizedAlignRuleOptions {
 declare enum ChainStyle {
 
   /**
-   * 组件在约束锚点间均匀分布。
+   * 组件在约束锚点间均匀分布。详细用法请参考RelativeContainer示例7（设置链）。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -5362,7 +5363,7 @@ declare enum ChainStyle {
   SPREAD,
 
   /**
-   * 除首尾2个子组件的其他组件在约束锚点间均匀分布。
+   * 除首尾2个子组件的其他组件在约束锚点间均匀分布。详细用法请参考RelativeContainer示例7（设置链）。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -5373,7 +5374,7 @@ declare enum ChainStyle {
   SPREAD_INSIDE,
 
   /**
-   * 链内子组件无间隙。
+   * 链内子组件无间隙。详细用法请参考RelativeContainer示例7（设置链）。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -20636,8 +20637,7 @@ declare class CommonMethod<T> {
    *
    * >  **说明：**
    * >
-   * > - 设置expandSafeArea属性进行组件绘制扩展时，建议组件尺寸不要设置固定宽高（百分比除外）。若设置固定宽高或'auto'，则扩展安全区域的方向只支持向上（SafeAreaEdge.TOP）和
-   * > 向起始方向（SafeAreaEdge.START，LTR模式下表示左侧，RTL模式下表示右侧）扩展，且扩展后的组件尺寸保持不变。
+   * > - 设置expandSafeArea属性进行组件绘制扩展时，建议组件尺寸不要设置固定宽高（百分比除外）。若设置固定宽高或'auto'，则扩展安全区域的方向只支持向上（SafeAreaEdge.TOP）和向起始方向（SafeAreaEdge.START，LTR模式下表示左侧，RTL模式下表示右侧）扩展，且扩展后的组件尺寸保持不变。
    * >
    * > - 安全区域不会限制内部组件的布局和大小，不会裁剪内部组件。
    * >
@@ -20646,28 +20646,26 @@ declare class CommonMethod<T> {
    * > - 设置expandSafeArea()时，不传参，走默认值处理；设置expandSafeArea([],[])时，相当于入参是空数组，此时expandSafeArea属性设置无效。
    * >
    * > - 组件设置expandSafeArea生效的条件为：
-   * >  1. type为SafeAreaType.KEYBOARD时默认生效，表现为组件不避让键盘。<br/>
-   * >  2. 设置其他type时，仅当组件边界与安全区域重合，组件才能延伸到安全区域下。例如：设备顶部状态栏高度100，组件在屏幕中的绝对位置需要为0 <= y <= 100。
+   * >   1. type为SafeAreaType.KEYBOARD时默认生效，表现为组件不避让键盘。<br/>
+   *
+   * >   2. 设置其他type时，仅当组件边界与安全区域重合，组件才能延伸到安全区域下。例如：设备顶部状态栏高度为100，组件在屏幕中的绝对位置需要为0 <= y <= 100。
    * >
    * > - 组件延伸到避让区时，在避让区的事件如点击事件等可能会被系统拦截，优先给状态栏等系统组件响应。
    * >
-   * > - 滚动类容器内的组件不建议设置expandSafeArea属性。如果设置，需要按照组件嵌套关系，将当前节点到滚动类祖先容器间的所有直接节点设置expandSafeArea属性，
-   * 否则expandSafeArea属性在滚动后可能会失效。写法参考[示例7](#示例7滚动类容器扩展安全区)。
+   * > - 滚动类容器内的组件不建议设置expandSafeArea属性。如果设置，需要按照组件嵌套关系，将当前节点到滚动类祖先容器间的所有直接节点设置expandSafeArea属性，否则expandSafeArea属性在滚动后可能会失效。写法参考示例7。
    * >
    * > - expandSafeArea属性仅作用于当前组件，不会向父组件或子组件传递，因此开发者需为所有相关组件单独配置该属性。
    * >
-   * > - 同时设置expandSafeArea和position属性时，position属性会优先生效，expandSafeArea属性会后生效。
-   * 对于未设置position、offset等绘制属性的组件，如果其边界未与避让区重叠，设置expandSafeArea属性将不生效，如弹窗和半模态组件。
+   * > - 同时设置expandSafeArea和position属性时，position属性会优先生效，expandSafeArea属性会后生效。对于未设置position、offset等绘制属性的组件，如果其边界未与避让区重叠，设置expandSafeArea属性将不生效，如弹窗和半模态组件。
    * >
    * > - 对于expandSafeArea属性无法生效的场景，若要将组件部署在避让区，需要手动调整组件的坐标。
    *
-   * @param { Array<SafeAreaType> } types - 配置扩展安全区域的类型。默认值包含SafeAreaType.CUTOUT，
-   * 但未添加[Metadata](docroot:../../apis-ability-kit/js-apis-bundleManager-metadata.md)配置项时，页面不避让挖孔，CUTOUT类型不生效。
-   * <br>默认值：[SafeAreaType.SYSTEM, SafeAreaType.CUTOUT, SafeAreaType.KEYBOARD] 
-   * <br>非法值：按默认值处理。
-   * @param { Array<SafeAreaEdge> } edges - 配置扩展安全区域的边缘，默认扩展至所有避让区域。
-   * <br>默认值：[SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM, SafeAreaEdge.START, SafeAreaEdge.END]。
-   * <br>非法值：按默认值处理。
+   * @param { Array<SafeAreaType> } types - 配置扩展安全区域的类型。默认值包含SafeAreaType.CUTOUT，但未添加Metadata配置项时，页面不避让挖孔，CUTOUT类型不生效。<br/>
+   *     默认值：[SafeAreaType.SYSTEM, SafeAreaType.CUTOUT, SafeAreaType.KEYBOARD] <br/>
+   *     非法值：按默认值处理。
+   * @param { Array<SafeAreaEdge> } edges - 配置扩展安全区域的边缘，默认扩展至所有避让区域。<br/>
+   *     默认值：[SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM, SafeAreaEdge.START, SafeAreaEdge.END]。<br/>
+   *     非法值：按默认值处理。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -23680,21 +23678,13 @@ declare class CommonMethod<T> {
   visibility(value: Visibility): T;
 
   /**
-   * 设置组件在父容器剩余空间中所占的比例。仅作为Flex、Column、Row和DynamicLayout容器的子组件时支持设置此属性。
-   * 设置后组件会根据比例扩展占据父容器的剩余空间。当父容器为Column、Row时，需设置主轴方向的尺寸。
-   * Column和Row在未设置主轴尺寸（width/height/size）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，
-   * 此时可能影响flexGrow的剩余空间分配效果。设置该属性会触发二次布局，
-   * 在对性能有严格要求的场景下建议使用[layoutWeight()]{@link CommonMethod#layoutWeight}替代。
+   * 设置组件在父容器剩余空间中所占的比例。仅作为Flex、Column、Row和DynamicLayout容器的子组件时支持设置此属性。设置后组件会根据比例扩展占据父容器的剩余空间。当父容器为Column、Row时，需设置主轴方向的尺寸。Column和Row在未设置主轴尺寸（width/height/size）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，此时可能影响flexGrow的剩余空间分配效果。设置该属性会触发二次布局，在对性能有严格要求的场景下建议使用[layoutWeight()]{@link CommonMethod#layoutWeight}替代。
    *
-   * @param { number } value - 设置父容器在主轴方向（行布局为水平方向，列布局为垂直方向）
-   *     上的剩余空间分配给此属性所在组件的比例。值为0表示不参与剩余空间分配，保持原有尺寸；值大于0时，
-   *     按照比例分配父容器的剩余空间，值越大分配的空间越多。<br/>
+   * @param { number } value - 设置父容器在主轴方向（行布局为水平方向，列布局为垂直方向）上的剩余空间分配给此属性所在组件的比例。值为0表示不参与剩余空间分配，保持原有尺寸；值大于0时，按照比例分配父容器的剩余空间，值越大分配的空间越多。<br/>
    *     取值范围：[0, +∞)<br/>
    *     默认值：0<br/>
-   *     父容器为[Column]{@link @global:Column}、[Row]{@link @global:Row}时，需设置主轴方向的尺寸（[width()]{@link CommonMethod#width}/[height()]{@link CommonMethod#height}/[size()]{@link CommonMethod#size}），
-   *     否则可能影响flexGrow的剩余空间分配效果。<br/>
-   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围，
-   *     当flexGrow扩展后的组件尺寸超出constraintSize的最大限制时，会被constraintSize约束。<br/>
+   *     父容器为[Column]{@link @global:Column}、[Row]{@link @global:Row}时，需设置主轴方向的尺寸（[width()]{@link CommonMethod#width}/[height()]{@link CommonMethod#height}/[size()]{@link CommonMethod#size}），否则可能影响flexGrow的剩余空间分配效果。<br/>
+   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围，当flexGrow扩展后的组件尺寸超出constraintSize的最大限制时，会被constraintSize约束。<br/>
    *     设置异常值时，该属性为默认值。
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -23707,27 +23697,16 @@ declare class CommonMethod<T> {
   flexGrow(value: number): T;
 
   /**
-   * 设置父容器空间不足时，压缩尺寸分配给此属性所在组件的比例。仅作为Flex、Column、
-   * Row和DynamicLayout容器的子组件时支持设置此属性。当父容器为Column、Row时，
-   * 父容器需设置主轴方向的尺寸（即width/height/size），此时flexShrink才生效。
-   * Column和Row在未设置主轴尺寸（width/height/size）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，
-   * 此时flexShrink不生效。设置该属性会触发二次布局，在对性能有严格要求的场景下建议使用
-   * [layoutWeight()]{@link CommonMethod#layoutWeight}替代。
+   * 设置父容器空间不足时，压缩尺寸分配给此属性所在组件的比例。仅作为Flex、Column、Row和DynamicLayout容器的子组件时支持设置此属性。当父容器为Column、Row时，父容器需设置主轴方向的尺寸（即width/height/size），此时flexShrink才生效。Column和Row在未设置主轴尺寸（width/height/size）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，此时flexShrink不生效。设置该属性会触发二次布局，在对性能有严格要求的场景下建议使用[layoutWeight()]{@link CommonMethod#layoutWeight}替代。
    *
    * >  **说明：**
    * >
-   * >  使用[getInspectorByKey()]{@link getInspectorByKey}获取flexShrink属性时，如果该节点未设置flexShrink属性，
-   * > 默认返回1（与Flex容器的默认值一致，与Column、Row容器的默认值0不同）。
+   * >  使用[getInspectorByKey()]{@link getInspectorByKey}获取flexShrink属性时，如果该节点未设置flexShrink属性，默认返回1（与Flex容器的默认值一致，与Column、Row容器的默认值0不同）。
    *
-   * @param { number } value - 设置父容器空间不足时，压缩尺寸分配给此属性所在组件的比例。值为0表示该组件不参与压缩；
-   *     值大于0时，按照比例压缩，值越大压缩量越大。<br/>
+   * @param { number } value - 设置父容器空间不足时，压缩尺寸分配给此属性所在组件的比例。值为0表示该组件不参与压缩；值大于0时，按照比例压缩，值越大压缩量越大。<br/>
    *     父容器为[Column]{@link @global:Column}、[Row]{@link @global:Row}时，默认值：0，取值范围：[0, +∞)。<br/>
    *     父容器为[Flex]{@link @global:Flex}时，默认值：1，取值范围：[0, +∞)。<br/>
-   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围。
-   *     [Column]{@link @global:Column}和[Row]{@link @global:Row}即使设置了
-   *     [constraintSize()]{@link CommonMethod#constraintSize}，在父容器未设置主轴尺寸（
-   *     [width()]{@link CommonMethod#width}/[height()]{@link CommonMethod#height()}/[size()]{@link CommonMethod#size}）
-   *     时仍遵守默认布局行为，在主轴上自适应子组件尺寸，此时flexShrink不生效。<br/>
+   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围。[Column]{@link @global:Column}和[Row]{@link @global:Row}即使设置了[constraintSize()]{@link CommonMethod#constraintSize}，在父容器未设置主轴尺寸（[width()]{@link CommonMethod#width}/[height()]{@link CommonMethod#height()}/[size()]{@link CommonMethod#size}）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，此时flexShrink不生效。<br/>
    *     设置异常值时，该属性为默认值。
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -23740,19 +23719,14 @@ declare class CommonMethod<T> {
   flexShrink(value: number): T;
 
   /**
-   * 设置组件的基准尺寸。仅作为Flex、Column、Row和DynamicLayout容器的子组件时支持设置此属性。
-   * 设置后组件会以该基准尺寸作为初始尺寸参与布局计算。当父容器为Column、Row时，需设置主轴方向的尺寸。
-   * Column和Row在未设置主轴尺寸（width/height/size）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，
-   * 此时可能影响flexBasis的效果。
+   * 设置组件的基准尺寸。仅作为Flex、Column、Row和DynamicLayout容器的子组件时支持设置此属性。设置后组件会以该基准尺寸作为初始尺寸参与布局计算。当父容器为Column、Row时，需设置主轴方向的尺寸。Column和Row在未设置主轴尺寸（width/height/size）时仍遵守默认布局行为，在主轴上自适应子组件尺寸，此时可能影响flexBasis的效果。
    *
    * @param { number | string } value - 设置组件在父容器主轴方向上的基准尺寸。<br/>
    *     默认值：'auto'（表示组件在主轴方向上的基准尺寸为组件原本的大小）。<br/>
-   *     string类型：不允许设置百分比字符串。可选值：可以转化为数字的字符串（如'10'）、带长度单位的字符串（如'10px'）
-   *     或'auto'。传入不符合要求的字符串时，按默认值'auto'处理。<br/>
+   *     string类型：不允许设置百分比字符串。可选值：可以转化为数字的字符串（如'10'）、带长度单位的字符串（如'10px'）或'auto'。传入不符合要求的字符串时，按默认值'auto'处理。<br/>
    *     number：取值范围(0,+∞)，单位为vp（virtual pixel，虚拟像素）。<br/>
    *     设置异常值时，该属性按默认值'auto'处理。<br/>
-   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围，
-   *     当flexBasis设置的基准尺寸超出constraintSize的限制范围时，会被constraintSize约束。
+   *     [constraintSize()]{@link CommonMethod#constraintSize}限制组件的尺寸范围，当flexBasis设置的基准尺寸超出constraintSize的限制范围时，会被constraintSize约束。
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -23763,17 +23737,14 @@ declare class CommonMethod<T> {
   flexBasis(value: number | string): T;
 
   /**
-   * 子组件在父容器交叉轴（与主轴垂直的方向）的对齐格式，设置后会覆盖父容器的alignItems设置。仅Flex、Column、Row、
-   * DynamicLayout和GridRow容器支持此属性。
+   * 子组件在父容器交叉轴（与主轴垂直的方向）的对齐格式，设置后会覆盖父容器的alignItems设置。仅[Flex]{@link @global:Flex}、Column、Row、DynamicLayout和GridRow容器支持此属性。
+   *
    * > **说明：**
    * >
    * > 当父容器为[Flex]{@link @global:Flex}时，alignSelf仅在父容器设置FlexWrap.NoWrap时生效；设置FlexWrap.Wrap或FlexWrap.WrapReverse时不生效。
    *
-   * @param { ItemAlign } value - 子组件在父容器交叉轴的对齐格式，会覆盖[Flex]{@link @global:Flex}、
-   *     [Column]{@link @global:Column}、[Row]{@link @global:Row}、[DynamicLayout]{@link @ohos.arkui.components.ArkDynamicLayout}、[GridRow]{@link @global:GridRow}
-   *     布局容器中的alignItems设置。当子组件需要与父容器中其他子组件不同的对齐方式时使用（典型场景：
-   *     父容器中大部分子组件居中对齐，但某个子组件需要顶部或底部对齐；或需要为单个子组件指定特殊的对齐方式）。<br/>
-   *     [GridCol]{@linkGridCol}可以绑定alignSelf属性来改变它自身在交叉轴方向上的布局。<br/>
+   * @param { ItemAlign } value - 子组件在父容器交叉轴的对齐格式，会覆盖[Flex]{@link @global:Flex}、[Column]{@link @global:Column}、[Row]{@link @global:Row}、[DynamicLayout]{@link @ohos.arkui.components.ArkDynamicLayout}、[GridRow]{@link @global:GridRow}布局容器中的alignItems设置。当子组件需要与父容器中其他子组件不同的对齐方式时使用（典型场景：父容器中大部分子组件居中对齐，但某个子组件需要顶部或底部对齐；或需要为单个子组件指定特殊的对齐方式）。<br/>
+   *     [GridCol]{@link GridCol}可以绑定alignSelf属性来改变它自身在交叉轴方向上的布局。<br/>
    *     默认值：ItemAlign.Auto（表示继承父容器的对齐设置）
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -27572,7 +27543,7 @@ declare interface GeometryInfo extends SizeResult {
 declare interface Layoutable {
 
   /**
-   * 子组件测量后的尺寸信息。
+   * 子组件测量后的尺寸信息。<br/>
    * 单位：vp
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full

@@ -1027,6 +1027,9 @@ interface SegmentButtonItemOptionsConstructorOptions {
 
 /**
  * 分段按钮中的按钮选项。
+ * >**说明：**
+ * >
+ * >未选中态的图标`icon`和选中态的图标`selectedIcon`都需设置，单独设置无效。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

@@ -191,13 +191,11 @@ interface ColumnLayoutAlgorithmOptions {
 }
  
 /**
- * 垂直方向线性布局算法类，用于实现子组件的垂直线性排列。适用于需要垂直排列子组件的场景，如纵向列表、垂直堆叠的表单项、
- * 垂直菜单等。支持设置子组件间距、水平对齐方式、垂直对齐方式和排列方向，提供类似Column组件的布局能力。
+ * 垂直方向线性布局算法类，用于实现子组件的垂直线性排列。适用于需要垂直排列子组件的场景，如纵向列表、垂直堆叠的表单项、垂直菜单等。支持设置子组件间距、水平对齐方式、垂直对齐方式和排列方向，提供类似Column组件的布局能力。
  *
  * > **说明：**
  * >
- * > ColumnLayoutAlgorithm类对象可以作为[DynamicLayout]{@link @ohos.arkui.components.ArkDynamicLayout}组件的入参指定布局
- * > 算法。
+ * > ColumnLayoutAlgorithm类对象可以作为[DynamicLayout]{@link @ohos.arkui.components.ArkDynamicLayout}组件的入参指定布局算法。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -267,10 +265,8 @@ export class ColumnLayoutAlgorithm implements LayoutAlgorithm {
      */
     @Trace public justifyContent?: FlexAlign;
     /**
-     * 子组件在垂直方向上的排列是否反转。取值为true表示子组件在垂直方向上反转排列。垂直方向不受通用属性direction影响。取值为false表示子组件在垂直方向上正序排列。
-     * 
-     * 默认值：false 
-     * 
+     * 子组件在垂直方向上的排列是否反转。取值为true表示子组件在垂直方向上反转排列。垂直方向不受通用属性direction影响。取值为false表示子组件在垂直方向上正序排列。<br/>
+     * 默认值：false <br/>
      * 非法值：按默认值处理。
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -356,13 +352,11 @@ interface RowLayoutAlgorithmOptions {
 }
  
 /**
- * 水平方向线性布局算法类，用于实现子组件的水平线性排列。适用于需要水平排列子组件的场景，如横向列表、工具栏、标签栏、
- * 操作按钮组等。支持设置子组件间距、垂直对齐方式、水平对齐方式和排列方向，提供类似Row组件的布局能力。
+ * 水平方向线性布局算法类，用于实现子组件的水平线性排列。适用于需要水平排列子组件的场景，如横向列表、工具栏、标签栏、操作按钮组等。支持设置子组件间距、垂直对齐方式、水平对齐方式和排列方向，提供类似Row组件的布局能力。
  *
  * > **说明：**
  * >
- * > RowLayoutAlgorithm类对象可以作为[DynamicLayout]{@link @ohos.arkui.components.ArkDynamicLayout}组件的入参指定布局算
- * > 法。
+ * > RowLayoutAlgorithm类对象可以作为[DynamicLayout]{@link @ohos.arkui.components.ArkDynamicLayout}组件的入参指定布局算法。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

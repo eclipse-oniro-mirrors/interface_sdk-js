@@ -157,9 +157,9 @@ declare class LineAttribute extends CommonShapeMethod<LineAttribute> {
   /**
    * 设置直线终点坐标点（相对于Line组件绘制区域的左上角原点），支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法，异常值按照默认值处理。
    *
-   * @param { Array<any> } value - 直线终点坐标点（相对于Line组件绘制区域的左上角原点），单位vp。数组格式为[x坐标, y坐标]，数组长度必须为2，元素应为Length类型。
-   *     <br>默认值：[0, 0] 
-   *     <br>异常值undefined和null按照默认值处理。
+   * @param { Array<any> } value - 直线终点坐标点（相对于Line组件绘制区域的左上角原点），单位vp。数组格式为[x坐标, y坐标]，数组长度必须为2，元素应为Length类型。<br/>
+   *     默认值：[0, 0] <br/>
+   *     异常值undefined和null按照默认值处理。
    * @returns { LineAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
