@@ -17,6 +17,7 @@
  * @file
  * @kit DistributedServiceKit
  */
+import softbusBase from '@ohos.distributed.softbusBase';
 
 /*** if arkts dynamic */
 import cooperate from '@ohos.cooperate';
@@ -44,3 +45,8 @@ export {
   distributedDeviceManager, abilityConnectionManager
 };
 /*** endif */
+
+export { 
+  cooperate, deviceManager, distributedDeviceManager, hardwareManager, abilityConnectionManager, linkEnhance,
+  DistributedExtensionAbility, DistributedExtensionContext, proxyChannelManager, softbusBase
+};
