@@ -2559,6 +2559,7 @@ declare namespace inputMethodEngine {
      * 1.the edit box is not focused. 2.no edit box is bound to current input method application.
      * 3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800011 - text preview not supported.
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2575,6 +2576,7 @@ declare namespace inputMethodEngine {
      * 1.the edit box is not focused. 2.no edit box is bound to current input method application.
      * 3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800011 - text preview not supported.
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2749,6 +2751,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
      *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
      *     3.ipc由于传输数据量过大或其他原因导致失败。
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2770,6 +2773,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
      *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
      *     3.ipc由于传输数据量过大或其他原因导致失败。
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2791,6 +2795,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
      *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
      *     3.ipc由于传输数据量过大或其他原因导致失败。
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2812,6 +2817,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - 输入法客户端错误。可能原因：
      *     1.编辑框没有焦点。2.当前输入法应用没有绑定编辑框。
      *     3.ipc由于传输数据量过大或其他原因导致失败。
+     * @throws { BusinessError } 12800016 - 输入法客户端不可编辑。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5277,25 +5283,29 @@ declare namespace inputMethodEngine {
    *     如果未指定，则代理所有编辑框模式。
    *     如果再次调用并传入不同的选项，新选项将生效（后设置的覆盖先设置的）。
    *     <br>默认值：缺省行为：代理所有编辑框。
-   * @returns { Promise<void> } 返回无值的 Promise
-   * @throws { BusinessError } 12800027 - The caller is not a focused application.
-   * @throws { BusinessError } 12800028 - The input method extension is not allowed.
-   * @syscap SystemCapability.MiscServices.InputMethodFramework
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  function registerInAppProxyIme(options?: RegisterOptions): Promise<void>;
+     * @returns { Promise<void> } 返回无值的 Promise
+     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
+     * a system error, such as null pointer, IPC exception.
+     * @throws { BusinessError } 12800027 - The caller is not a focused application.
+     * @throws { BusinessError } 12800028 - The input method extension is not allowed.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    function registerInAppProxyIme(options?: RegisterOptions): Promise<void>;
 
   /**
    * 取消由 [registerInAppProxyIme]{@link inputMethodEngine.registerInAppProxyIme} 注册的代理输入法。此 API 具有幂等性：即使未注册任何代理，它也会返回
    * 成功。
    *
-   * @returns { Promise<void> } 返回无值的 Promise。
-   * @syscap SystemCapability.MiscServices.InputMethodFramework
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  function unregisterInAppProxyIme(): Promise<void>;
+     * @returns { Promise<void> } 返回无值的 Promise。
+     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
+     * a system error, such as null pointer, IPC exception.
+     * @syscap SystemCapability.MiscServices.InputMethodFramework
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    function unregisterInAppProxyIme(): Promise<void>;
 
   /**
    * 获取一个[ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility}实例。
