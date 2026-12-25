@@ -3420,7 +3420,7 @@ declare namespace webview {
          * 设置网页静音。
          *
          * @param { boolean } mute - 表示是否将网页设置为静音状态。<br>true表示将网页设置为静音状态，false表示将网页取消静音状态。
-         * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
          * <br>2. Incorrect parameter types; 3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
