@@ -924,7 +924,7 @@ declare namespace collections {
      *
      * @param { T } searchElement - 要搜索的值。
      * @param { number } [fromIndex] - 开始搜索的索引。默认值为ArkTS Array长度减1（即从末尾开始）。如果索引大于或等于
-     *     ArkTS Array的长度，则从末尾开始往前查找。如果传入负数，则指代
+     *     ArkTS Array的长度，则返回**-1**。如果传入负数，则指代
      *     **fromIndex + array.length**位置的下标。
      * @returns { number } 元素最后一次出现的索引；如果不存在，则返回**-1**。
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
@@ -2594,11 +2594,11 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * 返回ArkTS Uint8ClampedArray实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
+     * 返回ArkTS Uint8ClampedArray实例中最后一次出现searchElement的索引，如果对象不包含，则为-1。
      *
      * @param { number } searchElement - 待索引的值。
-     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Uint8ClampedArray长度减1（即从末尾开始）。如果索引大于等于ArkTS Uint8ClampedArray的长度，
-     * 则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
+     * @param { number } [fromIndex] - 从后到前搜索的起始下标。默认值为ArkTS Uint8ClampedArray的长度减1。如果提供的下标值是负数，则被当做距离数组尾部的偏移。
+     * 如果fromIndex的值导致搜索区间和数组范围没有重叠，则返回-1。
      * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回-1。
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3197,12 +3197,12 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * 返回ArkTS Uint8Array实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
+     * 返回ArkTS Uint8Array实例中最后一次出现指定值的索引。
      *
      * @param { number } searchElement - 待索引的值。
-     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Uint8Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Uint8Array的长度，
-     * 则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
-     * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回-1。
+     * @param { number } [fromIndex] - 搜索的起始下标。默认值为ArkTS Uint8Array长度减1（即从末尾开始）。如果下标大于等于ArkTS Uint8Array的长度，
+     *     则返回**-1**。如果传入负数，则从后到前从ArkTS Uint8Array末尾开始搜索。
+     * @returns { number } 该值最后一次出现的索引。如果未找到该值，则返回**-1**。
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
      * @syscap SystemCapability.Utils.Lang
@@ -5563,12 +5563,12 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * 返回ArkTS Uint32Array实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
+     * 返回ArkTS Uint32Array实例中最后一次出现给定元素的索引，如果不存在，则返回**-1**。
      *
      * @param { number } searchElement - 待索引的值。
-     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Uint32Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Uint32Array的长度，
-     * 则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
-     * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回-1。
+     * @param { number } [fromIndex] - 搜索的起始下标。默认值为ArkTS Uint32Array长度减1（即从末尾开始）。如果下标大于等于ArkTS Uint32Array的长度，
+     *     则返回**-1**。如果传入负数，则从ArkTS Uint32Array的末尾开始向前搜索。
+     * @returns { number } 数组中给定元素的最后一个索引；如果不存在，则返回**-1**。
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
      * @syscap SystemCapability.Utils.Lang
