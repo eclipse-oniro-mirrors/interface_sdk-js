@@ -137,7 +137,7 @@ apis:
 | `specRefs` | 否 | 关联 AC / BR / SC |
 | `confirmation` | 否 | 事实性字段确认记录 |
 | `attributionParts` | 否 | 归属部件 |
-| `tagType` / `parentArkTs` | 否 | ArkTS 动静态标记 |
+| `tagType` / `parentArkTs` | 否 | ArkTS 动静态标记；`tagType` 五个取值（`dynamic-and-static` / `dynamic` / `static` / `dynamic-only` / `static-only`）的语义见 [AGENTS-arkts-sta.md](./AGENTS-arkts-sta.md) §8.4 |
 
 `counterpart` 的 ArkTS 元数据表示如下：
 

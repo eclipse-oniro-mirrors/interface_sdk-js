@@ -33,8 +33,8 @@ SDK packaging rules:
 | `@since` 标记 | 含义 |
 |---------------|------|
 | `@since N dynamic&static` | 动静态**共用一套 API 声明**——该声明既是动态 API 也是静态 API，打包时同时进入两套 SDK |
-| `@since N static` | 仅 ArkTS-Sta API（该声明只进入 ArkTS-Sta SDK） |
-| `@since N dynamic` | 仅动态 API（该声明只进入动态类型 SDK） |
+| `@since N static` | 该声明只进入 ArkTS-Sta SDK；同一能力可能另有 `@since N dynamic` 的配对声明，详见 §8.4 |
+| `@since N dynamic` | 该声明只进入动态类型 SDK；同一能力可能另有 `@since N static` 的配对声明，详见 §8.4 |
 | `@since N` | 仅动态 API（仅针对存量接口，新增接口禁止使用此声明方式） |
 
 > **关键理解**：`@since N dynamic&static` 不是"动态一套声明 + 静态一套声明"，而是**一套声明同时服务动态和静态两个 SDK**。只有当动静态接口定义无法直接复用时，才拆分为各自独立的声明。
@@ -540,8 +540,8 @@ export @interface Retention {
 | 标记 | 含义 |
 |------|------|
 | `@since N dynamic&static` | **一套声明同时服务动态和静态 SDK**，打包时该声明同时进入两套 SDK（优先使用） |
-| `@since N static` | 仅 ArkTS-Sta API，该声明只进入 ArkTS-Sta SDK |
-| `@since N dynamic` | 仅动态 API，该声明只进入动态类型 SDK |
+| `@since N static` | 该声明只进入 ArkTS-Sta SDK；同一能力可能另有 `@since N dynamic` 的配对声明，详见 §8.4 |
+| `@since N dynamic` | 该声明只进入动态类型 SDK；同一能力可能另有 `@since N static` 的配对声明，详见 §8.4 |
 | `@since N` | 仅动态 API（**仅针对存量接口，新增接口禁止使用**） |
 
 > **关键区别**：`dynamic&static` 是一套声明复用，不是动态和静态各自一套声明。`dynamic` 和 `static` 各自标记的声明是独立的，只进入各自的 SDK。
@@ -567,6 +567,30 @@ SDK 打包发布后，工具会根据设计态标记拆分：
  */
 recoverAssets(assets: Array<PhotoAsset>): void;
 ```
+
+### 8.4 `tagType` 取值语义
+
+API metadata 用 `tagType` 表达每个 API 的动静态归属。五个取值的含义：
+
+| `tagType` | 含义 | 配对声明 |
+|---|---|---|
+| `dynamic-and-static` | ArkTS-Dyn API 与 ArkTS-Sta API **复用同一套声明**，打包时该声明同时进入两套 SDK | 不需要，自身即两用 |
+| `dynamic` | 本条声明是 ArkTS-Dyn API；同一能力**必须**另有一条 ArkTS-Sta 声明与之配对。两种语法存在差异，这两条声明无法复用同一套定义 | 必须存在 `static` 声明 |
+| `static` | 本条声明是 ArkTS-Sta API；同一能力**必须**另有一条 ArkTS-Dyn 声明与之配对 | 必须存在 `dynamic` 声明 |
+| `dynamic-only` | 该能力**只**提供 ArkTS-Dyn API，不提供 ArkTS-Sta API | 无 |
+| `static-only` | 该能力**只**提供 ArkTS-Sta API，不提供 ArkTS-Dyn API | 无 |
+
+`tagType` 与设计态 `@since` 标记的对应关系：
+
+| `tagType` | 设计态 `@since` 标记 |
+|---|---|
+| `dynamic-and-static` | `@since N dynamic&static` |
+| `dynamic` | `@since N dynamic`，且存在配对的 `@since N static` 声明 |
+| `static` | `@since N static`，且存在配对的 `@since N dynamic` 声明 |
+| `dynamic-only` | `@since N dynamic`，且不存在配对声明 |
+| `static-only` | `@since N static`，且不存在配对声明 |
+
+> **注意**：`@since N dynamic` / `@since N static` 只说明**该条声明进入哪套 SDK**，不说明该能力是否另有配对声明。因此区分 `dynamic` 与 `dynamic-only`（以及 `static` 与 `static-only`）时，必须结合配对声明是否存在来判断，不能只看单条声明的 `@since` 标记。
 
 ---
 
