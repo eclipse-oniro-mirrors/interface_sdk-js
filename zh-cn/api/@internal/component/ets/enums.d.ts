@@ -6794,7 +6794,7 @@ declare enum ImmersiveStrategy {
   AVOID_FLOAT_NAV = 1,
 
   /**
-   * 将Grid组件的裁剪内容扩展到安全区域。
+   * 将Grid组件的裁剪内容扩展至安全区域，若在Grid组件上显式设置了clipContent，则显式设置优先于该配置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6805,7 +6805,7 @@ declare enum ImmersiveStrategy {
   GRID_EXPAND_SAFE_AREA = 2,
 
   /**
-   * 将List组件的裁剪内容扩展到安全区域。
+   * 将List组件的裁剪内容扩展至安全区域，若在List组件上显式设置了clipContent，则显式设置优先于该配置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6816,7 +6816,7 @@ declare enum ImmersiveStrategy {
   LIST_EXPAND_SAFE_AREA = 3,
 
   /**
-   * 将Scroll组件的裁剪内容扩展到安全区域。
+   * 将Scroll组件的裁剪内容扩展至安全区域，若在Scroll组件上显式设置了clipContent，则显式设置优先于该配置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6827,7 +6827,7 @@ declare enum ImmersiveStrategy {
   SCROLL_EXPAND_SAFE_AREA = 4,
 
   /**
-   * 将WaterFlow组件的裁剪内容扩展到安全区域。
+   * 将WaterFlow组件的裁剪内容扩展至安全区域，若在WaterFlow组件上显式设置了clipContent，则显式设置优先于该配置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6838,7 +6838,7 @@ declare enum ImmersiveStrategy {
   WATER_FLOW_EXPAND_SAFE_AREA = 5,
 
   /**
-   * 避让窗口控制按钮，即关闭、最小化和缩放按钮。
+   * 在自由窗口状态下，通过setWindowDecorVisible接口隐藏窗口标题栏时，设置此策略避让窗口三键，即窗口右上角的窗口最大化/还原、窗口最小化和关闭窗口三个按钮。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6866,7 +6866,7 @@ declare enum ImmersiveStrategy {
   BIND_SHEET_EXPAND_SAFE_AREA = 7,
 
   /**
-   * 将Navigation/NavDestination组件的标题栏和工具栏扩展为内容区的安全区域。
+   * 将Navigation/NavDestination组件的标题栏和工具栏扩展为内容区的安全区域，若在Navigation/NavDestination组件上显式设置了标题栏或工具栏样式，则显式设置优先于该配置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6877,7 +6877,7 @@ declare enum ImmersiveStrategy {
   NAVIGATION_EXPAND_SAFE_AREA = 8,
 
   /**
-   * 将Tabs组件的TabBar扩展为内容区的安全区域。
+   * 将Tabs组件的TabBar扩展为内容区的安全区域。通过UIContext.applyDefaultImmersiveStrategy应用此策略后，未显式设置barOverlap的Tabs默认使用BarOverlapMode.SAFE_AREA_PADDING模式。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

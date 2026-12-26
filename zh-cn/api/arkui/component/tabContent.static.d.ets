@@ -539,7 +539,7 @@ export declare class TabBarSymbol {
 }
 
 /**
- * TabBar标记的类型。
+ * 信息标记显示内容的联合类型。
  *
  * @unionmember { int }
  * @unionmember { ResourceStr }
@@ -550,7 +550,7 @@ export declare class TabBarSymbol {
 export type TabBarBadgeType = int | ResourceStr;
 
 /**
- * 表示选项卡栏标记样式对象。
+ * 页签信息标记样式对象。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -559,7 +559,7 @@ export type TabBarBadgeType = int | ResourceStr;
 export declare interface TabBarBadgeStyle {
 
   /**
-   * 标记值。如果不设置此参数或设置为**undefined**，则标记显示为无内容的圆点。
+   * 信息标记内容。未设置或设置为undefined时，信息标记显示为无内容的圆点。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -568,8 +568,7 @@ export declare interface TabBarBadgeStyle {
   value?: TabBarBadgeType;
 
   /**
-   * 标记的最大数量。当标记值超过此计数时，标记显示后面的最大计数和加号。
-   * 取值限定为整数。
+   * 信息标记内容显示的最大数量。该属性只在value为number类型时生效，未设置时不限制最大数量，按实际value显示。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -854,9 +853,9 @@ export declare class BottomTabBarStyle {
    */
   iconStyle(style: TabBarIconStyle): BottomTabBarStyle;
   /**
-   * 设置底部选项卡的标记样式。如果不设置该参数，则不显示标记。
+   * 设置底部页签的信息标记样式。未设置时不显示信息标记。
    *
-   * @param { TabBarBadgeStyle } badgeStyle - 底部标签的标记样式。
+   * @param { TabBarBadgeStyle } badgeStyle - 底部页签的信息标记样式。
    * @returns { BottomTabBarStyle } 底部标签栏的样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -866,7 +865,7 @@ export declare class BottomTabBarStyle {
 }
 
 /**
- * 标题字体样式的枚举。
+ * 分组标题字体样式枚举。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -893,7 +892,7 @@ export declare enum SidebarSectionTitleStyle {
 }
 
 /**
- * 定义带有标题的侧边栏部分分组。
+ * 侧边页签栏分组对象，用于将页签按标题归类展示。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -901,7 +900,7 @@ export declare enum SidebarSectionTitleStyle {
  */
 export declare interface SidebarSection {
   /**
-   * 分组标题。
+   * 分组标题，文本显示在被分组页签的上方，设置相同标题的页签会归类到同一组。设置空字符串时，该页签不属于任何分组。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -910,8 +909,7 @@ export declare interface SidebarSection {
   title: ResourceStr;
 
   /**
-   * 侧边栏分组的排序顺序。
-   * 取值限定为整数。
+   * 分组的排序序号，序号越小排序越靠前。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -920,7 +918,7 @@ export declare interface SidebarSection {
   order?: int;
 
   /**
-   * 标题的字体样式。
+   * 分组标题的字体样式。默认值：SidebarSectionTitleStyle.STANDARD
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1046,9 +1044,9 @@ export declare interface TabContentAttribute extends CommonMethod {
    */
   default tabBarVisibility(visibility: TabVisibility, displayMode: TabBarDisplayMode | undefined): this;
   /**
-   * 设置该TabContent所属的侧边栏分组。
+   * 设置该TabContent所属的侧边页签栏分组，用于将页签按标题归类的形式展示。未通过该接口设置时，该页签不属于任何分组。
    *
-   * @param { SidebarSection | undefined } value - 侧边栏分组。
+   * @param { SidebarSection | undefined } value - 侧边页签栏分组信息。设置undefined时，该页签不属于任何分组。
    * @returns { TabContentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1057,11 +1055,9 @@ export declare interface TabContentAttribute extends CommonMethod {
   default sidebarSection(value: SidebarSection | undefined): this;
 
   /**
-   * 标记该TabContent为不可回收。配置Tabs.cachedMaxCount时，如果tabContent的*keepAlive*设置为true，
-   * 即使tabContent超出缓存范围，也不会被缓存机制销毁。
+   * 标记该TabContent为不可回收状态。当配置了[cachedMaxCount]{@link TabsAttribute#cachedMaxCount}时，若该TabContent的keepAlive设置为true，即使其超出缓存范围，也不会被缓存机制销毁。未通过该接口设置时，标记该TabContent为可回收状态。
    *
-   * @param { boolean | undefined } keepAlive - 是否保持该TabContent存活且不可回收。<br/>传入**undefined**时，
-   *     该属性恢复为默认值（**false**）。<br/>默认值：**false**。
+   * @param { boolean | undefined } keepAlive - 是否将该TabContent保持为常驻不可回收状态。设置为true时该TabContent不会被缓存机制销毁，设置为false时会被缓存机制销毁。设置undefined时恢复默认值false。
    * @returns { TabContentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
