@@ -76,7 +76,7 @@ export declare enum OperationType {
 }
 
 /**
- * 声明OperationOption类型。
+ * 配置子标题栏操作项的显示内容、操作回调及无障碍信息。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform [since 18]
@@ -191,7 +191,7 @@ export declare class OperationOption {
 }
 
 /**
- * 声明SelectOption类型。
+ * 配置子标题栏下拉选择框的选项、选中项和选择回调。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform [since 18]
@@ -294,7 +294,7 @@ export declare class SelectOptions {
 }
 
 /**
- * 声明SymbolOptions类型。
+ * 配置子标题栏符号图标的颜色、字号、字重、渲染策略和动效策略。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform [since 18]

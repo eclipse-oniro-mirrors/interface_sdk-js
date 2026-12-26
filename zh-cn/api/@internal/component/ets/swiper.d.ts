@@ -528,7 +528,7 @@ declare class DotIndicator extends Indicator<DotIndicator> {
   /**
    * 设置导航点图标。
    *
-   * @param { Array<IndicatorIconInfo> } iconList - 需要设置的导航点索引。
+   * @param { Array<IndicatorIconInfo> } iconList - 需要设置的导航点图标配置数组，数组中的每一项包含导航点索引index和图标内容icon。
    * @returns { DotIndicator } 返回当前圆点指示器，用于支持链式调用配置其他圆点样式属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1126,6 +1126,8 @@ declare interface IndicatorIconInfo {
 
   /**
    * 需要设置的图标。
+   *
+   * 当图标类型为SymbolGlyphModifier时，图标颜色仅支持通过SymbolGlyphModifier的fontColor属性修改。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1857,6 +1859,10 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
 
   /**
    * 当选中元素改变时触发该回调，返回值为将要隐藏的元素的索引值。
+   *
+   * > **说明：**
+   *
+   * > onUnselected回调中不可修改swiper的index属性，不可调用SwiperController.changeIndex()、SwiperController.showNext()和SwiperController.showPrevious()方法。
    *
    * @param { Callback<number> } event - 将要隐藏元素的索引。
    * @returns { SwiperAttribute }

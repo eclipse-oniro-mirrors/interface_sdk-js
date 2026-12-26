@@ -1219,6 +1219,8 @@ declare class NavPathStack {
   /**
    * 预加载info指定的NavDestination页面。预加载页面不会立即显示，而是被缓存。当未加载页面的页面参数和页面名称，与预加载info相同时，将使用预加载的页面实例进行快速显示。
    *
+   * 使用该接口会立刻创建目标NavDestination节点，并触发其所在自定义节点的aboutToAppear与onDidBuild生命周期。
+   *
    * @param { NavPathInfo } info - 表示要预加载的NavDestination。
    * @param { PreloadOptions } [options] - 表示预加载的选项。
    * @returns { Promise<void> } Promise对象，无返回结果。
@@ -1736,6 +1738,8 @@ declare enum ScrollEffectType {
 
 /**
 * 定义标题栏的滑动模糊效果选项。
+*
+* 如果同时设置了NavigationTitleOptions中的backgroundColor，则滚动模糊效果会被标题栏背景色覆盖。
 *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

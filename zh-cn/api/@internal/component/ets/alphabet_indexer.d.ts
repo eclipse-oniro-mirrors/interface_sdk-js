@@ -268,7 +268,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
    * 从API版本26.0.0开始，如果[popupBackground]{@link AlphabetIndexerAttribute#popupBackground}
    * [popupBackgroundBlurStyle]{@link AlphabetIndexerAttribute#popupBackgroundBlurStyle}均未被主动调用或
    * 参数value传入undefined，高档、中档算力设备默认显示为沉浸式材质
-   * [ImmersiveStyle]{@link @ohos.arkui.uiMaterial.ImmersiveStyle}的THIN样式，低档算力设备默认显示为白色背景。
+   * [ImmersiveStyle]{@link @ohos.arkui.uiMaterial.ImmersiveStyle}的THICK样式，低档算力设备默认显示为白色背景。
    *
    * @param { ResourceColor } value - 提示弹窗背景颜色。<br/>弹窗的背景模糊材质效果会对背景色产生影响，可通过设置
    *     [popupBackgroundBlurStyle]{@link AlphabetIndexerAttribute#popupBackgroundBlurStyle}属性值为NONE关闭背景模糊材质效果。<br/>
@@ -336,9 +336,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
    * 设置选中项文本样式。
    *
    * @param { Font } value - 选中项文本样式。<br/>默认值：<br/>API version 11及以前：<br/>{<br/>size:'12.0fp',<br/> style:
-   *     FontStyle.Normal,<br/> weight:FontWeight.Regular,<br/> family:'HarmonyOS Sans'<br/>}<br/>API version 12及以后：<br/
-   *     >{<br/>size:'10.0vp',<br/> style:FontStyle.Normal,<br/> weight:FontWeight.Medium,<br/> family:'HarmonyOS Sans'<
-   *     br/>}
+   *     FontStyle.Normal,<br/> weight:FontWeight.Regular,<br/> family:'HarmonyOS Sans'<br/>}<br/>API version 12及以后：<br/>{<br/>size:'10.0vp',<br/> style:FontStyle.Normal,<br/> weight:FontWeight.Medium,<br/> family:'HarmonyOS Sans'<br/>}
    * @returns { AlphabetIndexerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -545,7 +543,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
   /**
    * 设置提示弹窗的背景模糊材质。API版本26.0.0之前版本，未通过该接口设置时，默认为组件普通材质模糊，对应取值为BlurStyle中的COMPONENT_REGULAR。从API版本26.0.0开始，
    * [popupBackground]{@link AlphabetIndexerAttribute#popupBackground}和popupBackgroundBlurStyle均未被主动调用或者传入undefined时，在高档
-   * 、中档算力设备默认显示为沉浸式材质[ImmersiveStyle]{@link @ohos.arkui.uiMaterial.ImmersiveStyle}的THIN样式，低档
+   * 、中档算力设备默认显示为沉浸式材质[ImmersiveStyle]{@link @ohos.arkui.uiMaterial.ImmersiveStyle}的THICK样式，低档
    * 算力设备默认显示为白色背景。
    *
    * @param { BlurStyle } value - 设置提示弹窗的背景模糊材质。<br/>弹窗的背景模糊材质效果会对背景色

@@ -441,6 +441,8 @@ declare class SideBarContainerAttribute extends CommonMethod<SideBarContainerAtt
   /**
    * 设置是否显示控制按钮。控制按钮用于控制showSideBar属性的切换，点击可显示或隐藏侧边栏，并更新showSideBar属性值。
    *
+   * 通过控制按钮切换侧边栏的显隐会触发侧边栏的显示/隐藏动画。
+   *
    * @param { boolean } value - 是否显示控制按钮。<br/>true：显示控制按钮<br/>false：不显示控制按钮<br/>默认值：true
    * @returns { SideBarContainerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full

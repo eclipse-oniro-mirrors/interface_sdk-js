@@ -126,7 +126,7 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
    * 
    * 单独导航点组件和Swiper绑定的时候，该属性不生效。
    *
-   * @param { number } index
+   * @param { number } index - 首次显示的导航点索引。<br/>默认值：0。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -142,7 +142,7 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
    * 
    * 单独导航点组件和Swiper绑定的时候，以Swiper的页面数量为准。
    *
-   * @param { number } totalCount
+   * @param { number } totalCount - 导航点总数量。<br/>未与Swiper绑定时，总数至少为2。<br/>默认值：2，传入0、1或负数时按2处理。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -156,7 +156,7 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
   /**
    * 设置可选导航点指示器样式。
    *
-   * @param { DotIndicator | DigitIndicator } indicatorStyle - 导航点指示器样式。<br/> - DotIndicator：圆点指示器样式，适用于展示简洁的位置提示。<br/> - DigitIndicator：数字指示器样式，适用于需要明确显示当前位置的场景。<br/>&nbsp;&nbsp;默认类型：DotIndicator。
+   * @param { DotIndicator | DigitIndicator } indicatorStyle - 导航点指示器样式。<br/> - DotIndicator：圆点指示器样式，适用于展示简洁的位置提示。<br/> - DigitIndicator：数字指示器样式，适用于需要明确显示当前位置的场景。<br/>&nbsp;&nbsp;默认类型：DotIndicator。<br/>未与Swiper绑定且为DotIndicator时，maxDisplayCount从API版本26.0.1起生效，之前版本不生效。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

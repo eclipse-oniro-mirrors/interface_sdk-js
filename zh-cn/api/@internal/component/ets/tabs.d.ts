@@ -791,6 +791,12 @@ interface ScrollableBarModeOptions {
 /**
 * 提供了一个接口，用于设置不同断点处的tab宽度的浮动栏宽度。
 *
+* > **说明：**
+*
+* > - barWidth生效优先级高于该接口，barWidth和该接口都没有生效时，TabBar宽度使用默认计算规则。
+*
+* > - TabBar宽度默认计算规则如下：子节点数量等于4个时，TabBar最大宽度为328vp；子节点数量大于等于5个时，TabBar最大宽度为360vp；Tabs宽度大于等于1140vp时，TabBar的宽高会放大到1.15倍。
+*
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -939,7 +945,7 @@ interface FloatingTabBarStyle {
 * 切换动画开始时触发的回调。
 *
  * @param { number } index - 当前显示元素的索引，索引从0开始。
- * @param { number } targetIndex - 当前显示元素的索引，索引从0开始。
+ * @param { number } targetIndex - 切换动画目标元素的索引，索引从0开始。
  * @param { TabsAnimationEvent } extraInfo - 动画相关信息，包括主轴方向上当前显示元素和目标元素相对Tabs起始位置的位移，以及离手速度。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1287,7 +1293,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * 设置Tabs的页签位置。
    *
    * @param { BarPosition } value - 设置Tabs的页签位置。页签的具体位置受vertical属性影响：vertical为true时Start位于左侧、End位于右侧；
-   *       vertical为false时Start位于顶部、End位于底部。默认值：垂直Tabs为BarPosition.End，非垂直Tabs为BarPosition.Start
+   *       vertical为false时Start位于顶部、End位于底部。默认值：BarPosition.Start
    * @returns { TabsAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -1646,7 +1652,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * 设置页签超过容器宽度时是否渐隐消失。建议配合[barBackgroundColor](#barbackgroundcolor10)属性一起使用，
    * 未定义barBackgroundColor属性时，默认显示页签末端为白色的渐隐效果。
    *
-   * @param { boolean } value - 页签超过容器宽度时是否渐隐消失。<br />默认值：true，页签超过容器宽度时会渐隐消失。设置为false时，页签超过容器宽度直接截断显示，不产生任何渐变效果?。
+   * @param { boolean } value - 页签超过容器宽度时是否渐隐消失。<br />默认值：true，页签超过容器宽度时会渐隐消失。设置为false时，页签超过容器宽度直接截断显示，不产生渐变效果。
    * @returns { TabsAttribute } the attribute of the tabs
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1684,7 +1690,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   barOverlap(value: boolean): TabsAttribute;
 
   /**
-   * 设置TabBar的背景颜色。
+   * 设置TabBar的背景颜色。该接口也可以设置Tabs侧边页签栏的背景颜色，具体情况请参考sidebarBackgroundColor接口的说明。
    *
    * @param { ResourceColor } value - TabBar的背景颜色。<br />**说明：**<br/>建议配合[fadingEdge](#fadingedge10)属性一起使用，
    *      以避免页签末端显示白色渐隐效果。<br/>默认值：Color.Transparent，透明
@@ -1872,6 +1878,8 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
 
   /**
    * 为页签栏启用浮动样式。
+   *
+   * 底部悬浮栏生效需同时满足以下条件：barOverlap设置为true、vertical设置为false、barPosition设置为End。
    *
    * @param { Optional<FloatingTabBarStyle> } style - TabBar的悬浮样式配置。<br/>设置undefined时，取消悬浮样式，恢复默认样式。
    * @returns { TabsAttribute } - 选项卡的属性。

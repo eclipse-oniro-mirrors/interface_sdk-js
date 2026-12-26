@@ -1078,7 +1078,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    *
    * > 该接口需要配合Navigation的[recoverable]{@link NavigationAttribute#recoverable}接口使用。
    *
-   * @param { boolean } recoverable - NavDestination是否可恢复，默认为不可恢复。<br/>默认值：false<br/>true：
+   * @param { boolean } recoverable - NavDestination是否可恢复，默认为可恢复。<br/>默认值：true<br/>true：
    *      路由栈可恢复，需配合Navigation的recoverable属性使用。<br/>false：路由栈不可恢复。
    * @returns { NavDestinationAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1286,8 +1286,15 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    * > **说明：**
    *
    * > 该属性满足如下全部条件时才生效：
-   *
-   *
+   * >
+   * > - 应用主窗口全屏显示。
+   * >
+   * > - Navigation占满页面。
+   * >
+   * > - NavDestination占满Navigation。
+   * >
+   * > - 页面跳转模式为STANDARD。
+   * >
    * > 设置系统导航条的实际效果依赖于具体的设备支持情况，具体参考窗口的
    * > [setSpecificSystemBarEnabled]{@link setSpecificSystemBarEnabled}
    * > 接口。

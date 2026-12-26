@@ -6169,6 +6169,13 @@ declare class TransitionEffect<
   /**
    * 对TransitionEffect进行链式组合，以形成包含多种转场效果的TransitionEffect。
    *
+   * > **说明：**
+   *
+   * > 1. 可以通过combine实现多个转场效果的组合，可以为每个效果分别指定animation参数，且前一效果的animation参数也可适用于后一效果。
+   * > 2. 动画参数的生效顺序为：本TransitionEffect指定的animation参数 > 前面的TransitionEffect指定的animation参数 > 触发该组件出现消失的animateTo中的动画参数。
+   * > 3. 如果未使用animateTo触发转场动画且TransitionEffect中也无animation参数，则该组件直接出现或者消失。
+   * > 4. TransitionEffect中指定的属性值如与默认值相同，则该属性不会产生转场动画。
+   *
    * @param { TransitionEffect } transitionEffect - 被组合的过渡效果。
    * @returns { TransitionEffect } 组合过渡效果。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -11658,6 +11665,11 @@ declare type ShouldRecognizerParallelWithCallback = (current: GestureRecognizer,
 
 /**
  * 定义组件转场动画结束回调的类型。
+ *
+ * > **说明：**
+ *
+ * > 1. 当通过触发一棵子树的上下树，进而递归地触发出现消失转场时，只能保证根组件的消失动画结束回调能被调用。如果子组件的消失动画结束回调时间晚于根组件的消失动画结束回调，由于整棵子树已被销毁，子组件的结束回调不会被调用。
+ * > 2. 当同一组件的最后一个同类型（即出现或者消失）的动画结束后，才会调用结束回调。
  *
  * @param { boolean } transitionIn - 转场动画的结束回调类型。
  *     <br>true表示出现动画结束回调，false表示消失动画结束回调。
@@ -20421,6 +20433,10 @@ interface BackgroundImageOptions {
 /**
  * background配置选项。
  *
+ * > **说明：**
+ *
+ * > Shape、RowSplit、ColumnSplit、SideBarContainer、Stepper、List、Grid、WaterFlow、Scroll、Refresh、Swiper、Tabs组件的clip属性默认值为true，子组件的背景扩展会被裁剪。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -23811,7 +23827,7 @@ declare class CommonMethod<T> {
    * 
    * > **说明：**
    * >
-   * > - sharedTransition需与[PageTransitionEnter][PageTransitionEnter]{@link PageTransitionEnter}和
+   * > - sharedTransition需与[PageTransitionEnter]{@link PageTransitionEnter}和
    * > [PageTransitionExit]{@link PageTransitionExit}配合使用，共同控制页面转场动画效果。
    * >
    * > - 当PageTransitionEnter/PageTransitionExit设置type为RouteType.None、duration为0时，页面整体无转场动画，仅显示共享元素转场动效。
@@ -26214,6 +26230,12 @@ declare class CommonMethod<T> {
   /**
    * 设置组件是否使用反色能力。
    * 该接口需要设置为组件的第一个属性。
+   *
+   * > **说明：**
+   *
+   * > 1. 当组件主动设置不使用反色能力时，该组件及其所有子组件均不启用反色能力，不受父组件、祖先组件以及自身子组件的反色配置影响。
+   * > 2. 该接口仅在开启反色能力时生效，未开启反色能力时调用该接口设置将不产生任何效果。
+   *
    * @param { boolean } value - 组件是否允许使用反色能力。true：组件允许使用反色能力；false：组件不允许使用反色能力。
    * @returns { T }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -26234,6 +26256,8 @@ declare class CommonMethod<T> {
    * 沉浸式材质。使用示例请参考[示例1（设置沉浸式系统材质）](docroot://reference/apis-arkui/arkts-apis-uimaterial.md#示例1设置沉浸式系统材质)。
    * 
    * > **说明：**
+   * >
+   * > - 普通应用的一般场景下，通过该属性设置组件的系统材质时，仅在Navigation或NavDestination的标题栏，或横向Tabs中barPosition为BarPosition.End的底部TabBar中生效。系统应用、Slider、Toggle及部分弹层等组件存在豁免，不适用该限制。
    * >
    * > - [ImmersiveMaterial]{@link @ohos.arkui.uiMaterial:uiMaterial.ImmersiveMaterial}只有支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上
    * > 可设置但无效果，可通过[isImmersiveMaterialSupported]{@link @ohos.arkui.uiMaterial:uiMaterial.isImmersiveMaterialSupported}判断
