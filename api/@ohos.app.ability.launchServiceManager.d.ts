@@ -282,6 +282,7 @@ declare namespace launchServiceManager {
    * Log off the watcher used to listen for LaunchService state and process state changes.
    * @permission ohos.permission.MANAGE_DAEMON_SERVICE
    * @param { int } observerId - ID of the observer registered.
+   *     <br>The value must be a positive integer.
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *         required to call the API.

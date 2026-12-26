@@ -26,7 +26,7 @@
  * ## 约束限制
  * - 支持PC/2in1设备；从API version 26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。
  * - 集成AppServiceExtensionAbility组件的应用需要获授ACL权限：手机和平板设备使用
- * ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED，仅向MDM应用开放；PC/2in1设备可使用该权限或
+ * ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED（推荐），仅向MDM应用开放；PC/2in1设备可使用该权限或
  * ohos.permission.SUPPORT_APP_SERVICE_EXTENSION（仅向企业普通应用开放），满足一项即可。申请方式参考权限申请指导。
  * 其中，ohos.permission.SUPPORT_APP_SERVICE_EXTENSION从API version 26.1.0起已停止开放申请，
  * 此前已获授该权限的应用仍可继续在PC/2in1设备上使用。

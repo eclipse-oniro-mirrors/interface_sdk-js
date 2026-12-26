@@ -295,7 +295,7 @@ declare namespace launchServiceManager {
    *
    * @permission ohos.permission.MANAGE_DAEMON_SERVICE
    * @param { int } observerId - 注册的观察者ID。
-   *     <br>取值限定为整数。
+   *     <br>取值限定为正整数。
    * @returns { Promise<void> } 不返回任何值的Promise。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *         required to call the API.
