@@ -5099,7 +5099,7 @@ declare interface TranslateOptions {
 
   /**
    * Distance to translate along the z-axis. The value is a floating
-   * point number, the default value is 0.0, and the unit is px.
+   * point number, the default value is 0.0, and the unit is vp.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
