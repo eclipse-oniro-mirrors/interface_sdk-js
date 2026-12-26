@@ -454,9 +454,9 @@ declare namespace stream {
     pipe(destination: Writable, options?: Object): Writable;
 
     /**
-     * 从可写流中移除所有或指定的已连接的可读流。
+     * 从当前可读流中移除指定的已连接的可写流。
      *
-     * @param { Writable } [destination] - 从当前可写流中移除指定的这个可读流。默认为undefined。
+     * @param { Writable } [destination] - 从当前可读流中移除指定的这个可写流。默认为undefined。
      * @returns { Readable } 返回当前可读流对象。
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform

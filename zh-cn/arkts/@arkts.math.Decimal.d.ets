@@ -1756,6 +1756,7 @@ declare class Decimal {
    * 1    如果 n > 0，
    * -1    如果 n < 0，
    * 0    如果 n 为 0，
+   * -0    如果 n 为 -0，
    * NaN  其他情况
    *
    * @param { Value } n - 需要判断的值。

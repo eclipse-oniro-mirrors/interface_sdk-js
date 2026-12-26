@@ -330,7 +330,7 @@ declare namespace uri {
     host: string;
 
     /**
-     * Gets the port portion of the URI.
+     * Gets the port portion of the URI. If this part is absent, the string "-1" is returned.
      *
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform [since 10]
@@ -492,7 +492,7 @@ declare namespace uri {
     get host(): string | null;
 
     /**
-     * Gets the port portion of the URI.
+     * Gets the port portion of the URI. If this part is absent, the string "-1" is returned.
      *
      * @syscap SystemCapability.Utils.Lang
      * @since 23 static

@@ -300,8 +300,8 @@ declare class LightWeightMap<K, V> {
   /**
    * Removes an element at the specified position from this LightWeightMap.
    *
-   * @param { int } index - Position index of the element. The value must be less than or equal to int32_max, that is, 2
-   *     147483647.
+   * @param { int } index - Position index of the element. Value range: [0, length-1]. The value must be less than
+   *     or equal to int32_max, that is, 2147483647.
    * @returns { boolean } Operation result. The value **true** is returned if the element is removed; otherwise,
    *     **false** is returned.
    * @throws { BusinessError } 10200011 - The removeAt method cannot be bound.

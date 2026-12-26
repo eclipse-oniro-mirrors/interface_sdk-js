@@ -1517,7 +1517,9 @@ declare namespace collections {
     /**
      * A constructor used to create an ArkTS ArrayBuffer of a given length.
      *
-     * @param { number } byteLength - Number of bytes occupied by the buffer. The maximum value is **2147483647**.
+     * @param { number } byteLength - Number of bytes occupied by the buffer. The value range is [0, 2147483647]; otherwise,
+     *     an exception is thrown. 0 indicates that the constructed ArkTS ArrayBuffer has a length of 0, and 2147483647
+     *     indicates that the constructed ArkTS ArrayBuffer has a length of 2147483647.
      * @throws { BusinessError } 10200012 - The ArrayBuffer's constructor cannot be directly invoked.
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform [since 18]
@@ -1529,9 +1531,10 @@ declare namespace collections {
      * Selects a range of elements in this ArkTS ArrayBuffer to create an ArkTS ArrayBuffer.
      *
      * @param { number } begin - Start index of the range. If a negative number is passed in, it refers to the index of
-     *     `begin + arrayBuffer.byteLength`.
+     *     `begin + arrayBuffer.byteLength`. If `begin < -arrayBuffer.byteLength`, the range starts from 0.
      * @param { number } [end] - End index of the range (exclusive). If a negative number is passed in, it refers to the
-     *     index of `end + arrayBuffer.byteLength`. The default value is the length of the original ArkTS ArrayBuffer.
+     *     index of `end + arrayBuffer.byteLength`. If `end > arrayBuffer.byteLength`, the range ends at the position of
+     *     `arrayBuffer.byteLength`. The default value is the length of the original ArkTS ArrayBuffer.
      * @returns { ArrayBuffer } New ArrayBuffer generated.
      * @throws { BusinessError } 10200011 - The slice method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -1988,8 +1991,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - Index of the element. The index in an array always starts from 0 and is an integer.
-     *     If a negative number is passed in, it refers to the index of index + Int8Array.length.
+     * @param { number } index - Index of the element to return in the ArkTS Int8Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Int8Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -2601,8 +2603,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Uint8ClampedArray. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Uint8ClampedArray.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3223,8 +3224,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Uint8Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Uint8Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3846,8 +3846,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - Index of the element. The index in an array always starts from 0 and is an integer.
-     *     If a negative number is passed in, it refers to the index of index + Int16Array.length.
+     * @param { number } index - Index of the element to return in the ArkTS Int16Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Int16Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -4470,8 +4469,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Uint16Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Uint16Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -5092,8 +5090,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Int32Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Int32Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -5713,8 +5710,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Uint32Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Uint32Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -6321,8 +6317,7 @@ declare namespace collections {
     /**
      * Returns the element at the given index. If no element is found, **undefined** is returned.
      *
-     * @param { number } index - The zero-based index of the desired code unit.<br/>
-     *     A negative index will count back from the last item.
+     * @param { number } index - Index of the element to return in the ArkTS Float32Array. The index starts from zero and is an integer.<br/>If `index < 0`, the element at `index + Float32Array.length` is accessed.
      * @returns { number | undefined } Element obtained. If no element is found, **undefined** is returned.
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
