@@ -539,6 +539,45 @@ export declare class TabBarSymbol {
 }
 
 /**
+ * TabBar标记的类型。
+ *
+ * @unionmember { int }
+ * @unionmember { ResourceStr }
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export type TabBarBadgeType = int | ResourceStr;
+
+/**
+ * 表示选项卡栏标记样式对象。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface TabBarBadgeStyle {
+
+  /**
+   * 标记值。如果不设置此参数或设置为**undefined**，则标记显示为无内容的圆点。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  value?: TabBarBadgeType;
+
+  /**
+   * 标记的最大数量。当标记值超过此计数时，标记显示后面的最大计数和加号。
+   * 取值限定为整数。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  maxCount?: int;
+}
+/**
  * 设置页签内的图片和文字内容。
  * 
  * > **说明：**
@@ -814,8 +853,83 @@ export declare class BottomTabBarStyle {
    * @since 23 static
    */
   iconStyle(style: TabBarIconStyle): BottomTabBarStyle;
+  /**
+   * 设置底部选项卡的标记样式。如果不设置该参数，则不显示标记。
+   *
+   * @param { TabBarBadgeStyle } badgeStyle - 底部标签的标记样式。
+   * @returns { BottomTabBarStyle } 底部标签栏的样式。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  badge(badgeStyle:TabBarBadgeStyle): BottomTabBarStyle;
 }
 
+/**
+ * 标题字体样式的枚举。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum SidebarSectionTitleStyle {
+  /**
+   * 标准字体的标题样式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  STANDARD = 0,
+
+  /**
+   * 强调字体的标题样式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  EMPHASIZED = 1
+}
+
+/**
+ * 定义带有标题的侧边栏部分分组。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface SidebarSection {
+  /**
+   * 分组标题。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  title: ResourceStr;
+
+  /**
+   * 侧边栏分组的排序顺序。
+   * 取值限定为整数。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  order?: int;
+
+  /**
+   * 标题的字体样式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 static
+   */
+  titleStyle?: SidebarSectionTitleStyle;
+}
 /**
  * 除支持[通用属性]{@link ./../../@internal/component/ets/common}外，还支持以下属性：
  *
@@ -931,6 +1045,29 @@ export declare interface TabContentAttribute extends CommonMethod {
    * @since 26.0.1 static
    */
   default tabBarVisibility(visibility: TabVisibility, displayMode: TabBarDisplayMode | undefined): this;
+  /**
+   * 设置该TabContent所属的侧边栏分组。
+   *
+   * @param { SidebarSection | undefined } value - 侧边栏分组。
+   * @returns { TabContentAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default sidebarSection(value: SidebarSection | undefined): this;
+
+  /**
+   * 标记该TabContent为不可回收。配置Tabs.cachedMaxCount时，如果tabContent的*keepAlive*设置为true，
+   * 即使tabContent超出缓存范围，也不会被缓存机制销毁。
+   *
+   * @param { boolean | undefined } keepAlive - 是否保持该TabContent存活且不可回收。<br/>传入**undefined**时，
+   *     该属性恢复为默认值（**false**）。<br/>默认值：**false**。
+   * @returns { TabContentAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default keepAlive(keepAlive: boolean | undefined): this;
 }
 
 /**

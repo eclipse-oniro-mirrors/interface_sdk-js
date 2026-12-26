@@ -61,7 +61,10 @@ declare namespace router {
     Single
   }
 
-  /** @syscap SystemCapability.ArkUI.ArkUI.Lite @since 23 static/
+  /**
+   * @syscap SystemCapability.ArkUI.ArkUI.Lite
+   * @since 23 static
+   */
   interface RouterOptions {
 
     /**
@@ -100,7 +103,11 @@ declare namespace router {
     recoverable?: boolean;
   }
 
-  /** @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @since 23 static/
+  /**
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 23 static
+   */
   interface RouterState {
 
     /**
@@ -141,7 +148,11 @@ declare namespace router {
     params: Object;
   }
 
-  /** @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @since 23 static/
+  /**
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 23 static
+   */
   interface EnableAlertOptions {
 
     /**
@@ -154,7 +165,11 @@ declare namespace router {
     message: string;
   }
 
-  /** @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @since 23 static/
+  /**
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 23 static
+   */
   interface NamedRouterOptions {
 
     /**

@@ -2209,7 +2209,7 @@ export declare interface NavigationAttribute extends CommonMethod {
    * @returns { NavigationAttribute } - Returns the instance of the NavigationAttribute.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
-   * @since 26.0.0 static
+   * @since 24 static
    */
   default splitPlaceholder(placeholder: ComponentContent<Object> | undefined): this;
 }

@@ -216,6 +216,42 @@ export declare enum LayoutStyle {
 }
 
 /**
+ * 声明TabBar和Tabs内容的重叠模式。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum BarOverlapMode {
+  /**
+   * TabBar与TabContent不重叠。选项卡内容高度等于选项卡高度减去选项卡栏
+   * 高度。这等效于barOverlap(false)。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  STANDARD = 0,
+  /**
+   * TabBar浮动在TabContent的顶部。TabContent占用所有可用空间。这相当于
+   * barOverlap(true)。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  STACK = 1,
+  /**
+   * TabBar区域成为TabContent的安全区域填充的一部分。TabContent可以扩展到
+   * TabBar区域。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  SAFE_AREA_PADDING = 2
+}
+/**
  * 子组件的缓存模式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -705,7 +741,89 @@ export interface FloatingTabBarStyle {
    * @since 26.1.0 static
    */
   vibrancyMode?: VibrancyMode;
+  /**
+   * 页签图标与文本的布局是否随断点变化自适应切换。设置为true时，会跟随断点变化在上下布局和水平布局间切换。设置为false时，不跟随切换。
+   *
+   * 默认值：false。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  adaptiveTabItemLayout?: boolean;
 }
+/**
+ * 提供顶部浮动页签栏样式选项的接口。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export interface TopFloatingTabBarStyle {
+  /**
+   * 页签栏宽度。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  barWidth?: Length;
+
+  /**
+   * 页签栏的左右边距的宽度。不能以百分比形式设置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  barSideMargin?: Length;
+
+  /**
+   * 页签栏距离顶部的距离。不能以百分比形式设置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  barTopMargin?: Length;
+
+  /**
+   * 蒙层的颜色。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  maskColor?: ResourceColor;
+
+  /**
+   * 遮罩的高度。不能以百分比形式设置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  maskHeight?: Length;
+
+  /**
+   * 页签栏的最大宽度。不能以百分比形式设置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  maxWidth?: Length;
+
+  /**
+   * 页签栏的偏移量。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  offset?: Position | Edges | LocalizedEdges;
+}
+
 
 /**
  * 切换动画开始时触发的回调。
@@ -873,6 +991,34 @@ export declare enum TabBarStyle {
 }
 
 /**
+ * 枚举侧边栏的显示样式。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.0.1 static
+ */
+export declare enum TabsSidebarDisplayStyle {
+  /**
+   * 内嵌样式。标签栏嵌入在**Tabs**容器的内容区中。
+   * 占用其中的空间。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  EMBED = 0,
+
+  /**
+   * 被推挤的风格。标签栏显示为侧边栏。
+   * 将**Tabs**容器的内容区域推到一边。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  DISPLACE = 1,
+}
+/**
  * 搜索过滤器回调。
  *
  * @param { int } tabIndex - 要筛选的选项卡的索引。
@@ -970,6 +1116,44 @@ export declare enum TabBarDisplayMode {
 }
 
 /**
+ * 侧边栏TabBar显示状态的枚举。
+ *
+ * 该枚举用于[onSidebarStatusChange]{@link TabsAttribute#onSidebarStatusChange}回调，在侧边栏于隐藏态、
+ * 收起态、展开态之间切换时通知开发者。仅当页签栏以侧边栏形式显示时生效。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum TabsSidebarStatus {
+  /**
+   * 隐藏态。侧边栏完全收起不可见。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  HIDDEN = 0,
+
+  /**
+   * 收起态。侧边栏以最小宽度显示。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  COLLAPSED = 1,
+
+  /**
+   * 展开态。侧边栏以大于最小宽度的宽度显示。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  EXPANDED = 2
+}
+/**
  * 定义不同Tabs容器大小的值类型。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1005,6 +1189,70 @@ export declare interface TabsBreakpointType<T> {
   lg?: T;
 }
 
+/**
+ * 定义侧边栏标签栏的集中定制配置。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface TabViewCustomization {
+  /**
+   * TabContent索引到侧边栏可见性的映射。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  visibilityMap?: Map<int, TabVisibility>;
+
+  /**
+   * TabContent索引到侧边栏部分的映射。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  sectionMap?: Map<int, SidebarSection>;
+
+  /**
+   * TabContent索引到侧边栏显示顺序的映射。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  orderMap?: Map<int, int>;
+}
+
+/**
+ * 定义侧边栏标签栏标题栏的选项。标题栏显示在标题区域的上方。
+ * 设置标题栏后，展开/折叠按钮将从默认左侧移动到
+ * 标题栏。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface TabsSidebarTitleBarOptions {
+  /**
+   * 标题栏图标。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  icon?: ResourceStr;
+
+  /**
+   * 标题栏的文本。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  text?: ResourceStr;
+}
 /**
  * 除支持[通用属性]{@link ./../../@internal/component/ets/common}外，还支持以下属性：
  *
@@ -1384,6 +1632,17 @@ export declare interface TabsAttribute extends CommonMethod {
    * @since 23 static
    */
   default barOverlap(value: boolean | undefined): this;
+  /**
+   * 设置页签栏与页签内容组件的叠加模式。
+   *
+   * @param { BarOverlapMode | undefined } value - 页签栏与页签内容的叠加模式。**BarOverlapMode.STACK**：页签栏叠加在页签内容之上并带有背景模糊效果。**BarOverlapMode.STANDARD**：无模糊和叠加效果。**BarOverlapMode.SAFE_AREA_PADDING**：页签栏区域成为页签内容安全区内边距的一部分。默认值：**BarOverlapMode.STANDARD**。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default barOverlap(value: BarOverlapMode | undefined): this;
+
 
   /**
    * 设置TabBar的背景颜色。
@@ -1587,6 +1846,17 @@ export declare interface TabsAttribute extends CommonMethod {
   default barFloatingStyle(style: FloatingTabBarStyle | undefined): this;
 
   /**
+   * 启用页签栏的顶部悬浮样式。仅当**barStyle**设置为**TabBarStyle.TOP**或**TabBarStyle.TOP_ADAPTABLE**时生效。
+   *
+   * @param { TopFloatingTabBarStyle | undefined } style - 页签栏的顶部悬浮样式。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default topBarFloatingStyle(style: TopFloatingTabBarStyle | undefined): this;
+
+  /**
    * 设置tab bar的显示样式。
    *
    * @param { TabBarStyle | undefined } style - 标签栏显示样式.BOTTOM**。
@@ -1716,6 +1986,71 @@ export declare interface TabsAttribute extends CommonMethod {
   default sidebarSelectedBoardColor(value: ResourceColor | undefined): TabsAttribute;
 
   /**
+   * 设置侧边栏页签栏的宽度。仅当页签栏显示为侧边栏时该属性生效。
+   *
+   * @param { Length | undefined } value - 侧边栏页签栏的宽度。<br>默认值：**240vp**。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default sidebarWidth(value: Length | undefined): this;
+
+  /**
+   * 设置侧边栏页签栏的最小宽度。仅当页签栏显示为侧边栏时该属性生效。
+   *
+   * @param { Length | undefined } value - 侧边栏页签栏的最小宽度。侧边栏页签栏的宽度不会小于该值。<br>未设置或设置为**undefined**时，不对侧边栏页签栏施加最小宽度限制，即侧边栏页签栏可以被压缩到**0vp**。<br>该值应小于等于[maxSidebarWidth]{@link TabsAttribute#maxSidebarWidth}的设置值。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default minSidebarWidth(value: Length | undefined): this;
+
+  /**
+   * 设置侧边栏页签栏的最大宽度。仅当页签栏显示为侧边栏时该属性生效。
+   *
+   * @param { Length | undefined } value - 侧边栏页签栏的最大宽度。侧边栏页签栏的宽度不会超过该值。<br>未设置或设置为**undefined**时，不对侧边栏页签栏施加最大宽度限制，即侧边栏页签栏的宽度最大可以与**Tabs**组件相同。<br>该值应大于等于[minSidebarWidth]{@link TabsAttribute#minSidebarWidth}的设置值。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default maxSidebarWidth(value: Length | undefined): this;
+
+  /**
+   * 设置**Tabs**组件内容区的最小宽度。仅当页签栏显示为侧边栏时该属性生效。
+   *
+   * @param { Length | undefined } value - 内容区的最小宽度。内容区的宽度不会小于该值；若剩余空间不足，内容区会被裁剪。<br>未设置或设置为**undefined**时，不对内容区施加最小宽度限制，即内容区可以被压缩到**0vp**。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default minContentWidth(value: Length | undefined): this;
+
+  /**
+   * 设置侧边栏页签栏的背景颜色。仅当页签栏显示为侧边栏时该属性生效。
+   *
+   * @param { ResourceColor | undefined } value - 侧边栏页签栏的背景颜色。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default sidebarBackgroundColor(value: ResourceColor | undefined): this;
+
+  /**
+   * 设置侧边栏页签栏的背景模糊样式。仅当页签栏显示为侧边栏时该属性生效。
+   *
+   * @param { BlurStyle | undefined } value - 侧边栏页签栏的背景模糊样式。<br>默认值：**BlurStyle.NONE**。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default sidebarBackgroundBlurStyle(value: BlurStyle | undefined): this;
+  /**
    * 设置侧边栏是否启用沉浸式材质。
    *
    * @param { boolean | undefined } value - 侧边栏是否启用沉浸式材质。
@@ -1728,6 +2063,71 @@ export declare interface TabsAttribute extends CommonMethod {
   default enableSidebarImmersiveMaterial(value: boolean | undefined): this;
 
   /**
+   * 设置侧边栏页签栏与内容区之间的分割线。仅当页签栏显示为侧边栏时该属性生效。
+   *
+   * @param { DividerStyle | undefined } value - 侧边栏页签栏与内容区之间的分割线样式。分割线竖向显示，其中**strokeWidth**为分割线的宽度，**startMargin**和**endMargin**分别为分割线与侧边栏顶部和底部的距离。<br>**DividerStyle**：分割线样式。<br>**undefined**：不显示分割线（默认值）。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default sidebarDivider(value: DividerStyle | undefined): this;
+
+  /**
+   * 设置**Tabs**组件的侧边栏显示样式。
+   *
+   * @param { TabsSidebarDisplayStyle | undefined } style - **Tabs**组件的侧边栏显示样式。<br>默认值：**TabsSidebarDisplayStyle.EMBED**。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default sidebarDisplayStyle(style: TabsSidebarDisplayStyle | undefined): this;
+
+  /**
+   * 设置侧边栏页签栏的页脚内容。
+   *
+   * @param { ComponentContentBase | undefined } footer - 侧边栏页签栏的页脚内容。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default sidebarFooter(footer: ComponentContentBase | undefined): this;
+
+  /**
+   * 设置侧边栏页签栏的底部栏内容。
+   *
+   * @param { ComponentContentBase | undefined } bottomBar - 侧边栏页签栏的底部栏内容。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default sidebarBottomBar(bottomBar: ComponentContentBase | undefined): this;
+
+  /**
+   * 设置是否显示侧边栏控制按钮。
+   *
+   * @param { boolean | undefined } value - 是否显示侧边栏控制按钮。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default showSidebarControlButton(value: boolean | undefined): this;
+
+  /**
+   * 设置侧边栏页签栏的集中式自定义配置。
+   *
+   * @param { TabViewCustomization | undefined } value - 集中式自定义配置。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default tabViewCustomization(value: TabViewCustomization | undefined): this;
+  /**
    * 提供一个回调来设置**Tabs**组件的内置手势与
    * 响应链中其他组件的手势。
    *
@@ -1739,6 +2139,49 @@ export declare interface TabsAttribute extends CommonMethod {
    * @since 26.1.0 static
    */
   default onShouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback | undefined): TabsAttribute;
+  /**
+   * 设置侧边栏页签栏折叠时是否显示底部页签栏。仅当页签栏显示为侧边栏时该属性生效。未设置该属性时，侧边栏页签栏折叠时不显示底部页签栏。
+   *
+   * @param { boolean | undefined } value - 侧边栏页签栏折叠时是否显示底部页签栏。设置为true时，侧边栏页签栏折叠时显示底部页签栏，展开时隐藏；设置为false时，侧边栏页签栏折叠或展开时均不显示底部页签栏；设置为undefined时，使用默认值false。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default showBottomBarOnSidebarCollapse(value: boolean | undefined): this;
+
+  /**
+   * 设置侧边栏页签栏的标题栏。标题栏显示在页头区域上方。设置标题栏后，展开/折叠按钮从默认的左侧移动到标题栏的右侧。
+   *
+   * @param { TabsSidebarTitleBarOptions | undefined } value - 侧边栏页签栏的标题栏选项。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default sidebarTitleBar(value: TabsSidebarTitleBarOptions | undefined): this;
+
+  /**
+   * 启用侧边栏页签栏的无级拖拽。
+   *
+   * @param { boolean | undefined } value - 是否启用侧边栏无级拖拽功能。设置为true时，启用侧边栏无级拖拽；设置为false时，关闭侧边栏无级拖拽功能；设置为undefined时，使用默认值false。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default sidebarResizable(value: boolean | undefined): this;
+
+  /**
+   * 侧边栏页签栏显示状态变化时触发该回调。仅当启用侧边栏无级拖拽功能时触发该回调。
+   *
+   * @param { Callback<TabsSidebarStatus> | undefined } callback - 侧边栏状态变化回调。设置为undefined时，页签栏状态变化不触发该回调。
+   * @returns { TabsAttribute } - 返回Tabs的属性对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default onSidebarStatusChange(callback: Callback<TabsSidebarStatus> | undefined): this;
 }
 
 /**

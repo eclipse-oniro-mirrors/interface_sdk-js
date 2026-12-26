@@ -29,7 +29,7 @@ import { AttributeModifier, CommonMethod, ICurve } from "./common";
 import { CommonModifier } from '@ohos.arkui.modifier';
 import { TabVisibility, SidebarSection } from './tabContent';
 
-import uiMaterial from '../../@ohos.arkui.uiMaterial'
+import uiMaterial from '../../@ohos.arkui.uiMaterial';
 
 /**
  * Declare the graphic format of the bar chart.
@@ -684,6 +684,18 @@ export interface FloatingTabBarStyle {
   offset?: Position | Edges | LocalizedEdges;
 
   /**
+   * MiniBar configuration of the floating tab bar.
+   * When this parameter is set, the MiniBar node is mounted as a child node of the tab bar to present
+   * the configured builder content and apply the specified width, style, and layout mode.
+   * If this parameter is not set, the MiniBar is not displayed.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  minibar?: TabsMiniBar;
+
+  /**
    * Vibrancy mode of the text and icons in the selected tab.
    *
    * Default value: **VibrancyMode.DISABLED**
@@ -918,7 +930,18 @@ export declare enum TabBarStyle {
    * @stagemodelonly
    * @since 26.1.0 static
    */
-  TOP = 3
+  TOP = 3,
+
+  /**
+   * The adaptable top floating tab bar style. The tab bar position automatically switches between
+   * top and bottom floating based on the Tabs container size breakpoints.
+   * The **BarPosition** setting is ignored when this style is used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  TOP_ADAPTABLE = 4
 }
 
 /**

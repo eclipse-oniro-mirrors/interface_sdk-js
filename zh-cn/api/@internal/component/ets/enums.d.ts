@@ -6794,6 +6794,61 @@ declare enum ImmersiveStrategy {
   AVOID_FLOAT_NAV = 1,
 
   /**
+   * 将Grid组件的裁剪内容扩展到安全区域。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  GRID_EXPAND_SAFE_AREA = 2,
+
+  /**
+   * 将List组件的裁剪内容扩展到安全区域。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  LIST_EXPAND_SAFE_AREA = 3,
+
+  /**
+   * 将Scroll组件的裁剪内容扩展到安全区域。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SCROLL_EXPAND_SAFE_AREA = 4,
+
+  /**
+   * 将WaterFlow组件的裁剪内容扩展到安全区域。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  WATER_FLOW_EXPAND_SAFE_AREA = 5,
+
+  /**
+   * 避让窗口控制按钮，即关闭、最小化和缩放按钮。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  AVOID_WINDOW_CONTROLS = 6,
+
+  /**
    * 扩展bindSheet的标题区作为内容区的安全区。
    *
    * > **NOTE**
@@ -6809,6 +6864,28 @@ declare enum ImmersiveStrategy {
    * @since 26.1.0 dynamic
    */
   BIND_SHEET_EXPAND_SAFE_AREA = 7,
+
+  /**
+   * 将Navigation/NavDestination组件的标题栏和工具栏扩展为内容区的安全区域。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  NAVIGATION_EXPAND_SAFE_AREA = 8,
+
+  /**
+   * 将Tabs组件的TabBar扩展为内容区的安全区域。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  TABS_EXPAND_SAFE_AREA = 9
 }
 
 /**

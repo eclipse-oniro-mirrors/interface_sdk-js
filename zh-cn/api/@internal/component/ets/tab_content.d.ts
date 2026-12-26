@@ -593,6 +593,51 @@ declare class TabBarSymbol {
 }
 
 /**
+ * TabBar标记的类型。
+ *
+ * @unionmember { number }
+ * @unionmember { ResourceStr }
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare type TabBarBadgeType = number | ResourceStr;
+
+/**
+ * 表示选项卡栏标记样式对象。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare interface TabBarBadgeStyle {
+  /**
+   * 标记值。如果不设置此参数或设置为**undefined**，则标记显示为无内容的圆点。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  value?: TabBarBadgeType;
+
+  /**
+   * 标记的最大数量。当标记值超过此计数时，标记显示后面的最大计数和加号。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  maxCount?: number;
+}
+/**
 * 设置页签内的图片和文字内容。
 *
 * > **说明：**
@@ -626,6 +671,16 @@ declare interface TabBarOptions {
    * @since 7 dynamic
    */
   text?: string | Resource;
+  /**
+   * 选项卡的标记样式。如果不设置此参数，则不显示标记。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  badge?: TabBarBadgeStyle;
 }
 
 /**
@@ -938,8 +993,96 @@ declare class BottomTabBarStyle {
    * @since 12 dynamic
    */
   iconStyle(style: TabBarIconStyle): BottomTabBarStyle;
+  /**
+   * 设置底部选项卡的标记样式。如果不设置该参数，则不显示标记。
+   *
+   * @param { TabBarBadgeStyle } badgeStyle - 底部标签的标记样式。
+   * @returns { BottomTabBarStyle }   **底部标签栏样式**对象。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  badge(badgeStyle:TabBarBadgeStyle): BottomTabBarStyle;
 }
 
+/**
+ * 标题字体样式的枚举。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare enum SidebarSectionTitleStyle {
+  /**
+   * 标准字体的标题样式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  STANDARD = 0,
+
+  /**
+   * 强调字体的标题样式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  EMPHASIZED = 1
+}
+
+/**
+ * 定义带有标题的侧边栏部分分组。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare interface SidebarSection {
+  /**
+   * 分组标题。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  title: ResourceStr;
+
+  /**
+   * 侧边栏分组的排序顺序。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  order?: number;
+
+  /**
+   * 标题的字体样式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  titleStyle?: SidebarSectionTitleStyle;
+}
 /**
 * 仅在[Tabs]{@link tabs}中使用，对应一个切换页签的内容视图。
 *
@@ -1114,6 +1257,36 @@ declare class TabContentAttribute extends CommonMethod<TabContentAttribute> {
    * @since 26.0.1 dynamic
    */
   tabBarVisibility(visibility: TabVisibility, displayMode?: TabBarDisplayMode): TabContentAttribute;
+  /**
+   * 设置此TabContent的侧边栏部分分组。
+   *
+   * @param { Optional<SidebarSection> } value - The sidebar section.
+   * @returns { TabContentAttribute } -TabContent的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  sidebarSection(value: Optional<SidebarSection>): TabContentAttribute;
+
+  /**
+   * 将此TabContent标记为不可回收。
+   *
+   * 配置Tabs.cachedMaxCount时，如果tabContent的*keepAlive*属性设置为true，即使tabContent处于缓存范围外，也不会被缓存机制销毁。
+   *
+   * @param { Optional<boolean> } keepAlive - 是否保持这个TabContent的存活状态，以及
+   *     不可回收.<br>传递**undefined**会重置此
+   *     属性设置为其默认值(**false**)。
+   *     <br>默认值：**false**。
+   * @returns { TabContentAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  keepAlive(keepAlive: Optional<boolean>): TabContentAttribute;
 }
 
 /**
