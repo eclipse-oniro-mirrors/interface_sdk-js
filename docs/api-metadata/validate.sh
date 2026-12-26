@@ -104,6 +104,53 @@ expectInvalid('duplicate counterpart targets describe the same API', (data) => {
   api.counterpart.targets.push(structuredClone(firstTarget));
 });
 
+// --- Composite language+apiId uniqueness (not expressible in JSON Schema) ---
+// `uniqueItems` only rejects byte-identical objects, so two targets with the
+// same language+apiId but different differences still pass the schema. The
+// executable rule below is the ArkTS-provider counterpart of the C provider's
+// `counterpart-rules.mjs`; keep both implementations behaviorally identical.
+const {hasDuplicateCounterpartTarget} = require(
+  path.join(process.cwd(), 'docs/api-metadata/counterpart-rules.cjs'),
+);
+{
+  const api = example.apis.find((item) => item.counterpart?.status === 'bound');
+  assert.equal(
+    hasDuplicateCounterpartTarget(api.counterpart.targets),
+    false,
+    'official example must not contain a composite duplicate',
+  );
+
+  const compositeDuplicate = structuredClone(example);
+  const duplicatedApi = compositeDuplicate.apis.find(
+    (item) => item.counterpart?.status === 'bound',
+  );
+  duplicatedApi.counterpart.targets.push({
+    ...duplicatedApi.counterpart.targets[0],
+    differences: ['naming'],
+  });
+  assert.equal(
+    validate(compositeDuplicate),
+    true,
+    'JSON Schema alone cannot reject a composite duplicate; the executable rule must',
+  );
+  assert.equal(
+    hasDuplicateCounterpartTarget(duplicatedApi.counterpart.targets),
+    true,
+    'same language+apiId with different differences must fail closed',
+  );
+
+  const distinctTargets = structuredClone(example);
+  const distinctApi = distinctTargets.apis.find(
+    (item) => item.counterpart?.status === 'bound',
+  );
+  distinctApi.counterpart.targets.push({
+    language: 'c',
+    apiId: 'sample.other',
+    differences: ['naming'],
+  });
+  assert.equal(hasDuplicateCounterpartTarget(distinctApi.counterpart.targets), false);
+}
+
 expectInvalid('same-language counterpart target', (data) => {
   const api = data.apis.find((item) => item.counterpart?.status === 'bound');
   api.counterpart.targets = api.counterpart.targets.map((target) => ({

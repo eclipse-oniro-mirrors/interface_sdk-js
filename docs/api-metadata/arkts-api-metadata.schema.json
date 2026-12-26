@@ -181,14 +181,6 @@
         "language": {
           "const": "arkts"
         },
-        "changeKind": {
-          "enum": [
-            "added",
-            "modified",
-            "removed",
-            "deprecated"
-          ]
-        },
         "isExported": {
           "type": "boolean"
         },
@@ -284,16 +276,6 @@
             "static-only",
             "dynamic-only",
             "dynamic-and-static"
-          ]
-        },
-        "parentArkTs": {
-          "enum": [
-            "static",
-            "dynamic",
-            "static-only",
-            "dynamic-only",
-            "dynamic-and-static",
-            ""
           ]
         },
         "pairedArkTSDynAPIs": {

@@ -119,7 +119,6 @@ apis:
 | `declaration` | 是 | 原始声明文本 |
 | `filePath` | 是 | 声明文件路径 |
 | `startLine` / `endLine` | 是 | 声明位置 |
-| `changeKind` | 否 | `added` / `modified` / `removed` / `deprecated` |
 | `isExported` | 否 | 是否对外导出 |
 | `accessLevel` | 是 | `public` / `system` / `inner` |
 | `kit` | 否 | 所属 Kit |
@@ -137,7 +136,7 @@ apis:
 | `specRefs` | 否 | 关联 AC / BR / SC |
 | `confirmation` | 否 | 事实性字段确认记录 |
 | `attributionParts` | 否 | 归属部件 |
-| `ArkTSDynStaType` / `parentArkTs` | 否 | ArkTS 动静态标记；`ArkTSDynStaType` 五个取值（`dynamic-and-static` / `dynamic` / `static` / `dynamic-only` / `static-only`）的语义见 [AGENTS-arkts-sta.md](./AGENTS-arkts-sta.md) §8.4 |
+| `ArkTSDynStaType` | 否 | ArkTS 动静态标记；五个取值（`dynamic-and-static` / `dynamic` / `static` / `dynamic-only` / `static-only`）的语义见 [AGENTS-arkts-sta.md](./AGENTS-arkts-sta.md) §8.4。省略该字段等于 `dynamic-only` |
 
 `counterpart` 的 ArkTS 元数据表示如下：
 
@@ -247,7 +246,7 @@ oh-api-definition 的解析结果偏 flat，ArkTS 元数据按下表迁移：
 | `permission` | `permissions` |
 | `note` / `notesCn` | `description.en` / `description.zh` |
 | `annotations` | `annotations` |
-| `ArkTSDynStaType` / `parentArkTs` | `ArkTSDynStaType` / `parentArkTs` |
+| `tagType` / `parentArkTs` | `ArkTSDynStaType`（`parentArkTs` 已移除，父级类型经 `parentId` 查父 API 的 `ArkTSDynStaType` 获得） |
 | `interfaceLevel` | `accessLevel` 或平台开放级别 |
 | `attributionParts` | `attributionParts` |
 | `concurrentSafe` / `staticConcurrentSafe` | method/function `concurrency` |
@@ -255,7 +254,7 @@ oh-api-definition 的解析结果偏 flat，ArkTS 元数据按下表迁移：
 | `deviceModelDiff` | `deviceDifferences` |
 
 当前格式不包含 `associationList`。本格式是正向 SDD 契约，不从存量 `.d.ts` 逆向重建元数据。ArkTS 动静态能力由每个 API 的 `ArkTSDynStaType` /
-`parentArkTs` 表达；若未来需要生成动静态分离声明，应先设计显式关联结构，再同步
+表达；父级动静态类型不单独存储，经 `parentId` 查父 API 的 `ArkTSDynStaType` 获得。若未来需要生成动静态分离声明，应先设计显式关联结构，再同步
 schema 与本文档。
 
 解析器把 `property`、`const`、`declare const` 统一输出为 `field`。本格式拆为
@@ -276,6 +275,8 @@ function、method、constructor 输出为 `method`，本格式拆为 `function`�
 - `since`、权限、平台支持、设备差异等事实性字段必须保留 `confirmation`。
 - 生成器不得用既有声明文件填补元数据缺口；缺口应回溯到 spec 阶段补充确认。
 - 校验器应先检查 schema，再比较元数据与声明文件/JSDoc。
+- `changeKind` 不属于当前 API 规格：新增/修改/删除/废弃等变更类型由独立的
+  diff/变更清单表达，不得写入 API metadata。
 - `counterpart` 的共享语义和双向互指校验由 API common contract skill 提供；
   本仓只负责 ArkTS metadata 字段的表示和结构校验。
 - 语法和类型正确性仍由本仓工具链与 CI 负责，元数据校验不替代编译检查。
