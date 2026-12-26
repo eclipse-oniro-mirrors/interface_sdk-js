@@ -5018,7 +5018,10 @@ declare namespace inputMethodEngine {
    * <br>The caller as the proxy input method can use the instance to subscribe to a physical keyboard event, text
    * selection change event, and more.
    *
-   * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate** instance.
+     * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate** instance. Returns **null** if the proxy
+     * input method has not been registered via
+     * [registerInAppProxyIme]{@link inputMethodEngine.registerInAppProxyIme} or has been unregistered via
+     * [unregisterInAppProxyIme]{@link inputMethodEngine.unregisterInAppProxyIme}.
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
