@@ -128,7 +128,7 @@ declare namespace childProcessManager {
    *     child process from AppSpawn, does not inherit the parent process resources, and can use Binder IPC to
    *     communicate with other processes.
    * @returns { Promise<int> } Promise used to return the PID of the child process.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000061 - Operation not supported. Possible causes:
@@ -170,7 +170,7 @@ declare namespace childProcessManager {
    *     communicate with other processes.
    * @param { AsyncCallback<int> } callback - Callback used to return the result. If the subprocess is started,
    *     **err** is **undefined** and **data** is the PID of the child process. Otherwise, **data** is an error object.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000061 - Operation not supported. Possible causes:
@@ -215,7 +215,7 @@ declare namespace childProcessManager {
    *     contains properties such as isolationMode (whether to enable the isolation mode). If this parameter is
    *     not passed, the default configuration in ChildProcessOptions is used.
    * @returns { Promise<int> } Promise used to return the PID of the child process.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
@@ -257,7 +257,7 @@ declare namespace childProcessManager {
    * @param { ChildProcessArgs } args - Parameters transferred to the child process.
    * @param { ChildProcessOptions } [options] - Startup configuration of the child process.
    * @returns { Promise<int> } Promise used to return the PID of the child process.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.

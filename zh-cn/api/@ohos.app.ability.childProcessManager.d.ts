@@ -109,7 +109,7 @@ declare namespace childProcessManager {
    * @param { StartMode } startMode - 子进程启动模式。SELF_FORK（值为0）：从App自身进程Fork子进程，继承父进程资源，不能使用Binder IPC和其他进程通信，否则会导致子进程崩溃退出；
    *    APP_SPAWN_FORK（值为1）：从AppSpawn Fork子进程，不继承父进程资源，可使用Binder IPC和其他进程通信。
    * @returns { Promise<int> } Promise对象，返回子进程pid。
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *    1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000061 - Operation not supported. Possible causes:
@@ -140,7 +140,7 @@ declare namespace childProcessManager {
    * @param { StartMode } startMode - 子进程启动模式。SELF_FORK（值为0）：从App自身进程Fork子进程，继承父进程资源，不能使用Binder IPC和其他进程通信，否则会导致子进程崩溃退出；
    *    APP_SPAWN_FORK（值为1）：从AppSpawn Fork子进程，不继承父进程资源，可使用Binder IPC和其他进程通信。
    * @param { AsyncCallback<int> } callback - 回调函数。当子进程启动成功，err为undefined，data为获取到的子进程pid；否则为错误对象。
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *    1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000061 - Operation not supported. Possible causes:
@@ -172,7 +172,7 @@ declare namespace childProcessManager {
    * @param { ChildProcessArgs } args - 传递到子进程的参数。
    * @param { ChildProcessOptions } [options] - 子进程的启动配置选项。
    * @returns { Promise<int> } Promise对象，返回子进程pid。
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -199,7 +199,7 @@ declare namespace childProcessManager {
    * @param { ChildProcessArgs } args - 传递到子进程的参数。
    * @param { ChildProcessOptions } [options] - 子进程的启动配置选项。
    * @returns { Promise<int> } Promise对象，返回子进程pid。
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device capabilities.
    * @throws { BusinessError } 16000050 - Internal error.

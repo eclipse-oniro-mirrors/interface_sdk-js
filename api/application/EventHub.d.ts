@@ -53,7 +53,7 @@ declare class EventHub {
    * @param { string } event - Event name.
    * @param { Function } callback - Callback invoked when the event is triggered. The callback has no return value
    *     and can receive the parameters passed by the emit method.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -73,7 +73,7 @@ declare class EventHub {
    * @param { string } event - Event name.
    * @param { Function } [callback] - Callback for the event. If **callback** is unspecified, the given event with all
    *     callbacks is unsubscribed.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -89,7 +89,7 @@ declare class EventHub {
    *
    * @param { string } event - Indicates the event.
    * @param { Object[] } [args] - Indicates the callback arguments.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly

@@ -46,7 +46,7 @@ declare namespace continuationManager {
    * @param { Callback<Array<ContinuationResult>> } callback - Callback invoked when a device is selected from the device
    *     list provided by the device selection module. This callback returns the device ID, type, and name.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -67,7 +67,7 @@ declare namespace continuationManager {
    * @param { 'deviceSelected' } type - Event type. The value is fixed at **deviceSelected**.
    * @param { number } token - Token obtained after the registration of the continuation management service.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -90,7 +90,7 @@ declare namespace continuationManager {
    * @param { Callback<Array<ContinuationResult>> } callback - Callback invoked when a device is unselected from the device
    *     list provided by the device selection module. This callback returns the device ID, type, and name.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -111,7 +111,7 @@ declare namespace continuationManager {
    * @param { 'deviceUnselected' } type - Event type. The value is fixed at **deviceUnselected**.
    * @param { number } token - Token obtained after the registration of the continuation management service.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -344,7 +344,7 @@ declare namespace continuationManager {
    * @param { AsyncCallback<number> } callback - Callback used to return the token generated after the continuation
    *     management service is connected.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600003 - The number of token registration times has reached the upper limit.
@@ -365,7 +365,7 @@ declare namespace continuationManager {
    * @param { AsyncCallback<number> } callback - Callback used to return the token generated after the continuation
    *     management service is connected.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600003 - The number of token registration times has reached the upper limit.
@@ -386,7 +386,7 @@ declare namespace continuationManager {
    * @returns { Promise<number> } Promise used to return the token generated after the continuation management service is
    *     connected.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Incorrect parameter types;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Incorrect parameter types;
    *     <br>2. Parameter verification failed;
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600003 - The number of token registration times has reached the upper limit.
@@ -406,7 +406,7 @@ declare namespace continuationManager {
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the unregistration is successful,
    *     **err** is **undefined**; otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -425,7 +425,7 @@ declare namespace continuationManager {
    * @param { number } token - Token obtained after the registration of the continuation management service.
    * @returns { Promise<void> } Promise used to return the result.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -448,7 +448,7 @@ declare namespace continuationManager {
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the state is updated, **err** is
    *     **undefined**; otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -475,7 +475,7 @@ declare namespace continuationManager {
    * @param { DeviceConnectState } status - Device connection state.
    * @returns { Promise<void> } Promise used to return the result.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -496,7 +496,7 @@ declare namespace continuationManager {
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the module is started, **err** is
    *     **undefined**; otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -518,7 +518,7 @@ declare namespace continuationManager {
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the module is started, **err** is
    *     **undefined**; otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.
@@ -544,7 +544,7 @@ declare namespace continuationManager {
    *     parameter can be null.
    * @returns { Promise<void> } Promise used to return the result.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Incorrect parameter types;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Incorrect parameter types;
    *     <br>2. Parameter verification failed;
    * @throws { BusinessError } 16600001 - The system ability works abnormally.
    * @throws { BusinessError } 16600002 - The specified token or callback is not registered.

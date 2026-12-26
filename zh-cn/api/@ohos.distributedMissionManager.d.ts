@@ -110,7 +110,7 @@ declare namespace distributedMissionManager {
    * @param { MissionParameter } parameter - 同步信息，包含deviceId、fixConflict和tag字段。tag为同步标识，用于区分不同同步会话，取值需满足场景需求。fixConflict表示是否解决冲突，建议在可能存在任务冲突的场景下设置为true。
    * @param { AsyncCallback<void> } callback - 回调函数，同步远端任务列表成功时，err为undefined，否则返回错误对象。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -129,7 +129,7 @@ declare namespace distributedMissionManager {
    * @param { MissionParameter } parameter - 同步信息，包含deviceId、fixConflict和tag字段。tag为同步标识，用于区分不同同步会话，取值需满足场景需求。fixConflict表示是否解决冲突，建议在可能存在任务冲突的场景下设置为true。
    * @returns { Promise<void> } 返回的Promise对象，操作成功时表示远端设备任务列表同步已成功启动，失败时返回错误信息。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -146,7 +146,7 @@ declare namespace distributedMissionManager {
    * @param { MissionDeviceInfo } parameter - 停止同步的设备信息，deviceId为要停止同步的远端设备ID。
    * @param { AsyncCallback<void> } callback - 回调函数，停止同步远端任务列表成功时，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -163,7 +163,7 @@ declare namespace distributedMissionManager {
    * @param { MissionDeviceInfo } parameter - 停止同步的设备信息，deviceId为要停止同步的远端设备ID。
    * @returns { Promise<void> } 返回的Promise对象，操作成功时表示远端设备任务列表同步已成功停止，失败时返回错误信息。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -181,7 +181,7 @@ declare namespace distributedMissionManager {
    * @param { MissionCallback } options - 注册的回调方法。
    * @param { AsyncCallback<void> } callback - 回调函数，注册监听成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -199,7 +199,7 @@ declare namespace distributedMissionManager {
    * @param { MissionCallback } options - 注册的回调方法。
    * @returns { Promise<void> } 返回的Promise对象，操作成功时表示任务状态监听已成功注册，失败时返回错误信息。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -216,7 +216,7 @@ declare namespace distributedMissionManager {
    * @param { MissionDeviceInfo } parameter - 取消监听时指定的设备信息，deviceId为设备标识符。
    * @param { AsyncCallback<void> } callback - 回调函数，取消监听成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -233,7 +233,7 @@ declare namespace distributedMissionManager {
    * @param { MissionDeviceInfo } parameter - 取消监听时的设备信息，deviceId为设备标识符。
    * @returns { Promise<void> } 返回的Promise对象，操作成功时表示任务状态监听已成功取消，失败时返回错误信息。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -250,7 +250,7 @@ declare namespace distributedMissionManager {
    * @param { 'continueStateChange' } type - 订阅的事件类型，取值为'continueStateChange'，表示订阅任务流转状态变化事件。
    * @param { Callback<ContinueCallbackInfo> } callback - 回调函数，返回当前任务的流转状态和流转信息。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -266,7 +266,7 @@ declare namespace distributedMissionManager {
    * @param { 'continueStateChange' } type - 取消订阅的事件类型，固定取值为'continueStateChange'，表示取消订阅任务流转状态变化事件。
    * @param { Callback<ContinueCallbackInfo> } callback - 需要取消的回调函数。当需要取消特定回调监听时传入callback参数，当需要取消type对应的所有回调监听时不传callback参数。不传入时将取消该事件类型的所有回调监听。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -281,7 +281,7 @@ declare namespace distributedMissionManager {
    * @permission ohos.permission.MANAGE_MISSIONS
    * @param { Callback<ContinueCallbackInfo> } callback - 任务流转状态变化的回调函数。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -296,7 +296,7 @@ declare namespace distributedMissionManager {
    * @permission ohos.permission.MANAGE_MISSIONS
    * @param { Callback<ContinueCallbackInfo> } [callback] - 需要取消的任务流转状态变化回调函数。不传入时将取消该事件类型的所有回调监听。
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Mission
    * @systemapi Hide this for inner system use.
@@ -314,7 +314,7 @@ declare namespace distributedMissionManager {
    * @param { AsyncCallback<void> } callback - 回调函数，迁移任务完成时，err为undefined，否则返回错误对象。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - The application is not system-app, can not use system-api.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16300501 - The system ability work abnormally.
    * @throws { BusinessError } 16300502 - Failed to get the missionInfo of the specified missionId.
@@ -342,7 +342,7 @@ declare namespace distributedMissionManager {
    * @returns { Promise<void> } 返回的Promise对象，操作成功时表示通过任务ID方式迁移任务已完成，失败时返回错误信息。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - The application is not system-app, can not use system-api.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16300501 - The system ability work abnormally.
    * @throws { BusinessError } 16300502 - Failed to get the missionInfo of the specified missionId.
@@ -369,7 +369,7 @@ declare namespace distributedMissionManager {
    * @param { AsyncCallback<void> } callback - 回调函数，通过指定包名迁移任务完成时，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - The application is not system-app, can not use system-api.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16300501 - The system ability work abnormally.
    * @throws { BusinessError } 16300503 - The application is not installed on the remote end and installation-free is not
@@ -396,7 +396,7 @@ declare namespace distributedMissionManager {
    * @returns { Promise<void> } 返回的Promise对象，操作成功时表示通过包名方式迁移任务已完成，失败时返回错误信息。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - The application is not system-app, can not use system-api.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16300501 - The system ability work abnormally.
    * @throws { BusinessError } 16300503 - The application is not installed on the remote end and installation-free is not

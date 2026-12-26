@@ -343,7 +343,7 @@ declare namespace appManager {
    * @param { AsyncCallback<Array<ProcessRunningInfo>> } callback - Callback used to return the result. If the API call
    *     is successful, **err** is **undefined** and **data** is the information about the running processes. Otherwise,
    *     **err** is an error object. You can perform error handling or other custom processing.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error. Possible causes: 1. Failed to connect to the system service;
    * @syscap SystemCapability.Ability.AbilityRuntime.Core

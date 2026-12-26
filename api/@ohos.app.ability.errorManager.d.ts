@@ -50,7 +50,7 @@ declare namespace errorManager {
    *     used as the **observerId** parameter in the **errorManager.off** function.
    * There is no specific unit.
    * the returned result is observerId.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000003 - The specified ID does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -70,7 +70,7 @@ declare namespace errorManager {
    * @param { number } observerId - Index of the observer returned by **on()**.
    * There is no specific unit.
    * @param { AsyncCallback<void> } callback - Callback used to return the result.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000003 - The specified ID does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -90,7 +90,7 @@ declare namespace errorManager {
    * @param { number } observerId - Index of the observer returned by **on()**.
    * There is no specific unit.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000003 - The specified ID does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -112,7 +112,7 @@ declare namespace errorManager {
    * @param { number } timeout - Event execution threshold, in milliseconds.
    * The value must be greater than **0**.The unit is milliseconds(ms).
    * @param { LoopObserver } observer - Observer to register.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @crossplatform [since 19]
@@ -130,7 +130,7 @@ declare namespace errorManager {
    * @param { 'loopObserver' } type - Event type. It is fixed at **'loopObserver'**, indicating an observer for the
    *     message processing duration of the main thread.
    * @param { LoopObserver } [observer] - Observer to unregister.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   * @throws { BusinessError } 401 Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types;
    *     3. Parameter verification failed.
@@ -151,7 +151,7 @@ declare namespace errorManager {
    * @param { 'unhandledRejection' } type - Event type. It is fixed at **'unhandledRejection'**, indicating an observer
    *     for the promise rejection.
    * @param { UnhandledRejectionObserver } observer - Observer to register.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - If the caller is invalid.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -165,7 +165,7 @@ declare namespace errorManager {
    * Register unhandled rejection observer.
    *
    * @param { UnhandledRejectionObserver } observer - The unhandled rejection observer.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 24 static
@@ -183,7 +183,7 @@ declare namespace errorManager {
    * @param { UnhandledRejectionObserver } [observer] - Observer to unregister. You are advised to use this parameter.
    *     If omitted, all observers registered with the same environment through **on** are unregistered by default.
    *     Otherwise, the specified observer is unregistered.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - If the caller is invalid.
    * @throws { BusinessError } 16300004 - If the observer does not exist
@@ -198,7 +198,7 @@ declare namespace errorManager {
    * Unregister unhandled rejection observer.
    *
    * @param { UnhandledRejectionObserver } [observer] - the registered observer
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16300004 - If the observer does not exist
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -255,7 +255,7 @@ declare namespace errorManager {
    * @param { 'globalUnhandledRejectionDetected'} type - Event type. It is fixed at
    *     **'globalUnhandledRejectionDetected'**, indicating an observer for the promise rejection.
    * @param { GlobalObserver } observer - Observer to register.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - If the caller is invalid.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -276,7 +276,7 @@ declare namespace errorManager {
    * @param { GlobalObserver } [observer] - Observer registered by the **on** API. You are advised to use this parameter.
    *     If omitted, all observers registered with the same environment through **on** are unregistered by default.
    *     Otherwise, the specified observer is unregistered.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - If the caller is invalid.
    * @throws { BusinessError } 16300004 - If the observer does not exist
@@ -320,7 +320,7 @@ declare namespace errorManager {
    * @param { 'freeze' } type - Event type. It is fixed at **'freeze'**, indicating an observer for the freeze event of
    *     the main thread.
    * @param { FreezeObserver } observer - Observer to register.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @atomicservice
@@ -335,7 +335,7 @@ declare namespace errorManager {
    * If you register multiple times, the later one will overwrite the previous one.
    *
    * @param { FreezeObserver } observer - The freeze event observer.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - If the caller is invalid.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -351,7 +351,7 @@ declare namespace errorManager {
    *
    * @param { 'globalErrorOccurred'} type - Event type. It is fixed at **'globalErrorOccurred'**.
    * @param { GlobalObserver } observer - Customized callback function for exception handling.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - If the caller is invalid.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -528,7 +528,7 @@ declare namespace errorManager {
    * @param { FreezeObserver } [observer] - Observer to unregister. You are advised to use this parameter. If omitted, all
    *     observers registered with the same environment through **on** are unregistered by default. Otherwise, the
    *     specified observer is unregistered.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16300004 - If the observer does not exist
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -542,7 +542,7 @@ declare namespace errorManager {
    * This function can only be called from main thread.
    *
    * @param { FreezeObserver } [observer] - The freeze event observer.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - If the caller is invalid.
    * @throws { BusinessError } 16300004 - If the observer does not exist.
@@ -561,7 +561,7 @@ declare namespace errorManager {
    * @param { GlobalObserver } [observer] - Observer registered by the **on** API. You are advised to use this parameter.
    *     If omitted, all observers registered with the same environment through **on** are unregistered by default.
    *     Otherwise, the specified observer is unregistered.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - If the caller is invalid.
    * @throws { BusinessError } 16300004 - If the observer does not exist

@@ -44,7 +44,7 @@ declare class EventHub {
    *
    * @param { string } event - 事件名称。
    * @param { Function } callback - 事件触发后的回调函数。回调函数无返回值，可接收由emit方法传递的参数。
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -63,7 +63,7 @@ declare class EventHub {
    *
    * @param { string } event - 事件名称。
    * @param { Function } [callback] - 事件回调。如果不传callback，则取消订阅该事件下所有callback。
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -79,7 +79,7 @@ declare class EventHub {
    *
    * @param { string } event - 事件名称。
    * @param { Object[] } [args] - 可变参数，事件触发时，传递给回调函数的参数。
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly

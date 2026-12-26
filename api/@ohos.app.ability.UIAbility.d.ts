@@ -186,7 +186,7 @@ export interface Caller {
    * @param { rpc.Parcelable } data - Message content sent from the Caller UIAbility to the Callee UIAbility, which is
    *     in serialized form.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16200002 - The callee does not exist.
@@ -207,7 +207,7 @@ export interface Caller {
    * @param { rpc.Parcelable } data - Message content sent from the Caller UIAbility to the Callee UIAbility, which is
    *     in serialized form.
    * @returns { Promise<rpc.MessageSequence> } Promise used to return the response data from the Callee UIAbility.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16200002 - The callee does not exist.
@@ -237,7 +237,7 @@ export interface Caller {
    * Used by the Caller UIAbility to register a listener for disconnection notifications from the Callee UIAbility.
    *
    * @param { OnReleaseCallback } callback - Callback used to return the result.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
@@ -252,7 +252,7 @@ export interface Caller {
    * callback to return the result.
    *
    * @param { OnRemoteStateChangeCallback } callback - Callback used to return the result.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
@@ -267,7 +267,7 @@ export interface Caller {
    *
    * @param { 'release' } type - Event type. The value is fixed at **'release'**.
    * @param { OnReleaseCallback } callback - Callback used to return the result.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
@@ -282,7 +282,7 @@ export interface Caller {
    *
    * @param { 'release' } type - Event type. The value is fixed at **'release'**.
    * @param { OnReleaseCallback } callback - Callback used to return the result.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @stagemodelonly
@@ -306,7 +306,7 @@ export interface Caller {
    * of [Caller.on('release')]{@link Caller.on}. It is currently not supported.
    *
    * @param { 'release' } type - Event type. The value is fixed at **'release'**.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @stagemodelonly
@@ -343,7 +343,7 @@ export interface Callee {
    * @param { CalleeCallback } callback - JS notification synchronization callback of the
    *     [rpc.MessageSequence]{@link ./@ohos.rpc:rpc.MessageSequence} type. The callback must return at least one empty
    *     [rpc.Parcelable]{@link ./@ohos.rpc:rpc.Parcelable} object. Otherwise, the function execution fails.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200004 - The method has been registered.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -358,7 +358,7 @@ export interface Callee {
    * Unregisters a caller notification callback, which is invoked when the target UIAbility registers a function.
    *
    * @param { string } method - Registered notification message string.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200005 - The method has not been registered.
    * @throws { BusinessError } 16000050 - Internal error.

@@ -95,7 +95,7 @@ declare namespace sendableContextManager {
    *     [AbilityStageContext]{@link ./application/AbilityStageContext:AbilityStageContext}, and
    *     [UIAbilityContext]{@link ./application/UIAbilityContext:UIAbilityContext} are supported.
    * @returns { SendableContext } [SendableContext]{@link ./application/SendableContext:SendableContext} object.
-   * @throws { BusinessError } 401 - [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
+   * @throws { BusinessError } 401 - If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
    *     2.Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -109,7 +109,7 @@ declare namespace sendableContextManager {
    *
    * @param { sendableContext } SendableContext - SendableContext object.
    * @returns { common.Context } [Context]{@link ./app/context} object.
-   * @throws { BusinessError } 401 - [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
+   * @throws { BusinessError } 401 - If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
    *     2.Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -124,7 +124,7 @@ declare namespace sendableContextManager {
    * @param { sendableContext } SendableContext - SendableContext object.
    * @returns { common.ApplicationContext } [ApplicationContext]{@link ./application/ApplicationContext:ApplicationContext}
    *     object.
-   * @throws { BusinessError } 401 - [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
+   * @throws { BusinessError } 401 - If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
    *     2.Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -139,7 +139,7 @@ declare namespace sendableContextManager {
    * @param { sendableContext } SendableContext - SendableContext object.
    * @returns { common.AbilityStageContext } [AbilityStageContext]{@link ./application/AbilityStageContext:AbilityStageContext}
    *     object.
-   * @throws { BusinessError } 401 - [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
+   * @throws { BusinessError } 401 - If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
    *     2.Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -154,7 +154,7 @@ declare namespace sendableContextManager {
    * @param { sendableContext } SendableContext - SendableContext object.
    * @returns { common.UIAbilityContext } [UIAbilityContext]{@link ./application/UIAbilityContext:UIAbilityContext}
   object.
-   * @throws { BusinessError } 401 - [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
+   * @throws { BusinessError } 401 - If the input parameter invalid. Possible causes: 1.Incorrect parameter types;
    *     2.Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
