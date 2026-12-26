@@ -351,6 +351,7 @@ declare class RatingAttribute extends CommonMethod<RatingAttribute> {
 
   /**
    * Sets the step for rating. Values less than 0.1 are treated as the default value. The default value is **0.5**.
+   * The rating value is rounded to the nearest integer multiple of **stepSize**.
    *
    * @param { number } value - Step for rating.
    *     <br>Value range: [0.1, stars]
@@ -368,6 +369,7 @@ declare class RatingAttribute extends CommonMethod<RatingAttribute> {
    * Sets the step for rating. Values less than 0.1 are treated as the default value. Compared with
    * [stepSize]{@link RatingAttribute#stepSize(value: number)}, this API supports the **undefined** type for the
    * **size** parameter. If **size** is set to **undefined**, the default value **0.5** is used.
+   * The rating value is rounded to the nearest integer multiple of **stepSize**.
    *
    * @param { Optional<number> } size - Step for rating.
    *     <br>If **size** is set to **undefined**, the default value **0.5** is used.
@@ -399,7 +401,9 @@ declare class RatingAttribute extends CommonMethod<RatingAttribute> {
    *     component falls back to the default star image.
    *     <br>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be
    *     used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri**
-   *     are configured. [since 18]
+    *     are configured. [since 18]
+    *     <br/>When the **Rating** component has a size of [width, height], the drawing area of a single image is [width / stars, height].
+    *     To ensure a square drawing area, you are advised to set the size to [height * stars, height], that is, width = height * stars.
    * @returns { RatingAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel

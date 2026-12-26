@@ -757,8 +757,9 @@ export declare class Scene {
    * 通过路径获取节点。
    *
    * @param { string } path - 场景节点层次中的路径。每层之间使用'/'符号进行分割。
-   * @param { NodeType } type - 预期返回的节点类型。当需要确保返回特定类型的节点时传入此参数，不传入时返回路径上找到的第一个节点（不限制类型）。默认值为空。
-   * @returns { Node | null } 返回请求节点的实例，如果没有找到或者找到的节点类型与传入的参数不相符则返回空。
+   * @param { NodeType } type - 预期返回的节点类型。
+   *     当需要确保返回特定类型的节点时传入此参数，不传入时返回路径上找到的第一个节点（不限制类型）。默认值为undefined。
+   * @returns { Node | null } 返回请求节点的实例，如果没有找到或者找到的节点类型与传入的参数不相符则返回null。
    * @syscap SystemCapability.ArkUi.Graphics3D
    * @since 12 dynamic
    * @since 23 static

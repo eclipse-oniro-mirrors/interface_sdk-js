@@ -14,7 +14,7 @@
  */
 
 /**
- * @file
+ * @file Bluetooth PBAP Module
  * @kit ConnectivityKit
  */
 
@@ -23,7 +23,12 @@ import type baseProfile from './@ohos.bluetooth.baseProfile';
 import type constant from './@ohos.bluetooth.constant';
 
 /**
- * Provides methods to accessing bluetooth PBAP(Phone Book Access Profile)-related capabilities.
+ * This module implements phone book access capabilities based on the
+ * [Phone Book Access Profile (PBAP)](docroot://connectivity/bluetooth/terminology.md#pbap). It allows you to create a
+ * [PSE](docroot://connectivity/bluetooth/terminology.md#pse) server instance and obtain the connection status of the
+ * Bluetooth phonebook service between devices. This module is applicable to scenarios where the local device functions
+ * as a PSE to provide phonebook access services for external devices. It helps you quickly implement Bluetooth
+ * phonebook sharing and connection management.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @since 11 dynamic
@@ -31,7 +36,8 @@ import type constant from './@ohos.bluetooth.constant';
  */
 declare namespace pbap {
   /**
-   * Base interface of profile.
+   * **BaseProfile** class, which provides public capabilities such as obtaining the connection status and listening for
+   * connection status changes.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -50,7 +56,7 @@ declare namespace pbap {
   type AccessAuthorization = constant.AccessAuthorization;
 
   /**
-   * Enum for the share type.
+   * Enumerates the phone book share types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -59,7 +65,7 @@ declare namespace pbap {
    */
   enum ShareType {
     /**
-     * Share the names and numbers in contacts.
+     * Share the name and number.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -68,7 +74,7 @@ declare namespace pbap {
      */
     SHARE_NAME_AND_PHONE_NUMBER = 0,
     /**
-     * Share all the information.
+     * Share all information.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -88,9 +94,16 @@ declare namespace pbap {
   }
 
   /**
-   * create the instance of PBAP server profile.
+   * Creates a [PSE](docroot://connectivity/bluetooth/terminology.md#pse) instance. Through this instance, you can use
+   * the local device as the PSE and implement functions such as obtaining the phone book service connection status
+   * between the local device and other devices. Typical use scenarios include the Bluetooth car kit accessing the phone
+   * book of a mobile phone and cross-device contacts synchronization, where the local device needs to function as the
+   * phone book server.
    *
-   * @returns { PbapServerProfile } Returns the instance of pbap profile.
+   * @returns { PbapServerProfile } PSE instance.
+   *     <br>- The class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can use the APIs in its
+   *     parent class.
+   *     <br>- The counterpart of the PSE role is the [PCE](docroot://connectivity/bluetooth/terminology.md#pce) role.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     1. The hardware does not support the capability;
    *     2. The chip does not support the capability;
@@ -102,9 +115,15 @@ declare namespace pbap {
   function createPbapServerProfile(): PbapServerProfile;
 
   /**
-   * create the instance of PBAP client profile.
+   * Creates a [PCE](docroot://connectivity/bluetooth/terminology.md#pce) instance. Through this instance, you can use
+   * the local device as the PCE and implement functions such as obtaining the phone book synchronization state and
+   * subscribing to phone book synchronization state change events. Typical use scenarios include the Bluetooth car kit
+   * accessing the phone book of a mobile phone as the PCE and cross-device contacts synchronization.
    *
-   * @returns { PbapClientProfile } Returns the instance of pbap client profile.
+   * @returns { PbapClientProfile } PCE instance.
+   *     <br>- The class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can use the APIs in its
+   *     parent class.
+   *     <br>- The counterpart of the PCE role is the [PSE](docroot://connectivity/bluetooth/terminology.md#pse) role.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     1. The hardware does not support the capability;
    *     2. The chip does not support the capability;
@@ -117,7 +136,8 @@ declare namespace pbap {
   function createPbapClientProfile(): PbapClientProfile;
 
   /**
-   * Manager PBAP server profile.
+   * Provides APIs for accessing the phone book of a device. Before using any API of **PbapServerProfile**, you need to
+   * create an instance of this class by using **createPbapServerProfile()**.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -125,10 +145,10 @@ declare namespace pbap {
    */
   interface PbapServerProfile extends BaseProfile {
     /**
-     * Disconnect the PBAP connection with the remote device.
+     * Disconnects the PBAP service for a device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -152,12 +172,14 @@ declare namespace pbap {
     disconnect(deviceId: string): void;
 
     /**
-     * Set the PBAP sharing type.
+     * Sets the share type of the phone book information for a device. This API uses an asynchronous callback to return
+     * the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { ShareType } type - Indicates the PBAP sharing type.
-     * @param { AsyncCallback<void> } callback - the callback result.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { ShareType } type - Share type to set.
+     * @param { AsyncCallback<void> } callback - Callback used to return the result.
+     *     <br> If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -181,12 +203,12 @@ declare namespace pbap {
     setShareType(deviceId: string, type: ShareType, callback: AsyncCallback<void>): void;
 
     /**
-     * Set the PBAP sharing type.
+     * Sets the share type of the phone book information for a device. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { ShareType } type - Indicates the PBAP sharing type.
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { ShareType } type - Share type to set.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -210,11 +232,12 @@ declare namespace pbap {
     setShareType(deviceId: string, type: ShareType): Promise<void>;
 
     /**
-     * Get the PBAP sharing type.
+     * Obtains the phone book share type of a device. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AsyncCallback<ShareType> } callback - the callback result.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AsyncCallback<ShareType> } callback - Callback used to return the result.
+     *     <br> If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -238,11 +261,11 @@ declare namespace pbap {
     getShareType(deviceId: string, callback: AsyncCallback<ShareType>): void;
 
     /**
-     * Get the PBAP sharing type.
+     * Obtains the phone book share type of a device. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<ShareType> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<ShareType> } Promise used to return the share type of the phonebook.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -266,12 +289,14 @@ declare namespace pbap {
     getShareType(deviceId: string): Promise<ShareType>;
 
     /**
-     * Set the phone book access authorization.
+     * Sets the phone book access authorization for a device. This API uses an asynchronous callback to return the
+     * result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AccessAuthorization } authorization - Indicates the permission.
-     * @param { AsyncCallback<void> } callback - the callback result.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AccessAuthorization } authorization - Phone book access authorization to set.
+     * @param { AsyncCallback<void> } callback - Callback used to return the result.
+     *     <br> If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -299,12 +324,12 @@ declare namespace pbap {
     ): void;
 
     /**
-     * Set the phone book access authorization.
+     * Sets the phone book access authorization for a device. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AccessAuthorization } authorization - Indicates the permission.
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AccessAuthorization } authorization - Phone book access authorization to set.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -328,11 +353,13 @@ declare namespace pbap {
     setPhoneBookAccessAuthorization(deviceId: string, authorization: AccessAuthorization): Promise<void>;
 
     /**
-     * Get the phone book access authorization.
+     * Obtains the phone book access authorization of a device. This API uses an asynchronous callback to return the
+     * result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AsyncCallback<AccessAuthorization> } callback - the callback result.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AsyncCallback<AccessAuthorization> } callback - Callback used to return the result.
+     *     <br> If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -356,11 +383,11 @@ declare namespace pbap {
     getPhoneBookAccessAuthorization(deviceId: string, callback: AsyncCallback<AccessAuthorization>): void;
 
     /**
-     * Get the phone book access authorization.
+     * Obtains the phone book access authorization of a device. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<AccessAuthorization> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<AccessAuthorization> } Promise used to return the access authorization of the phonebook.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -385,7 +412,7 @@ declare namespace pbap {
   }
 
   /**
-   * Manage the PBAP client profile.
+   * Manages the PBAP client profile.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -394,10 +421,10 @@ declare namespace pbap {
    */
   interface PbapClientProfile extends BaseProfile {
     /**
-     * Connect the PBAP client connection with the remote device.
+     * Connects the PBAP client to a remote device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -418,10 +445,10 @@ declare namespace pbap {
     connect(deviceId: string): void;
 
     /**
-     * Disconnect the PBAP client connection with the remote device.
+     * Disconnects the PBAP client from a remote device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -442,11 +469,11 @@ declare namespace pbap {
     disconnect(deviceId: string): void;
 
     /**
-     * Get the PBAP phone book sync state, only the synchronization sub-state is reported.
+     * Obtains the PBAP phone book synchronization state. Only the synchronization sub-state is reported.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { SyncStateType } Returns the phone book sync state.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { SyncStateType } Phone book synchronization state.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -467,11 +494,12 @@ declare namespace pbap {
     getSyncState(deviceId: string): SyncStateType;
 
     /**
-     * Subscribe to the event reported when the phone book sync state changes.
-     * Only the synchronization sub-state is reported.
+     * Subscribes to phone book synchronization state change events. Only the synchronization sub-state is reported.
+     * This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<SyncStateChangeParam> } callback - Callback used to listen for event.
+     * @param { Callback<SyncStateChangeParam> } callback - Callback used to return the phone book synchronization state
+     *     change information.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -484,10 +512,14 @@ declare namespace pbap {
     onSyncStateChange(callback: Callback<SyncStateChangeParam>): void;
 
     /**
-     * Unsubscribe to the event reported when the phone book sync state changes.
+     * Unsubscribes from phone book synchronization state change events.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<SyncStateChangeParam> } [callback] - Callback used to listen for event.
+     * @param { Callback<SyncStateChangeParam> } [callback] - Callback for the phone book synchronization state change
+     *     event.
+     *     <br>If this parameter is passed, it must be the same as the callback in
+     *     [onSyncStateChange]{@link pbap.PbapClientProfile.onSyncStateChange}. If this parameter is not passed, all callbacks
+     *     registered for this event are unsubscribed.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -501,7 +533,7 @@ declare namespace pbap {
   }
 
   /**
-   * Information about the phone book sync state change.
+   * Represents the phone book synchronization state change information.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -511,7 +543,7 @@ declare namespace pbap {
    */
   interface SyncStateChangeParam {
     /**
-     * The address of the remote device.
+     * Address of the remote device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -521,7 +553,7 @@ declare namespace pbap {
      */
     deviceId: string;
     /**
-     * Phone book sync state.
+     * Phone book synchronization state.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -533,7 +565,7 @@ declare namespace pbap {
   }
 
   /**
-   * Phone book sync state type.
+   * Enumerates the phone book synchronization state types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -543,7 +575,7 @@ declare namespace pbap {
    */
   enum SyncStateType {
     /**
-     * Phone book sync is idle (not started, e.g. connected but not downloading).
+     * The phone book synchronization is idle (not started, for example, connected but not downloaded).
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -553,7 +585,7 @@ declare namespace pbap {
      */
     PHONEBOOK_STATE_IDLE = 0,
     /**
-     * Phone book is downloading.
+     * The phone book is being downloaded.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -563,7 +595,7 @@ declare namespace pbap {
      */
     PHONEBOOK_STATE_DOWNLOADING = 1,
     /**
-     * Phone book download completed.
+     * The phone book download is complete.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -573,7 +605,7 @@ declare namespace pbap {
      */
     PHONEBOOK_STATE_DOWNLOADED = 2,
     /**
-     * Phone book download error.
+     * The phone book download failed.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi

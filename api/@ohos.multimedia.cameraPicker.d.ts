@@ -83,7 +83,7 @@ declare namespace cameraPicker {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     enableC2PA?: boolean;
 
@@ -93,7 +93,7 @@ declare namespace cameraPicker {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     c2PASignatureConfig?: C2PASignatureConfig;
   }
@@ -200,7 +200,7 @@ declare namespace cameraPicker {
    * @syscap SystemCapability.Multimedia.Camera.Core
    * @stagemodelonly
    * @atomicservice
-   * @since 26.0.1 dynamic&static
+   * @since 26.1.0 dynamic&static
    */
   interface C2PASignatureConfig {
     /**
@@ -210,7 +210,7 @@ declare namespace cameraPicker {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     authorID?: string;
 
@@ -221,7 +221,7 @@ declare namespace cameraPicker {
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @stagemodelonly
      * @atomicservice
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     authorName?: string;
   }
@@ -234,7 +234,7 @@ declare namespace cameraPicker {
    * @syscap SystemCapability.Multimedia.Camera.Core
    * @stagemodelonly
    * @atomicservice
-   * @since 26.0.1 dynamic&static
+   * @since 26.1.0 dynamic&static
    */
   function isC2PASignatureSupported(): boolean;
 }

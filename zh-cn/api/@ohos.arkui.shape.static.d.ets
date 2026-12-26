@@ -315,7 +315,7 @@ export declare class AnimatableRectShape extends BaseShape {
      * 设置AnimatableRectShape的圆角半径。
      *
      * @param { double | string | Array<double | string> } radius - 矩形形状的圆角半径。仅接受数组的前四个元素，
-     *     分别为矩形左上、右上、左下、右下的圆角半径。
+     *     分别为矩形左上、右上、右下、左下的圆角半径。
      *     <br>若类型为double，有效值范围为[0, +∞)，若类型为string，该值必须符合[Length]{@link Length}类型规范。
      *     <br>单位：vp。
      *     <br>取值为异常值时按照0vp处理。

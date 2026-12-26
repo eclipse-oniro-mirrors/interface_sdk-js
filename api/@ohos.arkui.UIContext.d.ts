@@ -66,9 +66,9 @@ import type pointer from './@ohos.multimodalInput.pointer';
  */
 export interface ModalUIExtensionOptions {
   /**
-   * DPI follow strategy for the modal UIExtension.
+   * DPI follow-up policy for modal UI extension. Default value: DpiFollowStrategy.FOLLOW_HOST_DPI
    *
-   * @default DpiFollowStrategy.FOLLOW_UI_EXTENSION_ABILITY_DPI
+   * @default DpiFollowStrategy.FOLLOW_HOST_DPI
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
@@ -77,9 +77,9 @@ export interface ModalUIExtensionOptions {
   dpiFollowStrategy?: DpiFollowStrategy;
  
   /**
-   * Window mode follow strategy for the modal UIExtension.
+   * Window mode follow policy for modal UIExtension. Default value: DpiFollowStrategy.FOLLOW_HOST_DPI
    *
-   * @default WindowModeFollowStrategy.FOLLOW_UI_EXTENSION_ABILITY_WINDOW_MODE
+   * @default WindowModeFollowStrategy.FOLLOW_HOST_WINDOW_MODE
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
@@ -223,6 +223,10 @@ export class Font {
 
   /**
    * Obtains information about a system font based on the font name.
+   *
+   * You are advised to use the
+   * [getFontDescriptorByFullName()]{@link @ohos.graphics.text:text.getFontDescriptorByFullName}
+   * to obtain information about a font of a specified font type.
    *
    * @param { string } fontName - System font name, which can be obtained through the
    *     [getSystemFontList()]{@link Font#getSystemFontList} method.
@@ -2097,37 +2101,11 @@ export class UIObserver {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
-   * @since 11
-   */
-  /**
-   * Subscribes to status changes of this **NavDestination** component.
-   *
-   * @param { 'navDestinationUpdate' } type - Event type.
-   * The value is fixed at **'navDestinationUpdate'**, which indicates the state change event
-   * <br>of the **NavDestination** component.
-   * @param { object } options - ID of the target **NavDestination** component.
-   * @param { Callback<observer.NavDestinationInfo> } callback - Callback used to return the current
-   * <br>state of the **NavDestination** component.
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 12 dynamic
+   * @atomicservice [since 12]
+   * @since 11 dynamic
    */
   on(type: 'navDestinationUpdate', options: { navigationId: ResourceStr }, callback: Callback<observer.NavDestinationInfo>): void;
 
-  /**
-   * Removes a callback function that was previously registered with `on()`.
-   *
-   * @param { 'navDestinationUpdate' } type - The type of event to remove the listener for. Must be 'navDestinationUpdate'.
-   * @param { object } options - Specify the id of observed navigation.
-   * @param { Callback<observer.NavDestinationInfo> } callback - The callback function to remove. If not provided, all callbacks for the given event type and
-   *                                                             navigation ID will be removed.
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @since 11
-   */
   /**
    * Removes a callback function that was previously registered with `on()`.
    *
@@ -2138,8 +2116,8 @@ export class UIObserver {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
-   * @atomicservice
-   * @since 12 dynamic
+   * @atomicservice [since 12]
+   * @since 11 dynamic
    */
   off(type: 'navDestinationUpdate', options: { navigationId: ResourceStr }, callback?: Callback<observer.NavDestinationInfo>): void;
 
@@ -2967,6 +2945,7 @@ export class UIObserver {
    * @param { NodeSensitiveInputCallback } callback - Callback used to return the result. It provides the input
    *     event information through **NodeSensitiveInputInfo** and the component through [FrameNode]{@link FrameNode}.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -2981,6 +2960,7 @@ export class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - Target listener to unregister. If no parameter is provided,
    *     all node sensitive input listeners of the specified node are unregistered.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -5951,7 +5931,7 @@ export class UIContext {
    * > > the component is being destroyed, so animations should not be used.
    * >
    * > - When a component appears or disappears, animation effects can be added through
-   * > > [component transition]{@link CommonMethod}.
+   * > [component transition]{@link CommonMethod}.
    * >
    * > - For properties that component transitions do not support, refer to
    * > > 
@@ -5985,6 +5965,11 @@ export class UIContext {
 
   /**
    * Shows an alert dialog box.
+   *
+   * > **NOTE**
+   * >
+   * > The showAlertDialog that uses a subwindow (showInSubWindow is true) is not supported in input method windows.
+   *   For details, see Constraints on Using createPanel in the Input Method Framework.
    *
    * @param { AlertDialogParamWithConfirm | AlertDialogParamWithButtons | AlertDialogParamWithOptions } options - Shows
    * an AlertDialog component in the given settings.
@@ -7182,9 +7167,9 @@ export class UIContext {
  * @since 11 dynamic
  */
 export const enum KeyboardAvoidMode {
-
   /**
    * Offset Type, the layout moves up.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7195,6 +7180,7 @@ export const enum KeyboardAvoidMode {
 
   /**
    * Resize Type, the layout is resized.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7205,6 +7191,7 @@ export const enum KeyboardAvoidMode {
 
   /**
    * Offset Type, the layout moves up, and this adjustment also occurs if the caret position in the text box changes.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7215,6 +7202,7 @@ export const enum KeyboardAvoidMode {
 
   /**
    * Resize Type, the layout moves up, and this adjustment also occurs if the caret position in the text box changes.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7225,6 +7213,7 @@ export const enum KeyboardAvoidMode {
 
   /**
    * None Type, the layout is not adjusted to avoid the keyboard.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -7235,7 +7224,7 @@ export const enum KeyboardAvoidMode {
 }
 
 /**
- * Enum of TextSelectionClearPolicy
+ * Enum of the text selection clear policy.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -7244,7 +7233,6 @@ export const enum KeyboardAvoidMode {
  * @since 26.0.0 dynamic
  */
 export const enum TextSelectionClearPolicy {
-
   /**
    * Keep the selected text when touch outside of text component.
    *
@@ -7277,7 +7265,6 @@ export const enum TextSelectionClearPolicy {
  * @since 12 dynamic
  */
 export const enum SwiperDynamicSyncSceneType {
-
   /**
    * Scene type is GESTURE.
    *
@@ -7308,7 +7295,6 @@ export const enum SwiperDynamicSyncSceneType {
  * @since 14 dynamic
  */
 export const enum MarqueeDynamicSyncSceneType {
-
   /**
    * Scene type is ANIMATION.
    *
@@ -7318,6 +7304,39 @@ export const enum MarqueeDynamicSyncSceneType {
    * @since 14 dynamic
    */
   ANIMATION = 1
+}
+
+/**
+ * Enum of CustomKeyboardContinueFeature
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 23 dynamic
+ */
+export const enum CustomKeyboardContinueFeature {
+  /**
+   * Enable custom keyboard continuation.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 23 dynamic
+   */
+  ENABLED = 0,
+
+  /**
+   * Disable custom keyboard continuation.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 23 dynamic
+   */
+  DISABLED = 1
 }
 
 /**
@@ -7626,38 +7645,4 @@ export const enum GestureListenerType {
    * @since 20 dynamic
    */
   ROTATION = 5
-}
-
-/**
- * Enum of CustomKeyboardContinueFeature
- *
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @crossplatform
- * @atomicservice
- * @since 23 dynamic
- */
-export const enum CustomKeyboardContinueFeature {
-
-  /**
-   * Enable custom keyboard continuation.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 23 dynamic
-   */
-  ENABLED = 0,
-
-  /**
-   * Disable custom keyboard continuation.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 23 dynamic
-   */
-  DISABLED = 1
 }

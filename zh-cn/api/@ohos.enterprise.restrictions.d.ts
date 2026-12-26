@@ -649,6 +649,15 @@ declare namespace restrictions {
     NOTIFICATION_CENTER = 60,
 
     /**
+     * 健康使用设备。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    PARENT_CONTROL = 61,
+
+    /**
      * 智慧多窗应用栏。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
@@ -664,7 +673,16 @@ declare namespace restrictions {
      * @stagemodelonly
      * @since 26.1.0
      */
-    SAFE_MODE = 63
+    SAFE_MODE = 63,
+
+    /**
+     * pad模式
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    PAD_MODE = 64
   }
 
   /**
@@ -1377,8 +1395,6 @@ declare namespace restrictions {
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
    * @throws { BusinessError } 9200010 - A conflict policy has been configured.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
-   * @throws { BusinessError } 9200013 - The enterprise management policy has been successfully set,
-   *         but the function has not taken effect in real time.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly

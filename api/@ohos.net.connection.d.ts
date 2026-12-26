@@ -1625,6 +1625,86 @@ declare namespace connection {
    */
   function queryProbeResult(destination: string, duration: int): Promise<ProbeResultInfo>;
 
+  /**
+   * Subscribes to changes in the current application's HTTP proxy.
+   *
+   * > **NOTE**
+   * >
+   * > - The callback is invoked immediately after registration with the current application proxy configuration. If no
+   * > application proxy is configured, an empty proxy is returned.
+   * > - After [setAppHttpProxy]{@link connection.setAppHttpProxy} is called, the callback is invoked when the proxy
+   * > address, port, or bypass list changes.
+   * > - Multiple different callbacks can be registered.
+   * > - The callback provides only **host**, **port**, and **exclusionList**, without the proxy username or password.
+   * > - If the same callback is registered again, only the first registration takes effect, and the immediate callback
+   * > is not invoked again.
+   *
+   * @param { Callback<HttpProxy> } callback - Callback used to return the current application proxy information.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAppHttpProxy(callback: Callback<HttpProxy>): void;
+ 
+  /**
+   * Unsubscribes from changes in the current application's HTTP proxy.
+   *
+   * @param { Callback<HttpProxy> } [callback] - Callback passed to
+   *     [onAppHttpProxy]{@link connection.onAppHttpProxy}. If specified, only its subscription is canceled. If omitted
+   *     or explicitly set to **undefined**, all application proxy callbacks registered by the current application are
+   *     canceled. Default value: undefined.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAppHttpProxy(callback?: Callback<HttpProxy>): void;
+ 
+  /**
+   * Subscribes to changes in the current default HTTP proxy. The application proxy takes precedence over the global
+   * proxy, according to the same selection rules as [getDefaultHttpProxy]{@link connection.getDefaultHttpProxy}.
+   *
+   * > **NOTE**
+   * >
+   * > - The callback is invoked immediately after registration with the current effective proxy. If no proxy is
+   * > effective, an empty proxy is returned. If the proxy cannot be queried at registration time, the immediate
+   * > callback is not invoked.
+   * > - The callback is invoked when the default proxy address, port, or bypass list changes.
+   * > - Multiple different callbacks can be registered.
+   * > - The callback provides only **host**, **port**, and **exclusionList**, without the proxy username or password.
+   * > - If the same callback is registered again, only the first registration takes effect, and the immediate callback
+   * > is not invoked again.
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { Callback<HttpProxy> } callback - Callback used to return the current effective default proxy information.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onDefaultHttpProxy(callback: Callback<HttpProxy>): void;
+ 
+  /**
+   * Unsubscribes from changes in the current default HTTP proxy for this application.
+   *
+   * > **NOTE**
+   * >
+   * > If unsubscription fails due to insufficient permissions, the original callback remains active. Try again after
+   * > obtaining the required permission.
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { Callback<HttpProxy> } [callback] - Callback passed to
+   *     [onDefaultHttpProxy]{@link connection.onDefaultHttpProxy}. If specified, only its subscription is canceled. If
+   *     omitted or explicitly set to **undefined**, all default proxy callbacks registered by the current application
+   *     are canceled. Default value: undefined.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offDefaultHttpProxy(callback?: Callback<HttpProxy>): void;
+
  /**
    * Re-apply for the IP address of the specified network from the DHCP server.
    *

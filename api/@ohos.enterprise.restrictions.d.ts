@@ -724,7 +724,16 @@ declare namespace restrictions {
      * @stagemodelonly
      * @since 26.1.0
      */
-    SAFE_MODE = 63
+    SAFE_MODE = 63,
+
+    /**
+     * Pad mode.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    PAD_MODE = 64
   }
 
   /**
@@ -797,7 +806,7 @@ declare namespace restrictions {
     PRINT = 4,
 
     /**
-     * MTP client capability (including read and write capabilities). Currently, it is supported only on PC/2-in-1
+     * MTP client capability (including write capabilities only). Currently, it is supported only on PC/2-in-1
      * devices. MTP allows users to linearly access media files on mobile devices. After the device MTP client
      * capability ([FeatureForDevice.MTP_CLIENT]{@link restrictions.FeatureForDevice}) is disabled, disabling the MTP
      * client write capability for a specific user will result in a policy conflict.
@@ -1548,8 +1557,6 @@ declare namespace restrictions {
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
    * @throws { BusinessError } 9200010 - A conflict policy has been configured.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
-   * @throws { BusinessError } 9200013 - The enterprise management policy has been successfully set,
-   *         but the function has not taken effect in real time.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly

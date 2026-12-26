@@ -1859,7 +1859,8 @@ declare interface IMonitorValue<T> {
  * For details, see
  * [\@SyncMonitor Decorator: Synchronous Listening for Value Changes of the State Variables](docroot://ui/state-management/arkts-new-syncmonitor.md).
  *
- * @throws { BusinessError } 130001 - The path is invalid.
+ * @throws { BusinessError } 130001 - @SyncMonitor failed to initialize, path type not valid, path(s) must be of type
+ *     string
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -5464,7 +5465,7 @@ declare interface LocalizedVerticalAlignParam {
  */
 declare interface LocalizedAlignRuleOptions {
   /**
-   * Left alignment with left-to-right scripts and right alignment with right-to-left scripts in the horizontal 
+   * Left alignment with left-to-right scripts and right alignment with right-to-left scripts in the horizontal
    * direction.
    *
    * @type { ?LocalizedHorizontalAlignParam }
@@ -5477,7 +5478,7 @@ declare interface LocalizedAlignRuleOptions {
   start?: LocalizedHorizontalAlignParam;
 
   /**
-   * Right alignment with left-to-right scripts and left alignment with right-to-left scripts in the horizontal 
+   * Right alignment with left-to-right scripts and left alignment with right-to-left scripts in the horizontal
    * direction.
    *
    * @type { ?LocalizedHorizontalAlignParam }
@@ -5504,7 +5505,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Top alignment in the vertical direction.
    *
-   * @type { ?LocalizedHorizontalAlignParam }
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -5516,7 +5517,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Bottom alignment in the vertical direction.
    *
-   * @type { ?LocalizedHorizontalAlignParam }
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -5528,6 +5529,7 @@ declare interface LocalizedAlignRuleOptions {
   /**
    * Center alignment in the vertical direction.
    *
+   * @type { ?LocalizedVerticalAlignParam }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -9138,7 +9140,6 @@ declare enum LayoutSafeAreaType {
 /**
  * Define the edges for expanding the safe area in layout.
  *
- * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -13706,6 +13707,18 @@ declare enum SheetType {
    * @since 20 dynamic
    */
   CONTENT_COVER = 4,
+
+  /**
+   * Large-size centered dialog box. The default size of the dialog box is 85% of the window width and height. If the
+   * current window width is less than 600vp, it switches to the bottom style, that is, consistent with BOTTOM.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  CENTER_LARGE = 5
 }
 
 /**
@@ -17982,7 +17995,7 @@ declare interface MenuGridStyleOptions {
 }
 
 /**
- * Configures menu item information.
+ * Configures the visual options of the system menu. It supports setting the non-linear animation mode (distortion effect) and streamer animation mode under the new material, enhancing the interactive experience and visual quality of menu display.
  *
  * **Table 1: Menu offset when both offset and placement are set**
  * 
@@ -21114,6 +21127,7 @@ declare class CommonMethod<T> {
    * @param { AgentControlMode | undefined } value - Input control level for System Agent-generated events.
    * @returns { T } Current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -25726,6 +25740,10 @@ declare class CommonMethod<T> {
    * 
    * > **NOTE**
    * >
+   * > - Transition animations are supported only when switching between two different AnimatableRectShape objects.
+   * > Switching between an AnimatableRectShape object and other shape objects, or parameter updates within the same
+   * > AnimatableRectShape object, do not support transition animations.
+   * >
    * > - Different shapes support different ranges of attributes. A path is one type of shape, along with others like
    * > ellipses and rectangles.
    * >
@@ -25957,9 +25975,9 @@ declare class CommonMethod<T> {
   * > When the [enabled]{@link CommonMethod#enabled} universal attribute of the component bound with **bindTips** is
   * > set to **false**, the floating bubble can still be displayed.
   *
-  * @param { TipsMessageType } message
-  * @param { TipsOptions } [options]
-  * @returns { T }
+  * @param { TipsMessageType } message - Tips message content.
+  * @param { TipsOptions } [options] - Options for the tips.
+  * @returns { T } Returns the current component.
   * @syscap SystemCapability.ArkUI.ArkUI.Full
   * @stagemodelonly
   * @crossplatform
@@ -25970,14 +25988,19 @@ declare class CommonMethod<T> {
 
   /**
    * Popup control
-   * <p><strong>NOTE</strong>:
-   * <br>The popup can be displayed only after the entire page is fully constructed. Therefore, to avoid incorrect
-   * display positions and shapes, do not set this parameter to true while the page is still being constructed.
-   * </p>
    *
-   * @param { PopupOptions } popup [since 7 - 7]
-   * @param { PopupOptions | CustomPopupOptions } popup [since 8]
-   * @returns { T }
+   * > **NOTE**
+   * >
+   * > - The popup that uses a subwindow (showInSubWindow is true) is not supported in input method windows.
+   *   For details, see Constraints on Using createPanel in the Input Method Framework.
+   * > - This API cannot be called within [attributeModifier]{@link CommonMethod#attributeModifier}.
+   * > - The popup can be displayed only after the entire page is fully constructed. Therefore, to avoid incorrect
+   *   display positions and shapes, do not set this parameter to true while the page is still being constructed.
+   *
+   * @param { boolean } show - Popup display status.<br>true: displays the popup; false: closes the popup.<br>Default value: false
+   * @param { PopupOptions } popup [since 7 - 7] - Parameters for configuring the popup.
+   * @param { PopupOptions | CustomPopupOptions } popup [since 8] - Parameters for configuring the popup.
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 11]
    * @atomicservice [since 11]
@@ -25999,7 +26022,7 @@ declare class CommonMethod<T> {
    *     action: () => void }[] | CustomBuilder } content - Indicates the content of menu. [since 7 - 10]
    * @param { MenuOptions } [options] - Indicates the options of menu.
    * @param { Array<MenuElement> | CustomBuilder } content - Indicates the content of menu. [since 11]
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -26013,7 +26036,7 @@ declare class CommonMethod<T> {
    * @param { boolean } isShow true means display menu, false means hide menu, default is false.
    * @param { Array<MenuElement> | CustomBuilder } content - Indicates the content of menu.
    * @param { MenuOptions } [options] - Indicates the options of menu.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -26036,7 +26059,7 @@ declare class CommonMethod<T> {
    * @param { ResponseType } responseType - Indicates response type of context menu, Long pressing with a mouse device
    *     is not supported.
    * @param { ContextMenuOptions } [options] - Indicates the options of context menu.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
@@ -26058,7 +26081,7 @@ declare class CommonMethod<T> {
    * @param { ResponseType } responseType - Indicates response type of context menu. Long pressing with a mouse device
    *     is not supported.
    * @param { ContextMenuOptions } [options] - Indicates the options of context menu.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -26080,7 +26103,7 @@ declare class CommonMethod<T> {
    * @param { CustomBuilderT<ResponseType> | undefined } content - Indicates the content of context menu. Undefined
    *     means unbinding.
    * @param { ContextMenuOptions } [options] - Indicates the options of context menu.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -26101,7 +26124,7 @@ declare class CommonMethod<T> {
    * @param { CustomBuilderT<ResponseType> | Array<MenuElement> | undefined } content - Indicates the content of
    *     context menu. Undefined means unbinding.
    * @param { ContextMenuOptions } [options] - Indicates the options of context menu.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -26129,7 +26152,7 @@ declare class CommonMethod<T> {
    *     </p>
    * @param { CustomBuilder } content - Indicates the content of context menu.
    * @param { ContextMenuOptions } [options] - Indicates the options of context menu.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -26156,7 +26179,7 @@ declare class CommonMethod<T> {
    *     </p>.
    * @param { CustomBuilder | Array<MenuElement> } content - Indicates the content of context menu.
    * @param { ContextMenuOptions } [options] - Indicates the options of context menu.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -33065,9 +33088,10 @@ declare interface PickerComponentTextStyle {
   maxFontSize?: number | ResourceStr;
 
   /**
-   * Text overflow behavior. This property has no effect when set to MARQUEE. For details, see textOverflow of
-   * TextAttribute.
+   * Text overflow handling. The default value is **TextOverflow.Clip**. After **overflow** is set, each option is
+   * displayed in only one line. For details, see textOverflow of TextAttribute.
    *
+   * @default TextOverflow.Clip
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

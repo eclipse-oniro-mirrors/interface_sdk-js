@@ -48,6 +48,10 @@ declare namespace innerBundleManager {
   /**
    * 根据给定的Bundle名称获取LauncherAbilityInfos，使用callback异步回调。
    *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 要查询的应用Bundle名称。
    * @param { number } userId - 用户ID。取值范围：大于等于0。
@@ -63,6 +67,10 @@ declare namespace innerBundleManager {
 
   /**
    * 根据给定的Bundle名称获取LauncherAbilityInfos，使用Promise异步回调。
+   *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 要查询的应用Bundle名称。
@@ -138,6 +146,10 @@ declare namespace innerBundleManager {
   /**
    * 获取所有的LauncherAbilityInfos，使用callback异步回调。
    *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { number } userId - 用户ID。取值范围：大于等于0。
    * @param { AsyncCallback<Array<LauncherAbilityInfo>> } callback - 程序启动作为入参的回调函数，返回程序信息。
@@ -151,6 +163,10 @@ declare namespace innerBundleManager {
 
   /**
    * 获取LauncherAbilityInfos，使用Promise异步回调。
+   *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { number } userId - 用户ID。取值范围：大于等于0。

@@ -176,7 +176,6 @@ export declare class AdvancedDialogV2Button {
    *
    * Decorator: @Trace
    *
-   * @default { false }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -325,7 +324,6 @@ export declare interface AdvancedDialogV2ButtonOptions {
    *
    * Default value: **false**.
    *
-   * @default { false }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

@@ -32,6 +32,7 @@ import dialogRequest from '../@ohos.app.ability.dialogRequest';
 import { HapModuleInfo } from '../bundleManager/HapModuleInfo';
 import OpenLinkOptions from '../@ohos.app.ability.OpenLinkOptions';
 import Want from '../@ohos.app.ability.Want';
+import ShowParams from '../@ohos.app.ability.ShowParams';
 import StartOptions from '../@ohos.app.ability.StartOptions';
 import { Configuration } from '../@ohos.app.ability.Configuration';
 import window from '../@ohos.window';
@@ -138,7 +139,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -191,7 +194,9 @@ declare class UIAbilityContext extends Context {
    *     [since 12]
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000067 - The StartOptions check failed. [since 12]
    * @throws { BusinessError } 16000068 - The ability is already running. [since 12]
    * @throws { BusinessError } 16300003 - The target application is not the current application. [since 12]
@@ -246,7 +251,9 @@ declare class UIAbilityContext extends Context {
    *     [since 12]
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000067 - The StartOptions check failed. [since 12]
    * @throws { BusinessError } 16000068 - The ability is already running. [since 12]
    * @throws { BusinessError } 16300003 - The target application is not the current application. [since 12]
@@ -304,7 +311,8 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
    * @throws { BusinessError } 16000136 - The UIAbility is prohibited from launching itself via App Linking. [since 23]
@@ -597,7 +605,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16200001 - The caller has been released.
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -650,7 +660,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -702,7 +714,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16200001 - The caller has been released.
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -759,7 +773,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version greater
    *     than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -819,7 +835,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version greater
    *     than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -878,7 +896,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version greater
    *     than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -931,7 +951,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -984,7 +1006,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -1041,7 +1065,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @throws { BusinessError } 16000071 - App clone is not supported. [since 14]
    * @throws { BusinessError } 16000072 - App clone or multi-instance is not supported. [since 14]
@@ -1079,7 +1105,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000004 - Cannot start an invisible component. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -1110,7 +1138,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000004 - Cannot start an invisible component. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -1150,7 +1180,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000004 - Cannot start an invisible component. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -1190,7 +1222,9 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000004 - Cannot start an invisible component. [since 10]
    * @throws { BusinessError } 16000012 - The application is controlled. [since 10]
    * @throws { BusinessError } 16000013 - The application is controlled by EDM. [since 10]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -1454,8 +1488,8 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000009 - An ability cannot be started or stopped in Wukong mode.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
-   * @throws { BusinessError } 16000074 - The caller does not exist.
-   * @throws { BusinessError } 16000075 - BackToCaller is not supported.
+   * @throws { BusinessError } 16000074 - The caller application does not exist.
+   * @throws { BusinessError } 16000075 - Current application does not support back to caller application.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @atomicservice
@@ -1493,8 +1527,8 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error. Possible causes: 1.Connect to system service failed;
    *     2.System service failed to communicate with dependency module.
-   * @throws { BusinessError } 16000074 - The caller does not exist.
-   * @throws { BusinessError } 16000075 - BackToCaller is not supported.
+   * @throws { BusinessError } 16000074 - The caller application does not exist.
+   * @throws { BusinessError } 16000075 - Current application does not support back to caller application.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @atomicservice
@@ -2254,7 +2288,7 @@ declare class UIAbilityContext extends Context {
   showAbility(): Promise<void>;
 
   /**
-   * 显示了这种UIAability。该接口使用promise返回结果。它只能在主线程上调用。
+   * 显示了这种UIAbility。该接口使用promise返回结果。它只能在主线程上调用。
    * 调用该接口前，请确保应用已添加到状态栏中。
    * 该接口只能在PC二合一设备和平板电脑上正常调用。在其他设备上，它返回错误代码
    * 801.。
@@ -2328,7 +2362,8 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000073 - The app clone index is invalid.
    * @throws { BusinessError } 16200001 - The caller has been released.
@@ -2519,7 +2554,8 @@ declare class UIAbilityContext extends Context {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000073 - The app clone index is invalid.
    * @throws { BusinessError } 16000200 - The caller is not in the appIdentifierAllowList of the target application.

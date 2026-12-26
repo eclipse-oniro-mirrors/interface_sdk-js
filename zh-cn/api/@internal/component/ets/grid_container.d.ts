@@ -23,7 +23,7 @@
  * 
  * > **说明：**
  * >
- * > 从API version 7开始支持，从API version 9开始废弃。
+ * > 从API version 7开始支持，从API version 9开始废弃。建议使用[GridColColumnOption]{@link @global:GridColColumnOption}或[GridRowColumnOption]{@link @global:GridRowColumnOption}替代。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @since 7 dynamiconly
@@ -83,11 +83,11 @@ declare enum SizeType {
 }
 
 /**
- * 栅格栅格布局容器配置参数对象，用于设置GridContainer组件的列数、设备宽度类型、列间距和两侧间距。
+ * 栅格布局容器配置参数对象，用于设置GridContainer组件的列数、设备宽度类型、列间距和两侧间距。
  * 
  * > **说明：**
  * >
- * > 从API version 7开始支持，从API version 9开始废弃。
+ * > 从API version 7开始支持，从API version 9开始废弃。建议使用[GridColOptions]{@link @global:GridColOptions}或[GridRowOptions]{@link @global:GridRowOptions}替代。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @since 7 dynamiconly
@@ -96,8 +96,8 @@ declare enum SizeType {
  */
 declare interface GridContainerOptions {
   /**
-   * 当前布局总列数，number类型需为正整数。设置为number时使用固定列数布局；设置为'auto'时，系统根据设备宽度类型自动确定列数（XS为2列，SM为4列，MD为8列，LG为12列）。传入0或负数时视为未设置，系统自动确定列
-   * 数。
+   * 当前布局总列数，number类型需为正整数。设置为number时使用固定列数布局；设置为'auto'时，系统根据设备宽度类型自动确定列数（XS为2列，SM为4列，MD为8列，LG为12列）。
+   * 传入0或负数时视为未设置，系统自动确定列数。
    * 
    * 默认值：'auto'
    *
@@ -160,7 +160,7 @@ interface GridContainerInterface {
    * 
    * > **说明：**
    * >
-   * > 从API version 7开始支持，从API version 9开始废弃。
+   * > 从API version 7开始支持，从API version 9开始废弃。建议使用[GridCol]{@link @global:GridCol}或[GridRow]{@link @global:GridRow}替代。
    *
    * @param { GridContainerOptions } value - GridContainer配置参数，用于设置栅格布局的列数、设备宽度类型、列间距和两侧间距。不传入时使用默认配置。
    * @returns { GridContainerAttribute }

@@ -439,6 +439,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
@@ -463,6 +465,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
@@ -488,6 +492,8 @@ declare namespace installer {
      *     <br>bundle name but different signature information exists on the device. [since 13]
      * @throws { BusinessError } 17700058 - Failed to install the HAP because this application is prohibited
      *     <br>from being installed on this device or by specified users. [since 14]
+     * @throws { BusinessError } 17700063 - Failed to recover the app
+     *     <br>because a recovery disposal rule exists. [since 26.1.0]
      * @syscap SystemCapability.BundleManager.BundleFramework.Core
      * @systemapi
      * @since 9 dynamic
@@ -775,6 +781,10 @@ declare namespace installer {
     /**
      * 删除应用分身或CLI沙箱应用。使用Promise异步回调。
      *
+     * > **说明：**
+     * >
+     * > 跨用户删除分身应用或CLI沙箱应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+     *
      * @permission ohos.permission.UNINSTALL_CLONE_BUNDLE
      * @param { string } bundleName - 待删除应用分身或CLI沙箱应用的包名。
      * @param { number } appIndex - 待删除应用分身或CLI沙箱应用的索引。取值范围：[1, 5]，[2000, 3000]。1-5表示应用分身，2000-3000表示CLI沙箱应用。从API版本26.0.
@@ -850,6 +860,10 @@ declare namespace installer {
      * >
      * > 该接口不支持安装[appDistributionType]{@link ./bundleManager/applicationInfo:ApplicationInfo}为enterprise，enterprise_mdm和
      * > enterprise_normal的应用。
+     *
+     * > **说明：**
+     * >
+     * > 跨用户安装应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
      *
      * @permission ohos.permission.INSTALL_BUNDLE
      * @param { string } bundleName - 需要安装应用的包名。

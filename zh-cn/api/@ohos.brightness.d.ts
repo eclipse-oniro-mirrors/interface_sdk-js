@@ -18,7 +18,7 @@
  * @kit BasicServicesKit
  */
 
-import { BusinessError } from './@ohos.base';
+import { BusinessError, Callback } from './@ohos.base';
 
 /**
  * 该模块提供屏幕亮度的设置接口，支持设置指定亮度值及连续调节亮度，适用于需要在应用中动态控制屏幕亮度的场景，可实现屏幕亮度的精细化管理。
@@ -80,6 +80,131 @@ declare namespace brightness {
    * @since 26.0.1 dynamic&static
    */
   function setValue(value: int, continuous: boolean, displayId: int): void;
+
+  /**
+   * 检查当前设备是否支持屏幕闪烁。
+   *
+   * @returns { boolean } 查询结果：如果支持屏幕闪烁，则为**true**；否则为**false**。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.1 dynamic&static
+   */
+  function isScreenFlashSupport(): boolean;
+
+  /**
+   * 设置屏幕ID为0的屏幕是否使能自动亮度调节模式。
+   *
+   * @param { boolean } enable - 是否使能自动亮度调节模式。true表示使能自动亮度调节模式，false表示不使能。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setAutoModeEnabled(enable: boolean): void;
+
+  /**
+   * 设置指定屏幕是否使能自动亮度调节模式。
+   *
+   * @param { boolean } enable - 是否使能自动亮度调节模式。true表示使能自动亮度调节模式，false表示不使能。
+   * @param { int } displayId - 屏幕ID。
+   *     <br>取值范围：[0,10000]。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function setAutoModeEnabled(enable: boolean, displayId: int): void;
+
+  /**
+   * 查询屏幕ID为0的屏幕是否使能自动亮度调节模式。
+   *
+   * @returns { boolean } 查询结果：如果使能自动亮度调节模式，则为**true**；否则为**false**。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getAutoModeEnabled(): boolean;
+
+  /**
+   * 查询指定屏幕是否使能自动亮度调节模式。
+   *
+   * @param { int } displayId - 屏幕ID。
+   *     <br>取值范围：[0,10000]。
+   * @returns { boolean } 查询结果：如果使能自动亮度调节模式，则为**true**；否则为**false**。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getAutoModeEnabled(displayId: int): boolean;
+
+  /**
+   * 注册屏幕ID为0的屏幕自动亮度调节模式变化事件的监听器。
+   *
+   * @param { Callback<boolean> } callback - 回调函数。返回true表示自动亮度调节模式已开启；返回false表示自动亮度调节模式已关闭。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAutoModeChange(callback: Callback<boolean>): void;
+
+  /**
+   * 注销自动亮度调节模式变化事件的监听器。如果该回调函数未注册，则不做任何操作。
+   *
+   * @param { Callback<boolean> } [callback] - 需要取消事件注册的回调函数。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAutoModeChange(callback?: Callback<boolean>): void;
+
+  /**
+   * 注册指定屏幕自动亮度调节模式变化事件的监听器。
+   *
+   * @param { int } displayId - 屏幕ID。
+   *     <br>取值范围：[0,10000]。
+   * @param { Callback<boolean> } callback - 回调函数。返回true表示自动亮度调节模式已开启；返回false表示自动亮度调节模式已关闭。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function onAutoModeChangeByDisplayId(displayId: int, callback: Callback<boolean>): void;
+
+  /**
+   * 注销自动亮度调节模式变化事件的监听器。如果指定ID的监听器不存在，则不做任何操作。
+   *
+   * @param { int } displayId - 屏幕ID。
+   *     <br>取值范围：[0,10000]。
+   * @param { Callback<boolean> } [callback] - 需要取消事件注册的回调函数。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 4700101 - Failed to connect to the service.
+   * @syscap SystemCapability.PowerManager.DisplayPowerManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function offAutoModeChangeByDisplayId(displayId: int, callback?: Callback<boolean>): void;
 }
 
 export default brightness;

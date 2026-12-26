@@ -18,7 +18,7 @@
  * @kit ArkUI
  */
 
-import { ResourceColor } from '@ohos.arkui.component';
+import { ResourceColor, ThemeColorMode } from '@ohos.arkui.component';
 
 /**
  * 本模块提供系统材质的接口定义。不同的系统材质对应不同的UI效果，包括背景色
@@ -540,6 +540,18 @@ declare namespace uiMaterial {
      * @since 26.0.0 static
      */
     lightEffect?: LightEffectOptions | null;
+    /**
+     * 材质颜色模式。
+     * 注意：修复材质的明暗模式，覆盖WithTheme，独立于系统主题。
+     * 这仅影响材质效果，使子组件和其他属性保持不变。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 26.1.0 static
+     */
+    colorMode?: ThemeColorMode;
     /**
      * 材质颜色混色模式。
      * 默认值：uiMaterial.MaterialColorBlendMode.LINEAR_MIX。

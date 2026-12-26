@@ -510,6 +510,7 @@ declare class ApplicationContext extends Context {
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
+   * @atomicservice [since 26.1.0]
    * @since 11 dynamic
    * @since 23 static
    */
@@ -533,6 +534,7 @@ declare class ApplicationContext extends Context {
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
+   * @atomicservice [since 26.1.0]
    * @since 11 dynamic
    * @since 23 static
    */
@@ -657,7 +659,6 @@ declare class ApplicationContext extends Context {
    * @param { boolean } enableAnimation - 设置字体类型时是否使用动画，true表示使用动画，false表示不使用动画。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
-   * @crossplatform
    * @since 26.1.0 dynamic&static
    */
   setFont(font: string, enableAnimation: boolean): void;

@@ -14,12 +14,16 @@
  */
 
 /**
- * @file
+ * @file Bluetooth constant Module
  * @kit ConnectivityKit
  */
 
 /**
- * The definition of constant.
+ * This module provides constant definitions related to Bluetooth
+ * [profiles](docroot://connectivity/bluetooth/terminology.md#profile) and device types. You can use these constants to
+ * determine the Bluetooth profile connection status and identify device types. This module is applicable to scenarios
+ * such as Bluetooth device pairing, connection management, and device classification and filtering. By using the
+ * constant values of standard protocols and device types, you can improve code readability and maintainability.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @crossplatform [since 13]
@@ -29,7 +33,7 @@
  */
 declare namespace constant {
   /**
-   * The enum of profile id.
+   * Enumerates the Bluetooth profile IDs.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @crossplatform [since 13]
@@ -38,7 +42,8 @@ declare namespace constant {
    */
   export enum ProfileId {
     /**
-     * A2DP profile.
+     * [A2DP Source](docroot://connectivity/bluetooth/terminology.md#a2dp-source) profile, which is used to send audio
+     * data.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -48,7 +53,7 @@ declare namespace constant {
     PROFILE_A2DP_SOURCE = 1,
 
     /**
-     * HFP profile.
+     * [HFP AG](docroot://connectivity/bluetooth/terminology.md#hfp-ag) profile, which is used to send call audio data.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -58,7 +63,9 @@ declare namespace constant {
     PROFILE_HANDSFREE_AUDIO_GATEWAY = 4,
 
     /**
-     * Human Interface Device (HID) profile.
+     * [HID Host](docroot://connectivity/bluetooth/terminology.md#hid-host) profile, which is used to establish
+     * communication with the [HID Device](docroot://connectivity/bluetooth/terminology.md#hid-device) and exchange
+     * data.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -67,7 +74,7 @@ declare namespace constant {
     PROFILE_HID_HOST = 6,
 
     /**
-     * PAN profile.
+     * [NAP](docroot://connectivity/bluetooth/terminology.md#nap) profile, which is used to implement network sharing.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -77,7 +84,9 @@ declare namespace constant {
   }
 
   /**
-   * Enum for the profile's uuid
+   * Enumerates the [Universally Unique Identifiers (UUIDs)](docroot://connectivity/bluetooth/terminology.md#uuid) of
+   * Bluetooth profiles, which are defined by
+   * [Bluetooth Special Interest Group](docroot://connectivity/bluetooth/terminology.md#bluetooth-sig).
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi [since 10 - 11]
@@ -88,7 +97,7 @@ declare namespace constant {
    */
   export enum ProfileUuids {
     /**
-     * Hands-Free Profile: Audio Gateway
+     * Hands-free audio gateway profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -99,7 +108,7 @@ declare namespace constant {
      */
     PROFILE_UUID_HFP_AG = '0000111F-0000-1000-8000-00805F9B34FB',
     /**
-     * Hands-Free Profile: Hands Free
+     * Hands-free profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -110,7 +119,7 @@ declare namespace constant {
      */
     PROFILE_UUID_HFP_HF = '0000111E-0000-1000-8000-00805F9B34FB',
     /**
-     * Headset Profile: Audio Gateway
+     * Headset audio gateway profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -121,7 +130,7 @@ declare namespace constant {
      */
     PROFILE_UUID_HSP_AG = '00001112-0000-1000-8000-00805F9B34FB',
     /**
-     * Headset Profile: Headset
+     * Headset profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -132,7 +141,7 @@ declare namespace constant {
      */
     PROFILE_UUID_HSP_HS = '00001108-0000-1000-8000-00805F9B34FB',
     /**
-     * Advanced Audio Distribution Profile: Source
+     * A2DP source profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -143,7 +152,7 @@ declare namespace constant {
      */
     PROFILE_UUID_A2DP_SRC = '0000110A-0000-1000-8000-00805F9B34FB',
     /**
-     * Advanced Audio Distribution Profile: Sink
+     * A2DP sink profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -154,7 +163,7 @@ declare namespace constant {
      */
     PROFILE_UUID_A2DP_SINK = '0000110B-0000-1000-8000-00805F9B34FB',
     /**
-     * Audio/Video Remote Control Profile: Controller
+     * AVRCP controller profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -165,7 +174,7 @@ declare namespace constant {
      */
     PROFILE_UUID_AVRCP_CT = '0000110E-0000-1000-8000-00805F9B34FB',
     /**
-     * Audio/Video Remote Control Profile: Target
+     * AVRCP target profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -176,7 +185,7 @@ declare namespace constant {
      */
     PROFILE_UUID_AVRCP_TG = '0000110C-0000-1000-8000-00805F9B34FB',
     /**
-     * Human Interface Device Profile
+     * HID profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -187,7 +196,7 @@ declare namespace constant {
      */
     PROFILE_UUID_HID = '00001124-0000-1000-8000-00805F9B34FB',
     /**
-     * HID over GATT Profile
+     * HID over GATT profile.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi [since 10 - 11]
@@ -200,7 +209,7 @@ declare namespace constant {
   }
 
   /**
-   * The enum of profile connection state.
+   * Enumerates the states of the profile connection between the local and peer Bluetooth devices.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @crossplatform [since 13]
@@ -210,7 +219,7 @@ declare namespace constant {
    */
   export enum ProfileConnectionState {
     /**
-     * the current profile is disconnected
+     * The profile connection is disconnected.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -220,7 +229,7 @@ declare namespace constant {
      */
     STATE_DISCONNECTED = 0,
     /**
-     * the current profile is being connected
+     * The profile connection is being established.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -230,7 +239,7 @@ declare namespace constant {
      */
     STATE_CONNECTING = 1,
     /**
-     * the current profile is connected
+     * The profile connection is established.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -240,7 +249,7 @@ declare namespace constant {
      */
     STATE_CONNECTED = 2,
     /**
-     * the current profile is being disconnected
+     * The profile connection is being disconnected.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -252,7 +261,7 @@ declare namespace constant {
   }
 
   /**
-   * The enum of major class of a bluetooth device.
+   * Enumerates the types of Bluetooth devices. This is a standard field in the Bluetooth protocol.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @crossplatform [since 13]
@@ -261,7 +270,7 @@ declare namespace constant {
    */
   export enum MajorClass {
     /**
-     * Miscellaneous device.
+     * Miscellaneous device, which that does not belong to any standard category.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -285,7 +294,7 @@ declare namespace constant {
      */
     MAJOR_PHONE = 0x0200,
     /**
-     * Network device.
+     * LAN or network access point.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -353,7 +362,8 @@ declare namespace constant {
   }
 
   /**
-   * The enum of major minor class of a bluetooth device.
+   * Enumerates the Bluetooth device subclasses, which are further subdivided based on
+   * [MajorClass]{@link constant.MajorClass}. This is a standard field in the Bluetooth protocol.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @crossplatform [since 13]
@@ -362,8 +372,7 @@ declare namespace constant {
    */
   export enum MajorMinorClass {
     /**
-     * The Minor Device Class field
-     * Computer Major Class
+     * Unclassified computer.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -435,7 +444,7 @@ declare namespace constant {
     COMPUTER_TABLET = 0x011C,
 
     /**
-     * Phone Major Class
+     * Unclassified mobile phone.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -490,7 +499,7 @@ declare namespace constant {
     PHONE_ISDN = 0x0214,
 
     /**
-     * LAN/Network Access Point Major Class
+     * Network device with a network load of 0%.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -498,7 +507,7 @@ declare namespace constant {
      */
     NETWORK_FULLY_AVAILABLE = 0x0300,
     /**
-     * Device used on network 1 to 17.
+     * Network device with a network load of 1% to 17%.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -506,7 +515,7 @@ declare namespace constant {
      */
     NETWORK_1_TO_17_UTILIZED = 0x0320,
     /**
-     * Device used on network 17 to 33.
+     * Network device with a network load of 17% to 33%.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -514,7 +523,7 @@ declare namespace constant {
      */
     NETWORK_17_TO_33_UTILIZED = 0x0340,
     /**
-     * Device used on network 33 to 50.
+     * Network device with a network load of 33% to 50%.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -522,7 +531,7 @@ declare namespace constant {
      */
     NETWORK_33_TO_50_UTILIZED = 0x0360,
     /**
-     * Device used on network 60 to 67.
+     * Network device with a network load of 60% to 67%.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -530,7 +539,7 @@ declare namespace constant {
      */
     NETWORK_60_TO_67_UTILIZED = 0x0380,
     /**
-     * Device used on network 67 to 83.
+     * Network device with a network load of 67% to 83%.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -538,7 +547,7 @@ declare namespace constant {
      */
     NETWORK_67_TO_83_UTILIZED = 0x03A0,
     /**
-     * Device used on network 83 to 99.
+     * Network device with a network load of 83% to 99%.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -546,7 +555,7 @@ declare namespace constant {
      */
     NETWORK_83_TO_99_UTILIZED = 0x03C0,
     /**
-     * Device without network service.
+     * Network device with a network load of 100%.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -635,7 +644,7 @@ declare namespace constant {
      */
     AUDIO_VIDEO_SET_TOP_BOX = 0x0424,
     /**
-     * High-fidelity speaker device.
+     * High-fidelity audio or video device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -653,7 +662,7 @@ declare namespace constant {
      */
     AUDIO_VIDEO_VCR = 0x042C,
     /**
-     * Camera.
+     * Video camera.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -671,7 +680,7 @@ declare namespace constant {
      */
     AUDIO_VIDEO_CAMCORDER = 0x0434,
     /**
-     * Audio or video monitor.
+     * Video monitor.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -680,7 +689,7 @@ declare namespace constant {
      */
     AUDIO_VIDEO_VIDEO_MONITOR = 0x0438,
     /**
-     * Video display or loudspeaker.
+     * Video device with a display and speaker.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -689,7 +698,7 @@ declare namespace constant {
      */
     AUDIO_VIDEO_VIDEO_DISPLAY_AND_LOUDSPEAKER = 0x043C,
     /**
-     * Video conferencing device.
+     * Video conference device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -698,7 +707,7 @@ declare namespace constant {
      */
     AUDIO_VIDEO_VIDEO_CONFERENCING = 0x0440,
     /**
-     * Audio or video gaming toy.
+     * Video gaming toy.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -708,7 +717,7 @@ declare namespace constant {
     AUDIO_VIDEO_VIDEO_GAMING_TOY = 0x0448,
 
     /**
-     * Peripheral Major Class
+     * Non-keyboard or non-pointing peripheral device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -717,7 +726,7 @@ declare namespace constant {
      */
     PERIPHERAL_NON_KEYBOARD_NON_POINTING = 0x0500,
     /**
-     * Keyboard device.
+     * Peripheral keyboard.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -825,7 +834,7 @@ declare namespace constant {
     PERIPHERAL_GESTURAL_INPUT = 0x0522,
 
     /**
-     * Imaging Major Class
+     * Unclassified imaging device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -866,7 +875,7 @@ declare namespace constant {
     IMAGING_PRINTER = 0x0680,
 
     /**
-     * Wearable Major Class
+     * Unclassified wearable device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -893,7 +902,7 @@ declare namespace constant {
      */
     WEARABLE_PAGER = 0x0708,
     /**
-     * Smart jacket.
+     * Wearable jacket.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -921,7 +930,7 @@ declare namespace constant {
     WEARABLE_GLASSES = 0x0714,
 
     /**
-     * Minor Device Class field - Toy Major Class
+     * Unclassified toy.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -976,7 +985,7 @@ declare namespace constant {
     TOY_GAME = 0x0814,
 
     /**
-     * Minor Device Class field - Health
+     * Unclassified health devices.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -1063,7 +1072,7 @@ declare namespace constant {
      */
     HEALTH_BODY_COMPOSITION_ANALYZER = 0x0924,
     /**
-     * Hygrometer.
+     * Peak flow monitor.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -1113,7 +1122,9 @@ declare namespace constant {
   }
 
   /**
-   * Enum for the PBAP or MAP access authorization.
+   * Enumerates the Bluetooth access authorization states. This method can be used to indicate the authorization state
+   * for a peer Bluetooth device to access the local Bluetooth profile (such as contacts and messages), which can be
+   * used in Bluetooth data access authorization scenarios.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -1122,7 +1133,7 @@ declare namespace constant {
    */
   export enum AccessAuthorization {
     /**
-     * Authorization unknown.
+     * Unknown.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -1131,7 +1142,7 @@ declare namespace constant {
      */
     UNKNOWN = 0,
     /**
-     * Allow access.
+     * Access allowed.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi

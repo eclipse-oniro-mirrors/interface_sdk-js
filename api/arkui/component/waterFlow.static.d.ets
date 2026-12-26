@@ -627,11 +627,23 @@ export declare interface WaterFlowAttribute extends ScrollableCommonMethod {
   default scrollPlaceholder(provider: PlaceholderProvider | undefined): this;
 
   /**
-   * Sets the header of the water flow. The header is displayed at the start of the main axis and participates in
-   * the total size, scrollable boundary, and index-based scrolling of the water flow.
+   * Set the header component of the WaterFlow component. The head assembly is displayed at the start position of the
+   * main axis of the waterfall flow, taking into account the total size of the waterfall flow content and the
+   * rollable range.
+   * When the size of the header component changes, the total content size and scrollable range are updated
+   * accordingly.
    *
-   * @param { CustomBuilder | ComponentContentBase | undefined } builder - Header of the water flow.
-   *     <br>Default value: <em>undefined</em> (no header is displayed). Passing undefined will remove the header.
+   * > **Note: * *
+   * >
+   * > Currently, only vertical waterfall flows are supported, i.e.
+   * > [layoutDirection]{@link WaterFlowAttribute#layoutDirection} is set to FlexDirection.Column(default) or
+   * > FlexDirection.ColumnReverse; In landscape layout(FlexDirection.Row or FlexDirection.RowReverse), the header
+   * > component is not displayed.
+   *
+   *
+   * @param { CustomBuilder | ComponentContentBase | undefined } builder - Constructor of the header component.
+   *     <br>Default value: undefined, indicating that the header component is not displayed.
+   *     <br>When the value is undefined, if the header component already exists, it will also be removed.
    * @returns { this }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -640,13 +652,31 @@ export declare interface WaterFlowAttribute extends ScrollableCommonMethod {
   default header(builder: CustomBuilder | ComponentContentBase | undefined): this;
 
   /**
-   * Sets the footer of the water flow. The footer is displayed at the end of the main axis and participates in
-   * the total size, scrollable boundary, and index-based scrolling of the water flow. This attribute is independent
-   * of the <em>footer</em> and <em>footerContent</em> in <em>WaterFlowOptions</em>: the existing <em>footer</em>,
-   * <em>footerContent</em>, and <em>sections</em> capabilities and their priority are not affected by this attribute.
+   * Sets the tail component of the WaterFlow component. The tail assembly is displayed at the end of the main axis of
+   * the waterfall flow, taking into account the total size of the waterfall flow content and the rollable range.
+   * When the size of the tail component changes, the total content size and scrollable range are updated accordingly.
    *
-   * @param { CustomBuilder | ComponentContentBase | undefined } builder - Footer of the water flow.
-   *     <br>Default value: <em>undefined</em> (no footer is displayed). Passing undefined will remove the footer.
+   * The priority of this attribute is higher than that of footer and footerContent in
+   * [WaterFlowOptions]{@link WaterFlowOptions}. If both of them are set, the tail component of this attribute is
+   * used,
+   * The tail component set by footer and footerContent does not take effect.
+   *
+   * > **Note: * *
+   * >
+   * > - Currently only vertical waterfall flows are supported, i.e.
+   * > [layoutDirection]{@link WaterFlowAttribute#layoutDirection} is set to FlexDirection.Column(default) or
+   * > FlexDirection.ColumnReverse; In a horizontal layout(FlexDirection.Row or FlexDirection.RowReverse), the tail
+   * > component set by this attribute is not displayed.
+   * > - The footer and footerContent in [WaterFlowOptions]{@link WaterFlowOptions} are not restricted by the above
+   * > directions, and the tail components set in the horizontal waterfall flow can still be displayed;
+   * > If this attribute is set at the same time, this attribute has a higher priority, and footer and footerContent
+   * > do not take effect. In this case, the tail component in the horizontal waterfall flow is not displayed.
+   * > - You can also use this attribute to set the tail component when using the grouping mixed layout.
+   *
+   *
+   * @param { CustomBuilder | ComponentContentBase | undefined } builder - Constructor of the tail component.
+   *     <br>Default value: undefined, indicating that the tail component is not displayed.
+   *     <br>If the value is undefined, the tail component will be removed if it already exists.
    * @returns { this }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -655,11 +685,31 @@ export declare interface WaterFlowAttribute extends ScrollableCommonMethod {
   default footer(builder: CustomBuilder | ComponentContentBase | undefined): this;
 
   /**
-   * Sets sticky style for the header set via <em>header</em> and the footer set via <em>footer</em>. This attribute
-   * takes effect only when the header or footer is set.
+   * Sets whether the head set by [header]{@link WaterFlowAttribute#header} is attached to the start position of the
+   * viewport of the scrolling parent container during scrolling,
+   * and whether the tail, set by [footer]{@link WaterFlowAttribute#footer}, is stuck at the end of the scroll parent
+   * container viewport.
+   * This attribute is valid only when the head or tail component is set.
    *
-   * @param { StickyStyle | undefined } style - Sticky style of the header and footer.
-   *     <br>Default value: <em>StickyStyle.None</em>. Passing undefined will restore the default value.
+   * > **Note: * *
+   * >
+   * > - The first scrolling parent container found by the WaterFlow is valid. The scrolling parent container must be
+   * > a valid scrolling parent container, such as Scroll, List, scrollable Grid, or WaterFlow.
+   * > Vertically scroll the container. The non-scrolling container(for example, Column) in the middle does not affect
+   * > the search. If the first scrolling container found in the search is of another type(invalid), this attribute
+   * > does not take effect.
+   * > - The tail component set by footer or footerContent in [WaterFlowOptions]{@link WaterFlowOptions} is not
+   * > affected by this property and does not participate in bottoming.
+   *
+   *
+   * @param { StickyStyle | undefined } style - Adsorption mode of the head assembly and tail assembly. Can be set
+   *     to StickyStyle.Header(head assembly ceiling),
+   *     StickyStyle.Footer or StickyStyle.BOTH (Both head assembly ceiling and tail assembly bottom suction)
+   *     Setting StickyStyle.Header | StickyStyle.Footer can also achieve the effect of simultaneously supporting the
+   *     head assembly ceiling and tail assembly bottom suction.
+   *     <br>When the value is undefined, the default value StickyStyle.None is restored and the adsorption effect is
+   *     disabled.
+   *     <br>Default value: StickyStyle.None.
    * @returns { this }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

@@ -1158,6 +1158,11 @@ declare class SliderAttribute extends CommonMethod<SliderAttribute> {
     /**
      * 定制Slider内容区的方法。
      *
+     * > **说明：**
+     * >
+     * > - 设置了contentModifier后，自定义区域内点击和手势滑动均不会触发原Slider组件的onChange事件。
+     * > - 仅当调用triggerChange函数且传递正确的参数值时，才可以触发原Slider组件的onChange事件。
+     *
      * @param { ContentModifier<SliderConfiguration> } modifier - 在Slider组件上，定制内容区的方法。<br/>ContentModifier为内容修改器，需自定义class实现该接口。
      * @returns { SliderAttribute }
      * @syscap SystemCapability.ArkUI.ArkUI.Full

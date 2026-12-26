@@ -1455,7 +1455,8 @@ declare namespace zlib {
      *
      * @param { ArrayBuffer } dest - Destination buffer.
      * @param { ArrayBuffer } source - Source buffer.
-     * @param { long } sourceLen - Length of the source data. The default value is **0**.
+     * @param { long } sourceLen - Length of the source data in bytes, in the range [0, **source.byteLength**].
+     *     The default value is **source.byteLength**.
      * @returns { Promise<ZipOutputInfo> } Promise used to return the result status and the total size of the
      *     destination buffer.
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
@@ -1476,7 +1477,8 @@ declare namespace zlib {
      * @param { ArrayBuffer } dest - Destination buffer.
      * @param { ArrayBuffer } source - Source buffer.
      * @param { CompressLevel } level - For details, see [CompressLevel]{@link zlib.CompressLevel}.
-     * @param { long } sourceLen - Length of the source data. The default value is **0**.
+     * @param { long } sourceLen - Length of the source data in bytes, in the range [0, **source.byteLength**].
+     *     The default value is **source.byteLength**.
      * @returns { Promise<ZipOutputInfo> } Promise used to return the result status and the total size of the
      *     destination buffer.
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
@@ -1513,7 +1515,8 @@ declare namespace zlib {
      *
      * @param { ArrayBuffer } dest - Destination buffer.
      * @param { ArrayBuffer } source - Source buffer.
-     * @param { long } sourceLen - Length of the source data, in bytes. Defaults to source.byteLength.
+     * @param { long } sourceLen - Length of the source data in bytes, in the range [0, **source.byteLength**].
+     *     The default value is **source.byteLength**.
      * @returns { Promise<ZipOutputInfo> } Promise used to return the result status and the total size of the
      *     destination buffer.
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
@@ -1535,7 +1538,8 @@ declare namespace zlib {
      *
      * @param { ArrayBuffer } dest - Destination buffer.
      * @param { ArrayBuffer } source - Source buffer.
-     * @param { long } sourceLen - Length of the source data. The default value is **0**.
+     * @param { long } sourceLen - Length of the source data in bytes, in the range [0, **source.byteLength**].
+     *     The default value is **source.byteLength**.
      * @returns { Promise<DecompressionOutputInfo> } Promise used to return the result status, total size of the
      *     destination buffer, and the length of the source data.
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
@@ -1653,8 +1657,8 @@ declare namespace zlib {
      * operation. The internal buffer is not released or reallocated. This API uses a promise to return the result.
      *
      * @param { ZStream } strm - For details, see [ZStream<sup>12+</sup>]{@link zlib.ZStream}.
-     * @param { int } windowBits - Memory window size. The value is restricted in certain range based on the data
-     *     formats. The options are as follows:<br>Zlib: [8, 15]<br>Gzip: [24, 31]<br>Raw Deflate: [-15, -8]
+     * @param { int } windowBits - Controls the window size and specifies the input format.
+     *     <br>zlib: [8, 15]<br>gzip: [24, 31]<br>Raw DEFLATE: [-15, -8]
      * @returns { Promise<ReturnStatus> } Promise used to return the result status.
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1727,8 +1731,8 @@ declare namespace zlib {
      * result.
      *
      * @param { ZStream } strm - For details, see [ZStream<sup>12+</sup>]{@link zlib.ZStream}.
-     * @param { int } windowBits - Memory window size. The value is restricted in certain range based on the data
-     *     formats. The options are as follows:<br>Zlib: [1, 15]<br>Gzip: (15, +∞)<br>Raw Deflate: [-15, -1]
+     * @param { int } windowBits - Controls the window size and specifies the input format.
+     *     <br>zlib: [8, 15]<br>gzip: [24, 31]<br>Raw DEFLATE: [-15, -8]
      * @returns { Promise<ReturnStatus> } Promise used to return the result status.
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1851,9 +1855,9 @@ declare namespace zlib {
      * uses a promise to return the result.
      *
      * @param { ZStream } strm - For details, see [ZStream<sup>12+</sup>]{@link zlib.ZStream}.
-     * @param { long } windowBits - Memory window size. The value is restricted in certain range based on the data
-     *     formats. The options are as follows:<br>Zlib: [1, 15]<br>Gzip: (15, +∞)<br>Raw Deflate: [-15, -1]
-     * @param { ArrayBuffer } window - Preset window buffer.
+     * @param { long } windowBits - Base-2 logarithm of the window size in bytes for raw DEFLATE decompression.
+     *     The value ranges from 8 to 15, inclusive.
+     * @param { ArrayBuffer } window - Window buffer provided by the caller. It must be at least `2 ** windowBits` bytes.
      * @returns { Promise<ReturnStatus> } Promise used to return the result status.
      * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Mandatory parameters are left
      *     unspecified;
@@ -1971,8 +1975,8 @@ declare namespace zlib {
      * @param { ZStream } strm - For details, see [ZStream<sup>12+</sup>]{@link zlib.ZStream}.
      * @param { CompressLevel } level - For details, see [CompressLevel]{@link zlib.CompressLevel}.
      * @param { CompressMethod } method - For details, see [CompressMethod]{@link zlib.CompressMethod}.
-     * @param { int } windowBits - Memory window size. The value is restricted in certain range based on the data
-     *     formats. The options are as follows:<br>Zlib: [1, 15]<br>Gzip: (15, +∞)<br>Raw Deflate: [-15, -1]
+     * @param { int } windowBits - Controls the window size and specifies the output format.
+     *     <br>zlib: [8, 15]<br>gzip: [25, 31]<br>Raw DEFLATE: [-15, -9]
      * @param { MemLevel } memLevel - For details, see [MemLevel]{@link zlib.MemLevel}.
      * @param { CompressStrategy } strategy - For details, see [CompressStrategy]{@link zlib.CompressStrategy}.
      * @returns { Promise<ReturnStatus> } Promise used to return the result status.

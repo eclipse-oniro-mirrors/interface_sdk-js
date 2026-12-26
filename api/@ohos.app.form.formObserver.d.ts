@@ -56,7 +56,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -92,7 +92,7 @@ declare namespace formObserver {
    * @param { string } hostBundleName - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -128,7 +128,7 @@ declare namespace formObserver {
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } [observerCallback] - The callback is used to return the running
    *                                                                    form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -162,7 +162,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -198,7 +198,7 @@ declare namespace formObserver {
    * @param { string } hostBundleName - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -234,7 +234,7 @@ declare namespace formObserver {
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } [observerCallback] - The callback is used to return the running
    *                                                                    form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -268,7 +268,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { Callback<Array<formInfo.RunningFormInfo>> } observerCallback - The callback is used to return
    *                                                                         the running form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -308,7 +308,7 @@ declare namespace formObserver {
    * @param { string } hostBundleName - Indicates the bundle name of the form host application.
    * @param { Callback<Array<formInfo.RunningFormInfo>> } observerCallback - The callback is used to return
    *                                                                         the running form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -345,7 +345,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { Callback<Array<formInfo.RunningFormInfo>> } observerCallback - The callback is used to return
    *                                                                         the running form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -385,7 +385,7 @@ declare namespace formObserver {
    * @param { string } hostBundleName - Indicates the bundle name of the form host application.
    * @param { Callback<Array<formInfo.RunningFormInfo>> } observerCallback - The callback is used to return
    *                                                                         the running form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -428,7 +428,7 @@ declare namespace formObserver {
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @param { Callback<Array<formInfo.RunningFormInfo>> } [observerCallback] - The callback is used to return
    *                                                                  the running form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -471,7 +471,7 @@ declare namespace formObserver {
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @param { Callback<Array<formInfo.RunningFormInfo>> } [observerCallback] - The callback is used to return
    *                                                                         the running form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -491,7 +491,7 @@ declare namespace formObserver {
    * @param { AsyncCallback<Array<formInfo.RunningFormInfo>> } callback - The callback is used to return the
    *                                                                      RunningFormInfo.
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -512,7 +512,7 @@ declare namespace formObserver {
    *                                                                      RunningFormInfo.
    * @param { boolean } isUnusedIncluded - Indicates whether to include unused form.
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -535,7 +535,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @returns { Promise<Array<formInfo.RunningFormInfo>> } Returns the RunningFormInfo.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -555,7 +555,7 @@ declare namespace formObserver {
    * @param { boolean } isUnusedIncluded - Indicates whether to include unused form.
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @returns { Promise<Array<formInfo.RunningFormInfo>> } Returns the RunningFormInfo.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -577,7 +577,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { formInfo.FormProviderFilter } formProviderFilter - Indicates the form provider app info.
    * @returns { Promise<Array<formInfo.RunningFormInfo>> } The promise returned by the function.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -600,7 +600,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { formInfo.FormProviderFilter } formProviderFilter - Indicates the form provider app info.
    * @param { AsyncCallback<Array<formInfo.RunningFormInfo>> } callback - The callback of getFormInstancesByFilter.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -624,7 +624,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { string } formId - Indicates the form provider formId.
    * @returns { Promise<formInfo.RunningFormInfo> } The promise returned by the function.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -646,7 +646,7 @@ declare namespace formObserver {
    * @param { string } formId - Indicates the form provider formId.
    * @param { boolean } isUnusedIncluded - Indicates whether to include unused form.
    * @returns { Promise<formInfo.RunningFormInfo> } The promise returned by the function.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -667,7 +667,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { string } formId - Indicates the form provider formId.
    * @param { AsyncCallback<formInfo.RunningFormInfo> } callback - The callback of getFormInstancesById.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -689,7 +689,7 @@ declare namespace formObserver {
    * @param { string } formId - Indicates the form provider formId.
    * @param { boolean } isUnusedIncluded - Indicates whether to include unused form.
    * @param { AsyncCallback<formInfo.RunningFormInfo> } callback - The callback of getFormInstancesById.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -732,7 +732,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -768,7 +768,7 @@ declare namespace formObserver {
    * @param { string } hostBundleName - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -802,7 +802,7 @@ declare namespace formObserver {
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } [observerCallback] - The callback is used to return the running
    *                                                                    form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -836,7 +836,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -872,7 +872,7 @@ declare namespace formObserver {
    * @param { string } hostBundleName - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -906,7 +906,7 @@ declare namespace formObserver {
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } [observerCallback] - The callback is used to return the running
    *                                                                    form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -940,7 +940,7 @@ declare namespace formObserver {
    * @permission ohos.permission.OBSERVE_FORM_RUNNING
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -976,7 +976,7 @@ declare namespace formObserver {
    * @param { string } hostBundleName - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } observerCallback - The callback is used to return the running
    *                                                                  form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
@@ -1010,7 +1010,7 @@ declare namespace formObserver {
    * @param { string } [hostBundleName] - Indicates the bundle name of the form host application.
    * @param { Callback<formInfo.RunningFormInfo> } [observerCallback] - The callback is used to return the running
    *                                                                    form info.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.

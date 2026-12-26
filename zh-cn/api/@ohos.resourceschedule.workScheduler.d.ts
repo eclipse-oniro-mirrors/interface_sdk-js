@@ -278,9 +278,7 @@ declare namespace workScheduler {
    * 停止当前执行的延迟任务，或移除周期性延迟任务，后续不再执行。
    *
    * @param { WorkInfo } work - 要停止或移除的延迟任务。
-   * @param { boolean } needCancel - 是否需要移除任务。
-   * 
-   * true表示停止并移除，false表示只停止不移除。默认为false。如果任务后续不再需要，建议设置为true以释放系统资源；如果任务可能需要重新触发，建议设置为false。
+   * @param { boolean } needCancel - 是否移除任务，默认为false。设为true时将停止并移除任务，彻底释放系统资源，适用于后续不再使用的任务；设为false时仅停止任务而不移除，适用于未来可能需要重新触发的场景。
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
@@ -420,7 +418,7 @@ declare namespace workScheduler {
    * 检查延迟任务的最后一次执行是否超时，使用Callback异步回调。
    *
    * @param { number } workId - 延迟任务ID。指定延迟任务的唯一标识符，用于检查延迟任务的最后一次执行是否超时。
-   * @param { AsyncCallback<void> } callback - 回调函数。当检查延迟任务的最后一次执行是否超时成功时，error为undefined，否则为错误对象。
+   * @param { AsyncCallback<void> } callback - 检查延迟任务最后一次执行是否超时的回调函数。检查成功时error为undefined，失败时返回对应的错误对象。
    * @returns { boolean } 检查延迟任务最后一次执行是否超时，如果workId有效，则返回从WorkSchedulerService获取的任务最后一次执行是否超时；否则，抛出异常。
    *     true，对应workId延迟任务最后一次执行超时，false，对应workId延迟任务最后一次执行未超时。
    * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:

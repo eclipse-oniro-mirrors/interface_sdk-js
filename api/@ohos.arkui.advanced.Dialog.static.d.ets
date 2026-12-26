@@ -115,7 +115,6 @@ export declare class ButtonOptions {
    * Set the default focus of a button.
    *
    * @type { ?boolean }
-   * @default { false }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static

@@ -46,7 +46,7 @@ declare interface RowOptions {
    * 
    * **说明：** 
    * 
-   * space取值是大于等于0的数字，或者可以转换为数字的字符串。
+   * space取值是大于等于0的数字，或者可以转换为数字的字符串，不支持设置百分比。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -145,11 +145,14 @@ declare class RowAttribute extends CommonMethod<RowAttribute> {
 
   /**
    * 设置子组件在水平方向上的对齐格式。调用后，子组件将按照指定方式在水平方向对齐，默认为起始端对齐。
+   * > **说明：**
+   * >
+   * > Row布局时若子组件不设置flexShrink则默认不会压缩子组件，即所有子组件主轴大小累加可超过容器主轴，此时FlexAlign.Center
+   * > 和FlexAlign.End的对齐行为会发生变化，子组件起始位置将与FlexAlign.Start一致。
    *
-   * @param { FlexAlign } value - 子组件在水平方向上的对齐格式。
-   *     <br>默认值：FlexAlign.Start
-   *     <br>**说明：** 从API version 9开始，space为负数或者justifyContent设置为FlexAlign.SpaceBetween、FlexAlign.SpaceAround、
-   *     FlexAlign.SpaceEvenly时，space参数不生效。
+   * @param { FlexAlign } value - 子组件在水平方向上的对齐格式。<br/>
+   *     默认值：FlexAlign.Start<br/>
+   *     **说明：** 从API version 9开始，space为负数或者justifyContent设置为FlexAlign.SpaceBetween、FlexAlign.SpaceAround、FlexAlign.SpaceEvenly时，space参数不生效。
    * @returns { RowAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -172,10 +175,19 @@ declare class RowAttribute extends CommonMethod<RowAttribute> {
    */
   pointLight(value: PointLightStyle): RowAttribute;
   /**
-   * 设置子组件在水平方向上的排列顺序是否反转。设置为true时，子组件按照从右到左的顺序排列；设置为false时，子组件按照从左到右的顺序排列。适用于需要动态调整子组件显示顺序的场景，如国际化布局适配。
+   * 设置子组件在水平方向上的排列顺序是否反转。设置为true时，子组件按照从右到左的顺序排列；设置为false时，
+   * 子组件按照从左到右的顺序排列。适用于需要动态调整子组件显示顺序的场景，如国际化布局适配。
+   * > **说明：**
+   * >
+   * > 若未设置reverse属性，主轴方向不反转；若设置了reverse属性，且参数值为undefined，则视为默认值true，主轴方向反转；
+   * > 若参数值为false，主轴方向不反转。<br/>
+   * > 由于主轴排列方向受通用属性direction影响，若设置了direction属性，则当reverse属性设置为true时，
+   * > 总在direction属性生效的结果上再做一次反转；若reverse属性设置为false或未设置，则主轴方向由direction属性决定，
+   * > 不进行额外反转。
    *
-   * @param { Optional<boolean> } isReversed - 子组件在水平方向上的排列顺序是否反转。
-   *     <br>设置true表示子组件在水平方向上反转排列（从右到左），设置false表示子组件在水平方向上正序排列（从左到右）。参数值为undefined时视为true，主轴方向反转。
+   * @param { Optional<boolean> } isReversed - 子组件在水平方向上的排列顺序是否反转。<br/>
+   *     设置true表示子组件在水平方向上反转排列（从右到左），设置false表示子组件在水平方向上正序排列（从左到右）。
+   *     参数值为undefined时视为true，主轴方向反转。
    * @returns { RowAttribute } Row的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -231,21 +243,15 @@ declare const RowInstance: RowAttribute;
  */
 interface RowOptionsV2 {
   /**
-   * 横向布局元素间距。
-   * 
-   * 取值范围：大于等于0。
-   * 
-   * 从API version 9开始，justifyContent设置为FlexAlign.SpaceBetween、FlexAlign.SpaceAround、FlexAlign.SpaceEvenly时space参数不生效。
-   * 
-   * 默认值：0
-   * 
-   * 单位：vp
-   * 
-   * 非法值：按默认值处理。
-   * 
-   * **说明：**
-   * 
-   * space取值是大于等于0的数字，或者可以转换为非负数字的字符串，或者可以转换为数字的Resource类型数据。负数作为非法值将被当作默认值0处理。
+   * 横向布局元素间距。<br/>
+   * 取值范围：大于等于0。<br/>
+   * 从API version 9开始，justifyContent设置为FlexAlign.SpaceBetween、FlexAlign.SpaceAround、FlexAlign.SpaceEvenly时space参数不生效。<br/>
+   * 默认值：0<br/>
+   * 单位：vp<br/>
+   * 非法值：按默认值处理。<br/>
+   * **说明：**<br/>
+   * space取值是大于等于0的数字，或者可以转换为非负数字的字符串，或者可以转换为数字的Resource类型数据，
+   * 不支持设置百分比。负数作为非法值将被当作默认值0处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

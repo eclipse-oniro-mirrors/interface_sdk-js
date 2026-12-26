@@ -78,7 +78,7 @@ declare namespace runningLock {
      *     a number:<br>**-1**: The lock is permanently held and needs to be released automatically.<br>**0**: The lock
      *     is released 3 seconds after the timer expires by default.<br>> 0: The lock is released based on the input
      *     value after the timer expires.
-     * @throws { BusinessError } 201 - If the permission is denied.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Incorrect parameter types;
      *     2. Parameter verification failed.
      * @syscap SystemCapability.PowerManager.PowerManager.Core
@@ -125,7 +125,7 @@ declare namespace runningLock {
      * is called. Calling unhold() on an unheld lock does not report an error and is considered as no operation.
      *
      * @permission ohos.permission.RUNNING_LOCK
-     * @throws { BusinessError } 201 - If the permission is denied.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed.
      * @syscap SystemCapability.PowerManager.PowerManager.Core
      * @since 9 dynamic
      * @since 23 static
@@ -269,7 +269,7 @@ declare namespace runningLock {
    * @param { AsyncCallback<RunningLock> } callback - Callback used to return the result. If the operation is
    *     successful, **err** is **undefined** and data is the created **RunningLock** object. Otherwise, **err** is an
    *     error object. **AsyncCallback** has encapsulated an API of the **RunningLock** class.
-   * @throws { BusinessError } 201 - If the permission is denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Incorrect parameter types;
    *     2. Parameter verification failed.
    * @syscap SystemCapability.PowerManager.PowerManager.Core

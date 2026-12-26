@@ -863,13 +863,14 @@ declare namespace securityManager {
   function getWatermarkImageApps(admin: Want, accountId: number): Array<string>;
 
   /**
-   * 设置指定应用的[user_grant权限]{@link permissions:Permissions}的管理策略。适用于企业应用批量部署场景，如静默授权减少权限弹窗干扰、统一企业应用权限管理策略，提升员工使用体验和管理效率。
+   * 设置指定应用的[user_grant权限]{@link permissions:Permissions}和[manual_settings权限]{@link permissions:Permissions}的管理策略。
+   * 适用于企业应用批量部署场景，如静默授权减少权限弹窗干扰、统一企业应用权限管理策略，提升员工使用体验和管理效率。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION
    * @param { Want } admin - 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。
    * @param { ApplicationInstance } applicationInstance - 指定应用实例。
-   * @param { Array<string> } permissions - 需要管理的权限名称列表，仅支持[user_grant权限]{@link permissions:Permissions}。权限名称列表以
-   *     [应用权限组](docroot://security/AccessToken/app-permission-group-list.md)为单位。列表中应包含应用在
+   * @param { Array<string> } permissions - 需要管理的权限名称列表，支持[user_grant权限]{@link permissions:Permissions}和[manual_settings权限]{@link permissions:Permissions}。
+   *     权限名称列表以[应用权限组](docroot://security/AccessToken/app-permission-group-list.md)为单位。列表中应包含应用在
    *     [module.json5](docroot://quick-start/module-configuration-file.md)中声明的同一权限组内的所有权限。例如：应用如果在module.json5中声明需要
    *     ohos.permission.READ_CALENDAR和ohos.permission.WRITE_CALENDAR权限，则传入的权限名称列表必须同时包含ohos.permission.READ_CALENDAR和
    *     ohos.permission.WRITE_CALENDAR两个权限。
@@ -884,20 +885,15 @@ declare namespace securityManager {
    * @stagemodelonly
    * @since 20
    */
-  function setPermissionManagedState(
-    admin: Want,
-    applicationInstance: ApplicationInstance,
-    permissions: Array<string>,
-    managedState: PermissionManagedState
-  ): void;
+  function setPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance, permissions: Array<string>, managedState: PermissionManagedState): void;
 
   /**
-   * 获取指定应用的指定[user_grant权限]{@link permissions:Permissions}的管理策略。
+   * 获取指定应用的指定[user_grant权限]{@link permissions:Permissions}和[manual_settings权限]{@link permissions:Permissions}的管理策略。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION
    * @param { Want } admin - 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。
    * @param { ApplicationInstance } applicationInstance - 指定应用实例。
-   * @param { string } permission - 需要获取管理策略的权限名称，仅支持user_grant权限。
+   * @param { string } permission - 需要获取管理策略的权限名称，支持[user_grant权限]{@link permissions:Permissions}和[manual_settings权限]{@link permissions:Permissions}。
    * @returns { PermissionManagedState } 应用权限的管理策略。
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
@@ -908,11 +904,7 @@ declare namespace securityManager {
    * @stagemodelonly
    * @since 20
    */
-  function getPermissionManagedState(
-    admin: Want,
-    applicationInstance: ApplicationInstance,
-    permission: string
-  ): PermissionManagedState;
+  function getPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance, permission: string): PermissionManagedState;
 
   /**
    * 设置外部来源扩展程序的管控策略。策略设置后，系统将按照设置的策略控制外部来源扩展程序的运行行为。适用于企业安全管控场景，如防止员工安装非授权浏览器扩展程序，或强制开启企业批准的扩展程序功能，保障企业终端安全。

@@ -71,9 +71,7 @@ declare class InsightIntentContext {
 
   /**
    * 检查本次意图执行是否已被取消。仅当意图声明了可取消能力时可用：未声明该能力的执行恒返回**false**。
-   * 在通过
-   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}
-   * 注册的取消监听器无法及时送达的清理路径（例如执行入口内的同步循环）中，实现方可轮询本接口。
+   * 在通过setOnCancelListener注册的取消监听器无法及时送达的清理路径（例如执行入口内的同步循环）中，实现方可轮询本接口。
    *
    * @returns { boolean } 若本次意图执行已被取消或收到取消请求则为true。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core

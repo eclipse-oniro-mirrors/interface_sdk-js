@@ -161,8 +161,9 @@ export declare function LoadingProgress(
  * @param { CustomBuilderT<LoadingProgressAttribute> } style - LoadingProgress属性实例。
  * @returns { LoadingProgressAttribute }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @unpublished
  * @stagemodelonly
- * @since 26.0.0 staticonly
+ * @since 26.0.1 staticonly
  * @noninterop
  */
 @Builder

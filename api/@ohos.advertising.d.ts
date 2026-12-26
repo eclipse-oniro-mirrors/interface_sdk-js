@@ -53,7 +53,7 @@ declare namespace advertising {
     /**
      * Ad slot ID.
      *
-     * Note: The getAdRequestBody API can omit this parameter.
+     * Note: The {@link getAdRequestBody} API can omit this parameter.
      *
      * @syscap SystemCapability.Advertising.Ads
      * @atomicservice [since 12]
@@ -301,32 +301,32 @@ declare namespace advertising {
     /**
      * Called when the ad display status changes.
      *
-     * @param { string } status - Ad show status.
-     *     - onAdLoad: Ad loaded successfully.
-     *     - onAdFail: Ad failed to load.
-     *     - onAdOpen: Ad opened.
-     *     - onAdClick: Ad clicked.
-     *     - onAdClose: Ad closed.
-     *     - onMediaProgress: Ad playback progress.
-     *     - onMediaStart: Ad playback started.
-     *     - onMediaPause: Ad playback paused.
-     *     - onMediaStop: Ad playback stopped.
-     *     - onMediaComplete: Ad playback completed.
-     *     - onMediaCountDown: Ad countdown.
-     *     - onMediaError: Ad playback failed.
-     *     - onLandscape: Full-screen button clicked in portrait mode.
-     *     - onPortrait: Back button clicked in full-screen mode.
-     *     - onBackClicked: Back button clicked.
-     *     - onAdSubWindow: Sheet opened.
+     * @param { string } status - Ad show status.<br/>
+     *     - onAdLoad: Ad loaded successfully.<br/>
+     *     - onAdFail: Ad failed to load.<br/>
+     *     - onAdOpen: Ad opened.<br/>
+     *     - onAdClick: Ad clicked.<br/>
+     *     - onAdClose: Ad closed.<br/>
+     *     - onMediaProgress: Ad playback progress.<br/>
+     *     - onMediaStart: Ad playback started.<br/>
+     *     - onMediaPause: Ad playback paused.<br/>
+     *     - onMediaStop: Ad playback stopped.<br/>
+     *     - onMediaComplete: Ad playback completed.<br/>
+     *     - onMediaCountdown: Ad countdown.<br/>
+     *     - onMediaError: Ad playback failed.<br/>
+     *     - onLandscape: Full-screen button clicked in portrait mode.<br/>
+     *     - onPortrait: Back button clicked in full-screen mode.<br/>
+     *     - onBackClicked: Back button clicked.<br/>
+     *     - onAdSubWindow: Sheet opened.<br/>
      * @param { Advertisement } ad - Content of the ad.
      * @param { string } data - Extended information.
-     *     When **status** is **onAdClose**, 
-     *     the data value is the close reason, described as follows:
-     *     - adShowEnded: Ad show ended.
-     *     - adCloseBtnClicked: Close button clicked.
-     *     - adSkipBtnClicked: Skip button clicked.
-     *     - adFeedbackClosed: The ad is closed due to negative feedback.
-     *     - adBackgroundClosed: The splash ad is closed when the app switches to the background.  
+     *     When **status** is **onAdClose**,
+     *     the data value is the close reason, described as follows:<br/>
+     *     - adShowEnded: Ad show ended.<br/>
+     *     - adCloseBtnClicked: Close button clicked.<br/>
+     *     - adSkipBtnClicked: Skip button clicked.<br/>
+     *     - adFeedbackClosed: The ad is closed due to negative feedback.<br/>
+     *     - adBackgroundClosed: The splash ad is closed when the app switches to the background.<br/>  
      * @syscap SystemCapability.Advertising.Ads
      * @atomicservice [since 12]
      * @since 11
@@ -373,7 +373,7 @@ declare namespace advertising {
    */
   export interface MultiSlotsAdLoadListener {
     /**
-     * Called when an ad request fails.
+     * Called when a request for loading multiple ads fails.
      *
      * @param { number } errorCode - Error code for the ad request failure.
      * @param { string } errorMsg - Error message for the ad request failure.
@@ -407,7 +407,7 @@ declare namespace advertising {
    * @param { Advertisement } ad - Ad object.
    * @param { AdDisplayOptions } options - Ad display parameters.
    * @param { common.UIAbilityContext } context - Context of the UIAbility. If not set, it is obtained from the api:
-   *     [@ohos.app.ability.common](https://developer.huawei.com/consumer/en/doc/harmonyos-references/
+   *     [@ohos.app.ability.common](https://developer.huawei.com/consumer/en/doc/harmonyos-references/\
    *     js-apis-app-ability-common). [since 11 - 11]     
    * @param { common.UIAbilityContext } [context] - Context of the UIAbility. If this parameter is not set, the value is
    *     obtained from @ohos.app.ability.common. [since 12]

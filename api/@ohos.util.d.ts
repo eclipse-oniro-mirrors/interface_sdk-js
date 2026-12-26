@@ -2834,6 +2834,9 @@ declare namespace util {
      *     suitable for scenarios the ArkTS memory pressure of the application is extremely high,
      *     developers expect the system to trigger GC as soon as possible to reclaim memory.
      *
+     * @throws { BusinessError } 10200001 - The value of "level" is out of range. It must be
+     *     UrgencyLevel.LOW(0), MEDIUM(1) or HIGH(2).
+     *
      * @syscap SystemCapability.Utils.Lang
      * @stagemodelonly
      * @crossplatform

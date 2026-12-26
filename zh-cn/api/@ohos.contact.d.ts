@@ -2559,7 +2559,7 @@ declare namespace contact {
     static readonly NUM_TELEX: 15;
 
     /**
-     * 电传打字机(TTY)或测试驱动开发(TDD)电话类型，默认值是16。
+     * 电传打字机(TTY)或听障人士电信设备(TDD)电话类型，默认值是16。
      *
      * @syscap SystemCapability.Applications.ContactsData
      * @atomicservice [since 11]
@@ -2762,7 +2762,7 @@ declare namespace contact {
     labelName?: string;
 
     /**
-     * 联系人的邻居。
+     * 联系人所在的街区或社区。
      *
      * @syscap SystemCapability.Applications.ContactsData
      * @atomicservice [since 11]
@@ -3211,7 +3211,7 @@ declare namespace contact {
    *
    * @param { Context } context - 应用上下文Context。
    * @param { Contact } contact - 联系人信息。
-   * @returns { Promise<number> } Promise对象。返回添加的联系人id。
+   * @returns { Promise<number> } Promise对象。返回保存的联系人id。
    * @throws { BusinessError } 401 - Parameter error. Possible causes: Mandatory parameters are left unspecified.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.

@@ -21,8 +21,9 @@
 import type baseProfile from './@ohos.bluetooth.baseProfile';
 
 /**
- * 本模块提供基于免提协议（Hands-Free Profile， HFP）的蓝牙通话音频能力，支持创建HFP AG和HF实例、
- * 获取连接状态等。适用于需要在应用中实现蓝牙通话音频连接管理、监听通话音频连接状态等场景。
+ * 本模块提供基于免提协议（Hands-Free Profile，[HFP](docroot://connectivity/bluetooth/terminology.md#hfp)）的蓝牙通话音频能力，支持创建
+ * [HFP AG](docroot://connectivity/bluetooth/terminology.md#hfp-ag)和
+ * [HF](docroot://connectivity/bluetooth/terminology.md#hf)实例、获取连接状态等。适用于需要在应用中实现蓝牙通话音频连接管理、监听通话音频连接状态等场景。
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @since 10 dynamic
@@ -39,8 +40,8 @@ declare namespace hfp {
   type BaseProfile = baseProfile.BaseProfile;
 
   /**
-   * 创建蓝牙通话音频中的HFP AG实例。通过该实例可使用本端作为HFP AG设备的接口，如：获取和其他设备间的蓝牙通
-   * 话音频连接状态。典型应用场景包括车载信息娱乐系统的蓝牙通话功能、平板电脑蓝牙通话等，本端设备作为音频网关（AG）角色管理通话音频路由。
+   * 创建蓝牙通话音频中的[HFP AG](docroot://connectivity/bluetooth/terminology.md#hfp-ag)实例。通过该实例可使用本端作为HFP AG设备的接口，如：获取和其他设备间的蓝牙通
+   * 话音频连接状态。典型应用场景包括车载信息娱乐系统的蓝牙通话功能等，本端设备作为音频网关（AG）角色管理通话音频路由。
    *
    * @returns { HandsFreeAudioGatewayProfile } 返回HFP AG实例，可用于获取和其他设备间的蓝牙通话音频连接状态等操作。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -54,7 +55,7 @@ declare namespace hfp {
   function createHfpAgProfile(): HandsFreeAudioGatewayProfile;
 
   /**
-   * 创建蓝牙通话音频中的HF实例。通过该实例可使用本端作为HF设备的接口，如：获取和其他设备间的蓝牙通话音频连接状态。典型应用
+   * 创建蓝牙通话音频中的[HF](docroot://connectivity/bluetooth/terminology.md#hf)实例。通过该实例可使用本端作为HF设备的接口，如：获取和其他设备间的蓝牙通话音频连接状态。典型应用
    * 场景包括蓝牙耳机的免提通话功能、车载免提系统等，本端设备作为免提（HF）角色接收和处理通话音频。
    *
    * @returns { HandsFreeHfProfile } 返回HF实例，可用于获取和其他设备间的蓝牙通话音频连接状态等操作。
@@ -70,11 +71,11 @@ declare namespace hfp {
   function createHfpHfProfile(): HandsFreeHfProfile;
 
   /**
-   * 该实例表示蓝牙通话音频中的HFP AG角色‌。
+   * 该实例表示蓝牙通话音频中的[HFP AG](docroot://connectivity/bluetooth/terminology.md#hfp-ag)角色。
    *
-   * - 该类继承于[BaseProfile]{@link hfp.BaseProfile}，因此可以使用其父类中的方法。
-   * - 使用该类的接口前，需通过[createHfpAgProfile]{@link hfp.createHfpAgProfile}接口构造该类的实例。
-   * - 和该实例角色相对应的是HF角色。
+   * <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   * <br>- 使用该类的接口前，需通过[createHfpAgProfile]{@link hfp.createHfpAgProfile}接口构造该类的实例。
+   * <br>- 和该实例角色相对应的是[HF](docroot://connectivity/bluetooth/terminology.md#hf)角色。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 10 dynamic
@@ -85,11 +86,11 @@ declare namespace hfp {
      * 连接设备的HFP服务。例如，在车载通话、蓝牙耳机等免提通话场景中，可通过此接口主动建立与远端设备的HFP连接。
      *
      * 需要通过
-     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     * [BaseProfile.on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
      * 接口注册回调，来感知设备的HFP Profile的连接状态变化。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备的MAC地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -116,11 +117,11 @@ declare namespace hfp {
      * 断开连接设备的HFP服务。例如，在用户主动断开蓝牙耳机或车载设备的免提通话连接时使用。
      *
      * 需要通过
-     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     * [BaseProfile.on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
      * 接口注册回调，来感知设备的HFP Profile的连接状态变化。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备的MAC地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -145,11 +146,11 @@ declare namespace hfp {
   }
 
   /**
-   * 该实例表示蓝牙通话音频中的HF角色‌。
+   * 该实例表示蓝牙通话音频中的[HF](docroot://connectivity/bluetooth/terminology.md#hf)角色。
    *
-   * - 该类继承于[BaseProfile]{@link hfp.BaseProfile}，因此可以使用其父类中的方法。
-   * - 使用该类的接口前，需通过[createHfpHfProfile]{@link hfp.createHfpHfProfile}接口构造该类的实例。
-   * - 和该实例角色相对应的是HFP AG角色。
+   * <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   * <br>- 使用该类的接口前，需通过[createHfpHfProfile]{@link hfp.createHfpHfProfile}接口构造该类的实例。
+   * <br>- 和该实例角色相对应的是[HFP AG](docroot://connectivity/bluetooth/terminology.md#hfp-ag)角色。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -157,15 +158,16 @@ declare namespace hfp {
    * @since 26.1.0 static
    */
   interface HandsFreeHfProfile extends BaseProfile {
+
     /**
      * 连接设备的HFP服务。例如，在蓝牙耳机或车载设备需要主动连接手机以进行免提通话时使用。
      *
      * 需要通过
-     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     * [BaseProfile.on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
      * 接口注册回调，感知设备的HFP Profile的连接状态变化。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备的MAC地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -189,11 +191,11 @@ declare namespace hfp {
      * 断开连接设备的HFP服务。
      *
      * 需要通过
-     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     * [BaseProfile.on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
      * 接口注册回调，感知设备的HFP Profile的连接状态变化。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备的MAC地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

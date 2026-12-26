@@ -1042,8 +1042,8 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
    * >
    * > 密码填充服务需要密码相关的[输入框类型]{@link InputType}(如InputType.Password、InputType.NUMBER_PASSWORD、InputType.NEW_PASSWORD、InputType.USER_NAME)。<!--RP2--><!--RP2End-->
    * >
-   * > 设置[密码模式](docroot://ui/arkts-common-components-text-input.md#密码模式)时，[decoration]{@link TextInputAttribute#decoration}、[showUnderline]{@link TextInputAttribute#showUnderline}、
-   * > [lineHeight]{@link TextInputAttribute#lineHeight}、[fontFeature]{@link TextInputAttribute#fontFeature}不生效。
+    * > 设置[密码模式](docroot://ui/arkts-common-components-text-input.md#密码模式)时，装饰线[decoration]{@link TextInputAttribute#decoration}、下划线[showUnderline]{@link TextInputAttribute#showUnderline}、
+    * > 行高[lineHeight]{@link TextInputAttribute#lineHeight}、文字特性[fontFeature]{@link TextInputAttribute#fontFeature}不生效。
    *
    * @param { InputType } value - 输入框类型。
    * @returns { TextInputAttribute }
@@ -1210,7 +1210,7 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
   onEditChange(callback: Callback<boolean>): TextInputAttribute;
 
   /**
-   * 按下输入法回车键触发该回调。
+   * 按下输入法回车键时，触发该回调。
    *
    * 非TV设备按下回车键时输入框默认会失焦且收起键盘，可在OnSubmitCallback回调中配置是否收起键盘，参考
    * [示例2（设置下划线）](docroot://reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#示例2设置下划线)。
@@ -1588,7 +1588,7 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
   enableKeyboardOnFocus(value: boolean): TextInputAttribute;
 
   /**
-   * 设置在密码模式下，输入框末尾的图标。未通过该接口设置时，默认使用系统提供的密码图标。支持jpg、png、bmp、heic和webp类型的图片格式。该图标的固定尺寸为24vp，Wearable设备上默认尺寸为28vp，若引用的图标过
+   * 设置在密码模式下，输入框末尾的图标。未通过该接口设置时，默认使用系统提供的密码图标。支持jpg、png、bmp、heic和webp类型的图片格式。普通设备上该图标的固定尺寸为24vp，Wearable设备上固定尺寸为28vp，若引用的图标过
    * 大或过小，均显示为固定尺寸。
    *
    * @param { PasswordIcon } value - 密码输入模式时，输入框末尾的图标。
@@ -1629,7 +1629,7 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
   showError(value?: ResourceStr | undefined): TextInputAttribute;
 
   /**
-   * 设置控件作为文本框单位。需搭配[showUnderline]{@link TextInputAttribute#showUnderline}使用，当showUnderline为true时生效。
+   * 设置控件作为输入框单位。需搭配[showUnderline]{@link TextInputAttribute#showUnderline}使用，当showUnderline为true时生效。
    *
    * @param { CustomBuilder } value - 文本输入时，文本框的显示单位。
    * @returns { TextInputAttribute }
@@ -1642,10 +1642,16 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
   showUnit(value: CustomBuilder): TextInputAttribute;
 
   /**
-   * 设置是否开启下划线。未通过该接口设置时，默认不开启下划线，下划线默认颜色为'#33182431'（深灰色，不透明度为20%），默认粗细为1px，文本框尺寸48vp，下划线只支持InputType.Normal类型。设置密码模式时，
-   * 下划线不生效。
-   *
-   * @param { boolean } value - 是否开启下划线。
+    * 设置是否开启下划线。未通过该接口设置时，默认不开启下划线，下划线默认颜色为'#33182431'（深灰色，不透明度为20%），默认粗细为1px，输入框默认高度为48vp，下划线只支持InputType.Normal类型。设置密码模式时，
+    * 下划线不生效。
+    *
+    * > **说明：**
+    * >
+    * > - 下划线只支持InputType.Normal类型。
+    * >
+    * > - 设置密码模式时，装饰线[decoration]{@link TextInputAttribute#decoration}、下划线[showUnderline]{@link TextInputAttribute#showUnderline}、行高[lineHeight]{@link TextInputAttribute#lineHeight}、文字特性[fontFeature]{@link TextInputAttribute#fontFeature}不生效。
+    *
+    * @param { boolean } value - 是否开启下划线。
    *     <br>true表示开启，false表示不开启。
    * @returns { TextInputAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1786,19 +1792,24 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
   customKeyboard(value: CustomBuilder | ComponentContent | undefined, options?: KeyboardOptions): TextInputAttribute;
 
   /**
-   * 设置当通过InputCounterOptions输入的字符数超过阈值时显示计数器。未调用showCounter接口时，默认不显示计数器。
+   * 设置当输入的字符数超过阈值时显示计数器，阈值通过[InputCounterOptions]{@link InputCounterOptions}配置。
+   * 未调用showCounter接口时，默认不显示计数器。
    *
-   * 参数value为true时，才能设置options，文本框开启计数下标功能，需要配合[maxLength]{@link TextInputAttribute#maxLength}（设置最大字符限制）一起使用。字符计数器显示的效果是
-   * 当前输入字符数/最大可输入字符数。
+   * 参数value为true时，才能设置options，输入框开启计数器下标功能，
+   * 需要配合[maxLength]{@link TextInputAttribute#maxLength}（设置最大输入字符数）一起使用。
+   * 字符计数器显示的效果是当前输入字符数/最大可输入字符数。
    *
-   * 当输入字符数大于最大字符数乘百分比值时，显示字符计数器。如果用户设置计数器时不设置InputCounterOptions，那么当前输入字符数超过最大字符数时，边框和计数器下标将变为红色。用户同时设置参数value为true和
-   * [InputCounterOptions]{@link InputCounterOptions}，当thresholdPercentage数值在有效区间内，且输入字符数超过最大字符数时，边框和计数器下标将变为红色，框体抖动。
-   * highlightBorder设置为false，则不显示红色边框，计数器默认显示红色，框体抖动。
+   * 当输入字符数大于最大输入字符数乘以[InputCounterOptions]{@link InputCounterOptions}中的thresholdPercentage百分比值时，显示字符计数器。
+   * 如果用户设置计数器时不设置InputCounterOptions，那么当前输入字符数超过最大输入字符数时，
+   * 边框和计数器下标将变为红色。用户同时设置参数value为true和[InputCounterOptions]{@link InputCounterOptions}，
+   * 当InputCounterOptions中的thresholdPercentage数值在有效区间[1, 100]内，且输入字符数超过最大输入字符数时，
+   * 边框和计数器下标将变为红色，框体抖动；InputCounterOptions中的highlightBorder设置为false时，则不显示红色边框。
    *
-   * [TextInputStyle]{@link TextInputStyle}的内联模式、[密码模式](docroot://ui/arkts-common-components-text-input.md#密码模式)下字符计数器不显
-   * 示。
+   * [TextInputStyle]{@link TextInputStyle}的内联模式、
+   * [密码模式](docroot://ui/arkts-common-components-text-input.md#密码模式)下字符计数器不显示。
    *
-   * [示例5（设置计数器）](docroot://reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#示例5设置计数器)展示了设置showCounter的效果。
+   * [示例5（设置计数器）](docroot://reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#示例5设置计数器)
+   * 展示了设置showCounter的效果。
    *
    *
    * > **说明：**
@@ -1807,8 +1818,8 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
    *
    * @param { boolean } value - 是否显示计数器。
    *     <br>true表示显示计数器，false表示不显示。
-   * @param { InputCounterOptions } options - 计数器的配置项，用于设置计数器阈值百分比、边框高亮等。当需要自定义计数器显示规则时传入此参数。不传入时使用默认计数器配置（阈值百分比为100%，边框
-   *     高亮为true）。
+   * @param { InputCounterOptions } options - 计数器的配置项，用于设置计数器阈值百分比、边框高亮等。
+   *     当需要自定义计数器显示规则时传入此参数。不传入时使用默认计数器配置（阈值百分比为100%，边框高亮为true）。
    * @returns { TextInputAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2064,8 +2075,8 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
    *
    * 当[InputType]{@link InputType}设置为Password、NEW_PASSWORD和NUMBER_PASSWORD模式时，密码保护功能才能生效。非密码输入模式则不会触发该功能。
    *
-   * [密码模式](docroot://ui/arkts-common-components-text-input.md#密码模式)时，由于输入框后端的状态和前端应用侧的状态管理变量会不一致，可能导致末尾图标的状态异常。建议在
-   * [onSecurityStateChange]{@link TextInputAttribute#onSecurityStateChange}上增加状态同步。参考
+   * [密码模式](docroot://ui/arkts-common-components-text-input.md#密码模式)时，由于输入框组件内部状态与应用侧状态管理变量可能不一致，可能导致末尾图标的状态异常。建议在
+   * [onSecurityStateChange]{@link TextInputAttribute#onSecurityStateChange}回调中增加状态同步。参考
    * [示例1（设置与获取光标位置）](docroot://reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#示例1设置与获取光标位置)。
    *
    * @param { boolean } visible - 是否显示密码。

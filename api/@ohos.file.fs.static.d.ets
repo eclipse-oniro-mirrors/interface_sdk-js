@@ -669,6 +669,7 @@ function copyDirSync(src: string, dest: string, mode?: int): void;
  *     value is **0**, which is the only value supported.
  *     <br>**0**: Overwrite the file with the same name completely and truncate the part that is not overwritten.
  * @returns { Promise<void> } Promise that returns no value.
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -700,6 +701,7 @@ function copyFile(src: string | int, dest: string | int, mode?: int): Promise<vo
  * @param { string | int } dest - Destination path of the file or FD of the file created.
  * @param { AsyncCallback<void> } callback - Callback used to return the result. If the file is successfully copied,
  *     **err** is **undefined**; otherwise, **err** is an error object.
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -732,6 +734,7 @@ function copyFile(src: string | int, dest: string | int, callback: AsyncCallback
  *     <br>**0**: Overwrite the file with the same name completely and truncate the part that is not overwritten.
  * @param { AsyncCallback<void> } callback - Callback used to return the result. If the file is successfully copied,
  *     **err** is **undefined**; otherwise, **err** is an error object.
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -767,6 +770,7 @@ function copyFile(
  * @param { int } [mode] - Whether to overwrite the file with the same name in the destination directory. The default
  *     value is **0**, which is the only value supported.
  *     <br>**0**: Overwrite the file with the same name completely and truncate the part that is not overwritten.
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error

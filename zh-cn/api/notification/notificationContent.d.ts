@@ -18,6 +18,7 @@
  * @kit NotificationKit
  */
 
+import { NotificationActionButton } from './notificationActionButton';
 import image from '../@ohos.multimedia.image';
 import { Resource } from '../global/resource';
 import type notificationManager from '../@ohos.notificationManager';
@@ -350,6 +351,16 @@ export interface NotificationLiveViewContent extends NotificationBasicContent {
    * @since 23 static
    */
   extensionWantAgent?: WantAgent;
+
+  /**
+   * 实况通知回复按钮。
+   *
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  replyButtons?: Array<NotificationActionButton>;
 }
 
 /**

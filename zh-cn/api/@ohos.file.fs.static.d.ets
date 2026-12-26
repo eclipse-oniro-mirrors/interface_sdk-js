@@ -590,6 +590,7 @@ function copyDirSync(src: string, dest: string, mode?: int): void;
  * @param { string | int } dest - 目标文件路径或目标文件的文件描述符。
  * @param { int } [mode] - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
  * @returns { Promise<void> } Promise对象，无返回结果。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -619,6 +620,7 @@ function copyFile(src: string | int, dest: string | int, mode?: int): Promise<vo
  * @param { string | int } src - 待复制文件的路径或待复制文件的文件描述符。
  * @param { string | int } dest - 目标文件路径或目标文件的文件描述符。
  * @param { AsyncCallback<void> } callback - 回调函数。当复制文件成功，err为undefined，否则为错误对象。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -648,6 +650,7 @@ function copyFile(src: string | int, dest: string | int, callback: AsyncCallback
  * @param { string | int } dest - 目标文件路径或目标文件的文件描述符。
  * @param { int } [mode] - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
  * @param { AsyncCallback<void> } callback - 回调函数。当复制文件成功，err为undefined，否则为错误对象。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -681,6 +684,7 @@ function copyFile(
  * @param { string | int } src - 待复制文件的路径或待复制文件的文件描述符。
  * @param { string | int } dest - 目标文件路径或目标文件的文件描述符。
  * @param { int } [mode] - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error

@@ -1347,7 +1347,7 @@ export declare interface TextAreaAttribute extends CommonMethod {
     /**
      * Sets the lightening and dimming mode of the text.
      *
-     * @param { VibrancyMode | undefined } mode - Brightening and dimming mode of the text. undefined indicates that
+     * @param { VibrancyMode | undefined } mode - Brightening and dimming mode of the text. Undefined indicates that
      *     the text does not take effect.
      * @returns { TextAreaAttribute }
      * @syscap SystemCapability.ArkUI.ArkUI.Full

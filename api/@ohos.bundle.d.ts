@@ -1006,6 +1006,9 @@ declare namespace bundle {
    * Obtains all BundleInfo for a specified user in the system.
    * This API uses an asynchronous callback to return the result.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { BundleFlag } bundleFlag - Flag used to specify the information contained in the returned bundle
    *     information object. Value range: see the bundle information related flags
@@ -1043,6 +1046,9 @@ declare namespace bundle {
 
   /**
    * Obtains all BundleInfo for a specified user. This API uses a promise to return the result.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { BundleFlag } bundleFlag - Flag used to specify the information contained in the
@@ -1108,6 +1114,9 @@ declare namespace bundle {
    * Obtains information about all installed apps for a specified user. This API uses an asynchronous
    * callback to return the result.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { number } bundleFlags - Flag used to specify the information contained in the returned
    *     application information object. Value range: see the application information related flags
@@ -1145,6 +1154,9 @@ declare namespace bundle {
 
   /**
    * Obtains information about all installed apps for a specified user. This API uses a promise to return the result.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { number } bundleFlags - Flag used to specify the information contained in the returned application

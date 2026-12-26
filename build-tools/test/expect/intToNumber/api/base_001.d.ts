@@ -463,3 +463,28 @@ export interface TestInterface {
      */
     processor: (input: number) => number;
 }
+export declare namespace SpecialTagTests {
+    /**
+     * useinstead签名测试
+     * @deprecated since 9
+     * @useinstead getOsAccountLocalIdForUid(uid: number, callback: AsyncCallback<number>)
+     * @useinstead @ohos.commonEventManager:commonEventManager.publishAsUser(event: string, userId: number, callback: AsyncCallback<void>)
+     * @useinstead @ohos.commonEventManager:commonEventManager.publishAsUser(event: string, userId: number, options: CommonEventPublishData,
+     *     callback: AsyncCallback<void>)
+     * @syscap SystemCapability.Test
+     * @since 8
+     */
+    function useinsteadFunc(): void;
+}
+/**
+ * 仅含 @link 无其他 block tag 的注释
+ * see {@link foo(uid: number, cb: AsyncCallback<number>)}
+ */
+declare function linkOnly(): void;
+/**
+ * 多行 @link 参数签名
+ * {@link rpc.RemoteObject#onRemoteMessageRequest(
+ * code: number, data: MessageSequence,
+ *     reply: MessageSequence, options: MessageOption)}
+ */
+declare function linkMultiline(): void;

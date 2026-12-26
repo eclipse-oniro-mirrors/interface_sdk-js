@@ -955,8 +955,9 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * will replace the fill colors of all drawable elements within the SVG image. To set the fill color for a PNG image,
    * use [colorFilter]{@link ImageAttribute#colorFilter(value: ColorFilter | DrawingColorFilter)}. To reset the fill
    * color, pass a value of the [ColorContent]{@link ColorContent} type. You can set P3 color gamut values by passing in
-   * the [ColorMetrics]{@link @ohos.arkui.node:ColorMetrics} type, which can achieve richer color performance on
-   * devices that support high color gamut.
+   * the [ColorMetrics]{@link @ohos.arkui.node:ColorMetrics} type. <!--Del-->Since API version 24, BT.2020 color gamut
+   * values are also supported. <!--DelEnd-->This allows for richer color reproduction on devices that support wide
+   * color gamut.
    *
    * This attribute does not take effect when the parameter type of the component is
    * [AnimatedDrawableDescriptor]{@link @ohos.arkui.drawableDescriptor:AnimatedDrawableDescriptor}.

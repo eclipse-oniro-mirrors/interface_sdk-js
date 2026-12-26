@@ -341,7 +341,7 @@ declare namespace uri {
     host: string;
 
     /**
-     * 获取URI的端口部分，若无此部分则返回-1。
+     * 获取URI的端口部分，若无此部分则返回字符串"-1"。
      *
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform [since 10]
@@ -502,7 +502,7 @@ declare namespace uri {
     get host(): string | null;
 
     /**
-     * 获取URI的端口部分。
+     * 获取URI的端口部分，若无此部分则返回字符串"-1"。
      *
      * @syscap SystemCapability.Utils.Lang
      * @since 23 static

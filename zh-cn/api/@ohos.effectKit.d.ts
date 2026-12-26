@@ -220,6 +220,53 @@ declare namespace effectKit {
     halftone(halftoneParam: HalftoneParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
 
     /**
+     * 将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，
+     * 并模拟折射、边缘光照、压暗、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
+     *
+     * > **说明：**
+     * >
+     * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
+     * > 不符合该标准的输入图像可能产生异常效果。
+     * >
+     * > 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+     * > 不符合该标准的像素格式会导致输出异常。
+     *
+     * @param { double } outlineWidth - 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，
+     *     超过作用图像范围自动截断。取值范围为[0.0, +∞)。
+     * @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、压暗、点光源和方向光等。
+     * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    emboss(outlineWidth: double, embossParam: EmbossParam): Filter;
+
+    /**
+     * 将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱条纹，
+     * 支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
+     *
+     * > **说明：**
+     * >
+     * > 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
+     * > 不符合该标准的输入图像可能产生异常效果。
+     * >
+     * > 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+     * > 不符合该标准的像素格式会导致输出异常。
+     *
+     * @param { IridescenceParam } iridescenceParam - 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。
+     * @param { double } [outlineWidth] - 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，
+     *     超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。
+     * @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。
+     * @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    iridescence(iridescenceParam: IridescenceParam, outlineWidth?: double, shadowOptions?: ShadowOptions): Filter;
+
+    /**
      * 获取已添加链表效果的源图像的image.PixelMap。常用于图片处理后需要保存或显示结果的场景。
      *
      * > **说明：**
@@ -285,7 +332,7 @@ declare namespace effectKit {
    */
   interface ShadowOptions {
     /**
-     * 可选参数，阴影模糊半径，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。值为0时无阴影效果，值越大阴影边缘越柔和。
+     * 阴影模糊半径，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。值为0时无阴影效果，值越大阴影边缘越柔和。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -294,7 +341,7 @@ declare namespace effectKit {
      */
     radius?: double;
     /**
-     * 可选参数，光照方向向量，默认值为(0, 0)，取值范围为(-∞, +∞)。X轴向右为正，Y轴向下为正。光照方向向量表示阴影偏移的方向。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
+     * 光照方向向量，默认值为(0, 0)，取值范围为(-∞, +∞)。X轴向右为正，Y轴向下为正。光照方向向量表示阴影偏移的方向。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -303,7 +350,7 @@ declare namespace effectKit {
      */
     lightDirection?: common2D.Point;
     /**
-     * 可选参数，阴影偏移距离，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
+     * 阴影偏移距离，单位为px，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
      * 该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域，当值为0时，lightDirection为任意方向时，阴影均不发生偏移。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -313,7 +360,7 @@ declare namespace effectKit {
      */
     shadowDistance?: double;
     /**
-     * 可选参数，阴影颜色，默认值为黑色{red:0, green:0, blue:0, alpha:26}。可通过Alpha通道设置阴影透明度。
+     * 阴影颜色，默认值为黑色{red:0, green:0, blue:0, alpha:26}。可通过Alpha通道设置阴影透明度。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -342,7 +389,7 @@ declare namespace effectKit {
      */
     gridSize: double;
     /**
-     * 可选参数，外圆直径上限与网格边长的比值。取值范围为[0, 1]，默认值为1，超出取值范围时按边界值截断。外圆直径会被maxRadiusRatio * gridSize截断。值为1时，允许的外圆最大直径等于网格边长。
+     * 外圆直径上限与网格边长的比值。取值范围为[0, 1]，默认值为1，超出取值范围时按边界值截断。外圆直径会被maxRadiusRatio * gridSize截断。值为1时，允许的外圆最大直径等于网格边长。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
      * @systemapi
@@ -351,7 +398,7 @@ declare namespace effectKit {
      */
     maxRadiusRatio?: double;
     /**
-     * 可选参数，亮度对外圆半径的影响系数，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
+     * 亮度对外圆半径的影响系数，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
      * 实际外圆半径为clamp(1 - lum * lumCoeff, 0, maxRadiusRatio) * gridSize / 2，
      * 其中lum为网格中心采样颜色的亮度，该值为采样所得，不需要设置。其他参数不变时，lumCoeff越大，亮度对外圆半径的缩小作用越强。
      *
@@ -362,7 +409,7 @@ declare namespace effectKit {
      */
     lumCoeff?: double;
     /**
-     * 可选参数，彩色圆环宽度系数，取值范围为[0, 1]，默认值为0.5，超出取值范围时按边界值截断。设定宽度为colorWidthRatio * gridSize / 2。
+     * 彩色圆环宽度系数，取值范围为[0, 1]，默认值为0.5，超出取值范围时按边界值截断。设定宽度为colorWidthRatio * gridSize / 2。
      * 黑色内圆半径为实际外圆半径减去该宽度，结果小于0时按0处理。值为0时无彩色圆环；
      * 设定宽度大于或等于外圆半径时，效果等同于外圆半径内全部为彩色区域。
      *
@@ -373,7 +420,7 @@ declare namespace effectKit {
      */
     colorWidthRatio?: double;
     /**
-     * 可选参数，彩色区域的饱和度插值系数，用于在采样颜色对应的灰度颜色与采样颜色之间进行插值。
+     * 彩色区域的饱和度插值系数，用于在采样颜色对应的灰度颜色与采样颜色之间进行插值。
      * 取值范围为[0, 1]，默认值为1，超出取值范围时按边界值截断。值为0时使用灰度颜色，值为1时保留采样颜色。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -383,7 +430,7 @@ declare namespace effectKit {
      */
     saturation?: double;
     /**
-     * 可选参数，边缘过渡带半宽与gridSize的比值，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
+     * 边缘过渡带半宽与gridSize的比值，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。
      * 分别以内圆和外圆的边界为中心，向两侧各延伸smoothness * gridSize，
      * 形成总宽度为2 * smoothness * gridSize的过渡带，先处理内圆边缘，再处理外圆边缘。
      * 值为0时无过渡带，边缘无平滑过渡，值越大，过渡带越宽，边缘越柔和。
@@ -395,7 +442,7 @@ declare namespace effectKit {
      */
     smoothness?: double;
     /**
-     * 可选参数，网格坐标的旋转角度，以逆时针为正方向，单位为rad（弧度），用于调整网点排列方向。
+     * 网格坐标的旋转角度，以逆时针为正方向，单位为rad（弧度），用于调整网点排列方向。
      * 取值范围为(-∞, +∞)，默认值为0。值为0时网格不旋转，网点排列方向为水平向右。
      *
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -404,6 +451,168 @@ declare namespace effectKit {
      * @since 26.1.0 dynamic&static
      */
     angle?: double;
+  }
+
+  /**
+   * 浮雕多重光效参数。
+   *
+   * @syscap SystemCapability.Multimedia.Image.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface EmbossParam {
+    /**
+     * 折射率，用于控制折射采样的偏移距离。取值范围为[0.0, 10.0]，超出取值范围时按边界值截断。
+     * 0.0表示无折射效果，10.0表示折射偏移距离最大。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    refractionRate: double;
+    /**
+     * 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。取值范围为[0.0, 2.0]，超出取值范围时按边界值截断。
+     * 0.0表示方向光效果消失，2.0表示方向光亮度最大。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    dirIntensity: double;
+    /**
+     * 边缘光带距离图像主体边缘的宽度，单位为px。
+     * 边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制，该区间以图像主体边缘为起点向外测量。
+     * 取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。
+     * 0.0表示无边缘光带；取值为outlineWidth时，边缘光带宽度等于描边宽度，覆盖整个描边区域。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeLightWidth: double;
+    /**
+     * 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示不羽化，
+     * 1.0表示整个边缘光带均参与羽化。
+     * 边缘羽化程度用于指定边缘光带内开始羽化的位置：0.0对应靠近图像的一端，1.0对应远离图像的一端。
+     * 从该位置到远离图像的一端，边缘光强保持不变；从该位置到靠近图像的一端，边缘光强逐渐衰减至0.0，
+     * 形成平滑过渡。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeLightFeatherRate: double;
+    /**
+     * 边缘光提亮强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘提亮效果消失。
+     * 以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮。
+     * 根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeLightIntensity: double;
+    /**
+     * 边缘光压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。
+     * 与edgeLightIntensity同时设置时，面朝光的边缘由edgeLightIntensity提亮，背对的边缘由
+     * edgeDarkIntensity压暗。光照方向为spotLightCenter指向图片中心的方向。
+     * 同一像素只会被提亮或压暗，不会同时作用。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    edgeDarkIntensity: double;
+    /**
+     * 点光源位置，坐标原点为图像左上角，x轴向右为正，y轴向下为正，x和y分量分别表示横坐标和纵坐标，单位为px，取值不限。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    spotLightCenter: common2D.Point;
+    /**
+     * 点光源整体亮度系数，同时控制其漫反射和高光强度。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。
+     * 0.0表示点光源效果消失，1.0表示点光源亮度最大。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    spotLightIntensity: double;
+    /**
+     * 高光锐利度，对应Blinn-Phong模型中的高光指数。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。
+     * 0.0表示高光区域最大，1.0表示高光区域最小、最锐利。高光区域指点光源在主体表面形成镜面反射的区域。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    specPow: double;
+    /**
+     * 镜面反射强度，用于在主体正面模拟镜面反光，通过提亮形成高光效果。取值范围为[0.0, 1.0]，
+     * 超出取值范围时按边界值截断。0.0表示高光效果消失，1.0表示高光亮度最大。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    specIntensity: double;
+  }
+
+  /**
+   * 光谱相关的参数。
+   *
+   * @syscap SystemCapability.Multimedia.Image.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface IridescenceParam {
+    /**
+     * 光谱条纹的空间频率，即沿direction方向每10px内的光谱周期数。一个光谱周期指沿direction方向
+     * 完成一次完整光谱颜色变化的空间长度：周期内颜色连续变化，经过一个周期后回到相同颜色。
+     * 周期宽度为10.0/frequency px。例如，取值为1.0表示每10px一个周期（周期宽度为10px），
+     * 取值为0.5表示每20px一个周期。值越大，周期数越多、条纹越密集。取值范围为[0.0, +∞)，
+     * 负值按0.0处理。取值为0时，不生成光谱条纹。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    frequency: double;
+    /**
+     * 光谱流动方向，与光谱条纹垂直。坐标原点为图像左上角，x轴向右为正，y轴向下为正。
+     * 取值为(0, 0)时，光谱条纹沿竖直方向排列。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    direction: common2D.Point;
+    /**
+     * 光谱的流动进度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；
+     * 从0.0增大至1.0时，恰好移动一个周期。
+     *
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    progress: double;
   }
 
   /**

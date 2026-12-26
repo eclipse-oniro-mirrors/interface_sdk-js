@@ -65,7 +65,7 @@ export const enum HuksCryptoExtensionResultCode {
   HUKS_CRYPTO_EXTENSION_ERR_UKEY_DRIVER_FAIL = 34800002,
 
   /**
-   * UKey PIN码未认证，需要先认证Ukey PIN码。
+   * UKey PIN码未认证，需要先通过onAuthUkeyPin认证Ukey PIN码。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @stagemodelonly
@@ -183,7 +183,7 @@ export interface HuksCryptoExtensionResult {
   authState?: int;
 
   /**
-   * 重试次数。
+   * 重试次数，表示PIN码认证剩余可用次数，为0时表示无剩余重试机会。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @since 22
@@ -191,7 +191,6 @@ export interface HuksCryptoExtensionResult {
   retryCount?: int;
 
   /**
-   /**
    * 证书。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
@@ -200,7 +199,7 @@ export interface HuksCryptoExtensionResult {
   certs?: Array<HuksCryptoExtensionCertInfo>;
 
   /**
-   * 返回的属性信息。
+   * 属性。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @since 22
@@ -216,9 +215,7 @@ export interface HuksCryptoExtensionResult {
   outData?: Uint8Array;
 
   /**
-   * 返回的资源ID。
-   * 
-   * 26.0.0
+   * 返回的资源ID。默认值为空。
    * 
    * **模型约束：** 此接口仅可在Stage模型下使用。
    *
@@ -229,7 +226,7 @@ export interface HuksCryptoExtensionResult {
   resourceId?: string;
 
   /**
-   * 返回详细错误信息
+   * 返回的详细错误信息。默认值为{0,""}。
    *
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
@@ -240,7 +237,7 @@ export interface HuksCryptoExtensionResult {
 }
 
 /**
- * 定义调用接口的param类型。
+ * 密钥扩展操作参数，用于指定操作的属性标签和对应值。
  *
  * @syscap SystemCapability.Security.Huks.CryptoExtension
  * @stagemodelonly
@@ -258,7 +255,7 @@ export interface HuksCryptoExtensionParam {
   tag: huksExternalCrypto.HuksExternalCryptoTag | huks.HuksTag | number;
 
   /**
-   * 标签的值。
+   * 标签对应值。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @stagemodelonly
@@ -268,7 +265,7 @@ export interface HuksCryptoExtensionParam {
 }
 
 /**
- * 定义API中使用的选项。
+ * 密钥扩展操作参数集合，用于传递操作所需的属性和输入数据。
  *
  * @syscap SystemCapability.Security.Huks.CryptoExtension
  * @stagemodelonly
@@ -277,7 +274,7 @@ export interface HuksCryptoExtensionParam {
 export interface HuksCryptoExtensionParams {
 
   /**
-   * 操作的属性。
+   * 属性，用于存储HuksCryptoExtensionParam的数组。默认为undefined。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @stagemodelonly
@@ -286,7 +283,7 @@ export interface HuksCryptoExtensionParams {
   properties: HuksCryptoExtensionParam[];
 
   /**
-   * 操作的输入数据。
+   * 输入数据。默认为undefined。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @stagemodelonly
@@ -296,7 +293,10 @@ export interface HuksCryptoExtensionParams {
 }
 
 /**
- * Class to be override for external crypto extension ability.
+ * 密钥扩展能力类，提供外部密钥管理扩展所需接口定义，包括打开/关闭资源、PIN码认证管理、密钥会话操作、证书管理、密钥生成与导入、通用操作等接口能力。
+ * 驱动厂商需继承CryptoExtensionAbility并实现相关接口，通过registerProvider完成能力注册后，由HUKS和证书管理将对应的密钥管理扩展能力开放给应用使用。
+ *
+ * CryptoExtensionAbility可以隔离不同的UKey驱动厂商实现的差异。
  *
  * @syscap SystemCapability.Security.Huks.CryptoExtension
  * @since 22
@@ -304,10 +304,10 @@ export interface HuksCryptoExtensionParams {
 declare class CryptoExtensionAbility {
 
   /**
-   * 回调以获取加密扩展的资源ID。
+   * 获取外部扩展设备内的资源ID。使用Promise异步回调。
    *
-   * @param { HuksCryptoExtensionParam[] } params - 获取资源ID所需的属性参数。
-   * @returns { Promise<HuksCryptoExtensionResult> } params - 获取资源ID所需的属性参数。
+   * @param { HuksCryptoExtensionParam[] } params - 获取资源ID所需的属性参数。必选TAG包括：HUKS_EXT_CRYPTO_TAG_RESOURCE_INFO（厂商自定义的资源信息）、HUKS_EXT_CRYPTO_TAG_UID（调用方身份）。
+   * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。当调用成功时，resultCode为0，resourceId携带资源ID信息。调用失败时，resultCode携带错误码信息。
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @stagemodelonly
    * @since 26.0.0
@@ -315,12 +315,12 @@ declare class CryptoExtensionAbility {
   onGetResourceId(params: HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult>;
 
   /**
-   * 打开资源句柄回调，在加密操作之前需打开资源，获取句柄。注意：返回的句柄必须被onCloseResource关闭。
+   * 根据参数中的resourceId，打开UKey的密钥资源。使用Promise异步回调。
    *
    * @param { string } resourceId - resourceId表示资源ID
    * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> } params - params indicates
    *     the properties of the operation[since 22 - 24].
-   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 操作属性。
+   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 传入的参数，应用身份通过HUKS_EXT_CRYPTO_TAG_UID参数携带。
    * @returns { Promise<HuksCryptoExtensionResult> } 函数返回的promise。
    *     HuksCryptoExtensionResult.resultCode可能具有以下值：
    *     0-操作成功
@@ -365,13 +365,13 @@ declare class CryptoExtensionAbility {
       HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult>;
 
   /**
-   * 查询操作回调。
+   * 根据参数中的handle和propertyId获取属性。使用Promise异步回调。
    *
-   * @param { string } handle - handle表示onOpenResource打开的句柄。
-   * @param { string } propertyId - propertyId表示属性函数的名称，GMT 0016-2023中定义。
+   * @param { string } handle - 资源句柄。
+   * @param { string } propertyId - 查找操作的属性名称。建议使用GMT 0016-2023中定义的SKF接口名，业务需要针对接口名适配。
    * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> } params - params indicates
    *     the properties of the operation[since 22 - 24].
-   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 操作属性。
+   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 传入的参数，应用身份通过HUKS_EXT_CRYPTO_TAG_UID参数携带。
    * @returns { Promise<HuksCryptoExtensionResult> } 函数返回的promise。
    *     HuksCryptoExtensionResult.resultCode可能具有以下值：
    *     0-操作成功
@@ -397,8 +397,8 @@ declare class CryptoExtensionAbility {
    * 根据参数中的handle和propertyId设置属性。使用Promise异步回调。
    *
    * @param { string } handle - 资源句柄。
-   * @param { string } propertyId - 查找操作的属性名称，是GMT 0016-2023中定义的SKF接口名，要业务针对接口名适配。
-   * @param { HuksCryptoExtensionParam[] } params - 操作属性。
+   * @param { string } propertyId - 设置操作的属性名称，推荐使用GMT 0016-2023中定义的SKF接口名作为属性ID。
+   * @param { HuksCryptoExtensionParam[] } params - 传入的参数，包含与propertyId相关的操作参数。应用身份通过HUKS_EXT_CRYPTO_TAG_UID参数携带。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise用于返回HuksCryptoExtensionResult。
    *     HuksCryptoExtensionResult.resultCode可能具有以下值：
    *     0-操作成功。
@@ -422,12 +422,12 @@ declare class CryptoExtensionAbility {
       Promise<HuksCryptoExtensionResult>;
 
   /**
-   * 请求Ukey认证PIN码。使用Promise异步回调。
+   * 请求UKey认证PIN码。使用Promise异步回调。
    *
    * @param { string } handle - 资源句柄。
    * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> } params - params indicates
    *     the properties of the operation[since 22 - 24].
-   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 操作属性。
+   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 传入的参数，应用身份通过HUKS_EXT_CRYPTO_TAG_UID参数携带。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0，authState非0，表示认证请求成功。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
@@ -436,8 +436,8 @@ declare class CryptoExtensionAbility {
    * 34800002 - Ukey驱动错误。
    * 34800004 - 句柄不存在。
    * 34800005 - 句柄不可用。
-   * 34800006 - Ukey PIN码错误。
-   * 34800007 - Ukey PIN码被锁
+   * 34800006 - UKey PIN码错误。
+   * 34800007 - UKey PIN码被锁
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @since 22
    */
@@ -445,12 +445,12 @@ declare class CryptoExtensionAbility {
       HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult>;
 
   /**
-   * 获取Ukey的PIN码认证状态。使用Promise异步回调。
+   * 获取UKey的PIN码认证状态。使用Promise异步回调。
    *
    * @param { string } handle - 资源句柄。
    * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> } params - params indicates
    *     the properties of the operation[since 22 - 24].
-   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 操作属性。
+   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 传入的参数，应用身份通过HUKS_EXT_CRYPTO_TAG_UID参数携带。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0，HuksCryptoExtensionResult的authState成员非空，为获取的PIN码认证状态。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
@@ -471,7 +471,7 @@ declare class CryptoExtensionAbility {
    * @param { string } handle - 资源句柄
    * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> } params - params indicates
    *     the properties of the operation[since 22 -24].
-   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 操作属性。
+   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } params - 传入的参数，应用身份通过HUKS_EXT_CRYPTO_TAG_UID参数携带。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0，表示清除PIN码认证状态成功。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
@@ -491,17 +491,17 @@ declare class CryptoExtensionAbility {
    *
    * @param { string } handle - 资源句柄。
    * @param { huks.HuksOptions } params - params indicates the properties of the operation[since 22 -24].
-   * @param { huks.HuksOptions | HuksCryptoExtensionParams } params - 操作属性。
+   * @param { huks.HuksOptions | HuksCryptoExtensionParams } params - 传入的参数，应用身份通过HUKS_EXT_CRYPTO_TAG_UID参数携带。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0，handle成员非空。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
    * 0 - 调用成功。
    * 34800000 - 密钥扩展错误。
    * 34800002 - Ukey驱动错误。
-   * 34800003 - Ukey PIN码未认证。
+   * 34800003 - UKey PIN码未认证。
    * 34800004 - 句柄不存在。
    * 34800005 - 句柄不可用。
-   * 34800007 - Ukey PIN码被锁。
+   * 34800007 - UKey PIN码被锁。
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @since 22
    */
@@ -513,18 +513,17 @@ declare class CryptoExtensionAbility {
    *
    * @param { string } initHandle - 资源句柄。
    * @param { huks.HuksOptions } params - params indicates the properties of the operation[since 22 - 24].
-   * @param { huks.HuksOptions | HuksCryptoExtensionParams } params - params indicates the
-   *     properties of the operation[since 26.0.0].
+   * @param { huks.HuksOptions | HuksCryptoExtensionParams } params - 传入的参数，应用身份通过HUKS_EXT_CRYPTO_TAG_UID参数携带。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
    * 0 - 调用成功。
    * 34800000 - 密钥扩展错误。
    * 34800002 - Ukey驱动错误。
-   * 34800003 - Ukey PIN码未认证。
+   * 34800003 - UKey PIN码未认证。
    * 34800004 - 句柄不存在。
    * 34800005 - 句柄不可用。
-   * 34800007 - Ukey PIN码被锁。
+   * 34800007 - UKey PIN码被锁。
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @since 22
    */
@@ -536,17 +535,17 @@ declare class CryptoExtensionAbility {
    *
    * @param { string } initHandle - 资源句柄。
    * @param { huks.HuksOptions } params - params indicates the properties of the operation[since 22 - 24].
-   * @param { huks.HuksOptions | HuksCryptoExtensionParams } params - 操作属性。
+   * @param { huks.HuksOptions | HuksCryptoExtensionParams } params - 传入的参数，应用身份可通过HUKS_EXT_CRYPTO_TAG_UID参数携带，还包括算法参数（算法类型、填充模式等）。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
    * 0 - 调用成功。
    * 34800000 - 密钥扩展错误。
    * 34800002 - Ukey驱动错误。
-   * 34800003 - Ukey PIN码未认证。
+   * 34800003 - UKey PIN码未认证。
    * 34800004 - 句柄不存在。
    * 34800005 - 句柄不可用。
-   * 34800007 - Ukey PIN码被锁。
+   * 34800007 - UKey PIN码被锁。
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @since 22
    */
@@ -556,10 +555,10 @@ declare class CryptoExtensionAbility {
   /**
    * 查询指定resourceId下的证书。使用Promise异步回调。
    *
-   * @param { string } resourceId - 资源ID。
+   * @param { string } resourceId - 资源ID。会附带在HuksCryptoExtensionCertInfo中。
    * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> } [params] - params
    *     indicates the properties of the operation[since 22 - 24].
-   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } [params] - 操作属性
+   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } [params] - 操作属性。默认获取签名类型的证书，也可以通过参数HUKS_EXT_CRYPTO_TAG_PURPOSE指定获取证书类型，支持的类型包括签名验签、加解密等。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，certs成员非空，包含获取的单本证书。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
@@ -578,13 +577,11 @@ declare class CryptoExtensionAbility {
    * 导入指定资源句柄的证书。使用Promise异步回调。
    *
    * @param { string } handle - 导入证书的资源句柄。
-   * @param { HuksCryptoExtensionParam[] } params - Indicates
-   *     the needed properties for the import certificate operation.
+   * @param { HuksCryptoExtensionParam[] } params - 导入证书所需的属性参数。
    * @param { HuksCryptoExtensionCertInfo } certInfo - 待导入的证书信息。需指定证书类型（purpose）
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0，表示导入证书成功。调用失败时，resultCode携带错误码信息，errInfo携带详细错误信息。
    * 可能返回的错误码值：
-   * 0 - 调用成功。
    * 34800000 - 密钥扩展错误。
    * 34800001 - Ukey不存在。
    * 34800002 - Ukey驱动错误。
@@ -602,7 +599,7 @@ declare class CryptoExtensionAbility {
    *
    * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> } [params] - params
    *     indicates the properties of the operation[since 22 - 24].
-   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } [params] - 操作属性
+   * @param { Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[] } [params] - 操作属性。默认获取签名类型的证书，也可以通过参数HUKS_EXT_CRYPTO_TAG_PURPOSE指定获取证书类型，支持的类型包括签名验签、加解密等。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，certs成员非空，包含获取的所有证书。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
@@ -620,7 +617,7 @@ declare class CryptoExtensionAbility {
    * 用于在扩展设备内生成密钥对。使用Promise异步回调。
    *
    * @param { string } handle - 待生成密钥的资源句柄。
-   * @param { HuksCryptoExtensionParam[] } params - 密钥生成操作的属性参数。
+   * @param { HuksCryptoExtensionParam[] } params - 密钥生成操作的属性参数。必选TAG：HUKS_EXT_CRYPTO_TAG_UID（调用方身份）。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0，表示生成密钥成功。调用失败时，resultCode携带错误码信息。
    * 可能返回的错误码值：
@@ -640,7 +637,7 @@ declare class CryptoExtensionAbility {
    * 用于导出指定密钥的公钥。使用Promise异步回调。
    *
    * @param { string } handle - 待导出公钥的资源句柄
-   * @param { HuksCryptoExtensionParam[] } params - 导出公钥操作的属性参数。
+   * @param { HuksCryptoExtensionParam[] } params - 导出公钥操作的属性参数。必选TAG：HUKS_EXT_CRYPTO_TAG_UID（调用方身份）。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0，outData携带导出的公钥数据。调用失败时，resultCode携带错误码信息，errInfo携带详细错误信息。
    * 可能返回的错误码值：
@@ -660,8 +657,8 @@ declare class CryptoExtensionAbility {
    * 用于导入加密封装的密钥对。使用Promise异步回调。
    *
    * @param { string } handle - 待导入密钥的资源句柄。
-   * @param { string } wrappingHandle - 待导入密钥的资源句柄。
-   * @param { HuksCryptoExtensionParam[] } params - 导入密钥所需的属性
+   * @param { string } wrappingHandle - 用于解封导入密钥的密钥资源句柄。
+   * @param { HuksCryptoExtensionParam[] } params - 导入封装密钥操作的属性参数。必选TAG：HUKS_EXT_CRYPTO_TAG_UID（调用方身份）。
    * @param { Uint8Array } wrappedKey - 封装密钥数据，格式由密钥扩展定义。
    * @returns { Promise<HuksCryptoExtensionResult> } Promise对象。
    * 当调用成功时，resultCode为0，表示导入密钥成功。调用失败时，resultCode携带错误码信息，errInfo携带详细错误信息。

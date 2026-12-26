@@ -164,24 +164,6 @@ declare namespace behaviorAwareness {
      */
     APP_EXIT = 'appExit',
     /**
-     * Single app usage.
-     *
-     * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    APP_USAGE_SINGLE = 'appUsageSingle',
-    /**
-     * Daily app usage.
-     *
-     * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    APP_USAGE_DAILY = 'appUsageDaily',
-    /**
      * Alarm dismiss.
      *
      * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
@@ -971,26 +953,6 @@ declare namespace behaviorAwareness {
      */
     appId?: string;
     /**
-     * Single-use duration threshold.
-     * Unit: min. The value should be an integer. Default value: Empty.
-     *
-     * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    durationThreshold?: int;
-    /**
-     * Daily usage duration threshold.
-     * Unit: min. The value must be an integer within [0,1440]. Default value: Empty.
-     *
-     * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
-     * @systemapi
-     * @stagemodelonly
-     * @since 26.1.0 dynamic&static
-     */
-    dailyDurationThreshold?: int;
-    /**
      * Battery threshold.
      * Unit: %. The value must be an integer within [0,100]. Default value: Empty.
      *
@@ -1438,7 +1400,7 @@ declare namespace behaviorAwareness {
    *
    * @param { Callback<PerceptionEvent<BehaviorAwarenessPayload>> } [callback] - Callback used to return
    *     Awareness event. Used to clear the awareness of all subscriptions Events.
-   *     <br>Default value: If this parameter is not specified, all subscriptions of the current package
+   *     <br>Default value: Empty. If this parameter is not specified, all subscriptions of the current package
    *     are canceled.
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

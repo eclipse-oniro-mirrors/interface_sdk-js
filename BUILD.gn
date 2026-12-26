@@ -441,7 +441,7 @@ ohos_copy("build_static_bridge_sdk_interop") {
 
 # 处理预定义的dynamic interop
 ohos_copy("build_dynamic_sdk_predefined_interop") {
-  sources = [ "build-tools/interop/dynamic/api/@ohos.lang.interop.d.ets" ]
+  sources = [ "build-tools/interop/dynamic/api/@ohos.lang.interop.d.ats" ]
   outputs = [ target_out_dir + "/${target_name}/{{source_file_part}}" ]
   module_source_dir = target_out_dir + "/${target_name}"
   module_install_name = ""

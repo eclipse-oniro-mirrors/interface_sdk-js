@@ -193,14 +193,14 @@ declare namespace fileUri {
   function getUriFromPath(path: string): string;
 
   /**
-   * 通过应用沙箱内的文件路径生成URI。路径中的中文及非数字字母的特殊字符会进行百分号编码。
+   * 通过传入的路径path和extensionName（用于指定应用扩展extensionAbility名称）生成应用扩展的URI；将path转URI时，
+   * 路径中的中文及非数字字母的特殊字符将会被百分号编码，拼接在URI中。传入路径可通过应用上下文获取，例如context.filesDir。
    *
-   * @param { string } path - 应用沙箱内的文件路径。
-   * @param { string } extensionName - 应用的extension ability名称。
+   * @param { string } path - 文件的沙箱路径。路径中的中文及非数字字母的特殊字符会被百分号编码；参数无效时抛出错误码401。
+   * @param { string } extensionName - 应用的extensionAbility名称。参数无效时抛出错误码401。
    * @returns { string } 返回生成的URI。
    * @syscap SystemCapability.FileManagement.AppFileService
    * @stagemodelonly
-   * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic&static
    */

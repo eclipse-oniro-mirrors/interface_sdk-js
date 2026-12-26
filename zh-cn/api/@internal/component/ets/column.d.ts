@@ -64,7 +64,7 @@ interface ColumnOptions {
    * 
    * **说明：**
    * 
-   * space取值是大于等于0的数字，或者可以转换为非负数字的字符串。
+   * space取值是大于等于0的数字，或者可以转换为非负数字的字符串，不支持设置百分比。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -102,7 +102,7 @@ interface ColumnOptionsV2 {
    * 
    * **说明：**
    * 
-   * space取值是大于等于0的数字，或者可以转换为非负数字的字符串，或者可以转换为数字的Resource类型数据。
+   * space取值是大于等于0的数字，或者可以转换为非负数字的字符串，或者可以转换为数字的Resource类型数据，不支持设置百分比。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -152,7 +152,8 @@ interface ColumnInterface {
    * 
    * > **说明：**
    * >
-   * > 在复杂界面中使用多组件嵌套时，若布局组件的嵌套层数过深或嵌套的组件数量过多，将会产生额外开销。建议通过移除冗余节点、利用布局边界减少布局计算、合理采用渲染控制语法及布局组件方法来优化性能。最佳实践请参考布局优化指导。
+   * > 在复杂界面中使用多组件嵌套时，若布局组件的嵌套层数过深或嵌套的组件数量过多，将会产生额外开销。建议通过移除冗余节点、利用布局边界减少布局计算、合理采用渲染控制语法及布局组件方法来优化性能。
+   * > 最佳实践请参考[布局优化指导](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-improve-layout-performance)。
    *
    * @param { ColumnOptions | ColumnOptionsV2 } [options] - Column组件的间距配置选项。通过space属性设置纵向布局元素垂直方向间距，space支持设置number、
    *     string或Resource类型。当需要为子组件设置固定垂直间距时传入此参数；省略时不设置子组件间距。
@@ -196,11 +197,15 @@ declare class ColumnAttribute extends CommonMethod<ColumnAttribute> {
 
   /**
    * 设置子组件在垂直方向上的对齐格式。
+   * > **说明：**
+   * >
+   * > Column布局时若子组件不设置[flexShrink]{@link CommonMethod#flexShrink}则默认不会压缩子组件，即所有子组件主轴大小累加可超过容器主轴，
+   * > 此时FlexAlign.Center和FlexAlign.End会失效。
    *
-   * @param { FlexAlign } value - 子组件在垂直方向上的对齐格式。
-   *     <br>默认值：FlexAlign.Start
-   *     <br>**说明：** 若子组件不设置[flexShrink]{@link CommonController#flexShrink}，FlexAlign.Center和FlexAlign.End可能失效，详见下方说明。设置为
-   *     FlexAlign.SpaceBetween、FlexAlign.SpaceAround、FlexAlign.SpaceEvenly时，[space]{@link ColumnOptions}属性不生效。
+   * @param { FlexAlign } value - 子组件在垂直方向上的对齐格式。<br/>
+   *     默认值：FlexAlign.Start<br/>
+   *     **说明：** 若子组件不设置[flexShrink]{@link CommonMethod#flexShrink}，FlexAlign.Center和FlexAlign.End可能失效，详见下方说明。
+   *     设置为FlexAlign.SpaceBetween、FlexAlign.SpaceAround、FlexAlign.SpaceEvenly时，[space]{@link ColumnOptions}属性不生效。
    * @returns { ColumnAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -223,9 +228,13 @@ declare class ColumnAttribute extends CommonMethod<ColumnAttribute> {
   pointLight(value: PointLightStyle): ColumnAttribute;
   /**
    * 设置子组件在垂直方向上的排列是否反转。
+   * > **说明：**
+   * >
+   * > 若未设置reverse属性，主轴方向不反转；若设置了reverse属性，且参数值为undefined，则视为默认值true，主轴方向反转。<br/>
+   * > 通用属性direction只能改变Column交叉轴方向，不改变Column主轴方向，因此与reverse属性互不影响。
    *
-   * @param { Optional<boolean> } isReversed - 子组件在垂直方向上的排列是否反转。
-   *     <br>默认值：true。设置true表示子组件在垂直方向上反转排列，设置false表示子组件在垂直方向上正序排列。
+   * @param { Optional<boolean> } isReversed - 子组件在垂直方向上的排列是否反转。<br/>
+   *     默认值：true。设置true表示子组件在垂直方向上反转排列，设置false表示子组件在垂直方向上正序排列。
    * @returns { ColumnAttribute } Column的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

@@ -581,10 +581,7 @@ export @interface InsightIntentFunctionMethod {
  *
  * This class is the per-execution counterpart of InsightIntentContext (the latter is bound to the executor instance and
  * shared across executions): it exposes per-execution capabilities that the executor instance itself does not expose,
- * especially the cancellation capability, which a static method cannot obtain through any other channel. Converging
- * per-execution capabilities into a single context object keeps the method signature stable: future capabilities (undo,
- * progress reporting, long-running task control, etc.) will be added as new members of this class without changing the
- * signature.
+ * especially the cancellation capability, which a static method cannot obtain through any other channel.
  *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @stagemodelonly
@@ -880,11 +877,12 @@ export @interface InsightIntentEntry {
   executeMode: insightIntent.ExecuteMode[];
 
   /**
-   * Declares the cancellable capability of the intent. When set to **true**, the intent is brought into the system
-   * cancellation chain: the execution of this intent can be cancelled by the caller (through the CancellationSignal of
-   * insightIntentDriver) and by the system (timeout and resource constraints), and the subclass onExecute overload with
-   * an InsightIntentExecutionContext parameter receives the context at each execution. When set to **false** (default),
-   * the execution of this intent cannot be cancelled and the parameterless onExecute entry is invoked directly.
+   * Declares whether the intent supports canceling the execution.
+   * When set to **true**, the intent is brought into the system cancellation mechanism, and its execution can be cancelled
+   * by the caller (through the CancellationSignal of insightIntentDriver) or the system (for example, timeout and resource
+   * constraints). The framework invokes the subclass onExecute overload with an InsightIntentExecutionContext parameter and
+   * passes in a context instance at each execution. When set to **false** (default), the intent does not support
+   * cancellation, and the framework directly invokes the parameterless onExecute entry method.
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly

@@ -864,7 +864,7 @@ export class RenderNode {
   /**
    * 获取背景模糊效果。
    *
-   * @returns { BackgroundBlur } - Returns the background blur effect.
+   * @returns { BackgroundBlur } - 背景模糊效果。默认值为{radius: 0}。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

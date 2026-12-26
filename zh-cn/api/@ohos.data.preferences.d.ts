@@ -242,10 +242,6 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - Preferences实例的名称。名称长度需大于零且小于等于255字节，名称中不能包含'/'且不能以'/'结尾。
    * @param { AsyncCallback<Preferences> } callback - 回调函数。当获取Preferences实例成功，err为undefined，返回Preferences实例；否则err为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform [since 10]
@@ -266,11 +262,14 @@ declare namespace preferences {
    * @param { Options } options - 与Preferences实例相关的配置选项。name字段为必填字段，名称长度需大于零且小于等于255字节，名称中不能包含'/'且不能以'/'结尾。dataGroupId和
    *     storageType为可选字段。
    * @param { AsyncCallback<Preferences> } callback - 回调函数。当获取Preferences实例成功，err为undefined，返回Preferences实例；否则err为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -292,10 +291,6 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - Preferences实例的名称。名称长度需大于零且小于等于255字节，名称中不能包含'/'且不能以'/'结尾。
    * @returns { Promise<Preferences> } Promise对象，返回Preferences实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform [since 10]
@@ -315,11 +310,14 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { Options } options - 与Preferences实例相关的配置选项。
    * @returns { Promise<Preferences> } Promise对象，返回Preferences实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -341,11 +339,14 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { Options } options - 与Preferences实例相关的配置选项。
    * @returns { Preferences } 返回Preferences实例。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -362,7 +363,7 @@ declare namespace preferences {
    *
    * @param { StorageType } type - 需要判断是否支持的存储模式。
    * @returns { boolean } true表示当前平台支持当前校验的存储模式，false表示当前平台不支持当前校验的存储模式。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: Incorrect parameter types
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: Incorrect parameter types
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @atomicservice
    * @since 18 dynamic
@@ -381,10 +382,6 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - Preferences实例的名称。名称长度需大于零且小于等于255字节，名称中不能包含'/'且不能以'/'结尾。
    * @param { AsyncCallback<void> } callback - 回调函数。当移除成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
@@ -407,11 +404,14 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { Options } options - 与Preferences实例相关的配置选项。
    * @param { AsyncCallback<void> } callback - 回调函数。当移除成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
@@ -436,10 +436,6 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - Preferences实例的名称。名称长度需大于零且小于等于255字节，名称中不能包含'/'且不能以'/'结尾。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
@@ -462,11 +458,14 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { Options } options - 与Preferences实例相关的配置选项。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
@@ -496,10 +495,6 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - Preferences实例的名称。名称长度需大于零且小于等于255字节，名称中不能包含'/'且不能以'/'结尾。
    * @param { AsyncCallback<void> } callback - 回调函数。当移除成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform [since 10]
@@ -526,11 +521,14 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { Options } options - 与Preferences实例相关的配置选项。
    * @param { AsyncCallback<void> } callback - 回调函数。当移除成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -559,10 +557,6 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - Preferences实例的名称。名称长度需大于零且小于等于255字节，名称中不能包含'/'且不能以'/'结尾。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform [since 10]
@@ -589,11 +583,14 @@ declare namespace preferences {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { Options } options - 与Preferences实例相关的配置选项。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -621,10 +618,6 @@ declare namespace preferences {
    *     <br>FA模型的应用Context定义见[Context]{@link ./app/context:Context}。
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - Preferences实例的名称。名称长度需大于零且小于等于255字节，名称中不能包含'/'且不能以'/'结尾。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1. Mandatory parameters are left unspecified;
-   *     <br>2. Incorrect parameter types;
-   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
    * @syscap SystemCapability.DistributedDataManager.Preferences.Core
    * @crossplatform
@@ -650,11 +643,14 @@ declare namespace preferences {
    *     <br>FA模型的应用Context定义见[Context]{@link ./app/context:Context}。
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { Options } options - 与Preferences实例相关的配置选项。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
    * @throws { BusinessError } 15500000 - Inner error. [since 11]
@@ -685,7 +681,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @param { ValueType } defValue - 默认返回值。
      * @param { AsyncCallback<ValueType> } callback - 回调函数。当获取成功时，err为undefined，data为键对应的值；否则err为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -705,7 +701,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @param { ValueType } defValue - 默认返回值。
      * @returns { Promise<ValueType> } Promise对象，返回键对应的值。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -725,7 +721,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @param { ValueType } defValue - 默认返回值。
      * @returns { ValueType } 返回键对应的值。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -742,7 +738,6 @@ declare namespace preferences {
      * 获取缓存的Preferences实例中的所有键值数据。
      *
      * @param { AsyncCallback<Object> } callback - 回调函数。当获取成功，err为undefined，value为所有键值数据；否则err为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Mandatory parameters are left unspecified.
      * @throws { BusinessError } 15500000 - Inner error. [since 11]
      * @syscap SystemCapability.DistributedDataManager.Preferences.Core
      * @crossplatform [since 10]
@@ -784,7 +779,7 @@ declare namespace preferences {
      * @param { string } key - 要检查的存储Key名称，不能为空，最大长度限制为
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @param { AsyncCallback<boolean> } callback - 回调函数。返回Preferences实例是否包含给定Key的存储键值对，true表示存在，false表示不存在。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -803,7 +798,7 @@ declare namespace preferences {
      * @param { string } key - 要检查的存储Key名称，不能为空，最大长度限制为
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @returns { Promise<boolean> } Promise对象。返回Preferences实例是否包含给定Key的存储键值对，true表示存在，false表示不存在。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -822,7 +817,7 @@ declare namespace preferences {
      * @param { string } key - 要检查的存储Key名称，不能为空，最大长度限制为
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @returns { boolean } 返回Preferences实例是否包含给定Key的存储键值对，true表示存在，false表示不存在。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -849,7 +844,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @param { ValueType } value - 存储的新值。
      * @param { AsyncCallback<void> } callback - 回调函数。当数据写入成功，err为undefined；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -876,7 +871,7 @@ declare namespace preferences {
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @param { ValueType } value - 存储的新值。
      * @returns { Promise<void> } 无返回结果的Promise对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -902,7 +897,7 @@ declare namespace preferences {
      * @param { string } key - 要修改的存储的Key，不能为空，最大长度限制为
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @param { ValueType } value - 存储的新值。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -922,7 +917,7 @@ declare namespace preferences {
      * @param { string } key - 要删除的存储Key名称，不能为空，最大长度限制为
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @param { AsyncCallback<void> } callback - 回调函数。当删除成功，err为undefined；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -942,7 +937,7 @@ declare namespace preferences {
      * @param { string } key - 要删除的存储Key名称，不能为空，最大长度限制为
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
      * @returns { Promise<void> } 无返回结果的Promise对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -961,7 +956,7 @@ declare namespace preferences {
      *
      * @param { string } key - 要删除的存储Key名称，不能为空，最大长度限制为
      *     [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants)。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -979,7 +974,6 @@ declare namespace preferences {
      * Preferences实例持久化，使用callback异步回调。
      *
      * @param { AsyncCallback<void> } callback - 回调函数。当清除成功，err为undefined；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Mandatory parameters are left unspecified.
      * @throws { BusinessError } 15500000 - Inner error. [since 11]
      * @syscap SystemCapability.DistributedDataManager.Preferences.Core
      * @crossplatform [since 10]
@@ -1026,7 +1020,6 @@ declare namespace preferences {
      * > [存储模式说明](docroot://database/data-persistence-by-preferences.md#存储模式说明)。
      *
      * @param { AsyncCallback<void> } callback - 回调函数。当保存成功，err为undefined；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Mandatory parameters are left unspecified.
      * @throws { BusinessError } 15500000 - Inner error. [since 11]
      * @syscap SystemCapability.DistributedDataManager.Preferences.Core
      * @crossplatform [since 10]
@@ -1096,7 +1089,7 @@ declare namespace preferences {
      * @param { Callback<{ key: string }> } callback - 回调函数，用于接收数据变更通知，回调参数为Key字符串，表示发生变更的键名称。 [since 9 - 9]
      * @param { Function } callback - 回调函数，用于接收数据变更通知，回调参数为Key字符串，表示发生变更的键名称。 [since 10 - 10]
      * @param { Callback<string> } callback - 回调函数，用于接收数据变更通知，回调参数为Key字符串，表示发生变更的键名称。 [since 11]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1136,7 +1129,7 @@ declare namespace preferences {
      * @param { 'multiProcessChange' } type - 事件类型，固定值'multiProcessChange'，表示多进程间的数据变更。
      * @param { Function } callback - 多进程间数据变更时触发的回调函数，回调参数为发生变更的Key字符串。 [since 10 - 10]
      * @param { Callback<string> } callback - 多进程间数据变更时触发的回调函数，回调参数为发生变更的Key字符串。 [since 11]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1173,7 +1166,7 @@ declare namespace preferences {
      * @param { Array<string> } keys - 需要订阅的Key集合。
      * @param { Callback<Record<string, ValueType>> } callback - 回调函数。回调支持返回多个键值对，其中键为发生变更的订阅Key，类型为string；值为变更后的数据，类型为
      *     [ValueType]{@link preferences.ValueType}。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types;
      *     3. Parameter verification failed.
      * @throws { BusinessError } 15500000 - Inner error.
@@ -1203,7 +1196,7 @@ declare namespace preferences {
      * @param { Callback<{ key: string }> } callback - 需要取消的回调函数，若不填写，表示取消所有已注册的回调函数；若填写，表示只取消指定的回调函数。 [since 9 - 9]
      * @param { Function } callback - 需要取消的回调函数，若不填写，表示取消所有已注册的回调函数；若填写，表示只取消指定的回调函数。 [since 10 - 10]
      * @param { Callback<string> } callback - 需要取消的回调函数，若不填写，表示取消所有已注册的回调函数；若填写，表示只取消指定的回调函数。 [since 11]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1234,7 +1227,7 @@ declare namespace preferences {
      * @param { 'multiProcessChange' } type - 事件类型，固定值'multiProcessChange'，表示多进程间的数据变更。
      * @param { Function } callback - 需要取消的回调函数，若不填写，表示取消所有已注册的回调函数；若填写，表示只取消指定的回调函数。 [since 10 - 10]
      * @param { Callback<string> } callback - 需要取消的回调函数，若不填写，表示取消所有已注册的回调函数；若填写，表示只取消指定的回调函数。 [since 11]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -1261,7 +1254,7 @@ declare namespace preferences {
      * @param { 'dataChange' } type - 事件类型，固定值'dataChange'，表示精确的数据变更。
      * @param { Array<string> } keys - 需要取消订阅的Key集合，当Keys为空数组时，表示取消订阅全部Key；当Keys为非空数组时，表示只取消订阅Key集合中的Key。
      * @param { Callback<Record<string, ValueType>> } callback - 需要取消的回调函数，若不填写，表示取消所有已注册的回调函数；若填写，表示只取消指定的回调函数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.

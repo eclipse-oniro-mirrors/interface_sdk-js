@@ -1579,7 +1579,7 @@ declare enum WebContextMenuItemId {
 declare interface WebContextMenuOptions {
   /**
    * 上下文菜单项是否可用。
-   * 默认值：默认值：false。
+   * 默认值：false。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -3030,7 +3030,7 @@ declare class WebContextMenuParam {
   getTextFragmentGeneratedLink(): string;
 
   /**
-   * 检查当前网页是否存在Text Fragment高亮。使用此接口判断是否应显示"移除高亮"和"重新分享链接"菜单项。
+   * 检查当前网页是否存在Text Fragment高亮。使用此接口判断是否应显示"撤销突出显示"和"重新分享链接"菜单项。
    *
    * 建议在**onContextMenuShow**事件回调中使用此接口。结果与Chromium的**GetExistingSelectors**行为一致。
    *
@@ -3536,9 +3536,9 @@ declare class WebResourceResponse {
    * 设置资源响应数据。
    *
    * @param { string | number | Resource } data - 要设置的资源响应数据。string表示HTML格式的字符串。number表示文件句柄，此句柄由系统的Web组件负
-   *     责关闭。Resource表示应用rawfile目录下文件资源。ArrayBuffer表示资源的原始二进制数据。 [since 9 - 10]
+   *     责关闭。Resource表示应用rawfile目录下文件资源（该接口不支持根据Resource对象获取HSP资源）。ArrayBuffer表示资源的原始二进制数据。 [since 9 - 10]
    * @param { string | number | Resource | ArrayBuffer } data - 要设置的资源响应数据。string表示HTML格式的字符串。number表示文件句柄，此句柄由系统的Web组件负
-   *     责关闭。Resource表示应用rawfile目录下文件资源。ArrayBuffer表示资源的原始二进制数据。 [since 11]
+   *     责关闭。Resource表示应用rawfile目录下文件资源（该接口不支持根据Resource对象获取HSP资源）。ArrayBuffer表示资源的原始二进制数据。 [since 11]
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 23]
    * @atomicservice [since 11]
@@ -3584,8 +3584,8 @@ declare class WebResourceResponse {
   /**
    * 设置资源响应头。
    *
-   * @param { Array<Header> } header - 要设置的资源响应头。响应头用于传递HTTP协议头信息，例如设置“Cache-Control”控制缓存策略，设置“Access-Control-Allow-
-   *     Origin”实现跨域访问，设置“Content-Type”指定内容类型。设置响应头会影响浏览器或客户端对资源的处理方式。
+   * @param { Array<Header> } header - 要设置的资源响应头。响应头用于传递HTTP协议头信息，例如设置“Cache-Control”控制缓存策略，设置
+   *     “Access-Control-Allow-Origin”实现跨域访问，设置“Content-Type”指定内容类型。设置响应头会影响浏览器或客户端对资源的处理方式。
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 23]
    * @atomicservice [since 11]
@@ -3612,8 +3612,8 @@ declare class WebResourceResponse {
    * 
    * > **说明：**
    * >
-   * > - 在资源请求拦截场景中，应先调用setResponseData()、setResponseEncoding()、setResponseMimeType()、setResponseHeader()、
-   * > setResponseCode()、setReasonMessage()等方法设置响应的各个属性。最后调用setResponseIsReady(true)来触发资源返回。
+   * > - 在资源请求拦截场景中，应先调用setResponseData()、setResponseBody()、setResponseEncoding()、setResponseMimeType()、
+   * > setResponseHeader()、setResponseCode()、setReasonMessage()等方法设置响应的各个属性。最后调用setResponseIsReady(true)来触发资源返回。
    * >
    * > - 异步数据场景：需先调用setResponseIsReady(false)，待数据准备好后调用setResponseData()等设置方法，最后调用setResponseIsReady(true)来触发资源返回。
    * >
@@ -4360,8 +4360,6 @@ declare interface IntelligentTrackingPreventionDetails {
  */
 interface WebInterface {
   /**
-   * Sets Value.
-   *
    * > **说明：**
    * >
    * > - 不支持转场动画。
@@ -6601,7 +6599,7 @@ declare interface MonitoredBlankScreenEventInfo {
 /**
  * 监测到白屏并完成根因归因时触发此回调。
  *
- * @param { MonitoredBlankScreenEventInfo } event - 监测到白屏并完成归因时的详细信息。
+ * @param { MonitoredBlankScreenEventInfo } event - 监测到白屏并完成根因归因时的详细信息。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.1 dynamic
@@ -6839,6 +6837,16 @@ declare enum WebKeyboardAppearanceMode {
  * 其中通用的样式与布局类属性（如尺寸、边距、背景、可见性等）请参考[尺寸设置]{@link CommonMethod}，本章仅描述Web组件特有的属性；
  * 运行期动态控制类能力（如加载URL、前进后退、注册/反注册JS对象、运行JavaScript、注入CSS等）请配合
  * [WebviewController]{@link @ohos.web.webview:webview.WebviewController}使用。
+ *
+ * Web组件事件模块是ArkWeb框架中Web组件的事件回调接口集合，为开发者提供监听和响应Web组件各类运行时事件的机制。
+ * 这些事件覆盖了Web页面加载的完整生命周期（从加载开始到完成）、JavaScript对话框交互、资源请求拦截与错误处理、
+ * 安全认证（HTTP Auth、SSL错误、客户端证书）、权限管理、渲染进程状态、UI交互（上下文菜单、滚动、缩放、全屏）、
+ * 窗口管理、同层渲染、性能度量以及多媒体设备状态等场景。开发者通过注册对应的事件回调，可以在Web组件运行过程中
+ * 获取关键信息、拦截或自定义处理逻辑，实现应用对Web内容的精细管控和用户体验优化。
+ *
+ * 在嵌入式Web场景中，若需对网页行为进行拦截、自定义或监控（如自定义JavaScript弹窗样式、拦截URL请求返回本地数据、
+ * 处理SSL证书错误、管理摄像头/麦克风权限、监听页面加载进度、感知渲染进程异常、实现同层渲染交互），
+ * 应使用本模块提供的各事件回调API。
  *
  * @syscap SystemCapability.Web.Webview.Core
  * @crossplatform [since 10]
@@ -7646,13 +7654,21 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   onHttpAuthRequest(callback: Callback<OnHttpAuthRequestEvent, boolean>): WebAttribute;
 
   /**
-   * 当Web组件加载URL之前触发该回调，用于拦截URL并返回响应数据。`onInterceptRequest`可拦截所有跳转请求并返回响应数据，但无法访问POST请求体（Body）内容，且不支持分片缓冲（buffer）类型数据获取。
-   * 此类场景需改用[WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler}实现，依据具体业务需求进行判断。
+   * 当Web组件加载URL之前触发该回调，用于拦截URL并返回响应数据。
+   *
+   * > **说明：**
+   * >
+   * > - 使用`onInterceptRequest`返回自定义响应时，必须通过[setResponseMimeType]{@link WebResourceResponse#setResponseMimeType}
+   * > 设置MIME类型。如果不希望设置MIME类型，可使用[WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler}代替。
+   * >
+   * > - `onInterceptRequest`可拦截所有跳转请求并返回响应数据，但无法访问POST请求体（Body）内容，且不支持分片缓冲（buffer）类型数据获取。
+   * > 此类场景需改用[WebSchemeHandler]{@link @ohos.web.webview:webview.WebSchemeHandler}实现，依据具体业务需求进行判断。
    *
    * @param { function } callback - 当Web组件加载url之前触发此回调。
-   *     <br>返回值[WebResourceResponse]{@link ./web}。返回响应数据则按照响应数据加载，无响应数据则返回null表示按照原来的方式加载。 [since 9 - 11]
+   *     <br>返回值[WebResourceResponse]{@link WebResourceResponse}。返回响应数据则按照响应数据加载，
+   *         无响应数据则返回null表示按照原来的方式加载。 [since 9 - 11]
    * @param { Callback<OnInterceptRequestEvent, WebResourceResponse> } callback - 当Web组件加载url之前触发此回调。
-   *     <br>返回值[WebResourceResponse]{@link ./web}。返回响应数据则按照响应数据加载，无响应数据则返回null表示按照原来的方式加载。 [since 12]
+   *     <br>返回值[WebResourceResponse]{@link WebResourceResponse}。返回响应数据则按照响应数据加载，无响应数据则返回null表示按照原来的方式加载。 [since 12]
    * @returns { WebAttribute } If the response value is null, the Web will continue to load the resources.
    *     Otherwise, the response value will be used
    * @syscap SystemCapability.Web.Webview.Core
@@ -7713,7 +7729,9 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   /**
    * 注册回调，在内核异步更新上下文菜单项状态时调用。内核完成异步处理后触发该回调，通知应用更新菜单项的显示状态。
    *
-   * shouldOfferLinkToText()方法返回同步初始值，此回调提供异步最终值，两者互补。
+   * shouldOfferLinkToText()方法返回的是同步初始值，而此回调提供的是异步最终值，两者互为补充。
+   * 
+   * 在单次上下文菜单会话期间，此回调可能被多次调用，每个被内核异步更新状态的菜单项各触发一次。回调绑定于Web组件生命周期，组件销毁时自动释放。
    *
    * @param { OnContextMenuUpdateCallback } callback - 接收菜单项ID和选项的回调函数。
    * @returns { WebAttribute } 返回WebAttribute对象，支持链式调用。
@@ -8304,13 +8322,21 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
 
   /**
    * 当Web组件加载url之前触发该回调，用于判断是否阻止此次访问。
-   * 
+   *
    * > **说明：**
    * >
-   * > - onLoadIntercept无法获取到完整的headers，如需获取完整headers建议在[onInterceptRequest]{@link WebAttribute#onInterceptRequest}或者通过
-   * > WebSchemeHandler的
-   * > [onRequestStart]{@link @ohos.web.webview:webview.WebSchemeHandler#onRequestStart( callback: (request: WebSchemeHandlerRequest, handler: WebResourceHandler) => boolean)}
-   * > 中获取。
+   * > - onLoadIntercept是在页面导航前同步触发的回调，回调返回前当前导航处于挂起状态。
+   * >
+   * > - 禁止在回调中直接调用会触发新导航的接口（如[refresh()]{@link @ohos.web.webview:webview.WebviewController#refresh}、
+   * > [loadUrl()]{@link @ohos.web.webview:webview.WebviewController#loadUrl}、
+   * > [setCustomUserAgent()]{@link @ohos.web.webview:webview.WebviewController#setCustomUserAgent}等），
+   * > 否则会导致回调重入或导航状态混乱。
+   * >
+   * > - 如需在拦截后重新加载页面，应在回调返回后通过[setTimeout()]{@link @global:setTimeout}等异步方法延迟调用。
+   * >
+   * > - onLoadIntercept无法获取到完整的headers，如需获取完整headers建议在
+   * > [onInterceptRequest]{@link WebAttribute#onInterceptRequest}或者通过WebSchemeHandler的
+   * > [onRequestStart]{@link @ohos.web.webview:webview.WebSchemeHandler#onRequestStart}中获取。
    *
    * @param { function } callback - Callback triggered when a navigation (including iframe navigation) occurs, allowing
    *     the application to approve or cancel it.
@@ -8701,8 +8727,8 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > **说明：**
    * >
    * > - 该功能需通过调用
-   * > [setErrorPageEnabled]{@link @ohos.web.webview:webview.WebviewController#setErrorPageEnabled(enable: boolean)}<sup
-   * > >20+</sup>启用mainframe错误页功能后才会生效。如需同时启用subframe错误页功能，请调用
+   * > [setErrorPageEnabled]{@link @ohos.web.webview:webview.WebviewController#setErrorPageEnabled(enable: boolean)}
+   * > <sup>20+</sup>启用mainframe错误页功能后才会生效。如需同时启用subframe错误页功能，请调用
    * > [setErrorPageEnabled]{@link @ohos.web.webview:webview.WebviewController#setErrorPageEnabled(enable: boolean, includeSubframe: boolean)}
    * > 接口并将includeSubframe设置为true。
    * >
@@ -8873,7 +8899,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * 在[onPrepareMenu<sup>20+</sup>](docroot://reference/apis-arkui/arkui-ts/ts-text-common.md#属性-1)中，当文本选择区域变化后显示菜单之前触发该
    * 回调，可在该回调中进行修改、增加、删除菜单选项，实现动态更新菜单。
    * 
-   * 本接口在与[selectionMenuOptions<sup>(deprecated)</sup>]{@link WebAttribute#selectionMenuOptions}同时使用时，会使
+   * 本接口在与selectionMenuOptions<sup>(deprecated)</sup>同时使用时，会使
    * selectionMenuOptions<sup>(deprecated)</sup>不生效。
    *
    * @param { EditMenuOptions } editMenu - Web自定义文本菜单选项。
@@ -9039,9 +9065,9 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > [dataDetectorConfig]{@link WebAttribute#dataDetectorConfig}和
    * > [enableSelectedDataDetector]{@link WebAttribute#enableSelectedDataDetector}等属性依赖此属性开启时才能正常生效。
    * > 当enableDataDetector设置为true，同时不设置[dataDetectorConfig]{@link WebAttribute#dataDetectorConfig}属性时，默认识别所有类型的实体，所识别实体的
-   * > color和decoration会被更改为如下样式：
+   * > color和decoration会被更改为默认高亮样式（默认色#ff0a59f7、下划线SOLID）。
    * 
-   * <!--code_no_check-->
+   * 属性配置动态更新后，需刷新页面才能生效。
    * 
    * 当enableDataDetector设置为true且[copyOptions]{@link WebAttribute#copyOptions}设置为CopyOptions.LocalDevice时，AI菜单功能将被激活。此时，在
    * 网页中选中文本后，文本选择菜单能够展示对应的AI菜单项，包括[TextMenuItemId]{@link TextMenuItemId}中的url（打开链接）、email（新建邮件）、phoneNumber（呼叫）、address
@@ -9064,6 +9090,9 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * 
    * 需配合[enableDataDetector]{@link WebAttribute#enableDataDetector}一起使用，设置enableDataDetector为true时，dataDetectorConfig的配置
    * 才能生效。
+   * 
+   * TextDataDetectorConfig中的onDetectResultUpdate在Web组件中不支持，设置的回调不会调用。
+   * copyOptions设置为CopyOptions.None时，TextDataDetectorConfig中的enablePreviewMenu配置项无效。
    * 
    * 当两个实体A、B重叠时，按以下规则保留实体：
    * 
@@ -9210,7 +9239,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   blankScreenDetectionConfig(detectConfig: BlankScreenDetectionConfig): WebAttribute;
 
   /**
-   * 设置是否开启白屏监控。开启白屏监控后，监测到白屏时会触发回调onMonitoredBlankScreen。
+   * 设置是否开启白屏监控。开启白屏监控后，监测到白屏并完成根因归因时会触发回调onMonitoredBlankScreen。当属性没有显式调用时，默认关闭白屏监控。
    *
    * @param { boolean } enable - 是否开启白屏监控。true表示开启，false表示关闭。
    * @returns { WebAttribute }
@@ -9233,6 +9262,10 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
 
   /**
    * 设置是否启用文本选择的AI菜单功能，启用后可识别选区中的邮件、电话、网址、日期、地址等，并在文本选择菜单中展示对应的AI菜单项。默认启用AI菜单功能。
+   * 
+   * 当enableSelectedDataDetector未配置或设置为true时，将遵循dataDetectorConfig中types的配置；
+   * 若dataDetectorConfig也未配置，则默认识别所有类型。
+   * 当enableSelectedDataDetector设置为false时，不激活实体文本选择AI菜单项。
    * 
    * AI菜单功能启用时，在网页中选中文本后，文本选择菜单能够展示对应的AI菜单项，包括[TextMenuItemId]{@link TextMenuItemId}中的url（打开链接）、email（新建邮件）、phoneNumber（
    * 呼叫）、address（导航前往）、dateTime（新建日程）。
@@ -9516,6 +9549,11 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > - 精确颜色值 **#00000000** 保留为重置哨兵值。重置后使用网页CSS `caret-color`；CSS为 **auto**
    * 或未设置时使用内置默认颜色。
    *
+   * 本属性影响输入光标、选择手柄的外圈及连接线，不改变手柄内圈或文字选区背景。
+   *
+   * 应用需自行配置适合深色和浅色模式的颜色，例如提供对应主题的颜色资源，或监听模式变化后重新设置颜色。
+   * 本属性不自动选择适配颜色或保证对比度。
+   *
    * @param { ResourceColor } value - 网页文本输入光标及选择手柄的颜色。
    *     <br>传入undefined或null时重置该属性。
    * @returns { WebAttribute }
@@ -9526,10 +9564,21 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   caretColor(value: ResourceColor): WebAttribute;
 
   /**
-   * 当网页的浏览器级缩放倍率变化时触发。
+   * 当网页的页面缩放倍率发生变化时触发该回调。
    *
-   * @param { OnZoomChangeCallback } callback - 浏览器级缩放倍率变化时触发的回调。该回调仅由浏览器级缩放
-   *     变化（例如{@link setZoomFactor}）触发；页面显示比例变化（捏合缩放）由{@link onScaleChange}通知。
+   * > **说明：**
+   * >
+   * > - 通过setZoomFactor设置，或zoomControlAccess为`true`时通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板缩放，均会触发该回调。
+   * >
+   * > - 在同一浏览数据上下文中，其他同Host Web组件改变页面缩放倍率后，如果当前Web组件的实际倍率随之变化，也会触发该回调。
+   * >
+   * > - 回调中的`oldZoomFactor`和`newZoomFactor`由内部浮点换算得到，可能与对应的预期倍率存在小于`0.001`的数值差异，不影响页面缩放效果。
+   * >
+   * > - 页面缩放会缩放文字、图片并重新布局页面；CSS `zoom`不会触发该回调，捏合缩放导致的页面显示比例变化由onScaleChange通知。
+   * >
+   * > - 当前Web组件导航至其他Host时，若实际倍率发生变化则触发回调；实际倍率不变时不会重复触发。
+   *
+   * @param { OnZoomChangeCallback } callback - 页面缩放倍率变化时触发的回调。
    * @returns { WebAttribute }
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -9826,7 +9875,7 @@ declare interface NestedScrollOptionsExt {
 }
 
 /**
- * Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固定大小和CSS显示属性。适用于需要优化同层元素渲染效果的场景，提升渲染的兼容性和灵活性。
+ * Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固定大小和CSS显示等属性。适用于需要优化同层元素渲染效果的场景，提升渲染的兼容性和灵活性。
  *
  * @syscap SystemCapability.Web.Webview.Core
  * @since 16 dynamic
@@ -9859,19 +9908,21 @@ declare interface EmbedOptions {
    * 
    * 设置为false时，不支持显示CSS属性，仅支持同层标签相对于视口的可见性。
    *
+   * 默认值：false。
+   *
    * @default false
    * @syscap SystemCapability.Web.Webview.Core
    * @since 20 dynamic
    */
   supportCssDisplayChange?: boolean;
   /**
-   * 同层渲染组件是否支持CSS变换旋转和倾斜。
+   * 设置同层渲染组件是否支持CSS transform中的rotate和skew属性（rotate用于围绕定点旋转元素，skew用于倾斜元素）。
    *
-   * 该属性仅在enableNatvieEmbedMode开关打开时生效，不支持动态修改。
+   * 该属性仅在enableNativeEmbedMode开关打开时生效，不支持动态修改。
    *
-   * 设置为**true**时，同层渲染组件可以正确处理CSS变换旋转/倾斜。
+   * 设置为true时，同层渲染组件可以正确处理CSS变换旋转/倾斜。
    *
-   * 设置为**false**或未设置时，保留原始行为。
+   * 设置为false或未设置时，保留原始行为。
    *
    * @default false
    * @syscap SystemCapability.Web.Webview.Core
@@ -10129,9 +10180,9 @@ declare enum ScrollDirectionalLockType {
 /**
  * AI会话创建回调函数类型。允许自定义模型初始化和结果处理。
  *
- * @param { string } id - The session task ID.
- * @param { string } params - Contextual data passed during creation.
- * @param { OnAISessionCallback } result - Callback function to notify the system of the creation result.
+ * @param { string } id - 会话任务ID。
+ * @param { string } params - 会话创建时传递的上下文数据，JSON字符串格式。
+ * @param { OnAISessionCallback } result - 用于通知系统会话创建结果的回调函数。
  * @returns { boolean } `true`表示使用自定义逻辑，跳过系统默认行为；`false`表示继续执行系统默认逻辑。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
@@ -10142,9 +10193,9 @@ type OnCreateAISession = (id: string, params: string, result: OnAISessionCallbac
 /**
  * AI会话执行操作回调函数类型。用于自定义实现AI模型执行。
  *
- * @param { string } id - The session task ID.
- * @param { string } params - Contextual data passed during execution (in JSON string format).
- * @param { OnAISessionCallback } result - Callback function to notify the system of the execution result.
+ * @param { string } id - 会话任务ID。
+ * @param { string } params - 执行操作时传递的上下文数据，JSON字符串格式。
+ * @param { OnAISessionCallback } result - 用于通知系统操作执行结果的回调函数。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.0 dynamic
@@ -10154,7 +10205,7 @@ type OnExecuteAIAction = (id: string, params: string, result: OnAISessionCallbac
 /**
  * AI会话销毁回调函数类型。用于清理与自定义AI模型关联的资源。
  *
- * @param { string } id - The session task ID.
+ * @param { string } id - 会话任务ID。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.0 dynamic
@@ -10317,8 +10368,8 @@ declare enum AISessionResultType {
 /**
  * AI会话操作结果回调函数类型。用于报告会话创建或执行的结果。
  *
- * @param { AISessionResultType } state - The current result state.
- * @param { string } content - The detailed result or response content.
+ * @param { AISessionResultType } state - AI会话创建或执行的状态结果。
+ * @param { string } content - AI会话的响应内容，文本或JSON格式，包含AI模型生成的回复内容。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.0 dynamic
@@ -10326,9 +10377,9 @@ declare enum AISessionResultType {
 type OnAISessionCallback = (state: AISessionResultType, content: string) => void;
 
 /**
- * 浏览器级缩放倍率变化时触发的回调类型。
+ * 页面缩放倍率变化时所调用的回调函数类型。
  *
- * @param { OnZoomChangeEvent } zoomChangeInfo - 浏览器级缩放倍率变化信息。
+ * @param { OnZoomChangeEvent } zoomChangeInfo - 页面缩放倍率变化的详细信息。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.1.0 dynamic
@@ -10336,7 +10387,7 @@ type OnAISessionCallback = (state: AISessionResultType, content: string) => void
 type OnZoomChangeCallback = (zoomChangeInfo: OnZoomChangeEvent) => void;
 
 /**
- * 描述网页浏览器级缩放倍率变化的信息。
+ * 页面缩放倍率变化的详细信息。回调参数由浏览器提供，无需开发者自行构造；修改回调参数中的字段不会改变页面实际生效的缩放倍率。可通过WebviewController.getZoomFactor获取当前页面缩放倍率。该事件不会返回负值、NaN或Infinity。
  *
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
@@ -10344,7 +10395,7 @@ type OnZoomChangeCallback = (zoomChangeInfo: OnZoomChangeEvent) => void;
  */
 declare interface OnZoomChangeEvent {
   /**
-   * 变化前的浏览器级缩放倍率。
+   * 变化前的页面缩放倍率。无单位浮点数，取值范围 [0.25, 5]，1 表示不缩放。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -10353,7 +10404,7 @@ declare interface OnZoomChangeEvent {
   oldZoomFactor: number;
 
   /**
-   * 变化后的浏览器级缩放倍率。
+   * 变化后的页面缩放倍率。无单位浮点数，取值范围 [0.25, 5]，1 表示不缩放。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly

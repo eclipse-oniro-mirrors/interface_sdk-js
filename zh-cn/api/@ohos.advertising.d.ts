@@ -53,7 +53,7 @@ declare namespace advertising {
     /**
      * 广告位ID。
      * 
-     * 说明：getAdRequestBody接口可以不传该参数。
+     * 说明：{@link getAdRequestBody}接口可以不传该参数。
      *
      * @syscap SystemCapability.Advertising.Ads
      * @atomicservice [since 12]
@@ -288,31 +288,31 @@ declare namespace advertising {
     /**
      * 广告状态回调。
      *
-     * @param { string } status - 广告展示状态。
-     *     - onAdLoad：广告加载成功。
-     *     - onAdFail：广告加载失败。
-     *     - onAdOpen：打开广告。
-     *     - onAdClick：点击广告。
-     *     - onAdClose：关闭广告。
-     *     - onMediaProgress：广告播放进度。
-     *     - onMediaStart：广告开始播放。
-     *     - onMediaPause：广告暂停播放。
-     *     - onMediaStop：广告停止播放。
-     *     - onMediaComplete：广告播放完成。
-     *     - onMediaCountDown：广告倒计时。
-     *     - onMediaError：广告播放失败。
-     *     - onLandscape：竖屏状态下点击全屏按钮。
-     *     - onPortrait：全屏状态下点击返回按钮。
-     *     - onBackClicked：点击返回按钮。
-     *     - onAdSubWindow：打开半模态。
+     * @param { string } status - 广告展示状态。<br/>
+     *     - onAdLoad：广告加载成功。<br/>
+     *     - onAdFail：广告加载失败。<br/>
+     *     - onAdOpen：打开广告。<br/>
+     *     - onAdClick：点击广告。<br/>
+     *     - onAdClose：关闭广告。<br/>
+     *     - onMediaProgress：广告播放进度。<br/>
+     *     - onMediaStart：广告开始播放。<br/>
+     *     - onMediaPause：广告暂停播放。<br/>
+     *     - onMediaStop：广告停止播放。<br/>
+     *     - onMediaComplete：广告播放完成。<br/>
+     *     - onMediaCountdown：广告倒计时。<br/>
+     *     - onMediaError：广告播放失败。<br/>
+     *     - onLandscape：竖屏状态下点击全屏按钮。<br/>
+     *     - onPortrait：全屏状态下点击返回按钮。<br/>
+     *     - onBackClicked：点击返回按钮。<br/>
+     *     - onAdSubWindow：打开半模态。<br/>
      * @param { Advertisement } ad - 发生状态变化的广告内容。
      * @param { string } data - 扩展信息。
-     *     当status参数为onAdClose时，data值为关闭原因，关闭原因描述如下：
-     *     - adShowEnded：广告展示结束。
-     *     - adCloseBtnClicked：点击关闭按钮。
-     *     - adSkipBtnClicked：点击跳过。
-     *     - adFeedbackClosed：负反馈关闭。
-     *     - adBackgroundClosed：开屏切后台关闭。
+     *     当status参数为onAdClose时，data值为关闭原因，关闭原因描述如下：<br/>
+     *     - adShowEnded：广告展示结束。<br/>
+     *     - adCloseBtnClicked：点击关闭按钮。<br/>
+     *     - adSkipBtnClicked：点击跳过。<br/>
+     *     - adFeedbackClosed：负反馈关闭。<br/>
+     *     - adBackgroundClosed：开屏切后台关闭。<br/>
      * @syscap SystemCapability.Advertising.Ads
      * @atomicservice [since 12]
      * @since 11
@@ -359,7 +359,7 @@ declare namespace advertising {
    */
   export interface MultiSlotsAdLoadListener {
     /**
-     * 广告请求失败回调。
+     * 多广告位广告请求失败回调。
      *
      * @param { number } errorCode - 广告请求失败的错误码。
      * @param { string } errorMsg - 广告请求失败的错误信息。
@@ -392,10 +392,10 @@ declare namespace advertising {
    * @param { Advertisement } ad - 广告对象。
    * @param { AdDisplayOptions } options - 广告展示参数。
    * @param { common.UIAbilityContext } context - UIAbility的上下文环境，不设置从api:
-   *     [@ohos.app.ability.common](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/
+   *     [@ohos.app.ability.common](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/\
    *     js-apis-app-ability-common)中获取。 [since 11 - 11]
    * @param { common.UIAbilityContext } [context] - UIAbility的上下文环境，不设置从api:
-   *     [@ohos.app.ability.common](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/
+   *     [@ohos.app.ability.common](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/\
    *     js-apis-app-ability-common)中获取。 [since 12]  
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
    *     unspecified.

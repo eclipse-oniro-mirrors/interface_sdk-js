@@ -14,7 +14,7 @@
  */
 
 /**
- * @file 车辆感知
+ * @file Car Awareness
  * @kit MultimodalAwarenessKit
  */
 import { Callback } from './@ohos.base';
@@ -122,7 +122,33 @@ declare namespace carAwareness {
      * @stagemodelonly
      * @since 26.0.1
      */
-    OCCUPANT_SENSE = 'OccupantSense'
+    OCCUPANT_SENSE = 'OccupantSense',
+    /**
+     * 乘客危险行为识别能力，支持识别车内乘员头手伸出窗外等危险行为。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    DANGEROUS_BEHAVIOR = 'DangerousBehavior',
+    /**
+     * 乘客体型识别能力，支持识别车内乘员的坐姿上身身高，肩宽等。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    OCCUPANT_BODYSHAPE = 'OccupantBodyshape',
+    /**
+     * 隔空手势感知能力，支持识别单排多人的隔空操作屏幕动作。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MULTI_SPATIAL_MOTION = 'MultiSpatialMotion'
   }
 
   /**
@@ -142,6 +168,15 @@ declare namespace carAwareness {
      * @since 26.0.1
      */
     timestamp: number;
+
+	/**
+     * 识别隔空手势的手臂ID，使用此ID可区分不同手臂。
+     *
+     * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    handId: number;
 
     /**
      * 手部在屏幕上的 X 轴坐标。
@@ -163,10 +198,10 @@ declare namespace carAwareness {
 
     /**
      * 手势事件类型。
-     * -1：无效
-     * 0：准备就绪
-     * 1：移动
-     * 2：点击。
+     * <br>-1：无效。
+     * <br>0：准备就绪。
+     * <br>1：移动。
+     * <br>2：点击。
      *
      * @syscap SystemCapability.MultimodalAwareness.CarAwareness
      * @stagemodelonly
@@ -176,7 +211,7 @@ declare namespace carAwareness {
   }
 
   /**
-   * 订阅隔空手势感知结果。设备不支持该能力时抛出34000002错误码，可调用 getAllCapabilityList查询设备可用能力。通过callback异步返回数据。
+   * 订阅隔空手势感知结果，当使用场景是识别单人时，使用本接口。设备不支持该能力时抛出34000002错误码，可调用 getAllCapabilityList查询设备可用能力。通过callback异步返回数据。
    *
    * @permission ohos.permission.vehicle.MMA_SPATIALACTION
    * @param { Callback<SpatialMotionInfo> } callback - 回调函数，用于返回隔空手势感知数据。
@@ -205,6 +240,35 @@ declare namespace carAwareness {
   function offSpatialMotion(callback?: Callback<SpatialMotionInfo>): void;
 
   /**
+   * 订阅隔空手势感知结果，当使用场景是识别多人时，使用本接口。设备不支持该能力时抛出34000002错误码，可调用 getAllCapabilityList查询设备可用能力。通过callback异步返回数据。
+   *
+   * @permission ohos.permission.vehicle.MMA_SPATIALACTION
+   * @param { Callback<SpatialMotionInfo[]> } callback - 回调函数，用于返回隔空手势感知数据。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @throws { BusinessError } 34000002 - Specific capability not supported.
+   * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function onMultiSpatialMotion(callback: Callback<SpatialMotionInfo[]>): void;
+
+  /**
+   * 取消订阅隔空手势结果。
+   *
+   * @permission ohos.permission.vehicle.MMA_SPATIALACTION
+   * @param { Callback<SpatialMotionInfo[]> } [callback] - 回调函数。传入指定回调则注销对应监听，不传入则注销所有监听。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function offMultiSpatialMotion(callback?: Callback<SpatialMotionInfo[]>): void;
+
+  /**
    * 实时天气感知的结果信息接口。
    *
    * @syscap SystemCapability.MultimodalAwareness.CarAwareness
@@ -224,14 +288,14 @@ declare namespace carAwareness {
 
     /**
      * 天气状态。
-     * -1：无效
-     * 0：其他
-     * 1：雾
-     * 2：浓雾
-     * 3：雪
-     * 4：大雪
-     * 5：雨
-     * 6：大雨。
+     * <br>-1：无效。
+     * <br>0：其他。
+     * <br>1：雾。
+     * <br>2：浓雾。
+     * <br>3：雪。
+     * <br>4：大雪。
+     * <br>5：雨。
+     * <br>6：大雨。
      *
      * @syscap SystemCapability.MultimodalAwareness.CarAwareness
      * @stagemodelonly
@@ -291,10 +355,10 @@ declare namespace carAwareness {
 
     /**
      * 加油状态。
-     * -1：无效
-     * 0：空闲（未开始加油）
-     * 1：开始加油
-     * 2：加油结束。
+     * <br>-1：无效。
+     * <br>0：空闲（未开始加油）。
+     * <br>1：开始加油。
+     * <br>2：加油结束。
      *
      * @syscap SystemCapability.MultimodalAwareness.CarAwareness
      * @stagemodelonly
@@ -415,7 +479,7 @@ declare namespace carAwareness {
    * 取消订阅指定类型的车辆感知结果。
    *
    * @param { Capability } capability - 指定取消订阅的感知能力类型。
-   * @param { Callback<CarAwarenessInfo[]> } [callback] - 回调函数。传入指定回调则注销对应监听，不传入则注销所有监听。
+   * @param { Callback<CarAwarenessInfo[]> } [callback] - 回调函数，指定取消订阅的感知能力类型。
    * @param { CarAwarenessOptions } [options] - 感知能力的可选配置项。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 34000001 - Service exception.
@@ -467,6 +531,8 @@ declare namespace carAwareness {
    *
    * @permission ohos.permission.vehicle.MMA_SPATIALACTION
    * @param { number } zone - 音区编号。
+   *     1：一排左
+   *     2：一排右
    *     3：左后
    *     4：右后
    *     取值应为整数。

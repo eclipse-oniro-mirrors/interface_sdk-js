@@ -3590,6 +3590,17 @@ declare namespace image {
     quality: int;
 
     /**
+     * 为指定的辅助图类型设置独立的编码质量参数，以Map<Key, Value>的数据结构传入。Map的Key为辅助图类型，Value为对应辅助图的编码质量。
+     * 质量参数取值范围为[0, 100]。0表示质量最低，100表示质量最高。仅对JPEG和HEIF格式图片有效。
+     * 对于任何辅助图类型，如果没有指定独立的编码质量，则对应的辅助图编码时使用的质量为[PackingOption.quality]{@link @ohos.multimedia.image:image.PackingOption.quality}。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImagePacker
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    auxiliaryPictureQualityMap?: Map<AuxiliaryPictureType, int>;
+
+    /**
      * 接收编码数据的缓冲区大小，单位：字节（Byte）。如果不设置大小，默认为25MB。如果编码图片超过25MB，需要指定大小。bufferSize需大于编码后图片大小。使用
      * [packToFile]{@link image.ImagePacker.packToFile(source: ImageSource, fd: int, options: PackingOption, callback: AsyncCallback<void>)}
      * 不受此参数限制。
@@ -3703,6 +3714,16 @@ declare namespace image {
      * @since 26.0.1 dynamic&static
      */
     c2paDataSize?: int;
+
+    /**
+     * 是否封装XMP元数据。
+     * 默认值：false。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImagePacker
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    needsPackXMP?: boolean;
   }
 
   /**
@@ -3825,6 +3846,37 @@ declare namespace image {
      * @since 23 static
      */
     defaultValue?: string;
+  }
+
+  /**
+   * 解码创建PixelMap时请求的可丢弃内存（purgeable memory）模式。
+   *
+   * @syscap SystemCapability.Multimedia.Image.ImageSource
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum PurgeableMode {
+    /**
+     * 不请求关联可回收内存（purgeable memory）。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    NONE = 0,
+
+    /**
+     * 请求关联可回收内存。PixelMap内容被系统回收后，可通过重新解码恢复。
+     * 关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。
+     * 关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，
+     * 应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该计数。
+     * 关联条件和回退行为见{@link image.DecodingOptions.purgeableMode}。
+     *
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    REBUILD = 1
   }
 
   /**
@@ -3962,6 +4014,30 @@ declare namespace image {
      * @since 23 static
      */
     desiredDynamicRange?: DecodingDynamicRange;
+
+    /**
+     * 请求为解码后的PixelMap关联可回收内存（purgeable memory）。
+     * 默认值为{@link image.PurgeableMode.NONE}。
+     * `PurgeableMode.REBUILD`模式按以下条件尝试关联：
+     * 1. 只有解码创建的新PixelMap才会关联可回收内存，已有的PixelMap接收解码结果或增量解码场景得到的PixelMap不关联可回收内存。
+     *
+     * 2. 解码后的PixelMap必须使用共享内存或DMA内存。设置此选项不会改变解码流程选择的内存类型。
+     *
+     * 3. 原始图片数据（解码前的编码数据，如PNG/JPEG数据）的大小不超过PixelMap实际分配内存大小的50%。
+     *
+     * 关联条件不满足、系统未启用可回收内存功能、备份创建失败或内存关联失败时，无法关联可回收内存，
+     * 解码仍正常成功并返回未关联可回收内存的PixelMap；实际状态通过{@link image.PixelMap.isPurgeable}确认。
+     *
+     * 允许传入的值参考{@link image.PurgeableMode}。
+     *
+     * 关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，
+     * 应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放该计数。
+     * 系统保留原始图片数据和解码选项，不记录后续对PixelMap内容的编辑。
+     * @syscap SystemCapability.Multimedia.Image.ImageSource
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    purgeableMode?: PurgeableMode;
 
     /**
      * 画质效果等级。
@@ -4708,8 +4784,6 @@ declare namespace image {
    *     <br>3. image.AllocatorType.SHARE_MEMORY：UNKNOWN、RGBA_1010102、YCBCR_P010、YCRCB_P010和ASTC_4x4不支持共享内存，其余格式支持。
    * @returns { Promise<PixelMap> } Promise对象，返回创建的PixelMap对象，接口调用失败时会抛出异常。
    * @throws { BusinessError } 7600201 - Unsupported operation.
-   * @throws { BusinessError } 7600301 - Memory alloc failed.
-   * @throws { BusinessError } 7600302 - Memory copy failed.
    * @syscap SystemCapability.Multimedia.Image.Core
    * @since 20 dynamic
    * @since 23 static
@@ -4742,8 +4816,6 @@ declare namespace image {
    *     <br>3. image.AllocatorType.SHARE_MEMORY：UNKNOWN、RGBA_1010102、YCBCR_P010、YCRCB_P010和ASTC_4x4不支持共享内存，其余格式支持。
    * @returns { PixelMap } 返回创建的PixelMap对象，接口调用失败时会抛出异常。
    * @throws { BusinessError } 7600201 - Unsupported operation.
-   * @throws { BusinessError } 7600301 - Memory alloc failed.
-   * @throws { BusinessError } 7600302 - Memory copy failed.
    * @syscap SystemCapability.Multimedia.Image.Core
    * @since 20 dynamic
    * @since 23 static
@@ -4821,7 +4893,6 @@ declare namespace image {
    *     <br>3. image.AllocatorType.SHARE_MEMORY：UNKNOWN、RGBA_1010102、YCBCR_P010、YCRCB_P010和ASTC_4x4不支持共享内存，其余格式支持。
    * @returns { PixelMap } 返回创建的PixelMap对象，接口调用失败时会抛出异常。
    * @throws { BusinessError } 7600201 - Unsupported operation.
-   * @throws { BusinessError } 7600301 - Memory alloc failed.
    * @syscap SystemCapability.Multimedia.Image.Core
    * @since 20 dynamic
    * @since 23 static
@@ -5640,6 +5711,98 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
    * @since 23 static
    */
   interface PixelMap {
+    /**
+     * 查询PixelMap是否关联可回收内存（purgeable memory）。
+     * 已关联可回收内存或正在重建时，将返回true，与Pin计数以及PixelMap内容是否被回收无关；未关联可回收内存时，将返回false。
+     * 此接口不执行Pin或重建，也不判断PixelMap内容是否被回收。查询结果仅表示查询时刻的关联状态，不能替代Pin操作。
+     * @returns { boolean } 已关联可回收内存时返回true；PixelMap未关联可回收内存或功能未启用时返回false。
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600309 - Failed to query the purgeable association status of the PixelMap.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isPurgeable(): boolean;
+
+    /**
+     * 对PixelMap关联的可回收内存（purgeable memory）执行Pin操作，使PixelMap内容在Pin计数降为0之前不会被系统回收。
+     * 如果PixelMap内容已被系统回收，则先同步重建；调用成功后，PixelMap内容可正常访问。解码时的关联条件见{@link image.DecodingOptions.purgeableMode}。
+     *
+     * 每次成功调用使Pin计数加1，使用结束后应调用一次{@link image.PixelMap.unpinPurgeableMemory}释放本次增加的Pin引用。
+     * Pin/Unpin不提供PixelMap访问互斥锁，也不能替代{@link image.PixelMap.release()}。
+     *
+     * 此接口同步执行，重建可能阻塞UI线程。
+     *
+     * PixelMap未关联可回收内存、系统未启用可回收内存功能，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
+     *
+     * 内容保护或重建失败时抛出7600307错误码，此时不得访问未受保护的PixelMap内容。
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap is not associated with purgeable memory.
+     *     <br>2. Purgeable support is disabled.
+     *     <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    pinPurgeableMemory(): void;
+
+    /**
+     * 对PixelMap的可回收内存（purgeable memory）执行Unpin操作，使Pin计数减1。
+     * 计数降为0后，系统可以在内存压力下回收PixelMap内存，但不表示会立即回收。
+     *
+     * 应在停止读写PixelMap内容后调用。解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。
+     * 此操作不释放PixelMap对象；计数降为0后不得读写未受保护的PixelMap内容。
+     *
+     * 此接口同步执行。
+     *
+     * Pin计数已经为0时，抛出7600308错误码，计数不变。
+     * PixelMap未关联可回收内存、系统未启用可回收内存功能，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap is not associated with purgeable memory.
+     *     <br>2. Purgeable support is disabled.
+     *     <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+     * @throws { BusinessError } 7600308 - Failed to unpin purgeable PixelMap memory.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    unpinPurgeableMemory(): void;
+
+    /**
+     * 取消PixelMap与可回收内存（purgeable memory）的关联，将PixelMap内存转换为非可回收内存，并释放用于重建的资源。
+     * 取消关联时会按需恢复PixelMap内容。成功后，{@link image.PixelMap.isPurgeable}返回false，
+     * 该PixelMap不能再次关联可回收内存，Pin/Unpin抛出7600201错误码。
+     *
+     * 调用方无需先调用Pin，也无需先将Pin计数减至0；成功后无需再调用Unpin。
+     * 此操作保留PixelMap对象及其内存，不替代{@link image.PixelMap.release()}。
+     * 对未关联可回收内存的PixelMap调用本接口，直接成功，不执行额外操作。
+     *
+     * 此接口同步执行，恢复内容可能阻塞UI线程。
+     *
+     * 在重建回调中，同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
+     * 取消关联过程中，系统Pin或PixelMap内容恢复失败时，抛出7600307错误码；
+     * 此时保留可回收内存的关联及重建资源，调用方可以重试。
+     * @throws { BusinessError } 7600105 - PixelMap has been released.
+     * @throws { BusinessError } 7600106 - PixelMap has been passed to another thread.
+     * @throws { BusinessError } 7600107 - PixelMap NAPI operation failed.
+     * @throws { BusinessError } 7600201 - Unsupported operation. The API is called on the PixelMap being rebuilt
+     *     from its rebuild callback on the same thread.
+     * @throws { BusinessError } 7600307 - Failed to pin purgeable PixelMap memory.
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    disablePurgeable(): void;
+
     /**
      * 图像像素是否可被编辑。true表示可被编辑，false表示不可被编辑。为false时，图像的渲染和传输性能更好。
      *
@@ -6478,7 +6641,10 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * 将HDR的图像内容转换为SDR的图像内容。使用Promise异步回调。
      *
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 62980137 - Invalid image operation.
+     * @throws { BusinessError } 62980137 - Invalid image operation. Possible reasons:
+     *     1.The current PixelMap is not an HDR image. 2.The image memory is not of DMA allocation type. 
+     *     3.The PixelMap format is ASTC or Y8. 4.The PixelMap is no longer editable. 
+     *     5.Insufficient system memory. 6.Internal data exception in the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 12 dynamic
      * @since 23 static
@@ -6786,20 +6952,26 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+     * > - 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。默认值为AntiAliasingLevel.NONE。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is 0.
+     *     <br>2. x or y is not a finite value in the float range.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -6814,19 +6986,25 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+     * > - 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。默认值为AntiAliasingLevel.NONE。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is 0.
+     *     <br>2. x or y is not a finite value in the float range.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -6907,7 +7085,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } level - 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。
+     * @param { AntiAliasingLevel } level - 采用的缩放算法。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types. 3.Parameter verification failed.
@@ -6931,7 +7110,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } level - 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。
+     * @param { AntiAliasingLevel } level - 采用的缩放算法。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types. 3.Parameter verification failed.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
@@ -6948,14 +7128,21 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+     * > - 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+     * > - 该接口不支持YUV格式的PixelMap。
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法，默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法，默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @returns { Promise<PixelMap> } Promise对象，返回缩放后的PixelMap。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回未经缩放的PixelMap，
+     *     其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时返回。
+     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
+     *     <br>4. The PixelMap format is not supported.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 18 dynamic
@@ -6968,14 +7155,21 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+     * > - 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+     * > - 该接口不支持YUV格式的PixelMap。
      *
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法，默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。
-     * @returns { PixelMap } 成功同步返回缩放后的PixelMap对象，失败抛出异常。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法，默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
+     * @returns { PixelMap } 成功则同步返回缩放后的PixelMap对象；
+     *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回未经缩放的PixelMap，
+     *     其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时抛出。
+     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
+     *     <br>4. The PixelMap format is not supported.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 18 dynamic
@@ -6991,20 +7185,32 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
      * > - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：
      * 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } x - 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。
      *     <br>取值为负数时，平移的效果等同于裁剪掉自图像左侧起的x列像素。
      * @param { double } y - 纵向平移的距离。方向为正数向下，负数向上。取值范围是(-图像高度, +∞)。单位：像素（px）。
      *     <br>取值为负数时，平移的效果等同于裁剪掉自图像上方起的y行像素。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is not a finite value in the float range.
+     *     <br>2. In YUV or ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0.
+     *     <br>3. In ASTC format, the parameters cause the width or height after translation to be beyond the
+     *     int32 range.
+     *     <br>4. In YUV format, x and y are both 0 after the fractional part is discarded, or the width or
+     *     height after translation exceeds one quarter of the maximum int32 value.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
+     *     <br>3. In non-YUV, non-ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0, or beyond the int32 range.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7022,19 +7228,31 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
      * > - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：
      * 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } x - 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。
      *     <br>取值为负数时，平移的效果等同于裁剪掉自图像左侧起的x列像素。
      * @param { double } y - 纵向平移的距离。方向为正数向下，负数向上。取值范围是(-图像高度, +∞)。单位：像素（px）。
      *     <br>取值为负数时，平移的效果等同于裁剪掉自图像上方起的y行像素。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is not a finite value in the float range.
+     *     <br>2. In YUV or ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0.
+     *     <br>3. In ASTC format, the parameters cause the width or height after translation to be beyond the
+     *     int32 range.
+     *     <br>4. In YUV format, x and y are both 0 after the fractional part is discarded, or the width or
+     *     height after translation exceeds one quarter of the maximum int32 value.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
+     *     <br>3. In non-YUV, non-ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0, or beyond the int32 range.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7122,20 +7340,28 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；
-     * [YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } angle - 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     *     Possible cause: angle is not a finite value in the float range.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7150,19 +7376,27 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；
-     * [YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
+     * > - 本接口不支持被Y8格式的PixelMap调用。
      *
      * @param { double } angle - 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     *     Possible cause: angle is not a finite value in the float range.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7177,8 +7411,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；
-     * [YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotate()]{@link image.PixelMap.applyRotate}代替，以获得更完善的异常处理能力。
      *
@@ -7198,8 +7436,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；
-     * [YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotate()]{@link image.PixelMap.applyRotate}代替，以获得更完善的异常处理能力。
      *
@@ -7219,8 +7461,12 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；
-     * [YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+     * > - 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，
+     *     超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+     * > - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。
+     *     入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+     *     入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+     *     入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
      * > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
      * > - 从API版本26.0.0开始，建议使用[applyRotateSync()]{@link image.PixelMap.applyRotateSync}代替，以获得更完善的异常处理能力。
      *
@@ -7239,11 +7485,16 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     /**
      * 根据指定的水平或垂直翻转条件对PixelMap进行翻转。使用Promise异步回调。
      *
+     * > **说明：**
+     * >
+     * > 本接口不支持被Y8格式的PixelMap调用。
+     *
      * @param { boolean } horizontal - 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。
      * @param { boolean } vertical - 是否进行垂直翻转。true表示进行垂直翻转，false表示不进行垂直翻转。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
@@ -7261,10 +7512,15 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     /**
      * 根据指定的水平或垂直翻转条件对PixelMap进行翻转。同步返回结果。
      *
+     * > **说明：**
+     * >
+     * > 本接口不支持被Y8格式的PixelMap调用。
+     *
      * @param { boolean } horizontal - 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。
      * @param { boolean } vertical - 是否进行垂直翻转。true表示进行垂直翻转，false表示不进行垂直翻转。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
@@ -7340,14 +7596,22 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     /**
      * 根据指定的区域信息对PixelMap进行裁剪。使用Promise异步回调。
      *
-     * @param { Region } region - 裁剪的区域，区域范围不能超过图片的宽高。单位：像素（px）。
+     * > **说明：**
+     * >
+     * > 本接口不支持被Y8格式的PixelMap调用。
+     *
+     * @param { Region } region - 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。
+     *     <br>YUV格式下，区域的宽高必须大于等于2×2。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
+     *     <br>3. In ASTC format, the specified region is invalid or out of range of the current PixelMap.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600204 - The specified region is invalid or out of range.
+     * @throws { BusinessError } 7600204 - In non-ASTC formats, the specified region is invalid or out of
+     *     the range of the current PixelMap.
      * @throws { BusinessError } 7600301 - Failed to allocate memory.
      *     Possible causes: 1. Failed to process pixel data. 2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -7362,13 +7626,21 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     /**
      * 根据指定的区域信息对PixelMap进行裁剪。同步返回结果。
      *
-     * @param { Region } region - 裁剪的区域，区域范围不能超过图片的宽高。单位：像素（px）。
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * > **说明：**
+     * >
+     * > 本接口不支持被Y8格式的PixelMap调用。
+     *
+     * @param { Region } region - 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。
+     *     <br>YUV格式下，区域的宽高必须大于等于2×2。
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
+     *     <br>3. In ASTC format, the specified region is invalid or out of range of the current PixelMap.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600204 - The specified region is invalid or out of range.
+     * @throws { BusinessError } 7600204 - In non-ASTC formats, the specified region is invalid or out of
+     *     the range of the current PixelMap.
      * @throws { BusinessError } 7600301 - Failed to allocate memory.
      *     Possible causes: 1. Failed to process pixel data. 2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -7441,6 +7713,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @returns { colorSpaceManager.ColorSpaceManager } 图像色彩空间信息。如果图像不含色彩空间信息，则会抛出异常。
      * @throws { BusinessError } 62980101 - The image data is abnormal.
      * @throws { BusinessError } 62980103 - The image data is not supported.
+     *     Possible cause: No color space is set for the PixelMap.
      * @throws { BusinessError } 62980115 - Invalid image parameter.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @crossplatform [since 11]
@@ -7772,17 +8045,30 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 该接口不会拷贝原图像的EXIF信息。
+     * > - 该接口不会拷贝原图像的EXIF信息。
+     * > - 该接口不支持YUV格式的PixelMap。
      *
-     * @param { Region } region - 裁剪的区域。取值范围不能超过图片的宽和高。单位：像素（px）。
+     * @param { Region } region - 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。
-     * @returns { PixelMap } 成功则同步返回裁剪并缩放后的PixelMap对象，失败则抛出异常。
-     * @throws { BusinessError } 7600201 - The PixelMap has been released.
-     * @throws { BusinessError } 7600204 - Invalid region.
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
+     * @returns { PixelMap } 成功则同步返回裁剪并缩放后的PixelMap对象；
+     *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回已裁剪但未经缩放的PixelMap，
+     *     其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时抛出。
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap has been released.
+     *     <br>2. The PixelMap is used across threads.
+     *     <br>3. The number of arguments is invalid, or x, y, or level is invalid.
+     * @throws { BusinessError } 7600204 - Invalid region. Possible causes:
+     *     <br>1. The specified region is invalid or cannot be cropped from the source PixelMap.
+     *     <br>2. The PixelMap has been locked.
+     *     <br>3. The crop operation fails, for example because memory allocation for the crop operation
+     *     fails or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
-     * @throws { BusinessError } 7600301 - Memory alloc failed.
+     * @throws { BusinessError } 7600301 - Memory allocation, data copying, or size validation failed when
+     *     creating the copy of the source PixelMap (for example, the byte count exceeds the upper limit, or
+     *     copying the pixel data fails).
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 22 dynamic
      * @since 23 static
@@ -7794,17 +8080,30 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * > **说明：**
      * >
-     * > 该接口不会拷贝原图像的EXIF信息。
+     * > - 该接口不会拷贝原图像的EXIF信息。
+     * > - 该接口不支持YUV格式的PixelMap。
      *
-     * @param { Region } region - 裁剪的区域。取值范围不能超过图片的宽和高。单位：像素（px）。
+     * @param { Region } region - 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。
      * @param { double } x - 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
      * @param { double } y - 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。
-     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。
+     * @param { AntiAliasingLevel } [level] - 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。
+     *     <br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。
      * @returns { Promise<PixelMap> } Promise对象，返回裁剪并缩放后的PixelMap。
-     * @throws { BusinessError } 7600201 - The PixelMap has been released.
-     * @throws { BusinessError } 7600204 - Invalid region.
+     *     如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回已裁剪但未经缩放的PixelMap，
+     *     其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时返回。
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap has been released.
+     *     <br>2. The PixelMap is used across threads.
+     *     <br>3. The number of arguments is invalid, or x, y, or level is invalid.
+     * @throws { BusinessError } 7600204 - Invalid region. Possible causes:
+     *     <br>1. The specified region is invalid or cannot be cropped from the source PixelMap.
+     *     <br>2. The PixelMap has been locked.
+     *     <br>3. The crop operation fails, for example because memory allocation for the crop operation
+     *     fails or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
-     * @throws { BusinessError } 7600301 - Memory alloc failed.
+     * @throws { BusinessError } 7600301 - Memory allocation, data copying, or size validation failed when
+     *     creating the copy of the source PixelMap (for example, the byte count exceeds the upper limit, or
+     *     copying the pixel data fails).
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 22 dynamic
      * @since 23 static
@@ -8082,6 +8381,30 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @since 26.0.1 dynamic&static
      */
     setMainPixelmap(pixelmap: PixelMap): void;
+
+    /**
+     * 获取主图的XMP元数据对象。
+     *
+     * @returns { Promise<XMPMetadata | undefined> } Promise对象，返回{@link XMPMetadata}对象，
+     *     若XMP元数据不存在，则返回undefined。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getXMPMetadata(): Promise<XMPMetadata | undefined>;
+
+    /**
+     * 设置主图的XMP元数据对象。
+     * 若要将XMP元数据持久化到输出文件中，请在编码时将[PackingOption.needsPackXMP]{@link image.PackingOption.needsPackXMP}
+     * 设置为true。
+     *
+     * @param { XMPMetadata } xmpMetadata - 表示要设置的XMP元数据对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setXMPMetadata(xmpMetadata: XMPMetadata): Promise<void>;
   }
 
   /**
@@ -8375,6 +8698,30 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     acquirePixelmap(): PixelMap | null;
 
     /**
+     * 获取辅助图的XMP元数据对象。
+     *
+     * @returns { Promise<XMPMetadata | undefined> } Promise对象，返回{@link XMPMetadata}对象，
+     *     若XMP元数据不存在，则返回undefined。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getXMPMetadata(): Promise<XMPMetadata | undefined>;
+
+    /**
+     * 设置辅助图的XMP元数据对象。
+     * 若要将XMP元数据持久化到输出文件中，请在编码时将[PackingOption.needsPackXMP]{@link image.PackingOption.needsPackXMP}
+     * 设置为true。
+     *
+     * @param { XMPMetadata } xmpMetadata - 表示要设置的XMP元数据对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setXMPMetadata(xmpMetadata: XMPMetadata): Promise<void>;
+
+    /**
      * 释放辅助图对象，无返回值。
      * 
      * 由于图片占用内存较大，所以当AuxiliaryPicture对象使用完成后，应主动调用该方法，及时释放内存。
@@ -8495,6 +8842,20 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @since 26.0.1 dynamic&static
      */
     MEL_MAP = 12,
+
+    /**
+     * 视差图（Disparity Map）。
+     * 
+     * 用于存储每个像素在双目/多视图图像间的水平位置偏移量（视差），其值与像素到摄像头的距离成反比，
+     * 视差越大表示物体越近，视差越小表示越远，结合相机基线与焦距可转换为深度图。
+     * 
+     * 可用于立体匹配、深度估计、3D重建、背景分离和场景理解等任务。
+     * 
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DISPARITY_MAP = 13
   }
 
   /**
@@ -14039,12 +14400,22 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
    */
   class XMPMetadata {
     /**
+     * 创建一个空的[XMPMetadata]{@link image.XMPMetadata}实例。
+     *
+     * @returns { XMPMetadata } 返回XMPMetadata的实例。
+     * @syscap SystemCapability.Multimedia.Image.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    static createInstance(): XMPMetadata;
+
+    /**
      * Register a new namespace according to the xml namespace and prefix.
      *
      * @param { XMPNamespace } xmpNamespace - The xmp namespace.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Invalid namespace format.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Invalid namespace format.
      *     2. The uri is already registered. 3. The prefix is already registered.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14060,7 +14431,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } [value] - The specified value. If this parameter is not specified, the default value is empty.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid. 3. The path does not match the type. 4. The value is invalid for the type.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14073,7 +14444,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { string } path - The specified path of the target XMP tag.(e.g., "dc:title").
      * @returns { Promise<XMPTag | null> } Promise used to return the XMP tag.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14087,7 +14458,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } path - The specified path of the target XMP tag.(e.g., "dc:title").
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14103,7 +14474,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } [rootPath] - Enumerate root path. If this parameter is not specified, the default value is root
      *     path.
      * @param { XMPEnumerateOptions } [options] - XMP enumerate option.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The rootPath syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14122,7 +14493,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     path.
      * @param { XMPEnumerateOptions } [options] - XMP enumerate option.
      * @returns { Promise<Record<string, XMPTag>> } A Promise instance used to return all XMP tags.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The rootPath syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -14136,7 +14507,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { ArrayBuffer } buffer - blob data.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. The buffer is empty or invalid.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. The buffer is empty or invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @since 26.0.0 dynamic&static

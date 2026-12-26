@@ -118,6 +118,10 @@ declare enum ToggleType {
 /**
  * Switch类型的样式。
  *
+ * > **说明：**
+ * >
+ * > 与systemMaterial系统材质同时设置时，请参考组件开篇说明及通用系统材质属性文档。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -408,6 +412,10 @@ declare class ToggleAttribute extends CommonMethod<ToggleAttribute> {
 
   /**
    * 设置Switch类型的样式。仅当type为ToggleType.Switch生效。
+   *
+   * > **说明：**
+   * >
+   * > 与systemMaterial系统材质同时设置时，请参考组件开篇说明及通用系统材质属性文档。
    *
    * @param { SwitchStyle } value - Switch样式风格。
    * @returns { ToggleAttribute }

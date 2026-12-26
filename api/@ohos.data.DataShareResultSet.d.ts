@@ -385,5 +385,40 @@ export default interface DataShareResultSet {
    * @since 23 static
    */
   getDataType(columnIndex: int): DataType;
+
+  /**
+   * Obtains the values of all columns in the specified rows. Calling getRows will automatically move the current row
+   * of the result set to the row following the last fetched row.
+   *
+   * @param { int } maxCount - Indicates the maximum number of rows to obtain.
+   * @param { int } position - Indicates the starting position to obtain data. It must be a non-negative integer.
+   *                            If not specified, data is obtained starting from the current row.
+   * @returns { Promise<ValuesBucket[]> } Returns the values of all columns of the specified rows.
+   * @throws { BusinessError } 202 - Not System Application.
+   * @throws { BusinessError } 15600000 - Internal error. Possible causes: System error.
+   * @throws { BusinessError } 15600001 - The DataShareResultSet instance is already closed.
+   * @throws { BusinessError } 15600002 - The DataShareResultSet is empty or the row index is out of bounds.
+   * @throws { BusinessError } 15600003 - Invalid arguments. Possible causes: The input arguments are out of the valid range.
+   * @syscap SystemCapability.DistributedDataManager.DataShare.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  getRows(maxCount: int, position?: int): Promise<ValuesBucket[]>;
+
+  /**
+   * Obtains the values of all columns in the current row.
+   *
+   * @returns { ValuesBucket } Returns the values of all columns in the current row.
+   * @throws { BusinessError } 202 - Not System Application.
+   * @throws { BusinessError } 15600000 - Internal error. Possible causes: System error.
+   * @throws { BusinessError } 15600001 - The DataShareResultSet instance is already closed.
+   * @throws { BusinessError } 15600002 - The DataShareResultSet is empty or the row index is out of bounds.
+   * @syscap SystemCapability.DistributedDataManager.DataShare.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  getRow(): ValuesBucket;
 }
 

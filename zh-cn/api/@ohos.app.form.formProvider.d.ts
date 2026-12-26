@@ -397,7 +397,7 @@ declare namespace formProvider {
          <br>- ohos.extra.param.key.form_dimension: [卡片尺寸]{@link @ohos.app.form.formInfo:formInfo.FormDimension}。
          <br>- ohos.extra.param.key.form_name: 卡片名称。
          <br>- ohos.extra.param.key.module_name: 卡片所属的模块名称。
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
@@ -520,15 +520,7 @@ declare namespace formProvider {
    *
    * @param { string } formId - 卡片标识。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
-   *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
-   * @throws { BusinessError } 16500050 - IPC connection error.
-   * @throws { BusinessError } 16500060 - Service connection error.
-   * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
-   * @throws { BusinessError } 16501001 - The ID of the form to be operated does not exist.
-   * @throws { BusinessError } 16501003 - The form cannot be operated by the current application.
-   * @throws { BusinessError } 16501011 - The form cannot support this operation.
    * @syscap SystemCapability.Ability.Form
    * @atomicservice
    * @since 20 dynamic
@@ -614,7 +606,7 @@ declare namespace formProvider {
    *
    * @permission ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
    * @param { formInfo.PublishFormCrossBundleControlCallback } callback - 跨应用加桌管控的回调函数。
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -629,7 +621,7 @@ declare namespace formProvider {
    *
    * @permission ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
    * @param { formInfo.PublishFormCrossBundleControlCallback } [callback] - 跨应用加桌管控的回调函数，不传则取消所有已订阅的回调。
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form

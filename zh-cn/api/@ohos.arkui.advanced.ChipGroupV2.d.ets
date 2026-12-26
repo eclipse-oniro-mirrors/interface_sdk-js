@@ -59,7 +59,7 @@ import {
 import uiMaterial from './@ohos.arkui.uiMaterial';
 
 /**
- * ChipGroupV2ItemConfig定义每个ChipV2的非通用属性配置。
+ * ChipGroupV2ItemConfig定义每个ChipV2的特定属性配置。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -224,6 +224,9 @@ export interface ChipGroupV2ItemConfig {
 
 /**
  * ChipGroupV2Item定义了ChipGroupV2组件中的单个操作块项。
+ * > **说明：**
+ * >
+ * > 1. 如果需要在显示后缀图标（suffixIcon或suffixSymbolIcon）的同时支持关闭功能，建议在suffixIcon或suffixSymbolIcon的点击事件中实现删除逻辑，或使用其他交互方式替代。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -234,10 +237,8 @@ export interface ChipGroupV2ItemConfig {
 @ObservedV2
 export declare class ChipGroupV2Item {
   /**
-   * 前缀Image图标属性，用于在ChipV2文本前显示Image图标。当需要在ChipV2左侧显示图标标识时设置此属性。
-   *
-   * 默认值：没有前缀Image图标。
-   *
+   * 前缀Image图标属性，用于在ChipV2文本前显示Image图标。当需要在ChipV2左侧显示图标标识时设置此属性。<br/>
+   * 默认值：没有前缀Image图标。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -250,10 +251,8 @@ export declare class ChipGroupV2Item {
   public prefixIcon?: ChipV2PrefixImageIcon;
 
   /**
-   * 前缀Symbol图标属性，用于在ChipV2文本前显示Symbol图标。当需要在ChipV2左侧显示Symbol图标标识时设置此属性。
-   *
-   * 默认值：没有前缀Symbol图标。
-   *
+   * 前缀Symbol图标属性，用于在ChipV2文本前显示Symbol图标。当需要在ChipV2左侧显示Symbol图标标识时设置此属性。<br/>
+   * 默认值：没有前缀Symbol图标。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -278,10 +277,8 @@ export declare class ChipGroupV2Item {
   public label: ChipV2Label;
 
   /**
-   * 后缀Image图标属性，用于在ChipV2文本后显示Image图标。设置该属性时，allowClose属性将不生效。
-   *
-   * 默认值：不显示后缀Image图标。
-   *
+   * 后缀Image图标属性，用于在ChipV2文本后显示Image图标。设置该属性时，allowClose属性将不生效。<br/>
+   * 默认值：不显示后缀Image图标。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -294,10 +291,8 @@ export declare class ChipGroupV2Item {
   public suffixIcon?: ChipV2SuffixImageIcon;
 
   /**
-   * 后缀Symbol图标属性，用于在ChipV2文本后显示Symbol图标。设置该属性时，allowClose属性将不生效。
-   *
-   * 默认值：不显示后缀Symbol图标。
-   *
+   * 后缀Symbol图标属性，用于在ChipV2文本后显示Symbol图标。设置该属性时，allowClose属性将不生效。<br/>
+   * 默认值：不显示后缀Symbol图标。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -310,11 +305,10 @@ export declare class ChipGroupV2Item {
   public suffixSymbolIcon?: ChipV2SuffixSymbolIcon;
 
   /**
-   * 关闭图标是否显示。取值原则：true表示关闭图标显示，false表示关闭图标不显示。当传入suffixIcon或suffixSymbolIcon参数时，allowClose不生效；未传入suffixIcon和
-   * suffixSymbolIcon参数时，allowClose决定是否显示关闭图标。
-   *
-   * 默认值：false
-   *
+   * 关闭图标是否显示。取值原则：true表示关闭图标显示，false表示关闭图标不显示。
+   * 当传入suffixIcon或suffixSymbolIcon参数时，allowClose不生效；未传入suffixIcon和suffixSymbolIcon参数时，
+   * allowClose决定是否显示关闭图标。<br/>
+   * 默认值：false<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -327,14 +321,11 @@ export declare class ChipGroupV2Item {
   public allowClose?: boolean;
 
   /**
-   * 关闭图标的配置，包括无障碍属性配置。当需要自定义关闭图标的大小或无障碍属性时设置此属性。
-   *
-   * 默认值：
-   *
-   * - fontSize默认值：size为ChipV2Size.SMALL时，默认值为`$r('sys.float.chip_small_font_size')`；其他情况默认值为
-   * `$r('sys.float.chip_normal_font_size')`。
-   * - 无障碍默认值：无无障碍描述。
-   *
+   * 关闭图标的配置，包括无障碍属性配置。当需要自定义关闭图标的大小或无障碍属性时设置此属性。<br/>
+   * 默认值：<br/>
+   * - fontSize默认值：size为ChipV2Size.SMALL时，默认值为`$r('sys.float.chip_small_font_size')`；
+   * 其他情况默认值为`$r('sys.float.chip_normal_font_size')`。<br/>
+   * - 无障碍默认值：无无障碍描述。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -347,12 +338,10 @@ export declare class ChipGroupV2Item {
   public closeIcon?: ChipV2CloseConfig;
 
   /**
-   * ChipGroupV2中ChipV2项的无障碍描述。此描述用于向用户详细解释ChipGroupV2中ChipV2项，开发人员应为ChipGroupV2中ChipV2项的属性提供较为详尽的文本说明，以协助用户理解即将执行的操作及
-   * 其可能产生的结果，特别是当这些结果无法仅从ChipGroupV2中ChipV2项的属性和无障碍文本中直接获知时。如果ChipGroupV2中ChipV2项同时具备文本属性和无障碍说明属性，当ChipGroupV2中ChipV2
-   * 项被选中时，系统将首先播报ChipGroupV2中ChipV2项的文本属性，随后播报无障碍说明属性的内容。
-   *
-   * 默认值：空字符串。
-   *
+   * 无障碍描述。用于向用户详细解释组件，开发人员应为该属性提供详尽的文本说明，以协助用户理解操作及其可能结果，
+   * 特别是当这些结果无法仅从组件的属性和无障碍文本中直接获知时。如果组件同时具备文本属性和无障碍说明属性，
+   * 当组件被选中时，系统将首先播报组件的文本属性，随后播报无障碍说明属性的内容。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -365,22 +354,14 @@ export declare class ChipGroupV2Item {
   public accessibilityDescription?: ResourceStr;
 
   /**
-   * ChipGroupV2中ChipV2项无障碍重要性。用于控制ChipGroupV2中ChipV2项是否可被无障碍辅助服务所识别。
-   *
-   * 支持的值为：
-   *
-   * "auto"：ChipGroupV2中ChipV2项会转换为"yes"。
-   *
-   * "yes"：ChipGroupV2中ChipV2项可被无障碍辅助服务所识别。
-   *
-   * "no"：ChipGroupV2中ChipV2项不可被无障碍辅助服务所识别。
-   *
-   * "no-hide-descendants"：ChipGroupV2中ChipV2项及其所有子组件不可被无障碍辅助服务所识别。
-   * 
-   * 传入不在支持范围内的值时，按默认值处理。
-   *
-   * 默认值："auto"
-   *
+   * 无障碍重要性。用于控制组件是否可被无障碍辅助服务所识别。<br/>
+   * 支持的值为：<br/>
+   * "auto"：当前组件会转换为"yes"。<br/>
+   * "yes"：当前组件可被无障碍辅助服务所识别。<br/>
+   * "no"：当前组件不可被无障碍辅助服务所识别。<br/>
+   * "no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。<br/>
+   * 传入不在支持范围内的值时，按默认值处理。<br/>
+   * 默认值："auto"<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default auto
@@ -407,7 +388,7 @@ export declare class ChipGroupV2Item {
 }
 
 /**
- * ChipGroupV2Items定义了ChipGroupV2项的数组类。
+ * ChipGroupV2Items定义了ChipGroupV2项的数组类，继承自Array<[ChipGroupV2Item]{@link @ohos.arkui.advanced.ChipGroupV2#ChipGroupV2Item}>。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -442,10 +423,8 @@ export declare class ChipGroupV2Items extends Array<ChipGroupV2Item> {
 export interface ChipGroupV2ItemStyleConfig {
 
   /**
-   * ChipV2尺寸，使用时需要从ChipV2组件引入ChipV2Size类型。
-   *
-   * 默认值：ChipV2Size.NORMAL
-   *
+   * ChipV2尺寸，使用时需要从ChipV2组件引入ChipV2Size类型。<br/>
+   * 默认值：ChipV2Size.NORMAL<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -457,10 +436,8 @@ export interface ChipGroupV2ItemStyleConfig {
   size?: ChipV2Size | SizeT<LengthMetrics>;
 
   /**
-   * ChipV2背景颜色。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_button_normal')
-   *
+   * ChipV2背景颜色。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_button_normal')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -472,10 +449,8 @@ export interface ChipGroupV2ItemStyleConfig {
   backgroundColor?: ColorMetrics;
 
   /**
-   * ChipV2文字颜色。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_text_primary')
-   *
+   * ChipV2文字颜色。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_text_primary')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -487,10 +462,8 @@ export interface ChipGroupV2ItemStyleConfig {
   fontColor?: ColorMetrics;
 
   /**
-   * ChipV2选中时的文字颜色。设置后，当ChipV2被选中时，label文本会显示此颜色，替代未选中状态下的fontColor。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_text_primary_contrary')
-   *
+   * ChipV2选中时的文字颜色。设置后，当ChipV2被选中时，label文本会显示此颜色，替代未选中状态下的fontColor。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_text_primary_contrary')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -502,10 +475,8 @@ export interface ChipGroupV2ItemStyleConfig {
   selectedFontColor?: ColorMetrics;
 
   /**
-   * ChipV2选中时的背景颜色。设置后，当ChipV2被选中时，背景会填充此颜色，替代未选中状态下的backgroundColor。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_emphasize')
-   *
+   * ChipV2选中时的背景颜色。设置后，当ChipV2被选中时，背景会填充此颜色，替代未选中状态下的backgroundColor。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_emphasize')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -517,11 +488,12 @@ export interface ChipGroupV2ItemStyleConfig {
   selectedBackgroundColor?: ColorMetrics;
 
   /**
-   * 设置组件系统材质样式。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
-   * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
-   * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
-   * [materialFilter]{@link CommonMethod#materialFilter}。
-   *
+   * 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，
+   * 沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色
+   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}()、边框颜色
+   * [borderColor]{@link CommonMethod#borderColor}()、边框宽度[borderWidth]{@link CommonMethod#borderWidth}()、
+   * 阴影[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}()效果、
+   * 材质层滤镜效果[materialFilter]{@link CommonMethod#materialFilter}()。<br/>
    * 默认值：undefined，不应用材质样式。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -533,12 +505,13 @@ export interface ChipGroupV2ItemStyleConfig {
   backgroundSystemMaterial?: uiMaterial.Material;
 
   /**
-   * 设置组件选中状态下的系统材质样式。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。不同材质具有不同的效果，能够影响组件的背景色
-   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
-   * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
-   * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
-   * [materialFilter]{@link CommonMethod#materialFilter}。
-   *
+   * 设置组件选中状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，
+   * 沉浸光感效果才会生效。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。
+   * 不同材质具有不同的效果，能够影响组件的背景色
+   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}()、边框颜色
+   * [borderColor]{@link CommonMethod#borderColor}()、边框宽度[borderWidth]{@link CommonMethod#borderWidth}()、
+   * 阴影[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}()效果、
+   * 材质层滤镜效果[materialFilter]{@link CommonMethod#materialFilter}()。<br/>
    * 默认值：undefined，不应用材质样式。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -563,7 +536,7 @@ export interface ChipGroupV2ItemStyleConfig {
 }
 
 /**
- * ChipGroupV2ItemStyleConfig定义了ChipV2的共通属性配置。
+ * ChipGroupV2ItemStyle定义了ChipV2的共通属性类。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -574,10 +547,8 @@ export interface ChipGroupV2ItemStyleConfig {
 @ObservedV2
 export declare class ChipGroupV2ItemStyle {
   /**
-   * ChipV2尺寸，使用时需要从ChipV2组件引入ChipV2Size类型。
-   *
-   * 默认值：ChipV2Size.NORMAL
-   *
+   * ChipV2尺寸。<br/>
+   * 默认值：ChipV2Size.NORMAL<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -589,10 +560,8 @@ export declare class ChipGroupV2ItemStyle {
   @Trace
   public size?: ChipV2Size | SizeT<LengthMetrics>;
   /**
-   * ChipV2背景颜色。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_button_normal')
-   *
+   * ChipV2背景颜色。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_button_normal')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -605,10 +574,8 @@ export declare class ChipGroupV2ItemStyle {
   public backgroundColor?: ColorMetrics;
 
   /**
-   * ChipV2文字颜色。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_text_primary')
-   *
+   * ChipV2文字颜色。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_text_primary')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -621,10 +588,8 @@ export declare class ChipGroupV2ItemStyle {
   public fontColor?: ColorMetrics;
 
   /**
-   * ChipV2选中时的文字颜色。设置后，当ChipV2被选中时，label文本会显示此颜色，替代未选中状态下的fontColor。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_text_primary_contrary')
-   *
+   * ChipV2选中时的文字颜色。设置后，当ChipV2被选中时，label文本会显示此颜色，替代未选中状态下的fontColor。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_text_primary_contrary')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -637,10 +602,8 @@ export declare class ChipGroupV2ItemStyle {
   public selectedFontColor?: ColorMetrics;
 
   /**
-   * ChipV2选中时的背景颜色。设置后，当ChipV2被选中时，背景会填充此颜色，替代未选中状态下的backgroundColor。
-   *
-   * 默认值：$r('sys.color.ohos_id_color_emphasize')
-   *
+   * ChipV2选中时的背景颜色。设置后，当ChipV2被选中时，背景会填充此颜色，替代未选中状态下的backgroundColor。<br/>
+   * 默认值：$r('sys.color.ohos_id_color_emphasize')<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -653,11 +616,12 @@ export declare class ChipGroupV2ItemStyle {
   public selectedBackgroundColor?: ColorMetrics;
 
   /**
-   * 设置组件系统材质样式。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
-   * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
-   * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
-   * [materialFilter]{@link CommonMethod#materialFilter}。
-   *
+   * 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，
+   * 沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色
+   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}()、边框颜色
+   * [borderColor]{@link CommonMethod#borderColor}()、边框宽度[borderWidth]{@link CommonMethod#borderWidth}()、
+   * 阴影[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}()效果、
+   * 材质层滤镜效果[materialFilter]{@link CommonMethod#materialFilter}()。<br/>
    * 默认值：undefined，不应用材质样式。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -670,12 +634,13 @@ export declare class ChipGroupV2ItemStyle {
   public backgroundSystemMaterial?: uiMaterial.Material;
 
   /**
-   * 设置组件选中状态下的系统材质样式。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。不同材质具有不同的效果，能够影响组件的背景色
-   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
-   * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
-   * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
-   * [materialFilter]{@link CommonMethod#materialFilter}。
-   *
+   * 设置组件选中状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，
+   * 沉浸光感效果才会生效。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。
+   * 不同材质具有不同的效果，能够影响组件的背景色
+   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}()、边框颜色
+   * [borderColor]{@link CommonMethod#borderColor}()、边框宽度[borderWidth]{@link CommonMethod#borderWidth}()、
+   * 阴影[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}()效果、
+   * 材质层滤镜效果[materialFilter]{@link CommonMethod#materialFilter}()。<br/>
    * 默认值：undefined，不应用材质样式。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -796,7 +761,7 @@ export interface ChipGroupV2SpaceConfig {
 @ObservedV2
 export declare class ChipGroupV2Space {
   /**
-   * ChipV2与ChipV2之间的间距（不支持百分比）。
+   * ChipV2与ChipV2之间的间距（不支持百分比）。增大间距会使相邻ChipV2之间更分散，整体布局更宽松；减小间距会使ChipV2更紧凑。
    *
    * 取值范围：
    *
@@ -977,10 +942,10 @@ export interface ChipGroupV2IconItemConfig {
  */
 export interface ChipGroupV2SymbolItemConfig {
   /**
-   * 尾部图标的SymbolGlyphModifier配置对象，设置后会在ChipGroupV2尾部区域显示指定的Symbol图标，支持配置显示样式、渲染模式、颜色等属性。
-   * 
+   * 尾部图标的SymbolGlyphModifier配置对象，设置后会在ChipGroupV2尾部区域显示指定的Symbol图标，支持配置显示样式、
+   * 渲染模式、颜色等属性。<br/>
    * **说明：** 传参SymbolGlyphModifier时，不支持使用symbolEffect修改动效类型和
-   * [effectStrategy]{@link SymbolGlyphAttribute#effectStrategy}设置动效。
+   * [effectStrategy]{@link SymbolGlyphAttribute#effectStrategy}()设置动效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1002,11 +967,11 @@ export interface ChipGroupV2SymbolItemConfig {
   action: VoidCallback;
 
   /**
-   * 尾部图标的无障碍文本属性。用于为用户进一步说明尾部图标，开发人员可为尾部图标的该属性设置相对较详细的解释文本，帮助用户理解将要执行的操作。例如，帮助用户理解将要执行的操作可能导致什么后果，尤其是当这些后果无法从尾部图标本身属性
-   * 与无障碍文本中了解到时。若尾部图标既拥有文本属性又拥有无障碍说明属性，则尾部图标被选中时，先播报尾部图标的文本属性，再播报无障碍说明属性的内容。
-   *
-   * 默认值：空字符串。
-   *
+   * 尾部图标的无障碍文本属性。用于为用户进一步说明尾部图标，开发人员可为尾部图标的该属性设置相对较详细的解释文本，
+   * 帮助用户理解将要执行的操作。例如，帮助用户理解将要执行的操作可能导致什么后果，
+   * 尤其是当这些后果无法从尾部图标本身属性与无障碍文本中了解到时。若尾部图标既拥有文本属性又拥有无障碍说明属性，
+   * 则尾部图标被选中时，先播报尾部图标的文本属性，再播报无障碍说明属性的内容。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1018,11 +983,11 @@ export interface ChipGroupV2SymbolItemConfig {
   accessibilityText?: ResourceStr;
 
   /**
-   * 尾部图标的无障碍描述。此描述用于向用户详细解释尾部图标，开发人员应为尾部图标的这一属性提供较为详尽的文本说明，以协助用户理解即将执行的操作及其可能产生的后果，特别是当这些后果无法仅从尾部图标的属性和无障碍文本中直接获知时。如果
-   * 尾部图标同时具备文本属性和无障碍说明属性，当尾部图标被选中时，系统将首先播报尾部图标的文本属性，随后播报无障碍说明属性的内容。
-   *
-   * 默认值：空字符串。
-   *
+   * 尾部图标的无障碍描述。此描述用于向用户详细解释尾部图标，开发人员应为尾部图标的这一属性提供较为详尽的文本说明，
+   * 以协助用户理解即将执行的操作及其可能产生的后果，特别是当这些后果无法仅从尾部图标的属性和无障碍文本中直接获知时。
+   * 如果尾部图标同时具备文本属性和无障碍说明属性，当尾部图标被选中时，系统将首先播报尾部图标的文本属性，
+   * 随后播报无障碍说明属性的内容。<br/>
+   * 默认值：空字符串。<br/>
    * 值为undefined时，按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1034,22 +999,14 @@ export interface ChipGroupV2SymbolItemConfig {
   accessibilityDescription?: ResourceStr;
 
   /**
-   * 尾部图标无障碍重要性。用于控制尾部图标是否可被无障碍辅助服务所识别。
-   *
-   * 支持的值为：
-   *
-   * "auto"：尾部图标转换为"yes"。
-   *
-   * "yes"：尾部图标可被无障碍辅助服务所识别。
-   *
-   * "no"：尾部图标不可被无障碍辅助服务所识别。
-   *
-   * "no-hide-descendants"：尾部图标及其所有子组件不可被无障碍辅助服务所识别。
-   *
-   * 传入不在支持范围内的值时，按默认值处理。
-   * 
-   * 默认值："auto"
-   *
+   * 尾部图标无障碍重要性。用于控制尾部图标是否可被无障碍辅助服务所识别。<br/>
+   * 支持的值为：<br/>
+   * "auto"：尾部图标转换为"yes"。<br/>
+   * "yes"：尾部图标可被无障碍辅助服务所识别。<br/>
+   * "no"：尾部图标不可被无障碍辅助服务所识别。<br/>
+   * "no-hide-descendants"：尾部图标及其所有子组件不可被无障碍辅助服务所识别。<br/>
+   * 传入不在支持范围内的值时，按默认值处理。<br/>
+   * 默认值："auto"<br/>
    * 值为undefined时，按默认值处理。
    *
    * @default auto
@@ -1168,8 +1125,8 @@ export declare class ChipGroupV2Padding {
 }
 
 /**
- * ChipGroupV2IconGroupSuffix用于在ChipGroupV2组件最右侧显示自定义内容，
- 支持配置Image图标、Symbol图标或Symbol图标配置项，以及图标背景材质样式，适用于需要在标签组尾部添加额外操作入口的场景。
+ * ChipGroupV2IconGroupSuffix用于在ChipGroupV2组件最右侧显示自定义内容，支持配置Image图标、
+ * Symbol图标或Symbol图标配置项，以及图标背景材质样式，适用于需要在标签组尾部添加额外操作入口的场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1181,10 +1138,10 @@ export declare class ChipGroupV2Padding {
 @ComponentV2
 export declare struct ChipGroupV2IconGroupSuffix {
   /**
-   * 尾部区域显示的自定义项数组，支持ChipGroupV2IconItemConfig（Image图标）、SymbolGlyphModifier（Symbol图标）或ChipGroupV2SymbolItemConfig（Symbol
-   * 图标配置）类型。
-   *
-   * 传参SymbolGlyphModifier时，不支持使用symbolEffect修改动效类型和[effectStrategy]{@link SymbolGlyphAttribute#effectStrategy}设置动效。
+   * 尾部区域显示的自定义项数组，支持ChipGroupV2IconItemConfig（Image图标）、SymbolGlyphModifier（Symbol图标）
+   * 或ChipGroupV2SymbolItemConfig（Symbol图标配置）类型。<br/>
+   * 传参SymbolGlyphModifier时，不支持使用symbolEffect修改动效类型和
+   * [effectStrategy]{@link SymbolGlyphAttribute#effectStrategy}()设置动效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1198,11 +1155,12 @@ export declare struct ChipGroupV2IconGroupSuffix {
   items: Array<ChipGroupV2IconItemConfig | SymbolGlyphModifier | ChipGroupV2SymbolItemConfig>;
 
   /**
-   * 设置组件系统材质样式。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色
-   * [borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影
-   * [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}效果、材质层滤镜效果
-   * [materialFilter]{@link CommonMethod#materialFilter}。
-   *
+   * 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，
+   * 沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色
+   * [backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}()、边框颜色
+   * [borderColor]{@link CommonMethod#borderColor}()、边框宽度[borderWidth]{@link CommonMethod#borderWidth}()、
+   * 阴影[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}()效果、
+   * 材质层滤镜效果[materialFilter]{@link CommonMethod#materialFilter}()。<br/>
    * 默认值：undefined，不应用材质样式。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1229,8 +1187,6 @@ export declare struct ChipGroupV2IconGroupSuffix {
 }
 
 /**
- * 创建ChipGroupV2组件。
- *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1270,21 +1226,11 @@ export declare struct ChipGroupV2 {
   $items?: Callback<ChipGroupV2Items>;
 
   /**
-   * ChipV2的style属性，如颜色、大小等，参考[ChipGroupV2ItemStyle]{@link ChipGroupV2ItemStyle}类型。
-   *
-   * 默认值：
-   *
-   * { size: ChipV2Size.NORMAL, backgroundColor: $r('sys.color.ohos_id_color_button_normal'), fontColor: $r('
-   * sys.color.ohos_id_color_text_primary'), selectedFontColor: $r('sys.color.ohos_id_color_text_primary_contrary'), 
-   * selectedBackgroundColor: $r('sys.color.ohos_id_color_emphasize') }
-   *
-   * 值为undefined时，按默认值处理。
-   *
-   * 图标填充色（[fillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}和
-   * [activatedFillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}）的设置与对应的字体颜色保持一致：未选中状态下fillColor与
-   * [fontColor]{@link ChipGroupV2ItemStyleConfig}保持一致，选中状态下activatedFillColor与
-   * [selectedFontColor]{@link ChipGroupV2ItemStyleConfig}保持一致。如果需要设置不同的颜色，可以在传入items时使用
-   * [prefixSymbolIcon]{@link ChipGroupV2ItemConfig}和[suffixSymbolIcon]{@link ChipGroupV2ItemConfig}。
+   * ChipV2的style属性，如颜色、大小等，参考[ChipGroupV2ItemStyle]{@link ChipGroupV2ItemStyle}类型。<br/>
+   * 默认值：<br/>
+   * { size: ChipV2Size.NORMAL, backgroundColor: $r('sys.color.ohos_id_color_button_normal'), [fontColor]{@link ChipGroupV2ItemStyleConfig}: $r('sys.color.ohos_id_color_text_primary'), [selectedFontColor]{@link ChipGroupV2ItemStyleConfig}: $r('sys.color.ohos_id_color_text_primary_contrary'), selectedBackgroundColor: $r('sys.color.ohos_id_color_emphasize') }<br/>
+   * 值为undefined时，按默认值处理。<br/>
+   * 图标填充色（[fillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}和[activatedFillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}）的设置与对应的文字颜色保持一致：未选中状态下[fillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}与[fontColor]{@link ChipGroupV2ItemStyleConfig}保持一致，选中状态下[activatedFillColor]{@link @ohos.arkui.advanced.ChipV2:ChipV2ImageIconConfig}与[selectedFontColor]{@link ChipGroupV2ItemStyleConfig}保持一致。如果需要设置不同的颜色，可以在传入items时使用[prefixSymbolIcon]{@link ChipGroupV2ItemConfig}和[suffixSymbolIcon]{@link ChipGroupV2ItemConfig}。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1403,7 +1349,10 @@ export declare struct ChipGroupV2 {
   onChange?: Callback<Array<number>>;
 
   /**
-   * ChipGroupV2Items变更回调方法。
+   * ChipGroupV2Items变更回调方法，用于响应items变化。当需要感知ChipGroupV2内容变化并同步业务数据时传入此回调。<br>
+   * 触发场景：用户关闭[ChipV2]{@link @ohos.arkui.advanced.ChipV2:ChipV2}导致ChipV2被删除时触发，开发者主动修改items时不会触发该回调。
+   * 回调参数为当前生效的items数组，组件不修改开发者传入的items，仅通知生效的数组。<br>
+   * 默认值：undefined，不触发事件。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

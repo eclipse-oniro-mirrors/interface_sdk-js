@@ -563,7 +563,7 @@ declare namespace cliManager {
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 35600030 - No tool with the specified name exists.
-   * @throws { BusinessError } 35600031 - Maximum number of processes has been reached.
+   * @throws { BusinessError } 35600031 - The maximum number of concurrent tool processes has been reached.
    * @throws { BusinessError } 35600050 - System Error. 1. Connect to system service failed;
    *     2. The system service failed to communicate with the dependent module.
    * @syscap SystemCapability.Ability.AgentRuntime.Core
@@ -580,8 +580,9 @@ declare namespace cliManager {
    * @permission ohos.permission.EXEC_CLI_TOOL [since 26.0.0 - 26.0.0]
    * @permission ohos.permission.EXEC_CLI_TOOL or ohos.permission.EXEC_PUBLIC_CLI_TOOL [since 26.0.1]
    * @param { string } cmd - 要执行的Shell命令。
-   * @param { ExecCmdOptions } [execCmdOptions] - 执行命令的可选参数。默认值：详见[ExecCmdOptions]{@link cliManager.ExecCmdOptions}的具体属性
-   *     默认值。
+   *     <br>取值约束：当execCmdOptions.isShellCommand为true时，execCmd的cmd参数不限制长度；当isShellCommand为false时，cmd参数最大长度为8192字节。
+   * @param { ExecCmdOptions } [execCmdOptions] - 执行命令的可选参数。
+   *     <br>默认值：详见[ExecCmdOptions]{@link cliManager.ExecCmdOptions}的具体属性
    * @returns { Promise<CliSessionInfo> } Promise对象。返回会话信息。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
@@ -589,7 +590,7 @@ declare namespace cliManager {
    *     [since 26.0.0 - 26.0.0]
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: Failed to call the API due to
    *     limited device capabilities. [since 26.0.1]
-   * @throws { BusinessError } 35600031 - Maximum number of processes has been reached.
+   * @throws { BusinessError } 35600031 - The maximum number of concurrent tool processes has been reached.
    * @throws { BusinessError } 35600050 - System Error. 1. Failed to connect to the system service;
    *     2. The system service failed to communicate with the dependent module.
    * @syscap SystemCapability.Ability.AgentRuntime.Core

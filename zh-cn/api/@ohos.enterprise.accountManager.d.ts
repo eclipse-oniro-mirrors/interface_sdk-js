@@ -21,6 +21,8 @@
 import type { AsyncCallback } from './@ohos.base';
 import type Want from './@ohos.app.ability.Want';
 import type osAccount from './@ohos.account.osAccount';
+import bundleManager from './@ohos.bundle.bundleManager';
+import rpc from './@ohos.rpc';
 
 /**
  * 本模块提供设备账号管理能力，包括禁止创建本地账号等。
@@ -89,6 +91,36 @@ declare namespace accountManager {
      * @since 26.0.1
      */
     supportUKeyAuthentication?: boolean;
+  }
+
+  /**
+   * 定义连接AppServiceExtensionAbility时接收连接状态变化的回调。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface ConnectCallback {
+    /**
+     * 当与AppServiceExtensionAbility的连接建立时调用。
+     *
+     * @param { bundleManager.ElementName } elementName - 目标ability的ElementName。
+     * @param { rpc.IRemoteObject } remote - 用于与目标ability进行IPC通信的IRemoteObject实例。
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    onConnect(elementName: bundleManager.ElementName, remote: rpc.IRemoteObject): void;
+
+    /**
+     * 当与AppServiceExtensionAbility的连接断开时调用。
+     *
+     * @param { bundleManager.ElementName } elementName - 目标ability的ElementName。
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    onDisconnect(elementName: bundleManager.ElementName): void;
   }
 
   /**
@@ -422,6 +454,57 @@ declare namespace accountManager {
    * @since 26.0.0
    */
   function activateOsAccount(admin: Want, accountId: number): Promise<void>;
+
+  /**
+   * 跨系统账号连接AppServiceExtensionAbility。该接口通过MDM服务连接运行在指定系统账号下的AppServiceExtensionAbility。
+   *
+   * @permission ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
+   * @param { Want } want - 连接AppServiceExtensionAbility的Want信息。
+   * @param { ConnectCallback } callback - 用于接收连接状态变化的回调。
+   * @param { number } accountId - 系统账号ID。
+   * @returns { Promise<number> } 连接ID。大于0表示连接请求已被接受，连接结果通过回调通知。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200015 - The ability does not exist.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201069 - Failed to connect the AppServiceExtensionAbility.
+   * @throws { BusinessError } 9201070 - Incorrect ability type.
+   * @throws { BusinessError } 9201071 - The target ability is invisible.
+   * @throws { BusinessError } 9201073 - Permission denied to access the target ability.
+   * @throws { BusinessError } 9201074 - The target ability has not been started yet.
+   * @throws { BusinessError } 9201075 - The target application does not have the AppService permission.
+   * @throws { BusinessError } 9201076 - Cross-user connection to AppServiceExtensionAbility is not allowed in private space.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function connectAppServiceExtensionAbilityByOsAccount(want: Want, callback: ConnectCallback, accountId: number): Promise<number>;
+
+  /**
+   * 断开与AppServiceExtensionAbility的连接。
+   *
+   * @permission ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
+   * @param { number } connectionId - 连接ID，由connectAppServiceExtensionAbilityByOsAccount接口返回。
+   * @returns { Promise<void> } 表示断开连接是否成功。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201077 - The connection does not exist.
+   * @throws { BusinessError } 9201078 - Failed to disconnect the AppServiceExtensionAbility.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function disconnectAppServiceExtensionAbility(connectionId: number): Promise<void>;
 }
 
 export default accountManager;

@@ -478,6 +478,10 @@ export class FrameNode {
    * 向当前FrameNode派发输入事件，并可指定竞争策略。支持TouchEvent、MouseEvent和AxisEvent。
    * KeyEvent请使用[dispatchKeyEvent]{@link FrameNode#dispatchKeyEvent}派发。
    *
+   * > **说明：**
+   * >
+   * > - 当组件的[hitTestBehavior]{@link CommonMethod#hitTestBehavior}设置HitTestMode.Transparent时，请勿继续使用dispatchInputEvent，会导致事件序列异常。
+   *
    * @param { InputEventType } event - 需要派发的输入事件。
    * @param { CompetitionStrategy } [competitionStrategy] - 派发事件时使用的竞争策略。
    * @returns { boolean } 是否成功派发事件。

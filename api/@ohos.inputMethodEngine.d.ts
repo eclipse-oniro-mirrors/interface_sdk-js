@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2021-2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -995,7 +995,7 @@ declare namespace inputMethodEngine {
      * failure cause based on the error information and native logs. <br>> <br> > The input method panel does not
      * support creating sub-windows. For example, the window.createWindow [Setting Application Subwindow](
      * docroot://windowmanager/application-window-fa.md# Setting Application Subwindow), <br> > [bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}
-     * <br> >, and [CustomDialog]{@link ./@internal/component/ets/custom_dialog_controller} interfaces cannot be used to
+     * <br> >, and [CustomDialog]{@link CustomDialogController} interfaces cannot be used to
      * create subwindow pop-up windows. You are advised to use a non-subwindow alternative, for example, <br> > [pop-up]
      * {@link @ohos.arkui.advanced.Dialog}, <br> >
      * [bindMenu]{@link CommonMethod#bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions)}, or
@@ -1027,7 +1027,7 @@ declare namespace inputMethodEngine {
      
      * [Setting Application Subwindow](docroot://windowmanager/application-window-fa.md# Setting Application Subwindow),
      * <br> > [bindContextMenu]{@link CommonMethod#bindContextMenu(content: CustomBuilder, responseType: ResponseType, options?: ContextMenuOptions)}
-     * <br> >, and [CustomDialog]{@link ./@internal/component/ets/custom_dialog_controller} interface cannot be used to
+     * <br> >, and [CustomDialog]{@link CustomDialogController} interface cannot be used to
      * create subwindow pop-up windows. You are advised to use a non-subwindow alternative, for example, <br> > [pop-up]
      * {@link @ohos.arkui.advanced.Dialog}, <br> >
      * [bindMenu]{@link CommonMethod#bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions)}, or
@@ -2257,6 +2257,7 @@ declare namespace inputMethodEngine {
      * 1.the edit box is not focused. 2.no edit box is bound to current input method application.
      * 3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800011 - text preview not supported.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2273,6 +2274,7 @@ declare namespace inputMethodEngine {
      * 1.the edit box is not focused. 2.no edit box is bound to current input method application.
      * 3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800011 - text preview not supported.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2463,6 +2465,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2487,6 +2490,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2512,6 +2516,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -2536,6 +2541,7 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
+     * @throws { BusinessError } 12800016 - input method client is not editable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -3329,14 +3335,26 @@ declare namespace inputMethodEngine {
     off(type: 'hide', callback?: () => void): void;
 
     /**
-     * This command is used to change the panel status of the input method application to another
-     * [PanelFlag]{@link inputMethodEngine.PanelFlag} form. This command takes effect only for the
-     * [SOFT_KEYBOARD]{@link inputMethodEngine.PanelType}.
+     * Change the panel status of the input method application to another [PanelFlag]{@link inputMethodEngine.PanelFlag}
+     * form, only for
+     * [SOFT_KEYBOARD]{@link inputMethodEngine.PanelType} takes effect.
+     * <br>
+     * <br> > **Note * *
+     * <br> >
+     * <br>>When the target flag is the new flag in version 26.1.0, this interface is invoked only on panels of the
+     * SOFT_KEYBOARD type. When this interface is invoked on panels of other types, the error code 12800027 is returned.
+     *
+     * @description In ArkTS dynamic call, if the execution sequence of panel operations cannot be obtained, the
+     * operation is aborted and BusinessError 12800013 is returned.
+     * During synchronous invoking, if the previously queued operation is not completed, the operation fails immediately
+     * and the JS thread is not blocked. Please wait for the previous operation to complete and try again. @dynamiconly
      * @param { PanelFlag } flag - Type of the state of the target panel.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *         1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
+     *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @throws { BusinessError } 12800013 - window manager service error.
+     * @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes:
+     *     <br>1. Panel's type is not SOFT_KEYBOARD and the target flag is FLAG_DETACHED. [since 26.1.0]
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 10 dynamic
      * @since 23 static
@@ -3727,17 +3745,23 @@ declare namespace inputMethodEngine {
     setKeepScreenOn(isKeepScreenOn: boolean): Promise<void>;
 
     /**
-     * Obtain the offset area of the input method soft keyboard relative to the system panel in the current state(for
-     * example, collapsed or expanded) of the specified screen and in the current state(for example, floating or fixed)
-     * of the input method keyboard. Use Promise asynchronous callbacks.
-     
+     * Obtains the offset area of the input method soft keyboard relative to the system panel in the current state(for
+     * example, collapsed or expanded) of the specified screen and in the current state(for example, floating, fixed, or
+     * detached state) of the input method keyboard. Use Promise asynchronous callbacks. @description In ArkTS static
+     * call, when the panel task queue is full or the waiting for sequential execution times out, the operation is
+     * aborted and BusinessError 12800013 is returned. Wait for the previous operation to complete and try again.
+     * @staticonly @description In ArkTS dynamic calls, when the execution order of panel operations cannot be obtained,
+     * the operation is aborted and BusinessError 12800013 is returned. During synchronous invoking, if the previously
+     * queued operation is not completed, the operation fails immediately and the JS thread is not blocked. Please wait
+     * for the previous operation to complete and try again. @dynamiconly
      * @param { number } displayId - Display ID of the screen where the input method keyboard is located. It can be
-     *         obtained by calling [getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}.
+     *     obtained by calling [getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}.
      * @returns { Promise<SystemPanelInsets> } Promise used to return the offset area between the input method keyboard
-     *         and the system panel.
+     *     and the system panel.
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes:
-     *         1. Current panel's type is not SOFT_KEYBOARD. 2. Panel's flag is not FLG_FIXED or FLG_FLOATING.
+     *     1. Current panel's type is not SOFT_KEYBOARD. 2. Panel's flag is not FLG_FIXED, FLG_FLOATING or
+     *     FLAG_DETACHED.
      * @throws { BusinessError } 12800022 - invalid displayId.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -3746,14 +3770,21 @@ declare namespace inputMethodEngine {
     getSystemPanelCurrentInsets(displayId: number): Promise<SystemPanelInsets>;
 
     /**
-     * Obtain the offset area of the input method soft keyboard relative to the system panel in the current state(for
-     * example, collapsed or expanded) of the specified screen and in the current state(for example, floating or fixed)
-     * of the input method keyboard. Use Promise asynchronous callbacks.
+     * Obtains the offset area of the input method soft keyboard relative to the system panel in the current state(for
+     * example, collapsed or expanded) of the specified screen and in the current state(for example, floating, fixed, or
+     * detached state) of the input method keyboard. Use Promise asynchronous callbacks. @description In ArkTS static
+     * call, when the panel task queue is full or the waiting for sequential execution times out, the operation is
+     * aborted and BusinessError 12800013 is returned. Wait for the previous operation to complete and try again.
+     * @staticonly @description In ArkTS dynamic calls, when the execution order of panel operations cannot be obtained,
+     * the operation is aborted and BusinessError 12800013 is returned. During synchronous invoking, if the previously
+     * queued operation is not completed, the operation fails immediately and the JS thread is not blocked. Please wait
+     * for the previous operation to complete and try again. @dynamiconly
      * @param { long } displayId - specify which display's system panel insets.
      * @returns { Promise<SystemPanelInsets | null> } the promise returned by the function.
      * @throws { BusinessError } 12800013 - window manager service error.
      * @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes:
-     *         1. Current panel's type is not SOFT_KEYBOARD. 2. Panel's flag is not FLG_FIXED or FLG_FLOATING.
+     *     1. Current panel's type is not SOFT_KEYBOARD. 2. Panel's flag is not FLG_FIXED, FLG_FLOATING or
+     *     FLAG_DETACHED.
      * @throws { BusinessError } 12800022 - invalid displayId.
      * @throws { BusinessError } 12800002 - input method engine error. The panel has been destroyed or is unavailable.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -4929,13 +4960,15 @@ declare namespace inputMethodEngine {
    *     If not specified, all edit box patterns are proxied.
    *     If called again with different options, the new options take effect (last wins).
    * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
+   * a system error, such as null pointer, IPC exception.
    * @throws { BusinessError } 12800027 - The caller is not a focused application.
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function registerInAppProxyIme(options?: RegisterOptions): Promise<void>;
+    function registerInAppProxyIme(options?: RegisterOptions): Promise<void>;
 
   /**
    * Unregisters the proxy input method registered by
@@ -4943,11 +4976,13 @@ declare namespace inputMethodEngine {
    * it returns success even if no proxy is registered.
    *
    * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
+   * a system error, such as null pointer, IPC exception.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function unregisterInAppProxyIme(): Promise<void>;
+    function unregisterInAppProxyIme(): Promise<void>;
 
   /**
    * Obtains a [ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility} instance.

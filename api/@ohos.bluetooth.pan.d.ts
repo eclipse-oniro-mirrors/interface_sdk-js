@@ -14,14 +14,18 @@
  */
 
 /**
- * @file
+ * @file Bluetooth PAN Module
  * @kit ConnectivityKit
  */
 
 import type baseProfile from './@ohos.bluetooth.baseProfile';
 
 /**
- * Provides methods to accessing bluetooth PAN(Personal Area Networking Profile)-related capabilities.
+ * This module implements Bluetooth-based network sharing through the
+ * [Personal Area Networking (PAN)](docroot://connectivity/bluetooth/terminology.md#pan). It allows the local device to
+ * function as an [NAP](docroot://connectivity/bluetooth/terminology.md#nap) or
+ * [PANU](docroot://connectivity/bluetooth/terminology.md#panu) device to query the PAN support status, network sharing
+ * status, and connection status. This module is applicable to scenarios where Bluetooth is used for PAN sharing.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @stagemodelonly
@@ -30,7 +34,8 @@ import type baseProfile from './@ohos.bluetooth.baseProfile';
  */
 declare namespace pan {
   /**
-   * Base interface of profile.
+   * **BaseProfile** class, which provides public capabilities such as obtaining the connection status and listening for
+   * connection status changes.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -40,9 +45,13 @@ declare namespace pan {
   type BaseProfile = baseProfile.BaseProfile;
 
   /**
-   * create the instance of pan profile.
+   * Creates a Bluetooth [PAN](docroot://connectivity/bluetooth/terminology.md#pan) instance. Through this instance, you
+   * can use the local devices as the [NAP](docroot://connectivity/bluetooth/terminology.md#nap) and
+   * [PANU](docroot://connectivity/bluetooth/terminology.md#panu) and implement functions such as obtaining the PAN
+   * service connection status.
    *
-   * @returns { PanProfile } Returns the instance of pan profile.
+   * @returns { PanProfile } PAN instance. The **PanProfile** class is inherited from
+   *     [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can use the APIs in its parent class.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -55,7 +64,13 @@ declare namespace pan {
   function createPanProfile(): PanProfile;
 
   /**
-   * Manager pan host profile.
+   * Represents a Bluetooth PAN communication instance. It provides capabilities such as querying the PAN support status
+   * and network sharing status of the local device. This class is applicable to Bluetooth PAN sharing scenarios.
+   *
+   * <br>- Before using any API of **PanProfile**, you need to create an instance of this class by using
+   * [createPanProfile]{@link pan.createPanProfile}.
+   * <br>- This class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can use the APIs in its parent
+   * class.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -64,10 +79,18 @@ declare namespace pan {
    */
   interface PanProfile extends BaseProfile {
     /**
-     * Initiate the PAN connection with the remote device.
+     * Sends a PAN service connection request to a specified device when the local device acts as a PANU. Ensure that
+     * the peer device has enabled the network access point (NAP) capability. This method is applicable when the local
+     * device needs to connect to a remote NAP device through the Bluetooth PAN to access the network. For example,
+     * devices share an Internet connection via Bluetooth.
+     *
+     * <br>- You can call
+     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     * to subscribe to connection status change events.
+     * <br>- If the connection is no longer needed, call [disconnect]{@link pan.PanProfile.disconnect} for disconnection.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - MAC address of the remote device. For example: "XX:XX:XX:XX:XX:XX".
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -87,10 +110,16 @@ declare namespace pan {
     connect(deviceId: string): void;
 
     /**
-     * Disconnect the PAN connection with the remote device.
+     * Disconnects from the PAN service of the currently connected device and releases related resources when the local
+     * device acts as a PANU. This method is applicable when you need to disconnect from the Bluetooth PAN when network
+     * services are no longer needed to be obtained through the Bluetooth PAN.
+     *
+     * <br>- You can call
+     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     * to subscribe to connection status change events and check whether the disconnection is successful.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the peer device, for example, "XX:XX:XX:XX:XX:XX".
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -115,10 +144,19 @@ declare namespace pan {
     disconnect(deviceId: string): void;
 
     /**
-     * Enable bluetooth tethering.
+     * Sets the tethering status when the local device is used as the network access point (NAP).
+     *
+     * <br>- When tethering is not enabled for the local device, the PAN service of the local device cannot be connected by
+     * using the peer device as the PANU.
+     * <br>- Before calling this API, you are advised to call [isTetheringOn]{@link pan.PanProfile.isTetheringOn} to check
+     * the current tethering status.
+     * <br>- After tethering is enabled, you can subscribe to the
+     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     * event to detect the connection of the peer device as the PANU.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { boolean } enable - Specifies whether to enable tethering.
+     * @param { boolean } enable - Whether to enable network sharing. The value **true** means to enable network
+     *     sharing, and **false** means the opposite.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -139,10 +177,11 @@ declare namespace pan {
     setTethering(enable: boolean): void;
 
     /**
-     * Obtains the tethering enable or disable.
+     * Obtains the tethering status when the local device is used as the NAP.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @returns { boolean } Returns the value {@code true} is tethering is on, returns {@code false} otherwise.
+     * @returns { boolean } Whether tethering is available over a Bluetooth PAN. The value **true** indicates it is
+     *     available, and **false** indicates otherwise.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed.
@@ -161,9 +200,10 @@ declare namespace pan {
     isTetheringOn(): boolean;
 
     /**
-     * Determine whether the local device supports PAN.
+     * Checks whether the local device supports PAN when it is used as the NAP.
      *
-     * @returns { boolean } Returns true if the local device supports PAN; returns false otherwise.
+     * @returns { boolean } Whether the PAN is supported on the device. The value **true** indicates it is supported,
+     *     and **false** indicates otherwise.
      * @throws { BusinessError } 2900099 - Operation failed.
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly

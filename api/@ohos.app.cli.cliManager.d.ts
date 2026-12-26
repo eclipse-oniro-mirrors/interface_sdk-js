@@ -607,7 +607,7 @@ declare namespace cliManager {
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 35600030 - No tool with the specified name exists.
-   * @throws { BusinessError } 35600031 - Maximum number of processes has been reached.
+   * @throws { BusinessError } 35600031 - The maximum number of concurrent tool processes has been reached.
    * @throws { BusinessError } 35600050 - System Error. 1. Connect to system service failed;
    *     2. The system service failed to communicate with the dependent module.
    * @syscap SystemCapability.Ability.AgentRuntime.Core
@@ -629,8 +629,12 @@ declare namespace cliManager {
    *
    * @permission ohos.permission.EXEC_CLI_TOOL [since 26.0.0 - 26.0.0]
    * @permission ohos.permission.EXEC_CLI_TOOL or ohos.permission.EXEC_PUBLIC_CLI_TOOL [since 26.0.1]
-   * @param { string } cmd - The command to execute.
-   * @param { ExecCmdOptions } [execCmdOptions] - The options of this action.
+   * @param { string } cmd - Shell command to execute.
+   *     <br>Value constraint: When execCmdOptions.isShellCommand is set to true, the length of the cmd parameter of
+   *     execCmd is not limited. When isShellCommand is set to false, the maximum length of the cmd parameter is 8192
+   *     bytes.
+   * @param { ExecCmdOptions } [execCmdOptions] - Optional parameter of the command.
+   *     <br>Default value: For details, see the attributes of [ExecCmdOptions]{@link cliManager.ExecCmdOptions}.
    * @returns { Promise<CliSessionInfo> } Promise used to return CliSessionInfo.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
@@ -638,7 +642,7 @@ declare namespace cliManager {
    *     [since 26.0.0 - 26.0.0]
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: Failed to call the API due to
    *     limited device capabilities. [since 26.0.1]
-   * @throws { BusinessError } 35600031 - Maximum number of processes has been reached.
+   * @throws { BusinessError } 35600031 - The maximum number of concurrent tool processes has been reached.
    * @throws { BusinessError } 35600050 - System Error. 1. Failed to connect to the system service;
    *     2. The system service failed to communicate with the dependent module.
    * @syscap SystemCapability.Ability.AgentRuntime.Core

@@ -480,11 +480,12 @@ declare namespace cacheDownload {
      * @param { string } url - URL of the target resource. HTTP and HTTPS are supported. The URL length cannot exceed 81
      *     92 bytes.
      * @param { CacheDownloadOptions } options - Cache download options for the target resource.
-     * @throws { BusinessError } 201 - permission denied.
-     * @throws { BusinessError } 401 - parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @crossplatform [since 26.0.1]
      * @since 18 dynamic
@@ -500,10 +501,10 @@ declare namespace cacheDownload {
      *
      * @param { string } url - URL of the target resource. HTTP and HTTPS are supported. The URL length cannot exceed 81
      *     92 bytes.
-     * @throws { BusinessError } 401 - parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @crossplatform [since 26.0.1]
      * @since 18 dynamic
@@ -520,10 +521,10 @@ declare namespace cacheDownload {
      *
      * @param { long } bytes - Upper limit of the cache, in bytes. The default value is **0**, and the maximum value
      *     cannot exceed **1073741824** (1 GB).
-     * @throws { BusinessError } 401 - parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @crossplatform [since 26.0.1]
      * @since 18 dynamic
@@ -541,10 +542,10 @@ declare namespace cacheDownload {
      *
      * @param { long } bytes - Upper limit of the cache, in bytes. The default value is **104857600** (100 MB), and the
      *     maximum value is **4294967296** (4 GB).
-     * @throws { BusinessError } 401 - parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @crossplatform [since 26.0.1]
      * @since 18 dynamic
@@ -567,7 +568,8 @@ declare namespace cacheDownload {
      * @param { string } url - URL to be queried, with a maximum length of 8192 bytes.
      * @returns { DownloadInfo | undefined } Returns the download information of the corresponding URL if the operation
      *     is successful; returns **undefined** if the specified URL does not exist.
-     * @throws { BusinessError } 201 - permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @crossplatform [since 26.0.1]
      * @since 20 dynamic

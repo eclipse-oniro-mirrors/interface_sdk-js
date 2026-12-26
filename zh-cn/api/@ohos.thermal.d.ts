@@ -174,7 +174,7 @@ declare namespace thermal {
   /**
    * 获取当前热档位信息。系统根据设备温度实时判定当前所处的热档位层级并返回对应等级，开发者可据此执行相应的业务降级策略。
    *
-   * @returns { ThermalLevel } 当前设备的热档位等级，反映设备的温度状态，可用于指导业务的热控策略调整。
+   * @returns { ThermalLevel } 当前设备的热档位等级，反映设备的温度状态，可用于指导业务的热控策略调整。返回枚举值以外的值时表示获取当前设备的热档位失败。
    * @syscap SystemCapability.PowerManager.ThermalManager
    * @since 9 dynamic
    * @since 23 static

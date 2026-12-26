@@ -89,9 +89,9 @@ declare namespace insightIntent {
   }
 
   /**
-   * 意图执行取消原因的枚举。由调用方与实现方两侧共享：实现方通过
-   * [InsightIntentExecutor]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentExecutor}
-   * 执行入口传入的取消信号的取消监听器接收该原因。
+   * 意图执行取消原因的枚举，由调用方与实现方共享。实现方可通过
+   * [InsightIntentExecutor]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentExecutor}执行入口传入的取消信号
+   * 注册监听器，以接收具体的取消原因。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -121,8 +121,7 @@ declare namespace insightIntent {
   }
 
   /**
-   * 定义意图执行的取消监听器回调，通过
-   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}注册。
+   * 定义意图执行的取消监听器回调，通过setOnCancelListener注册。
    *
    * @param { CancelReason } reason - 取消执行的原因，用于差异化清理
    *     （如USER_CANCELLED回滚未完成的工作、SYSTEM释放占用的资源）。

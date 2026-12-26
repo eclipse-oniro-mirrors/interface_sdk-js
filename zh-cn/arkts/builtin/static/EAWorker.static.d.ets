@@ -296,4 +296,18 @@ export class EAWorker {
      * @since 26.0.0 staticonly
      */
     postTask(task: () => void): void;
+
+    /**
+     * 在当前启用互操作性的原始操作系统堆栈上同步执行回调
+     * EAWorker.在执行回调时，不允许异步操作和嵌套的独占作用域调用。
+     *
+     * @param { function } callback - 要执行的回调函数。
+     * @returns { T } 回调的返回值
+     * @throws { Error } if the callback throws, the calling context is unsupported,
+     *     the worker does not support interoperability, or the worker is shutting down
+     * @syscap SystemCapability.Utils.Lang
+     * @stagemodelonly
+     * @since 26.0.1 staticonly
+     */
+    static exclusiveScope<T>(callback: () => T): T;
 }

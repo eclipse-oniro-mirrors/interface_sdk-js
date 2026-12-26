@@ -387,16 +387,20 @@ declare namespace pasteboard {
 
   /**
    * Indicates type of value.
-   * On API 26.1.0 and above, it can also support using [VirtualFileInfo]{@link pasteboard.VirtualFileInfo} in
-   * [createData]{@link pasteboard.createData(mimeType: string, value: ValueType)},
-   * [createRecord]{@link pasteboard.createRecord(mimeType: string, value: ValueType)} and
-   * [addEntry]{@link PasteDataRecord.addEntry(type: string, value: ValueType)}.
+   * On API 26.1.0 and above, it can also support using [VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo} in
+   * [createData]{@link @ohos.pasteboard:pasteboard.createData(mimeType: string, value: ValueType)},
+   * [createRecord]{@link @ohos.pasteboard:pasteboard.createRecord(mimeType: string, value: ValueType)},
+   * [addRecord]{@link @ohos.pasteboard:PasteData.addRecord(mimeType: string, value: ValueType)} and
+   * [addEntry]{@link @ohos.pasteboard:PasteDataRecord.addEntry(type: string, value: ValueType)}.
+   * After [VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo} is written to the pasteboard,
+   * calling a synchronous API (for example, [fs.readSync]{@link @ohos.file.fs:fileIo.readSync}) on the UI thread
+   * fails directly to avoid thread self-lock. You are advised to use the corresponding asynchronous API.
    *
    * @unionmember { string } The value is of the string type.
    * @unionmember { image.PixelMap } The value is of the [image.PixelMap]{@link @ohos.multimedia.image:image.PixelMap} type.
    * @unionmember { Want } The value is of the [Want]{@link @ohos.app.ability.Want:Want} type.
    * @unionmember { ArrayBuffer } The value is of the **ArrayBuffer** type.
-   * @unionmember { VirtualFileInfo } The value is of the [VirtualFileInfo]{@link pasteboard.VirtualFileInfo} type.
+   * @unionmember { VirtualFileInfo } The value is of the [VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo} type.
    *     [since 26.1.0]
    * @syscap SystemCapability.MiscServices.Pasteboard
    * @crossplatform [since 24]
@@ -1068,9 +1072,11 @@ declare namespace pasteboard {
 
     /**
      * Adds a data record to this pasteboard, and adds its type to **mimeTypes** in
-     * [PasteDataProperty]{@link pasteboard.PasteDataProperty}. The parameters cannot be empty. Otherwise, the operation
+     * [PasteDataProperty]{@link @ohos.pasteboard:pasteboard.PasteDataProperty}. The parameters cannot be empty. Otherwise, the operation
      * fails. Use this method to add additional data records to an existing **PasteData** object when the pasteboard
      * needs to contain multiple types of data, for example, plain text and HTML.
+     * On API 26.1.0 and above, it can also support adding a URI-type data record with a value of
+     * [VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo}.
      *
      * @param { string } mimeType - MIME type of data. The value contains a maximum of 1024 bytes. If the value is out
      *     of range, error code 401 is returned.

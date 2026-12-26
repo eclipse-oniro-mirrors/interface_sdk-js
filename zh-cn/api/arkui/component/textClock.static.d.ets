@@ -375,8 +375,9 @@ export declare function TextClock(
  * @param { CustomBuilderT<TextClockAttribute> } style - TextClock属性的实例。
  * @returns { TextClockAttribute }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @unpublished
  * @stagemodelonly
- * @since 26.0.0 staticonly
+ * @since 26.0.1 staticonly
  * @noninterop
  */
 @Builder

@@ -965,8 +965,8 @@ declare namespace securityManager {
   function getWatermarkImageApps(admin: Want, accountId: number): Array<string>;
 
   /**
-   * Sets the management policy for the [user_grant permission]{@link permissions:Permissions} of a specified
-   * application. This is applicable to enterprise application batch deployment scenarios, such as granting permissions
+   * Sets the management policy for the [user_grant permission]{@link permissions:Permissions} and [manual_settings permissions]{@link permissions:Permissions}
+   * of the specified application. This is applicable to enterprise application batch deployment scenarios, such as granting permissions
    * silently to reduce permission prompt interruptions, and unifying permission management policies for enterprise
    * applications, thereby improving employee user experience and management efficiency.
    *
@@ -974,10 +974,10 @@ declare namespace securityManager {
    * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
    *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { ApplicationInstance } applicationInstance - Application instance.
-   * @param { Array<string> } permissions - List of permissions to be managed. Only
-   *     [user_grant permission]{@link permissions:Permissions} is supported. The list is grouped by
-   *     [application permission groups](docroot://security/AccessToken/app-permission-group-list.md) and must include
-   *     all permissions in the same permission group declared by the application in
+   * @param { Array<string> } permissions - List of permissions to be managed, which supports
+   *     [user_grant permission]{@link permissions:Permissions} and [manual_settings permissions]{@link permissions:Permissions}.
+   *     The list is grouped by [application permission groups](docroot://security/AccessToken/app-permission-group-list.md) and
+   *     must include all permissions in the same permission group declared by the application in
    *     [module.json5](docroot://quick-start/module-configuration-file.md). For example, if an application declares
    *     ohos.permission.READ_CALENDAR and ohos.permission.WRITE_CALENDAR in **module.json5**, the input permission list
    *     must contain both ohos.permission.READ_CALENDAR and ohos.permission.WRITE_CALENDAR.
@@ -992,23 +992,18 @@ declare namespace securityManager {
    * @stagemodelonly
    * @since 20
    */
-  function setPermissionManagedState(
-    admin: Want,
-    applicationInstance: ApplicationInstance,
-    permissions: Array<string>,
-    managedState: PermissionManagedState
-  ): void;
+  function setPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance, permissions: Array<string>, managedState: PermissionManagedState): void;
 
   /**
-   * Obtains the management policy for the [user_grant permission]{@link permissions:Permissions} of a specified
-   * application.
+   * Obtains the management policy for the specified [user_grant permission]{@link permissions:Permissions}
+   * and [manual_settings permissions]{@link permissions:Permissions} of the specified application.
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION
    * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
    *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { ApplicationInstance } applicationInstance - Application instance.
-   * @param { string } permission - Name of the permission required for obtaining the management policy. Only the
-   *     **user_grant** permission is supported.
+   * @param { string } permission - Name of the permission required for obtaining the management policy. 
+   *     Both [user_grant permission]{@link permissions:Permissions} and [manual_settings permissions]{@link permissions:Permissions} are supported.
    * @returns { PermissionManagedState } Management policy for application permissions.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
@@ -1019,11 +1014,7 @@ declare namespace securityManager {
    * @stagemodelonly
    * @since 20
    */
-  function getPermissionManagedState(
-    admin: Want,
-    applicationInstance: ApplicationInstance,
-    permission: string
-  ): PermissionManagedState;
+  function getPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance, permission: string): PermissionManagedState;
 
   /**
    * Sets the management policy for extensions from external sources. After the policy is set, the system controls the

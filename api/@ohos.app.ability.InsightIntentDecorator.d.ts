@@ -461,20 +461,16 @@ declare interface FunctionIntentDecoratorInfo extends IntentDecoratorInfo {
   permissions?: string[];
 
   /**
-   * Declares the cancellable capability of the intent. When set to **true**, the intent is brought into the system
-   * cancellation chain: the execution of this intent can be cancelled by the caller (through
-   * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}) and by the
-   * system (timeout and resource constraints). If the decorated static method declares a last parameter of type
-   * [InsightIntentExecutionContext]{@link InsightIntentExecutionContext}, the framework recognizes the signature as
-   * cancellation-aware: the trailing parameter is not included in the intent parameter schema, and the framework injects
-   * a context instance at each execution, so that the method can perceive cancellation through the context (register
-   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}
-   * or poll
-   * [isCancelled]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.isCancelled}). A method
-   * without the trailing parameter can still be cancelled (caller/system cancellation takes effect, and the execute()
-   * Promise is rejected with 16000139 after cancellation converges), but the method cannot perceive the cancellation and
-   * runs to completion, corresponding to the parameterless onExecute fallback behavior of entry intents. When not set
-   * (default **false**), the execution of this intent cannot be cancelled and no context is injected.
+   * Declares whether the intent supports canceling the execution. Default value: **false**.
+   * When set to **true**, the intent is brought into the system cancellation mechanism, and its execution can be cancelled
+   * by the caller or the system (for example, timeout and resource constraints). If the decorated static method declares
+   * a last parameter of type [InsightIntentExecutionContext]{@link InsightIntentExecutionContext}, the framework recognizes
+   * the signature as cancellation-aware: the trailing parameter is not included in the intent parameter schema, and the
+   * framework injects a context instance at each execution, so that the method can perceive the cancellation state by
+   * registering setOnCancelListener or polling isCancelled.
+   * When not set or set to **false**, the intent does not support cancellation, and the framework does not inject a context
+   * instance.
+   * Default value: **false**.
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -565,14 +561,15 @@ declare interface EntryIntentDecoratorInfo extends IntentDecoratorInfo {
   permissions?: string[];
 
   /**
-   * Declares the cancellable capability of the intent. When set to **true**, the intent is brought into the system
-   * cancellation chain: the execution of this intent can be cancelled by the caller (through
-   * [CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}) and by the
-   * system (timeout and resource constraints), and the subclass
-   * [onExecute]{@link @ohos.app.ability.InsightIntentEntryExecutor:InsightIntentEntryExecutor.onExecute} overload with an
-   * [InsightIntentExecutionContext]{@link InsightIntentExecutionContext} parameter receives the context at each execution.
-   * When not set (default **false**), the execution of this intent cannot be cancelled and the parameterless onExecute
-   * entry is invoked directly.
+   * Declares whether the intent supports canceling the execution. Default value: **false**.
+   * When set to **true**, the intent is brought into the system cancellation mechanism, and its execution can be cancelled
+   * by the caller (through CancellationSignal) or the system (for example, timeout and resource constraints). The
+   * framework invokes the subclass onExecute overload with an
+   * [InsightIntentExecutionContext]{@link InsightIntentExecutionContext} parameter and passes in a context instance at each
+   * execution.
+   * When not set or set to **false**, the intent does not support cancellation, and the framework directly invokes the
+   * parameterless onExecute entry method.
+   * Default value: **false**.
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly

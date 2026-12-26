@@ -82,7 +82,7 @@ declare namespace appManager {
      * @since 9 dynamic
      * @since 23 static
      */
-    STATE_FOREGROUND = 1,
+    STATE_FOREGROUND = 2,
 
     /**
      * The application is active.
@@ -92,7 +92,7 @@ declare namespace appManager {
      * @since 9 dynamic
      * @since 23 static
      */
-    STATE_ACTIVE = 2,
+    STATE_ACTIVE = 3,
 
     /**
      * The application is running in the background.
@@ -102,7 +102,7 @@ declare namespace appManager {
      * @since 9 dynamic
      * @since 23 static
      */
-    STATE_BACKGROUND = 3,
+    STATE_BACKGROUND = 4,
 
     /**
      * The application is being destroyed.
@@ -112,7 +112,7 @@ declare namespace appManager {
      * @since 9 dynamic
      * @since 23 static
      */
-    STATE_DESTROY = 4
+    STATE_DESTROY = 5
   }
 
   /**
@@ -1274,7 +1274,7 @@ declare namespace appManager {
   function isRunningInStabilityTest(): Promise<boolean>;
 
   /**
-   * Kills a process by bundle name. This API uses a promise to return the result.
+   * Kills the processes of the application with the specified bundle name across all users. This API uses a promise to return the result.
    *
    * @permission ohos.permission.CLEAN_BACKGROUND_PROCESSES [since 9 - 13]
    * @permission ohos.permission.KILL_APP_PROCESSES or ohos.permission.CLEAN_BACKGROUND_PROCESSES [since 14]
@@ -1294,7 +1294,7 @@ declare namespace appManager {
   function killProcessesByBundleName(bundleName: string): Promise<void>;
 
   /**
-   * Kills a process by bundle name. This API uses a promise to return the result.
+   * Kills the processes of the application with the specified bundle name across all users. This API uses a promise to return the result.
    *
    * @permission ohos.permission.KILL_APP_PROCESSES or ohos.permission.CLEAN_BACKGROUND_PROCESSES
    * @param { string } bundleName - Bundle name.
@@ -1314,7 +1314,7 @@ declare namespace appManager {
   function killProcessesByBundleName(bundleName: string, clearPageStack: boolean, appIndex?: int): Promise<void>;
 
   /**
-   * Kills a process by bundle name. This API uses an asynchronous callback to return the result.
+   * Kills the processes of the application with the specified bundle name across all users. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.CLEAN_BACKGROUND_PROCESSES [since 9 - 13]
    * @permission ohos.permission.KILL_APP_PROCESSES or ohos.permission.CLEAN_BACKGROUND_PROCESSES [since 14]

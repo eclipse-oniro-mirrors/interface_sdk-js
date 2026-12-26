@@ -1205,7 +1205,7 @@ declare namespace appManager {
   function isRunningInStabilityTest(): Promise<boolean>;
 
   /**
-   * 通过Bundle名称终止进程。使用Promise异步回调。
+   * 通过Bundle名称终止所有用户下的进程。使用Promise异步回调。
    *
    * @permission ohos.permission.CLEAN_BACKGROUND_PROCESSES [since 9 - 13]
    * @permission ohos.permission.KILL_APP_PROCESSES or ohos.permission.CLEAN_BACKGROUND_PROCESSES [since 14]
@@ -1224,7 +1224,7 @@ declare namespace appManager {
   function killProcessesByBundleName(bundleName: string): Promise<void>;
 
   /**
-   * 终止指定应用包名的应用进程。使用Promise异步回调。
+   * 终止所有用户下指定应用包名的应用进程。使用Promise异步回调。
    *
    * @permission ohos.permission.KILL_APP_PROCESSES or ohos.permission.CLEAN_BACKGROUND_PROCESSES
    * @param { string } bundleName - 表示需要终止进程的应用包名。
@@ -1241,7 +1241,7 @@ declare namespace appManager {
   function killProcessesByBundleName(bundleName: string, clearPageStack: boolean, appIndex?: int): Promise<void>;
 
   /**
-   * 通过Bundle名称终止进程。使用callback异步回调。
+   * 通过Bundle名称终止所有用户下的进程。使用callback异步回调。
    *
    * @permission ohos.permission.CLEAN_BACKGROUND_PROCESSES [since 9 - 13]
    * @permission ohos.permission.KILL_APP_PROCESSES or ohos.permission.CLEAN_BACKGROUND_PROCESSES [since 14]

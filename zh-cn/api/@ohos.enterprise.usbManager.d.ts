@@ -871,71 +871,6 @@ declare namespace usbManager {
   function getAllowedOpticalDiscDriveBurnUsbDevices(queryPolicy?: common.QueryPolicy): Promise<Array<UsbDevice>>;
 
   /**
-   * Adds USB devices to the burn whitelist for the specified account.
-   *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { Array<UsbDevice> } usbDevices - USB devices to add.
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
-   * @throws { BusinessError } 201 - Permission verification failed.
-   *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     <br>1. The hardware does not support the capability.
-   *     <br>2. The chip does not support the capability.
-   *     <br>3. A dependent service feature is not supported.
-   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
-   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
-   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
-   * @throws { BusinessError } 9200012 - Parameter verification failed.
-   * @throws { BusinessError } 9200016 - Service timeout.
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  function addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): void;
-
-  /**
-   * Removes USB devices from the burn whitelist for the specified account.
-   *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { Array<UsbDevice> } usbDevices - USB devices to remove.
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
-   * @throws { BusinessError } 201 - Permission verification failed.
-   *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     <br>1. The hardware does not support the capability.
-   *     <br>2. The chip does not support the capability.
-   *     <br>3. A dependent service feature is not supported.
-   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
-   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
-   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
-   * @throws { BusinessError } 9200012 - Parameter verification failed.
-   * @throws { BusinessError } 9200016 - Service timeout.
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  function removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): void;
-
-  /**
-   * Obtains USB devices in the burn whitelist for the specified account.
-   *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_USB
-   * @param { number } accountId - User ID, which must be greater than or equal to 0.
-   * @param { common.QueryPolicy } [policyType] - Query policy type.
-   * @returns { Array<UsbDevice> } Returns the list of USB devices.
-   * @throws { BusinessError } 201 - Permission verification failed.
-   *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
-   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
-   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
-   * @throws { BusinessError } 9200016 - Service timeout.
-   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @stagemodelonly
-   * @since 26.1.0
-   */
-  function getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Array<UsbDevice>;
-
-  /**
    * 设置外置存储挂载使能状态。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USB
@@ -1006,6 +941,76 @@ declare namespace usbManager {
   function getExternalStorageDeviceInfos(): Array<common.ExternalStorageDeviceInfo>;
 
   /**
+   * 为指定用户添加外置USB光驱刻录设备可用名单，单次最多添加10000条可用名单数据。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_USB
+   * @param { Array<UsbDevice> } usbDevices - 待添加的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。
+   * @param { number } accountId - 	用户ID，取值范围：大于等于0。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): Promise<void>;
+
+  /**
+   * 为指定用户移除外置USB光驱刻录设备可用名单，单次最多移除10000条可用名单数据。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_USB
+   * @param { Array<UsbDevice> } usbDevices - 待移除的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。
+   * @param { number } accountId - 用户ID，取值范围：大于等于0。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array<UsbDevice>, accountId: number): Promise<void>;
+
+  /**
+   * 获取指定用户的外置USB光驱刻录设备可用名单。
+   *
+   * @permission ohos.permission.ENTERPRISE_MANAGE_USB
+   * @param { number } accountId - 用户ID，取值范围：大于等于0。
+   * @param { common.QueryPolicy } [policyType] - 查询策略。通过policyType指定查询策略，默认值为common.QueryPolicy.SELF，
+   *     表示查询当前设备管理应用设置的策略；传入common.QueryPolicy.ALL时，可查询当前设备设置的策略。
+   * @returns { Promise<Array<UsbDevice>> } Promise对象，返回允许的USB设备数组。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Promise<Array<UsbDevice>>;
+
+  /**
    * 设置USB拦截使能状态。
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_USB
@@ -1016,6 +1021,7 @@ declare namespace usbManager {
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200010 - A conflict policy has been configured.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
@@ -1070,6 +1076,7 @@ declare namespace usbManager {
    * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @throws { BusinessError } 9201059 - Failed to set the state because dynamic USB control is not enabled.
+   * @throws { BusinessError } 9201090 - The specified USB device does not exist.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0

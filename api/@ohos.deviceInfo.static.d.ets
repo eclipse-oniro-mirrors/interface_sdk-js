@@ -231,7 +231,6 @@ declare namespace deviceInfo {
      *
      * @permission ohos.permission.sec.ACCESS_UDID
      * @returns { string }
-     * @throws { BusinessError } 201 - Permission denied.
      * @syscap SystemCapability.Startup.SystemInfo
      * @stagemodelonly
      * @since 24 static
@@ -530,7 +529,6 @@ declare namespace deviceInfo {
      *
      * @permission ohos.permission.sec.ACCESS_UDID
      * @returns { string }
-     * @throws { BusinessError } 201 - Permission denied
      * @syscap SystemCapability.Startup.SystemInfo
      * @stagemodelonly
      * @since 24 static
@@ -643,7 +641,6 @@ declare namespace deviceInfo {
      *
      * @permission ohos.permission.ACCESS_DISK_PHY_INFO
      * @returns { string }
-     * @throws { BusinessError } 201 - Permission denied.
      * @syscap SystemCapability.Startup.SystemInfo
      * @stagemodelonly
      * @since 24 static

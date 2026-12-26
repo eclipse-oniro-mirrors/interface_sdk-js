@@ -35,6 +35,10 @@ declare namespace launcherBundleManager {
   /**
    * 查询指定bundleName及用户的[LauncherAbilityInfo]{@link ./bundleManager/launcherAbilityInfo:LauncherAbilityInfo}。使用callback异步回调。
    *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 应用Bundle名称。
    * @param { int } userId - 被查询的用户ID，可以通过
@@ -59,6 +63,10 @@ declare namespace launcherBundleManager {
 
   /**
    * 查询指定bundleName及用户的[LauncherAbilityInfo]{@link ./bundleManager/launcherAbilityInfo:LauncherAbilityInfo}。使用Promise异步回调。
+   *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - 应用Bundle名称。
@@ -104,6 +112,10 @@ declare namespace launcherBundleManager {
   /**
    * 查询指定用户下所有应用的[LauncherAbilityInfo]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo}。使用callback异步回调。
    *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { int } userId - 被查询的用户ID，可以通过
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId(callback: AsyncCallback<int>)}
@@ -126,6 +138,10 @@ declare namespace launcherBundleManager {
 
   /**
    * 查询指定用户下所有应用的[LauncherAbilityInfo]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo}。使用Promise异步回调。
+   *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { int } userId - 被查询的用户ID，可以通过
@@ -221,6 +237,10 @@ declare namespace launcherBundleManager {
    * [getShortcutInfoByAppIndex]{@link launcherBundleManager.getShortcutInfoByAppIndex}。
    * 
    * 获取调用方自身的信息时不需要权限。
+   *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - 应用Bundle名称。

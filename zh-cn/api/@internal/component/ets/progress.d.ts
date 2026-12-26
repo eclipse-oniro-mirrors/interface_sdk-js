@@ -897,7 +897,7 @@ declare class ProgressAttribute<Type extends keyof ProgressStyleMap = keyof Prog
   /**
    * 定制progress内容区的方法。
    *
-   * @param { ContentModifier<ProgressConfiguration> } modifier - The contentModifier of progress.
+   * @param { ContentModifier<ProgressConfiguration> } modifier - 在Progress组件上，定制内容区的方法。<br>modifier：内容修改器，开发者需要自定义class实现ContentModifier接口。
    * @returns { ProgressAttribute<Type> }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

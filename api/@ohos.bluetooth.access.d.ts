@@ -14,14 +14,14 @@
  */
 
 /**
- * @file
+ * @file Bluetooth Access Module
  * @kit ConnectivityKit
  */
 
 import type { AsyncCallback, Callback } from './@ohos.base';
 
 /**
- * Provides methods for enabling/disabling bluetooth or monitoring bluetooth state.
+ * The **access** module provides APIs for enabling and disabling Bluetooth and obtaining the Bluetooth status.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @crossplatform [since 13]
@@ -31,7 +31,16 @@ import type { AsyncCallback, Callback } from './@ohos.base';
  */
 declare namespace access {
   /**
-   * Enables Bluetooth on a device.
+   * Enables Bluetooth.
+   *
+   * <br>- When this API is called, a dialog box is displayed, asking you whether to enable Bluetooth. If your application
+   * needs to detect the user's action in operating the Bluetooth switch dialog, you are advised to use
+   * [access.enableBluetoothAsync]{@link access.enableBluetoothAsync}.
+   * <br>- You can obtain the Bluetooth switch status through the
+   * [access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)} callback.
+   * <br>- You are advised to call this API only when the Bluetooth switch status is
+   * [STATE_OFF]{@link access.BluetoothState}. (You can call [access.getState]{@link access.getState} to check the
+   * Bluetooth switch status.)
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -51,7 +60,16 @@ declare namespace access {
   function enableBluetooth(): void;
 
   /**
-   * Disables Bluetooth on a device.
+   * Disables Bluetooth.
+   *
+   * <br>- When this API is called, a dialog box is displayed, asking you whether to disable Bluetooth. If your application
+   * needs to detect the user's action in operating the Bluetooth switch dialog, you are advised to use
+   * [access.disableBluetoothAsync]{@link access.disableBluetoothAsync}.
+   * <br>- You can obtain the Bluetooth switch status through the
+   * [access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)} callback.
+   * <br>- You are advised to call this API only when the Bluetooth switch status is
+   * [STATE_ON]{@link access.BluetoothState}. (You can call [access.getState]{@link access.getState} to check the
+   * Bluetooth switch status.)
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -71,16 +89,24 @@ declare namespace access {
   function disableBluetooth(): void;
 
   /**
-   * Asynchronous interface for enables Bluetooth on a device.
+   * Enables Bluetooth. This API uses a promise to return the result.
+   *
+   * <br>- When this API is called, a dialog box is displayed, asking you whether to enable Bluetooth. Allows the
+   * application to detect the user's action in operating the Bluetooth switch dialog.
+   * <br>- You can obtain the Bluetooth switch status through the
+   * [access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)} callback.
+   * <br>- You are advised to call this API only when the Bluetooth switch status is
+   * [STATE_OFF]{@link access.BluetoothState}. (You can call [access.getState]{@link access.getState} to check the
+   * Bluetooth switch status.)
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @returns { Promise<void> } Returns the promise object.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
-   *         The application does not have the permission required to call the API.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *         <br>1. The hardware does not support the capability;
-   *         <br>2. The chip does not support the capability;
-   *         <br>3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2900001 - Service stopped.
    * @throws { BusinessError } 2900013 - The user did not respond.
    * @throws { BusinessError } 2900014 - The user refused the action.
@@ -94,16 +120,24 @@ declare namespace access {
   function enableBluetoothAsync(): Promise<void>;
 
   /**
-   * Asynchronous interface for disables Bluetooth on a device.
+   * Disables Bluetooth. This API uses a promise to return the result.
+   *
+   * <br>- When this API is called, a dialog box is displayed, asking you whether to disable Bluetooth. Allows the
+   * application to detect the user's action in operating the Bluetooth switch dialog.
+   * <br>- You can obtain the Bluetooth switch status through the
+   * [access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)} callback.
+   * <br>- You are advised to call this API only when the Bluetooth switch status is
+   * [STATE_ON]{@link access.BluetoothState}. (You can call [access.getState]{@link access.getState} to check the
+   * Bluetooth switch status.)
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @returns { Promise<void> } Returns the promise object.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
-   *         The application does not have the permission required to call the API.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *         <br>1. The hardware does not support the capability;
-   *         <br>2. The chip does not support the capability;
-   *         <br>3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 2900001 - Service stopped.
    * @throws { BusinessError } 2900013 - The user did not respond.
    * @throws { BusinessError } 2900014 - The user refused the action.
@@ -117,11 +151,20 @@ declare namespace access {
   function disableBluetoothAsync(): Promise<void>;
 
   /**
-   * Notify bluetooth the result of bluetooth dialog.
+   * Notifies the Bluetooth service of the user's action in operating the Bluetooth switch dialog. This API uses a
+   * promise to return the result.
+   *
+   * <br>- Use this API with [access.enableBluetoothAsync]{@link access.enableBluetoothAsync} (supported since API version 2
+   * 0). When an application requests to enable Bluetooth, call this API to notify the Bluetooth service of the user's
+   * action in operating the Bluetooth switch dialog.
+   * <br>- Use this API with [access.disableBluetoothAsync]{@link access.disableBluetoothAsync} (supported since API version
+   * 20). When an application requests to disable Bluetooth, call this API to notify the Bluetooth service of the user's
+   * action in operating the Bluetooth switch dialog.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { NotifyDialogResultParams } notifyDialogResultParams - Indicates the params for dialog result.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { NotifyDialogResultParams } notifyDialogResultParams - User's action in operating the Bluetooth switch
+   *     dialog.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -139,7 +182,9 @@ declare namespace access {
   function notifyDialogResult(notifyDialogResultParams: NotifyDialogResultParams): Promise<void>;
 
   /**
-   * Restrict Bluetooth BR/EDR ability on a device.
+   * Restricts the BR/EDR capability of this Bluetooth device, after which, the classic Bluetooth function of the device
+   * is restricted. This method applies to scenarios where only BLE is required. This API uses a promise to return the
+   * result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
    * @returns { Promise<void> } Promise that returns no value.
@@ -160,10 +205,10 @@ declare namespace access {
   function restrictBluetooth(): Promise<void>;
 
   /**
-   * Obtains the Bluetooth status of a device.
+   * Obtains the Bluetooth state.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 10 - 12]
-   * @returns { BluetoothState } Returns the Bluetooth status.
+   * @returns { BluetoothState } Bluetooth state obtained.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 10 - 12]
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -181,10 +226,11 @@ declare namespace access {
   function getState(): BluetoothState;
 
   /**
-   * Restoring bluetooth settings.
+   * Restores the Bluetooth factory settings. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { AsyncCallback<void> } callback - Callback used to return the result.
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the Bluetooth factory settings are
+   *     restored successfully, **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -202,7 +248,7 @@ declare namespace access {
   function factoryReset(callback: AsyncCallback<void>): void;
 
   /**
-   * Restoring bluetooth settings.
+   * Restores the Bluetooth factory settings. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
    * @returns { Promise<void> } Promise that returns no value.
@@ -223,10 +269,10 @@ declare namespace access {
   function factoryReset(): Promise<void>;
 
   /**
-   * Obtaining the MAC address of the local device.
+   * Obtains the Bluetooth address of the local device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_LOCAL_MAC
-   * @returns { string } The local MAC address. For example, "11:22:33:AA:BB:FF".
+   * @returns { string } Bluetooth address obtained.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -244,12 +290,29 @@ declare namespace access {
   function getLocalAddress(): string;
 
   /**
-   * Add a persistent random device address. Once the randomized address is successfully added,
-   * the application can save it for an extended period of time.
+   * Stores the virtual MAC address of a Bluetooth device persistently. This API uses a promise to return the result.
+   *
+   * <br>- The device address (virtual MAC address) obtained through Bluetooth APIs, such as the scan API, is different from
+   * the actual device MAC address. The Bluetooth subsystem stores the mapping between the virtual MAC address and the
+   * actual device MAC address. If the application wants to perform operations on the Bluetooth device for a long time,
+   * you are advised to use this API to store the virtual MAC address of the device persistently. The address mapping
+   * will not change.
+   * <br>- The virtual MAC address to be stored persistently must be valid. You can use
+   * [access.isValidRandomDeviceId]{@link access.isValidRandomDeviceId} to check whether its validity.
+   * <br>- When using this API, ensure that the real address of the peer Bluetooth device corresponding to the virtual MAC
+   * address remains unchanged. If the real address of the peer device changes, the persistently stored address will
+   * become invalid and unusable. If the app is uninstalled and reinstalled, the persistent storage will become invalid
+   * and the app needs to be added again.
+   * <br>- You can call [access.deletePersistentDeviceId]{@link access.deletePersistentDeviceId} to delete the persistently
+   * stored virtual MAC address.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.PERSISTENT_BLUETOOTH_PEERS_MAC
-   * @param { string } deviceId - the randomized address of remote device.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.
+   *     <br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by
+   *     calling
+   *     [startScan]{@link @ohos.bluetooth.ble:ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}
+   *     or [connection.startBluetoothDiscovery]{@link @ohos.bluetooth.connection:connection.startBluetoothDiscovery}.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -271,11 +334,19 @@ declare namespace access {
   function addPersistentDeviceId(deviceId: string): Promise<void>;
 
   /**
-   * Delete a persistent random device address.
+   * Deletes the persistently stored virtual MAC address of a Bluetooth device. This API uses a promise to return the
+   * result.
+   *
+   * <br>- The virtual MAC address is persistently stored through
+   * [access.addPersistentDeviceId]{@link access.addPersistentDeviceId}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.PERSISTENT_BLUETOOTH_PEERS_MAC
-   * @param { string } deviceId - the randomized address of remote device.
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.
+   *     <br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by
+   *     calling
+   *     [startScan]{@link @ohos.bluetooth.ble:ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}
+   *     or [connection.startBluetoothDiscovery]{@link @ohos.bluetooth.connection:connection.startBluetoothDiscovery}.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -296,10 +367,10 @@ declare namespace access {
   function deletePersistentDeviceId(deviceId: string): Promise<void>;
 
   /**
-   * Obtains the persistent randomized device address of the application.
+   * Obtains the persistently stored virtual MAC address of a Bluetooth device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.PERSISTENT_BLUETOOTH_PEERS_MAC
-   * @returns { string[] } Returns the list of persistent random device addresses.
+   * @returns { string[] } List of persistently stored virtual MAC addresses.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -316,11 +387,17 @@ declare namespace access {
   function getPersistentDeviceIds(): string[];
 
   /**
-   * Determine whether the randomized device address application can still be used.
+   * Checks whether the virtual MAC address of the peer device is valid.
+   *
+   * <br>- Valid virtual MAC addresses are typically obtained from Bluetooth scan results, which can be retrieved, for
+   * example, by calling
+   * [startScan]{@link @ohos.bluetooth.ble:ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}
+   * or [connection.startBluetoothDiscovery]{@link @ohos.bluetooth.connection:connection.startBluetoothDiscovery}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - the randomized address of remote device.
-   * @returns { boolean } Returns whether the randomized device address is valid.
+   * @param { string } deviceId - Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.
+   * @returns { boolean } Whether the virtual MAC address of the Bluetooth device is valid. The value **true** indicates
+   *     that the MAC address is valid, and the value **false** indicates the opposite.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -341,10 +418,21 @@ declare namespace access {
   function isValidRandomDeviceId(deviceId: string): boolean;
 
   /**
-   * Convert 2-byte and 4-byte UUID strings to the 16-byte UUID string standard used in Bluetooth.
+   * Converts the UUID of a specified format to a 128-bit UUID.
    *
-   * @param { string } uuid - 2-byte, 4-byte, 16-byte UUID string data.
-   * @returns { string } Return the converted 16-byte UUID string.
+   * The common UUID formats include 16-bit, 32-bit, and 128-bit UUIDs. The 128-bit UUID defined by the Bluetooth
+   * protocol is 00000000-0000-1000-8000-00805f9b34fb. If a 16-bit or 32-bit UUID is entered, the UUID is converted
+   * based on the Bluetooth UUID. If a 128-bit UUID is entered, the UUID is output without conversion.
+   *
+   * <br>- If a 16-bit UUID is entered, for example, 1801, "00001801-0000-1000-8000-00805f9b34fb" is output.
+   * <br>- If a 32-bit UUID is entered, for example, 12341801, "12341801-0000-1000-8000-00805f9b34fb" is output.
+   * <br>- If a 128-bit UUID is entered, for example, "11112222-3333-4444-5555-666677778888", the UUID is output directly.
+   * <br>- If the entered UUID does not meet the preceding format or contains characters that are not in the hexadecimal
+   * range, the [401](docroot://reference/errorcode-universal.md#401-function-parameter-quantity-or-type-mismatch) error
+   * code is returned.
+   *
+   * @param { string } uuid - 16-bit, 32-bit, or 128-bit UUID.
+   * @returns { string } 128-bit UUID after conversion.
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 22 dynamic
    * @since 26.0.0 static
@@ -352,9 +440,10 @@ declare namespace access {
   function convertUuid(uuid: string): string;
 
   /**
-   * Check whether Bluetooth is available.
+   * Check whether a device supports Bluetooth.
    *
-   * @returns { boolean } Returns {@code true} if Bluetooth is available, returns {@code false} otherwise.
+   * @returns { boolean } Whether a device supports Bluetooth. The value **true** indicates that the device supports
+   *     Bluetooth, and the value **false** indicates the opposite.
    * @throws { BusinessError } 2900099 - Operation failed.
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -369,6 +458,10 @@ declare namespace access {
    * The data stream is encapsulated in the standard btsnoop format and can be forwarded to a PC for real-time
    * parsing (for example, Wireshark).
    * Multiple applications are not allowed to capture HCI packet simultaneously.
+   *
+   * Before calling this API, the application must obtain the **PRIVILEGE_MONITOR_RAW_BLUETOOTH_PACKETS** privilege.
+   * You can call [requestAuthorization]{@link @ohos.account.osAccount.authorization:authorization.AuthorizationManager.requestAuthorization}
+   * to request the authorization.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @returns { int } Returns the socket file descriptor carrying the real-time HCI data stream.
@@ -393,6 +486,10 @@ declare namespace access {
   /**
    * Stop capturing HCI packet.
    *
+   * Before calling this API, the application must obtain the **PRIVILEGE_MONITOR_RAW_BLUETOOTH_PACKETS** privilege.
+   * You can call [requestAuthorization]{@link @ohos.account.osAccount.authorization:authorization.AuthorizationManager.requestAuthorization}
+   * to request the authorization.
+   *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -413,11 +510,14 @@ declare namespace access {
   function stopSnoopCapture(): void;
 
   /**
-   * Subscribe the event reported when the Bluetooth state changes.
+   * Enables listening for Bluetooth status change events of the local device. This API uses an asynchronous callback to
+   * return the result. Since API version 18, the **ohos.permission.ACCESS_BLUETOOTH** permission is no longer verified.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 10 - 17]
-   * @param { 'stateChange' } type - Type of the Bluetooth state changes event to listen for.
-   * @param { Callback<BluetoothState> } callback - Callback used to listen for the Bluetooth state event.
+   * @param { 'stateChange' } type - Event type. The value **stateChange** indicates a Bluetooth status change event.
+   *     <br>For example, this event is triggered when [access.enableBluetooth]{@link access.enableBluetooth} or
+   *     [access.disableBluetooth]{@link access.disableBluetooth} is called.
+   * @param { Callback<BluetoothState> } callback - Callback used to return the Bluetooth switch status.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 10 - 17]
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -433,7 +533,9 @@ declare namespace access {
   function on(type: 'stateChange', callback: Callback<BluetoothState>): void;
 
   /**
-   * Subscribe the event reported when the Bluetooth state changes.
+   * Subscribe the event reported when the Bluetooth state changes. Since API version 18, the
+   * **ohos.permission.ACCESS_BLUETOOTH** permission is no longer verified.
+   * This API uses an asynchronous callback to return the result.
    *
    * @param { Callback<BluetoothState> } callback - Callback used to listen for the Bluetooth state event.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -447,15 +549,15 @@ declare namespace access {
    */
   function onStateChange(callback: Callback<BluetoothState>): void;
   /**
-   * Unsubscribe the event reported when the Bluetooth state changes.
+   * Disables listening for Bluetooth status change events of the local device. Since API version 18, the
+   * **ohos.permission.ACCESS_BLUETOOTH** permission is no longer verified.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 10 - 17]
-   * @param { 'stateChange' } type - Type of the Bluetooth state changes event to listen for.
-   * @param { Callback<BluetoothState> } [callback] - Specifies the callback function notification for unsubscription.
-   * If a parameter is transferred, the parameter value must be the same as
-   * [access.on('stateChange')]{@link access.on(type:'stateChange', callback: Callback<BluetoothState>)}.
-  The callback functions in * are the same. If no parameter is transferred, all callback function notifications
-   * corresponding to the type are unsubscribed from.
+   * @param { 'stateChange' } type - Event type. The value **stateChange** indicates a Bluetooth status change event.
+   * @param { Callback<BluetoothState> } [callback] - Callback to unregister.
+   *     <br>If this parameter is specified, it must be the same as the callback in
+   *     [access.on('stateChange')]{@link access.on(type: 'stateChange', callback: Callback<BluetoothState>)}. If this
+   *     parameter is not specified, all callbacks corresponding to the event type are unregistered.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API. [since 10 - 17]
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -471,9 +573,13 @@ declare namespace access {
   function off(type: 'stateChange', callback?: Callback<BluetoothState>): void;
 
   /**
-   * Unsubscribe the event reported when the Bluetooth state changes.
+   * Unsubscribe the event reported when the Bluetooth state changes. Since API version 18, the
+   * **ohos.permission.ACCESS_BLUETOOTH** permission is no longer verified.
    *
-   * @param { Callback<BluetoothState> } [callback] - Callback used to listen for the Bluetooth state event.
+   * @param { Callback<BluetoothState> } [callback] - Callback to unregister.
+   *     If this parameter is specified, it must be the same as the callback in
+   *     [access.onStateChange]{@link access.onStateChange(callback: Callback<BluetoothState>)}. If this
+   *     parameter is not specified, all callbacks corresponding to the event type are unregistered.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -486,7 +592,7 @@ declare namespace access {
   function offStateChange(callback?: Callback<BluetoothState>): void;
 
   /**
-   * The enum of bluetooth state.
+   * Enumerates the Bluetooth states.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @crossplatform [since 13]
@@ -496,7 +602,7 @@ declare namespace access {
    */
   export enum BluetoothState {
     /**
-     * Indicates the local Bluetooth is off
+     * Bluetooth is turned off.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -506,7 +612,7 @@ declare namespace access {
      */
     STATE_OFF = 0,
     /**
-     * Indicates the local Bluetooth is turning on
+     * Bluetooth is being turned on.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -516,7 +622,7 @@ declare namespace access {
      */
     STATE_TURNING_ON = 1,
     /**
-     * Indicates the local Bluetooth is on, and ready for use
+     * Bluetooth is turned on.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -526,7 +632,7 @@ declare namespace access {
      */
     STATE_ON = 2,
     /**
-     * Indicates the local Bluetooth is turning off
+     * Bluetooth is being turned off.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -536,7 +642,7 @@ declare namespace access {
      */
     STATE_TURNING_OFF = 3,
     /**
-     * Indicates the local Bluetooth is turning LE mode on
+     * The LE-only mode is being turned on for Bluetooth.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @atomicservice [since 11]
@@ -545,7 +651,7 @@ declare namespace access {
      */
     STATE_BLE_TURNING_ON = 4,
     /**
-     * Indicates the local Bluetooth is in LE only mode
+     * Bluetooth is in LE-only mode.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @atomicservice [since 11]
@@ -554,7 +660,7 @@ declare namespace access {
      */
     STATE_BLE_ON = 5,
     /**
-     * Indicates the local Bluetooth is turning off LE only mode
+     * The LE-only mode is being turned off for Bluetooth.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @atomicservice [since 11]
@@ -565,7 +671,7 @@ declare namespace access {
   }
 
   /**
-   * Describes the result of bluetooth dialog.
+   * Defines the user's action in operating the Bluetooth switch dialog.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -574,7 +680,7 @@ declare namespace access {
    */
   interface NotifyDialogResultParams {
     /**
-     * The type of bluetooth dialog.
+     * Dialog type.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -583,8 +689,8 @@ declare namespace access {
      */
     dialogType: DialogType;
     /**
-     * The result of bluetooth dailog. The value true indicates that the user approves the request,
-     * and the value false indicates that the user rejects the request.
+     * User's action in operating the Bluetooth switch dialog. The value **true** means to enable Bluetooth, and the
+     * value **false** means the opposite.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -595,7 +701,7 @@ declare namespace access {
   }
 
   /**
-   * The enum of bluetooth dialog type.
+   * Enumerates the dialog types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -604,7 +710,7 @@ declare namespace access {
    */
   enum DialogType {
     /**
-     * The type of bluetooth switch dialog.
+     * Bluetooth switch dialog.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi

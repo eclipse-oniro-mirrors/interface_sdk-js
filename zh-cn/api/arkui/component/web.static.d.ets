@@ -1124,7 +1124,7 @@ export declare enum WebContextMenuItemId {
 export declare interface WebContextMenuOptions {
     /**
      * Whether the context menu item is enabled.
-     * Default value: Default value: false.
+     * Default value: false.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -5046,7 +5046,7 @@ export declare interface MonitoredBlankScreenEventInfo {
 /**
  * 监测到白屏并完成根因归因时触发的回调。
  *
- * @param { MonitoredBlankScreenEventInfo } event - 监测到白屏并完成归因时的事件信息。
+ * @param { MonitoredBlankScreenEventInfo } event - 监测到白屏并完成根因归因时的事件信息。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.0.1 static
@@ -6680,6 +6680,11 @@ export declare interface WebAttribute extends CommonMethod {
     /**
      * Enable data detector.
      *
+     * 当enableDataDetector设置为true，同时不设置dataDetectorConfig属性时，默认识别所有类型的实体，
+     * 所识别实体的color和decoration会被更改为默认高亮样式（默认色#ff0a59f7、下划线SOLID）。
+     *
+     * 属性配置动态更新后，需刷新页面才能生效。
+     *
      * @param { boolean | undefined } enable - {@code true} means enable data detector in Web;{@code false} otherwise.
      *    The default value is false.
      * @returns { WebAttribute } The attribute of the web.
@@ -6689,6 +6694,9 @@ export declare interface WebAttribute extends CommonMethod {
     default enableDataDetector(enable: boolean | undefined): this;
     /**
      * Data detector with config.
+     *
+     * TextDataDetectorConfig中的onDetectResultUpdate在Web组件中不支持，设置的回调不会调用。
+     * copyOptions设置为CopyOptions.None时，TextDataDetectorConfig中的enablePreviewMenu配置项无效。
      *
      * @param { TextDataDetectorConfig | undefined } config - The config of text data detector.
      * @returns { WebAttribute } The attribute of the web.
@@ -6798,7 +6806,7 @@ export declare interface WebAttribute extends CommonMethod {
      */
     default blankScreenDetectionConfig(detectConfig: BlankScreenDetectionConfig | undefined): this;
     /**
-     * 设置是否开启白屏监控。开启白屏监控后，监测到白屏时会触发onMonitoredBlankScreen回调。
+     * 设置是否开启白屏监控。开启白屏监控后，监测到白屏并完成根因归因时会触发onMonitoredBlankScreen回调。当属性没有显式调用时，默认关闭白屏监控。
      *
      * @param { boolean | undefined } enable - 是否开启白屏监控。true表示开启，false表示关闭。
      * @returns { WebAttribute }
@@ -6820,6 +6828,10 @@ export declare interface WebAttribute extends CommonMethod {
     default backToTop(backToTop: boolean | undefined): this;
     /**
     * Enable selected data detector.
+    *
+    * 当enableSelectedDataDetector未配置或设置为true时，将遵循dataDetectorConfig中types的配置；
+    * 若dataDetectorConfig也未配置，则默认识别所有类型。
+    * 当enableSelectedDataDetector设置为false时，不激活实体文本选择AI菜单项。
     *
     * @param { boolean | undefined } enable - whether to enable the selected data detector.
     *     {@code true} means enable all select data detector in Web;{@code false} otherwise.
@@ -7022,6 +7034,11 @@ export declare interface WebAttribute extends CommonMethod {
      * 该API设置的非零值也会覆盖CSS显式颜色或 `transparent`。精确颜色值 `#00000000` 保留为重置哨兵值。
      * 重置后使用CSS `caret-color` 的结果；CSS为 `auto` 或未设置时，使用内置默认颜色。
      *
+     * 本属性影响输入光标、选择手柄的外圈及连接线，不改变手柄内圈或文字选区背景。
+     *
+     * 应用需自行配置适合深色和浅色模式的颜色，例如提供对应主题的颜色资源，或监听模式变化后重新设置颜色。
+     * 本属性不自动选择适配颜色或保证对比度。
+     *
      * @param { ResourceColor | undefined } value - 网页文本输入光标及选择手柄的颜色。
      *     传入undefined时重置该属性。
      * @returns { WebAttribute }
@@ -7032,10 +7049,21 @@ export declare interface WebAttribute extends CommonMethod {
     default caretColor(value: ResourceColor | undefined): this;
 
     /**
-     * 当网页的浏览器级缩放倍率变化时触发。
+     * 当网页的页面缩放倍率发生变化时触发该回调。
      *
-     * @param { OnZoomChangeCallback | undefined } callback - 浏览器级缩放倍率变化时触发的回调。该回调仅由浏览器级
-     *     缩放变化（例如{@link setZoomFactor}）触发；页面显示比例变化（捏合缩放）由{@link onScaleChange}通知。
+     * > **说明：**
+     * >
+     * > - 通过setZoomFactor设置，或zoomControlAccess为`true`时通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板缩放，均会触发该回调。
+     * >
+     * > - 在同一浏览数据上下文中，其他同Host Web组件改变页面缩放倍率后，如果当前Web组件的实际倍率随之变化，也会触发该回调。
+     * >
+     * > - 回调中的`oldZoomFactor`和`newZoomFactor`由内部浮点换算得到，可能与对应的预期倍率存在小于`0.001`的数值差异，不影响页面缩放效果。
+     * >
+     * > - 页面缩放会缩放文字、图片并重新布局页面；CSS `zoom`不会触发该回调，捏合缩放导致的页面显示比例变化由onScaleChange通知。
+     * >
+     * > - 当前Web组件导航至其他Host时，若实际倍率发生变化则触发回调；实际倍率不变时不会重复触发。
+     *
+     * @param { OnZoomChangeCallback | undefined } callback - 页面缩放倍率变化时触发的回调。
      * @returns { WebAttribute }
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
@@ -7771,9 +7799,9 @@ export declare enum AISessionResultType {
 export type OnAISessionCallback = (state: AISessionResultType, content: string) => void;
 
 /**
- * 浏览器级缩放倍率变化时触发的回调类型。
+ * 页面缩放倍率变化时所调用的回调函数类型。
  *
- * @param { OnZoomChangeEvent } zoomChangeInfo - 浏览器级缩放倍率变化信息。
+ * @param { OnZoomChangeEvent } zoomChangeInfo - 页面缩放倍率变化的详细信息。
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
  * @since 26.1.0 static
@@ -7781,7 +7809,7 @@ export type OnAISessionCallback = (state: AISessionResultType, content: string) 
 export type OnZoomChangeCallback = (zoomChangeInfo: OnZoomChangeEvent) => void;
 
 /**
- * 描述网页浏览器级缩放倍率变化的信息。
+ * 页面缩放倍率变化的详细信息。回调参数由浏览器提供，无需开发者自行构造；修改回调参数中的字段不会改变页面实际生效的缩放倍率。可通过WebviewController.getZoomFactor获取当前页面缩放倍率。该事件不会返回负值、NaN或Infinity。
  *
  * @syscap SystemCapability.Web.Webview.Core
  * @stagemodelonly
@@ -7789,7 +7817,7 @@ export type OnZoomChangeCallback = (zoomChangeInfo: OnZoomChangeEvent) => void;
  */
 export declare interface OnZoomChangeEvent {
   /**
-   * 变化前的浏览器级缩放倍率。
+   * 变化前的页面缩放倍率。无单位浮点数，取值范围 [0.25, 5]，1 表示不缩放。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -7798,7 +7826,7 @@ export declare interface OnZoomChangeEvent {
   oldZoomFactor: double;
 
   /**
-   * 变化后的浏览器级缩放倍率。
+   * 变化后的页面缩放倍率。无单位浮点数，取值范围 [0.25, 5]，1 表示不缩放。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly

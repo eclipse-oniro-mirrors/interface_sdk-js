@@ -2334,6 +2334,20 @@ declare namespace commonEventManager {
     COMMON_EVENT_DISK_VOLUME_STATE_CHANGE = 'usual.event.data.DISK_VOLUME_STATE_CHANGE',
 
     /**
+     * Indicates the public event that the status of an external storage device changes.
+     *
+     * This public event is sent when the status of an external storage device changes(for example, the external storage
+     * device is inserted, removed, mounted, or detached).
+     *
+     * To subscribe to this event, your app must have the ohos.permission.GET_STORAGE_VOLUME_INFO permission.
+     *
+     * @syscap SystemCapability.Notification.CommonEvent
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    COMMON_EVENT_EXTERNAL_STORAGE_STATE_CHANGE = 'usual.event.data.EXTERNAL_STORAGE_STATE_CHANGE',
+
+    /**
      * (Reserved, not supported yet) Indicates that an external storage device was ejected.
      *
      * To subscribe to this common event, your application must have the **ohos.permission.STORAGE_MANAGER** permission.
@@ -2684,7 +2698,7 @@ declare namespace commonEventManager {
      *
      * When the device receives a WAP push message, the common event service is triggered to publish this event.
      *
-     * To subscribe to this common event, your application must have the ohos.permission.RECEIVE_SMS permission.(This 
+     * To subscribe to this common event, your application must have the ohos.permission.RECEIVE_MMS permission.(This 
      * permission is available only for system applications.)
      *
      * @syscap SystemCapability.Notification.CommonEvent
@@ -3305,9 +3319,6 @@ declare namespace commonEventManager {
      * Indicates that a screen sharing event has occurred in the system.
      *
      * This is a protected common event and can be sent only by the system.
-     *
-     * To subscribe to this common event, your application must have the ohos.permission.RECEIVE_SMS permission.(This 
-     * permission is available only for system applications.)
      *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi

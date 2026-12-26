@@ -5273,6 +5273,19 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Promise<AudioStreamInfo | null>;
+
+    /**
+     * 判断是否开启音频分流。
+     *
+     * @returns { boolean } 标识音频分流功能是否开启，返回true表示当前已开启音频分流；返回false表示当前未开启音频分流。
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode(): boolean;
   }
 
   /**
@@ -6368,6 +6381,54 @@ declare namespace audio {
      * @since 24 dynamic&static
      */
     setAudioSessionBehavior(behavior: int): void;
+
+    /**
+     * 在系统音频焦点被暂停后恢复播放场景下，用于启用或禁用应用的系统淡入效果。
+     *
+     * 当音频流因焦点被抢占而暂停、焦点恢复后继续播放时，系统淡入效果会使音量从0渐变到目标音量。
+     *
+     * 默认值为true（启用）。应用进程重启后，状态重置为默认值。
+     *
+     * > **说明：**
+     * >
+     * > - 必须在{@link AudioSessionManager.activateAudioSession}之前调用此接口，激活后生效，且仅对激活AudioSession之后起的音频流生效。
+     * > - 本接口仅在本应用作为被打断方时调用才生效，用于控制本应用自身的淡入效果，禁用后本应用恢复播放时不会产生淡入效果。
+     * > - 如果同时调用了{@link AudioRenderer.setSystemFadeInEnabled}和本接口，则{@link AudioRenderer.setSystemFadeInEnabled}的设置优先生效。
+     * > - 如果应用已调用{@link AudioRenderer.setVolumeWithRamp}，则无论此设置为何值，系统淡入效果均自动禁用。
+     * > - 是否支持淡入特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+     *
+     * @param { boolean } enabled - 表示是否启用系统淡入效果。true表示启用，false表示禁用，默认为true。
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     The internal AudioSession object does not exist.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeInEnabled(enabled: boolean): void;
+
+    /**
+     * 在系统音频焦点被打断、音频流暂停等场景下，用于启用或禁用应用的系统淡出效果。
+     *
+     * 当音频焦点被打断时，系统淡出效果会使音量从当前值渐变到0，然后再暂停或停止音频流。
+     *
+     * 默认值为true（启用）。应用进程重启后，状态重置为默认值。
+     *
+     * > **说明：**
+     * >
+     * > - 必须在{@link AudioSessionManager.activateAudioSession}之前调用此接口，激活后生效，且仅对激活AudioSession之后起的音频流生效。
+     * > - 本接口仅在本应用作为打断方时调用才生效，用于控制被打断方的淡出效果。即使被打断方自身未禁用淡出效果，禁用后也不会产生淡出效果。
+     * > - 如果同时调用了{@link AudioRenderer.setSystemFadeOutEnabled}和本接口，则{@link AudioRenderer.setSystemFadeOutEnabled}的设置优先生效。
+     * > - 如果应用已调用{@link AudioRenderer.setVolumeWithRamp}，则无论此设置为何值，系统淡出效果均自动禁用。
+     * > - 是否支持淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+     *
+     * @param { boolean } enabled - 表示是否启用系统淡出效果。true表示启用，false表示禁用，默认为true。
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     The internal AudioSession object does not exist.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeOutEnabled(enabled: boolean): void;
   }
 
   /**
@@ -6548,6 +6609,41 @@ declare namespace audio {
      * @since 23 dynamic&static
      */
     setSystemVolumePercentage(volumeType: AudioVolumeType, percentage: int): Promise<void>;
+
+    /**
+     * 设置指定流的音量百分比（%）。使用Promise异步回调。
+     *
+     * > **说明：**
+     * >
+     * > - 设置指定流的音量百分比时需要使用整数，范围从最小系统音量百分比到100%。
+     * >
+     * > - 音量百分比与音量等级相对应，每个等级对应特定的百分比。
+     * >
+     * > - 当音量等级发生变化时，音量百分比会相应调整，并映射在音量等级的范围内。
+     * >
+     * > - 0等级音量映射为0%，最大音量映射为100%。中间音量等级均匀分布在1至99之间。
+     * >
+     * > - 当音量百分比变化时，音量等级会相应调整。
+     *
+     * @permission ohos.permission.MANAGE_AUDIO_CONFIG
+     * @param { AudioVolumeType } volumeType - 音量流类型。
+     * @param { int } percentage - 音量百分比，可设置范围的最小值是通过
+     *     [getMinSystemVolumePercentage]{@link @ohos.multimedia.audio:audio.AudioVolumeManager.getMinSystemVolumePercentage}
+     *     接口获取到的音量百分比， 最大值是100。
+     * @param { AudioDeviceDescriptor } outputDevice - 输出设备，用于指定调节该输出设备的音量。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemVolumePercentage(volumeType: AudioVolumeType, percentage: int,
+      outputDevice: AudioDeviceDescriptor): Promise<void>;
 
     /**
      * 获取指定流的最小音量百分比。
@@ -7254,6 +7350,27 @@ declare namespace audio {
     forceVolumeKeyControlType(volumeType: AudioVolumeType, duration: int): void;
 
     /**
+     * 设置音量键调节类型。
+     *
+     * @permission ohos.permission.MODIFY_AUDIO_SETTINGS
+     * @param { AudioVolumeType } volumeType - 应用程序期望控制的音频音量类型。
+     * @param { int } duration - 无音量键事件时，控制音量类型的持续时间，单位为秒（s），取值范围为[-1, 10]。
+     *     当计时器到期时，强制音量类型设置将被取消，最大持续时间不得超过10秒。<br>如果持续时间设置为-1，则取消该设置。
+     * @param { AudioDeviceDescriptor } outputDevice - 输出设备，用于指定调节该输出设备的音量。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    forceVolumeKeyControlType(volumeType: AudioVolumeType, duration: int,
+      outputDevice: AudioDeviceDescriptor): void;
+
+    /**
      * 获取活动音频流的音量信息。
      *
      * @returns { ActiveStreamsVolumeInfoArray } 返回结果。
@@ -7336,6 +7453,19 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     getAppVolumePercentageSetByUser(): int;
+
+    /**
+     * 查询活跃音量类型列表，包含对应的设备信息。
+     *
+     * @returns { ActiveVolumeTypeAndDeviceInfoArray } 返回结果为一个ActiveVolumeTypeAndDeviceInfo数组，包含了当前所有的活跃音量类型及其对应的设备信息。
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getActiveVolumeTypeAndDeviceInfoList(): ActiveVolumeTypeAndDeviceInfoArray;
   }
 
   /**
@@ -8296,6 +8426,33 @@ declare namespace audio {
   }
 
   /**
+   * 音效文件类型枚举。
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  enum AudioEffectFileType {
+    /**
+     * 定制化HRTF文件类型。
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_HRTF_FILE = 0,
+    /**
+     * 定制化XML文件类型。
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    CUSTOMIZATION_XML_FILE = 1
+  }
+
+  /**
    * 空间音频管理。在使用AudioSpatializationManager的接口前，需要使用
    * [getSpatializationManager]{@link @ohos.multimedia.audio:audio.AudioManager.getSpatializationManager}获取
    * AudioSpatializationManager实例。
@@ -9018,6 +9175,31 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     downloadPersonalizedHRTF(hrtfDescriptor: AudioHRTFAnonymousDescriptor): Promise<void>;
+
+    /**
+     * 通过文件描述符下载音效文件到系统内。
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } fd - 音效文件描述符。
+     * @param { long } length - 整个音效文件大小，单位为字节，最大允许10MB的文件。
+     * @param { AudioEffectFileType } fileType - 音效文件类型。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 6800101 - Parameter verification failed, The parameter value is invalid.
+     * @throws { BusinessError } 6800105 - Processing timeout. Task takes too long.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
+     * @syscap SystemCapability.Multimedia.Audio.Spatialization
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    downloadAudioEffectFile(fd: int, length: long, fileType: AudioEffectFileType): Promise<void>;
 
     /**
      * 获取当前空间音频源类型。同步返回结果。
@@ -10342,6 +10524,16 @@ declare namespace audio {
      * @since 26.0.1 dynamic&static
      */
     appUid?: int;
+
+    /**
+     * 音频输出设备。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    outputDevice?: AudioDeviceDescriptor;
   }
 
   /**
@@ -10488,6 +10680,90 @@ declare namespace audio {
    * @since 24 dynamic&static
    */
   type ActiveStreamsVolumeInfoArray = Array<Readonly<ActiveStreamVolumeInfo>>;
+
+  /**
+   * 包含了若干个ActiveVolumeTypeAndDeviceInfo元素，每个元素代表一种活跃音量类型及其对应的设备信息。
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Volume
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  type ActiveVolumeTypeAndDeviceInfoArray = Array<Readonly<ActiveVolumeTypeAndDeviceInfo>>;
+
+  /**
+   * 活跃音量类型及其对应的设备信息。
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Volume
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ActiveVolumeTypeAndDeviceInfo {
+    /**
+     * 音频音量类型。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    volumeType: AudioVolumeType;
+    /**
+     * 音量百分比（%），取值为整数，取值范围为[0, 100]。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    volumePercentage: int;
+    /**
+     * 最小音量百分比（%），取值为整数，取值范围为[0, 100]。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    minVolumePercentage: int;
+    /**
+     * 标识是否开启音频分流，true表示当前已开启音频分流；false表示当前未开启音频分流。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode: boolean;
+    /**
+     * 输出设备信息。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    outputDevice: AudioDeviceDescriptor;
+    /**
+     * 应用的UID，仅在分流状态可用。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    appUid?: int;
+    /**
+     * ActiveStreamsVolumeInfo数组，包含活跃音频流的信息，仅在非分流状态可用。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    activeStreamsVolumeInfo?: ActiveStreamsVolumeInfoArray;
+  }
 
   /**
    * 描述系统音量过滤器。
@@ -12362,6 +12638,55 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     standby(on: boolean): Promise<void>;
+
+    /**
+     * 在系统音频焦点被暂停后恢复播放场景下，用于启用或禁用音频流的系统淡入效果。
+     *
+     * 当音频流因焦点被抢占而暂停、焦点恢复后继续播放时，系统淡入效果会使音量从0渐变至目标音量。
+     *
+     * 默认值为true（启用）。应用进程重启后，状态重置为默认值。
+     *
+     * > **说明：**
+     * >
+     * > - 必须在{@link AudioRenderer.start}之前调用此接口。
+     * > - 本接口仅在本音频流作为被打断方时调用才生效，用于控制本音频流自身的淡入效果，禁用后本音频流恢复播放时不会产生淡入效果。
+     * > - 如果同时调用了本接口和{@link AudioSessionManager.setSystemFadeInEnabled}，则本接口的设置优先生效。
+     * > - 如果应用已调用{@link AudioRenderer.setVolumeWithRamp}，则无论此设置为何值，系统淡入效果均自动禁用。
+     * > - 是否支持淡入特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+     *
+     * @param { boolean } enabled - 表示是否启用系统淡入效果。true表示启用，false表示禁用，默认为true。
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     <br>1. The current audio stream is running;
+     *     <br>2. The current stream type does not support the fade-in effect.
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+
+    setSystemFadeInEnabled(enabled: boolean): void;
+    /**
+     * 在系统音频焦点被打断、音频流暂停等场景下，用于启用或禁用音频流的系统淡出效果。
+     *
+     * 当音频焦点被打断时，系统淡出效果会使音量从当前值渐变到0。
+     *
+     * 默认值为true（启用）。应用进程重启后，状态重置为默认值。
+     *
+     * > **说明：**
+     * > - 必须在{@link AudioRenderer.start}之前调用此接口。
+     * > - 本接口仅在本音频流作为打断方时调用才生效，用于控制被打断方的淡出效果，禁用后被打断方不会产生淡出效果。
+     * > - 如果同时调用了本接口和{@link AudioSessionManager.setSystemFadeOutEnabled}，则本接口的设置优先生效。
+     * > - 如果应用已调用{@link AudioRenderer.setVolumeWithRamp}，则无论此设置为何值，系统淡出效果均自动禁用。
+     * > - 是否支持淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+     *
+     * @param { boolean } enabled - 表示是否启用系统淡出效果。true表示启用，false表示禁用，默认为true。
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     <br>1. The current audio stream is running;
+     *     <br>2. The current stream type does not support the fade-out effect.
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeOutEnabled(enabled: boolean): void;
   }
 
   /**
@@ -12398,9 +12723,13 @@ declare namespace audio {
      */
     SOURCE_TYPE_MIC = 0,
     /**
-     * 语音识别源。
+     * 语音识别录音的音频源。
      *
-     * SystemCapability.Multimedia.Audio.Core
+     * 本类型的录音策略优先考虑时延。在使用无线耳机的情况，系统优先选择本机麦克风作为录音设备，
+     * 推荐用于语音输入法、语音翻译等单次语音识别的半双工（Half Duplex）场景。
+     * 从API版本26.1.0开始，对于AI语音助手等连续语音对话的全双工（Full Duplex）场景，
+     * 更推荐使用{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}，
+     * 其录音设备选择策略优先跟随输出设备，有更佳的回声消除效果。
      *
      * @syscap SystemCapability.Multimedia.Audio.Core
      * @crossplatform [since 12]
@@ -12529,7 +12858,23 @@ declare namespace audio {
      * @stagemodelonly
      * @since 23 dynamic&static
      */
-    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19
+    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19,
+
+    /**
+     * AI对话录音的音频源。
+     *
+     * 同为语音类型的{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}，
+     * 录音策略优先考虑时延。在使用无线耳机的情况，系统优先选择本机麦克风作为录音设备，推荐用于语音输入法、
+     * 语音翻译等单次语音识别的半双工（Half Duplex）场景。
+     * 而本AI对话类型的录音策略优先考虑语音对话交互体验，录音设备选择优先跟随输出设备，以保障回声消除的效果，
+     * 推荐用于AI语音助手等AI连续对话的全双工（Full Duplex）场景。
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SOURCE_TYPE_AI_CONVERSATION = 23
   }
 
   /**
@@ -12702,18 +13047,13 @@ declare namespace audio {
 
     /**
      * 当前音频采集器的偏好输入设备。
-     *
-     * 此设备必须为输入设备，并且capturerInfo的source type必须为[SOURCE_TYPE_VOICE_RECOGNITION](arkts-apis-audio-e.md#sourcetype8)或
-     * [SOURCE_TYPE_VOICE_TRANSCRIPTION](#sourcetype8)。否则，此参数将会被忽略。
-     *
-     * 1. 当调用者未指定偏好设备时，系统会自动选择一个设备。
-     * 2. 当调用者指定了偏好设备创建语音识别或者语音转写流时：
-     *
-     * （1）设备在线，当前audiocapturer会使用偏好设备；如果运行过程中，偏好设备下线，系统会自动选择一个录音设备。
-     *
-     * （2）设备不在线，当前audiocapturer会自动选择一个录音设备；如果运行过程中，偏好设备上线，系统会自动切换到偏好设备上。
-     *
-     * 3. 调用者可以通过[getCurrentAudioCapturerChangeInfo](arkts-apis-audio-AudioCapturer.md#getcurrentaudiocapturerchangeinfo11)查询当前实际使用的录音设备。
+     * 偏好设备必须为输入设备，且音频采集器的录音源类型必须为[SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}
+     * 或[SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION}，否则此参数将被忽略。
+     * 在API26.1.0版本，新增支持[SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}录音源类型。
+     * 若调用者未指定设备，系统会自动为音频采集器选择录音设备。当调用者指定偏好设备创建录音流时：
+     * 1. 若设备在线，当前音频采集器可使用该设备录音；若运行过程中偏好设备离线，系统会自动选择一个其他录音设备。
+     * 2. 若设备离线，系统会自动选择一个其他录音设备；若运行过程中偏好设备上线，可以切换到该偏好设备进行录音。
+     * 调用者还可通过[AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}查询当前正在使用的设备。
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
@@ -12812,18 +13152,16 @@ declare namespace audio {
     processedStreamInfo?: AudioStreamInfo;
 
     /**
-     * 当前音频采集器的偏好输入设备。对于该设备有以下要求：
-     *
-     * - 此设备必须为输入设备，并且**capturerInfo**中的源类型必须为[SOURCE_TYPE_VOICE_RECOGNITION](arkts-apis-audio-e.md#sourcetype8)、
-     * [SOURCE_TYPE_VOICE_TRANSCRIPTION](#sourcetype8)或[SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT](#sourcetype8)，否则此参数将被忽略。
-     * - 如果用户未指定设备，系统会按当前音频路由策略自动选择可用输入设备。
-     * - 当用户指定偏好设备时：
-     *
-     * 1. 如果偏好设备在线，当前音频采集器使用该设备录音；如果录音过程中该设备离线，系统会按当前音频路由策略自动选择其他可用输入设备。
-     * 2. 如果偏好设备离线，系统会按当前音频路由策略自动选择其他可用输入设备；如果录音过程中该设备上线，系统会自动切换到偏好设备。
-     *
-     * - 用户可通过[getCurrentAudioCapturerChangeInfo](arkts-apis-audio-AudioCapturer.md#getcurrentaudiocapturerchangeinfo11)
-     * 查询当前实际使用的设备。
+     * 当前音频采集器的偏好输入设备。
+     * 偏好设备必须为输入设备，且音频采集器的录音源类型必须为[SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}、
+     * [SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION}或
+     * [SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT}，
+     * 否则此参数将被忽略。在API26.1.0版本，新增支持
+     * [SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}录音源类型。
+     * 若调用者未指定设备，系统会自动为音频采集器选择录音设备。当调用者指定偏好设备创建录音流时：
+     * 1. 若设备在线，当前音频采集器可使用该设备录音；若运行过程中偏好设备离线，系统会自动选择一个其他录音设备。
+     * 2. 若设备离线，系统会自动选择一个其他录音设备；若运行过程中偏好设备上线，可以切换到该偏好设备进行录音。
+     * 调用者还可通过[AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}查询当前正在使用的设备。
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
@@ -13810,6 +14148,9 @@ declare namespace audio {
      * 使用约束：多次订阅时，如果订阅的callback函数对象不同，会记录所有callback函数，按照订阅顺序依次回调。请勿在回调中调用AudioCapturer相关接口。
      *
      * @param { Callback<NoiseReductionModeChangeInfo> } callback - 返回降噪模式变更信息的回调。
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -13824,6 +14165,8 @@ declare namespace audio {
      *
      * @param { Callback<NoiseReductionModeChangeInfo> } [callback] - 回调函数，用于取消订阅。不传入时，表示取消所有已注册的回调。
      * <br>默认值：缺省行为：默认取消所有已注册的降噪模式变更回调。
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static

@@ -14,7 +14,7 @@
  */
 
 /**
- * @file Bluetooth baseProfile module
+ * @file Bluetooth baseProfile Module
  * @kit ConnectivityKit
  */
 
@@ -22,7 +22,13 @@ import type { AsyncCallback, Callback } from './@ohos.base';
 import type constant from './@ohos.bluetooth.constant';
 
 /**
- * Provides basic profile methods.
+ * This module provides the basic common methods for different Bluetooth technology protocols. It offers common
+ * capabilities such as querying the connection status, subscribing to connection status updates, and unsubscribing from
+ * connection status updates for Bluetooth [profiles](docroot://connectivity/bluetooth/terminology.md#profile) such as
+ * [A2DP](docroot://connectivity/bluetooth/terminology.md#a2dp),
+ * [HFP](docroot://connectivity/bluetooth/terminology.md#hfp) and
+ * [PAN](docroot://connectivity/bluetooth/terminology.md#pan). This module is suitable for scenarios where the
+ * connection status of multiple Bluetooth profiles needs to be managed in a unified manner within an app.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @stagemodelonly
@@ -32,7 +38,7 @@ import type constant from './@ohos.bluetooth.constant';
  */
 declare namespace baseProfile {
   /**
-   * Indicate the profile connection state.
+   * Represents the profile connection status between the local and peer Bluetooth devices.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -43,7 +49,7 @@ declare namespace baseProfile {
   type ProfileConnectionState = constant.ProfileConnectionState;
 
   /**
-   * Enum for connection strategy of the profile
+   * Enumerates the profile connection strategies.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -53,7 +59,9 @@ declare namespace baseProfile {
    */
   export enum ConnectionStrategy {
     /**
-     * The value of connection strategy unsupported.
+     * Default connection strategy to use when the device is not paired.
+     *
+     * This API is a system API.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -63,7 +71,9 @@ declare namespace baseProfile {
      */
     CONNECTION_STRATEGY_UNSUPPORTED = 0,
     /**
-     * The value of connection strategy allowed.
+     * Connection strategy to use when the device is allowed to accept or initiate pairing.
+     *
+     * This API is a system API.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -73,7 +83,9 @@ declare namespace baseProfile {
      */
     CONNECTION_STRATEGY_ALLOWED = 1,
     /**
-     * The value of connection strategy forbidden.
+     * Connection strategy to use when the device is not allowed to accept or initiate pairing.
+     *
+     * This API is a system API.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -85,7 +97,7 @@ declare namespace baseProfile {
   }
 
   /**
-   * Enum for cause of disconnect.
+   * Enumerates the reasons of profile disconnection.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -95,7 +107,7 @@ declare namespace baseProfile {
    */
   enum DisconnectCause {
     /**
-     * User disconnect device.
+     * The user proactively disconnects the connection.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -105,7 +117,7 @@ declare namespace baseProfile {
      */
     USER_DISCONNECT = 0,
     /**
-     * The connection needs to be initiated from the keyboard side.
+     * The connection request needs to be initiated from the keyboard.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -114,7 +126,7 @@ declare namespace baseProfile {
      */
     CONNECT_FROM_KEYBOARD = 1,
     /**
-     * The connection needs to be initiated from the mouse side.
+     * The connection request needs to be initiated from the mouse.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -123,7 +135,7 @@ declare namespace baseProfile {
      */
     CONNECT_FROM_MOUSE = 2,
     /**
-     * The connection needs to be initiated from the car side.
+     * The connection request needs to be initiated from the head unit.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -132,7 +144,7 @@ declare namespace baseProfile {
      */
     CONNECT_FROM_CAR = 3,
     /**
-     * Too many devices are currently connected.
+     * The number of connections exceeds the limit.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -141,7 +153,7 @@ declare namespace baseProfile {
      */
     TOO_MANY_CONNECTED_DEVICES = 4,
     /**
-     * Connection failed due to an internal error.
+     * Internal error.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -152,7 +164,7 @@ declare namespace baseProfile {
   }
 
   /**
-   * Profile state change parameters.
+   * Defines the parameters for the profile connection status change between the local and peer Bluetooth devices.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -162,7 +174,7 @@ declare namespace baseProfile {
    */
   export interface StateChangeParam {
     /**
-     * The address of device
+     * Address of the peer device, for example, XX:XX:XX:XX:XX:XX.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -173,7 +185,7 @@ declare namespace baseProfile {
     deviceId: string;
 
     /**
-     * Profile state value
+     * Profile connection status.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -184,7 +196,7 @@ declare namespace baseProfile {
     state: ProfileConnectionState;
 
     /**
-     * Cause of disconnect
+     * Reason of profile disconnection.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -195,7 +207,8 @@ declare namespace baseProfile {
     cause: DisconnectCause;
 
     /**
-     * PAN role of the device
+     * [PAN](docroot://connectivity/bluetooth/terminology.md#pan) role of the current peer device. This field is
+     * returned only when the PAN profile connection status changes. It does not exist in non-PAN scenarios.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -206,7 +219,7 @@ declare namespace baseProfile {
   }
 
   /**
-   * Enum for PAN profile role.
+   * Enumerates the PAN roles.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -215,7 +228,7 @@ declare namespace baseProfile {
    */
   enum PanRole {
     /**
-     * The PAN role of the device is PANNAP.
+     * [NAP](docroot://connectivity/bluetooth/terminology.md#nap) role.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -224,7 +237,7 @@ declare namespace baseProfile {
      */
     ROLE_PANNAP = 0,
     /**
-     * The PAN role of the device is PANU.
+     * [PANU](docroot://connectivity/bluetooth/terminology.md#panu) role.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -235,7 +248,11 @@ declare namespace baseProfile {
   }
 
   /**
-   * Base interface of profile.
+   * **BaseProfile** class, which provides common capabilities such as obtaining the connection status and listening for
+   * connection status changes. For example, profiles such as
+   * [A2dpSourceProfile]{@link @ohos.bluetooth.a2dp:a2dp.A2dpSourceProfile} and
+   * [HandsFreeAudioGatewayProfile]{@link @ohos.bluetooth.hfp:hfp.HandsFreeAudioGatewayProfile} are inherited from this
+   * class.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -245,12 +262,14 @@ declare namespace baseProfile {
    */
   export interface BaseProfile {
     /**
-     * Set connection strategy of this profile.
+     * Sets the profile connection strategy for this device. This API uses a promise to return the result. For example,
+     * when managing Bluetooth devices, you can call this API to set the connection strategy for a specific device to
+     * allow or prevent it from automatically initiating or accepting pairing requests.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { ConnectionStrategy } strategy - the connection strategy of this profile.
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Address of the device to pair, for example, XX:XX:XX:XX:XX:XX.
+     * @param { ConnectionStrategy } strategy - Profile connection strategy to set.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -275,12 +294,15 @@ declare namespace baseProfile {
     setConnectionStrategy(deviceId: string, strategy: ConnectionStrategy): Promise<void>;
 
     /**
-     * Set connection strategy of this profile.
+     * Sets the profile connection strategy for this device. This API uses an asynchronous callback to return the
+     * result. For example, when managing Bluetooth devices, you can call this API to set the connection strategy for a
+     * specific device to allow or prevent it from automatically initiating or accepting pairing requests.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { ConnectionStrategy } strategy - the connection strategy of this profile.
-     * @param { AsyncCallback<void> } callback - the callback of setConnectionStrategy.
+     * @param { string } deviceId - Address of the device to pair, for example, XX:XX:XX:XX:XX:XX.
+     * @param { ConnectionStrategy } strategy - Profile connection strategy to set.
+     * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+     *     **err** is **undefined**. Otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -305,11 +327,15 @@ declare namespace baseProfile {
     setConnectionStrategy(deviceId: string, strategy: ConnectionStrategy, callback: AsyncCallback<void>): void;
 
     /**
-     * Get connection strategy of this profile.
+     * Obtains the profile connection strategy. This API uses an asynchronous callback to return the result. For
+     * example, in Bluetooth device management, you can call this API to query the connection strategy of the current
+     * device to display the strategy status or determine subsequent connection operations.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AsyncCallback<ConnectionStrategy> } callback - the callback of getConnectionStrategy.
+     * @param { string } deviceId - Address of the device to pair, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AsyncCallback<ConnectionStrategy> } callback - Callback used to return the result. If the connection
+     *     strategy is obtained successfully, **err** is **undefined** and **data** is the connection strategy obtained.
+     *     Otherwise, **err** is an error object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -334,11 +360,13 @@ declare namespace baseProfile {
     getConnectionStrategy(deviceId: string, callback: AsyncCallback<ConnectionStrategy>): void;
 
     /**
-     * Get connection strategy of this profile.
+     * Obtains the profile connection strategy. This API uses a promise to return the result. For example, in Bluetooth
+     * device management, you can call this API to query the connection strategy of the current device to display the
+     * strategy status or determine subsequent connection operations.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<ConnectionStrategy> } Returns the promise object.
+     * @param { string } deviceId - Address of the device to pair, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<ConnectionStrategy> } Promise used to return the connection strategy obtained.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -363,10 +391,20 @@ declare namespace baseProfile {
     getConnectionStrategy(deviceId: string): Promise<ConnectionStrategy>;
 
     /**
-     * Obtains the connected devices list of profile.
+     * Obtains the list of peer devices that have connected to the profile of the local device. For example, in a
+     * Bluetooth audio playback app, you can use this method to obtain the list of connected A2DP audio devices for
+     * device display or management.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @returns { Array<string> } Returns the address of connected devices list.
+     * @returns { Array<string> } List of peer devices that have connected to the profile of the local device.
+     *     <br>For security purposes, the device addresses obtained are virtual MAC addresses.
+     *     <br>- The virtual address of a paired Bluetooth device will not change.
+     *     <br>- If Bluetooth is disabled and then enabled again, the virtual address will change immediately.
+     *     <br>- If the pairing is canceled, the Bluetooth subsystem will determine when to change the address based on
+     *     the actual usage of the address. If the address is being used by another application, the address will not
+     *     change immediately.
+     *     <br>- To persistently save the address, call
+     *     [access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -386,11 +424,16 @@ declare namespace baseProfile {
     getConnectedDevices(): Array<string>;
 
     /**
-     * Obtains the profile connection state.
+     * Obtains the profile connection status between the local and peer devices. For example, in a Bluetooth app, you
+     * can use this API to determine whether a device is connected, and then decide whether to initiate data transfer or
+     * update the device connection status.
+     *
+     * <br>- Starting from API version 21, this API can be used to obtain the profile connection status by using the actual
+     * MAC address of the peer device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { ProfileConnectionState } Returns the connection state.
+     * @param { string } deviceId - Address of the peer device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { ProfileConnectionState } Profile connection status.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -414,11 +457,18 @@ declare namespace baseProfile {
     getConnectionState(deviceId: string): ProfileConnectionState;
 
     /**
-     * Subscribe the event reported when the profile connection state changes .
+     * Subscribes to profile connection status change events. This API uses an asynchronous callback to return the
+     * result. For example, in a Bluetooth audio app, when the earphones are connected or disconnected, the playback
+     * screen status is updated in real time or a message is displayed to notify the user.
+     * In API version 26.0.0 and later, if the application uses the **ohos.permission.GET_BLUETOOTH_PEERS_MAC**
+     * permission, the address type of the remote device is real. Otherwise, the address type of the remote
+     * device is virtual.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { 'connectionStateChange' } type - Type of the profile connection state changes event to listen for.
-     * @param { Callback<StateChangeParam> } callback - Callback used to listen for event.
+     * @param { 'connectionStateChange' } type - Event type. The value **connectionStateChange** indicates a profile
+     *     connection status change event.
+     *     <br>This event is triggered when the profile connection status changes.
+     * @param { Callback<StateChangeParam> } callback - Callback used to return the profile connection status.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -438,6 +488,7 @@ declare namespace baseProfile {
 
     /**
      * Subscribe the event reported when the profile connection state changes .
+     * This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<StateChangeParam> } callback - Callback used to listen for event.
@@ -454,15 +505,17 @@ declare namespace baseProfile {
      */
     onConnectionStateChange(callback: Callback<StateChangeParam>): void;
     /**
-     * Unsubscribe the event reported when the profile connection state changes .
+     * Unsubscribes from profile connection status change events.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { 'connectionStateChange' } type - Type of the profile connection state changes event to listen for.
-     * @param { Callback<StateChangeParam> } [callback] - Specifies the callback function for canceling subscriptions.
-     * If a parameter is transferred, the parameter value must be the same as [on('connectionStateChange')]{@link baseProfile.BaseProfile.on(type:'connectionStateChange',callback: Callback<StateChangeParam>)}.
-    The callback function in * is the same. In this case, unsubscribe from the callback function. If the input
-     * callback is different from the subscribed callback, the corresponding subscription cannot be canceled.
-     * If there is no input parameter, unsubscribe from all callback functions corresponding to the type.
+     * @param { 'connectionStateChange' } type - Event type. The value **connectionStateChange** indicates a profile
+     *     connection status change event.
+     * @param { Callback<StateChangeParam> } [callback] - Callback to unregister.
+     *     <br>If this parameter is specified, it must be the same as the callback in
+     *     [BaseProfile.on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}.
+     *     In this case, the callback is canceled. If the passed callback is different from the registered callback, the
+     *     subscription cannot be canceled. If no parameter is passed, all callbacks of the specified type are
+     *     unregistered.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:

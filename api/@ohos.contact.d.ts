@@ -2824,7 +2824,7 @@ declare namespace contact {
     static readonly NUM_TELEX: 15;
 
     /**
-     * Teletypewriter (TTY) or Test Driven Development (TDD) phone, the default value is **16**.
+     * Teletypewriter (TTY) or Telecommunications Device for the Deaf (TDD) phone, the default value is **16**.
      *
      * @syscap SystemCapability.Applications.ContactsData
      * @atomicservice [since 11]
@@ -3027,7 +3027,7 @@ declare namespace contact {
     labelName?: string;
 
     /**
-     * Neighbor of the contact.
+     * Neighborhood or area where the contact is located.
      *
      * @syscap SystemCapability.Applications.ContactsData
      * @atomicservice [since 11]
@@ -3478,7 +3478,7 @@ declare namespace contact {
    *
    * @param { Context } context - Indicates the context of application or capability.
    * @param { Contact } contact - Indicates the contact information.
-   * @returns { Promise<number> } Promise used to return the result, which is the contact ID.
+   * @returns { Promise<number> } Promise used to return the ID of the saved contact.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: Mandatory parameters are left unspecified.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.

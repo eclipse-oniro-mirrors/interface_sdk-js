@@ -89,11 +89,7 @@ declare namespace functionManager {
     taskId?: string;
 
     /**
-     * 绑定到本次Function调用的取消信号。Agent可通过
-     * [CancellationSignal.cancel]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal.cancel}
-     * 取消在途的调用。同一信号同一时间只能绑定一个在途调用。
-     * 仅当被调用的Function是声明了可取消能力的意图时才生效；
-     * 对未声明该能力的Function传入信号为参数错误。
+     * 绑定到本次Function调用的取消信号，Agent可通过CancellationSignal.cancel取消正在执行中的意图调用。
      *
      * @syscap SystemCapability.Ability.AgentRuntime.Core
      * @systemapi

@@ -464,8 +464,6 @@ export declare class FrameNode {
    * @returns { boolean } 是否成功派发事件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
    * @since 26.1.0 static
    */
   dispatchInputEvent(event: InputEventType, competitionStrategy?: CompetitionStrategy): boolean;
@@ -477,8 +475,6 @@ export declare class FrameNode {
    * @returns { boolean } 按键事件是否被消费。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
    * @since 26.1.0 static
    */
   dispatchKeyEvent(event: KeyEvent): boolean;

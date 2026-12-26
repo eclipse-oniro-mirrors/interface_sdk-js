@@ -22,8 +22,8 @@ import type { AsyncCallback } from './@ohos.base';
 import type baseProfile from './@ohos.bluetooth.baseProfile';
 
 /**
- * 本模块提供基于增强音频分发协议（Advanced Audio Distribution Profile，A2DP）的蓝牙媒体音频能力，
- * 支持获取媒体播放状态和连接状态等方法。
+ * 本模块提供基于增强音频分发协议（Advanced Audio Distribution Profile，[A2DP](docroot://connectivity/bluetooth/terminology.md#a2dp)）的蓝牙媒
+ * 体音频能力，支持获取媒体播放状态和连接状态等方法。
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @crossplatform [since 13]
@@ -41,8 +41,8 @@ declare namespace a2dp {
   type BaseProfile = baseProfile.BaseProfile;
 
   /**
-   * 创建蓝牙媒体A2DP Source实例。通过该实例，可以使用本端作为A2DP Source设备时提供的各项方法，
-   * 如：获取和其他设备间的蓝牙媒体音频播放状态。
+   * 创建蓝牙媒体[A2DP Source](docroot://connectivity/bluetooth/terminology.md#a2dp-source)实例。通过该实例，可以使用本端作为A2DP Source设备时提供的各
+   * 项方法，如：获取和其他设备间的蓝牙媒体音频播放状态。
    *
    * @returns { A2dpSourceProfile } 返回蓝牙媒体音频源实例。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -57,9 +57,9 @@ declare namespace a2dp {
   function createA2dpSrcProfile(): A2dpSourceProfile;
 
   /**
-   * 创建a2dp sink实例。
+   * 创建蓝牙媒体[A2DP Sink](docroot://connectivity/bluetooth/terminology.md#a2dp-sink)实例。通过该实例，可以调用本端作为A2DP Sink设备时所需的各项方法。
    *
-   * @returns { A2dpSinkProfile } 返回profile的实例。
+   * @returns { A2dpSinkProfile } 返回蓝牙媒体音频接收端实例。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -72,11 +72,11 @@ declare namespace a2dp {
   function createA2dpSnkProfile(): A2dpSinkProfile;
 
   /**
-   * 该实例表示蓝牙媒体音频中的A2DP Source角色。
+   * 该实例表示蓝牙媒体音频中的[A2DP Source](docroot://connectivity/bluetooth/terminology.md#a2dp-source)角色。
    *
-   * 该类继承于[BaseProfile]{@link a2dp.BaseProfile}，因此可以使用其父类中的方法。
-   * 使用该类的方法前，需通过[createA2dpSrcProfile]{@link a2dp.createA2dpSrcProfile}方法构造该类的实例。
-   * 和该实例角色相对应的是A2DP Sink。
+   * <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   * <br>- 使用该类的方法前，需通过[createA2dpSrcProfile]{@link a2dp.createA2dpSrcProfile}方法构造该类的实例。
+   * <br>- 和该实例角色相对应的是[A2DP Sink](docroot://connectivity/bluetooth/terminology.md#a2dp-sink)。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @crossplatform [since 13]
@@ -88,7 +88,7 @@ declare namespace a2dp {
      * 发起设备的A2dp服务连接请求。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -115,7 +115,7 @@ declare namespace a2dp {
      * 断开设备的a2dp服务连接。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -141,10 +141,10 @@ declare namespace a2dp {
     /**
      * 获取本端和对端设备间的媒体音频播放状态。例如，在音乐播放器应用中可用于检查蓝牙音频是否正在播放，从而同步更新界面的播放/暂停按钮状态。
      *
-     * 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取媒体音频播放状态。
+     * <br>- 从API version 21开始，此接口支持使用对端设备的实际MAC地址获取媒体音频播放状态。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 对端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 对端设备地址，例如："11:22:33:44:55:66"。
      * @returns { PlayingState } 蓝牙媒体音频播放状态。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -170,7 +170,7 @@ declare namespace a2dp {
      * 获取设备是否支持绝对音量能力。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @returns { Promise<boolean> } Promise对象。返回true表示设备支持绝对音量能力；返回false表示设备不支持绝对音量能力。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -194,10 +194,10 @@ declare namespace a2dp {
     isAbsoluteVolumeSupported(deviceId: string): Promise<boolean>;
 
     /**
-     * 获取设备是否支持绝对音量能力。使用Callback异步回调。
+     * 获取设备是否支持绝对音量能力。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @param { AsyncCallback<boolean> } callback - 回调函数。当接口调用返回成功，err为undefined，data为获取到的设备是否支持绝对音量结果；否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -226,7 +226,7 @@ declare namespace a2dp {
      * 再获取设备绝对音量能力是否开启。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @returns { Promise<boolean> } Promise对象。返回true表示设备绝对音量能力开启；返回false表示设备绝对音量能力未开启。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -252,12 +252,12 @@ declare namespace a2dp {
     /**
      * 获取设备绝对音量能力是否开启。需要在设备支持绝对音量的情况下(参考
      * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)})，
-     * 再获取设备绝对音量能力是否开启。使用Callback异步回调。
+     * 再获取设备绝对音量能力是否开启。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @param { AsyncCallback<boolean> } callback - 回调函数。当接口调用返回成功，err为undefined，data为获取到的绝对音量能力开启结果，true表示设备支持绝对音量能力，
-     *     返回false表示设备不支持绝对音量能力；否则为错误对象。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
+     * @param { AsyncCallback<boolean> } callback - 回调函数。当接口调用返回成功，err为undefined，data为获取到的绝对音量能力开启结果，true表示设备支持绝对音量能力，返回
+     *     false表示设备不支持绝对音量能力；否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -285,8 +285,8 @@ declare namespace a2dp {
      * 再开启设备绝对音量能力。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @returns { Promise<void> } 以Promise的形式返回结果。如果成功，err为undefined，否则为错误对象。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -311,10 +311,10 @@ declare namespace a2dp {
     /**
      * 开启设备绝对音量能力。需要在设备支持绝对音量的情况下(参考
      * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)})，
-     * 再开启设备绝对音量能力。使用Callback异步回调。
+     * 再开启设备绝对音量能力。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @param { AsyncCallback<void> } callback - 回调函数。如果成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -343,8 +343,8 @@ declare namespace a2dp {
      * 再关闭设备绝对音量能力。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @returns { Promise<void> } 以Promise的形式返回结果。如果成功，err为undefined，否则为错误对象。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -369,10 +369,10 @@ declare namespace a2dp {
     /**
      * 关闭设备绝对音量能力。需要在设备支持绝对音量的情况下(参考
      * [isAbsoluteVolumeSupported]{@link a2dp.A2dpSourceProfile.isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback<boolean>)})，
-     * 再关闭设备绝对音量能力。使用Callback异步回调。
+     * 再关闭设备绝对音量能力。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @param { AsyncCallback<void> } callback - 回调函数。如果成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -399,7 +399,7 @@ declare namespace a2dp {
      * 获取当前设备支持的全量编码器能力集合。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 对端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 对端设备地址，例如："11:22:33:44:55:66"。
      * @returns { CodecInfoList[] } 当前设备支持的编码器能力集合。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -423,7 +423,7 @@ declare namespace a2dp {
      * 获取当前编码器信息。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @returns { CodecInfo } 当前编码器信息。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -450,7 +450,7 @@ declare namespace a2dp {
      * 设置当前编码器信息。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @param { CodecInfo } codecInfo - 编码器信息。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -477,9 +477,9 @@ declare namespace a2dp {
      * 限制设备在连接成功的若干毫秒内播放音乐。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @param { int } duration - 拦截时长，取值范围：[3000, 20000]，单位：ms。
-     * @returns { Promise<void> } 以Promise的形式返回结果。如果成功，err为undefined，否则为错误对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -505,8 +505,8 @@ declare namespace a2dp {
      * 允许设备在连接成功后自动播放音乐。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @returns { Promise<void> } 以Promise的形式返回结果。如果成功，err为undefined，否则为错误对象。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -532,8 +532,8 @@ declare namespace a2dp {
      * 获取拦截时长或自动播放开关。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @returns { Promise<int> } 以Promise的形式返回结果。number为返回的拦截时长，单位：ms。如果返回-1，则表示允许设备在连接成功后自动播放音乐。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
+     * @returns { Promise<int> } Promise对象，返回拦截时长，单位：ms。如果返回-1，则表示允许设备在连接成功后自动播放音乐。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -557,7 +557,11 @@ declare namespace a2dp {
   }
 
   /**
-   * 管理a2dp sink业务。
+   * 该实例表示蓝牙媒体音频中的[A2DP Sink](docroot://connectivity/bluetooth/terminology.md#a2dp-sink)角色。
+   *
+   * <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   * <br>- 使用该类的接口前，需通过[createA2dpSnkProfile]{@link @ohos.bluetooth.a2dp:a2dp.createA2dpSnkProfile}接口构造该类的实例。
+   * <br>- 和该实例角色相对应的是[A2DP Source](docroot://connectivity/bluetooth/terminology.md#a2dp-source)角色。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -566,10 +570,10 @@ declare namespace a2dp {
    */
   interface A2dpSinkProfile extends BaseProfile {
     /**
-     * 向远端设备发起A2DP sink连接。
+     * 向远端设备发起A2DP Sink连接。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 设备ID。例如，“11:22:33:AA:BB:FF”。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -583,7 +587,7 @@ declare namespace a2dp {
      *     Detailed error messages can be used to assist in locating the problem.
      * @throws { BusinessError } 2904000 - The a2dp sink service is not running.
      * @throws { BusinessError } 2904002 - The connection is rejected due to the connection policy.
-     *      For example connection limit restrictions.
+     *     For example connection limit restrictions.
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
      * @stagemodelonly
@@ -593,10 +597,10 @@ declare namespace a2dp {
     connect(deviceId: string): void;
 
     /**
-     * 断开与远端设备的A2DP sink连接。
+     * 断开与远端设备的A2DP Sink连接。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 设备ID。例如，“11:22:33:AA:BB:FF”。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -621,7 +625,7 @@ declare namespace a2dp {
      * 获取设备播放状态。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 设备ID。例如，“11:22:33:AA:BB:FF”。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @returns { PlayingState } 返回播放状态。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -803,7 +807,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_INVALID = -1,
     /**
-     * SBC - Sub-band coding.
+     * 子带编码（Sub-band Coding，SBC）。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -811,7 +815,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_SBC = 0,
     /**
-     * AAC - Advanced Audio Coding.
+     * 高级音频编码（Advanced Audio Coding，AAC）。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -819,7 +823,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_AAC = 1,
     /**
-     * L2HC.
+     * 低时延高清编解码（Low Latency High-definition Codec，L2HC）。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -827,7 +831,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_L2HC = 2,
     /**
-     * L2HCST.
+     * 标准低时延高清编解码（Low Latency High-definition Codec Standard，L2HCST）。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 13 dynamic
@@ -835,7 +839,7 @@ declare namespace a2dp {
      */
     CODEC_TYPE_L2HCST = 3,
     /**
-     * LDAC.
+     * 低时延音频编解码（Low Delay Audio Codec，LDAC）。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 13 dynamic
@@ -845,7 +849,7 @@ declare namespace a2dp {
   }
 
   /**
-   * 枚举，蓝牙媒体音频编解码器的声道模式，表示音频播放时独立的空间信号路径数量。声道模式影响声音的立体感和空间定位‌。
+   * 枚举，蓝牙媒体音频编解码器的声道模式，表示音频播放时独立的空间信号路径数量。声道模式影响声音的立体感和空间定位。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -895,7 +899,7 @@ declare namespace a2dp {
      */
     CODEC_BITS_PER_SAMPLE_NONE = 0,
     /**
-     * Codec 16 bits per sample.
+     * 16bit
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -903,7 +907,7 @@ declare namespace a2dp {
      */
     CODEC_BITS_PER_SAMPLE_16 = 1,
     /**
-     * Codec 24 bits per sample.
+     * 24bit
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -911,7 +915,7 @@ declare namespace a2dp {
      */
     CODEC_BITS_PER_SAMPLE_24 = 2,
     /**
-     * Codec 32 bits per sample.
+     * 32bit
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -937,7 +941,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_NONE = 0,
     /**
-     * Codec sample rate 44.1k.
+     * 44.1kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -945,7 +949,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_44100 = 1,
     /**
-     * Codec sample rate 48k.
+     * 48kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -953,7 +957,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_48000 = 2,
     /**
-     * Codec sample rate 88.2k.
+     * 88.2kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -961,7 +965,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_88200 = 3,
     /**
-     * Codec sample rate 96k.
+     * 96kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -969,7 +973,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_96000 = 4,
     /**
-     * Codec sample rate 176.4k.
+     * 176.4kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -977,7 +981,7 @@ declare namespace a2dp {
      */
     CODEC_SAMPLE_RATE_176400 = 5,
     /**
-     * Codec sample rate 192k.
+     * 192kHz
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 11 dynamic
@@ -995,7 +999,7 @@ declare namespace a2dp {
    */
   enum CodecBitRate {
     /**
-     * Codec bit rate 96k.
+     * 96kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1003,7 +1007,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_96000 = 0,
     /**
-     * Codec bit rate 128k.
+     * 128kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1011,7 +1015,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_128000 = 1,
     /**
-     * Codec bit rate 192k.
+     * 192kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1019,7 +1023,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_192000 = 2,
     /**
-     * Codec bit rate 256k.
+     * 256kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1027,7 +1031,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_256000 = 3,
     /**
-     * Codec bit rate 320k.
+     * 320kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1035,7 +1039,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_320000 = 4,
     /**
-     * Codec bit rate 480k.
+     * 480kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1043,7 +1047,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_480000 = 5,
     /**
-     * Codec bit rate 640k.
+     * 640kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1051,7 +1055,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_640000 = 6,
     /**
-     * Codec bit rate 960k.
+     * 960kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 19 dynamic
@@ -1067,7 +1071,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_ABR = 8,
     /**
-     * Codec bit rate 1.5M.
+     * 1500kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 21 dynamic
@@ -1075,7 +1079,7 @@ declare namespace a2dp {
      */
     CODEC_BIT_RATE_1500000 = 9,
     /**
-     * Codec bit rate 2.3M.
+     * 2300kbps
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 21 dynamic

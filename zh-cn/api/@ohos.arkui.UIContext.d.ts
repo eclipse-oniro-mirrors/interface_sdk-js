@@ -107,6 +107,8 @@ export class Font {
   /**
    * 根据传入的系统字体名称获取系统字体的相关信息。
    *
+   * 推荐使用[getFontDescriptorByFullName()]{@link @ohos.graphics.text:text.getFontDescriptorByFullName}接口获取指定字体类型的字体相关信息。
+   *
    * @param { string } fontName - 系统的字体名，可通过[getSystemFontList()]{@link Font#getSystemFontList}方法获取支持的字体名称列表。
    * @returns { font.FontInfo } 字体的详细信息。<br>如果查询不到字体，返回undefined。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1545,7 +1547,7 @@ declare type GestureEventListenerCallback = (event: GestureEvent, node?: FrameNo
  * 代表系统分配的唯一标识的节点UniqueID，可通过[getUniqueId]{@link @ohos.arkui.node:FrameNode.getUniqueId}获取。
  *
  * @unionmember { string }
- * @unionmember { number }
+ * @unionmember { number } 系统分配的节点唯一标识UniqueID，可通过[getUniqueId]{@link @ohos.arkui.node:FrameNode.getUniqueId}获取。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1933,18 +1935,8 @@ export class UIObserver {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
-   * @since 11
-   */
-  /**
-   * 监听NavDestination组件的状态变化。
-   *
-   * @param { 'navDestinationUpdate' } type - 监听事件，固定为'navDestinationUpdate'，即NavDestination组件的状态变化。
-   * @param { Callback<observer.NavDestinationInfo> } callback - 回调函数。返回当前的NavDestination组件状态。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 12 dynamic
+   * @atomicservice [since 12]
+   * @since 11 dynamic
    */
   on(type: 'navDestinationUpdate', callback: Callback<observer.NavDestinationInfo>): void;
 
@@ -2067,18 +2059,8 @@ export class UIObserver {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
-   * @since 11
-   */
-  /**
-   * 监听router中page页面的状态变化。
-   *
-   * @param { 'routerPageUpdate' } type - 监听事件，固定为'routerPageUpdate'，即router中page页面的状态变化。
-   * @param { Callback<observer.RouterPageInfo> } callback - 回调函数。携带RouterPageInfo，返回当前的page页面状态。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 12 dynamic
+   * @atomicservice [since 12]
+   * @since 11 dynamic
    */
   on(type: 'routerPageUpdate', callback: Callback<observer.RouterPageInfo>): void;
 
@@ -2677,6 +2659,7 @@ export class UIObserver {
    * @param { NodeSensitiveInputCallback } callback - 用于返回结果的回调，通过**NodeSensitiveInputInfo**提供
    *     输入事件信息，通过[FrameNode]{@link FrameNode}提供组件信息。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -2691,6 +2674,7 @@ export class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - 待注销的目标监听器。未传入此参数时，注销指定节点的
    *     全部敏感输入事件监听器。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -3223,7 +3207,11 @@ export class Magnifier {
   show(x: number, y: number): void;
 
   /**
-   * 解除放大镜与当前组件的绑定。使用前需先通过UIContext中的getMagnifier()方法获取Magnifier实例。
+   * 解除放大镜与当前组件的绑定。
+   *
+   * > **说明**
+   * >
+   * >  使用前需先通过UIContext中的getMagnifier()方法获取Magnifier实例。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -3484,7 +3472,7 @@ export class SwiperDynamicSyncScene extends DynamicSyncScene {
  *
  * > **说明**
  * > 
- * > - MarqueeDynamicSyncScene继承自[DynamicSyncScene]{@link @ohos.arkui.UIContext:DynamicSyncScene}，对应[Marquee]{@link @global:Marquee}的动态帧率场景。
+ * > - MarqueeDynamicSyncScene继承自[DynamicSyncScene]{@link @ohos.arkui.UIContext}，对应[Marquee]{@link @global:Marquee}的动态帧率场景。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3522,9 +3510,12 @@ export class DragController {
   /**
    * 主动发起拖拽能力，传入拖拽发起后跟手效果所拖拽的对象以及携带拖拽信息。通过回调返回拖拽事件结果。
    *
-   * @param { CustomBuilder | DragItemInfo } custom - 拖拽发起后跟手效果所拖拽的对象。 <br/> **说明：** <br/>不支持全局builder。如果builder中使用了
-   *     [Image]{@link @global:Image}组件，应尽量开启同步加载，即配置Image的[syncLoad]{@link ImageAttribute#syncLoad}为true。该builder只用于生成当次拖拽中显示的图
-   *     片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。
+   * @param { CustomBuilder | DragItemInfo } custom - 拖拽发起后跟手效果所拖拽的对象。当仅需通过builder生成当次拖拽中显示的图片时，使用CustomBuilder；当需要同时提供
+   *     pixelMap、builder或extraInfo等拖拽项信息时，使用DragItemInfo。 
+   *     <br> **说明：** 
+   *     <br>CustomBuilder不支持全局builder。如果builder中使用了[Image]{@link @global:Image}组件，建议开启同步加载，即配置Image的
+   *     [syncLoad]{@link ImageAttribute#syncLoad}为true。该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。
+   *     builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。
    * @param { dragController.DragInfo } dragInfo - 拖拽信息对象，用于指定发起拖拽的触摸点、拖拽过程中携带的数据、额外信息等拖拽配置信息。
    * @param { AsyncCallback<{ event: DragEvent, extraParams: string }> } callback - Callback used to return the result.<br>
    *     - **event**: drag event information that includes only the drag result.<br>- **extraParams**: extra
@@ -3824,8 +3815,9 @@ export class FocusController {
    * 设置页面切换时，新的页面是否需要主动获取焦点。
    *
    * @param { boolean } isAutoFocusTransfer - 设置页面切换时，新的页面是否需要主动获取焦点，例如[Router]{@link @ohos.router:router}、
-   *     [Navigation]{@link @global:Navigation}、[Menu]{@link @global:Menu}、[Dialog]{@link @ohos.arkui.advanced.Dialog}、
-   *     [Popup]{@link @ohos.arkui.advanced.Popup}等。true表示需要主动获取焦点，false表示不需要主动获取焦点。默认值为true。
+   *     [Navigation]{@link @global:Navigation}、[Menu]{@link @global:Menu}、
+   *     [Dialog]{@link @ohos.arkui.advanced.Dialog}、[Popup]{@link @ohos.arkui.advanced.Popup}等。true表示需要主动获取焦点，false表示不需
+   *     要主动获取焦点。默认值为true。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3983,7 +3975,7 @@ export abstract class FrameCallback {
    * [postFrameCallback]{@link UIContext#postFrameCallback}和
    * [postDelayedFrameCallback]{@link UIContext#postDelayedFrameCallback}使用。
    * 
-   * @param { number } frameTimeInNano - 下一帧渲染开始执行的时间，以纳秒为单位，由系统回调时传入，开发者无需手动传入。<br>取值范围：[0, +∞)
+   * @param {number } frameTimeInNano - 下一帧渲染开始执行的时间，以纳秒为单位，由系统回调时传入，开发者无需手动传入。<br>取值范围：[0, +∞)
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -4064,7 +4056,7 @@ export class ComponentSnapshot {
   get(id: string, callback: AsyncCallback<image.PixelMap>, options?: componentSnapshot.SnapshotOptions): void;
 
   /**
-   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，适用与生成组件预览图、保存或分享局部UI截图等场景。使用Promise异步回调。
+   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，适用于生成组件预览图、保存或分享局部UI截图等场景。使用Promise异步回调。
    *
    * > **说明：**
    * >
@@ -4089,13 +4081,15 @@ export class ComponentSnapshot {
   get(id: string, options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
 
   /**
-   * 传入[CustomBuilder]{@link @global:CustomBuilder}自定义组件，系统对其进行离屏构建后进行截图。使用callback异步回调。
+   * 传入[CustomBuilder]{@link @global:CustomBuilder}自定义组件，系统对其进行离屏构建后进行截图，适用于生成未上屏
+   * 组件预览图、分享卡片或导出临时构建组件图片等场景。使用callback异步回调。
    *
    * > **说明：**
    * >
    * > - 由于需要等待组件构建、渲染成功，离屏截图的回调有500ms以内的延迟，不适宜使用在对性能敏感的场景。
    * >
-   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、[Web]{@link @global:Web}组件。
+   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、
+   * > [Web]{@link @global:Web}组件。
    *
    * @param { CustomBuilder } builder - 自定义组件构建函数。<br/>**说明：** 不支持全局builder。<br/>builder的根组件宽高为0时，截图操作会失败并抛出100001错误码。
    * @param { AsyncCallback<image.PixelMap> } callback - 回调函数。当截图返回结果成功，err为undefined，data为获取到的image.
@@ -4133,7 +4127,8 @@ export class ComponentSnapshot {
    * >
    * > - 由于需要等待组件构建、渲染成功，离屏截图的回调有500ms以内的延迟，不适宜使用在对性能敏感的场景。
    * >
-   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、[Web]{@link @global:Web}组件。
+   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、
+   * > [Web]{@link @global:Web}组件。
    *
    * @param { CustomBuilder } builder - 自定义组件构建函数。<br/>**说明：** 不支持全局builder。<br/>builder的根组件宽高为0时，截图操作会失败并抛出100001错误码。
    * @param { number } [delay] - 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<
@@ -4163,8 +4158,8 @@ export class ComponentSnapshot {
     checkImageStatus?: boolean, options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
 
   /**
-   * 获取已加载的组件的截图。传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，同步等待截图完成返回
-   * [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}，适用于需要及时获取截图结果或对性能要求不高的场景。本方法会阻塞主线程，请谨慎使用。接口的最大等待时间为3s，如果3s后
+   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，同步等待截图完成返回
+   * [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}，适用于需要即时获取截图结果且对性能要求不高的场景。本方法会阻塞主线程，请谨慎使用。接口的最大等待时间为3s，如果3s后
    * 未返回将会抛出异常。
    *
    * > **说明：**
@@ -4824,6 +4819,301 @@ export interface ApplicationShortcutCallbackInfo {
 }
 
 /**
+ * 配置键盘弹出时页面的避让模式。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 11 dynamic
+ */
+export const enum KeyboardAvoidMode {
+  /**
+   * 上抬模式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 11 dynamic
+   */
+  OFFSET = 0,
+
+  /**
+   * 压缩模式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 11 dynamic
+   */
+  RESIZE = 1,
+
+  /**
+   * 上抬模式，输入框光标位置发生变化时也会触发避让。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 14 dynamic
+   */
+  OFFSET_WITH_CARET = 2,
+
+  /**
+   * 压缩模式，输入框光标位置发生变化时也会触发避让。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 14 dynamic
+   */
+  RESIZE_WITH_CARET = 3,
+
+  /**
+   * 不避让键盘。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 14 dynamic
+   */
+  NONE = 4
+}
+
+/**
+ * 文本选择清除策略枚举。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.0.0 dynamic
+ */
+export const enum TextSelectionClearPolicy {
+  /**
+   * 在文本组件之外单击时，保留选定文本。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.0 dynamic
+   */
+  KEEP_SELECTED_TEXT_ON_EXTERNAL_TOUCH = 0,
+
+  /**
+   * 在文本组件外部单击时清除选定的文本。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.0 dynamic
+   */
+  CLEAR_SELECTED_TEXT_ON_EXTERNAL_TOUCH = 1
+}
+
+/**
+ * 枚举值，表示动态帧率场景的类型。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @atomicservice
+ * @since 12 dynamic
+ */
+export const enum SwiperDynamicSyncSceneType {
+  /**
+   * 手势操作场景。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @atomicservice
+   * @since 12 dynamic
+   */
+  GESTURE = 0,
+
+  /**
+   * 动画过渡场景。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @atomicservice
+   * @since 12 dynamic
+   */
+  ANIMATION = 1
+}
+
+/**
+ * Marquee的动态帧率场景的类型枚举
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @atomicservice
+ * @since 14 dynamic
+ */
+export const enum MarqueeDynamicSyncSceneType {
+  /**
+   * 动画过渡场景。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @atomicservice
+   * @since 14 dynamic
+   */
+  ANIMATION = 1
+}
+
+/**
+ * 指定自定义键盘切换时是否接续。
+ *
+ * 设置为接续，切换输入框时，自定义键盘不会收起和重新拉起。
+ *
+ * 设置为不接续，切换输入框时，自定义键盘会收起并重新拉起。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 23 dynamic
+ */
+export const enum CustomKeyboardContinueFeature {
+  /**
+   * 接续。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 23 dynamic
+   */
+  ENABLED = 0,
+
+  /**
+   * 不接续。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 23 dynamic
+   */
+  DISABLED = 1
+}
+
+/**
+ * TextMenuController用于控制文本选择菜单的行为，支持设置菜单显示选项（如优先使用独立窗口显示）、屏蔽系统服务菜单项或指定菜单项，适用于需要自定义文本选择菜单显示方式或限制特定菜单功能的应用场景，如在特定业务场景下禁用翻译、搜索等功能。
+ *
+ * > **说明**
+ * > - setMenuOptions接口为非静态API，需先使用UIContext中的[getTextMenuController()]{@link UIContext#getTextMenuController}方法获取TextMenuController实例，再通过此实例调用对应方法。disableSystemServiceMenuItems和disableMenuItems为静态方法，可直接通过TextMenuController类调用。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 16 dynamic
+ */
+export class TextMenuController {
+  /**
+   * 设置菜单选项。例如，需要在特定UIContext下优先使用独立窗口显示文本选择菜单时，可通过此接口设置菜单的显示模式。未通过该接口设置时，文本选择菜单默认在当前窗口显示（showMode为TextMenuShowMode.DEFAULT）。
+   *
+   * @param { TextMenuOptions } options - 设置菜单选项，用于控制文本选择菜单的显示模式。
+   *     <br>默认值：{showMode: TextMenuShowMode.DEFAULT}。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 16 dynamic
+   */
+  setMenuOptions(options: TextMenuOptions): void;
+
+  /**
+   * 屏蔽文本选择菜单内所有系统服务菜单项。适用于需要完全自定义文本选择菜单的场景，例如企业安全应用中仅保留复制、剪切、全选、粘贴等基础功能，禁用搜索、翻译、分享等可能涉及数据外发的服务菜单。未通过该接口设置时，默认不禁用系统服务菜单项。
+   *
+   * > **说明**
+   * > >
+   * > - 此接口调用后整个应用进程都会生效。
+   * > >
+   * > - 此接口可在[UIAbility]{@link @ohos.app.ability.UIAbility}使用。
+   * > >
+   * > - 此接口调用后将影响文本组件的接口[editMenuOptions]{@link TextAttribute#editMenuOptions}，其回调方法[onCreateMenu]{@link
+   * > EditMenuOptions.onCreateMenu}的入参列表中不包含被屏蔽的菜单选项。
+   * > >
+   * > - 涉及文本选择菜单的组件有 [Text]{@link @global:Text}、[TextArea]{@link @global:TextArea}、
+   * > [TextInput]{@link @global:TextInput}、[Search]{@link @global:Search}、
+   * > [RichEditor]{@link @global:RichEditor}、[Web]{@link @global:Web}。
+   * > >
+   * > - 系统服务菜单项指除[TextMenuItemId]{@link TextMenuItemId}中的复制、剪切、全选、粘贴以外的菜单项。
+   * > >
+   * > - 当disableSystemServiceMenuItems与disableMenuItems同时设置时，以先调用的方法为准。例如：先调用disableSystemServiceMenuItems(true)，再调用disableMenuItems([...])时，以disableSystemServiceMenuItems的设置为准；反之，先调用disableMenuItems([...])时，则以disableMenuItems的设置为准。建议根据实际禁用范围需求选择使用其中一个方法，避免同时调用。
+   * > >
+   * >  - 使用该接口时，全局生效，多次调用以最后一次为准。
+   * > >
+   * >  - 可以通过以下三种方式恢复禁用菜单：
+   * > >
+   * >  - 仅设置disableSystemServiceMenuItems(true)禁用菜单时，设置false即可恢复菜单；
+   * > >
+   * >  - 仅设置disableMenuItems禁用菜单时，设置为空数组即可恢复菜单；
+   * > >
+   * > - 当disableSystemServiceMenuItems与disableMenuItems同时使用时，则前者设置为false，后者设置为空数组，即可恢复菜单。
+   *
+   * @param { boolean } disable - 是否禁用系统服务菜单项。true表示禁用，false表示不禁用。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 20 dynamic
+   */
+  static disableSystemServiceMenuItems(disable: boolean): void;
+
+  /**
+   * 屏蔽文本选择菜单内指定的系统服务菜单项。适用于需要按需禁用特定菜单功能的场景，例如禁用搜索和翻译菜单以简化用户界面或限制对外部服务的访问。未通过该接口设置时，默认不禁用任何菜单。
+   *
+   * > **说明**
+   * > >
+   * > - 此接口调用后整个应用进程都会生效。
+   * > >
+   * >  - 此接口可在[UIAbility]{@link @ohos.app.ability.UIAbility}使用。
+   * > >
+   * > - 此接口调用后将影响文本组件的接口[editMenuOptions]{@link TextAttribute#editMenuOptions}，其回调方法
+   * > [onCreateMenu]{@link EditMenuOptions.onCreateMenu}的入参列表中不包含被屏蔽的菜单选项。
+   * > >
+   * > - 涉及文本选择菜单的组件有 [Text]{@link @global:Text}、[TextArea]{@link @global:TextArea}、
+   * > [TextInput]{@link @global:TextInput}、[Search]{@link @global:Search}、
+   * > [RichEditor]{@link @global:RichEditor}、[Web]{@link @global:Web}。
+   * > >
+   * > - 系统服务菜单项指除[TextMenuItemId]{@link TextMenuItemId}中的复制、剪切、全选、粘贴以外的菜单项。
+   * > >
+   * > - 当disableSystemServiceMenuItems与disableMenuItems同时设置时，以先设置的disableSystemServiceMenuItems的设置结果为准。
+   * > >
+   * > - 使用该接口时，全局生效，多次调用以最后一次为准。
+   * > >
+   * > - 禁用一级菜单项，会同时禁用其所有的二级菜单项。例如禁用一级菜单项[TextMenuItemId]{@link TextMenuItemId}中的autoFill（父菜单项），会同时禁用二级菜单项[TextMenuItemId]{@link TextMenuItemId}中的密码保险箱passwordVault（子菜单项）。
+   * > >
+   * > - 不支持禁用二级菜单项。如果需要，可通过禁用对应的一级菜单项实现。
+   * > >
+   * > - 可以通过以下三种方式恢复禁用菜单：
+   * > >
+   * > - 仅设置disableSystemServiceMenuItems(true)禁用菜单时，设置false即可恢复菜单；
+   * > >
+   * >  - 仅设置disableMenuItems禁用菜单时，设置为空数组即可恢复菜单；
+   * > >
+   * > - 当disableSystemServiceMenuItems与disableMenuItems同时使用时，则前者设置为false，后者设置为空数组，即可恢复菜单。
+   *
+   * @param { Array<TextMenuItemId> } items - 禁用菜单项的列表。仅支持禁用系统服务菜单项（复制、剪切、全选、粘贴除外），禁用一级菜单项会同时禁用其所有二级菜单项，不支持直接禁用二级菜单项。 。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 20 dynamic
+   */
+  static disableMenuItems(items: Array<TextMenuItemId>): void;
+}
+
+/**
 * UIContext实例对象。
 *
 * > **说明：**
@@ -5292,6 +5582,10 @@ export class UIContext {
   /**
    * 显示警告弹窗组件，可设置文本内容与响应回调。
    *
+   * > **说明：**
+   * >
+   * > 不支持在输入法类型窗口中使用子窗（showInSubWindow为true）的showAlertDialog，详情见输入法框架的约束与限制说明createPanel。
+   *
    * @param { AlertDialogParamWithConfirm | AlertDialogParamWithButtons | AlertDialogParamWithOptions } options - 定义并显示AlertDialog组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -5400,22 +5694,21 @@ export class UIContext {
   runScopedTask(callback: () => void): void;
 
   /**
-   * 控制虚拟键盘抬起时页面的避让模式。
+   * 设置虚拟键盘抬起时页面的避让模式。支持OFFSET（上抬）、RESIZE（压缩）和NONE（不避让）三种模式。
    *
    * >  **说明：**
    * >
-   * >
-   * KeyboardAvoidMode.RESIZE模式会压缩页面大小，页面中设置百分比宽高的组件会跟随页面压缩，而直接设置宽高的组件会按设置的固定大小布局。设置KeyboardAvoidMode的RESIZE模式时，expandSa
-   * feArea([SafeAreaType.KEYBOARD],[SafeAreaEdge.BOTTOM])不生效。
+   * >  KeyboardAvoidMode.RESIZE模式会压缩页面大小，页面中设置百分比宽高的组件会跟随页面压缩，而直接设置宽高的组件会按设置的固定大小布局。设置KeyboardAvoidMode的RESIZE模式时，expandSafeArea([SafeAreaType.KEYBOARD],[SafeAreaEdge.BOTTOM])不生效。
    * >
    * >  KeyboardAvoidMode.NONE模式配置页面不避让键盘，页面会被抬起的键盘遮盖。
    * >
+   * >  setKeyboardAvoidMode针对页面生效，对于弹窗类组件不生效，比如Dialog、Popup、Menu、BindSheet、BindContentCover、Toast、OverlayManager。弹窗类组件的避让模式可以参考CustomDialogControllerOptions对象说明。
    * >
-   * setKeyboardAvoidMode针对页面生效，对于弹窗类组件不生效，比如Dialog、Popup、Menu、BindSheet、BindContentCover、Toast、OverlayManager。弹窗类组件的避让模
-   * 式可以参考CustomDialogControllerOptions对象说明。
+   * >  在性能敏感/高负载场景下，键盘和应用界面的动效可能不完全同步，导致动效过程中出现键盘与应用界面间露出间隙的现象，此时可以通过配置expandSafeArea的方式使应用背景铺满屏幕，避免不良视觉效果。
    *
-   * @param { KeyboardAvoidMode } value - 配置虚拟键盘抬起时页面的避让模式。<br />默认值：KeyboardAvoidMode.OFFSET，键盘抬起时默认避让模式为上抬。<br
-   *     />setKeyboardAvoidMode传入异常值时，该属性设置不生效。
+   * @param { KeyboardAvoidMode } value - 虚拟键盘抬起时页面的避让模式。可选值：OFFSET（上抬）、RESIZE（压缩）、NONE（不避让）。<br/>
+   *     默认值：KeyboardAvoidMode.OFFSET，键盘抬起时默认避让模式为上抬。<br/>
+   *     setKeyboardAvoidMode传入异常值时，该属性设置不生效。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -5425,9 +5718,9 @@ export class UIContext {
   setKeyboardAvoidMode(value: KeyboardAvoidMode): void;
 
   /**
-   * 返回虚拟键盘抬起时页面的避让模式。
+   * 获取虚拟键盘抬起时页面的避让模式。
    *
-   * @returns { KeyboardAvoidMode } 返回虚拟键盘抬起时的页面避让模式。
+   * @returns { KeyboardAvoidMode } 虚拟键盘抬起时的页面避让模式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -6419,265 +6712,6 @@ export class UIContext {
 }
 
 /**
- * 配置键盘弹出时页面的避让模式。
- *
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @crossplatform
- * @atomicservice
- * @since 11 dynamic
- */
-export const enum KeyboardAvoidMode {
-
-  /**
-   * 上抬模式。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 11 dynamic
-   */
-  OFFSET = 0,
-
-  /**
-   * 压缩模式。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 11 dynamic
-   */
-  RESIZE = 1,
-
-  /**
-   * 上抬模式，输入框光标位置发生变化时也会触发避让。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 14 dynamic
-   */
-  OFFSET_WITH_CARET = 2,
-
-  /**
-   * 压缩模式，输入框光标位置发生变化时也会触发避让。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 14 dynamic
-   */
-  RESIZE_WITH_CARET = 3,
-
-  /**
-   * 不避让键盘。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 14 dynamic
-   */
-  NONE = 4
-}
-
-/**
- * TextSelectionClearPolicy的枚举
- *
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @crossplatform
- * @atomicservice
- * @since 26.0.0 dynamic
- */
-export const enum TextSelectionClearPolicy {
-
-  /**
-   * 在文本组件之外单击时，保留选定文本。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.0.0 dynamic
-   */
-  KEEP_SELECTED_TEXT_ON_EXTERNAL_TOUCH = 0,
-
-  /**
-   * 在文本组件外部单击时清除选定的文本。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.0.0 dynamic
-   */
-  CLEAR_SELECTED_TEXT_ON_EXTERNAL_TOUCH = 1
-}
-
-/**
-* 枚举值，表示动态帧率场景的类型。
-*
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @atomicservice
- * @since 12 dynamic
- */
-export const enum SwiperDynamicSyncSceneType {
-
-  /**
-   * 手势操作场景。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @atomicservice
-   * @since 12 dynamic
-   */
-  GESTURE = 0,
-
-  /**
-   * 动画过渡场景。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @atomicservice
-   * @since 12 dynamic
-   */
-  ANIMATION = 1
-}
-
-/**
-* Marquee的动态帧率场景的类型枚举
-*
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @atomicservice
- * @since 14 dynamic
- */
-export const enum MarqueeDynamicSyncSceneType {
-
-  /**
-   * 动画过渡场景。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @atomicservice
-   * @since 14 dynamic
-   */
-  ANIMATION = 1
-}
-
-/**
- * TextMenuController用于控制文本选择菜单的行为，支持设置菜单显示选项（如优先使用独立窗口显示）、屏蔽系统服务菜单项或指定菜单项，适用于需要自定义文本选择菜单显示方式或限制特定菜单功能的应用场景，如在特定业务场景下禁用翻译、搜索等功能。
- *
- * > **说明**
- * > - setMenuOptions接口为非静态API，需先使用UIContext中的[getTextMenuController()]{@link UIContext#getTextMenuController}方法获取TextMenuController实例，再通过此实例调用对应方法。disableSystemServiceMenuItems和disableMenuItems为静态方法，可直接通过TextMenuController类调用。
- *
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @crossplatform
- * @atomicservice
- * @since 16 dynamic
- */
-export class TextMenuController {
-
-  /**
-   * 设置菜单选项。例如，需要在特定UIContext下优先使用独立窗口显示文本选择菜单时，可通过此接口设置菜单的显示模式。未通过该接口设置时，文本选择菜单默认在当前窗口显示（showMode为TextMenuShowMode.DEFAULT）。
-   *
-   * @param { TextMenuOptions } options - 设置菜单选项，用于控制文本选择菜单的显示模式。
-   *     <br>默认值：{showMode: TextMenuShowMode.DEFAULT}。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 16 dynamic
-   */
-  setMenuOptions(options: TextMenuOptions): void;
-
-  /**
-   * 屏蔽文本选择菜单内所有系统服务菜单项。适用于需要完全自定义文本选择菜单的场景，例如企业安全应用中仅保留复制、剪切、全选、粘贴等基础功能，禁用搜索、翻译、分享等可能涉及数据外发的服务菜单。未通过该接口设置时，默认不禁用系统服务菜单项。
-   *
-   * > **说明**
-   * > >
-   * > - 此接口调用后整个应用进程都会生效。
-   * > >
-   * > - 此接口可在[UIAbility]{@link @ohos.app.ability.UIAbility}使用。
-   * > >
-   * > - 此接口调用后将影响文本组件的接口[editMenuOptions]{@link TextAttribute#editMenuOptions}，其回调方法[onCreateMenu]{@link
-   * > EditMenuOptions.onCreateMenu}的入参列表中不包含被屏蔽的菜单选项。
-   * > >
-   * > - 涉及文本选择菜单的组件有 [Text]{@link @global:Text}、[TextArea]{@link @global:TextArea}、
-   * > [TextInput]{@link @global:TextInput}、[Search]{@link @global:Search}、
-   * > [RichEditor]{@link @global:RichEditor}、[Web]{@link @global:Web}。
-   * > >
-   * > - 系统服务菜单项指除[TextMenuItemId]{@link TextMenuItemId}中的复制、剪切、全选、粘贴以外的菜单项。
-   * > >
-   * > - 当disableSystemServiceMenuItems与disableMenuItems同时设置时，以先调用的方法为准。例如：先调用disableSystemServiceMenuItems(true)，再调用disableMenuItems([...])时，以disableSystemServiceMenuItems的设置为准；反之，先调用disableMenuItems([...])时，则以disableMenuItems的设置为准。建议根据实际禁用范围需求选择使用其中一个方法，避免同时调用。
-   * > >
-   * >  - 使用该接口时，全局生效，多次调用以最后一次为准。
-   * > >
-   * >  - 可以通过以下三种方式恢复禁用菜单：
-   * > >
-   * >  - 仅设置disableSystemServiceMenuItems(true)禁用菜单时，设置false即可恢复菜单；
-   * > >
-   * >  - 仅设置disableMenuItems禁用菜单时，设置为空数组即可恢复菜单；
-   * > >
-   * > - 当disableSystemServiceMenuItems与disableMenuItems同时使用时，则前者设置为false，后者设置为空数组，即可恢复菜单。
-   *
-   * @param { boolean } disable - 是否禁用系统服务菜单项。true表示禁用，false表示不禁用。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 20 dynamic
-   */
-  static disableSystemServiceMenuItems(disable: boolean): void;
-
-  /**
-   * 屏蔽文本选择菜单内指定的系统服务菜单项。适用于需要按需禁用特定菜单功能的场景，例如禁用搜索和翻译菜单以简化用户界面或限制对外部服务的访问。未通过该接口设置时，默认不禁用任何菜单。
-   *
-   * > **说明**
-   * > >
-   * > - 此接口调用后整个应用进程都会生效。
-   * > >
-   * >  - 此接口可在[UIAbility]{@link @ohos.app.ability.UIAbility}使用。
-   * > >
-   * > - 此接口调用后将影响文本组件的接口[editMenuOptions]{@link TextAttribute#editMenuOptions}，其回调方法
-   * > [onCreateMenu]{@link EditMenuOptions.onCreateMenu}的入参列表中不包含被屏蔽的菜单选项。
-   * > >
-   * > - 涉及文本选择菜单的组件有 [Text]{@link @global:Text}、[TextArea]{@link @global:TextArea}、
-   * > [TextInput]{@link @global:TextInput}、[Search]{@link @global:Search}、
-   * > [RichEditor]{@link @global:RichEditor}、[Web]{@link @global:Web}。
-   * > >
-   * > - 系统服务菜单项指除[TextMenuItemId]{@link TextMenuItemId}中的复制、剪切、全选、粘贴以外的菜单项。
-   * > >
-   * > - 当disableSystemServiceMenuItems与disableMenuItems同时设置时，以先设置的disableSystemServiceMenuItems的设置结果为准。。
-   * > >
-   * > - 使用该接口时，全局生效，多次调用以最后一次为准。
-   * > >
-   * > - 可以通过以下三种方式恢复禁用菜单：
-   * > >
-   * > - 仅设置disableSystemServiceMenuItems(true)禁用菜单时，设置false即可恢复菜单；
-   * > >
-   * >  - 仅设置disableMenuItems禁用菜单时，设置为空数组即可恢复菜单；
-   * > >
-   * > - 当disableSystemServiceMenuItems与disableMenuItems同时使用时，则前者设置为false，后者设置为空数组，即可恢复菜单。
-   *
-   * @param { Array<TextMenuItemId> } items - 禁用菜单项的列表。仅支持禁用系统服务菜单项（复制、剪切、全选、粘贴除外），禁用一级菜单项会同时禁用其所有二级菜单项，不支持直接禁用二级菜单项。 。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 20 dynamic
-   */
-  static disableMenuItems(items: Array<TextMenuItemId>): void;
-}
-
-/**
 * 节点的渲染状态。
 *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -6821,42 +6855,4 @@ export const enum GestureListenerType {
    * @since 20 dynamic
    */
   ROTATION = 5
-}
-
-/**
- * 指定自定义键盘切换时是否接续。
- *
- * 设置为接续，切换输入框时，自定义键盘不会收起和重新拉起。
- *
- * 设置为不接续，切换输入框时，自定义键盘会收起并重新拉起。
- *
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @stagemodelonly
- * @crossplatform
- * @atomicservice
- * @since 23 dynamic
- */
-export const enum CustomKeyboardContinueFeature {
-
-  /**
-   * 接续。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 23 dynamic
-   */
-  ENABLED = 0,
-
-  /**
-   * 不接续。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 23 dynamic
-   */
-  DISABLED = 1
 }

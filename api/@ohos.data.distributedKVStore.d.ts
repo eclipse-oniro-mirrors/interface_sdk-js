@@ -734,22 +734,16 @@ declare namespace distributedKVStore {
 
     /**
      * Indicates whether to enable the dump-stack on file deletion function for KV storage. This function is used to
-     * locate the problem that database files are deleted unexpectedly.
-     *
+     * locate issues where database files are unexpectedly deleted.
      * **true**: The stack dump function is enabled when a file is deleted. After the KV storage is enabled, the
      * operation stack is deleted when the file system output invokes the file interface to directly delete database
      * files(**db**, **wal**, and **shm**).
-     *
      * **false** (default): Disable dump-stack when deleting files.
-     *
-     * This parameter takes effect only for the **db**, **wal**, and **shm** files of the active/standby database.
-     *
+     * This parameter takes effect only for the **db**, **wal**, and **shm** files of the database.
      * This parameter depends on the dump-stack capability of the device file system. If the file system does not
      * support this capability, this parameter does not take effect, and the KV storage function is not affected.
-     *
      * This parameter is not persisted to the metadata database and must be enabled each time the KV is stored. Common
      * operations such as deleting, restoring, and rebuilding KV storage do not trigger call stack output.
-     *
      * Default value: false.
      *
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
@@ -1815,7 +1809,7 @@ declare namespace distributedKVStore {
      * Obtains the query statement of the **Query** object.
      *
      * @returns { string } Query statement string constructed by the **Query** object, which can be used to view and debug
-     *     the current query conditions.
+     *     the current query conditions. If the query statement exceeds 5120 bytes (Byte) in length, an empty string is returned.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly [staticonly]
      * @crossplatform [since 24]
@@ -2973,12 +2967,13 @@ declare namespace distributedKVStore {
     on(event: 'dataChange', type: SubscribeType, listener: Callback<ChangeNotification>): void;
 
     /**
-     * Register a callback to the database and when data in the distributed database has changed,
-     * the callback will be invoked.
+     * Subscribes to data changes of the specified type. After calling onDataChange to subscribe to data changes,
+     * you must call
+     * [offDataChange]{@link distributedKVStore.SingleKVStore.offDataChange(listener?: Callback<ChangeNotification>)}
+     * to cancel the subscription when it is no longer needed.
      *
-     * @param { SubscribeType } type - Indicates the subscription type, which is defined in {@code SubscribeType}.
-     * @param { Callback<ChangeNotification> } listener - {ChangeNotification}: the {@code ChangeNotification}
-     *     object indicates the data change events in the distributed database.
+     * @param { SubscribeType } type - Indicates the subscription type.
+     * @param { Callback<ChangeNotification> } listener - Callback function. Returns the object to be notified when the data changes.
      * @throws { BusinessError } 15100001 - Over max limits.
      * @throws { BusinessError } 15100005 - Database or result set already closed.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
@@ -3001,12 +2996,12 @@ declare namespace distributedKVStore {
     on(event: 'syncComplete', syncCallback: Callback<Array<[string, number]>>): void;
 
     /**
-     * Register a databases synchronization callback to the database.
-     * <p> Sync result is returned through asynchronous callback.
+     * Subscribes to the cross-device data sync completion events. After calling onSyncComplete to subscribe to
+     * the events, you must call
+     * [offSyncComplete]{@link distributedKVStore.SingleKVStore.offSyncComplete(syncCallback?: Callback<Array<[string, int]>>)}
+     * to unsubscribe from the events when they are no longer needed.
      *
-     * @param { Callback<Array<[string, int]>> } syncCallback - {Array<[string, int]>}: the
-     *     deviceId and it's corresponding synchronization result which 0 means synchronization success
-     *     and otherwise failed.
+     * @param { Callback<Array<[string, int]>> } syncCallback - Callback function used to send the sync results to the caller.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly
      * @since 23 static
@@ -3029,10 +3024,12 @@ declare namespace distributedKVStore {
     off(event: 'dataChange', listener?: Callback<ChangeNotification>): void;
 
     /**
-     * Unsubscribe from the SingleKVStore database based on the specified subscribeType and listener.
+     * Unsubscribes from data changes. You must call
+     * [onDataChange]{@link distributedKVStore.SingleKVStore.onDataChange(type: SubscribeType, listener: Callback<ChangeNotification>)}
+     * to subscribe to data changes before calling offDataChange to unsubscribe.
      *
-     * @param { Callback<ChangeNotification> } [listener] - {ChangeNotification}: the {@code ChangeNotification}
-     *     object indicates the data change events in the distributed database.
+     * @param { Callback<ChangeNotification> } [listener] - Function to unregister. If callback is not set, all
+     *     subscribed functions are unregistered.
      * @throws { BusinessError } 15100005 - Database or result set already closed.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly
@@ -3060,11 +3057,18 @@ declare namespace distributedKVStore {
     off(event: 'syncComplete', syncCallback?: Callback<Array<[string, number]>>): void;
 
     /**
-     * Unregister the database synchronization callback.
+     * Unsubscribes from the cross-device data sync completion events. You must call
+     * [onSyncComplete]{@link distributedKVStore.SingleKVStore.onSyncComplete(syncCallback: Callback<Array<[string, int]>>)}
+     * to subscribe to the events before calling offSyncComplete to unsubscribe.
      *
-     * @param { Callback<Array<[string, int]>> } [syncCallback] - {Array<[string, int]>}: the
-     *     deviceId and it's corresponding synchronization result which 0 means synchronization success
-     *     and otherwise failed.
+     * @param { Callback<Array<[string, int]>> } [syncCallback] - Sync completion callback to unregister. If this
+     *     parameter is not specified, all subscribed sync completion callbacks are unregistered. Note that if
+     *     multiple ArkTS instances (obtained through the
+     *     [getKVStore]{@link distributedKVStore.KVManager.getKVStore<T>(storeId: string, options: Options, callback: AsyncCallback<T>)}
+     *     API) of the same database all register the callback used to listen for the sync completion event, and
+     *     one of the instances calls **offSyncComplete** without passing the **syncCallback** parameter (that
+     *     is, all callbacks of this instance are unregistered), then the callbacks of the other instances are
+     *     also unregistered.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly
      * @since 23 static
@@ -4032,11 +4036,18 @@ declare namespace distributedKVStore {
     on(event: 'distributedDataServiceDie', deathCallback: Callback<void>): void;
 
     /**
-     * Register a death callback to get notification when the data manager service is terminated.
-     * <p>If the data manager service is terminated,you need to re-subscribe to data change notifications and synchronization
-     * completion notifications, and calling the sync method will return a failure.
+     * Subscribes to the service termination event. If the service is terminated, you need to call
+     * [onDataChange]{@link distributedKVStore.SingleKVStore.onDataChange(type: SubscribeType, listener: Callback<ChangeNotification>)}
+     * and
+     * [onSyncComplete]{@link distributedKVStore.SingleKVStore.onSyncComplete(syncCallback: Callback<Array<[string, int]>>)}
+     * again to register the callbacks for data change notifications and cross-device sync completion notifications.
+     * In addition, an error will be returned for a cross-device sync operation. After calling onDistributedDataServiceDie to
+     * subscribe to the event, you must call
+     * [offDistributedDataServiceDie]{@link distributedKVStore.KVManager.offDistributedDataServiceDie(deathCallback?: Callback<void>)}
+     * to cancel the subscription when it is no longer needed.
      *
-     * @param { Callback<void> } deathCallback - callback to be invoked when the data manager service is terminated.
+     * @param { Callback<void> } deathCallback - Callback function. If the subscription is successful, **err** is
+     *     **undefined**. Otherwise, **err** is an error object.
      * @syscap SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
      * @stagemodelonly
      * @since 23 static
@@ -4061,11 +4072,13 @@ declare namespace distributedKVStore {
     off(event: 'distributedDataServiceDie', deathCallback?: Callback<void>): void;
 
     /**
-     * Unregister the death callback. Not notification will be received when the data manager service is terminated.
-     * <p>The unregistered death callback must be a registered death callback of the database. If no death callback parameter
-     * is passed, all database death callbacks will be unregistered.
+     * Unsubscribes from the service termination event. You must call
+     * [onDistributedDataServiceDie]{@link distributedKVStore.KVManager.onDistributedDataServiceDie(deathCallback: Callback<void>)}
+     * to subscribe to the event before calling offDistributedDataServiceDie to unsubscribe. The deathCallback in the
+     * parameter must be the one that has been subscribed; otherwise, the unsubscription fails.
      *
-     * @param { Callback<void> } [deathCallback] - the data manager service is terminated callback which has been registered.
+     * @param { Callback<void> } [deathCallback] - Callback function. If this parameter is not specified, all
+     *     previously subscribed deathCallbacks will be unsubscribed.
      * @syscap SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
      * @stagemodelonly
      * @since 23 static

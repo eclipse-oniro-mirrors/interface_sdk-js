@@ -250,8 +250,7 @@ declare namespace cloudData {
     syncStatus?: SyncStatus;
 
     /**
-     * 表示错误码消息。
-     * 仅当{@link code}为**E_ERROR**时才有值，否则为空字符串。
+     * 表示发生错误时的详细错误信息，仅当{@link code}为**错误码**（即为除**ProgressCode.SUCCESS**之外的其他值）时才有具体信息，否则为空字符串。
      * 默认值为""。
      *
      * @syscap SystemCapability.DistributedDataManager.CloudSync.Config

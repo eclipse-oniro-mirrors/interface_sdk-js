@@ -19,7 +19,7 @@
  */
 
 /**
- * 本模块提供了蓝牙Profile、设备类型相关的常量定义。开发者可使用这些常量进行蓝牙Profile连接状态判断、设备
+ * 本模块提供了蓝牙[Profile](docroot://connectivity/bluetooth/terminology.md#profile)、设备类型相关的常量定义。开发者可使用这些常量进行蓝牙Profile连接状态判断、设备
  * 类型识别等操作，适用于蓝牙设备配对、连接管理、设备分类筛选等场景，便于在应用中统一引用标准协议与设备类型的常量值，提升代码可读性与可维护性。
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
@@ -39,7 +39,7 @@ declare namespace constant {
    */
   export enum ProfileId {
     /**
-     * A2DP Source Profile，负责发送音频数据端使用的协议。
+     * [A2DP Source](docroot://connectivity/bluetooth/terminology.md#a2dp-source) Profile，负责发送音频数据端使用的协议。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -49,7 +49,7 @@ declare namespace constant {
     PROFILE_A2DP_SOURCE = 1,
 
     /**
-     * HFP Ag Profile，负责通话音频网关使用的协议。
+     * [HFP Ag](docroot://connectivity/bluetooth/terminology.md#hfp-ag) Profile，负责通话音频网关使用的协议。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @crossplatform [since 13]
@@ -59,8 +59,8 @@ declare namespace constant {
     PROFILE_HANDSFREE_AUDIO_GATEWAY = 4,
 
     /**
-     * HID Host Profile，负责与
-     * HID Device 建立通信并处理数据交互的协议。
+     * [HID Host](docroot://connectivity/bluetooth/terminology.md#hid-host) Profile，负责与
+     * [HID Device](docroot://connectivity/bluetooth/terminology.md#hid-device)建立通信并处理数据交互的协议。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -69,7 +69,7 @@ declare namespace constant {
     PROFILE_HID_HOST = 6,
 
     /**
-     * NAP Profile，负责提供网络共享端使用的协议。
+     * [NAP](docroot://connectivity/bluetooth/terminology.md#nap) Profile，负责提供网络共享端使用的协议。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic
@@ -79,8 +79,8 @@ declare namespace constant {
   }
 
   /**
-   * 枚举，由蓝牙技术联盟（Bluetooth Special Interest Group）定义，使用通
-   * 用唯一标识（Universally Unique Identifier，UUID）表示不同的蓝牙协议Profile。
+   * 枚举，由蓝牙技术联盟（[Bluetooth Special Interest Group](docroot://connectivity/bluetooth/terminology.md#bluetooth-sig)）定义，使用通
+   * 用唯一标识（Universally Unique Identifier，[UUID](docroot://connectivity/bluetooth/terminology.md#uuid)）表示不同的蓝牙协议Profile。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi [since 10 - 11]
@@ -1065,7 +1065,7 @@ declare namespace constant {
      */
     HEALTH_BODY_COMPOSITION_ANALYZER = 0x0924,
     /**
-     * 表示峰值流量计健康设备。
+     * 表示峰值流量监控仪健康设备。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @since 10 dynamic

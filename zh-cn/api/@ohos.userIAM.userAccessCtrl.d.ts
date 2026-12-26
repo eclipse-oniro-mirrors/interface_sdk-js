@@ -36,14 +36,16 @@ import userAuth from '@ohos.userIAM.userAuth';
  */
 declare namespace userAccessCtrl {
   /**
-   * 验证认证令牌。该接口用于校验AuthToken的有效性，包括完整性校验和时效性校验，校验通过后返回解析后的AuthToken详细信息。使用Promise异步回调。
-   * 
-   * 完整性校验通过验证AuthToken的数字签名确保令牌未被篡改；时效性校验通过比对AuthToken的签发时间与当前时间，并结合allowableDuration参数判断令牌是否在有效期内。
+   * 校验认证令牌的完整性和时效性。使用Promise异步回调。
+   *
+   * 系统通过验证数字签名检查令牌是否被篡改，并根据allowableDuration判断自令牌签发以来经过的时长是否超出限制。
+   * 对于定时认证令牌，系统用校验时的墙钟时间减去签发时的墙钟时间，得到自签发以来经过的时长。 仅更改设备时区不会影响该时长，但调整系统时间会改变计算出的时长。
+   * 对于实时认证令牌，系统从签发时刻起使用单调时钟计时。调整系统时间不会影响该时长。
    *
    * @permission ohos.permission.USE_USER_ACCESS_MANAGER
    * @param { Uint8Array } authToken - 待验证的认证令牌。最大长度为1024字节，由用户认证通过后返回。令牌中包含用户身份认证的凭证信息，用于后续的安全操作验证。
-   * @param { int } allowableDuration - 允许的认证有效时长。从AuthToken签发起允许使用的最大时间间隔，单位为毫秒。值需大于0且小于等于86400000（24小时）。用于校验令牌的时效性，防止过
-   *     期令牌被使用。
+   * @param { int } allowableDuration - 令牌签发至校验之间允许的最大时长，单位为毫秒。
+   *     有效值为 -1 或 1 至 86400000（24 小时）之间的整数（含两端）。设为 -1 时，本次校验不受最大时长限制。
    * @returns { Promise<AuthToken> } Promise对象，验证成功时返回解析后的AuthToken数据，包含挑战值、认证信任等级、认证类型、用户ID等详细信息；验证失败时抛出相应错误码。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -53,14 +55,46 @@ declare namespace userAccessCtrl {
    *     <br>2. Incorrect parameter types.
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 12500002 - General operation error.
+   * @throws { BusinessError } 12500008 - The parameter is out of range.
    * @throws { BusinessError } 12500015 - AuthToken integrity check failed.
    * @throws { BusinessError } 12500016 - AuthToken has expired.
+   * @throws { BusinessError } 12500019 - The credential bound to the token is deleted.
    * @syscap SystemCapability.UserIAM.UserAuth.Core
    * @systemapi Hide this for inner system use.
    * @since 18 dynamic
    * @since 23 static
    */
   function verifyAuthToken(authToken: Uint8Array, allowableDuration: int): Promise<AuthToken>;
+
+  /**
+   * 使用定时认证令牌兑换实时认证令牌。使用Promise异步回调。
+   *
+   * 仅当定时认证令牌通过完整性校验、当前时间处于任一兑换窗口内且令牌绑定的凭据仍然有效时，兑换才会成功。
+   * 同一窗口内可多次兑换，每次兑换成功时均签发一个新的实时认证令牌。
+   * 后续通过[verifyAuthToken()]{@link userAccessCtrl.verifyAuthToken}校验该令牌时，签发时刻按兑换时刻计算，经过时长与校验时传入的allowableDuration比较。
+   * 兑换窗口关闭或兑换计划结束不影响已签发实时认证令牌的校验。
+   *
+   * @permission ohos.permission.USE_USER_ACCESS_MANAGER
+   * @param { Uint8Array } challenge - 绑定到兑换所得令牌的挑战值。取值不能为空，且不超过32字节。
+   * @param { Uint8Array } scheduledAuthToken - 待兑换的定时认证令牌。最大长度为1024字节，由用户认证通过后返回。令牌中包含用户身份认证的凭据信息，用于后续的安全操作验证。
+   * @returns { Promise<Uint8Array> } Promise对象，返回兑换得到的认证令牌。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 12500002 - General operation error.
+   * @throws { BusinessError } 12500008 - The parameter is out of range.
+   * @throws { BusinessError } 12500015 - AuthToken integrity check failed.
+   * @throws { BusinessError } 12500016 - AuthToken has expired.
+   * @throws { BusinessError } 12500018 - The current time is outside all redemption windows.
+   * @throws { BusinessError } 12500019 - The credential bound to the token is deleted.
+   * @throws { BusinessError } 12500020 - The caller of the redemption is different from the caller that performed
+   *     the token authentication.
+   * @syscap SystemCapability.UserIAM.UserAuth.Core
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function redeemScheduledAuthToken(challenge: Uint8Array, scheduledAuthToken: Uint8Array): Promise<Uint8Array>;
 
   /**
    * 认证令牌数据。表示校验通过后返回解析后的AuthToken数据，包含认证的详细信息，如挑战值、认证信任等级、认证类型、用户ID等。
@@ -160,6 +194,16 @@ declare namespace userAccessCtrl {
      * @since 23 static
      */
     credentialId?: bigint;
+
+    /**
+     * 定时认证令牌声明的兑换计划列表。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    schedules?: userAuth.RedemptionSchedule[];
   }
 
   /**
@@ -199,7 +243,17 @@ declare namespace userAccessCtrl {
      * @since 18 dynamic
      * @since 23 static
      */
-    TOKEN_TYPE_COAUTH = 2
+    TOKEN_TYPE_COAUTH = 2,
+
+    /**
+     * 定时认证令牌。可在声明的兑换计划窗口内兑换为实时认证令牌。
+     *
+     * @syscap SystemCapability.UserIAM.UserAuth.Core
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    TOKEN_TYPE_SCHEDULED_AUTH = 3
   }
 }
 

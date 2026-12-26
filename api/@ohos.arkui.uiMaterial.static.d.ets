@@ -18,7 +18,7 @@
  * @kit ArkUI
  */
 
-import { ResourceColor } from '@ohos.arkui.component';
+import { ResourceColor, ThemeColorMode } from '@ohos.arkui.component';
 
 /**
  * This module provides APIs for system materials. Different system materials correspond to different UI effects, 
@@ -548,6 +548,18 @@ declare namespace uiMaterial {
      * @since 26.0.0 static
      */
     lightEffect?: LightEffectOptions | null;
+    /**
+     * Material color mode.
+     * Note: Fix the material's light/dark mode, overriding WithTheme and independent of the system theme.
+     * This affects only the material effect, leaving child components and other properties unchanged.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 26.1.0 static
+     */
+    colorMode?: ThemeColorMode;
     /**
      * Material color blend mode.
      * Default value: uiMaterial.MaterialColorBlendMode.LINEAR_MIX.

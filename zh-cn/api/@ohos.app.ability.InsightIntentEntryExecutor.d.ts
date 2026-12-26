@@ -106,31 +106,21 @@ declare class InsightIntentEntryExecutor<T> {
   onExecute(): Promise<insightIntent.IntentResult<T>>;
 
   /**
-   * 当AI入口触发意图执行时，系统拉起绑定的Ability组件，触发回调并携带按次执行上下文。子类应重写本重载
-   * 以接收取消通知（调用方/用户/超时/系统）。应在本执行接口内通过上下文注册取消监听器
-   * （闭包捕获本次执行的业务上下文）。
-   *
-   * executionContext为系统在实现方进程重建的按次执行上下文。仅当意图声明了可取消能力
-   * （[EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo}
-   * 的**cancellable**字段）时才会注入：声明该能力即把意图纳入取消链路，且其cancellationSignal成员反映本次执行的取消状态——
-   * 无论取消源自调用方（经[insightIntentDriver.execute]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.execute}并经
-   * [ExecuteParam.cancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.ExecuteParam.cancellationSignal}
-   * 传入的[CancellationSignal]{@link @ohos.app.ability.insightIntentDriver:insightIntentDriver.CancellationSignal}）
-   * 还是源自系统（超时与系统侧取消仍会触发监听器）。
-   * 未来的按次执行能力（撤销、进度上报、长时任务控制等）将作为上下文的新成员加入，本签名保持稳定。
-   *
-   * 未重写本重载的子类，默认实现回退到[onExecute]{@link InsightIntentEntryExecutor#onExecute}（无上下文版本），
-   * 存量代码不受影响，只是不感知取消。未声明可取消能力的意图不注入上下文，直接调用无参
-   * [onExecute]{@link InsightIntentEntryExecutor#onExecute}入口。
-   *
+   * 当AI入口触发意图执行时，系统拉起绑定的Ability组件并触发本回调，同时传入按次隔离的执行上下文。子类应重写本重载以接收取消通知
+   * （包括调用方取消、用户取消、超时或系统取消），并建议方法内部通过该上下文注册取消监听器（利用闭包捕获本次执行的业务上下文）。
+   * **触发与注入条件**：仅当意图在[EntryIntentDecoratorInfo]{@link @ohos.app.ability.InsightIntentDecorator:EntryIntentDecoratorInfo}中声明了可取消能力（**cancellable**为true）
+   * 时，系统才会在实现方进程重建并注入executionContext，同时该意图纳入取消链路。无论取消源自调用方（通过
+   * insightIntentDriver.execute并经ExecuteParam.cancellationSignal传入CancellationSignal）还是系统侧（如超时或
+   * 资源约束），上下文中的cancellationSignal都会同步反映取消状态并触发监听器。
+   * 若子类未重写本重载，默认实现会自动回退到无上下文版本的[onExecute]{@link InsightIntentEntryExecutor#onExecute}，存量代码
+   * 可正常兼容运行（仅不感知取消状态）。
+   * 若意图未声明可取消能力，系统不会注入执行上下文，而是直接调用无参的[onExecute]{@link InsightIntentEntryExecutor#onExecute}
+   * 入口。
+   * 
    * @param { InsightIntentExecutionContext } executionContext - 系统在实现方进程重建的按次执行上下文，
-   *     仅当意图声明了可取消能力时注入。通过
-   *     [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}
-   *     注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询
-   *     [isCancelled]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.isCancelled}。
-   * @returns { Promise<insightIntent.IntentResult<T>> } Promise对象。返回
-   *        [insightIntent.IntentResult<T>]{@link @ohos.app.ability.insightIntent:insightIntent.IntentResult}
-   *        对象，表示意图执行结果。
+   *     仅当意图声明了可取消能力时注入。通过setOnCancelListener注册取消监听器，接收取消通知（调用方/用户/超时/系统）；
+   *     在同步循环中轮询isCancelled。
+   * @returns { Promise<insightIntent.IntentResult<T>> } Promise对象。返回insightIntent.IntentResult<T>。表示意图执行结果。
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @stagemodelonly
    * @atomicservice

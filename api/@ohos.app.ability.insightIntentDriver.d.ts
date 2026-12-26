@@ -230,12 +230,9 @@ declare namespace insightIntentDriver {
     /**
      * Cancellation signal bound to this execution. After this field is set, the system binds it to this execution, after
      * which the caller can cancel the in-flight execution through
-     * [CancellationSignal.cancel]{@link insightIntentDriver.CancellationSignal.cancel}. The signal takes effect only when
-     * the intent declares the cancellable capability (the **cancellable** field of the intent definition): passing a
-     * signal for an intent that does not declare the capability is rejected with 401 at submission (fail fast, not
-     * dispatched). When this field is not set, no cancellation signal is bound to this execution, and the existing
-     * behavior is maintained: the execution cannot be proactively cancelled by the caller, but can still be cancelled by
-     * the system (timeout and resource constraints).
+     * [CancellationSignal.cancel]{@link insightIntentDriver.CancellationSignal.cancel}. When this field is not set, no
+     * cancellation signal is bound to this execution, and the existing behavior is maintained: the execution cannot be
+     * proactively cancelled by the caller, but can still be cancelled by the system (timeout and resource constraints).
      *
      * @syscap SystemCapability.Ability.AbilityRuntime.Core
      * @systemapi
@@ -430,6 +427,7 @@ declare namespace insightIntentDriver {
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16000137 - Cross-device execution failed due to a connection error. [since 26.0.0]
    * @throws { BusinessError } 16000138 - Device disconnected during cross-device intent execution. [since 26.0.0]
+   * @throws { BusinessError } 16000139 - The intent execution was cancelled. [since 26.1.0]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly
@@ -467,6 +465,7 @@ declare namespace insightIntentDriver {
    * @throws { BusinessError } 16000055 - Installation-free timed out.
    * @throws { BusinessError } 16000137 - Cross-device execution failed due to a connection error. [since 26.0.0]
    * @throws { BusinessError } 16000138 - Device disconnected during cross-device intent execution. [since 26.0.0]
+   * @throws { BusinessError } 16000139 - The intent execution was cancelled. [since 26.1.0]
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
    * @stagemodelonly
@@ -476,22 +475,13 @@ declare namespace insightIntentDriver {
   function execute(param: ExecuteParam): Promise<insightIntent.ExecuteResult>;
 
   /**
-   * Cancellation signal used to cancel an in-flight intent execution. After creating an instance, the caller passes it
-   * through [ExecuteParam.cancellationSignal]{@link insightIntentDriver.ExecuteParam.cancellationSignal} to
-   * [execute]{@link insightIntentDriver.execute}, and can call cancel() afterwards to cancel the execution. The
-   * cancellation chain is established only when the intent declares the cancellable capability (the **cancellable** field
-   * of the intent definition): passing this signal for an intent that does not declare the capability is rejected with
-   * 401 at submission.
-   *
-   * - cancel() is idempotent (only the first call takes effect), returns void, and does not throw: when the bound
-   *   execution does not exist or has already ended, cancel() is a silent no-op. The final result is always converged
-   *   through the execute() Promise (rejected with 16000139 after cancellation converges).
-   * - A signal is bound to at most one in-flight execution at a time; after the bound execution converges, the signal can
-   *   be reused for subsequent execute() calls.
-   * - Once cancelled, a signal remains in the cancelled state permanently. Passing an already-cancelled signal to
-   *   execute() is rejected immediately with 16000139 without dispatching the execution (fail fast).
-   * - System-side cancellation (timeout and resource constraints) does not set this signal; the caller perceives such
-   *   cancellation through the rejection of the execute() Promise.
+   * Cancellation signal used to proactively cancel an intent execution in progress. After creating an instance, the
+   * caller passes it through
+   * [ExecuteParam.cancellationSignal]{@link insightIntentDriver.ExecuteParam.cancellationSignal} to
+   * insightIntentDriver.execute, and can call cancel() afterwards to cancel that execution.
+   * cancel() is idempotent (only the first call takes effect), returns void, and does not throw. If the bound execution
+   * does not exist or has already ended, cancel() is a silent no-op; the final result is always converged through the
+   * Promise returned by execute() (after cancellation converges, the Promise is rejected with error code 16000139).
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -511,12 +501,12 @@ declare namespace insightIntentDriver {
     constructor();
 
     /**
-     * Cancels the in-flight intent execution bound to this signal (if any).
-     *
-     * This method immediately sets the local cancellation flag (isCancelled() returns true right away, without waiting
-     * for an IPC round trip), then submits a cancellation request to the system, which runs the exact same cancellation
-     * chain as a timeout. This method returns after the request is submitted: it does not wait for the implementer to
-     * finish cleaning up.
+     * Cancels the in-flight intent execution bound to the current signal (if any).
+     * Calling this method immediately sets the local cancellation flag (isCancelled() returns true right away without
+     * waiting for an IPC round trip), then submits a cancellation request to the system, which runs the same cancellation
+     * chain as a timeout.
+     * This method returns after the cancellation request is submitted: it does not block waiting for the implementer to
+     * finish resource cleanup.
      *
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -1125,22 +1115,18 @@ declare namespace insightIntentDriver {
     readonly permissions?: string[];
 
     /**
-     * Whether the intent declares the cancellable capability, that is, the **cancellable** field in the intent
+     * Indicates whether the intent declares the cancellable capability, that is, the **cancellable** field in the intent
      * definition (the **cancellable** field of the
      * [insight_intent.json configuration file]
      * (docroot://application-models/insight-intent-config-development.md#description-of-the-insight_intentjson-file) for a
-     * configuration-file intent, or the decorator information for a decorator intent). Only intents that declare this
-     * capability are brought into the cancellation chain: their execution can be cancelled by the caller (through
-     * [ExecuteParam.cancellationSignal]{@link insightIntentDriver.ExecuteParam.cancellationSignal}) and by the system
-     * (timeout and resource constraints). The caller can query this field before passing a cancellation signal to
-     * [execute]{@link insightIntentDriver.execute}: passing a signal for an intent that does not declare the capability is
-     * synchronously rejected with 401 at the call site, and the execution is not dispatched to the implementer.
+     * configuration-file intent, or the decorator information for a decorator intent). Default value: **false**.
      *
-     * The default value is **false**. Adding this field to an existing intent definition is backward compatible: intents
-     * that do not declare this field (or declare it as **false**) behave exactly the same as before, and existing
-     * configurations remain valid without migration.
+     * Only when this field is set to **true** is the intent brought into the system cancellation chain, so that its
+     * execution can be cancelled by the caller (through
+     * [ExecuteParam.cancellationSignal]{@link insightIntentDriver.ExecuteParam.cancellationSignal}) or by the system
+     * (timeout and resource constraints). Existing intent configurations require no migration: an intent that does not
+     * declare this field (or explicitly declares it as **false**) keeps the original non-cancellable default behavior.
      *
-     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Ability.AbilityRuntime.Core
      * @systemapi
      * @stagemodelonly

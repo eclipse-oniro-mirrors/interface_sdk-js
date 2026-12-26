@@ -39,6 +39,14 @@ declare namespace sharing {
   type NetHandle = connection.NetHandle;
 
   /**
+   * 定义网络地址。
+   *
+   * @syscap SystemCapability.Communication.NetManager.Core
+   * @since 26.1.0 dynamic&static
+   */
+  type NetAddress = connection.NetAddress;
+
+  /**
    * 判断是否支持网络共享。使用callback异步回调。
    *
    * @permission ohos.permission.CONNECTIVITY_INTERNAL
@@ -417,6 +425,23 @@ declare namespace sharing {
   function getSharableRegexes(type: SharingIfaceType): Promise<Array<string>>;
 
   /**
+   * 获取指定网络共享类型的共享IP地址。使用Promise异步回调。
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { SharingIfaceType } type - 网络共享状态。
+   * @returns { Promise<Array<NetAddress>> } Promise对象，返回${Array<NetAddress>}。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 2200001 - Invalid parameter value.
+   * @throws { BusinessError } 2200002 - Failed to connect to the service.
+   * @throws { BusinessError } 2200003 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.NetSharing
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getSharingAddress(type: SharingIfaceType): Promise<Array<NetAddress>>;
+
+  /**
    * 注册网络共享状态变化事件。使用callback异步回调。
    *
    * @permission ohos.permission.CONNECTIVITY_INTERNAL
@@ -670,7 +695,8 @@ declare namespace sharing {
    * 网络共享类型。
    *
    * @syscap SystemCapability.Communication.NetManager.NetSharing
-   * @systemapi Hide this for inner system use.
+   * @systemapi [since 9 - 26.0.1]
+   * @publicapi [since 26.1.0]
    * @since 9 dynamic
    * @since 23 static
    */
@@ -679,7 +705,8 @@ declare namespace sharing {
      * 网络共享类型 Wi-Fi。
      *
      * @syscap SystemCapability.Communication.NetManager.NetSharing
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 23 static
      */
@@ -689,7 +716,8 @@ declare namespace sharing {
      * 网络共享类型 USB。
      *
      * @syscap SystemCapability.Communication.NetManager.NetSharing
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 23 static
      */
@@ -699,7 +727,8 @@ declare namespace sharing {
      * 网络共享类型蓝牙。
      *
      * @syscap SystemCapability.Communication.NetManager.NetSharing
-     * @systemapi Hide this for inner system use.
+     * @systemapi [since 9 - 26.0.1]
+     * @publicapi [since 26.1.0]
      * @since 9 dynamic
      * @since 23 static
      */

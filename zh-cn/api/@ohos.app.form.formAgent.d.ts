@@ -98,7 +98,7 @@ declare namespace formAgent {
    * @param { string } formId - 待更新的卡片标识。
    * @param { formBindingData.FormBindingData } formBindingData - 用于更新的卡片数据。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - Possible cause IPC connection error. Such as the remote object does not exist.
    * @throws { BusinessError } 16500060 - Possible cause Service State error. Such as the form is recovering.
@@ -118,7 +118,7 @@ declare namespace formAgent {
    *
    * @permission ohos.permission.AGENT_REQUIRE_FORM
    * @returns { Promise<Array<formInfo.PeerFormHostServiceInfo>> } Promise对象，返回可用的卡片使用方服务信息列表。
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
@@ -143,7 +143,7 @@ declare namespace formAgent {
    *     <br>- ohos.extra.param.key.module_name: 目标卡片的模块名称。
    * @param { formBindingData.FormBindingData } [formBindingData] - 用于更新的卡片数据。默认值为空。
    * @returns { Promise<formInfo.PublishFormCrossDeviceResult > } Promise对象，返回跨设备发布卡片的结果。
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @throws { BusinessError } 16501020 - Remote form service is unavailable.
@@ -180,5 +180,22 @@ declare namespace formAgent {
    * @since 26.0.1 dynamiconly
    */
   function getVisibleFormRect(formId: string): Promise<formInfo.Rect>;
+
+  /**
+   * 删除所属应用的已加桌的卡片
+   *
+   * @param { Array<string> } formIds - 要把删除的卡片id列表。
+   * @returns { Promise<number> } Promise对象，返回删除成功的卡片数量
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 16500050 - Possible cause IPC connection error. Such as the remote object does not exist.
+   * @throws { BusinessError } 16501000 - Possible cause internal functional error.
+   * @throws { BusinessError } 16501001 - Some Id of the forms to be operated does not exist.
+   * @throws { BusinessError } 16501003 - Some form not belong to the current application.
+   * @syscap SystemCapability.Ability.Form
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamiconly
+   */
+  function requestDeleteForms(formIds: Array<string>): Promise<number>;
 }
 export default formAgent;

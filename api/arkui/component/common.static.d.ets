@@ -48,7 +48,7 @@ import { StyledString } from "./styledString";
 import { CustomBuilder, WrappedBuilder, CustomBuilderT } from './builder';
 import { RecordData } from '../../@ohos.base';
 import curves from '../../@ohos.curves';
-import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, VibrancyMode } from './enums';
+import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, TouchPadEventPhase, VibrancyMode } from './enums';
 import matrix4 from '../../@ohos.matrix4';
 import { AvoidanceMode } from './select';
 import uiMaterial from '../../@ohos.arkui.uiMaterial';
@@ -58,6 +58,7 @@ import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
 /**
  * Define the ratio of characters entered by the the percentage of InputCounterOptions.
  *
+ * @interface InputCounterOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -81,6 +82,7 @@ export declare interface InputCounterOptions {
      * <br>If the value is <em>undefined</em>, the character counter is displayed, but this parameter has no effect.
      * </p>
      *
+     * @type { ?double }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -99,6 +101,7 @@ export declare interface InputCounterOptions {
      * <br>The value true (default) means to highlight the text box border and character counter subscript in red.
      * </p>
      *
+     * @type { ?boolean }
      * @default true
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -108,6 +111,7 @@ export declare interface InputCounterOptions {
     /**
      * It is the color of counter when textField hasn't wanted to exceed the maximum character count.
      * 
+     * @type { ?ColorMetrics }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 24 static
@@ -117,6 +121,7 @@ export declare interface InputCounterOptions {
     /**
      * It is the color of counter when textField wants to exceed the maximum character count.
      * 
+     * @type { ?ColorMetrics }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 24 static
@@ -126,6 +131,7 @@ export declare interface InputCounterOptions {
 /**
  * Defines the options of decoration.
  *
+ * @interface TextDecorationOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -134,6 +140,7 @@ export declare interface TextDecorationOptions {
     /**
      * The decoration type.
      *
+     * @type { TextDecorationType | undefined }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -142,6 +149,7 @@ export declare interface TextDecorationOptions {
     /**
      * Sets the color of decoration.
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -150,6 +158,7 @@ export declare interface TextDecorationOptions {
     /**
      * The style value of decoration.
      *
+     * @type { ?TextDecorationStyle }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -158,6 +167,7 @@ export declare interface TextDecorationOptions {
     /**
      * The scale value of decoration thickness.
      *
+     * @type { ?double }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 26.0.0 static
@@ -308,6 +318,7 @@ export declare interface Configuration {
     /**
      * Set colorMode.
      *
+     * @type { string }
      * @readonly
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -317,6 +328,7 @@ export declare interface Configuration {
     /**
      * Set fontScale.
      *
+     * @type { double }
      * @readonly
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -3202,8 +3214,18 @@ export declare enum SourceType {
      * @stagemodelonly
      * @since 23 static
      */
-    JOYSTICK = 5
+    JOYSTICK = 5,
+
+    /**
+     * Raw contact input from a touchpad.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    TOUCHPAD_TOUCH = 6
 }
+
 /**
  * Defines the event tool type.
  *
@@ -3804,6 +3826,7 @@ export declare interface ForegroundEffectOptions {
 /**
  * Provide an interface for the text style of picker
  *
+ * @interface PickerTextStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -3812,6 +3835,7 @@ export declare interface PickerTextStyle {
     /**
      * Font color.
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3820,6 +3844,7 @@ export declare interface PickerTextStyle {
     /**
      * Text style.
      *
+     * @type { ?Font }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4598,6 +4623,7 @@ export declare interface BaseEvent {
 /**
  * Border image option
  *
+ * @interface BorderImageOption
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -5462,6 +5488,235 @@ export declare interface TouchEvent extends BaseEvent {
      */
     eventHandleId?: int;
 }
+
+/**
+ * Describes a contact in a raw touchpad event.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface TouchPadEventContact {
+    /**
+     * Unique identifier of the contact. The identifier remains unchanged from the press until the release or
+     * cancellation of the contact.
+     * The value should be an integer.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    id: int;
+    /**
+     * Phase of the contact.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    phase: TouchPadEventPhase;
+    /**
+     * X coordinate of the contact normalized to the logical coordinate range of the touchpad.
+     * Value range: [0,1].
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    positionX: double;
+    /**
+     * Y coordinate of the contact normalized to the logical coordinate range of the touchpad.
+     * Value range: [0,1].
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    positionY: double;
+}
+/**
+ * Describes a raw touchpad event. The event is independent of touch, mouse, axis, and system gesture events.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare abstract class TouchPadEvent {
+    /**
+     * Timestamp of the event, representing the interval from system startup to event occurrence.
+     * Unit: ns.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    timestamp: long;
+    /**
+     * Input source of the event.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    source: SourceType;
+    /**
+     * Input tool of the event.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    sourceTool: SourceTool;
+    /**
+     * ID of the touchpad that triggers the event.
+     * The value must be greater than or equal to 0.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceId: int;
+    /**
+     * X coordinate of the cursor in the coordinate system of the current application screen.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    displayX: double;
+    /**
+     * Y coordinate of the cursor in the coordinate system of the current application screen.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    displayY: double;
+    /**
+     * X coordinate of the cursor in the coordinate system of the current application window.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    windowX: double;
+    /**
+     * Y coordinate of the cursor in the coordinate system of the current application window.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    windowY: double;
+    /**
+     * X coordinate of the cursor in the coordinate system of the event-responsive component.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    x: double;
+    /**
+     * Y coordinate of the cursor in the coordinate system of the event-responsive component.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    y: double;
+    /**
+     * X coordinate of the cursor in the global coordinate system.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    globalDisplayX: double;
+    /**
+     * Y coordinate of the cursor in the global coordinate system.
+     * Unit: vp.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    globalDisplayY: double;
+    /**
+     * Width of the touchpad. The unit is mm.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceWidth: double;
+    /**
+     * Height of the touchpad. The unit is mm.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceHeight: double;
+    /**
+     * All contacts reported for the event. The number of contacts depends on the hardware capability and has no fixed
+     * public upper limit.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    contacts: TouchPadEventContact[];
+    /**
+     * Contact that changed and triggered the event.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    changedContact: TouchPadEventContact;
+    /**
+     * Display area of the element that triggers the event.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    target: EventTarget;
+    /**
+     * ID of the screen where the event occurs.
+     * The value should be an integer. Default value: 0.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    targetDisplayId?: int;
+    /**
+     * Obtains the pressed status of modifier keys. The Ctrl, Alt, and Shift keys are supported.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    getModifierKeyState: ModifierKeyStateGetter;
+    /**
+     * Stops propagation of the current touchpad event in the ArkUI node event chain. This operation does not
+     * affect touch, mouse, axis, or system gesture events.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    stopPropagation(): void;
+}
+
 /**
  * The axis event triggers this method invocation.
  *
@@ -6940,7 +7195,16 @@ export declare enum SheetType {
      * @stagemodelonly
      * @since 23 static
      */
-    CONTENT_COVER = 4
+    CONTENT_COVER = 4,
+    /**
+     * Defines large-size centered sheet type. The default size is 85% of the window width and height. If the current
+     * window width is less than 600vp, it switches to the bottom style, that is, consistent with BOTTOM.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    CENTER_LARGE = 5
 }
 /**
  * Define the display mode of the sheet.
@@ -11238,6 +11502,7 @@ export declare interface CommonMethod {
      * @param { AgentControlMode | undefined } value - Input control level for System Agent-generated events.
      * @returns { this } Current component.
      * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
      * @stagemodelonly
      * @since 26.1.0 static
      */
@@ -11785,6 +12050,30 @@ export declare interface CommonMethod {
      * @since 23 static
      */
     default onTouch(event: ((event: TouchEvent) => void) | undefined): this;
+    /**
+     * Invoked when a raw touchpad event is reported.
+     *
+     * @param { Callback<TouchPadEvent> | undefined } event - Callback that receives a touchpad
+     *     event. Passing undefined unregisters the callback.
+     * @returns { this } - Current component.
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default onTouchPadEvent(event: Callback<TouchPadEvent> | undefined): this;
+    /**
+     * Binds an interception callback for touchpad event hit testing. The returned HitTestMode determines the hit test
+     * behavior of the component for the current touchpad event chain and does not affect touch, mouse, axis,
+     * or system gesture event chains.
+     *
+     * @param { Callback<TouchPadEvent, HitTestMode> | undefined } callback - Callback invoked during touchpad event hit
+     *     testing. Passing undefined unregisters the callback.
+     * @returns { this } - Current component.
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default onTouchPadEventIntercept(callback: Callback<TouchPadEvent, HitTestMode> | undefined): this;
     /**
      * Keyboard input
      *
@@ -13115,7 +13404,11 @@ export declare interface CommonMethod {
     *
     * > **NOTE**
     * >
-    * > The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
+    * > - Transition animations are supported only when switching between two different AnimatableRectShape objects.
+    * > Switching between an AnimatableRectShape object and other shape objects, or parameter updates within the same
+    * > AnimatableRectShape object, do not support transition animations.
+    * >
+    * > - The [fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill} attribute of shapes has no effect on the **clipShape** API.
     *
     * @param { AnimatableRectShape | undefined } value - Shape that the component will be clipped into. The clipped area remains responsive to bound gesture events.
     *     <br>When set to **undefined**, the shape clip is removed.
@@ -14003,7 +14296,7 @@ export declare interface CommonMethod {
      */
     default debugLine(sourceLine: string, moduleName?: string): this;
     /**
-     * Notify the component is fiished setting up its attributes.
+     * Notify the component is finished setting up its attributes.
      * 
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -14774,6 +15067,7 @@ export declare type AreaChangeCallback = (oldValue: Area, newValue: Area) => voi
 /**
  * CaretOffset info.
  *
+ * @interface CaretOffset
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -14782,6 +15076,7 @@ export declare interface CaretOffset {
     /**
      * Get the index of the CaretOffset
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14790,6 +15085,7 @@ export declare interface CaretOffset {
     /**
      * Get the x of the relative position.
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14798,6 +15094,7 @@ export declare interface CaretOffset {
     /**
      * Get the y of the relative position.
      *
+     * @type { int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -14807,6 +15104,7 @@ export declare interface CaretOffset {
 /**
  * Defines the span options of TextContentController.
  *
+ * @interface TextContentControllerOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -14815,6 +15113,7 @@ export declare interface TextContentControllerOptions {
     /**
      * the offset that add a text at.
      *
+     * @type { ?int }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -16292,6 +16591,7 @@ export declare interface GestureModifier {
 /**
  * Defines the selection options.
  *
+ * @interface SelectionOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -16300,6 +16600,7 @@ export declare interface SelectionOptions {
     /**
      * Menu pop-up policy.
      *
+     * @type { ?MenuPolicy }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -16948,9 +17249,10 @@ export declare interface PickerComponentTextStyle {
   maxFontSize?: double | ResourceStr;
 
   /**
-   * Text overflow behavior. This property has no effect when set to MARQUEE. For details, see textOverflow of
-   * TextAttribute.
+   * Text overflow handling. The default value is **TextOverflow.Clip**. After **overflow** is set, each option is
+   * displayed in only one line. For details, see textOverflow of TextAttribute.
    *
+   * @default TextOverflow.Clip
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static

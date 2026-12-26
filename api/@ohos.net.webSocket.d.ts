@@ -231,6 +231,30 @@ declare namespace webSocket {
      * @since 26.0.1 static
      */
     supportOriginPort?: boolean;
+
+    /**
+     * The domain name to send as Server Name Indication (SNI) during the TLS handshake for a WSS connection
+     * (a WebSocket connection encrypted with TLS). Set this parameter when connecting directly to an IP address so
+     * the server can select the appropriate certificate.
+     * <br/>- If set, the client uses this domain name as SNI and as the hostname in the Host header of the handshake
+     * request. The Host header follows the existing port rules. Any custom Host header in `header` is removed, and
+     * all other request headers are preserved.
+     * <br/>- If unset, the client uses the hostname from
+     * [url]{@link @ohos.net.webSocket:webSocket.WebSocket.connect(url: string, options?: WebSocketRequestOptions)}
+     * (the domain name or IP address without the port) for both SNI and the Host header.
+     * <br/>- This parameter is read and applied when you call [WebSocket.connect()]
+     * {@link @ohos.net.webSocket:webSocket.WebSocket.connect(url: string, options?: WebSocketRequestOptions)}.
+     * Changes after the connection is established have no effect on that connection. To apply a change, close the
+     * current connection and call WebSocket.connect() again.
+     * <br/>- This parameter applies only to encrypted WSS connections. Plaintext WebSocket connections ignore it.
+     * <br/>- An invalid value, such as an IP address, an invalid domain name, or a value longer than 127 bytes, is
+     * treated as unset. The maximum length is 127 bytes. The default value is `undefined`.
+     *
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    serverName?: string;
   }
 
   /**

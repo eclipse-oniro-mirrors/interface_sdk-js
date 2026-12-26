@@ -1095,7 +1095,7 @@ export declare class PromptAction {
  * @stagemodelonly
  * @since 26.0.1 static
  */
-export class DialogPresenter {
+export declare class DialogPresenter {
   /**
    * 提供一个固定样式的弹出框，返回对话结果。使用Promise异步回调。适用于使用系统统一样式展示提示或确认信息的场景。
    *
@@ -2140,6 +2140,7 @@ export declare class UIObserver {
    * @param { NodeIdentity } nodeIdentity - 目标节点的标识。
    * @param { NodeSensitiveInputCallback } callback - 输入事件分发到组件节点前执行的回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
@@ -2152,6 +2153,7 @@ export declare class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - 待移除的回调函数。未传入此参数时，移除指定节点的
    *     全部回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
@@ -4920,6 +4922,17 @@ export declare class UIContext {
   static setResourceManagerCacheMaxCountForHSP(count: int): void;
 
   /**
+   * 设置应用级是否上报原始触控板事件。
+   *
+   * @param { boolean } enabled - 是否使能应用级原始触控板事件上报。true表示使能，false表示禁用。
+   *     <br>默认值：false。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  static enableTouchPadEvent(enabled: boolean): void;
+
+  /**
    * 线程安全的UI状态变量更新接口。
    *
    * @param { VoidCallback } callback - 在UI线程中执行的回调函数。
@@ -5020,7 +5033,7 @@ export declare class UIContext {
 }
 
 /**
- * Enum of KeyBoardAvoidMethodType
+ * 配置键盘弹出时页面的避让模式。
  *
  * @enum { number } KeyBoardAvoidMethodType
  * @syscap SystemCapability.ArkUI.ArkUI.Full

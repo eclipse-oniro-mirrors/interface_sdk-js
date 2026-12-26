@@ -1433,7 +1433,7 @@ declare namespace backgroundTaskManager {
   /**
    * 取消指定ID的长时任务，使用Promise异步回调。也可以通过
    * [stopBackgroundRunning]{@link backgroundTaskManager.stopBackgroundRunning(context: Context, callback:AsyncCallback<void>)}
-   * 取消当前UIAbility下所有长时任务。。适用于应用功能已完成、应用即将退出等场景。
+   * 取消当前UIAbility下所有长时任务。适用于应用功能已完成、应用即将退出等场景。
    *
    * @param { Context } context - 应用运行的上下文。
    *     <br>FA模型的应用Context定义见[Context]{@link ./app/context:Context}。

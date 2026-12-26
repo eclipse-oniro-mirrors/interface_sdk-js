@@ -112,7 +112,7 @@ declare class DriverExtensionAbility {
   onDisconnect(want: Want): undefined | Promise<void>;
 
   /**
-   * Dumps client information. It is recommended that developers don't DUMP sensitive information.
+   * Called when the client information is dumped. You are advised not to dump sensitive information.
    *
    * @param { Array<string> } params - Array of dump command parameters.
    * @returns { Array<string> } String array containing the dumped client information.

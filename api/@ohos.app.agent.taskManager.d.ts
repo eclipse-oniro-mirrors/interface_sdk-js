@@ -30,6 +30,28 @@
  */
 declare namespace taskManager {
   /**
+   * Task startup configuration.
+   *
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface TaskOptions {
+    /**
+     * Task timeout duration, in seconds. The value ranges from 1 to 86400. The value must be an integer. If this
+     * parameter is not transferred, the system parameter is used for the task timeout window. The default value is 600
+     * seconds.
+     *
+     * @syscap SystemCapability.Ability.AgentRuntime.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    timeout?: int;
+  }
+
+  /**
    * Starts a task with the specified task ID. The task is activated immediately, and the
    * processes attributed to the task are centrally scheduled by the system. The task remains active
    * until finishTask is called or the task is automatically ended by the system (for example,
@@ -38,6 +60,8 @@ declare namespace taskManager {
    *
    * @param { string } taskId - ID of the task, which is used as the attribution key for the
    * processes launched during the task execution. The value must contain 1 to 256 characters.
+   * @param { TaskOptions } [taskOptions] - Task start configuration. This parameter is optional. For details about
+   *    the field constraints, see TaskOptions.
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16000301 - Task already exists.
@@ -46,7 +70,7 @@ declare namespace taskManager {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function startTask(taskId: string): Promise<void>;
+  function startTask(taskId: string, taskOptions?: TaskOptions): Promise<void>;
 
   /**
    * Ends the task with the specified task ID. The resource management applied to the processes

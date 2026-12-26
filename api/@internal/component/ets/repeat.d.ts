@@ -451,6 +451,13 @@ declare class RepeatAttribute<T> extends DynamicNode<RepeatAttribute<T>> {
  * [clearCache]{@link RepeatController#clearCache} to clear the nodes in the reuse pool of the **Repeat** component
  * as needed.
  *
+ * > **NOTE**
+ * >
+ * > 1. The controller is bound only when **Repeat** is created and does not support dynamic modification.
+ * > 2. A controller can control only one **Repeat** component. If the controller is bound to another **Repeat**
+ * > component, the previous binding automatically becomes invalid, and the controller controls only the last
+ * > bound component.
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

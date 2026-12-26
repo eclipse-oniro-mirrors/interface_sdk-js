@@ -92,9 +92,9 @@ declare namespace insightIntent {
 
   /**
    * Enumerates the reasons for intent execution cancellation. The reasons are shared by both the caller and the
-   * implementer: the implementer receives the reason through the cancellation listener of the cancellation signal
-   * passed to the [InsightIntentExecutor]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentExecutor}
-   * execution entry.
+   * implementer, which can register a listener through the cancellation signal passed to the
+   * [InsightIntentExecutor]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentExecutor} execution entry to
+   * receive the specific cancellation reason.
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -125,8 +125,7 @@ declare namespace insightIntent {
   }
 
   /**
-   * Defines the cancellation listener callback for intent execution. It is registered through
-   * [setOnCancelListener]{@link @ohos.app.ability.InsightIntentExecutor:InsightIntentCancellationSignal.setOnCancelListener}.
+   * Defines the cancellation listener callback for intent execution. It is registered through setOnCancelListener.
    *
    * @param { CancelReason } reason - Reason for cancelling the execution, used for differentiated cleanup
    *     (for example, USER_CANCELLED rolls back unfinished work and SYSTEM releases occupied resources).
