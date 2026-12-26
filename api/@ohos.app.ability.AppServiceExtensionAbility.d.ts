@@ -25,16 +25,7 @@ import ExtensionAbility from './@ohos.app.ability.ExtensionAbility';
 
 /**
  * The AppServiceExtensionAbility module provides extended capabilities for background services, including lifecycle
- * callbacks for creating, destroying, connecting, and disconnecting background services. It applies to scenarios where
- * background tasks need to be executed for a long time or background connections need to be maintained, for example,
- * background traffic monitoring, helping applications keep background services running continuously.
- *
- * > **NOTE**
- * >
- * > The earliest APIs of this module are supported since API version 20. Newly added APIs in later versions are
- * > marked with a superscript to indicate their starting API version.
- * >
- * > The APIs of this module can only be used in the Stage model.
+ * callbacks for creating, destroying, connecting, and disconnecting background services.
  *
  * ###### Constraints
  *
@@ -42,46 +33,20 @@ import ExtensionAbility from './@ohos.app.ability.ExtensionAbility';
  * on phones and tablets, subject to product configuration.
  * - To integrate an AppServiceExtensionAbility, the application must be granted an ACL permission. On phones and
  * tablets, ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED is required and is available only for MDM
- * applications (recommended). On PC/2-in-1 devices, either this permission or
- * ohos.permission.SUPPORT_APP_SERVICE_EXTENSION (available only to normal enterprise applications) is required.
+ * applications. On PC/2-in-1 devices, either this permission or
+ * ohos.permission.SUPPORT_APP_SERVICE_EXTENSION (available only for enterprise applications) is required.
  * Note that ohos.permission.SUPPORT_APP_SERVICE_EXTENSION is no longer open for application since API version 26.1.0;
  * applications that have been granted this permission can continue to use it on PC/2-in-1 devices.
- * For details about how to apply for the permission, see the permission application guide.
- * - To ensure system security and stability and prevent AppServiceExtensionAbility from abusing system resources,
- * the system controls its capabilities. Referencing the @ohos.window (window) module is not supported.
  *
  * ###### Lifecycle
  *
  * The AppServiceExtensionAbility provides the following lifecycle callbacks:
  * [onCreate()]{@link AppServiceExtensionAbility#onCreate}, [onRequest()]{@link AppServiceExtensionAbility#onRequest},
- * [onConnect()]{@link AppServiceExtensionAbility#onConnect},
- * [onDisconnect()]{@link AppServiceExtensionAbility#onDisconnect}, and
+ * [onConnect()]{@link AppServiceExtensionAbility#onConnect}, and
  * [onDestroy()]{@link AppServiceExtensionAbility#onDestroy}. You can override the callback methods as required.
  * The following figure shows the AppServiceExtensionAbility lifecycle.
  *
- * - **onCreate**
- *
- *   This callback is triggered when an AppServiceExtensionAbility instance is created.
- *
- * - **onDestroy**
- *
- *   This callback is triggered when an AppServiceExtensionAbility instance is destroyed.
- *
- * - **onRequest**
- *
- *   This callback is triggered when the caller starts an AppServiceExtensionAbility instance by calling
- *   startAppServiceExtensionAbility().
- *
- * - **onConnect**
- *
- *   This callback is triggered when the caller connects to an AppServiceExtensionAbility instance by calling
- *   connectAppServiceExtensionAbility().
- *
- * - **onDisconnect**
- *
- *   This callback is triggered when all callers disconnect from the AppServiceExtensionAbility instance.
- *
- * ![AppServiceExtensionAbility-lifecycle](docroot://reference/apis-ability-kit/figures/AppServiceExtensionAbility-lifecycle.png)
+ * ![AppServiceExtensionAbility-lifecycle](docroot://application-models/figures/AppServiceExtensionAbility-lifecycle.png)
  *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @stagemodelonly
@@ -117,8 +82,8 @@ declare class AppServiceExtensionAbility extends ExtensionAbility {
    * also supported on phones and tablets, subject to product configuration.
    * On unsupported devices, the callback is not invoked.
    *
-   * @param { Want } want - Want information passed by the caller when starting the current AppServiceExtensionAbility
-   *     instance, including the ability name and bundle name.
+   * @param { Want } want - Want information about the target AppServiceExtensionAbility instance, including the
+   *     ability name and bundle name.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 20 dynamic
@@ -150,11 +115,10 @@ declare class AppServiceExtensionAbility extends ExtensionAbility {
    * also supported on phones and tablets, subject to product configuration.
    * On unsupported devices, the callback is not invoked.
    *
-   * @param { Want } want - Want information passed by the caller when starting the current AppServiceExtensionAbility
-   *     instance, including the ability name and bundle name.
-   * @param { int } startId - Number of times the instance has been started. The initial value is 1 for the first start,
-   *     and it increments automatically for subsequent starts. It is recommended that you determine whether this is
-   *     the first start based on the value of startId, so as to avoid repeated initialization.
+   * @param { Want } want - Want information about the target AppServiceExtensionAbility instance, including the
+   *     ability name and bundle name.
+   * @param { int } startId - Number of times the instance has been started. The initial value is **1** for the first
+   *     start, and it increments automatically for subsequent starts.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 20 dynamic
@@ -167,17 +131,13 @@ declare class AppServiceExtensionAbility extends ExtensionAbility {
    * [connectAppServiceExtensionAbility()]{@link ./application/UIAbilityContext:UIAbilityContext.connectAppServiceExtensionAbility}
    * .
    *
-   * This API must return a RemoteObject object used for communication between the client and the server. When an
-   * AppServiceExtensionAbility instance is connected, if the caller initiates a new connection, the system returns the
-   * cached RemoteObject object and does not invoke onConnect() again.
-   *
    * **Device Behavior Differences:** This API is supported on PC/2-in-1 devices. Since API version 26.1.0, it is
    * also supported on phones and tablets, subject to product configuration.
    * On unsupported devices, the callback is not invoked.
    *
-   * @param { Want } want - Want information passed by the caller when starting the current AppServiceExtensionAbility
-   *     instance, including the ability name and bundle name.
-   * @returns { rpc.RemoteObject } A RemoteObject object used for communication between the client and the server.
+   * @param { Want } want - Want information about the target AppServiceExtensionAbility instance, including the
+   *     ability name and bundle name.
+   * @returns { rpc.RemoteObject } A RemoteObject used for communication between the server and client.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
    * @since 20 dynamic
@@ -186,7 +146,7 @@ declare class AppServiceExtensionAbility extends ExtensionAbility {
   onConnect(want: Want): rpc.RemoteObject;
 
   /**
-   * Called when all callers disconnect from the AppServiceExtensionAbility instance.
+   * Called when all connections to an AppServiceExtensionAbility instance are interrupted.
    *
    * **Device Behavior Differences:** This API is supported on PC/2-in-1 devices. Since API version 26.1.0, it is
    * also supported on phones and tablets, subject to product configuration.
