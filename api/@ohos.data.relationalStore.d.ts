@@ -4041,8 +4041,6 @@ declare namespace relationalStore {
      *     array indicates that the end of the result set is reached. If the result set contains duplicate column names,
      *     the return values are not as expected. You are advised to use the
      *     [getRowsData]{@link relationalStore.ResultSet.getRowsData} API.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800012 - ResultSet is empty or pointer index is out of bounds.
