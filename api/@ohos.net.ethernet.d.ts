@@ -22,8 +22,8 @@ import type { AsyncCallback, Callback } from './@ohos.base';
 import type connection from './@ohos.net.connection';
 
 /**
- * The **ethernet** module provides Ethernet management functions such as configuring a network proxy and obtaining the
- * network IP address.
+ * Provides Ethernet connection management capabilities, including wired network capabilities and obtaining
+ * IP address information of the wired network.
  *
  * @syscap SystemCapability.Communication.NetManager.Ethernet
  * @since 9 dynamic
@@ -50,15 +50,14 @@ declare namespace ethernet {
    * @param { AsyncCallback<InterfaceConfiguration> } callback - Callback function. Returns the configuration
    *     information for the specified network interface.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.
    * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 2200001 - Invalid parameter value.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
    * @throws { BusinessError } 2200003 - System internal error.
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi [since 9 - 26.0.1]
-   * @publicapi [since 26.1.0]
+   * @systemapi Hide this for inner system use.
    * @stagemodelonly
    * @since 9 dynamic
    * @since 26.0.1 static
@@ -76,15 +75,14 @@ declare namespace ethernet {
    * @returns { Promise<InterfaceConfiguration> }Promise object that returns the configuration information of the
    *     specified network interface.
    * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
+   * @throws { BusinessError } 202 - Non-system applications use system APIs.
    * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 2200001 - Invalid parameter value.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
    * @throws { BusinessError } 2200003 - System internal error.
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi [since 9 - 26.0.1]
-   * @publicapi [since 26.1.0]
+   * @systemapi Hide this for inner system use.
    * @stagemodelonly
    * @since 9 dynamic
    * @since 26.0.1 static
@@ -189,7 +187,8 @@ declare namespace ethernet {
    * Obtains the active network interfaces. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @param { AsyncCallback<Array<string>> } callback - Callback used to return the result.
+   * @param { AsyncCallback<Array<string>> } callback - Callback used to return the result. The return value is the
+   *     corresponding interface name.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
@@ -205,8 +204,8 @@ declare namespace ethernet {
    * Obtains the active network interfaces. This API uses a promise to return the result.
    *
    * @permission ohos.permission.GET_NETWORK_INFO
-   * @returns { Promise<Array<string>> } Promise used to return the result. The return value is the corresponding API
-   *     name.
+   * @returns { Promise<Array<string>> } Promise used to return the result. The return value is the corresponding
+   *     interface name.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Non-system applications use system APIs.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
@@ -390,8 +389,7 @@ declare namespace ethernet {
    * Defines the network configuration for the Ethernet connection.
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi [since 9 - 26.0.1]
-   * @publicapi [since 26.1.0]
+   * @systemapi Hide this for inner system use.
    * @since 9 dynamic
    * @since 26.0.1 static
    */
@@ -400,8 +398,7 @@ declare namespace ethernet {
      * Configuration mode of the Ethernet connection.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -410,8 +407,7 @@ declare namespace ethernet {
      * Static IP address. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -421,8 +417,7 @@ declare namespace ethernet {
      * Static route. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -432,8 +427,7 @@ declare namespace ethernet {
      * Gateway. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -443,8 +437,7 @@ declare namespace ethernet {
      * Subnet mask in dotted decimal notation. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -454,8 +447,7 @@ declare namespace ethernet {
      * DNS server addresses. Multiple addresses are separated by commas (,).
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -465,12 +457,20 @@ declare namespace ethernet {
      * HTTP proxy of the Ethernet connection. This field is not returned when no proxy is configured.
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 10 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 10]
      * @since 10 dynamic
      * @since 26.0.1 static
      */
     httpProxy?: HttpProxy;
+
+    /**
+     * IPv6 configuration mode. Inherits the mode field when not set.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    modeIpv6?: IPSetMode;
   }
 
   /**
@@ -710,6 +710,129 @@ declare namespace ethernet {
      */
     EXTERNAL = 1
   }
+  /**
+   * Defines network address information.
+   *
+   * @syscap SystemCapability.Communication.NetManager.Ethernet
+   * @since 26.1.0 dynamic&static
+   */
+  export type NetAddress = connection.NetAddress;
+
+  /**
+   * Defines IP configuration information.
+   *
+   * @syscap SystemCapability.Communication.NetManager.Ethernet
+   * @since 26.1.0 dynamic&static
+   */
+  export interface IpInfo {
+    /**
+     * Connection configuration mode.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    mode: IPSetMode;
+
+    /**
+     * IP address list.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    ipAddresses: Array<NetAddress>;
+
+    /**
+     * Gateway address list.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    gateway: Array<NetAddress>;
+
+    /**
+     * Subnet mask list.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    netMask: Array<NetAddress>;
+
+    /**
+     * DNS server address list.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    dnsServers: Array<NetAddress>;
+
+    /**
+     * DHCP server address.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    dhcpServerIP: NetAddress;
+
+    /**
+     * DHCP lease period, in seconds. 0 indicates static mode or no lease period is obtained; -1 indicates an
+     * infinite lease period.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    leaseDuration: int;
+  }
+
+  /**
+   * Defines Ethernet interface configuration information.
+   *
+   * @syscap SystemCapability.Communication.NetManager.Ethernet
+   * @since 26.1.0 dynamic&static
+   */
+  export interface EthernetIfaceConfig {
+    /**
+     * Ethernet NIC name, for example, eth0.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    iface: string;
+
+    /**
+     * IPv4 configuration information.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    ipv4Info: IpInfo;
+
+    /**
+     * IPv6 configuration information.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    ipv6Info: IpInfo;
+  }
+
+  /**
+   * Obtains the IP configuration of the specified Ethernet NIC. This API uses a promise to return the result.
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { string } iface - Ethernet NIC name, for example, eth0. Returns 2201005 when a non-Ethernet NIC or name
+   *     does not exist.
+   * @returns { Promise<EthernetIfaceConfig> } Promise used to return the interface configuration.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 2200001 - Invalid parameter value.
+   * @throws { BusinessError } 2200002 - Failed to connect to the service.
+   * @throws { BusinessError } 2200003 - System internal error.
+   * @throws { BusinessError } 2201005 - Device information does not exist.
+   * @syscap SystemCapability.Communication.NetManager.Ethernet
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getEthernetIfaceConfig(iface: string): Promise<EthernetIfaceConfig>;
 }
 
 export default ethernet;
