@@ -178,7 +178,7 @@ declare namespace dialogRequest {
      *
      * @param { RequestResult } result - Request result to set.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     2. Incorrect parameter types; 3. Parameter verification failed.
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
      * @stagemodelonly
      * @since 9 dynamic
@@ -199,7 +199,7 @@ declare namespace dialogRequest {
    * @param { Want } want - Want passed in the request for a modal dialog box.
    * @returns { RequestInfo } RequestInfo object obtained, which is used to bind a modal dialog box.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-   *     2. Incorrect parameter types; 3. Parameter verification failed.
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
    * @since 23 static
@@ -218,7 +218,7 @@ declare namespace dialogRequest {
    * @param { Want } want - Want passed in the request for a modal dialog box.
    * @returns { RequestCallback } RequestCallback object obtained, which is used to set the return result.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-   *     2. Incorrect parameter types; 3. Parameter verification failed.
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
    * @since 23 static

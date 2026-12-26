@@ -171,7 +171,7 @@ export interface Caller {
   * @param { rpc.Parcelable } data - 由Caller向Callee发送的消息内容，消息内容是序列化的数据。
   * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-  *     2. Incorrect parameter types; 3. Parameter verification failed.
+  *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
   * @throws { BusinessError } 16200001 - The caller has been released.
   * @throws { BusinessError } 16200002 - The callee does not exist.
   * @throws { BusinessError } 16000050 - Internal error.
@@ -189,7 +189,7 @@ export interface Caller {
   * @param { rpc.Parcelable } data - 由Caller向Callee发送的消息内容，消息内容是序列化的数据。
   * @returns { Promise<rpc.MessageSequence> } Promise对象，返回Callee UIAbility的应答数据。
   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-  *     2. Incorrect parameter types; 3. Parameter verification failed.
+  *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
   * @throws { BusinessError } 16200001 - The caller has been released.
   * @throws { BusinessError } 16200002 - The callee does not exist.
   * @throws { BusinessError } 16000050 - Internal error.
@@ -217,7 +217,7 @@ export interface Caller {
   *
   * @param { OnReleaseCallback } callback - 回调函数，返回onRelease回调结果。
   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-  *     2. Incorrect parameter types; 3. Parameter verification failed.
+  *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
   * @throws { BusinessError } 16200001 - The caller has been released.
   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
   * @stagemodelonly
@@ -231,7 +231,7 @@ export interface Caller {
   *
   * @param { OnRemoteStateChangeCallback } callback - 回调函数，返回onRemoteStateChange回调结果。
   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-  *     2. Incorrect parameter types; 3. Parameter verification failed.
+  *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
   * @throws { BusinessError } 16200001 - The caller has been released.
   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
   * @stagemodelonly
@@ -246,7 +246,7 @@ export interface Caller {
   * @param { 'release' } type - 监听releaseCall事件，固定为'release'。
   * @param { OnReleaseCallback } callback - 回调函数，返回on回调结果。
   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-  *     2. Incorrect parameter types; 3. Parameter verification failed.
+  *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
   * @throws { BusinessError } 16200001 - The caller has been released.
   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
   * @stagemodelonly
@@ -260,7 +260,7 @@ export interface Caller {
   * @param { 'release' } type - 监听releaseCall事件，固定为'release'。
   * @param { OnReleaseCallback } callback - 回调函数，返回off回调结果。
   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-  *     2. Incorrect parameter types; 3. Parameter verification failed.
+  *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
   * @stagemodelonly
   * @since 9 dynamic
@@ -282,7 +282,7 @@ export interface Caller {
     *
     * @param { 'release' } type - 监听releaseCall事件，固定为'release'。
     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-    *     2. Incorrect parameter types; 3. Parameter verification failed.
+    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
     * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
     * @stagemodelonly
     * @since 9 dynamic
@@ -315,7 +315,7 @@ export interface Caller {
     * @param { CalleeCallback } callback - 一个[rpc.MessageSequence]{@link ./@ohos.rpc:rpc.MessageSequence}类型入参的js通知同步回调函数, 回
     *     调函数至少要返回一个空的[rpc.Parcelable]{@link ./@ohos.rpc:rpc.Parcelable}数据对象, 其他视为函数执行错误。
     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-    *     2. Incorrect parameter types; 3. Parameter verification failed.
+    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
     * @throws { BusinessError } 16200004 - The method has been registered.
     * @throws { BusinessError } 16000050 - Internal error.
     * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
@@ -330,7 +330,7 @@ export interface Caller {
    *
    * @param { string } method - 已注册的通知事件字符串。
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-   *     2. Incorrect parameter types; 3. Parameter verification failed.
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16200005 - The method has not been registered.
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
