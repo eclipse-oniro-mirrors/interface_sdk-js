@@ -5313,7 +5313,9 @@ declare namespace inputMethodEngine {
    * <br>
    * <br>作为代理输入法的调用者可以使用获得的实例订阅输入开始事件等。
    *
-   * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility**实例。
+     * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility**实例。如果未通过
+     * [registerInAppProxyIme]{@link inputMethodEngine.registerInAppProxyIme}注册代理输入法，或已通过
+     * [unregisterInAppProxyIme]{@link inputMethodEngine.unregisterInAppProxyIme}取消注册，则返回**null**。
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
