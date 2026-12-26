@@ -562,6 +562,7 @@
           "uniqueItems": true,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "language",
               "apiId",

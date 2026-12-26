@@ -5,7 +5,14 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DEPS="$(mktemp -d /tmp/interface-sdk-js-api-metadata.XXXXXX)"
 trap 'rm -rf "$DEPS"' EXIT
 
-npm install --prefix "$DEPS" --no-audit --no-fund --silent ajv@8.20.0 yaml@2.9.1 >/dev/null
+# Install exactly the locked dependency graph. The lock file is committed next to
+# this script so the validator does not depend on whatever the registry serves
+# today; `npm ci` fails instead of silently resolving different versions.
+cp "${ROOT}/docs/api-metadata/package.json" "${ROOT}/docs/api-metadata/package-lock.json" "${DEPS}/"
+(
+  cd "${DEPS}"
+  npm ci --no-audit --no-fund --silent
+) >/dev/null
 
 cd "$ROOT"
 NODE_PATH="$DEPS/node_modules" node <<'NODE'
@@ -24,7 +31,7 @@ assert.match(commonContract, /https:\/\/gitcode\.com\/openharmony-sig\/agents/);
 assert.doesNotMatch(commonContract, /openharmonyinsight\/openharmony-skills/);
 assert.match(commonContract, /--global[\s\S]*--yes/);
 const example = YAML.parse(fs.readFileSync(examplePath, 'utf8'));
-const ajv = new Ajv2020({allErrors: true, strict: false});
+const ajv = new Ajv2020({allErrors: true, strict: false, formats: {date: true}});
 const validate = ajv.compile(schema);
 
 function formatErrors() {
@@ -103,6 +110,11 @@ expectInvalid('same-language counterpart target', (data) => {
     ...target,
     language: 'arkts',
   }));
+});
+
+expectInvalid('unknown counterpart target property', (data) => {
+  const api = data.apis.find((item) => item.counterpart?.status === 'bound');
+  api.counterpart.targets[0].evidence = 'not part of the provider contract';
 });
 
 expectInvalid('bound counterpart without targets', (data) => {

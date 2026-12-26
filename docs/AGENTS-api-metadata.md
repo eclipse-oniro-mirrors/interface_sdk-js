@@ -155,7 +155,7 @@ counterpart:
 该字段只承载共享跨语言对应关系在 ArkTS metadata 中的结构化表示。状态取值、
 差异类别、目标存在性、双向互指和“无对应关系”的确认规则由 API common contract
 skill 定义；本仓 schema 只做结构校验，不复定义共享语义。`status: none` 仅用于
-已确认没有跨语言对应关系的 API，缺失字段表示该关系尚未收敛。
+已确认没有跨语言对应关系的 API。该字段为必填，缺失即 schema 校验失败。
 
 `description` 使用结构化三要素/五要素：
 
@@ -299,6 +299,6 @@ function、method、constructor 输出为 `method`，本格式拆为 `function`�
 14. property 名称必须匹配 `^[A-Za-z_$][A-Za-z0-9_$]*$`。
 15. `typeAlias.aliasKind` 不得为 `object`；对象形态应改为 `interface`。
 16. 不得出现计算属性、数字属性名、字符串属性名或条件编译块。
-17. `counterpart.status=bound` 时必须提供非空 `targets`；
-    `counterpart.status=none` 时 `targets` 必须为空；缺失 `counterpart`
-    表示未收敛，不得自动补成 `none`。
+17. `counterpart` 为必填字段，缺失即 schema 校验失败；`status=bound` 时必须
+    提供非空 `targets`，`status=none` 时 `targets` 必须为空。不得把未确认的
+    关系自动补成 `none`。
