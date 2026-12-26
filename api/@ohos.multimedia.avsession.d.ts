@@ -140,8 +140,8 @@ declare namespace avSession {
    * @param { int } userId - Specifies the user id that belongs to an audio zone.
    *     <br>The value should be an integer.
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise for an array of AVSessionDescriptors
-   * @throws { BusinessError } 201 - permission denied
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6700101 - Session service is not running.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -1724,8 +1724,8 @@ declare namespace avSession {
   /**
    * The general process funcation with an event and arguments.
    *
-   * @param { string } event - request event
-   * @param { Record<string, Object> } args - arguments associated with event
+   * @param { string } event - request event.
+   * @param { Record<string, Object> } args - arguments associated with event.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @since 23 static
    * @since 26.0.1 dynamic
