@@ -589,6 +589,10 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
   /**
    * Sets whether to enable haptic feedback.
    *
+   * To enable haptic feedback, you must declare the following permission under **requestPermissions** in **module** in
+   * **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   *
    * @param { Optional<boolean> } enable - Whether to enable haptic feedback.
    *     <br>- **true**: enable haptic feedback.
    *     <br>- **false**: disable haptic feedback.
@@ -931,7 +935,7 @@ declare interface DatePickerDialogOptions extends DatePickerOptions {
    *
    * }**
    *
-   * @default { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium } [since 11]
+   * @default { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium } } [since 11]
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

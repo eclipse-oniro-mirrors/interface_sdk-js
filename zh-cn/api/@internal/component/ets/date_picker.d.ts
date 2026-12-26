@@ -14,8 +14,8 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
 
 /**
@@ -273,7 +273,7 @@ interface DatePickerInterface {
 
 /**
  * 除支持[通用属性]{@link CommonMethod}外，还支持以下属性：
- * 
+ *
  * 除支持[通用事件]{@link CommonMethod}外，还支持以下事件：
  *
  * @extends CommonMethod [since 8 - 10]
@@ -535,6 +535,9 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
   /**
    * 设置是否开启触控反馈。
    *
+   * 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限，配置如下：
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   *
    * @param { Optional<boolean> } enable - 设置是否开启触控反馈。
    *     <br>- true：开启触控反馈。
    *     <br>- false：不开启触控反馈。
@@ -583,7 +586,7 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
 declare interface LunarSwitchStyle {
   /**
    * 设置开关开启时开关的背景颜色。
-   * 
+   *
    * > 默认值：$r('sys.color.ohos_id_color_text_primary_actived')。
    *
    * @default $r('sys.color.ohos_id_color_text_primary_actived')
@@ -597,7 +600,7 @@ declare interface LunarSwitchStyle {
 
   /**
    * 设置开关未开启时开关的边框颜色。
-   * 
+   *
    * > 默认值：$r('sys.color.ohos_id_color_switch_outline_off')。
    *
    * @default $r('sys.color.ohos_id_color_switch_outline_off')
@@ -626,7 +629,7 @@ declare interface LunarSwitchStyle {
 
 /**
  * 日期选择器弹窗选项。
- * 
+ *
  * 继承自[DatePickerOptions]{@link DatePickerOptions}。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -839,7 +842,7 @@ declare interface DatePickerDialogOptions extends DatePickerOptions {
    * > <br>}
    * > <br>}
    *
-   * @default { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium } [since 11]
+   * @default { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium } } [since 11]
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

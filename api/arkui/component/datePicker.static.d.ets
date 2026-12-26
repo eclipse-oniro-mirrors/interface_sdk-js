@@ -1,4 +1,3 @@
-
 'use static';
 /*
  * Copyright (c) 2025 Huawei Device Co., Ltd.
@@ -19,14 +18,13 @@
  * @file
  * @kit ArkUI
  */
-
 import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
 import { CommonMethod, PickerTextStyle, PickerDialogButtonStyle, Rectangle, Callback, BlurStyle, ShadowOptions, ShadowStyle, HoverModeAreaType, BackgroundBlurStyleOptions, BackgroundEffectOptions, DateTimeOptions, Bindable, DistortionMode, EdgeLightMode, SystemUiMaterial } from './common';
-import { ResourceColor, Offset, VoidCallback } from "./units";
-import { DialogAlignment } from "./alertDialog";
-import { CrownSensitivity } from "./enums";
-import { ComponentBuilder, CustomBuilder, CustomBuilderT, Builder } from './builder';
-import { AttributeModifier } from "./common";
+import { ResourceColor, Offset, VoidCallback } from './units';
+import { DialogAlignment } from './alertDialog';
+import { CrownSensitivity } from './enums';
+import { ComponentBuilder, CustomBuilderT, Builder } from './builder';
+import { AttributeModifier } from './common';
 
 /**
  * Defines the struct of DatePickerResult.
@@ -233,7 +231,7 @@ export declare interface DatePickerAttribute extends CommonMethod {
    * Sets the text style for the selected item.
    *
    * @param { PickerTextStyle | undefined } value - Font color, font size, and font weight of the selected item.
-   * @default {<br>color: '#ff007dff',<br>font: {<br>size: '20vp', <br>weight: FontWeight.Medium<br>}<br>}
+   * @default {<br>color: '#ff007dff',<br>font: {<br>size: '20fp', <br>weight: FontWeight.Medium<br>}<br>}
    * @returns { DatePickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -265,9 +263,16 @@ export declare interface DatePickerAttribute extends CommonMethod {
   /**
    * Sets whether to enable haptic feedback.
    *
+   * To enable haptic feedback, you must declare the following permission under **requestPermissions** in
+   * **module** in **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   *
    * @param { boolean | undefined } enable - Whether to enable haptic feedback.
-   *     <br>true (default): Haptic feedback is enabled.
-   *     <br>false: Haptic feedback is disabled.
+   *     <br>- **true**: Enable haptic feedback.
+   *     <br>- **false**: Disable haptic feedback.
+   *     <br>Default value: **true**.
+   *     <br>Whether this parameter takes effect after being set to **true** depends on hardware support.
+   *     <br>If the value of **enable** is **undefined**, the default value is used.
    * @default true
    * @returns { DatePickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -464,7 +469,7 @@ export declare interface DatePickerDialogOptions extends DatePickerOptions {
    * Font color, font size, and font width of the selected item.
    *
    * @type { ?PickerTextStyle }
-   * @default {<br>color: '#ff007dff',<br>font: {<br>size: '20vp', <br>weight: FontWeight.Medium<br>}
+   * @default {<br>color: '#ff007dff',<br>font: {<br>size: '20fp', <br>weight: FontWeight.Medium<br>}<br>}
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static
@@ -695,7 +700,18 @@ export declare interface DatePickerDialogOptions extends DatePickerOptions {
   hoverModeArea?: HoverModeAreaType;
   /**
    * Whether to enable haptic feedback.
-   * The value true means to enable haptic feedback, and false means the opposite
+   *
+   * - **true**: Enable haptic feedback.
+   * - **false**: Disable haptic feedback.
+   *
+   * Default value: **true**
+   *
+   * **NOTE**
+   *
+   * 1. Whether this parameter takes effect after being set to **true** depends on hardware support.
+   * 2. To enable haptic feedback, you must declare the following permission under **requestPermissions** in
+   * **module** in **src/main/module.json5** of the project:
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @type { ?boolean }
    * @default true

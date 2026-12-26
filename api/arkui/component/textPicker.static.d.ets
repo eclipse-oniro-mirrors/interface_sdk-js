@@ -19,13 +19,13 @@
  * @kit ArkUI
  */
 import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
-import { VoidCallback, Resource, ResourceColor, Offset, Dimension, ResourceStr, BorderRadiuses, LocalizedBorderRadiuses } from "./units";
+import { VoidCallback, Resource, ResourceColor, Offset, Dimension, BorderRadiuses, LocalizedBorderRadiuses } from './units';
 import { CommonMethod, PickerTextStyle, PickerDialogButtonStyle, Rectangle, BlurStyle, ShadowOptions, ShadowStyle, HoverModeAreaType, BackgroundBlurStyleOptions, BackgroundEffectOptions, Callback, Bindable, BindableResourceStr, BindableResourceStrArray, DistortionMode, EdgeLightMode, SystemUiMaterial } from './common';
-import { DialogAlignment } from "./alertDialog";
-import { CrownSensitivity, TextOverflow } from "./enums";
+import { DialogAlignment } from './alertDialog';
+import { CrownSensitivity, TextOverflow } from './enums';
 import { LengthMetrics } from './../Graphics';
-import { ComponentBuilder, CustomBuilder, CustomBuilderT, Builder } from './builder';
-import { AttributeModifier } from "./common";
+import { ComponentBuilder, CustomBuilderT, Builder } from './builder';
+import { AttributeModifier } from './common';
 
 /**
  * Define the contents of each selector item.
@@ -497,9 +497,18 @@ export declare interface TextPickerAttribute extends CommonMethod {
    */
   default gradientHeight(value: Dimension | undefined): this;
   /**
-   * Specifies whether to enable haptic feedback.
+   * Sets whether to enable haptic feedback.
+   *
+   * To enable haptic feedback, you must declare the following permission under **requestPermissions** in
+   * **module** in **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @param { boolean | undefined } enable - Whether to enable haptic feedback.
+   *     <br>- **true**: Enable haptic feedback.
+   *     <br>- **false**: Disable haptic feedback.
+   *     <br>Default value: **true**.
+   *     <br>Whether this parameter takes effect after being set to **true** depends on hardware support.
+   *     <br>If the value of **enable** is **undefined**, the default value is used.
    * @default true
    * @returns { TextPickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -905,14 +914,18 @@ export declare interface TextPickerDialogOptions extends TextPickerOptions {
   hoverModeArea?: HoverModeAreaType;
   /**
    * Whether to enable haptic feedback.
-   * true (default): Haptic feedback is enabled.
-   * false: Haptic feedback is disabled.
    *
-   * <p><strong>NOTE</strong>:
-   * <br>To enable haptic feedback, you must declare the ohos.permission.VIBRATE permission
-   * <br>under requestPermissions in the module.json5 file of the project.
-   * <br>"requestPermissions": [{"name": "ohos.permission.VIBRATE"}].
-   * </p>
+   * - **true**: Enable haptic feedback.
+   * - **false**: Disable haptic feedback.
+   *
+   * Default value: **true**.
+   *
+   * **NOTE**
+   *
+   * 1. Whether this parameter takes effect after being set to **true** depends on hardware support.
+   * 2. To enable haptic feedback, you must declare the following permission under **requestPermissions** in
+   * **module** in **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @type { ?boolean }
    * @default true
@@ -1218,7 +1231,19 @@ export declare interface TextPickerDialogOptionsExt extends TextPickerOptions {
   hoverModeArea?: HoverModeAreaType;
 
   /**
-   * Enable or disable haptic feedback.
+   * Whether to enable haptic feedback.
+   *
+   * - **true**: Enable haptic feedback.
+   * - **false**: Disable haptic feedback.
+   *
+   * Default value: **true**.
+   *
+   * **NOTE**
+   *
+   * 1. Whether this parameter takes effect after being set to **true** depends on hardware support.
+   * 2. To enable haptic feedback, you must declare the following permission under **requestPermissions** in
+   * **module** in **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @type { ?boolean }
    * @default true

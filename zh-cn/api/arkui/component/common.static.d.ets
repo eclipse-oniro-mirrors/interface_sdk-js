@@ -4023,6 +4023,7 @@ export declare interface ForegroundEffectOptions {
 /**
  * 选择器组件的文本样式，用于配置选择器中显示文本的外观属性。
  *
+ * @interface PickerTextStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -4031,6 +4032,7 @@ export declare interface PickerTextStyle {
     /**
      * 文本颜色，用于自定义选择器中文字的颜色。当需要使用特定颜色时传入，不传入时使用系统默认文本颜色。
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4039,6 +4041,7 @@ export declare interface PickerTextStyle {
     /**
      * 文本样式，包括字体大小、字体粗细、字体族等属性。当需要自定义选择器中文字的字体样式时传入，不传入时使用系统默认文本样式。
      *
+     * @type { ?Font }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4048,6 +4051,7 @@ export declare interface PickerTextStyle {
 /**
  * 选择器弹窗的按钮样式，用于配置日期选择器、时间选择器等弹窗中确认和取消按钮的显示样式、角色和行为。
  *
+ * @interface PickerDialogButtonStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -4056,6 +4060,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 按钮显示样式，用于设置按钮的显示类型。当需要自定义按钮显示样式时传入，不传入时使用默认按钮显示样式。
      *
+     * @type { ?ButtonType }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4064,6 +4069,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 按钮的样式和重要程度，用于设置按钮的视觉样式和交互重要级别。当需要自定义按钮样式时传入，不传入时使用默认按钮样式。
      *
+     * @type { ?ButtonStyleMode }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4071,8 +4077,9 @@ export declare interface PickerDialogButtonStyle {
     style?: ButtonStyleMode;
     /**
      * 按钮角色，用于定义按钮在对话框中的语义角色。可选值包括Normal（正常按钮）、Error（警示按钮），详见ButtonRole枚举说明。
-     *默认值：ButtonRole.NORMAL。
+     * 默认值：ButtonRole.NORMAL。
      *
+     * @type { ?ButtonRole }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4081,6 +4088,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 文本显示字号，用于自定义按钮文字的大小。单位：fp。
      *
+     * @type { ?Length }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4089,6 +4097,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 文本显示颜色，用于自定义按钮文字的颜色。
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4099,6 +4108,7 @@ export declare interface PickerDialogButtonStyle {
      * string类型仅支持number类型取值的字符串形式，例如"200"，以及"bold"、"bolder"、
      * "lighter"、"regular"、"medium"，分别对应FontWeight中相应的枚举值。默认值：FontWeight.Normal。
      *
+     * @type { ?(FontWeight | int | string) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4108,6 +4118,7 @@ export declare interface PickerDialogButtonStyle {
      * 文本的字体样式，用于指定文本是否使用斜体显示。可选值包括Normal（正常样式）、
      * Italic（斜体样式），详见FontStyle枚举说明。默认值：FontStyle.Normal。
      *
+     * @type { ?FontStyle }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4118,6 +4129,7 @@ export declare interface PickerDialogButtonStyle {
      * 多个字体名称（优先级从左到右，例如'Arial,HarmonyOS Sans'）。默认字体为'HarmonyOS Sans'，
      * 支持注册自定义字体。不传入时使用默认字体。
      *
+     * @type { ?(Resource | string) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4126,6 +4138,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 按钮背景色。
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4134,6 +4147,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 圆角半径，用于设置按钮的圆角大小。单位：vp。当需要自定义按钮圆角样式时传入，不传入时使用默认圆角半径。
      *
+     * @type { ?(Length | BorderRadiuses) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4146,6 +4160,7 @@ export declare interface PickerDialogButtonStyle {
      * false：弹出弹窗后，未使用Tab键切换焦点时，按下Enter键不会触发该按钮绑定的事件。
      * 默认值：false
      *
+     * @type { ?boolean }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -18000,6 +18015,7 @@ export declare enum HoverModeAreaType {
 /**
  * 日期区间，用于描述起止日期区间。
  *
+ * @interface DateRange
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -18008,6 +18024,7 @@ export declare interface DateRange {
     /**
      * 设置日期区间的开始日期，应不晚于结束日期。不传入、日期格式错误、日期超出系统支持范围或start晚于end时，该日期区间无效。
      *
+     * @type { ?Date }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -18016,6 +18033,7 @@ export declare interface DateRange {
     /**
      * 设置日期区间的结束日期。不传入、日期格式错误、日期超出系统支持范围或end早于start时，该日期区间无效。
      *
+     * @type { ?Date }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -18505,6 +18523,7 @@ export declare interface GravityCenterOptions {
 /**
  * 定义DatePickerComponent与UIPickerComponent共用的文本样式。
  *
+ * @interface PickerComponentTextStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 26.1.0 static
@@ -18513,6 +18532,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * 字体颜色。
    *
+   * @type { ?ResourceColor }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -18522,6 +18542,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * 文本样式。仅支持size与weight。
    *
+   * @type { ?Font }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -18532,6 +18553,7 @@ export declare interface PickerComponentTextStyle {
    * 文本最小字号，与maxFontSize配合使用以启用字号缩放。当minFontSize与maxFontSize同时设置时，font中的size不生效。
    * 详见TextAttribute的minFontSize。
    *
+   * @type { ?(double | ResourceStr) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -18541,6 +18563,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * 文本最大字号，与minFontSize配合使用以启用字号缩放。当minFontSize与maxFontSize同时设置时，font中的size不生效。详见TextAttribute的maxFontSize。
    *
+   * @type { ?(double | ResourceStr) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -18550,6 +18573,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * 文本溢出处理。默认值：TextOverflow.Clip。设置overflow后每个选项仅显示一行，详见TextAttribute的textOverflow。
    *
+   * @type { ?TextOverflow }
    * @default TextOverflow.Clip
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
