@@ -6379,7 +6379,10 @@ declare namespace webview {
      *     <br>合法取值范围：0~Web组件高度
      *     <br>非法值设置行为：小于0取值为0，大于Web组件高度取值为Web组件高度。
      * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
-     * @throws { BusinessError } 801 - This functionality is not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability;
+     *     <br>2. The chip does not support the capability;
+     *     <br>3. A dependent service feature is not supported.
      * @syscap SystemCapability.Web.Webview.Core
      * @since 20 dynamic
      */
