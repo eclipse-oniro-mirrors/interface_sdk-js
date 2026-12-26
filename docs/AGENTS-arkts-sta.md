@@ -601,6 +601,10 @@ API metadata 用 `ArkTSDynStaType` 表达每个 API 的动静态归属。五个�
 > 本来只进入动态 SDK，因此省略 `ArkTSDynStaType` 时按 `dynamic-only` 解释，与 `@since N` 的
 > 既有语义一致。显式写 `dynamic-only` 与省略等价。
 
+> **子成员不从父级继承类型**。`parentId` 只定位父容器，校验器不会用父 API 的 `ArkTSDynStaType` 推断子成员。
+> 例如父方法为 `static-only` 时，其 `parentId` 指向该方法的子成员若省略该字段，仍按 `dynamic-only` 解释；
+> 需要与父级一致时必须显式写出 `ArkTSDynStaType: static-only`。
+
 > **注意**：`@since N dynamic` / `@since N static` 只说明**该条声明进入哪套 SDK**，不说明该能力是否另有配对声明。因此区分 `dynamic` 与 `dynamic-only`（以及 `static` 与 `static-only`）时，必须结合配对声明是否存在来判断，不能只看单条声明的 `@since` 标记。
 
 ### 8.5 动静态配对闭包规则

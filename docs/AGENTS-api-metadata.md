@@ -246,16 +246,17 @@ oh-api-definition 的解析结果偏 flat，ArkTS 元数据按下表迁移：
 | `permission` | `permissions` |
 | `note` / `notesCn` | `description.en` / `description.zh` |
 | `annotations` | `annotations` |
-| `tagType` / `parentArkTs` | `ArkTSDynStaType`（`parentArkTs` 已移除，父级类型经 `parentId` 查父 API 的 `ArkTSDynStaType` 获得） |
+| `tagType` / `parentArkTs` | `ArkTSDynStaType`（`parentArkTs` 已移除；父级类型不参与子成员推断，子成员需与父级一致时必须显式声明） |
 | `interfaceLevel` | `accessLevel` 或平台开放级别 |
 | `attributionParts` | `attributionParts` |
 | `concurrentSafe` / `staticConcurrentSafe` | method/function `concurrency` |
 | `deviceModels` | `deviceSupport` |
 | `deviceModelDiff` | `deviceDifferences` |
 
-当前格式不包含 `associationList`。本格式是正向 SDD 契约，不从存量 `.d.ts` 逆向重建元数据。ArkTS 动静态能力由每个 API 的 `ArkTSDynStaType` /
-表达；父级动静态类型不单独存储，经 `parentId` 查父 API 的 `ArkTSDynStaType` 获得。若未来需要生成动静态分离声明，应先设计显式关联结构，再同步
-schema 与本文档。
+当前格式不包含 `associationList`。本格式是正向 SDD 契约，不从存量 `.d.ts` 逆向重建元数据。ArkTS 动静态能力由每个 API 自身的
+`ArkTSDynStaType` 表达。**父级类型不参与子成员的类型推断**：子成员省略该字段时一律按 `dynamic-only` 解释（与上表缺省规则一致），
+需要与父级一致时必须显式声明。`parentId` 只用于定位父容器；消费方可经它读取父 API 的 `ArkTSDynStaType` 用于展示或归档，
+但不得据此补全子成员的缺省值。若未来需要生成动静态分离声明，应先设计显式关联结构，再同步 schema 与本文档。
 
 解析器把 `property`、`const`、`declare const` 统一输出为 `field`。本格式拆为
 `property`、`const`、`indexSignature`，避免用同一结构承载不同语义。解析器把
