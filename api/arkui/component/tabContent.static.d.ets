@@ -818,7 +818,7 @@ export declare enum SidebarSectionTitleStyle {
   STANDARD = 0,
  
   /**
-   * Heading style for accent fonts.
+   * Title style of the emphasized font. The font is larger and bolder.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

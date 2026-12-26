@@ -291,8 +291,8 @@ declare enum BarOverlapMode {
   STACK = 1,
 
   /**
-   * The tab bar area becomes part of the safe area padding for the tab content. The tab content can extend into the
-   * tab bar area.
+   * The tab bar area becomes part of the safe area padding (safeAreaPadding) of the tab content. The tab content can
+   * extend into the tab bar area, and the background of the tab bar is blurred.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -350,8 +350,10 @@ declare enum TabsCacheMode {
  */
 declare enum TabsSidebarDisplayStyle {
   /**
-   * The embedded style. The tab bar is embedded in the content area of the **Tabs** container,
-   * taking up space within it.
+   * Embedded mode. The sidebar is embedded in the container and displayed side by side with the content area. When the
+   * sidebar is displayed, the width of the content area is reduced accordingly, and the sidebar and the content area
+   * together occupy the full width of the container. This mode applies to scenarios where the sidebar and the content
+   * area need to be displayed simultaneously.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -362,8 +364,9 @@ declare enum TabsSidebarDisplayStyle {
   EMBED = 0,
 
   /**
-   * The displaced style. The tab bar is displayed as a sidebar,
-   * pushing the content area of the **Tabs** container aside.
+   * Displace mode. The width of the content area remains unchanged. When the sidebar is displayed, part of the content
+   * area is pushed out of the container. This mode applies to scenarios where the width of the content area needs to
+   * remain unchanged.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1900,7 +1903,7 @@ declare enum TabsSidebarStatus {
   HIDDEN = 0,
  
   /**
-   * Collapsed state. The sidebar is displayed with the minimum width.
+   * Collapsed state. The side tab bar is displayed with a fixed width of 96 vp.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1911,7 +1914,7 @@ declare enum TabsSidebarStatus {
   COLLAPSED = 1,
  
   /**
-   * Expanded. The sidebar is displayed with a width greater than the minimum width.
+   * Expanded state. The side tab bar is displayed with a width greater than 96 vp.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
