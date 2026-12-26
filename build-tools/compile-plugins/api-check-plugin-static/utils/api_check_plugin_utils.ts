@@ -483,7 +483,7 @@ function readCardResource(resource: string, projectConfig: ProjectConfig): void 
 
 /**
  * 扫描系统模块目录（api、arkts、kits），收集模块路径信息
- * 将直接子模块名称添加到 systemModules，处理文件路径（过滤、替换、格式化）后添加到 allModulesPaths。
+ * 将直接子模块名称添加到 systemModules，将文件路径添加到 allModulesPaths。
  *
  * @param { ProjectConfig } projectConfig 配置信息
  */
@@ -503,17 +503,6 @@ export function readSystemModules(projectConfig: ProjectConfig): void {
       const modulePaths: string[] = [];
       readFile(systemModulesPath, modulePaths);
       projectConfig.systemModules.push(...fs.readdirSync(systemModulesPath));
-      modulePaths.filter(filePath => {
-        const dirName = path.dirname(filePath);
-        return !(dirName === apiDirPath || dirName === arktsDirPath || dirName === kitsDirPath);
-      }).map((filePath: string) => {
-        return filePath
-          .replace(apiDirPath, '')
-          .replace(arktsDirPath, '')
-          .replace(kitsDirPath, '')
-          .replace(/(^\\)|(.d.e?ts$)/g, '')
-          .replace(/\\/g, '/');
-      });
       projectConfig.allModulesPaths.push(...modulePaths);
     }
   });
@@ -530,10 +519,10 @@ export function readSystemModules(projectConfig: ProjectConfig): void {
     }
   ];
   // TODO:projectConfig.sdkConfigPaths没找到，改用projectConfig.externalApiPaths
-  // projectConfig.externalApiPaths是带有static\\api的，路径多了一层api需要处理
+  // projectConfig.externalApiPaths是带有ats\\api的，路径多了一层api需要处理
   const externalApiPathArr = projectConfig.externalApiPaths || [''];
   const externalApiStaticStr = Array.from(externalApiPathArr).find((item) => {
-    return /hms[\\\/]ets[\\\/]static/.test(item);
+    return /hms[\\\/]ats/.test(item);
   })
   if (externalApiStaticStr) {
     const lastSlashIndex = Math.max(
