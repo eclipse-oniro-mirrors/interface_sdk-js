@@ -1091,7 +1091,7 @@ declare class BottomTabBarStyle {
 }
 
 /**
- * Enumerates the font style of the group title.
+ * Enumeration of the title font style.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1101,7 +1101,7 @@ declare class BottomTabBarStyle {
  */
 declare enum SidebarSectionTitleStyle {
   /**
-   * Title style of the standard font.
+   * Title style for standard fonts.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

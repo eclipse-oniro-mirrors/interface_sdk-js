@@ -220,7 +220,7 @@ export declare enum LayoutStyle {
 }
 
 /**
- * Enumerates the overlap modes of the tab bar and the tab content.
+ * Declare the overlap mode of the tab bar and tab content.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -228,8 +228,8 @@ export declare enum LayoutStyle {
  */
 export declare enum BarOverlapMode {
   /**
-   * The tab bar does not overlap with the tab content. The height of the tab content equals the height of Tabs minus the
-   * height of the tab bar. This is equivalent to barOverlap(false).
+   * The tab bar does not overlap with the tab content. The tab content height equals the Tabs height minus the tab bar
+   * height. This is equivalent to barOverlap(false).
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -237,7 +237,7 @@ export declare enum BarOverlapMode {
    */
   STANDARD = 0,
   /**
-   * The tab bar is superimposed on the tab content, and the tab content occupies all the space. This is equivalent to
+   * The tab bar floats on top of the tab content. The tab content occupies all available space. This is equivalent to
    * barOverlap(true).
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1073,9 +1073,10 @@ export declare enum TabBarDisplayMode {
 }
 
 /**
- * Enumerates the display status of the side tab bar. This enum is used in the onSidebarStatusChange callback to notify
- * developers when the side tab bar switches among the hidden, collapsed, and expanded states. It is valid only when the
- * tab bar is displayed as a sidebar.
+ * Indicates the enumeration of the tabbar display status. This enumeration is used for
+ * [onSidebarStatusChange]{@link TabsAttribute#onSidebarStatusChange} callback to notify developers when the sidebar
+ * switches between the hidden, collapsed, and expanded states. This parameter is valid only when the tab bar is
+ * displayed as a sidebar.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1083,7 +1084,7 @@ export declare enum TabBarDisplayMode {
  */
 export declare enum TabsSidebarStatus {
   /**
-   * Hidden state. The side tab bar is completely hidden and invisible.
+   * Hidden state. The sidebar is completely folded and invisible.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1147,7 +1148,7 @@ export declare interface TabsBreakpointType<T> {
 }
 
 /**
- * Defines the customization configuration of the side tab bar of Tabs.
+ * Defines the centralized customization configuration for the sidebar tab bar.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1183,7 +1184,9 @@ export declare interface TabViewCustomization {
 }
 
 /**
- * Defines the configuration options for the title bar of the side tab bar.
+ * Defines ths options for the title bar of the sidebar tab bar. The title bar is displayed above the header area.
+ * When the title bar is set, the expand/collapse button moves from the default left side to the right side of the
+ * title bar.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
