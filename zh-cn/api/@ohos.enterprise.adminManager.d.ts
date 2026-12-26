@@ -97,7 +97,9 @@ declare namespace adminManager {
    * 设备管理应用的类型。
    *
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-   * @since 15
+   * @systemapi [since 9 - 14]
+   * @publicapi [since 15]
+   * @since 9
    */
   export enum AdminType {
     /**
@@ -126,7 +128,9 @@ declare namespace adminManager {
      * BYOD设备管理应用。
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
-     * @since 15
+     * @systemapi [since 9 - 14]
+     * @publicapi [since 15]
+     * @since 9
      */
     ADMIN_TYPE_BYOD = 0x02
   }
