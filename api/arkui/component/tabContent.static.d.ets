@@ -465,9 +465,7 @@ export type TabBarBadgeType = int | ResourceStr;
 export declare interface TabBarBadgeStyle {
 
   /**
-   * Badge content. If this parameter is not set or is set to **undefined**, the badge is displayed as a content-free dot
-   * with a diameter of 6 vp, which is smaller than a dot that displays content normally. When the type is number, the
-   * badge is not displayed if the value is less than or equal to 0 and less than **maxCount**.
+   * Badge value. If this parameter is not set or set to **undefined**, the badge is displayed as a dot without content.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -476,10 +474,8 @@ export declare interface TabBarBadgeStyle {
   value?: TabBarBadgeType;
 
   /**
-   * Maximum number of badge content to display. This attribute takes effect only when **value** is of the number type. If
-   * it is not set, the maximum number is not limited, and the badge is displayed based on the actual **value**. When the
-   * badge content exceeds this number, only **maxCount**+ is displayed. For example, when **maxCount** is 99, 99+ is
-   * displayed.
+   * Maximum count of the badge. When the badge value exceeds this count, the badge displays the maximum count followed
+   * by a plus sign.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -793,7 +789,7 @@ export declare class BottomTabBarStyle {
   iconStyle(style: TabBarIconStyle): BottomTabBarStyle;
 
   /**
-   * Sets the badge style of the bottom tab. If not set, no badge is displayed.
+   * Sets the badge style of the bottom tab. If this parameter is not set, no badge is displayed.
    *
    * @param { TabBarBadgeStyle } badgeStyle - Badge style of the bottom tab.
    * @returns { BottomTabBarStyle } the style of the bottom tab bar.
@@ -822,7 +818,7 @@ export declare enum SidebarSectionTitleStyle {
   STANDARD = 0,
  
   /**
-   * Title style of the emphasized font. The font is larger and bolder.
+   * Heading style for accent fonts.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -840,8 +836,7 @@ export declare enum SidebarSectionTitleStyle {
  */
 export declare interface SidebarSection {
   /**
-   * Group title. The text is displayed above the grouped tabs. Tabs with the same title are classified into the same
-   * group. When an empty string is set, the tab does not belong to any group.
+   * The section title.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -850,7 +845,8 @@ export declare interface SidebarSection {
   title: ResourceStr;
 
   /**
-   * Sort order of the group. A smaller order indicates a higher position.
+   * Sort order for the sidebar grouping.
+  The value of * must be an integer.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -859,7 +855,7 @@ export declare interface SidebarSection {
   order?: int;
  
   /**
-   * Font style of the group title. Default value: SidebarSectionTitleStyle.STANDARD
+   * Font style of the title.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -977,11 +973,9 @@ export declare interface TabContentAttribute extends CommonMethod {
   default tabBarVisibility(visibility: TabVisibility, displayMode: TabBarDisplayMode | undefined): this;
 
   /**
-   * Sets the sidebar section to which the TabContent belongs, so that tabs are displayed in groups classified by title.
-   * If this API is not called, the tab does not belong to any group.
+   * Sets the sidebar section grouping for this TabContent.
    *
-   * @param { SidebarSection | undefined } value - Sidebar section information. When set to undefined, the tab does not
-   *     belong to any group.
+   * @param { SidebarSection | undefined } value - The sidebar section.
    * @returns { TabContentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -990,13 +984,13 @@ export declare interface TabContentAttribute extends CommonMethod {
   default sidebarSection(value: SidebarSection | undefined): this;
 
   /**
-   * Marks this TabContent as non-recyclable. When Tabs.cachedMaxCount is configured, if keepAlive of the TabContent is
-   * set to true, the TabContent is not destroyed by the cache mechanism even if it is outside the cache range. If this
-   * API is not called, the TabContent is marked as recyclable.
+   * Mark this TabContent as non-recyclable. When configuring Tabs.cachedMaxCount, if *keepAlive* of tabContent is set
+   * to true, tabContent will not be destroyed by the cache mechanism even if it is outside the cache range.
    *
-   * @param { boolean | undefined } keepAlive - Whether to keep this TabContent alive and non-recyclable. When set to
-   *     true, the TabContent is not destroyed by the cache mechanism; when set to false, it is destroyed by the cache
-   *     mechanism. When set to undefined, the default value false is restored.
+   * @param { boolean | undefined } keepAlive - Whether to keep this TabContent alive and
+   *     not recyclable.<br>Passing **undefined** resets this
+   *     property to its default value (**false**).
+   *     <br>Default value: **false**.
    * @returns { TabContentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

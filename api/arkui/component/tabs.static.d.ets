@@ -246,8 +246,8 @@ export declare enum BarOverlapMode {
    */
   STACK = 1,
   /**
-   * The tab bar area becomes part of the safe area padding (safeAreaPadding) of the tab content. The tab content can
-   * extend into the tab bar area, and the background of the tab bar is blurred.
+   * The tab bar area becomes part of the safe area padding for the tab content. The tab content can extend into the
+   * tab bar area.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -727,7 +727,7 @@ export interface FloatingTabBarStyle {
  */
 export interface TopFloatingTabBarStyle {
   /**
-   * Width of the **TabBar**.
+   * The bar width.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -736,7 +736,7 @@ export interface TopFloatingTabBarStyle {
   barWidth?: Length;
 
   /**
-   * Left and right margins of the **TabBar**.
+   * The width of the left and right margins of the bar. It cannot be set in precentage.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -745,7 +745,7 @@ export interface TopFloatingTabBarStyle {
   barSideMargin?: Length;
 
   /**
-   * Distance from the **TabBar** to the top of the Tabs.
+   * The distance between the bar and the top of the bar. It cannot be set in precentage.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -754,7 +754,7 @@ export interface TopFloatingTabBarStyle {
   barTopMargin?: Length;
 
   /**
-   * Color of the mask.
+   * The color of the mask.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -763,7 +763,7 @@ export interface TopFloatingTabBarStyle {
   maskColor?: ResourceColor;
 
   /**
-   * Height of the mask.
+   * The height of the mask.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -772,7 +772,7 @@ export interface TopFloatingTabBarStyle {
   maskHeight?: Length;
 
   /**
-   * Maximum width of the **TabBar**.
+   * The maximum width of the bar. It cannot be set in precentage.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -781,7 +781,7 @@ export interface TopFloatingTabBarStyle {
   maxWidth?: Length;
 
   /**
-   * Offset of the **TabBar**.
+   * The offset of the bar.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -952,10 +952,8 @@ export declare enum TabBarStyle {
  */
 export declare enum TabsSidebarDisplayStyle {
   /**
-   * Embedded mode. The sidebar is embedded in the container and displayed side by side with the content area. When the
-   * sidebar is displayed, the width of the content area is reduced accordingly, and the sidebar and the content area
-   * together occupy the full width of the container. This mode applies to scenarios where the sidebar and the content
-   * area need to be displayed simultaneously.
+   * The embedded style. The tab bar is embedded in the content area of the **Tabs** container,
+   * taking up space within it.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -964,9 +962,8 @@ export declare enum TabsSidebarDisplayStyle {
   EMBED = 0,
  
   /**
-   * Displace mode. The width of the content area remains unchanged. When the sidebar is displayed, part of the content
-   * area is pushed out of the container. This mode applies to scenarios where the width of the content area needs to
-   * remain unchanged.
+   * The displaced style. The tab bar is displayed as a sidebar,
+   * pushing the content area of the **Tabs** container aside.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1093,7 +1090,7 @@ export declare enum TabsSidebarStatus {
   HIDDEN = 0,
  
   /**
-   * Collapsed state. The side tab bar is displayed with a fixed width of 96 vp.
+   * Collapsed state. The sidebar is displayed with the minimum width.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1102,7 +1099,7 @@ export declare enum TabsSidebarStatus {
   COLLAPSED = 1,
  
   /**
-   * Expanded state. The side tab bar is displayed with a width greater than 96 vp.
+   * Expanded. The sidebar is displayed with a width greater than the minimum width.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1156,7 +1153,7 @@ export declare interface TabsBreakpointType<T> {
  */
 export declare interface TabViewCustomization {
   /**
-   * Visibility configuration of tabs. It takes effect only on the side tab bar.
+   * A map of TabContent index to sidebar visibility.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1165,7 +1162,7 @@ export declare interface TabViewCustomization {
   visibilityMap?: Map<int, TabVisibility>;
 
   /**
-   * Grouping configuration of tabs. It takes effect only on the side tab bar.
+   * A map of TabContent index to sidebar section.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1174,7 +1171,7 @@ export declare interface TabViewCustomization {
   sectionMap?: Map<int, SidebarSection>;
 
   /**
-   * Sorting configuration of tabs. It takes effect only on the side tab bar.
+   * A map of TabContent index to the display priority of tab items in the sidebar.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1194,7 +1191,7 @@ export declare interface TabViewCustomization {
  */
 export declare interface TabsSidebarTitleBarOptions {
   /**
-   * Icon of the title bar. If not set, no icon is displayed.
+   * Icon of the title bar.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1203,7 +1200,7 @@ export declare interface TabsSidebarTitleBarOptions {
   icon?: ResourceStr;
 
   /**
-   * Text of the title bar. If not set, no text is displayed.
+   * Text of the title bar.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1529,12 +1526,10 @@ export declare interface TabsAttribute extends CommonMethod {
   default nestedScroll(value: TabsNestedScrollMode | undefined): this;
 
   /**
-   * Sets whether the tab bar is blurred behind and overlaid on the **TabContent**.
+   * Sets whether the tab bar is superimposed on the TabContent component after having its background blurred.
    *
-   * @param { boolean | undefined } value - Whether the tab bar is blurred behind and overlaid on the **TabContent**. When
-   *     barOverlap is set to true, the tab bar is blurred behind and overlaid on the **TabContent**, and the default
-   *     blur material **BlurStyle** value of the tab bar is changed to 'BlurStyle.COMPONENT_THICK'. When barOverlap is
-   *     set to false, there is no blur or overlay effect.
+   * @param { boolean | undefined } value - indicates whether the tab bar overlaps with the tab content.
+   *     Default value is false.
    * @returns { TabsAttribute } the attribute of the tabs
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1543,9 +1538,14 @@ export declare interface TabsAttribute extends CommonMethod {
   default barOverlap(value: boolean | undefined): this;
 
   /**
-   * Sets the overlap mode of the tab bar and the tab content. If this API is not called, the default value is false.
+   * Sets the overlap mode of the tab bar and TabContent component.
    *
-   * @param { BarOverlapMode | undefined } value - Overlap mode of the tab bar and the tab content.
+   * @param { BarOverlapMode | undefined } value - Overlap mode of the tab bar and tab content.
+   * **BarOverlapMode.STACK**: The tab bar overlaps with the tab content with a blurred background.
+   * **BarOverlapMode.STANDARD**: There is no blur or overlap effect.
+   * **BarOverlapMode.SAFE_AREA_PADDING**: The tab bar area becomes part of the safe area padding for the tab
+   * content.
+   * Default value is **BarOverlapMode.STANDARD**.
    * @returns { TabsAttribute } the attribute of the tabs
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1754,11 +1754,10 @@ export declare interface TabsAttribute extends CommonMethod {
   default barFloatingStyle(style: FloatingTabBarStyle | undefined): this;
 
   /**
-   * Sets the top floating style of the tab bar. This takes effect only when **barStyle** is set to **TabBarStyle.TOP** or
-   * **TabBarStyle.TOP_ADAPTABLE**.
+   * Enable top floating style for bar. This is effective only when **barStyle** is set to
+   * **TabBarStyle.TOP** or **TabBarStyle.TOP_ADAPTABLE**.
    *
-   * @param { TopFloatingTabBarStyle | undefined } style - Configuration of the top floating style of the tab bar. When
-   *     set to **undefined**, the top floating style is canceled and the default style is restored.
+   * @param { TopFloatingTabBarStyle | undefined } style - top floating style for bar
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1780,11 +1779,12 @@ export declare interface TabsAttribute extends CommonMethod {
   default barStyle(style: TabBarStyle | undefined): this;
 
   /**
-   * Sets the position of the side tab bar. If this API is not called, the position of the side tab bar defaults to
-   * **BarPosition.Start**.
+   * Sets the position of the sidebar tab bar.
+   * The sidebar tab bar position is not affected by the **vertical** attribute.
+   * It is always on the start or end side of the Tabs container, regardless of the **vertical** setting.
    *
-   * @param { BarPosition | undefined } position - Display position of the side tab bar. When set to **undefined**, the
-   *     default display position is restored.
+   * @param { BarPosition | undefined } position - Position of the sidebar tab bar.Start**.
+   *     <br>Default value: **BarPosition.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1893,9 +1893,11 @@ export declare interface TabsAttribute extends CommonMethod {
   default sidebarSelectedBoardColor(value: ResourceColor | undefined): TabsAttribute;
 
   /**
-   * Sets the width of the side tab bar of **Tabs**.
+   * Sets the width of the sidebar tab bar.
+   * This attribute takes effect only when the tab bar is displayed as a sidebar.
    *
-   * @param { Length | undefined } value - Width of the side tab bar of **Tabs**.
+   * @param { Length | undefined } value - Width of the sidebar tab bar.
+   *     <br>Default value: **240vp**.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1953,9 +1955,10 @@ export declare interface TabsAttribute extends CommonMethod {
   default minContentWidth(value: Length | undefined): this;
 
   /**
-   * Sets the background color of the Tabs side tab bar.
+   * Sets the background color of the sidebar tab bar.
+   * This attribute takes effect only when the tab bar is displayed as a sidebar.
    *
-   * @param { ResourceColor | undefined } value - Background color of the Tabs side tab bar.
+   * @param { ResourceColor | undefined } value - Background color of the sidebar tab bar.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1989,10 +1992,13 @@ export declare interface TabsAttribute extends CommonMethod {
   default enableSidebarImmersiveMaterial(value: boolean | undefined): this;
 
   /**
-   * Sets the style of the divider between the side tab bar and the content area of **Tabs**.
+   * Sets the divider between the sidebar tab bar and the content area.
+   * This attribute takes effect only when the tab bar is displayed as a sidebar.
    *
-   * @param { DividerStyle | undefined } value - Style of the divider between the side tab bar and the content area of
-   *     **Tabs**. When set to **undefined**, the divider is not displayed.
+   * @param { DividerStyle | undefined } value - Divider style between the sidebar tab bar and the content area.
+   *     The divider is displayed vertically, where **strokeWidth** is its width, and **startMargin** and
+   *     **endMargin** are the distances from the top and bottom of the sidebar, respectively.
+   *     <br>**DividerStyle**: divider style.<br>**undefined**: no divider is displayed (default).
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2001,11 +2007,10 @@ export declare interface TabsAttribute extends CommonMethod {
   default sidebarDivider(value: DividerStyle | undefined): this;
 
   /**
-   * Sets the sidebar display mode of Tabs. If this API is not called, the display mode defaults to
-   * **TabsSidebarDisplayStyle.EMBED**.
+   * Sets the display style of the sidebar for the **Tab** component.
    *
-   * @param { TabsSidebarDisplayStyle | undefined } style - Sidebar display mode. When set to **undefined**, the default
-   *     display mode is restored.
+   * @param { TabsSidebarDisplayStyle | undefined } style - Display style of the sidebar for the **Tabs** component.
+   *     <br>Default value: **SidebarDisplayStyle.EMBED**
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2046,11 +2051,9 @@ export declare interface TabsAttribute extends CommonMethod {
   default showSidebarControlButton(value: boolean | undefined): this;
 
   /**
-   * Sets the customization configuration of the side tab bar of Tabs, which is mainly used to control the visibility,
-   * grouping, and sorting of tabs.
+   * Sets the centralized customization configuration for the sidebar tab bar.
    *
-   * @param { TabViewCustomization | undefined } value - Customization configuration items of the side tab bar. When set
-   *     to undefined, the customization configuration is cleared.
+   * @param { TabViewCustomization | undefined } value - The centralized customization configuration.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2089,13 +2092,10 @@ export declare interface TabsAttribute extends CommonMethod {
   default showBottomBarOnSidebarCollapse(value: boolean | undefined): this;
 
   /**
-   * Sets the title bar of the side tab bar. The title bar is displayed above the header area set by **sidebarHeader**.
-   * When the title bar is set, the expand/collapse button controlled by **showSidebarControlButton** moves from the
-   * default left side to the right side of the title bar. If this API is not called, the side tab bar does not display
-   * the title bar.
+   * Sets the title bar of the sidebar tab bar. The title bar is displayed above the header area. When the title bar is
+   * set, the expand/collapse button moves from the default left side to the right side of the title bar.
    *
-   * @param { TabsSidebarTitleBarOptions | undefined } value - Title bar configuration of the side tab bar. When set to
-   *     undefined, the side tab bar does not display the title bar.
+   * @param { TabsSidebarTitleBarOptions | undefined } value - Title bar options of the sidebar tab bar.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2118,11 +2118,11 @@ export declare interface TabsAttribute extends CommonMethod {
   default sidebarResizable(value: boolean | undefined): this;
  
   /**
-   * This callback is triggered when the display status of the side tab bar changes. This callback is triggered only
-   * when the stepless drag function of the side tab bar is enabled (that is, **sidebarResizable** is set to true).
+   * This callback is triggered when the sidebar TabBar display status changes. This callback is triggered only when
+   * the sidebar stepless drag function is enabled.
    *
-   * @param { Callback<TabsSidebarStatus> | undefined } callback - When the display status of the side tab bar changes,
-   *     this callback is triggered. The callback returns the current display status of the side tab bar.
+   * @param { Callback<TabsSidebarStatus> | undefined } callback - Sidebar status change callback. If this
+   *     parameter is set to undefined, this callback is not triggered when the tabbar status changes.
    * @returns { TabsAttribute }- Properties of the tab.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

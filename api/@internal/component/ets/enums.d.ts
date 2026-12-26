@@ -6943,8 +6943,7 @@ declare enum ImmersiveStrategy {
   AVOID_FLOAT_NAV = 1,
 
   /**
-   * Expands the clipped content of the Grid component to the safe area. If clipContent is explicitly set on the Grid
-   * component, the explicit setting takes precedence over this configuration.
+   * Expands the clip content of the Grid component to the safe area.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6955,8 +6954,7 @@ declare enum ImmersiveStrategy {
   GRID_EXPAND_SAFE_AREA = 2,
 
   /**
-   * Expands the clipped content of the List component to the safe area. If clipContent is explicitly set on the List
-   * component, the explicit setting takes precedence over this configuration.
+   * Expands the clip content of the List component to the safe area.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6967,8 +6965,7 @@ declare enum ImmersiveStrategy {
   LIST_EXPAND_SAFE_AREA = 3,
 
   /**
-   * Expands the clipped content of the Scroll component to the safe area. If clipContent is explicitly set on the Scroll
-   * component, the explicit setting takes precedence over this configuration.
+   * Expands the clip content of the Scroll component to the safe area.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6979,8 +6976,7 @@ declare enum ImmersiveStrategy {
   SCROLL_EXPAND_SAFE_AREA = 4,
 
   /**
-   * Expands the clipped content of the WaterFlow component to the safe area. If clipContent is explicitly set on the
-   * WaterFlow component, the explicit setting takes precedence over this configuration.
+   * Expands the clip content of the WaterFlow component to the safe area.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -6991,9 +6987,7 @@ declare enum ImmersiveStrategy {
   WATER_FLOW_EXPAND_SAFE_AREA = 5,
 
   /**
-   * In the freeform window state, when the window title bar is hidden through the setWindowDecorVisible API, this
-   * strategy is set to avoid the three window buttons, that is, the maximize/restore, minimize, and close buttons in the
-   * upper right corner of the window.
+   * Avoid the window control buttons, which are the close, minimize and zoom buttons.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -7021,9 +7015,7 @@ declare enum ImmersiveStrategy {
   BIND_SHEET_EXPAND_SAFE_AREA = 7,
 
   /**
-   * Expands the title bar and toolbar of the Navigation/NavDestination component as the safe area of the content area. If
-   * the title bar or toolbar style is explicitly set on the Navigation/NavDestination component, the explicit setting takes
-   * precedence over this configuration.
+   * Expands the TitleBar and ToolBar of Navigation/NavDestination as safe areas for the content region.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -7034,9 +7026,7 @@ declare enum ImmersiveStrategy {
   NAVIGATION_EXPAND_SAFE_AREA = 8,
 
   /**
-   * Extends the TabBar of the Tabs component to the safe area of the content area. After this strategy is applied through
-   * UIContext.applyDefaultImmersiveStrategy, a Tabs component for which barOverlap is not explicitly set uses the
-   * BarOverlapMode.SAFE_AREA_PADDING mode by default.
+   * Expands the TabBar of Tabs as safe areas for the content region.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
