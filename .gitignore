@@ -16,9 +16,3 @@ build-tools/mochawesome-report
 
 # 忽略vscode的配置文件
 .vscode/
-
-# 忽略macOS目录元数据
-.DS_Store
-
-# 忽略opencode本地插件
-.opencode/plugins/sdd-insight.js
