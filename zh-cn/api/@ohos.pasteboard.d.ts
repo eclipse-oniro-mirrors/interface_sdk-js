@@ -251,7 +251,7 @@ declare namespace pasteboard {
     id: string;
     /**
      * 继承自[VirtualBaseItem]{@link @ohos.pasteboard:pasteboard.VirtualBaseItem}。虚拟文件类型，
-     * 固定为[FILE]{@link @ohos.pasteboard:pasteboard.VirtualItemType.FILE}
+     * 固定为[FILE]{@link @ohos.pasteboard:pasteboard.VirtualItemType.FILE}。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
