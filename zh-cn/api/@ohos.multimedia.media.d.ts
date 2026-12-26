@@ -11314,6 +11314,17 @@ declare namespace media {
      */
     fillMode?: AVScreenCaptureFillMode;
     /**
+     * 录屏画面的初始方向角度。
+     * 有效取值为0、90、180、270，单位为度（°）。<br>
+     * 设置为其他值时返回参数错误。
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVScreenCapture
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    frameOrientation?: int;
+    /**
      * 录屏策略。
      *
      * @default {default value of the property} [Required if provided]

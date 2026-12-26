@@ -11607,6 +11607,18 @@ declare namespace media {
      */
     fillMode?: AVScreenCaptureFillMode;
     /**
+     * Initial orientation angle of the screen recording image.
+     * Valid values are 0, 90, 180, and 270. The unit is degree.<br>
+     * If this parameter is set to another value, a parameter error is returned.
+     *
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVScreenCapture
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    frameOrientation?: int;
+    /**
      * Screen Capture Policy Configuration Fields
      *
      * @default {default value of the property} [Required if provided]
