@@ -1368,7 +1368,7 @@ declare enum Edge {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Top,
+  Top = 0,
 
   /**
    * 竖直方向居中位置。
@@ -1379,7 +1379,7 @@ declare enum Edge {
    * @since 7 dynamiconly
    * @deprecated since 9
    */
-  Center,
+  Center = 1,
 
   /**
    * 竖直方向下边缘。
@@ -1389,7 +1389,7 @@ declare enum Edge {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Bottom,
+  Bottom = 2,
 
   /**
    * 交叉轴方向文本基线位置。
@@ -1400,7 +1400,7 @@ declare enum Edge {
    * @since 7 dynamiconly
    * @deprecated since 9
    */
-  Baseline,
+  Baseline = 3,
 
   /**
    * 水平方向起始位置。
@@ -1410,7 +1410,7 @@ declare enum Edge {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Start,
+  Start = 4,
 
   /**
    * 水平方向居中位置。
@@ -1419,7 +1419,7 @@ declare enum Edge {
    * @since 7 dynamiconly
    * @deprecated since 9
    */
-  Middle,
+  Middle = 5,
 
   /**
    * 水平方向末尾位置。
@@ -1429,7 +1429,7 @@ declare enum Edge {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  End
+  End = 6
 }
 
 /**
@@ -1589,7 +1589,7 @@ declare enum BarState {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Off,
+  Off = 0,
 
   /**
    * 按需显示（触摸时显示，2s后消失）。
@@ -1601,7 +1601,7 @@ declare enum BarState {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Auto,
+  Auto = 1,
 
   /**
    * 常驻显示。
@@ -1613,7 +1613,7 @@ declare enum BarState {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  On
+  On = 2
 }
 
 /**
@@ -4274,7 +4274,7 @@ declare enum NestedScrollMode {
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
-  SELF_ONLY,
+  SELF_ONLY = 0,
 
   /**
    * 自身先滚动，自身滚动到边缘以后父组件滚动。父组件滚动到边缘以后，如果父组件有边缘效果，则父组件触发边缘效果，否则子组件触发边缘效果。
@@ -4285,7 +4285,7 @@ declare enum NestedScrollMode {
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
-  SELF_FIRST,
+  SELF_FIRST = 1,
 
   /**
    * 父组件先滚动，父组件滚动到边缘以后自身滚动。自身滚动到边缘后，如果有边缘效果，会触发自身的边缘效果，否则触发父组件的边缘效果。
@@ -4296,7 +4296,7 @@ declare enum NestedScrollMode {
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
-  PARENT_FIRST,
+  PARENT_FIRST = 2,
 
   /**
    * 自身和父组件同时滚动，自身和父组件都到达边缘以后，如果自身有边缘效果，则自身触发边缘效果，否则父组件触发边缘效果。
@@ -4307,7 +4307,7 @@ declare enum NestedScrollMode {
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
-  PARALLEL
+  PARALLEL = 3
 }
 
 /**
@@ -6594,6 +6594,7 @@ declare enum EdgeLightPosition {
  * 注入的事件。管控仅适用于此类Agent生成的输入事件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
  * @stagemodelonly
  * @crossplatform
  * @atomicservice

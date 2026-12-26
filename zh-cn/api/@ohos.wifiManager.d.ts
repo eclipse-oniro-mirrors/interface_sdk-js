@@ -975,6 +975,36 @@ declare namespace wifiManager {
   function startPortalCertification(): void;
 
   /**
+   * 设置的Portal热点状态。
+   * 本接口用于上报公共Wi-Fi网络（如酒店、机场等需要认证的网络）的认证状态。
+   *
+   * @permission ohos.permission.SET_WIFI_INFO
+   * @param { string } apInfo - Wi-Fi热点信息。
+   * @param { int } portalState - 要设置的Portal状态。
+   *     取值必须为大于等于 0 的整数，取值说明：
+   *     0：认证开始。
+   *     1：认证成功。
+   *     2：服务端拒绝。
+   *     3：认证超时。
+   *     4：认证参数无效。
+   *     9：其他原因失败。
+   *     如果取值无效，则抛出错误码 2501007。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 2501007 - Parameter validation failed.
+   * @throws { BusinessError } 2501008 - The app is not running in the foreground.
+   * @syscap SystemCapability.Communication.WiFi.STA
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  function setPortalInfo(apInfo: string, portalState: int): void;
+
+  /**
    * 查询设备当前连接的Wi-Fi是否是手机热点。
    *
    * @permission ohos.permission.GET_WIFI_INFO

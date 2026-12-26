@@ -2757,6 +2757,9 @@ declare namespace util {
      *     <br>- **Urgency.HIGH**: 紧急程度高, GC触发阈值低,
      *     适用于应用的ArkTS内存压力已经非常高，开发者期望系统尽可能快地触发GC去回收内存的场景
      *
+     * @throws { BusinessError } 10200001 - The value of "level" is out of range. It must be
+     *     UrgencyLevel.LOW(0), MEDIUM(1) or HIGH(2).
+     *
      * @syscap SystemCapability.Utils.Lang
      * @stagemodelonly
      * @crossplatform

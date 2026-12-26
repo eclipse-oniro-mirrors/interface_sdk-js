@@ -334,7 +334,7 @@ declare namespace userAuth {
      * @param { UserAuthType } authType - 认证类型，当前支持FACE和FINGERPRINT。
      * @param { AuthTrustLevel } authTrustLevel - 认证信任等级。
      * @param { IUserAuthCallback } callback - 回调函数。
-     * @returns { Uint8Array } ContextId，作为取消认证[cancelAuth]{@link userAuth.UserAuth#cancelAuth}接口的入参。
+     * @returns { Uint8Array } contextId，作为取消认证[cancelAuth]{@link userAuth.UserAuth#cancelAuth}接口的入参。
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -854,7 +854,7 @@ declare namespace userAuth {
     QUESTION_AUTH = 3,
 
     /**
-     * 使用已废弃的密码完成认证、锁屏密码修改后，旧密码即被废弃；忘记当前密码的用户可使用旧密码完成认证，认证通过后重置锁屏密码。
+     * 忘记当前锁屏密码时，可使用上一次使用过的锁屏密码完成认证，认证通过后即可重新设置锁屏密码。重置成功后，被重置的密码立即失效并被删除；系统仅保留最近一次使用过的密码作为重置凭据，更早的密码无法再用于认证或重置。
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -1271,25 +1271,19 @@ declare namespace userAuth {
    * 查询指定类型和等级的认证能力是否支持。该接口用于检查当前设备是否支持指定的认证类型和认证可信等级，帮助应用在发起认证前判断认证能力是否可用，从而避免不必要的认证不通过。若查询通过（无错误抛出），表示认证能力可用；若抛出错误，应用应
    * 根据错误码判断具体原因并采取相应处理。
    *
-   * 错误码返回顺序说明：
+   * **说明：**
    *
    * 如果未注册对应执行器，系统不支持该认证能力，需返回12500005。
-   *
    * 如果已注册对应执行器，功能未禁用，但认证安全等级低于业务指定时，需返回12500006。
-   *
    * 如果已注册对应执行器，功能未禁用，但用户未注册凭据时，需返回12500010。
-   *
    * 如果已注册对应执行器，功能未禁用，但密码过期时，需返回12500013。
-   *
-   * 注意：
-   *
-   * 若用户注册的锁屏口令是4位PIN时，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。
    *
    * @permission ohos.permission.ACCESS_BIOMETRIC
    * @param { UserAuthType } authType - 认证类型。用于指定查询的认证类型，支持FACE（人脸）、FINGERPRINT（指纹）、PIN（密码）、COMPANION_DEVICE（伴随设备）。
    *     <br>**说明**：
    *     <br>从API版本11开始支持PIN查询。
    *     <br>从API版本26.0.0开始支持COMPANION_DEVICE查询。
+   *     <br>**注意**：若用户注册的锁屏口令是4位PIN，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。
    * @param { AuthTrustLevel } authTrustLevel - 认证信任等级。用于指定查询的认证可信等级，有效值为ATL1(10000)、ATL2(20000)、ATL3(30000)、ATL4(40000)。
    *      等级越高，对认证方案的活体检测能力要求越高。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -3024,7 +3018,7 @@ declare namespace userAuth {
     userInfo: string;
 
     /**
-     * 认证信任等级。仅在status为MATCH时有效。
+     * 认证可信等级。仅在status为MATCH时有效。
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @stagemodelonly

@@ -4323,15 +4323,22 @@ declare namespace window {
    * the result.
    *
    * @permission ohos.permission.CUSTOM_SCREEN_CAPTURE
-   * @param { Array<int> } windowId - Array of main window IDs. These IDs can be obtained using
-   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}. If the array is null or undefined, contains
-   *     any negative number, includes duplicates, or has more than 512 entries, error code 401 is returned. If the
-   *     array contains any positive ID that does not match an existing window, undefined is returned.
+   * @param { Array<int> } windowId - Array of main window IDs to screenshot. These IDs can be obtained using
+   *     [window.getAllMainWindowInfo()]{@link window.getAllMainWindowInfo}, or by using the
+   *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties} method. When any of the
+   *     following conditions is met for the passed windowId array, error code 401 is returned: windowId is null
+   *     or undefined; windowId contains duplicate values; the number of windowId entries exceeds 512; any element
+   *     in windowId is less than or equal to 0; or any element in windowId is greater than 0 but no matching
+   *     window exists.
    * @param { WindowSnapshotConfiguration } config - Configuration for obtaining the window screenshot.
    * @returns { Promise<Array<image.PixelMap | undefined>> } Promise used to return an array of PixelMap objects of the
    *     screenshots, representing the screenshots, in the order of the provided window ID array. If a window ID is
-   *     valid but the corresponding main window cannot be found, undefined is returned.
+   *     valid but the corresponding main window cannot be found, error code 401 is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
    *     capabilities.
    * @throws { BusinessError } 1300003 - This window manager service works abnormally.
@@ -5707,6 +5714,7 @@ declare namespace window {
      * If WindowPosition.TOP, the current window will be at the top of all application main windows.
      * If WindowPosition.BOTTOM, the current window will be at the bottom of all application main windows.
      *
+     * @permission ohos.permission.CONTROL_DEVICE
      * @default WindowPosition.TOP
      * @syscap SystemCapability.Window.SessionManager
      * @stagemodelonly
@@ -13636,6 +13644,37 @@ declare namespace window {
      * @since 23 static
      */
     setParentWindow(windowId: int): Promise<void>;
+
+    /**
+     * Bind the current child window to the main window of different processes of the same application. After binding,
+     * the child window follows the lifecycle of the main window(show, hide, and destroy). The independent subwindows and
+     * subwindows created by UIExtension do not support this API.
+     *
+     * @param { int } parentWindowId - Parent window ID, which must be the main window created by another process of
+     *     the same application.
+     * @returns { Promise<void> } Promise object. No result is returned.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 1300002 - This window state is abnormal. Possible cause:
+     *     <br>1. The window is not created or destroyed;
+     *     <br>2. Internal task error.
+     * @throws { BusinessError } 1300003 - This window manager service works abnormally.
+     * @throws { BusinessError } 1300004 - Unauthorized operation. Possible cause:
+     *     The caller is not a subwindow, or the subwindow is an independent subwindow or a
+     *     UIExtension subwindow.
+     * @throws { BusinessError } 1300009 - The parent window is invalid. Possible cause:
+     *     <br>1. The parent window does not exist or has been destroyed;
+     *     <br>2. The parent window is in the same process as the subwindow;
+     *     <br>3. The parent window is not a main window, or does not belong to the same application as the subwindow
+     *     application with the subwindow;
+     *     <br>4. The previous parent window of the subwindow has been destroyed.
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bindWindowCrossProcess(parentWindowId: int): Promise<void>;
 
     /**
      * Obtains the parent window of this child window.

@@ -5272,6 +5272,37 @@ declare namespace avSession {
   }
 
   /**
+   * Attributes related to AVCastPicker status changes. AVCastPicker here refers to the projection half-modal window
+   * created by {@link @ohos.multimedia.avsession:avSession.AVCastPickerHelper}.
+   *
+   * @syscap SystemCapability.Multimedia.AVSession.AVCast
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  interface AVCastPickerStateWithId {
+    /**
+     * Unique ID of the AVCastPicker.
+     *
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    id: int;
+
+    /**
+     * AVCastPicker half-modal window status.
+     *
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    state: AVCastPickerState;
+  }
+
+  /**
    * A helper to enable a picker to select output devices
    *
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -5382,6 +5413,33 @@ declare namespace avSession {
      * @since 23 static
      */
     offPickerStateChange(callback?: Callback<AVCastPickerState>) : void;
+
+    /**
+     * Registers the Picker status listener.
+     * The Picker triggers a callback when the page appears or closes. This interface is used to monitor the status of a
+     * specific picker.
+     *
+     * @param { Callback<AVCastPickerStateWithId> } callback - The callback function is used to listen to the status
+     *     change of a picker.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    onPickerStateChangeForId(callback: Callback<AVCastPickerStateWithId>) : void;
+
+    /**
+     * This command is used to cancel the monitoring of half-modal window change events.
+     *
+     * @param { Callback<AVCastPickerStateWithId> } [callback] - This command is used to cancel the monitoring of
+     *     half-modal window change events. If callback is specified, the corresponding listening can be canceled. If
+     *     callback is not specified, all event listening is canceled.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    offPickerStateChangeForId(callback?: Callback<AVCastPickerStateWithId>) : void;
 
     /**
      * Closes the AVCastPicker created by this PickerHelper instance. When the input pickerId value is valid, the

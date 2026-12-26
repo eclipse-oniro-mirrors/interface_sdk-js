@@ -292,7 +292,7 @@ export interface Node extends SceneResource {
   getNodeByPath(path: string): Node | null;
 
   /**
-   * Child node of the node and null if it does not exist.
+   * Child nodes of the node. If the node has no child nodes, the container is empty.
    * This is a read-only property, indicating that you cannot directly replace the entire children container.
    * However, you can operate the child nodes using container methods like append, insertAfter, remove, or clear.
    * If the node being appended or inserted already exists in the container, it is removed first and then reinserted.

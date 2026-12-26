@@ -438,8 +438,8 @@ export interface Material extends SceneResource {
   cullMode?: CullMode;
 
   /**
-   * Whether the material is transparent.
-   * The default value is false.
+   * Transparency effect setting of the material.
+   * Defaults to undefined, which means the transparency property of the material is disabled.
    *
    * @type { ?Blend }
    * @default undefined

@@ -156,7 +156,7 @@ export interface CipherAesOptions {
   text: string;
 
   /**
-   * 加密或解密使用到的密钥，经过Base64编码后生成的字符串。
+   * 加密或解密使用的密钥，经过Base64编码后生成的字符串。
    *
    * @syscap SystemCapability.Security.Cipher
    * @since 3 dynamiconly
@@ -186,7 +186,7 @@ export interface CipherAesOptions {
   iv?: string;
 
   /**
-   * AES加解密的初始向量偏移，默认值0，仅支持0。
+   * AES加解密的初始向量偏移，默认值为'0'，仅支持'0'。
    *
    * @syscap SystemCapability.Security.Cipher
    * @since 3 dynamiconly
@@ -196,7 +196,7 @@ export interface CipherAesOptions {
   ivOffset?: string;
 
   /**
-   * AES加解密的初始向量字节长度，当前为预留字段，默认值16，仅支持16。
+   * AES加解密的初始向量字节长度，当前为预留字段，默认值为'16'，仅支持'16'。
    *
    * @syscap SystemCapability.Security.Cipher
    * @since 3 dynamiconly

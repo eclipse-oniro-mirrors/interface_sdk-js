@@ -7259,9 +7259,9 @@ declare namespace camera {
     on(type: 'error', callback: ErrorCallback): void;
 
     /**
-     * 订阅错误事件。
+     * 注册监听普通拍照会话的错误事件。
      *
-     * @param { ErrorCallback } callback - 用于获取会话错误的回调。
+     * @param { ErrorCallback } callback - 回调函数。返回普通拍照会话错误事件信息。
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */
@@ -7347,9 +7347,10 @@ declare namespace camera {
     on(type: 'smoothZoomInfoAvailable', callback: AsyncCallback<SmoothZoomInfo>): void;
 
     /**
-     * 订阅变焦信息事件回调。
+     * 注册相机平滑变焦状态变化的监听。
      *
-     * @param { AsyncCallback<SmoothZoomInfo> } callback - 用于获取变焦信息的回调。
+     * @param { AsyncCallback<SmoothZoomInfo> } callback - 回调函数。当平滑变焦状态变化返回成功，err为undefined，
+     *     SmoothZoomInfo为获取到的平滑变焦变化信息；否则为错误对象。
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */
@@ -7390,11 +7391,10 @@ declare namespace camera {
     on(type: 'macroStatusChanged', callback: AsyncCallback<boolean>): void;
 
     /**
-     * 订阅相机微距状态事件回调。
+     * 注册相机微距状态变化的监听。
      *
-     * @param { AsyncCallback<boolean> } callback - 用于返回微距检测结果的回调，
-     *     true表示检测到可启用的微距场景，false表示未检测到微距场景，
-     *     此时应关闭微距。
+     * @param { AsyncCallback<boolean> } callback - 回调函数。当相机微距状态变化返回，err为undefined，
+     *     “true”表示检测到微距场景且可以使能微距，“false”表示未检测到微距场景；否则为错误对象。
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */
@@ -7547,9 +7547,10 @@ declare namespace camera {
     on(type: 'autoDeviceSwitchStatusChange', callback: AsyncCallback<AutoDeviceSwitchStatus>): void;
 
     /**
-     * 订阅自动设备切换状态事件回调。
+     * 注册相机自动切换镜头状态变化的监听。
      *
-     * @param { AsyncCallback<AutoDeviceSwitchStatus> } callback - 用于返回结果的回调。
+     * @param { AsyncCallback<AutoDeviceSwitchStatus> } callback - 回调函数。当相机自动切换镜头状态变化返回成功，
+     *     err为undefined，AutoDeviceSwitchStatus为获取到的自动切换镜头状态信息；否则为错误对象。
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */
@@ -7642,9 +7643,10 @@ declare namespace camera {
     on(type: 'systemPressureLevelChange', callback: AsyncCallback<SystemPressureLevel>): void;
 
     /**
-     * 订阅系统压力等级事件回调。
+     * 注册相机系统压力状态变化的监听。
      *
-     * @param { AsyncCallback<SystemPressureLevel> } callback - 用于返回结果的回调。
+     * @param { AsyncCallback<SystemPressureLevel> } callback - 回调函数。当相机系统压力等级变化返回成功，err为undefined，
+     *     SystemPressureLevel为获取到的压力等级变化信息；否则为错误对象。
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */

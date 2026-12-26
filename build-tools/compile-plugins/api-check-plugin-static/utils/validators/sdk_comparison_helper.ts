@@ -41,7 +41,7 @@ export const SDK_CONSTANTS = {
   OPEN_SOURCE_DEVICE_INFO: 'sdkApiVersion',
   OPEN_SOURCE_APIAVAILABLE_INFO: 'apiAvailable',
   OPEN_SOURCE_RUNTIME: 'OpenHarmony',
-  DEVICE_INFO_PACKAGE: '@ohos.deviceInfo.d.ets'
+  DEVICE_INFO_PACKAGE: '@ohos.deviceInfo.d.ats'
 } as const;
 
 export class SdkComparisonHelper {

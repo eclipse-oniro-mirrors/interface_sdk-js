@@ -19,7 +19,7 @@
  */
 
 /**
- * 模块提供外部密钥管理扩展功能的注册与注销，PIN码认证与认证状态获取等。
+ * 模块提供外部密钥管理扩展功能的注册与注销，PIN码认证与认证状态获取等能力。
  *
  * @syscap SystemCapability.Security.Huks.CryptoExtension
  * @since 22
@@ -164,7 +164,7 @@ declare namespace huksExternalCrypto {
   }
 
   /**
-   * 枚举PIN认证的状态
+   * 表示UKey PIN码管理的状态值的枚举。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @since 22
@@ -180,7 +180,7 @@ declare namespace huksExternalCrypto {
     HUKS_EXT_CRYPTO_PIN_NO_AUTH = 0,
 
     /**
-     * PIN认证成功
+     * UKey PIN认证成功。
      *
      * @syscap SystemCapability.Security.Huks.CryptoExtension
      * @since 22
@@ -188,7 +188,7 @@ declare namespace huksExternalCrypto {
     HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED = 1,
 
     /**
-     * UKey PIN码已锁定
+     * UKey PIN已锁定。
      *
      * @syscap SystemCapability.Security.Huks.CryptoExtension
      * @since 22
@@ -222,7 +222,7 @@ declare namespace huksExternalCrypto {
   }
 
   /**
-   * 详细错误信息
+   * 表示外部密钥操作时，密钥管理扩展返回的详细错误信息。
    *
    * @syscap SystemCapability.Security.Huks.CryptoExtension
    * @stagemodelonly
@@ -231,7 +231,7 @@ declare namespace huksExternalCrypto {
   export interface HuksExternalErrorInfo {
 
     /**
-     * 详细错误码
+     * 密钥管理扩展返回的错误码。非0值：密钥管理扩展返回了详细错误信息，errno为具体错误码。0值：密钥管理扩展未返回详细错误信息，errno为默认值0，开发者应通过接口异常的错误码判断错误原因。
      *
      * @syscap SystemCapability.Security.Huks.CryptoExtension
      * @stagemodelonly
@@ -240,7 +240,7 @@ declare namespace huksExternalCrypto {
     errno: number;
 
     /**
-     * 错误描述
+     * 密钥管理扩展返回的错误描述，长度为0~256字节。该字段的值与errno关联：errno非0时：密钥管理扩展返回的描述，可能为空字符串（由扩展决定）。errno为0时：空字符串。
      *
      * @syscap SystemCapability.Security.Huks.CryptoExtension
      * @stagemodelonly
@@ -269,7 +269,7 @@ declare namespace huksExternalCrypto {
    *     - 其余失败场景返回错误码-1000，成功时返回0。
    *
    * @permission ohos.permission.CRYPTO_EXTENSION_REGISTER
-   * @param { string } providerName - provider名称，最大长度为128。建议包含厂商信息，全局唯一，不要包含个人联系方式等敏感数据。<br>最多支持注册10个provider。
+   * @param { string } providerName - provider名称，最大长度为128字节。建议包含厂商信息，全局唯一，不要包含个人联系方式等敏感数据。<br>最多支持注册10个provider。
    * @param { Array<HuksExternalCryptoParam> } params - 操作时需传入的参数，必选TAG：
    *     [HUKS_EXT_CRYPTO_TAG_ABILITY_NAME]{@link huksExternalCrypto.HuksExternalCryptoTagType}，表示ability的名字，根据业务自己内部定义按
    *     照实际填写。<br>从API版本26.0.0开始，可选TAG：

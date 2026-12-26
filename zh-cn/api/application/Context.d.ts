@@ -254,7 +254,7 @@ declare class Context extends BaseContext {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -275,7 +275,7 @@ declare class Context extends BaseContext {
    *
    * @param { string } moduleName - 模块名。
    * @returns { Context } 模块的上下文。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -293,7 +293,7 @@ declare class Context extends BaseContext {
    * @param { string } bundleName - Bundle名称。
    * @param { string } moduleName - 模块名。
    * @returns { Context } 模块的上下文。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -311,7 +311,7 @@ declare class Context extends BaseContext {
    * @param { string } bundleName - Bundle名称。
    * @param { string } moduleName - 模块名。
    * @returns { resmgr.ResourceManager } 系统HSP模块资源管理对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16400001 - The input bundleName is not a system HSP.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -327,7 +327,7 @@ declare class Context extends BaseContext {
    * [ApplicationContext (应用上下文)]{@link ./ApplicationContext:ApplicationContext}。
    *
    * @returns { ApplicationContext } 应用上下文，提供应用级别的上下文能力，包括应用生命周期管理、环境变量配置等。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -344,7 +344,7 @@ declare class Context extends BaseContext {
    * @param { string } dataGroupID - 原子化服务类型的应用创建时，系统会指定分配唯一Group ID。
    * @param { AsyncCallback<string> } callback - 回调函数。当获取共享目录成功，err为undefined，data为对应的共享目录，如果不存在则返回为空；否则为错误对象。<br>**说明**
    *     ：仅支持应用el2加密级别。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -360,7 +360,7 @@ declare class Context extends BaseContext {
    *
    * @param { string } dataGroupID - 原子化服务类型的应用创建时，系统会指定分配唯一Group ID。
    * @returns { Promise<string> } Promise对象，返回对应的共享目录。如果不存在则返回为空，仅支持应用el2加密级别。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -381,7 +381,7 @@ declare class Context extends BaseContext {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -410,7 +410,7 @@ declare class Context extends BaseContext {
    *
    * @param { long } displayId - 物理屏幕ID。
    * @returns { Context } 带有指定物理屏幕信息的上下文。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly

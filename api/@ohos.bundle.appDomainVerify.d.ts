@@ -38,7 +38,7 @@ declare namespace appDomainVerify {
    * @returns { string[] } Result domains.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - System API accessed by non-system app.
-   * @throws { BusinessError } 401 - Parameter error.
+   * @throws { BusinessError } 401 - [Sync] Parameter error.
    * @throws { BusinessError } 29900001 - Internal error.
    * @syscap SystemCapability.BundleManager.AppDomainVerify
    * @systemapi
@@ -55,7 +55,7 @@ declare namespace appDomainVerify {
    * @returns { string[] } Result bundleNames.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - System API accessed by non-system app.
-   * @throws { BusinessError } 401 - Parameter error.
+   * @throws { BusinessError } 401 - [Sync] Parameter error.
    * @throws { BusinessError } 29900001 - Internal error.
    * @syscap SystemCapability.BundleManager.AppDomainVerify
    * @systemapi

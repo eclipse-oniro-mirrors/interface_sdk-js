@@ -101,7 +101,7 @@ declare namespace formAgent {
    * @param { string } formId - ID of the widget to update.
    * @param { formBindingData.FormBindingData } formBindingData - Data to be used for the update.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - Possible cause IPC connection error. Such as the remote object does not exist.
    * @throws { BusinessError } 16500060 - Possible cause Service State error. Such as the form is recovering.
@@ -122,7 +122,7 @@ declare namespace formAgent {
    * @permission ohos.permission.AGENT_REQUIRE_FORM
    * @returns { Promise<Array<formInfo.PeerFormHostServiceInfo>> } Promise used to return
    *     the peer form host service info list.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
@@ -148,7 +148,7 @@ declare namespace formAgent {
    * @param { formBindingData.FormBindingData } [formBindingData] - Data to be used for the update. By default, no value is passed.
    * @returns { Promise<formInfo.PublishFormCrossDeviceResult > } Promise used to return the result of
    *     publishing the form across device.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @throws { BusinessError } 16501020 - Remote form service is unavailable.

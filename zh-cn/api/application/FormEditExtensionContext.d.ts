@@ -42,7 +42,7 @@ declare class FormEditExtensionContext extends UIExtensionContext {
   *
   * @param { Want } want - 需要拉起的编辑页面信息。必须包含bundleName字段，且parameters中需包含secPageAbilityName。
   * @returns { Promise<AbilityResult> } Promise对象，返回被启动方退出时的结果码和数据。
-  * @throws { BusinessError } 202 - The application is not a system application.
+  * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
   * @throws { BusinessError } 16500050 - An IPC connection error happened.
   * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
   * @throws { BusinessError } 16501000 - An internal functional error occurred.

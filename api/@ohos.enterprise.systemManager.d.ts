@@ -591,7 +591,7 @@ declare namespace systemManager {
     RECENT = 5,
 
     /**
-     * Function key
+     * Modifier key.
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly

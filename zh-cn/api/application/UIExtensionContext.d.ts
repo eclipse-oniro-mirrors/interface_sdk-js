@@ -60,7 +60,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @param { AsyncCallback<void> } callback - 回调函数。当启动UIAbility成功时，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -79,7 +79,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -109,7 +111,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @param { AsyncCallback<void> } callback - 回调函数。当启动UIAbility成功时，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
@@ -126,7 +128,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -157,7 +161,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -176,7 +180,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -216,7 +222,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @returns { Promise<void> } 无返回结果的Promise对象。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -229,7 +235,8 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
@@ -260,7 +267,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @param { AsyncCallback<AbilityResult> } callback - 回调函数，包含返回给拉起方的信息。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -279,7 +286,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -317,7 +326,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @param { AsyncCallback<AbilityResult> } callback - 回调函数，包含返回给拉起方的信息。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
@@ -334,7 +343,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -372,7 +383,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @returns { Promise<AbilityResult> } Promise对象，返回被拉起的UIAbility退出时的返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -391,7 +402,9 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @throws { BusinessError } 16000018 - Redirection to a third-party application is not allowed in API version
    *     greater than 11. [since 12]
-   * @throws { BusinessError } 16000019 - No matching ability is found. [since 12]
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
+   *     [since 12]
    * @throws { BusinessError } 16000069 - The extension cannot start the third party application. [since 12]
    * @throws { BusinessError } 16000070 - The extension cannot start the service. [since 12]
    * @throws { BusinessError } 16000073 - The app clone index is invalid. [since 12]
@@ -432,7 +445,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
@@ -512,7 +525,7 @@ declare class UIExtensionContext extends ExtensionContext {
    *     连接id来断开连接。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -541,7 +554,7 @@ declare class UIExtensionContext extends ExtensionContext {
    *
    * @param { long } connection - 连接的ServiceExtensionAbility的标识Id，即connectServiceExtensionAbility返回的connectionId。
    * @param { AsyncCallback<void> } callback - 回调函数。当断开与ServiceExtensionAbility的连接成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -560,7 +573,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @param { long } connection - 连接的ServiceExtensionAbility的标识Id，即
    *     [connectServiceExtensionAbility]{@link UIExtensionContext#connectServiceExtensionAbility}返回的connectionId。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -588,7 +601,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * 销毁UIExtensionAbility自身，同时关闭对应的窗口界面。使用callback异步回调。
    *
    * @param { AsyncCallback<void> } callback - 回调函数。UIExtensionAbility停止成功时，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -613,7 +626,7 @@ declare class UIExtensionContext extends ExtensionContext {
    *
    * @param { AbilityResult } parameter - 返回给UIExtensionAbility拉起方的信息。
    * @param { AsyncCallback<void> } callback - 回调函数。UIExtensionAbility停止成功时，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -627,7 +640,7 @@ declare class UIExtensionContext extends ExtensionContext {
    *
    * @param { AbilityResult } parameter - 返回给UIExtensionAbility拉起方的信息。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -655,7 +668,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @param { string } appId - 应用的唯一标识，由云端统一分配。
    * @param { AtomicServiceOptions } [options] - 启动原子化服务所携带的参数。
    * @returns { Promise<AbilityResult> } Promise对象。返回给拉起方的信息。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
    * @throws { BusinessError } 16000003 - The specified ID does not exist.
@@ -684,7 +697,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
    *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
@@ -696,7 +709,8 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -720,7 +734,7 @@ declare class UIExtensionContext extends ExtensionContext {
    *     [UIServiceProxy]{@link ./application/UIServiceProxy:UIServiceProxy}对象，借助该对象可以往UIServiceExtensionAbility发送数据。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
    *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
@@ -745,7 +759,7 @@ declare class UIExtensionContext extends ExtensionContext {
    *
    * @param { UIServiceProxy } proxy -    *     [connectUIServiceExtensionAbility]{@link UIExtensionContext#connectUIServiceExtensionAbility}返回的Proxy。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -764,7 +778,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -775,7 +789,8 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -805,7 +820,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -816,7 +831,8 @@ declare class UIExtensionContext extends ExtensionContext {
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000012 - The application is controlled.
    * @throws { BusinessError } 16000013 - The application is controlled by EDM.
-   * @throws { BusinessError } 16000019 - No matching ability is found.
+   * @throws { BusinessError } 16000019 - No matching ability is found. Check whether the target application is
+   *     installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16200001 - The caller has been released.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -840,7 +856,7 @@ declare class UIExtensionContext extends ExtensionContext {
    * @param { boolean } isForbidden - 设置是否禁止[UIExtensionAbility]{@link @ohos.app.ability.UIExtensionAbility:UIExtensionAbility}
    *     拉起的页面被使用方的页面覆盖。true表示禁止，false表示允许。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi

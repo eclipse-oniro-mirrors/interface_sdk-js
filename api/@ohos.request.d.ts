@@ -345,7 +345,8 @@ declare namespace request {
    * @param { AsyncCallback<DownloadTask> } callback - Callback used to return the result. If the operation is
    *     successful, **err** is **undefined** and **data** is the **DownloadTask** object obtained. Otherwise, **err**
    *     is an error object.
-   * @throws { BusinessError } 201 - The permissions check fails.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @syscap SystemCapability.MiscServices.Download
    * @FAModelOnly
    * @since 6 dynamiconly
@@ -373,11 +374,12 @@ declare namespace request {
    * @param { AsyncCallback<DownloadTask> } callback - Callback used to return the result. If the operation is
    *     successful, **err** is **undefined** and **data** is the **DownloadTask** object obtained. Otherwise, **err**
    *     is an error object.
-   * @throws { BusinessError } 201 - The permissions check fails.
-   * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-   *     <br> 1. Missing mandatory parameters.
-   *     <br> 2. Incorrect parameter type.
-   *     <br> 3. Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 13400001 - Invalid file or file system error.
    * @throws { BusinessError } 13400002 - File path not supported or invalid.
    * @throws { BusinessError } 13400003 - Task service ability error.
@@ -394,7 +396,8 @@ declare namespace request {
    * @permission ohos.permission.INTERNET
    * @param { DownloadConfig } config - Download configuration.
    * @returns { Promise<DownloadTask> } Promise used to return the **DownloadTask** object.
-   * @throws { BusinessError } 201 - The permissions check fails.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @syscap SystemCapability.MiscServices.Download
    * @FAModelOnly
    * @since 6 dynamiconly
@@ -420,11 +423,12 @@ declare namespace request {
    * @param { BaseContext } context - Application-based context.
    * @param { DownloadConfig } config - Download configuration.
    * @returns { Promise<DownloadTask> } Promise used to return the **DownloadTask** object.
-   * @throws { BusinessError } 201 - The permissions check fails.
-   * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-   *     <br> 1. Missing mandatory parameters.
-   *     <br> 2. Incorrect parameter type.
-   *     <br> 3. Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 13400001 - Invalid file or file system error.
    * @throws { BusinessError } 13400002 - File path not supported or invalid.
    * @throws { BusinessError } 13400003 - Task service ability error.
@@ -443,7 +447,8 @@ declare namespace request {
    * @param { AsyncCallback<UploadTask> } callback - Callback used to return the **UploadTask** object. If the operation
    *     is successful, **err** is **undefined**, and **data** is the **UploadTask** object obtained. Otherwise, **err**
    *     is an error object.
-   * @throws { BusinessError } 201 - The permissions check fails.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @syscap SystemCapability.MiscServices.Upload
    * @FAModelOnly
    * @since 6 dynamiconly
@@ -469,11 +474,12 @@ declare namespace request {
    * @param { AsyncCallback<UploadTask> } callback - Callback used to return the **UploadTask** object. If the operation
    *     is successful, **err** is **undefined**, and **data** is the **UploadTask** object obtained. Otherwise, **err**
    *     is an error object.
-   * @throws { BusinessError } 201 - The permissions check fails.
-   * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-   *     <br> 1. Missing mandatory parameters.
-   *     <br> 2. Incorrect parameter type.
-   *     <br> 3. Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 13400002 - File path not supported or invalid.
    * @syscap SystemCapability.MiscServices.Upload
    * @crossplatform [since 10]
@@ -488,7 +494,8 @@ declare namespace request {
    * @permission ohos.permission.INTERNET
    * @param { UploadConfig } config - Upload configurations.
    * @returns { Promise<UploadTask> } Promise used to return the **UploadTask** object.
-   * @throws { BusinessError } 201 - The permissions check fails.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @syscap SystemCapability.MiscServices.Upload
    * @FAModelOnly
    * @since 6 dynamiconly
@@ -512,11 +519,12 @@ declare namespace request {
    * @param { BaseContext } context - Application-based context.
    * @param { UploadConfig } config - Upload configurations.
    * @returns { Promise<UploadTask> } Promise used to return the **UploadTask** object.
-   * @throws { BusinessError } 201 - The permissions check fails.
-   * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-   *     <br> 1. Missing mandatory parameters.
-   *     <br> 2. Incorrect parameter type.
-   *     <br> 3. Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified.
+   *     <br>2. Incorrect parameter types.
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 13400002 - File path not supported or invalid.
    * @syscap SystemCapability.MiscServices.Upload
    * @crossplatform [since 10]
@@ -835,10 +843,10 @@ declare namespace request {
      * @param { function } callback - Callback used to return the size of the uploaded file and the total size of the
      *     file to upload, in bytes. If the server uses the chunk mode for data transmission and the total file size
      *     cannot be obtained from the request header, the value of **totalSize** is treated as **-1**.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 6 dynamic
@@ -860,10 +868,10 @@ declare namespace request {
      * @param { 'progress' } type - Event type.<br>- **'progress'**: download progress.
      * @param { function } [callback] - Callback to unregister. If this parameter is not specified, all callbacks of the
      *     current type will be unregistered.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 6 dynamic
@@ -885,10 +893,10 @@ declare namespace request {
      * @param { 'complete' | 'pause' | 'remove' } type - Event type.<br>- **'complete'**: download task completion.<br>-
      *     **'pause'**: download task pause.<br>- **'remove'**: download task removal.
      * @param { function } callback - Callback used to return the result.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 7 dynamic
@@ -929,10 +937,10 @@ declare namespace request {
      *     **'pause'**: download task pause.<br>- **'remove'**: download task removal.
      * @param { function } [callback] - Callback to unregister. If this parameter is not specified, all callbacks of the
      *     current type will be unregistered.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 7 dynamic
@@ -974,10 +982,10 @@ declare namespace request {
      *     see
      *     [Download Error Codes](docroot://reference/apis-basic-services-kit/js-apis-request.md#constants)
      *     .
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 7 dynamic
@@ -1001,10 +1009,10 @@ declare namespace request {
      *     current type will be unregistered.For details about the error codes, see
      *     [Download Error Codes](docroot://reference/apis-basic-services-kit/js-apis-request.md#constants)
      *     .
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 7 dynamic
@@ -1026,7 +1034,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<boolean> } callback - Callback used to return the result. The value **true** indicates
      *     that the operation is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 6 dynamiconly
      * @deprecated since 9
@@ -1040,7 +1049,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the operation
      *     is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 6 dynamiconly
      * @deprecated since 9
@@ -1054,7 +1064,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -1067,7 +1078,8 @@ declare namespace request {
      *
      * @permission ohos.permission.INTERNET
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -1081,7 +1093,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -1094,7 +1107,8 @@ declare namespace request {
      *
      * @permission ohos.permission.INTERNET
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -1109,7 +1123,8 @@ declare namespace request {
      * @param { AsyncCallback<DownloadInfo> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined** and **data** is the **DownloadInfo** object obtained. Otherwise, **err**
      *     is an error object.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -1122,7 +1137,8 @@ declare namespace request {
      *
      * @permission ohos.permission.INTERNET
      * @returns { Promise<DownloadInfo> } Promise used to return the **DownloadInfo** object.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -1136,7 +1152,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<string> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined** and data is the **MimeType** object obtained. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -1149,7 +1166,8 @@ declare namespace request {
      *
      * @permission ohos.permission.INTERNET
      * @returns { Promise<string> } Promise used to return the MIME type of a download task.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @since 7 dynamiconly
      * @deprecated since 9
@@ -1168,7 +1186,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<boolean> } callback - Callback used to return the result. The value **true** indicates
      *     that the operation is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1187,7 +1206,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the operation
      *     is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1207,7 +1227,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<boolean> } callback - Callback used to return the result. The value **true** indicates
      *     that the operation is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1227,7 +1248,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the operation
      *     is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1246,7 +1268,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<boolean> } callback - Callback used to return the result. The value **true** indicates
      *     that the operation is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1265,7 +1288,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the operation
      *     is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1285,7 +1309,8 @@ declare namespace request {
      * @param { AsyncCallback<DownloadInfo> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined** and **data** is the **DownloadInfo** object obtained. Otherwise, **err**
      *     is an error object.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1303,7 +1328,8 @@ declare namespace request {
      *
      * @permission ohos.permission.INTERNET
      * @returns { Promise<DownloadInfo> } Promise used to return a **DownloadInfo** object.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1323,7 +1349,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<string> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined** and data is the **MimeType** object obtained. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1342,7 +1369,8 @@ declare namespace request {
      *
      * @permission ohos.permission.INTERNET
      * @returns { Promise<string> } Promise used to return the MIME type of a download task.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Download
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1620,10 +1648,10 @@ declare namespace request {
      * @param { 'progress' } type - Event type. The value is fixed at **'progress'**, indicating upload progress.
      * @param { function } callback - Callback used to return the size of the uploaded file and the total size of the
      *     file to upload, in bytes.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Upload
      * @crossplatform [since 10]
      * @since 6 dynamic
@@ -1645,10 +1673,10 @@ declare namespace request {
      * @param { 'progress' } type - Event type.<br>- **'progress'**: upload progress.
      * @param { function } [callback] - Callback to unregister. If this parameter is not specified, all callbacks of the
      *     current type will be unregistered.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Upload
      * @crossplatform [since 10]
      * @since 6 dynamic
@@ -1670,10 +1698,10 @@ declare namespace request {
      *
      * @param { 'headerReceive' } type - Event type.<br>- **'headerReceive'**: The HTTP request receives a response.
      * @param { function } callback - Callback used to return the response content.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Upload
      * @crossplatform [since 10]
      * @since 7 dynamic
@@ -1695,10 +1723,10 @@ declare namespace request {
      * @param { 'headerReceive' } type - Event type.<br>- **'headerReceive'**: The HTTP request receives a response.
      * @param { function } [callback] - Callback to unregister. If this parameter is not specified, all callbacks of the
      *     current type will be unregistered.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Upload
      * @crossplatform [since 10]
      * @since 7 dynamic
@@ -1719,10 +1747,10 @@ declare namespace request {
      *
      * @param { 'complete' | 'fail' } type - Type of the event to subscribe to.
      * @param { Callback<Array<TaskState>> } callback - Callback used to return the state of the upload task.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Upload
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1754,10 +1782,10 @@ declare namespace request {
      *     upload task failure.
      * @param { Callback<Array<TaskState>> } [callback] - Callback to unregister. If this parameter is not specified,
      *     all callbacks of the current type will be unregistered.
-     * @throws { BusinessError } 401 - The parameters check fails. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed. [since 12]
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed. [since 12]
      * @syscap SystemCapability.MiscServices.Upload
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1788,7 +1816,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<boolean> } callback - Callback used to return the result. The value **true** indicates
      *     that the operation is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Upload
      * @since 6 dynamiconly
      * @deprecated since 9
@@ -1802,7 +1831,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the operation
      *     is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Upload
      * @since 6 dynamiconly
      * @deprecated since 9
@@ -1821,7 +1851,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @param { AsyncCallback<boolean> } callback - Callback used to return the result. The value **true** indicates
      *     that the operation is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Upload
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -1840,7 +1871,8 @@ declare namespace request {
      * @permission ohos.permission.INTERNET
      * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the operation
      *     is successful; **false** indicates the opposite.
-     * @throws { BusinessError } 201 - The permissions check fails.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @syscap SystemCapability.MiscServices.Upload
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -3480,10 +3512,10 @@ declare namespace request {
        *
        * @param { 'progress' } event - Event type.<br>- **'progress'**: task progress.
        * @param { function } callback - Callback to be invoked when the specified event occurs.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @throws { BusinessError } 21900005 - task mode error. [since 10 - 10]
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 11]
@@ -3492,9 +3524,17 @@ declare namespace request {
        */
       on(event: 'progress', callback: (progress: Progress) => void): void;
       /**
-       * Enables the specified callback.
+       * Subscribes to task progress change events. This API uses an asynchronous callback to return the result.
        *
-       * @param { ProgressCallback } callback - callback function with a `Progress` argument.
+       * The callback is invoked while the task is being executed (for example, during an upload or download),
+       * each time the task progress changes (for example, when the processed data size changes). It is not
+       * invoked before the task starts, nor after the task is completed, fails, or is removed. To listen for
+       * these events, use
+       * [onCompleted]{@link onCompleted(callback: ProgressCallback)}, [onFailed]{@link onFailed(callback: ProgressCallback)},
+       * or [onRemove]{@link onRemove(callback: ProgressCallback)}.
+       *
+       * @param { ProgressCallback } callback - Callback invoked when the task progress changes during task
+       *     execution. The `Progress` argument carries the current task progress.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @since 23 static
        */
@@ -3511,10 +3551,10 @@ declare namespace request {
        * @param { 'progress' } event - Event type.<br>- **'progress'**: task progress.
        * @param { function } callback - Callback to be invoked when the specified event occurs. If this parameter is not
        *     specified, all callbacks of the task progress events are unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @throws { BusinessError } 21900005 - task mode error. [since 10 - 10]
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 11]
@@ -3541,10 +3581,10 @@ declare namespace request {
        *
        * @param { 'completed' } event - Event type.<br>- **'completed'**: task completion.
        * @param { function } callback - Callback to be invoked when the specified event occurs.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @throws { BusinessError } 21900005 - task mode error. [since 10 - 10]
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 11]
@@ -3572,10 +3612,10 @@ declare namespace request {
        * @param { 'completed' } event - Event type.<br>- **'completed'**: task completion.
        * @param { function } callback - Callback to be invoked when the specified event occurs. If this parameter is not
        *     specified, all callbacks of the task completion events are unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @throws { BusinessError } 21900005 - Operation with wrong task mode. [since 10 - 10]
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 11]
@@ -3604,10 +3644,10 @@ declare namespace request {
        *
        * @param { 'failed' } event - Event type.<br>- **'failed'**: task failure.
        * @param { function } callback - Callback to be invoked when the specified event occurs.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @throws { BusinessError } 21900005 - Operation with wrong task mode. [since 10 - 10]
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 11]
@@ -3635,10 +3675,10 @@ declare namespace request {
        * @param { 'failed' } event - Event type.<br>- **'failed'**: task failure.
        * @param { function } callback - Callback to be invoked when the specified event occurs. If this parameter is not
        *     specified, all callbacks of the task failure events are unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @throws { BusinessError } 21900005 - Operation with wrong task mode. [since 10 - 10]
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 11]
@@ -3665,10 +3705,10 @@ declare namespace request {
        *
        * @param { 'pause' } event - Event type.<br>- **'pause'**: task pause.
        * @param { function } callback - Callback to be invoked when the specified event occurs.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 20]
        * @since 11 dynamic
@@ -3694,10 +3734,10 @@ declare namespace request {
        * @param { 'pause' } event - Event type.<br>- **'pause'**: task pause.
        * @param { function } callback - Callback to be invoked when the specified event occurs. If this parameter is not
        *     specified, all callbacks of the task pause events are unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 20]
        * @since 11 dynamic
@@ -3722,10 +3762,10 @@ declare namespace request {
        *
        * @param { 'resume' } event - Event type.<br>- **'resume'**: task resume.
        * @param { function } callback - Callback to be invoked when the specified event occurs.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 20]
        * @since 11 dynamic
@@ -3751,10 +3791,10 @@ declare namespace request {
        * @param { 'resume' } event - Event type.<br>- **'resume'**: task resume.
        * @param { function } callback - Callback to be invoked when the specified event occurs. If this parameter is not
        *     specified, all callbacks of the task resume events are unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 20]
        * @since 11 dynamic
@@ -3779,10 +3819,10 @@ declare namespace request {
        *
        * @param { 'remove' } event - Event type.<br>- **'remove'**: task removal.
        * @param { function } callback - Callback to be invoked when the specified event occurs.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 20]
        * @since 11 dynamic
@@ -3808,10 +3848,10 @@ declare namespace request {
        * @param { 'remove' } event - Event type.<br>- **'remove'**: task removal.
        * @param { function } callback - Callback to be invoked when the specified event occurs. If this parameter is not
        *     specified, all callbacks of the task removal events are unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Mandatory parameters are left unspecified.
-       *     <br> 2. Incorrect parameter types.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 20]
        * @since 11 dynamic
@@ -3837,10 +3877,10 @@ declare namespace request {
        * @param { 'response' } event - Event type.<br>- **'response'**: task response.
        * @param { Callback<HttpResponse> } callback - Callback used to return the data structure of the task response
        *     header.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 20]
        * @atomicservice
@@ -3867,10 +3907,10 @@ declare namespace request {
        * @param { 'response' } event - Event type.<br>- **response**: task response.
        * @param { Callback<HttpResponse> } callback - Callback to unregister. If this parameter is not specified, all
        *     callbacks of the current type will be unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @crossplatform [since 20]
        * @atomicservice
@@ -3896,10 +3936,10 @@ declare namespace request {
        *
        * @param { 'faultOccur' } event - Event type.<br>- **'faultOccur'**: task failure.
        * @param { Callback<Faults> } callback - Callback used to return the failure cause of the task.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @since 20 dynamic
        */
@@ -3926,10 +3966,10 @@ declare namespace request {
        * @param { 'faultOccur' } event - Event type.<br>- **'faultOccur'**: task failure.
        * @param { Callback<Faults> } callback - Callback to unregister. If this parameter is not specified, all
        *     callbacks of the current type will be unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @since 20 dynamic
        */
@@ -3953,10 +3993,10 @@ declare namespace request {
        *
        * @param { 'wait' } event - Event type.<br>- 'wait': The task is waiting.
        * @param { Callback<WaitingReason> } callback - Callback used to return the waiting reason of the task.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @since 20 dynamic
        */
@@ -3983,10 +4023,10 @@ declare namespace request {
        * @param { 'wait' } event - Event type.<br>- 'wait': The task is waiting.
        * @param { Callback<WaitingReason> } callback - Callback to unregister. If this parameter is not specified, all
        *     callbacks of the current type will be unregistered.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @since 20 dynamic
        */
@@ -4016,7 +4056,8 @@ declare namespace request {
        * @permission ohos.permission.INTERNET
        * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
        *     **err** is **undefined**. Otherwise, **err** is an error object.
-       * @throws { BusinessError } 201 - Permission denied.
+       * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+       *     required to call the API.
        * @throws { BusinessError } 13400003 - Task service ability error.
        * @throws { BusinessError } 21900007 - Operation with wrong task state.
        * @syscap SystemCapability.Request.FileTransferAgent
@@ -4042,7 +4083,8 @@ declare namespace request {
        *
        * @permission ohos.permission.INTERNET
        * @returns { Promise<void> } Promise that returns no value.
-       * @throws { BusinessError } 201 - Permission denied.
+       * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+       *     required to call the API.
        * @throws { BusinessError } 13400003 - Task service ability error.
        * @throws { BusinessError } 21900007 - Operation with wrong task state.
        * @syscap SystemCapability.Request.FileTransferAgent
@@ -4089,7 +4131,8 @@ declare namespace request {
        * @permission ohos.permission.INTERNET
        * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
        *     **err** is **undefined**. Otherwise, **err** is an error object.
-       * @throws { BusinessError } 201 - Permission denied.
+       * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+       *     required to call the API.
        * @throws { BusinessError } 13400003 - Task service ability error.
        * @throws { BusinessError } 21900005 - Operation with wrong task mode. [since 10 - 10]
        * @throws { BusinessError } 21900007 - Operation with wrong task state.
@@ -4104,7 +4147,8 @@ declare namespace request {
        *
        * @permission ohos.permission.INTERNET
        * @returns { Promise<void> } Promise that returns no value.
-       * @throws { BusinessError } 201 - Permission denied.
+       * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+       *     required to call the API.
        * @throws { BusinessError } 13400003 - Task service ability error.
        * @throws { BusinessError } 21900005 - Operation with wrong task mode. [since 10 - 10]
        * @throws { BusinessError } 21900007 - Operation with wrong task state.
@@ -4153,10 +4197,10 @@ declare namespace request {
        *     16384 bytes. The value cannot be less than the minimum speed value specified by
        *     [MinSpeed]{@link request.agent.MinSpeed}.
        * @returns { Promise<void> } Promise that returns no value.
-       * @throws { BusinessError } 401 - Parameter error. Possible causes:
-       *     <br> 1. Missing mandatory parameters.
-       *     <br> 2. Incorrect parameter type.
-       *     <br> 3. Parameter verification failed.
+       * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+       *     <br>1. Mandatory parameters are left unspecified.
+       *     <br>2. Incorrect parameter types.
+       *     <br>3. Parameter verification failed.
        * @throws { BusinessError } 13400003 - Task service ability error.
        * @syscap SystemCapability.Request.FileTransferAgent
        * @since 18 dynamic
@@ -4180,11 +4224,12 @@ declare namespace request {
      * @param { Config } config - Task configuration.
      * @param { AsyncCallback<Task> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined** and **data** is the **Task** object obtained. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400001 - Invalid file or file system error.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900004 - The application task queue is full.
@@ -4211,11 +4256,12 @@ declare namespace request {
      * @param { BaseContext } context - Application-based context.
      * @param { Config } config - Task configuration.
      * @returns { Promise<Task> } Promise used to return the created task.
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400001 - Invalid file or file system error.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900004 - The application task queue is full.
@@ -4235,10 +4281,10 @@ declare namespace request {
      * @param { string } id - Task ID.
      * @param { string } token - Token for task query. The default value is empty.
      * @returns { Promise<Task> } Promise used to return the created task.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4255,9 +4301,6 @@ declare namespace request {
      * @param { string } id - Task ID.
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4275,9 +4318,6 @@ declare namespace request {
      *
      * @param { string } id - Task ID.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4295,9 +4335,6 @@ declare namespace request {
      * @param { AsyncCallback<TaskInfo> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined** and **data** is the **TaskInfo** object obtained. Otherwise, **err** is an error
      *     object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4312,9 +4349,6 @@ declare namespace request {
      *
      * @param { string } id - Task ID.
      * @returns { Promise<TaskInfo> } Promise used to return the **TaskInfo** object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4333,10 +4367,10 @@ declare namespace request {
      * @param { AsyncCallback<TaskInfo> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined** and **data** is the **TaskInfo** object obtained. Otherwise, **err** is an error
      *     object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4352,10 +4386,10 @@ declare namespace request {
      * @param { string } id - Task ID.
      * @param { string } token - Token for task query.
      * @returns { Promise<TaskInfo> } Promise used to return the **TaskInfo** object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4373,9 +4407,10 @@ declare namespace request {
      *
      * @param { AsyncCallback<Array<string>> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined** and **data** is the task ID. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Incorrect parameter type.
-     *     <br> 2. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @crossplatform [since 11]
@@ -4392,9 +4427,10 @@ declare namespace request {
      * @param { Filter } filter - Filter criteria.
      * @param { AsyncCallback<Array<string>> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined** and **data** is the task ID. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Incorrect parameter type.
-     *     <br> 2. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @crossplatform [since 11]
@@ -4410,9 +4446,10 @@ declare namespace request {
      *
      * @param { Filter } filter - Filter criteria. The default value is empty.
      * @returns { Promise<Array<string>> } Promise used to return the task IDs that meet the filter criteria.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Incorrect parameter type.
-     *     <br> 2. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @crossplatform [since 11]
@@ -4429,12 +4466,10 @@ declare namespace request {
      * @param { string } id the task id.
      * @param { AsyncCallback<TaskInfo> } callback callback function with a `TaskInfo` argument for informations of the
      *     current task.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @throws { BusinessError } 202 - permission verification failed, application which is not a system application
      *     uses system API.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4450,12 +4485,10 @@ declare namespace request {
      * @permission ohos.permission.DOWNLOAD_SESSION_MANAGER or ohos.permission.UPLOAD_SESSION_MANAGER
      * @param { string } id the task id.
      * @returns { Promise<TaskInfo> } the promise returned by the function.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @throws { BusinessError } 202 - permission verification failed, application which is not a system application
      *     uses system API.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900006 - Task removed or not found.
      * @syscap SystemCapability.Request.FileTransferAgent
@@ -4503,10 +4536,10 @@ declare namespace request {
      *
      * @param { GroupConfig } config - Group options for a download task.
      * @returns { Promise<string> } Promise used to return the ID of the created group.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @syscap SystemCapability.Request.FileTransferAgent
      * @since 15 dynamic
@@ -4522,10 +4555,10 @@ declare namespace request {
      * @param { string } gid - Target group ID.
      * @param { string[] } tids - List of task IDs to attach.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900005 - Operation with wrong task mode.
      * @throws { BusinessError } 21900006 - Task removed or not found.
@@ -4548,10 +4581,10 @@ declare namespace request {
      *     [request.agent.createGroup]{@link request.agent.createGroup(config: GroupConfig)}
      *     API.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Missing mandatory parameters.
-     *     <br> 2. Incorrect parameter type.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13400003 - Task service ability error.
      * @throws { BusinessError } 21900008 - Group deleted or not found.
      * @syscap SystemCapability.Request.FileTransferAgent

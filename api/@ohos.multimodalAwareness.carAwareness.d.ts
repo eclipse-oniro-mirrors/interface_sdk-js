@@ -14,7 +14,7 @@
  */
 
 /**
- * @file Car awareness
+ * @file Car Awareness
  * @kit MultimodalAwarenessKit
  */
 import { Callback } from './@ohos.base';
@@ -124,7 +124,35 @@ declare namespace carAwareness {
      * @stagemodelonly
      * @since 26.0.1
      */
-    OCCUPANT_SENSE = 'OccupantSense'
+	OCCUPANT_SENSE = 'OccupantSense',
+    /**
+     * Passenger dangerous behavior recognition capability, supporting the identification of dangerous behavior such as
+     * the head and hand of the occupant out of the window.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    DANGEROUS_BEHAVIOR = 'DangerousBehavior',
+    /**
+     * Passenger body size recognition capability, supporting the recognition of the sitting posture of the occupants in
+     * the vehicle, upper body height, shoulder width, etc.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    OCCUPANT_BODYSHAPE = 'OccupantBodyshape',
+    /**
+     * The gesture sensing capability can recognize the screen actions of multiple people in a single row.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    MULTI_SPATIAL_MOTION = 'MultiSpatialMotion'
   }
 
   /**
@@ -144,6 +172,15 @@ declare namespace carAwareness {
      * @since 26.0.1
      */
     timestamp: number;
+	
+	/**
+     * Recognizes the arm ID of the air gesture, which can be used to distinguish different arms.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    handId: number;
 
     /**
      * X-axis coordinate of the hand on the screen.
@@ -165,10 +202,10 @@ declare namespace carAwareness {
 
     /**
      * Gesture event type.
-     * - 1: invalid
-     * 0: ready
-     * 1: move
-     * 2: tap.
+     * <br>-1: Invalid.
+     * <br>0: Ready.
+     * <br>1: Move.
+     * <br>2: Tap.
      *
      * @syscap SystemCapability.MultimodalAwareness.CarAwareness
      * @stagemodelonly
@@ -178,9 +215,10 @@ declare namespace carAwareness {
   }
 
   /**
-   * Subscribes to spatial motion awareness results. If the device does not support this capability, error code 34000002
-   * is thrown. You can obtain the supported capabilities by calling the getAllCapabilityList method. The data is
-   * returned asynchronously through the callback.
+   * This API is used to subscribe to the gesture perception result. This API is used when the scenario is to recognize
+   * a single person. If the device does not support the capability, the 34000002 error code is displayed. You can
+   * invoke the getAllCapabilityList interface to query the available capabilities of the device. Data is returned
+   * asynchronously through callback.
    *
    * @permission ohos.permission.vehicle.MMA_SPATIALACTION
    * @param { Callback<SpatialMotionInfo> } callback - Callback invoked to return the spatial motion awareness data.
@@ -210,6 +248,41 @@ declare namespace carAwareness {
   function offSpatialMotion(callback?: Callback<SpatialMotionInfo>): void;
 
   /**
+   * This API is used to subscribe to the gesture perception result. This API is used when multiple users are
+   * identified. If the device does not support the capability, the error code 34000002 is displayed. You can invoke the
+   * getAllCapabilityList interface to query the available capabilities of the device. Data is returned asynchronously
+   * through callback.
+   *
+   * @permission ohos.permission.vehicle.MMA_SPATIALACTION
+   * @param { Callback<SpatialMotionInfo[]> } callback - Callback function, which is used to return the space
+   *     gesture perception data.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @throws { BusinessError } 34000002 - Specific capability not supported.
+   * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function onMultiSpatialMotion(callback: Callback<SpatialMotionInfo[]>): void;
+ 
+  /**
+   * This interface is used to unsubscribe from the result of space gestures.
+   *
+   * @permission ohos.permission.vehicle.MMA_SPATIALACTION
+   * @param { Callback<SpatialMotionInfo[]> } [callback] - Callback function. If the specified callback is
+   *     transferred, the corresponding listener is deregistered. If the specified callback is not transferred, all
+   *     listeners are deregistered.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @syscap SystemCapability.MultimodalAwareness.CarAwareness
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function offMultiSpatialMotion(callback?: Callback<SpatialMotionInfo[]>): void;
+
+  /**
    * Interface for real-time weather response info.
    *
    * @syscap SystemCapability.MultimodalAwareness.CarAwareness
@@ -229,14 +302,14 @@ declare namespace carAwareness {
 
     /**
      * Weather status.
-     * - 1: Invalid
-     * 0: Other
-     * 1: Fog
-     * 2: Dense fog
-     * 3: Snow
-     * 4: Heavy snow
-     * 5: Rain
-     * 6: Heavy rain.
+     * <br>-1: Invalid.
+     * <br>0: Other.
+     * <br>1: Fog.
+     * <br>2: Dense fog.
+     * <br>3: Snow.
+     * <br>4: Heavy snow.
+     * <br>5: Rain.
+     * <br>6: Heavy rain.
      *
      * @syscap SystemCapability.MultimodalAwareness.CarAwareness
      * @stagemodelonly
@@ -301,10 +374,10 @@ declare namespace carAwareness {
 
     /**
      * Refueling status.
-     * - 1: invalid
-     * 0: idle (refueling is not started)
-     * 1: refueling started
-     * 2: refueling finished.
+     * <br>-1: Invalid.
+     * <br>0: Idle (refueling is not started).
+     * <br>1: Refueling started.
+     * <br>2: Refueling finished.
      *
      * @syscap SystemCapability.MultimodalAwareness.CarAwareness
      * @stagemodelonly
@@ -484,10 +557,8 @@ declare namespace carAwareness {
    * Updates the voice zone information for spatial action awareness.
    *
    * @permission ohos.permission.vehicle.MMA_SPATIALACTION
-   * @param { number } zone - Voice zone ID.
-   *     3: rear left
-   *     4: rear right
-   *     The value must be an integer.
+   * @param { number } zone - Voice zone ID. 1: left of a row; 2: right of a row; 3: back of the left; 4: back of
+   *     the right. The value must be an integer.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

@@ -4195,9 +4195,13 @@ declare namespace window {
    *     [getWindowProperties]{@link @ohos.window:window.Window.getWindowProperties}方法获取窗口ID。当传入的windowId数组存在以下任一情况时，返回错误码401：
    *     windowId为null或undefined；windowId中存在重复值；windowId的数量超过512个；windowId中任一元素小于等于0；windowId中任一元素大于0但不存在对应窗口。
    * @param { WindowSnapshotConfiguration } config - 获取窗口截图时的配置信息。
-   * @returns { Promise<Array<image.PixelMap | undefined>> } Promise对象。截图的PixelMap列表，按传入的窗口ID数组的顺序排列。当窗口ID合法但无法找到对应的主窗口时
-   *     ，返回401。
+   * @returns { Promise<Array<image.PixelMap | undefined>> } Promise对象。截图的PixelMap列表，按传入的窗口ID数组的顺序排列。
+   *     当窗口ID合法但无法找到对应的主窗口时，返回错误码401。
    * @throws { BusinessError } 201 - Permission verification failed.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
    *     capabilities.
    * @throws { BusinessError } 1300003 - This window manager service works abnormally.
@@ -5539,6 +5543,7 @@ declare namespace window {
      * 如果WindowPosition.TOP，则当前窗口将位于所有应用程序主窗口的顶部。
      * 如果WindowPosition.BOTTOM，则当前窗口将位于所有应用程序主窗口的底部。
      *
+     * @permission ohos.permission.CONTROL_DEVICE
      * @default WindowPosition.TOP
      * @syscap SystemCapability.Window.SessionManager
      * @stagemodelonly
@@ -12846,6 +12851,36 @@ declare namespace window {
      * @since 23 static
      */
     setParentWindow(windowId: int): Promise<void>;
+
+    /**
+     * 将当前子窗口绑定到同一应用不同进程的主窗口下。绑定后，子窗口跟随主窗口的生命周期(显示、隐藏和销毁)。
+     *
+     * UIExtension创建的子窗口、独立子窗口不支持此API。
+     *
+     * @param { int } parentWindowId - 父窗口ID，必须为同应用其他进程创建的主窗。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 1300002 - This window state is abnormal. Possible cause:
+     *     <br>1. The window is not created or destroyed;
+     *     <br>2. Internal task error.
+     * @throws { BusinessError } 1300003 - This window manager service works abnormally.
+     * @throws { BusinessError } 1300004 - Unauthorized operation. Possible cause:
+     *     The caller is not a subwindow, or the subwindow is an independent subwindow or a
+     *     UIExtension subwindow.
+     * @throws { BusinessError } 1300009 - The parent window is invalid. Possible cause:
+     *     <br>1. The parent window does not exist or has been destroyed;
+     *     <br>2. The parent window is in the same process as the subwindow;
+     *     <br>3. The parent window is not a main window, or does not belong to the same application as the subwindow
+     *     application with the subwindow;
+     *     <br>4. The previous parent window of the subwindow has been destroyed.
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bindWindowCrossProcess(parentWindowId: int): Promise<void>;
 
     /**
      * 获取子窗口的父窗口。

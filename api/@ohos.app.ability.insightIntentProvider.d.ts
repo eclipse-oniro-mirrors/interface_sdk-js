@@ -158,7 +158,7 @@ declare namespace insightIntentProvider {
   }
 
   /**
-   * Registers a listener for insight intent execute.
+   * Registers a listener for insight intent execute. The callback is invoked before the insight intent is executed.
    *
    * @param { InsightIntentExecutionCallBack } callback - The insight intent execution callback.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core

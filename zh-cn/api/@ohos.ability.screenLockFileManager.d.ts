@@ -175,7 +175,7 @@ declare namespace screenLockFileManager {
    * @returns { AccessStatus } 锁屏下敏感数据访问权限的申请状态。
    * @throws { BusinessError } 201 - Permission verification failed, usually returned by VerifyAccessToken.
    * @throws { BusinessError } 202 - Permission verification failed, application which is not a system application uses system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameter is left unspecified. 2. Incorrect parameter types.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameter is left unspecified. 2. Incorrect parameter types.
    * @throws { BusinessError } 801 - The specified SystemCapability name was not found.
    * @throws { BusinessError } 29300001 - Invalid DataType.
    * @throws { BusinessError } 29300002 - The system ability works abnormally.
@@ -214,7 +214,7 @@ declare namespace screenLockFileManager {
    * @returns { ReleaseStatus } 锁屏下敏感数据访问权限的释放状态。
    * @throws { BusinessError } 201 - Permission verification failed, usually returned by VerifyAccessToken.
    * @throws { BusinessError } 202 - Permission verification failed, application which is not a system application uses system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameter is left unspecified. 2. Incorrect parameter types.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameter is left unspecified. 2. Incorrect parameter types.
    * @throws { BusinessError } 801 - The specified SystemCapability name was not found.
    * @throws { BusinessError } 29300001 - Invalid DataType.
    * @throws { BusinessError } 29300002 - The system ability works abnormally.
@@ -247,7 +247,7 @@ declare namespace screenLockFileManager {
    * @returns { KeyStatus } 锁屏下敏感数据密钥的状态。
    * @throws { BusinessError } 201 - Permission verification failed, usually returned by VerifyAccessToken.
    * @throws { BusinessError } 202 - Permission verification failed, application which is not a system application uses system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameter is left unspecified. 2. Incorrect parameter types.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameter is left unspecified. 2. Incorrect parameter types.
    * @throws { BusinessError } 801 - The specified SystemCapability name was not found.
    * @throws { BusinessError } 29300001 - Invalid DataType.
    * @throws { BusinessError } 29300002 - The system ability works abnormally.

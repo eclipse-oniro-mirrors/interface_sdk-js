@@ -9140,7 +9140,6 @@ declare enum LayoutSafeAreaType {
 /**
  * Define the edges for expanding the safe area in layout.
  *
- * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -21128,6 +21127,7 @@ declare class CommonMethod<T> {
    * @param { AgentControlMode | undefined } value - Input control level for System Agent-generated events.
    * @returns { T } Current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -33088,9 +33088,10 @@ declare interface PickerComponentTextStyle {
   maxFontSize?: number | ResourceStr;
 
   /**
-   * Text overflow behavior. This property has no effect when set to MARQUEE. For details, see textOverflow of
-   * TextAttribute.
+   * Text overflow handling. The default value is **TextOverflow.Clip**. After **overflow** is set, each option is
+   * displayed in only one line. For details, see textOverflow of TextAttribute.
    *
+   * @default TextOverflow.Clip
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

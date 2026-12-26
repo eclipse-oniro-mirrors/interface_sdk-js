@@ -1181,7 +1181,7 @@ declare namespace applicationManager {
    * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
    *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { Array<string> } bundleNames - Array of application bundle names, which specifies the applications to be
-   *     kept alive. A maximum of 5 applications are supported.
+   *     kept alive. A maximum of 5 applications are supported. Since API version 26.1.0, a maximum of 10 applications are supported.
    * @param { number } accountId - Account ID, which must be greater than or equal to 0.
    *     <br> You can call
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()} of @
@@ -1211,6 +1211,9 @@ declare namespace applicationManager {
    * [addKeepAliveApps]{@link applicationManager.addKeepAliveApps} API. Settings from both APIs can take effect
    * simultaneously. For a single user, the keep-alive list supports a maximum of 5 applications. For example, if there
    * are already 3 applications in the current list, a maximum of 2 more can be added for the user via this API.
+   * Since API version 26.1.0, under the same user, the keep-alive application list supports up to 10 applications.
+   * For example, if the current list already contains 8 applications, you can still use this API to add at most 2
+   * applications for the current user.
    *
    * If applications are disallowed to run by calling
    * [addDisallowedRunningBundlesSync]{@link applicationManager.addDisallowedRunningBundlesSync}, they cannot be kept
@@ -1224,7 +1227,7 @@ declare namespace applicationManager {
    * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
    *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { Array<string> } bundleNames - Array of application bundle names, which specifies the applications to be
-   *     kept alive. A maximum of 5 applications are supported.
+   *     kept alive. A maximum of 5 applications are supported. Since API version 26.1.0, a maximum of 10 applications are supported.
    *     <br>Applications must be installed under user 1 (a user who supports single-instance running of third-party
    *     applications) and have integrated
    *     [background services](docroot://application-models/app-service-extension-ability.md#implementing-a-background-service).
@@ -1281,7 +1284,7 @@ declare namespace applicationManager {
    * @param { Want } admin - EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the
    *     EnterpriseAdminExtensionAbility and the bundle name of the application.
    * @param { Array<string> } bundleNames - Application bundle name array, which specifies the applications to be kept
-   *     alive. A maximum of five applications are supported.
+   *     alive. A maximum of five applications are supported. Starting from API version 26.1.0, a maximum of 10 is supported.
    * @param { number } accountId - Account ID, which must be greater than or equal to 0.
    *     <br> You can call
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId()} of @
@@ -2417,13 +2420,13 @@ declare namespace applicationManager {
    * @param { Array<string> } bundleNames - Bundle names of the
    * applications to be added.
    * @param { number } accountId - User account ID.
-   * <br>The value must be greater than or equal to 0.
+   *     <br>Value range: greater than 0. If 0 or an account ID that does not exist on the device is passed in,
+   *     error code 9200006 is returned.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
-   * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
@@ -2439,13 +2442,13 @@ declare namespace applicationManager {
    * @param { Array<string> } bundleNames - Bundle names of the
    * applications to be removed.
    * @param { number } accountId - User account ID.
-   * <br>The value must be greater than or equal to 0.
+   *     <br>Value range: greater than 0. If 0 or an account ID that does not exist on the device is passed in,
+   *     error code 9200006 is returned.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
-   * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @throws { BusinessError } 9200019 - The policy list has exceeded the limit.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
@@ -2459,7 +2462,8 @@ declare namespace applicationManager {
    *
    * @permission ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
    * @param { number } accountId - User account ID.
-   * <br>The value must be greater than or equal to 0.
+   *     <br>Value range: greater than 0. If 0 or an account ID that does not exist on the device is passed in,
+   *     error code 9200006 is returned.
    * @param { common.QueryPolicy } [queryPolicy] - Query policy.
    * If this parameter is not specified, the default value
    * {@link common.QueryPolicy.SELF} is used.
@@ -2470,7 +2474,6 @@ declare namespace applicationManager {
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200006 - The specified account ID is invalid.
-   * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly

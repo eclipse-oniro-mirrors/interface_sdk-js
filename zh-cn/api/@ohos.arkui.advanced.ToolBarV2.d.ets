@@ -1382,6 +1382,7 @@ export declare class ToolBarV2TitleConfigs {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
+  @Trace
   subTitleContent?: ResourceStr;
   /**
    * 标题位置。

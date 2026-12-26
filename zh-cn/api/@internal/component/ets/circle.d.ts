@@ -122,14 +122,15 @@ interface CircleInterface {
  */
 declare class CircleAttribute extends CommonShapeMethod<CircleAttribute> {
   /**
-   * 设置边框颜色，相较于图形绘制通用属性中的[stroke](docroot://reference/apis-arkui/arkui-ts/ts-drawing-components-common.md#stroke)接口，
+   * 设置边框颜色，相较于图形绘制通用属性中的[stroke]{@link @ohos.arkui.shape:CommonShapeMethod#stroke}()接口，
    * 本接口新增支持使用[ColorMetrics]{@link ColorMetrics}描述颜色<!--Del-->，可进行HDR提亮<!--DelEnd-->。
-   * 支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性。不设置时，默认边框颜色为[Color]{@link Color}.Transparent，即没有边框。
-   * 异常值undefined和null按照默认值处理，NaN和Infinity按照[Color]{@link Color}.Black处理。
+   * 支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性。不设置时，默认边框颜色为
+   * [Color]{@link Color}.Transparent，即没有边框。异常值undefined和null按照默认值处理，NaN和Infinity按照
+   * [Color]{@link Color}.Black处理。
    *
-   * @param { ResourceColor | ColorMetrics } value - 边框颜色。
-   *     <br>默认值：[Color]{@link Color}.Transparent
-   *     <br>异常值undefined和null按照默认值处理，NaN和Infinity按照[Color]{@link Color}.Black处理。
+   * @param { ResourceColor | ColorMetrics } value - 边框颜色。<br/>
+   *     默认值：[Color]{@link Color}.Transparent<br/>
+   *     异常值undefined和null按照默认值处理，NaN和Infinity按照[Color]{@link Color}.Black处理。
    * @returns { CircleAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -141,14 +142,15 @@ declare class CircleAttribute extends CommonShapeMethod<CircleAttribute> {
   stroke(value: ResourceColor | ColorMetrics): CircleAttribute;
   
   /**
-   * 设置填充区域的颜色，，相较于图形绘制通用属性中的[fill](docroot://reference/apis-arkui/arkui-ts/ts-drawing-components-common.md#fill)接口，
+   * 设置填充区域的颜色，相较于图形绘制通用属性中的[fill]{@link @ohos.arkui.shape:CommonShapeMethod#fill}()接口，
    * 本接口新增支持使用[ColorMetrics]{@link ColorMetrics}描述颜色<!--Del-->，可进行HDR提亮<!--DelEnd-->。
-   * 支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性。不设置时，默认填充颜色为[Color]{@link Color}.Black。
-   * 异常值undefined、null、NaN和Infinity按照默认值处理。与通用属性foregroundColor同时设置时，后设置的属性生效。
+   * 支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性。不设置时，默认填充颜色为
+   * [Color]{@link Color}.Black。异常值undefined、null、NaN和Infinity按照默认值处理。
+   * 与通用属性foregroundColor同时设置时，后设置的属性生效。
    *
-   * @param { ResourceColor | ColorMetrics } value - 填充区域颜色。
-   *     <br>默认值：[Color]{@link Color}.Black 
-   *     <br>异常值undefined、null、NaN和Infinity按照默认值处理。
+   * @param { ResourceColor | ColorMetrics } value - 填充区域颜色。<br/>
+   *     默认值：[Color]{@link Color}.Black <br/>
+   *     异常值undefined、null、NaN和Infinity按照默认值处理。
    * @returns { CircleAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel

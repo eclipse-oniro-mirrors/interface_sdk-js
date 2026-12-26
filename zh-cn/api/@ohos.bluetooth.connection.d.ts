@@ -1190,6 +1190,27 @@ declare namespace connection {
   function getRemoteProductId(deviceId: string): string;
 
   /**
+   * 获取对端蓝牙设备的图标符号名称。
+   *
+   * @permission ohos.permission.ACCESS_BLUETOOTH
+   * @param { string } deviceId - 表示对端设备的MAC地址，由12个十六进制字符和5个冒号（:）组成，例如："11:22:33:AA:BB:FF"。
+   * @returns { string } 返回对端设备图标的符号名称。若对端设备无图标符号名称信息，则返回空字符串。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 2900003 - Bluetooth disabled.
+   * @throws { BusinessError } 2900015 - The parameter format is incorrect or the value is out of range.
+   * @throws { BusinessError } 2900099 - Operation failed. Possible causes:
+   *     <br>1. The remote device is not found;
+   *     <br>2. Internal system error, for example, IPC error.
+   * @syscap SystemCapability.Communication.Bluetooth.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getRemoteDeviceSymbolName(deviceId: string): string;
+
+  /**
    * 断开对端设备支持的Profile。使用Promise异步回调。
    *
    * <br>- 非系统应用调用该接口需要与接口[connection.connectAllowedProfiles]{@link connection.connectAllowedProfiles}配合使用，直接调用该接口会抛出错误码2900099。

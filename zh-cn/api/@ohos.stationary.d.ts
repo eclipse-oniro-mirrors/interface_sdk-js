@@ -29,6 +29,7 @@ import type { Callback } from './@ohos.base';
  *
  * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
  * @since 9
+ * @deprecated since 26.1.0
  */
 declare namespace stationary {
   /**
@@ -36,6 +37,7 @@ declare namespace stationary {
    *
    * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
    * @since 9
+   * @deprecated since 26.1.0
    */
   interface ActivityResponse {
     /**
@@ -43,6 +45,7 @@ declare namespace stationary {
      *
      * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
      * @since 9
+     * @deprecated since 26.1.0
      */
     state: ActivityState;
   }
@@ -54,6 +57,7 @@ declare namespace stationary {
    * @unionmember { 'relativeStill' } 相对静止。
    * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
    * @since 9
+   * @deprecated since 26.1.0
    */
   type ActivityType = 'still' | 'relativeStill';
 
@@ -62,6 +66,7 @@ declare namespace stationary {
    *
    * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
    * @since 9
+   * @deprecated since 26.1.0
    */
   enum ActivityEvent {
     /**
@@ -69,6 +74,7 @@ declare namespace stationary {
      *
      * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
      * @since 9
+     * @deprecated since 26.1.0
      */
     ENTER = 1,
 
@@ -77,6 +83,7 @@ declare namespace stationary {
      *
      * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
      * @since 9
+     * @deprecated since 26.1.0
      */
     EXIT = 2,
 
@@ -85,6 +92,7 @@ declare namespace stationary {
      *
      * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
      * @since 9
+     * @deprecated since 26.1.0
      */
     ENTER_EXIT = 3
   }
@@ -94,6 +102,7 @@ declare namespace stationary {
    *
    * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
    * @since 9
+   * @deprecated since 26.1.0
    */
   enum ActivityState {
     /**
@@ -101,6 +110,7 @@ declare namespace stationary {
      *
      * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
      * @since 9
+     * @deprecated since 26.1.0
      */
     ENTER = 1,
 
@@ -109,6 +119,7 @@ declare namespace stationary {
      *
      * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
      * @since 9
+     * @deprecated since 26.1.0
      */
     EXIT = 2
   }
@@ -123,6 +134,7 @@ declare namespace stationary {
    * @param { Callback<ActivityResponse> } callback - 回调函数，用于接收设备状态变化结果。
    * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
    * @since 9
+   * @deprecated since 26.1.0
    */
   function on(activity: ActivityType, event: ActivityEvent, reportLatencyNs: number, callback: Callback<ActivityResponse>): void;
 
@@ -133,6 +145,7 @@ declare namespace stationary {
    * @param { Callback<ActivityResponse> } callback - 回调函数，用于接收设备状态查询结果。
    * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
    * @since 9
+   * @deprecated since 26.1.0
    */
   function once(activity: ActivityType, callback: Callback<ActivityResponse>): void;
 
@@ -144,6 +157,7 @@ declare namespace stationary {
    * @param { Callback<ActivityResponse> } [callback] - 要移除的回调函数。未传递callback参数或传递undefined时，移除该进程下订阅该类型的所有callback。
    * @syscap SystemCapability.Msdp.DeviceStatus.Stationary
    * @since 9
+   * @deprecated since 26.1.0
    */
   function off(activity: ActivityType, event: ActivityEvent, callback?: Callback<ActivityResponse>): void;
 }

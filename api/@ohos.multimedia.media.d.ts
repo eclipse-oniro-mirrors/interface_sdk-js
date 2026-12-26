@@ -9169,7 +9169,7 @@ declare namespace media {
      * @syscap SystemCapability.Multimedia.Media.VideoPlayer
      * @since 8 dynamiconly
      * @deprecated since 9
-     * @useinstead null
+     * @useinstead @ohos.multimedia.media:media.AVPlayer.surfaceId
      */
     setDisplaySurface(surfaceId: string, callback: AsyncCallback<void>): void;
     /**
@@ -9186,7 +9186,7 @@ declare namespace media {
      * @syscap SystemCapability.Multimedia.Media.VideoPlayer
      * @since 8 dynamiconly
      * @deprecated since 9
-     * @useinstead null
+     * @useinstead @ohos.multimedia.media:media.AVPlayer.surfaceId
      */
     setDisplaySurface(surfaceId: string): Promise<void>;
     /**
@@ -10649,8 +10649,8 @@ declare namespace media {
     videoCodec?: CodecMimeType;
 
     /**
-     * Width of the output video frame, in pixels. The minimum value is 240p, and the maximum value depends on the
-     * encoder capability of the device. The default value is the width of the source video frame.
+     * Width of the video frame. This parameter is mandatory for video recording.
+     * The value range is [176, 4096], in pixels (px).
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @crossplatform [since 12]
@@ -10661,8 +10661,8 @@ declare namespace media {
     videoFrameWidth?: int;
 
     /**
-     * Height of the output video frame, in pixels. The minimum value is 240p, and the maximum value depends on the
-     * encoder capability of the device. The default value is the height of the source video frame.
+     * Height of the video frame. This parameter is mandatory for video recording.
+     * The value range is [144, 4096], in pixels (px).
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @crossplatform [since 12]
@@ -12027,7 +12027,7 @@ declare namespace media {
    * @atomicservice
    * @since 26.1.0 dynamic&static
    */
-  enum DestHDRMode {  
+  enum DestHDRMode {
     /**
      * The target file format is SDR.
      *
@@ -12041,7 +12041,7 @@ declare namespace media {
      * The target file format is HDR vivid only when the source file format is HDR vivid. In other cases, the target
      * file format is SDR.
      *
-     * @syscap SystemCapability.Multimedia.Media.AVScreenCapture
+     * @syscap SystemCapability.Multimedia.Media.AVTranscoder
      * @stagemodelonly
      * @atomicservice
      * @since 26.1.0 dynamic&static
@@ -12123,8 +12123,11 @@ declare namespace media {
     videoCodec?: CodecMimeType;
 
     /**
-     * Width of the output video frame, in px. The value range is [240 - 3840].
-     * The default value is the width of the source video frame.
+     * Width of the output video frame, in pixels (px).<br>
+     * In versions earlier than API 26.0.1, the value range is [240, 3840].<br>
+     * In API version 26.0.1 or later, the value range is [240, maximum encoding width of the device].<br>
+     * Default is the width of the source video frame.
+     *
      *
      * @syscap SystemCapability.Multimedia.Media.AVTranscoder
      * @atomicservice [since 22]
@@ -12134,8 +12137,11 @@ declare namespace media {
     videoFrameWidth?: int;
  
     /**
-     * Height of the output video frame, in px. The value range is [240 - 2160].
-     * The default value is the height of the source video frame.
+     * Height of the output video frame, in pixels (px).<br>
+     * In versions earlier than API version 26.0.1, the value range is [240, 2160].<br>
+     * In API version 26.0.1 and later, the value range is [240, maximum encoding height of the device].<br>
+     * The default setting is the height of the source video frame.
+     *
      *
      * @syscap SystemCapability.Multimedia.Media.AVTranscoder
      * @atomicservice [since 22]
@@ -12332,11 +12338,9 @@ declare namespace media {
     resume(): Promise<void>;
 
     /**
-     * Cancels video transcoding. This API uses a promise to return the result.
-     * 
-     * This API can be called only after the [prepare()]{@link media.AVTranscoder.prepare}, 
-     * [start()]{@link media.AVTranscoder.start}, [pause()]{@link media.AVTranscoder.pause}, or 
-     * [resume()]{@link media.AVTranscoder.resume} API is called.
+     * Cancel video transcoding. Use Promise asynchronous callback. The cancel method can be invoked only after the
+     * [start()]{@link media.AVTranscoder.start}, [pause()]{@link media.AVTranscoder.pause}, or
+     * [resume()]{@link media.AVTranscoder.resume} event is successfully triggered.
      *
      * @returns {  Promise<void>  } Promise that returns no value.
      * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
@@ -12592,8 +12596,8 @@ declare namespace media {
      */
     left: int;
     /**
-     * target width of the watermark in pixel
-     * The value range is all integers.
+     * Width of the watermark image.
+     * The value must be a positive integer in the range [1, 4096]. The unit is pixels (px).
      *
      * @syscap SystemCapability.Multimedia.Media.Core
      * @stagemodelonly
@@ -12601,8 +12605,8 @@ declare namespace media {
      */
     width?: int;
     /**
-     * target height of the watermark in pixel
-     * The value range is all integers.
+     * Height of the watermark image.
+     * The value must be a positive integer in the range [1, 4096]. The unit is pixels (px).
      *
      * @syscap SystemCapability.Multimedia.Media.Core
      * @stagemodelonly

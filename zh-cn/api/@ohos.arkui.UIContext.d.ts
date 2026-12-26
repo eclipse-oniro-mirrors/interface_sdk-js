@@ -2659,6 +2659,7 @@ export class UIObserver {
    * @param { NodeSensitiveInputCallback } callback - 用于返回结果的回调，通过**NodeSensitiveInputInfo**提供
    *     输入事件信息，通过[FrameNode]{@link FrameNode}提供组件信息。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -2673,6 +2674,7 @@ export class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - 待注销的目标监听器。未传入此参数时，注销指定节点的
    *     全部敏感输入事件监听器。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -5692,22 +5694,21 @@ export class UIContext {
   runScopedTask(callback: () => void): void;
 
   /**
-   * 控制虚拟键盘抬起时页面的避让模式。
+   * 设置虚拟键盘抬起时页面的避让模式。支持OFFSET（上抬）、RESIZE（压缩）和NONE（不避让）三种模式。
    *
    * >  **说明：**
    * >
-   * >
-   * KeyboardAvoidMode.RESIZE模式会压缩页面大小，页面中设置百分比宽高的组件会跟随页面压缩，而直接设置宽高的组件会按设置的固定大小布局。设置KeyboardAvoidMode的RESIZE模式时，expandSa
-   * feArea([SafeAreaType.KEYBOARD],[SafeAreaEdge.BOTTOM])不生效。
+   * >  KeyboardAvoidMode.RESIZE模式会压缩页面大小，页面中设置百分比宽高的组件会跟随页面压缩，而直接设置宽高的组件会按设置的固定大小布局。设置KeyboardAvoidMode的RESIZE模式时，expandSafeArea([SafeAreaType.KEYBOARD],[SafeAreaEdge.BOTTOM])不生效。
    * >
    * >  KeyboardAvoidMode.NONE模式配置页面不避让键盘，页面会被抬起的键盘遮盖。
    * >
+   * >  setKeyboardAvoidMode针对页面生效，对于弹窗类组件不生效，比如Dialog、Popup、Menu、BindSheet、BindContentCover、Toast、OverlayManager。弹窗类组件的避让模式可以参考CustomDialogControllerOptions对象说明。
    * >
-   * setKeyboardAvoidMode针对页面生效，对于弹窗类组件不生效，比如Dialog、Popup、Menu、BindSheet、BindContentCover、Toast、OverlayManager。弹窗类组件的避让模
-   * 式可以参考CustomDialogControllerOptions对象说明。
+   * >  在性能敏感/高负载场景下，键盘和应用界面的动效可能不完全同步，导致动效过程中出现键盘与应用界面间露出间隙的现象，此时可以通过配置expandSafeArea的方式使应用背景铺满屏幕，避免不良视觉效果。
    *
-   * @param { KeyboardAvoidMode } value - 配置虚拟键盘抬起时页面的避让模式。<br />默认值：KeyboardAvoidMode.OFFSET，键盘抬起时默认避让模式为上抬。<br
-   *     />setKeyboardAvoidMode传入异常值时，该属性设置不生效。
+   * @param { KeyboardAvoidMode } value - 虚拟键盘抬起时页面的避让模式。可选值：OFFSET（上抬）、RESIZE（压缩）、NONE（不避让）。<br/>
+   *     默认值：KeyboardAvoidMode.OFFSET，键盘抬起时默认避让模式为上抬。<br/>
+   *     setKeyboardAvoidMode传入异常值时，该属性设置不生效。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -5717,9 +5718,9 @@ export class UIContext {
   setKeyboardAvoidMode(value: KeyboardAvoidMode): void;
 
   /**
-   * 返回虚拟键盘抬起时页面的避让模式。
+   * 获取虚拟键盘抬起时页面的避让模式。
    *
-   * @returns { KeyboardAvoidMode } 返回虚拟键盘抬起时的页面避让模式。
+   * @returns { KeyboardAvoidMode } 虚拟键盘抬起时的页面避让模式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

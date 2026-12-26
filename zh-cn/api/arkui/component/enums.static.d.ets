@@ -5235,6 +5235,7 @@ export declare enum RawInputEventType {
  * 注入的事件。管控仅适用于此类Agent生成的输入事件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
  * @stagemodelonly
  * @since 26.1.0 static
  */
@@ -5495,6 +5496,51 @@ export declare enum ImmersiveStrategy {
    * @since 26.1.0 static
    */
   BIND_SHEET_EXPAND_SAFE_AREA = 7,
+}
+
+/**
+ * 定义触控板事件的阶段。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum TouchPadEventPhase {
+  /**
+   * 触点开始接触。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  BEGIN = 0,
+ 
+  /**
+   * 触点移动。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  MOVE = 1,
+ 
+  /**
+   * 触点结束接触。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  END = 2,
+ 
+  /**
+   * 触点事件取消。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  CANCEL = 3
 }
 
 /**

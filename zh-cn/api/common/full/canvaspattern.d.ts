@@ -64,9 +64,12 @@ export interface CanvasPattern {
    * @since 9
    */
   /**
-   * 使用Matrix2D对象作为参数，对当前CanvasPattern进行矩阵变换。
+   * 使用Matrix2D对象作为参数，对当前CanvasPattern进行矩阵变换。适用于需要对图案填充进行平移、缩放、
+   * 旋转等几何变换的场景。不传参时，不对CanvasPattern做矩阵变换处理。
    *
-   * @param { Matrix2D } [transform] - 变换矩阵。
+   * @param { Matrix2D } [transform] - 转换矩阵，用于对CanvasPattern进行平移、缩放、旋转等几何变换。<br/>
+   *     说明：参数为undefined或null时不做矩阵变换处理。<br/>
+   *     默认值：null
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @famodelonly
    * @form
