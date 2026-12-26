@@ -724,6 +724,7 @@ declare class ApplicationContext extends Context {
    * @param { string } font - Font, which can be registered by calling
    *     [UIContext.registerFont]{@link ./../@ohos.arkui.UIContext:Font.registerfont}.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @mainthread
    * @stagemodelonly
    * @crossplatform [since 21]
    * @since 12 dynamic
@@ -746,6 +747,7 @@ declare class ApplicationContext extends Context {
    * @param { boolean } enableAnimation - Whether using animation during this setting,
    *     using animation if true or not using animation if false.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @mainthread
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
