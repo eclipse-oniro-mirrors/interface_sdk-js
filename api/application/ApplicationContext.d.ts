@@ -724,7 +724,6 @@ declare class ApplicationContext extends Context {
    * @param { string } font - Font, which can be registered by calling
    *     [UIContext.registerFont]{@link ./../@ohos.arkui.UIContext:Font.registerfont}.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
-   * @mainthread
    * @stagemodelonly
    * @crossplatform [since 21]
    * @since 12 dynamic
