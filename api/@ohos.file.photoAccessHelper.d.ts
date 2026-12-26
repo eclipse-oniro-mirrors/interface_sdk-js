@@ -2087,7 +2087,7 @@ declare namespace photoAccessHelper {
      *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1. The member parameter is invalid, must be a valid member key.
+     *     <br>The member parameter is invalid, must be a valid member key.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The fd parameter is not a valid number, please check if it is a valid file descriptor returned by
      *     getReadOnlyFd().
@@ -6251,7 +6251,7 @@ declare namespace photoAccessHelper {
      *     <br>4. The object is not a valid instance.
      *     <br>5. PhotoAccessHelper object is not a valid instance obtained through the proper API.
      *     <br>6. The callback parameter type does not match, expected AsyncCallback.
-     *     <br>7. Invalid ffetchColumns: contains unknown column name.
+     *     <br>7. Invalid fetchColumns: contains unknown column name.
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The FetchOptions parameter is invalid, the predicates property is not a valid data predicates object.
      *     <br>2. The predicates in FetchOptions contain invalid content or operations,
@@ -6285,7 +6285,7 @@ declare namespace photoAccessHelper {
      *     <br>3. The object is not a valid instance.
      *     <br>4. The predicates parameter is invalid, not of predicates type.
      *     <br>5. Invalid predicate, please check the predicates in FetchOptions content or operation.
-     *     <br>6. Failed to parse ffetchColumns array.
+     *     <br>6. Failed to parse fetchColumns array.
      *     <br>7. Failed to create boolean result.
      *     <br>8. Sandbox query failed: internal error.
      *     <br>9. File operation failed.
@@ -6451,7 +6451,7 @@ declare namespace photoAccessHelper {
      *     <br>3. Parameter verification failed.
      * @throws { BusinessError } 13900012 - Permission denied. [since 10 - 10]
      * @throws { BusinessError } 13900020 - Invalid parameter. Possible causes:
-     *     <br>1. System internal error, possible causes:
+     *     <br>1. System internal error, Possible causes:
      *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      *     <br>2. The number of arguments is invalid.
      *     <br>3. The argument list is empty.
@@ -7160,6 +7160,7 @@ declare namespace photoAccessHelper {
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 12 dynamic
@@ -8190,7 +8191,7 @@ declare namespace photoAccessHelper {
      *     <br>3. The object is not a valid instance to get asset object.
      *     <br>4. The PhotoAsset is not a valid PhotoAsset object.
      *     <br>5. Check whether it is a hidden or recycled album.
-     *     <br>6. Check whether it Iis not a MEDIA_TYPE_IMAGE or MEDIA_TYPE_VIDEO.
+     *     <br>6. Check whether it is not a MEDIA_TYPE_IMAGE or MEDIA_TYPE_VIDEO.
      *     <br>7. Ordinary assets invalid.
      *     <br>8. Registration has reached the limit.
      *     <br>9. Failed to create a reference for the callback.
@@ -9515,10 +9516,9 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
      *     <br>1. Asset to be cloned has been deleted or hidden.
      *     <br>2. The Target Album does not exist.
-     *     <br>3. Insufficient system space.
-     *     <br>4. Automatic renaming is not supported.
-     *     <br>5. The clone task is interrupted.
-     *     <br>6. This operation is not supported for assets in shared albums.
+     *     <br>3. Automatic renaming is not supported.
+     *     <br>4. The clone task is interrupted.
+     *     <br>5. This operation is not supported for assets in shared albums.
      * @throws { BusinessError } 23800205 - Insufficient system space. [since 26.1.0]
      * @throws { BusinessError } 23800301 - Internal system error. It is recommended to retry and check the logs.
      *     <br>Possible causes:
@@ -13358,7 +13358,7 @@ declare namespace photoAccessHelper {
      *     <br>2. IPC communication error, please retry.
      *     <br>3. System memory insufficient, please retry.
      *     <br>4. System internal error, possible causes:
-     *     (1) Database exception. (2) File system exception. (3) PC timeout. Please retry and check logs.
+     *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @since 11 dynamic
      */
@@ -13595,7 +13595,7 @@ declare namespace photoAccessHelper {
      * @throws { BusinessError } 14000011 - MediaLibrary inner fail. Possible causes:
      *     <br>1. The asset parameter is not a valid PhotoAsset object.
      *     <br>2. System memory insufficient, please retry.
-     *     <br>3. PC timeout, please retry.
+     *     <br>3. IPC timeout, please retry.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice [since 12]
      * @since 11 dynamic
@@ -14028,8 +14028,11 @@ declare namespace photoAccessHelper {
     /**
      * Set video enhancement attribute
      *
+     * @permission ohos.permission.WRITE_IMAGEVIDEO
      * @param { VideoEnhancementType } videoEnhancementType - The type of video enhancement
      * @param { string } photoId - The photo id of video
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified.
@@ -20517,7 +20520,7 @@ declare namespace photoAccessHelper {
      * @param { string } outParentFolder - Output single file moving photo parent folder.
      * @returns { string } Returns the single file moving photo path.
      * @throws { BusinessError } 23800151 - The scenario parameter verification fails. Possible causes:
-     *     <br>1. ImageUri、videoUri and outParentFolder are empty or can not open.
+     *     <br>1. ImageUri, videoUri and outParentFolder are empty or can not open.
      *     <br>2. The image and video formats do not satisfy jpeg/jpg/heic/heif+mp4.
      *     <br>3. When saving generated files, a naming conflict occurs after more than 10 attempts.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
