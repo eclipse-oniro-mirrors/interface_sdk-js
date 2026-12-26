@@ -598,7 +598,7 @@ declare class TabBarSymbol {
 }
 
 /**
- * Types for TabBar badge.
+ * Defines the union type of the content displayed by the badge.
  *
  * @unionmember { number }
  * @unionmember { ResourceStr }
@@ -611,7 +611,7 @@ declare class TabBarSymbol {
 declare type TabBarBadgeType = number | ResourceStr;
 
 /**
- * Represents a tab bar badge style object.
+ * Defines the style object for the tab badge.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -621,7 +621,9 @@ declare type TabBarBadgeType = number | ResourceStr;
  */
 declare interface TabBarBadgeStyle {
   /**
-   * Badge value. If this parameter is not set or set to **undefined**, the badge is displayed as a dot without content.
+   * Badge content. If this parameter is not set or is set to **undefined**, the badge is displayed as a content-free dot
+   * with a diameter of 6 vp, which is smaller than a dot that displays content normally. When the type is number, the
+   * badge is not displayed if the value is less than or equal to 0 and less than **maxCount**.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -632,8 +634,10 @@ declare interface TabBarBadgeStyle {
   value?: TabBarBadgeType;
 
   /**
-   * Maximum count of the badge. When the badge value exceeds this count, the badge displays the maximum count followed
-   * by a plus sign.
+   * Maximum number of badge content to display. This attribute takes effect only when **value** is of the number type. If
+   * it is not set, the maximum number is not limited, and the badge is displayed based on the actual **value**. When the
+   * badge content exceeds this number, only **maxCount**+ is displayed. For example, when **maxCount** is 99, 99+ is
+   * displayed.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1073,7 +1077,7 @@ declare class BottomTabBarStyle {
   iconStyle(style: TabBarIconStyle): BottomTabBarStyle;
 
   /**
-   * Sets the badge style of the bottom tab. If this parameter is not set, no badge is displayed.
+   * Sets the badge style of the bottom tab. If not set, no badge is displayed.
    *
    * @param { TabBarBadgeStyle } badgeStyle - Badge style of the bottom tab.
    * @returns { BottomTabBarStyle } **BottomTabBarStyle** object.
@@ -1087,7 +1091,7 @@ declare class BottomTabBarStyle {
 }
 
 /**
- * Enumeration of the title font style.
+ * Enumerates the font style of the group title.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1097,7 +1101,7 @@ declare class BottomTabBarStyle {
  */
 declare enum SidebarSectionTitleStyle {
   /**
-   * Title style for standard fonts.
+   * Title style of the standard font.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1108,7 +1112,7 @@ declare enum SidebarSectionTitleStyle {
   STANDARD = 0,
  
   /**
-   * Heading style for accent fonts.
+   * Title style of the emphasized font. The font is larger and bolder.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1120,7 +1124,7 @@ declare enum SidebarSectionTitleStyle {
 }
  
 /**
- * Defines a partial grouping of sidebars with headings.
+ * Defines a sidebar section object, which is used to classify and display tabs by title.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1130,7 +1134,8 @@ declare enum SidebarSectionTitleStyle {
  */
 declare interface SidebarSection {
   /**
-   * The section title.
+   * Group title. The text is displayed above the grouped tabs. Tabs with the same title are classified into the same
+   * group. When an empty string is set, the tab does not belong to any group.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1141,7 +1146,7 @@ declare interface SidebarSection {
   title: ResourceStr;
  
   /**
-   * Sort order for the sidebar grouping.
+   * Sort order of the group. A smaller order indicates a higher position.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1152,7 +1157,7 @@ declare interface SidebarSection {
   order?: number;
  
   /**
-   * Font style of the title.
+   * Font style of the group title. Default value: SidebarSectionTitleStyle.STANDARD
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1367,9 +1372,11 @@ declare class TabContentAttribute extends CommonMethod<TabContentAttribute> {
   tabBarVisibility(visibility: TabVisibility, displayMode?: TabBarDisplayMode): TabContentAttribute;
 
   /**
-   * Sets the sidebar section grouping for this TabContent.
+   * Sets the sidebar section to which the TabContent belongs, so that tabs are displayed in groups classified by title.
+   * If this API is not called, the tab does not belong to any group.
    *
-   * @param { Optional<SidebarSection> } value - The sidebar section.
+   * @param { Optional<SidebarSection> } value - Sidebar section information. When set to undefined, the tab does not
+   *     belong to any group.
    * @returns { TabContentAttribute } - the attribute of the tab content.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1380,13 +1387,13 @@ declare class TabContentAttribute extends CommonMethod<TabContentAttribute> {
   sidebarSection(value: Optional<SidebarSection>): TabContentAttribute;
 
   /**
-   * Mark this TabContent as non-recyclable. When configuring Tabs.cachedMaxCount, if *keepAlive* of tabContent is set
-   * to true, tabContent will not be destroyed by the cache mechanism even if it is outside the cache range.
+   * Marks this TabContent as non-recyclable. When Tabs.cachedMaxCount is configured, if keepAlive of the TabContent is
+   * set to true, the TabContent is not destroyed by the cache mechanism even if it is outside the cache range. If this
+   * API is not called, the TabContent is marked as recyclable.
    *
-   * @param { Optional<boolean> } keepAlive - Whether to keep this TabContent alive and
-   *     not recyclable.<br>Passing **undefined** resets this
-   *     property to its default value (**false**).
-   *     <br>Default value: **false**.
+   * @param { Optional<boolean> } keepAlive - Whether to keep this TabContent alive and non-recyclable. When set to
+   *     true, the TabContent is not destroyed by the cache mechanism; when set to false, it is destroyed by the cache
+   *     mechanism. When set to undefined, the default value false is restored.
    * @returns { TabContentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
