@@ -23,7 +23,7 @@ import { ResourceStr, ResourceColor, Dimension, Offset, EdgeStyles, EdgeColors, 
     LocalizedEdgeWidths, LocalizedBorderRadiuses, BorderRadiuses, VoidCallback } from '@ohos.arkui.component';
 import { BlurStyle, ShadowOptions, ShadowStyle, HoverModeAreaType, Rectangle, TransitionEffect, KeyboardAvoidMode,
     DismissReason, BackgroundBlurStyleOptions, BackgroundEffectOptions, SystemUiMaterial, DistortionMode,
-    EdgeLightMode, WordBreak, DialogButtonStyle, DialogDisplayMode, BorderStyle } from '@ohos.arkui.component';
+    EdgeLightMode, WordBreak, DialogButtonStyle, DialogDisplayMode, BorderStyle, ColorFilter } from '@ohos.arkui.component';
 import { LevelMode, LevelOrder, ImmersiveMode } from '@ohos.promptAction';
 import { Callback } from '@ohos.base';
 import { LengthMetrics } from './arkui/Graphics';
@@ -565,6 +565,18 @@ declare namespace dialog {
      * @since 26.1.0 static
      */
     adaptToHandedness?: HandednessFollowMode;
+
+    /**
+     * Adds a color filter effect to the dialog content. The color filter transforms
+     * pixels through a 4x5 color matrix, which can be used to implement visual effects
+     * such as eye-care mode and color temperature adjustment.
+     * The value is a [ColorFilter] object.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    colorFilterEffect?: ColorFilter;
   }
 
   /**

@@ -603,6 +603,11 @@ declare class ButtonAttribute extends CommonMethod<ButtonAttribute> {
   /**
    * Specifies whether to enable the pressed state effect when the button is clicked.
    *
+   * > **NOTE**
+   * >
+   * > When using multi-state style to set the pressed state, set **stateEffect** to **false** first to prevent conflicts
+   *   between the built-in pressed state and the multi-state style pressed state.
+   *
    * @param { boolean } value - Whether to enable the pressed state effect when the button is clicked.<br>**true**: The
    *     pressed state effect is enabled. **false**: The pressed state effect is disabled.<br>Default value: **true**
    * @returns { ButtonAttribute }
@@ -767,6 +772,13 @@ declare class ButtonAttribute extends CommonMethod<ButtonAttribute> {
 
   /**
    * Sets the label style for the button.
+   *
+   * > **NOTE**
+   * >
+   * > **labelStyle** overrides previously set font-related attributes (such as **fontSize**, **fontColor**, **fontWeight**,
+   *   **fontStyle**, and **fontFamily**). Since the **font** field of **LabelStyle** carries default values, even if the
+   *   **font** field is not set, previously set font-related attributes will be overridden by the default values.
+   *   Therefore, you are advised to set **labelStyle** before other text attributes.
    *
    * @param { LabelStyle } value - Label style of the button.
    * @returns { ButtonAttribute }

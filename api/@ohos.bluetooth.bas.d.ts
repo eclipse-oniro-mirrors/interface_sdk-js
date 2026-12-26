@@ -14,7 +14,7 @@
  */
 
 /**
- * @file
+ * @file Bluetooth BAS Module
  * @kit ConnectivityKit
  */
 
@@ -22,7 +22,8 @@ import type { AsyncCallback, Callback } from './@ohos.base';
 import type common from './@ohos.bluetooth.common';
 
 /**
- * Provide methods to access BAS(Battery Service)-related capabilities.
+ * The BAS module provides APIs for battery services, including reading the battery level and listening for changes in
+ * the battery level of a peer device.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @systemapi
@@ -42,9 +43,10 @@ declare namespace bas {
    */
   type BluetoothAddress = common.BluetoothAddress;
   /**
-   * Determine whether the local device can obtain the battery level of the remote device.
+   * Checks whether the local device can obtain the battery level of a peer device.
    *
-   * @returns { boolean } Returns true if the battery service is enabled; returns false otherwise.
+   * @returns { boolean } The value **true** indicates that the local device supports obtaining the battery level of a
+   *     remote device. The value **false** indicates otherwise.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 2900099 - Operation failed.
    * @syscap SystemCapability.Communication.Bluetooth.Core
@@ -55,11 +57,21 @@ declare namespace bas {
    */
   function isBasSupported(): boolean;
   /**
-   * Get remote device battery information.
+   * Queries the battery level of a peer device. This API uses a promise to return the result.
+   *
+   * <br>- Before using this API, you are advised to use [isBasSupported]{@link bas.isBasSupported} to check whether the
+   * local device supports obtaining the battery level of a peer device.
+   * <br>- Only BLE peripheral devices that support the battery service (with UUID of
+   * **0000180F-0000-1000-8000-00805F9B34FB**) defined by the Bluetooth protocol can obtain the battery level.
+   * <br>- You can obtain the battery level of the peer Bluetooth device from the callback of
+   * [onBatteryChange]{@link bas.onBatteryChange}.
+   * <br>- This API can be used to obtain the battery level of the peer Bluetooth device based on the actual and random MAC
+   * addresses of the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { BluetoothAddress } deviceId - Indicates address of peer device.
-   * @returns { Promise<BatteryInfo> } Returns the battery info.
+   * @param { BluetoothAddress } deviceId - Address of the peer device.
+   *     <br>- **address**, **addressType**, and **rawAddressType** in **BluetoothAddress** are mandatory.
+   * @returns { Promise<BatteryInfo> } Promise used to return the battery level of the peer device.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -81,10 +93,18 @@ declare namespace bas {
   function getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise<BatteryInfo>;
 
   /**
-   * Subscribe the event of battery state changed from a remote device.
+   * Subscribes to battery level change events of a peer device.
+   * This API uses an asynchronous callback to return the result.
+   *
+   * <br>- Only BLE peripheral devices that support the battery service (with UUID of
+   * **0000180F-0000-1000-8000-00805F9B34FB**) defined by the Bluetooth protocol can report the battery level. This API
+   * cannot be used together with
+   * [connection.on('batteryChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'batteryChange', callback: Callback<BatteryInfo>)}.
+   * <br>- When this API is called, the latest valid battery level of the device connected to the battery service is
+   * reported immediately. Subsequently, the battery level is reported only when it changes on the peer device.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<BatteryInfo> } callback - Callback used to listen.
+   * @param { Callback<BatteryInfo> } callback - Callback used to return the battery level.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -102,10 +122,15 @@ declare namespace bas {
   function onBatteryChange(callback: Callback<BatteryInfo>): void;
 
   /**
-   * Unsubscribe the event of battery state changes from a remote device.
+   * Unsubscribes from battery level change events of a peer device.
+   *
+   * This API cannot be used together with
+   * [connection.off('batteryChange')]{@link @ohos.bluetooth.connection:connection.off(type: 'batteryChange', callback?: Callback<BatteryInfo>)}.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { Callback<BatteryInfo> } [callback] - Callback used to listen.
+   * @param { Callback<BatteryInfo> } [callback] - Callback used to return the result.
+   *     <br>If this parameter is specified, it must be the same as the callback in [bas.onBatteryChange]{@link bas.onBatteryChange}.
+   *     If this parameter is not specified, all callbacks for battery level changes are unregistered.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -123,7 +148,7 @@ declare namespace bas {
   function offBatteryChange(callback?: Callback<BatteryInfo>): void;
 
   /**
-   * Describe the contents of the battery information.
+   * Describes the battery information of a device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -133,7 +158,7 @@ declare namespace bas {
    */
   interface BatteryInfo {
     /**
-     * Identify of the discovery device.
+     * Address of the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -143,7 +168,8 @@ declare namespace bas {
      */
     deviceId: BluetoothAddress;
     /**
-     * Battery value of the device. {@code -1} means no power information.
+     * Battery level. The value range is [–1, 100], in percentage. The value **–1** indicates that there is no battery
+     * level information.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi

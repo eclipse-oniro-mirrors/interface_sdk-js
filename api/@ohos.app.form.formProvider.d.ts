@@ -410,7 +410,7 @@ declare namespace formProvider {
    *
    * @permission ohos.permission.PUBLISH_FORM_CROSS_BUNDLE
    * @param { Want } want - The want of the form to open.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
@@ -528,15 +528,7 @@ declare namespace formProvider {
    *
    * @param { string } formId - Widget ID.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
-   *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
-   * @throws { BusinessError } 16500050 - IPC connection error.
-   * @throws { BusinessError } 16500060 - Service connection error.
-   * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
-   * @throws { BusinessError } 16501001 - The ID of the form to be operated does not exist.
-   * @throws { BusinessError } 16501003 - The form cannot be operated by the current application.
-   * @throws { BusinessError } 16501011 - The form cannot support this operation.
    * @syscap SystemCapability.Ability.Form
    * @atomicservice
    * @since 20 dynamic
@@ -630,7 +622,7 @@ declare namespace formProvider {
    * @permission ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
    * @param { formInfo.PublishFormCrossBundleControlCallback } callback - Callback function used to return the control
    *     result on cross-bundle widget addition to the home screen.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form
@@ -647,7 +639,7 @@ declare namespace formProvider {
    * @permission ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
    * @param { formInfo.PublishFormCrossBundleControlCallback } [callback] - Callback function used to return the
    *     control result on cross-bundle widget addition to the home screen.
-   * @throws { BusinessError } 201 - Permissions denied.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500050 - IPC connection error.
    * @syscap SystemCapability.Ability.Form

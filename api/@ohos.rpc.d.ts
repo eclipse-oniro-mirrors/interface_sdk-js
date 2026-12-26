@@ -1365,8 +1365,7 @@ declare namespace rpc {
      * - Check the buffer usage.
      * - Check the data size before data transmission.
      *
-     * @returns { int } Size of the **MessageSequence** instance obtained, in bytes. It is used to adjust the data read
-     *     range. You are advised to set this parameter to the actual size of the written data.
+     * @returns { int } Size of the **MessageSequence** instance obtained, in bytes.
      * @syscap SystemCapability.Communication.IPC.Core
      * @since 9 dynamic
      * @since 23 static
@@ -4825,7 +4824,7 @@ declare namespace rpc {
      *
      * > **NOTE**
      * >
-     * > - Before writing an **Ashmem** object, you need to call
+     * > - Before reading an **Ashmem** object, you need to call
      * > [mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem()} for mapping.
      *
      * @param { number } size - Size of the data to read, in bytes.
@@ -4844,7 +4843,7 @@ declare namespace rpc {
      *
      * > **NOTE**
      * >
-     * > - Before writing an **Ashmem** object, you need to call
+     * > - Before reading an **Ashmem** object, you need to call
      * > [mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem()} for mapping.
      *
      * @param { number } size - Size of the data to read.
@@ -4867,7 +4866,7 @@ declare namespace rpc {
      *
      * > **NOTE**
      * >
-     * > Before writing an **Ashmem** object, you need to call
+     * > Before reading an **Ashmem** object, you need to call
      * >     [mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem()} for mapping.
      *
      * @param { int } size - Size of the data to read, in bytes.

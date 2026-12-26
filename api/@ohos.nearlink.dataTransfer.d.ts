@@ -14,7 +14,8 @@
  */
 
 /**
- * @file Starflash data transmission capability@kit ConnectivityKit
+ * @file Starflash data transmission capability
+ * @kit ConnectivityKit
  */
 
 import type { Callback } from '@ohos.base';

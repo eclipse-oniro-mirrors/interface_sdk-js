@@ -771,7 +771,7 @@ export declare class AdvancedToolBarV2Item extends ToolBarV2Item {
   /**
    * 布局容器中工具栏项的显示优先级。
    * 值越高，显示优先级越高。
-   * 默认值：1。取值范围：[0, 10]。
+   * 默认值：1。取值范围：[0, +∞)。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -944,7 +944,7 @@ export interface AdvancedToolBarV2ItemParams extends ToolBarV2ItemOptions {
   /**
    * 布局容器中工具栏项的显示优先级。
    * 值越高，显示优先级越高。
-   * 取值范围[0, 10]。
+   * 取值范围[0, +∞)。
    * 默认值：1。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1382,6 +1382,7 @@ export declare class ToolBarV2TitleConfigs {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
+  @Trace
   subTitleContent?: ResourceStr;
   /**
    * 标题位置。
@@ -2305,8 +2306,8 @@ export declare struct ToolBarV2 {
   @Param
   toolBarList: ToolBarV2Item[];
   /**
-   * 定义ToolBarV2激活项的索引，默认值为-1。
-   * 仅用于ToolBarV2Item组成的普通工具栏。
+   * 定义ToolBarV2激活项的索引，默认值为-1，即无工具栏子项为激活态。
+   * 取值范围：[-1,4]。仅用于ToolBarV2Item组成的普通工具栏，对子项为AdvancedToolBarV2Item的高级工具栏无效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

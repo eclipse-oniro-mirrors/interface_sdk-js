@@ -2312,6 +2312,21 @@ declare namespace audio {
      * @since 26.0.1 dynamic&static
      */
     blockFirstOverrode?: boolean;
+
+    /**
+     * Indicates whether to enable the audio stream distribution mode.
+     * After this mode is enabled, the system determines the stream distribution type(media stream distribution or call
+     * stream distribution) based on {@link @ohos.multimedia.audio:audio.AudioRendererFilter.rendererInfo} in the filter
+     * condition.
+     * When enabling the mode, you **must specify {@link @ohos.multimedia.audio:audio.AudioRendererFilter.uid}** to
+     * inform the system which application requires audio stream distribution.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isSplitCastMode?: boolean;
   }
 
   /**
@@ -3753,6 +3768,49 @@ declare namespace audio {
   }
 
   /**
+   * Information about the preferred audio device. Contains the preferred device descriptor and the audio distribution
+   * status information of the device.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Device
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface AudioPreferredDeviceInfo {
+    /**
+     * Preferred Device Descriptor.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    device: AudioDeviceDescriptor;
+
+    /**
+     * Indicates whether the the device is in split playback mode. The value true indicates that device is in split
+     * playback mode. The value false indicates that the device is not in split playback mode. The default value is
+     * false.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode?: boolean;
+
+    /**
+     * UID of the traffic distribution application.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    splitCastUid?: int;
+  }
+
+  /**
    * This interface implements audio routing management.
    *
    * Before calling any API in AudioRoutingManager, you must use
@@ -4188,6 +4246,24 @@ declare namespace audio {
     getPreferredOutputDeviceByFilter(filter: AudioRendererFilter): AudioDeviceDescriptors;
 
     /**
+     * Obtains the information about the preferred output device. This interface is used to query the preferred output
+     * device according to the filter criteria of the audio renderer, and return the device descriptor and audio
+     * distribution status information of the device.
+     *
+     * @param { AudioRendererFilter } filter - Renderer filter criteria.
+     * @returns { Array<AudioPreferredDeviceInfo> } Information about the output device with the highest priority and
+     *     the audio distribution status of the device is returned.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800302 - System service process terminated.
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getPreferredOutputDeviceExtByFilter(filter: AudioRendererFilter): Array<AudioPreferredDeviceInfo>;
+
+    /**
      * Subscribes to the change event of the output device with the highest priority, which is triggered when the output
      * device with the highest priority is changed. This API uses an asynchronous callback to return the result.
      *
@@ -4309,6 +4385,39 @@ declare namespace audio {
      * @since 24 static
      */
     offPreferredOutputDeviceChangeByFilter(callback?: Callback<AudioDeviceDescriptors>): void;
+
+    /**
+     * Subscribes to the change event of the preferred output device. Use the callback asynchronous callback. When the
+     * preferred device corresponding to the filter criteria of the target audio renderer changes, the registered client
+     * receives a callback.
+     *
+     * @param { AudioRendererFilter } filter - Renderer filter criteria.
+     * @param { Callback<Array<AudioPreferredDeviceInfo>> } callback - Callback for receiving the change information
+     *     of the preferred.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800302 - System service process terminated.
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onPreferredOutputDeviceChangeExtByFilter(filter: AudioRendererFilter,
+      callback: Callback<Array<AudioPreferredDeviceInfo>>): void;
+
+    /**
+     * Unsubscribes from the preferred output device change event.
+     *
+     * @param { Callback<Array<AudioPreferredDeviceInfo>> } [callback] - Callback function transferred during
+     *     subscription.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800302 - System service process terminated.
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offPreferredOutputDeviceChangeExtByFilter(callback?: Callback<Array<AudioPreferredDeviceInfo>>): void;
 
     /**
      * Obtains the input device with the highest priority based on the audio capturer information. This API uses an
@@ -5155,6 +5264,20 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Promise<AudioStreamInfo | null>;
+
+    /**
+     * Determine whether to enable audio splitting.
+     *
+     * @returns { boolean }Indicates whether the audio distribution function is enabled. If true is returned, the
+     *     audio distribution function is enabled. If false is returned, audio distribution is not enabled.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode(): boolean;
   }
 
   /**
@@ -6288,6 +6411,75 @@ declare namespace audio {
      * @since 24 dynamic&static
      */
     setAudioSessionBehavior(behavior: int): void;
+
+    /**
+     * Enables or disables the system fade-in effect of an application when the system audio focus is paused and the
+     * playback resumes.
+     *
+     * When the audio stream is paused due to focus preemption and resumes playback after focus is restored, the system
+     * fade-in effect causes the volume to gradient from 0 to the target volume.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This MPI must be called before {@link AudioSessionManager.activateAudioSession}. This MPI takes effect only
+     * > for audio streams after the AudioSession is activated.
+     * > - This interface takes effect only when the app is interrupted. It is used to control the fade-in effect of the
+     * > app. After the app is disabled, the fade-in effect will not be generated when the app resumes playback.
+     * > - If {@link AudioRenderer.setSystemFadeInEnabled} and this interface are invoked at the same time, the setting
+     * > of {@link AudioRenderer.setSystemFadeInEnabled} takes effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-in effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-in feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-in effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     The internal AudioSession object does not exist.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeInEnabled(enabled: boolean): void;
+
+    /**
+     * Enables or disables the system fade-out effect of an application when the system audio focus is interrupted or
+     * the audio stream is paused.
+     *
+     * When the audio focus is interrupted, the system fades the volume from the current value to 0 before pausing or
+     * stopping the audio stream.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This MPI must be called before {@link AudioSessionManager.activateAudioSession}. This MPI takes effect only
+     * > for audio streams after the AudioSession is activated.
+     * > - This interface takes effect only when the app is the interrupter. It is used to control the fade-out effect
+     * > of the interrupted party. Even if the interrupted party does not disable the fade effect itself, the fade
+     * > effect does not occur when it is disabled.
+     * > - If {@link AudioRenderer.setSystemFadeOutEnabled} and this interface are invoked at the same time, the setting
+     * > of {@link AudioRenderer.setSystemFadeOutEnabled} takes effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-out effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-out feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-out effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     The internal AudioSession object does not exist.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeOutEnabled(enabled: boolean): void;
   }
 
   /**
@@ -6467,6 +6659,46 @@ declare namespace audio {
      * @since 23 dynamic&static
      */
     setSystemVolumePercentage(volumeType: AudioVolumeType, percentage: int): Promise<void>;
+
+    /**
+     * Set the volume percentage (%) of the specified stream. Use Promise asynchronous callback.
+     *
+     * > **Note: **
+     * >
+     * > - An integer is required to set the volume percentage for a specified stream, ranging from the minimum system
+     * > volume percentage to 100%.
+     * >
+     * > - Volume percentages correspond to volume levels, each level corresponding to a specific percentage.
+     * >
+     * > - When the volume level changes, the volume percentage is adjusted accordingly and mapped within the range of
+     * > the volume level.
+     * >
+     * > - Level 0 volume is mapped to 0% and the maximum volume is mapped to 100%. The mid volume level is evenly
+     * > distributed between 1 and 99.
+     * >
+     * > - When the volume percentage changes, the volume level adjusts accordingly.
+     *
+     *
+     * @permission ohos.permission.MANAGE_AUDIO_CONFIG
+     * @param { AudioVolumeType } volumeType - Volume stream type.
+     * @param { int } percentage - Volume percentage. The minimum value is the volume percentage obtained through
+     *     the [getMinSystemVolumePercentage]{@link @ohos.multimedia.audio:audio.AudioVolumeManager.getMinSystemVolumePercentage}
+     *     interface, and the maximum value is 100.
+     * @param { AudioDeviceDescriptor } outputDevice - Output device, which is used to adjust the volume of the
+     *     output device.
+     * @returns { Promise<void> }Promise object. No result is returned.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemVolumePercentage(volumeType: AudioVolumeType, percentage: int,
+      outputDevice: AudioDeviceDescriptor): Promise<void>;
 
     /**
      * Gets the minimum system volume percentage application can set for specified volume type.
@@ -7185,6 +7417,30 @@ declare namespace audio {
     forceVolumeKeyControlType(volumeType: AudioVolumeType, duration: int): void;
 
     /**
+     * Sets the volume key adjustment type.
+     *
+     * @permission ohos.permission.MODIFY_AUDIO_SETTINGS
+     * @param { AudioVolumeType } volumeType - The type of audio volume the application expects to control.
+     * @param { int } duration - Duration of the volume control type when there is no volume key event. The unit is
+     *     second. The value ranges from 1 to 10.
+     *     When the timer expires, the forced volume type setting will be cancelled for a maximum duration of 10
+     *     seconds. <br>If the duration is set to - 1, cancel the setting.
+     * @param { AudioDeviceDescriptor } outputDevice - Output device, which is used to adjust the volume of the
+     *     output device.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    forceVolumeKeyControlType(volumeType: AudioVolumeType, duration: int,
+      outputDevice: AudioDeviceDescriptor): void;
+
+    /**
      * Obtains the Volume information of the active audio streams.
      *
      * @returns { ActiveStreamsVolumeInfoArray } Returns the result.
@@ -7267,6 +7523,20 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     getAppVolumePercentageSetByUser(): int;
+
+    /**
+     * This interface is used to query the active volume type list, including the corresponding device information.
+     *
+     * @returns { ActiveVolumeTypeAndDeviceInfoArray }The returned result is an ActiveVolumeTypeAndDeviceInfo array,
+     *     which contains all active volume types and corresponding device information.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800301 - Crash or blocking occurs in system process.
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getActiveVolumeTypeAndDeviceInfoList(): ActiveVolumeTypeAndDeviceInfoArray;
   }
 
   /**
@@ -9077,6 +9347,104 @@ declare namespace audio {
     getAudioEffectProperty(): Array<AudioEffectProperty>;
 
     /**
+     * Sets noise reduction mode on current device.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } clientUid - Uid of client app that uses live recording type currently.
+     * @param { AudioDeviceDescriptor } device - Device descriptor selected by recording.
+     * @param { NoiseReductionMode } noiseReductionMode - Noise reduction mode need to set on current device.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @throws { BusinessError } 6800301 - Live audio capture service exception.
+     *     Indicates an internal failure in the audio service during live stream creation,
+     *     start, read, stop, release, or noise reduction handling.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    setNoiseReductionMode(clientUid: int, device: AudioDeviceDescriptor, noiseReductionMode: NoiseReductionMode): void;
+
+    /**
+     * Gets noise reduction mode setting information on current device.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { int } clientUid - Uid of client app that use live recording type currently.
+     * @param { AudioDeviceDescriptor } device - Device descriptor selected by recording.
+     * @returns { NoiseReductionMode } Noise reduction mode of the current device.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    getNoiseReductionMode(clientUid: int, device: AudioDeviceDescriptor): NoiseReductionMode;
+  
+    /**
+     * Gets all supported noise reduction mode on current device.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { AudioDeviceDescriptor } device - Device descriptor of connected input device.
+     * @returns { Array<NoiseReductionMode> } Supported Noise reduction mode list of the input device.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    getSupportedNoiseReductionModes(device: AudioDeviceDescriptor): Array<NoiseReductionMode>;
+
+    /**
+     * Updates noise reduction mode ability to audio framework when an external device connected.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { NoiseReductionCapability } capability - Noise reduction capability of external device,
+     *     including device descriptor and modes the device supports.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    updateDeviceNoiseReductionCapability(capability: NoiseReductionCapability): void;
+  
+    /**
+     * Subscribes to noise reduction mode setting event callback.
+     *
+     * @param { AudioDeviceDescriptor } device - Descriptor of external connected device to set noise reduction mode.
+     * @param { Callback<NoiseReductionConfigAction> } callback - Noise reduction mode the device need setting.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    onNoiseReductionSettingChange(device: AudioDeviceDescriptor, callback: Callback<NoiseReductionConfigAction>): void;
+  
+    /**
+     * Unsubscribes from noise reduction mode setting event callback.
+     *
+     * @param { AudioDeviceDescriptor } device - Descriptor of external connected device.
+     * @param { Callback<NoiseReductionConfigAction> } [callback] - Callback for noise reduction mode the
+     *     device need setting.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    offNoiseReductionSettingChange(device: AudioDeviceDescriptor, callback?: Callback<NoiseReductionConfigAction>): void;
+
+    /**
      * Checks whether the current device supports audio separation effect in system.
      * @returns { boolean } Whether the current device supports audio separation effect.
      * @throws { BusinessError } 202 - Caller is not a system application.
@@ -9251,6 +9619,76 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     STANDARD = 2
+  }
+
+  /**
+   * Info of External device supporting noise reduction ability.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.0 dynamic&static
+   */
+  interface NoiseReductionCapability {
+    /**
+     * External audio device info.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    device: AudioDeviceDescriptor;
+
+    /**
+     * The noise reduction modes that the external device supports.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    supportedModes: Array<NoiseReductionMode>;
+  }
+
+  /**
+   * Noise reduction config action.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.0 dynamic&static
+   */
+  interface NoiseReductionConfigAction {
+    /**
+     * Device descriptor that configures noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    device: AudioDeviceDescriptor;
+
+    /**
+     * Mode that used to configure noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    noiseReductionMode: NoiseReductionMode;
+
+    /**
+     * The name of the app that configures noise reduction.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    appName: string;
   }
 
   /**
@@ -9478,6 +9916,63 @@ declare namespace audio {
    */
   interface AudioRecordingManager {
     /**
+     * Checks whether this device enabled collaborative recording.
+     *
+     * @returns { boolean } Whether this device enabled collaborative recording.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @syscap SystemCapability.Multimedia.Audio.Capturer
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    isCollaborativeRecordingEnabled(): boolean;
+
+    /**
+     * Gets the audio devices that support collaborative recording.
+     *
+     * @returns { AudioDeviceDescriptors } Devices that support collaborative recording.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @syscap SystemCapability.Multimedia.Audio.Capturer
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    getSupportedCollaborativeRecordingDevices(): AudioDeviceDescriptors;
+
+    /**
+     * Sets collaborative recording enabled for specific audio devices.
+     *
+     * @permission ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+     * @param { boolean } enable - True to enable collaborative recording.
+     * @param { AudioDeviceDescriptors } devices - Target audio devices for collaborative recording,
+     *     should use {@link getSupportedCollaborativeRecordingDevices} to get.
+     * @returns { Promise<void> } Promise used to return the result.
+     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800101 - Parameter verification failed, the devices are invalid.
+     * @throws { BusinessError } 6800301 - Audio service error occurs, like service died.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    setCollaborativeRecordingEnabledForDevices(enable: boolean, devices: AudioDeviceDescriptors): Promise<void>;
+
+    /**
+     * Gets the current collaborative recording configuration.
+     *
+     * @returns { CollaborativeRecordingConfiguration } Collaborative recording configuration,
+     *     if the feature is enabled, the return value will contain the audio device information.
+     * @throws { BusinessError } 202 - Caller is not a system application.
+     * @throws { BusinessError } 6800301 - Audio service error occurs, like service died.
+     * @syscap SystemCapability.Multimedia.Audio.Capturer
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    getCurrentCollaborativeRecordingConfiguration(): CollaborativeRecordingConfiguration;
+
+    /**
      * Enables or disables the system recording controller panel.
      * The application can call this API to pull up the recording controller panel before starting the recording stream,
      * allowing the user to finish selecting the recording device or audio effect parameters.
@@ -9684,6 +10179,35 @@ declare namespace audio {
      * @since 26.0.0 dynamic&static
      */
     selectInputDeviceForAudioCapturer(capturer: AudioCapturer, inputDevice: AudioDeviceDescriptor): Promise<void>;
+  }
+
+  /**
+   * Describes the collaborative recording configuration.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.0.0 dynamic&static
+   */
+  interface CollaborativeRecordingConfiguration {
+    /**
+     * Collaborative recording enabled status.
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    enabled: boolean;
+
+    /**
+     * Collaborative recording audio devices.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.0.0 dynamic&static
+     */
+    devices?: AudioDeviceDescriptors;
   }
 
   /**
@@ -10335,6 +10859,18 @@ declare namespace audio {
      * @since 23 dynamic&static
      */
     readonly dmDeviceInfo?: string;
+
+    /**
+     * Indicates whether the device supports the split playback mode. The value true indicates that this distributed
+     * playback mode is supported. The value false indicates that this distributed playback mode is not supported. The
+     * default value is false.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    readonly isSupportSplitCastMode?: boolean;
   }
 
   /**
@@ -10453,6 +10989,16 @@ declare namespace audio {
      * @since 26.0.1 dynamic&static
      */
     appUid?: int;
+
+    /**
+     * Audio output device.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    outputDevice?: AudioDeviceDescriptor;
   }
 
   /**
@@ -10616,6 +11162,93 @@ declare namespace audio {
    * @since 24 dynamic&static
    */
   type ActiveStreamsVolumeInfoArray = Array<Readonly<ActiveStreamVolumeInfo>>;
+
+  /**
+   * Contains several ActiveVolumeTypeAndDeviceInfo elements. Each element represents an active volume type and the
+   * corresponding device information.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Volume
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  type ActiveVolumeTypeAndDeviceInfoArray = Array<Readonly<ActiveVolumeTypeAndDeviceInfo>>;
+
+  /**
+   * Active volume type and corresponding device information.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Volume
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface ActiveVolumeTypeAndDeviceInfo {
+    /**
+     * Audio volume type.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    volumeType: AudioVolumeType;
+    /**
+     * Volume percentage (%). The value is an integer ranging from 0 to 100.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    volumePercentage: int;
+    /**
+     * Minimum volume percentage (%). The value is an integer ranging from 0 to 100.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    minVolumePercentage: int;
+    /**
+     * Indicates whether to enable audio distribution. The value true indicates that audio distribution is enabled.
+     * false indicates that audio splitting is not enabled.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode: boolean;
+    /**
+     * Output device information.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    outputDevice: AudioDeviceDescriptor;
+    /**
+     * UID of the application, which is available only in the traffic distribution state.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    appUid?: int;
+    /**
+     * ActiveStreamsVolumeInfo array, which contains information about active audio streams and is available only in the
+     * non-distribution state.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Volume
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    activeStreamsVolumeInfo?: ActiveStreamsVolumeInfoArray;
+  }
 
   /**
    * Describes the callback invoked for audio interruption or focus gain events.When the audio of an application
@@ -12497,6 +13130,75 @@ declare namespace audio {
      * @since 26.1.0 dynamic&static
      */
     standby(on: boolean): Promise<void>;
+
+    /**
+     * Enables or disables the system fade-in effect of the audio stream when the system audio focus is paused and the
+     * playback resumes.
+     *
+     * When the audio stream is paused due to focus preemption and resumes playback after focus is restored, the system
+     * fade-in effect causes the volume to gradient from 0 to the target volume.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * >
+     * > - This interface must be called before {@link AudioRenderer.start}.
+     * > - This interface takes effect only when the audio stream is interrupted. It is used to control the fade-in
+     * > effect of the audio stream. After the interface is disabled, the fade-in effect is not generated when the audio
+     * > stream is resumed.
+     * > - If this interface and {@link AudioSessionManager.setSystemFadeInEnabled} are invoked at the same time, the
+     * > settings of this interface take effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-in effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-in feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-in effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     <br>1. The current audio stream is running;
+     *     <br>2. The current stream type does not support the fade-in effect.
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeInEnabled(enabled: boolean): void;
+
+    /**
+     * Enables or disables the system fade-out effect of the audio stream when the system audio focus is interrupted or
+     * the audio stream is paused.
+     *
+     * When the audio focus is interrupted, the system fade effect will cause the volume to fade from the current value
+     * to 0.
+     *
+     * The default value is true. After the application process is restarted, the status is reset to the default value.
+     *
+     * > **Note: **
+     * > - This interface must be called before {@link AudioRenderer.start}.
+     * > - This API takes effect only when the audio stream is interrupted. It is used to control the fade-out effect of
+     * > the interrupted party. After the function is disabled, the fade-out effect is not generated on the interrupted
+     * > party.
+     * > - If this interface and {@link AudioSessionManager.setSystemFadeOutEnabled} are invoked at the same time, the
+     * > settings of this interface take effect first.
+     * > - If the application has called {@link AudioRenderer.setVolumeWithRamp}, the system fade-out effect is
+     * > automatically disabled regardless of the value of this setting.
+     * > - Whether the fade-out feature is supported is determined by the system. In scenarios not supported by the
+     * > system, this feature cannot be enabled even if enabled is set to true.
+     *
+     *
+     * @param { boolean } enabled - Indicates whether to enable the system fade-out effect. The value true indicates
+     *     that the function is enabled, and the value false indicates that the function is disabled. The default value
+     *     is true.
+     * @throws { BusinessError } 6800103 - State error. Operation is not permitted at current state. Possible causes:
+     *     <br>1. The current audio stream is running;
+     *     <br>2. The current stream type does not support the fade-out effect.
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    setSystemFadeOutEnabled(enabled: boolean): void;
   }
 
   /**
@@ -12529,7 +13231,13 @@ declare namespace audio {
      */
     SOURCE_TYPE_MIC = 0,
     /**
-     * Voice recognition source.
+     * Audio source of the speech recognition recording. This type of recording policy preferentially considers the
+     * delay. When a wireless headset is used, the system preferentially selects the local microphone as the recording
+     * device. It is recommended that the microphone be used in half duplex scenarios for single speech recognition,
+     * such as voice input and voice translation. Since API version 26.1.0,
+     * {@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION} is recommended for full duplex
+     * scenarios of continuous voice conversations, such as AI voice assistants. The recording device selection policy
+     * is preferentially based on the output device, which has better echo cancellation effect.
      *
      * @syscap SystemCapability.Multimedia.Audio.Core
      * @crossplatform [since 12]
@@ -12635,7 +13343,24 @@ declare namespace audio {
      * @stagemodelonly
      * @since 23 dynamic&static
      */
-    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19
+    SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT = 19,
+
+    /**
+     * Audio source of the AI conversation recording. For
+     * {@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION} of the same voice type, delay is
+     * considered first in the recording policy. When a wireless headset is used, the system preferentially selects the
+     * local microphone as the recording device. It is recommended that the microphone be used in half duplex scenarios
+     * for single speech recognition, such as voice input and voice translation. The recording policy of the AI dialog
+     * type preferentially considers the voice dialog interaction experience. The recording device preferentially
+     * follows the output device to ensure the echo cancellation effect. It is recommended that the recording policy be
+     * used in full duplex scenarios of continuous AI dialogs, such as the AI voice assistant.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    SOURCE_TYPE_AI_CONVERSATION = 23
   }
 
   /**
@@ -12791,19 +13516,17 @@ declare namespace audio {
      */
     playbackCaptureConfig?: AudioPlaybackCaptureConfig;
     /**
-     * Perfered input device for this audio capturer. The preferredInputDevice must be an input device, and
-     * the source type in {@link captureInfo} must be {@link SourceType#SOURCE_TYPE_RECONGITION} or
-     * {@link SourceType#SOURCE_TYPE_VOICE_TRANSCRIPTION}, otherwise this parameter will be ignored.
-     * If the user does not specify a device, the system automatically selects the recording device for
-     * the audio capturer. When the user specifies a prefer device to
-     * create a recongition or transcription recording,
-     *
-     * 1) If the prefer device is online, the current audiocapturer may use the preferred device for
-     * recording; if the prefer device goes offline during operation, the system automatically selects
-     * a recording device.
-     * 2) If the prefer device is offline, the system automatically selects a recording device;
-     * if the prefer device comes online during operation, it may switch to the prefer device for recording.
-     * Users can query the device which is in use by {@link AudioCapturer#getCurrentAudioCapturerChangeInfo}.
+     * Indicates the preferred input device of the current audio collector. The preference device must be an input
+     * device, and the recording source type of the audio collector must be [SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}
+     * or [SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION}.
+     * Otherwise, this parameter is ignored. In API 26.1.0, the [SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}
+     * recording source type is supported. If the caller does not specify a device, the system automatically selects a
+     * recording device for the audio collector. When the caller specifies a preferred device to create a recording
+     * stream: 1. If the device is online, the current audio collector can use the device to record. If the preferred
+     * device is offline during operation, the system automatically selects another recording device. 2. If the device
+     * is offline, the system will automatically select another recording device. If the preferred device goes online
+     * during operation, you can switch to the preferred device for recording. The caller can also use [AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}
+     * to query the device in use.
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
@@ -12897,20 +13620,17 @@ declare namespace audio {
      */
     capturerInfo: AudioCapturerInfo;
     /**
-     * Prefered input device for this audio capturer.
-     * The preferred device must be an input device, and the source type in
-     * {@link captureInfo} must be {@link SourceType#SOURCE_TYPE_VOICE_RECOGNITION},
-     * {@link SourceType#SOURCE_TYPE_VOICE_TRANSCRIPTION} or {@link SourceType#SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT},
-     * otherwise this parameter will be ignored.
-     * If the user does not specify a device, the system will automatically select the recording device for
-     * the audio capturer.
-     * When the user specifies a preferred device:
-     * 1) If the preferred device is online, the current audio capturer may use the preferred device for
-     * recording. If the preferred device becomes offline during recording, the system will select
-     * another device.
-     * 2) If the preferred device is offline, the system will select a recording device.
-     * If the preferred device becomes online during recording, it may switch to the preferred device.
-     * The user can query the selected device by {@link AudioCapturer#getCurrentAudioCapturerChangeInfo}.
+     * Indicates the preferred input device of the current audio collector. The preferred device must be an input
+     * device, and the recording source type of the audio collector must be [SourceType.SOURCE_TYPE_VOICE_RECOGNITION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_RECOGNITION}, [SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_VOICE_TRANSCRIPTION},
+     * or [SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_UNPROCESSED_VOICE_ASSISTANT}.
+     * Otherwise, this parameter is ignored. In API 26.1.0, the [SourceType.SOURCE_TYPE_AI_CONVERSATION]{@link @ohos.multimedia.audio:audio.SourceType.SOURCE_TYPE_AI_CONVERSATION}
+     * recording source type is supported. If the caller does not specify a device, the system automatically selects a
+     * recording device for the audio collector. When the caller specifies a preferred device to create a recording
+     * stream: 1. If the device is online, the current audio collector can use the device to record. If the preferred
+     * device is offline during operation, the system automatically selects another recording device. 2. If the device
+     * is offline, the system will automatically select another recording device. If the preferred device goes online
+     * during operation, you can switch to the preferred device for recording. The caller can also use [AudioCapturer.getCurrentAudioCapturerChangeInfo]{@link @ohos.multimedia.audio:audio.AudioCapturer.getCurrentAudioCapturerChangeInfo}
+     * to query the device in use.
      *
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @systemapi
@@ -13968,6 +14688,9 @@ declare namespace audio {
      *
      * @param { Callback<NoiseReductionModeChangeInfo> } callback - Callback used to return the noise reduction mode
      *     change information.
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -13986,6 +14709,8 @@ declare namespace audio {
      * @param { Callback<NoiseReductionModeChangeInfo> } [callback] - Callback function, which is used to cancel
      *     subscription. If this parameter is not specified, all registered callbacks are canceled.
      *     <br>Default value: Default behavior: Cancel all registered noise reduction mode change callbacks by default.
+     * @throws { BusinessError } 6800103 - Operation not permit at current state.
+     * @throws { BusinessError } 6800301 - System error. An unexpected error occurred in audio system.
      * @syscap SystemCapability.Multimedia.Audio.Capturer
      * @stagemodelonly
      * @since 26.1.0 dynamic&static

@@ -114,7 +114,23 @@ declare namespace defaultAppManager {
      * @since 12 dynamic
      * @since 23 static
      */
-    EMAIL = 'Email'
+    EMAIL = 'Email',
+    /**
+     * 默认文本查看器。
+     *
+     * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    TEXT = 'Text Viewer',
+    /**
+     * 默认压缩文件查看器。
+     *
+     * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    ARCHIVE = 'Archive Viewer'
   }
 
   /**
@@ -125,7 +141,7 @@ declare namespace defaultAppManager {
    *     [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型中的值。
    * @param { AsyncCallback<boolean> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}，当获取成功时，err为undefined，
    *     data为bool值，true表示是默认应用，false表示不是默认应用；否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
@@ -141,7 +157,7 @@ declare namespace defaultAppManager {
    * @param { string } type - 要查询的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}或者
    *     [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型中的值。
    * @returns { Promise<boolean> } Promise对象，返回当前应用是否是默认应用，true表示是默认应用，false表示不是默认应用。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
@@ -157,7 +173,7 @@ declare namespace defaultAppManager {
    * @param { string } type - 要查询的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}或者
    *     [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型中的值。
    * @returns { boolean } 返回当前应用是否是默认应用，true表示是默认应用，false表示不是默认应用。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
@@ -170,6 +186,10 @@ declare namespace defaultAppManager {
    * 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型获取默认应用信息。使用
    * callback异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - 要查询的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -181,7 +201,7 @@ declare namespace defaultAppManager {
    *     undefined，data为获取到的应用信息；否则为错误对象。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -206,7 +226,7 @@ declare namespace defaultAppManager {
    *     undefined，data为获取到的应用信息；否则为错误对象。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700023 - The specified default app does not exist.
@@ -222,6 +242,10 @@ declare namespace defaultAppManager {
    * 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型获取默认应用信息。使用Promise
    * 异步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - 要查询的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -232,7 +256,7 @@ declare namespace defaultAppManager {
    * @returns { Promise<BundleInfo> } Promise对象，返回默认应用包信息。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -249,6 +273,10 @@ declare namespace defaultAppManager {
    * 以同步方法根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型获取默认应用信息，使用
    * BundleInfo返回结果。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_DEFAULT_APPLICATION
    * @param { string } type - 要查询的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -259,7 +287,7 @@ declare namespace defaultAppManager {
    * @returns { BundleInfo } 返回的默认应用包信息。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -277,6 +305,10 @@ declare namespace defaultAppManager {
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型设置默认应用。使用callback异
    * 步回调。
    * 将应用设置为默认浏览器时，目标应用必须已被授予ohos.permission.DEFAULT_WEB_BROWSER权限，否则返回错误码18000001。 [since 26.0.1]
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户设置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要设置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -289,7 +321,7 @@ declare namespace defaultAppManager {
    *     undefined。否则回调函数返回具体错误对象。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -318,7 +350,7 @@ declare namespace defaultAppManager {
    *     undefined。否则回调函数返回具体错误对象。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700025 - The specified type is invalid.
@@ -337,6 +369,10 @@ declare namespace defaultAppManager {
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型设置默认应用。使用Promise异步
    * 回调。
    * 将应用设置为默认浏览器时，目标应用必须已被授予ohos.permission.DEFAULT_WEB_BROWSER权限，否则返回错误码18000001。 [since 26.0.1]
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户设置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要设置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -348,7 +384,7 @@ declare namespace defaultAppManager {
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -367,6 +403,10 @@ declare namespace defaultAppManager {
    * 以同步方法根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型设置默认应用。
    * 将应用设置为默认浏览器时，目标应用必须已被授予ohos.permission.DEFAULT_WEB_BROWSER权限，否则返回错误码18000001。 [since 26.0.1]
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户设置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要设置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -377,7 +417,7 @@ declare namespace defaultAppManager {
    *     获取。默认值：调用方所在用户。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -427,6 +467,10 @@ declare namespace defaultAppManager {
    * 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型重置默认应用。使用callback异
    * 步回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户重置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要重置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -438,7 +482,7 @@ declare namespace defaultAppManager {
    *     undefined。否则回调函数返回具体错误对象。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -462,7 +506,7 @@ declare namespace defaultAppManager {
    *     undefined。否则回调函数返回具体错误对象。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700025 - The specified type is invalid.
@@ -477,6 +521,10 @@ declare namespace defaultAppManager {
    * 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型重置默认应用。使用Promise异步
    * 回调。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户重置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要重置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -487,7 +535,7 @@ declare namespace defaultAppManager {
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -502,6 +550,10 @@ declare namespace defaultAppManager {
   /**
    * 以同步方法根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者
    * [UniformDataType]{@link @ohos.data.uniformTypeDescriptor:uniformTypeDescriptor.UniformDataType}类型重置默认应用。
+   * 
+   * > **说明：**
+   * >
+   * > 跨用户重置默认应用时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.SET_DEFAULT_APPLICATION
    * @param { string } type - 要重置的应用类型，取[ApplicationType]{@link defaultAppManager.ApplicationType}中的值，或者符合媒体类型格式的文件类型，或者
@@ -511,7 +563,7 @@ declare namespace defaultAppManager {
    *     获取。默认值：调用方所在用户。
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.

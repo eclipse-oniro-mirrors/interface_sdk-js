@@ -37,6 +37,9 @@ declare namespace launcherBundleManager {
    * Obtains the [launcher ability information]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} based on
    * the given bundle name and user ID. This API uses an asynchronous callback to return the result.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
    * @param { int } userId - ID of the user to query, which can be obtained by calling
@@ -47,7 +50,7 @@ declare namespace launcherBundleManager {
    *     the bundle. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700001 - The specified bundle name is not found.
@@ -63,6 +66,9 @@ declare namespace launcherBundleManager {
    * Obtains the [launcher ability information]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} based on
    * the given bundle name and user ID. This API uses a promise to return the result.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
    * @param { int } userId - ID of the user to query, which can be obtained by
@@ -71,7 +77,7 @@ declare namespace launcherBundleManager {
    *     [LauncherAbilityInfo]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} objects obtained.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700001 - The specified bundle name is not found.
@@ -107,6 +113,9 @@ declare namespace launcherBundleManager {
    * Obtains the [launcher ability information]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} of all
    * applications based on the given user ID. This API uses an asynchronous callback to return the result.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { int } userId - ID of the user to query, which can be obtained by
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId(callback: AsyncCallback<int>)}.
@@ -116,7 +125,7 @@ declare namespace launcherBundleManager {
    *     applications under the specified user. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -131,6 +140,9 @@ declare namespace launcherBundleManager {
    * Obtains the [launcher ability information]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} of all
    * applications based on the given user ID. This API uses a promise to return the result.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { int } userId - ID of the user to query, which can be obtained by
    *     [getOsAccountLocalId]{@link @ohos.account.osAccount:osAccount.AccountManager.getOsAccountLocalId(callback: AsyncCallback<int>)}.
@@ -138,7 +150,7 @@ declare namespace launcherBundleManager {
    *     [LauncherAbilityInfo]{@link ./bundleManager/LauncherAbilityInfo:LauncherAbilityInfo} objects obtained.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -165,7 +177,7 @@ declare namespace launcherBundleManager {
    *     user. Otherwise, it is an error object.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700001 - The specified bundle name is not found.
@@ -191,7 +203,7 @@ declare namespace launcherBundleManager {
    *     [ShortcutInfo]{@link ./bundleManager/ShortcutInfo} objects obtained.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700001 - The specified bundle name is not found.
@@ -215,7 +227,7 @@ declare namespace launcherBundleManager {
    * @returns { Array<ShortcutInfo> } Array of the [ShortcutInfo]{@link ./bundleManager/ShortcutInfo} objects obtained.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700001 - The specified bundle name is not found.
@@ -234,6 +246,9 @@ declare namespace launcherBundleManager {
    *
    * No permission is required for obtaining the caller's own information.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
    * @param { string } bundleName - Bundle name.
    * @param { int } userId - User ID, which can be obtained by
@@ -241,7 +256,7 @@ declare namespace launcherBundleManager {
    * @returns { Array<ShortcutInfo> } Array of the [ShortcutInfo]{@link ./bundleManager/ShortcutInfo} objects obtained.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700001 - The specified bundle name is not found.
@@ -287,7 +302,7 @@ declare namespace launcherBundleManager {
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not support.
    * @throws { BusinessError } 17700065 - The specified shortcut want in shortcut info is not supported to be started.

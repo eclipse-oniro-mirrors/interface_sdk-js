@@ -18,13 +18,11 @@
  * @kit ConnectivityKit
  */
 
-import type { Callback } from './@ohos.base';
-/*** if arkts dynamic */
+import type { AsyncCallback, Callback } from './@ohos.base';
 import type common from './@ohos.bluetooth.common';
-/*** endif */
 
 /**
- * 提供了访问BAS（Battery Service，电量服务）相关能力的方法，包括读取远端设备电量信息、监听远端设备电量信息变化等。
+ * bas模块提供了访问BAS（Battery Service，电量服务）相关能力的方法，包括读取远端设备电量信息、监听远端设备电量信息变化等。
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @systemapi
@@ -57,16 +55,16 @@ declare namespace bas {
    */
   function isBasSupported(): boolean;
   /**
-   * 查询远端设备的电量信息。
+   * 查询远端设备的电量信息。使用Promise异步回调。
    *
-   * 使用此接口前建议使用[isBasSupported]{@link bas.isBasSupported}查询本机是否支持获取远端设备的电量。
-   * 只有支持蓝牙标准协议定义的电量服务（UUID：0000180F-0000-1000-8000-00805F9B34FB）的BLE远端设备才支持获取电量信息。
-   * 对端蓝牙设备的电量信息变更通过[onBatteryChange]{@link bas.on}的回调结果获取。
-   * 此接口支持使用对端设备的实际MAC地址和随机MAC地址获取电量信息。
+   * <br>- 使用此接口前建议使用[isBasSupported]{@link @ohos.bluetooth.bas:bas.isBasSupported}查询本机是否支持获取远端设备的电量。
+   * <br>- 只有支持蓝牙标准协议定义的电量服务（UUID：0000180F-0000-1000-8000-00805F9B34FB）的BLE远端设备才支持获取电量信息。
+   * <br>- 对端蓝牙设备的电量信息变更通过[onBatteryChange]{@link @ohos.bluetooth.bas:bas.onBatteryChange}的回调结果获取。
+   * <br>- 此接口支持使用对端设备的实际MAC地址和随机MAC地址获取电量信息。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { BluetoothAddress } deviceId - 表示远端设备的地址信息。
-   *     BluetoothAddress中的address、addressType、rawAddressType均为必选参数。
+   *     <br>- 此参数必须携带BluetoothAddress的可选字段rawAddressType。
    * @returns { Promise<BatteryInfo> } Promise对象，返回远端设备的电量信息。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -89,12 +87,12 @@ declare namespace bas {
   function getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise<BatteryInfo>;
 
   /**
-   * 订阅远端设备电量状态变化事件。
+   * 订阅远端设备电量状态变化事件。使用callback异步回调。
    *
-   * 只有支持蓝牙标准协议定义的电量服务（UUID：0000180F-0000-1000-8000-00805F9B34FB）的BLE远端设备才支持上报电量信息，不可与
+   * <br>- 只有支持蓝牙标准协议定义的电量服务（UUID：0000180F-0000-1000-8000-00805F9B34FB）的BLE远端设备才支持上报电量信息，不可与
    * [connection.on('batteryChange')]{@link @ohos.bluetooth.connection:connection.on(type: 'batteryChange', callback: Callback<BatteryInfo>)}
    * 混用。
-   * 调用此接口会立即上报已连接电量服务设备的最新有效电量信息，后续仅当远端设备电量信息发生变化时上报电量信息。
+   * <br>- 调用此接口会立即上报已连接电量服务设备的最新有效电量信息，后续仅当远端设备电量信息发生变化时上报电量信息。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<BatteryInfo> } callback - 回调函数，返回电量信息。
@@ -123,7 +121,7 @@ declare namespace bas {
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<BatteryInfo> } [callback] - 回调函数。
-   *     若传参，则需与[bas.onBatteryChange]{@link bas.on}中的回调函数一致；若无传参，则取消订阅电量变化所有回调函数通知。
+   *     <br>若传参，则需与[bas.onBatteryChange]{@link @ohos.bluetooth.bas:bas.onBatteryChange}中的回调函数一致；若无传参，则取消订阅电量变化所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

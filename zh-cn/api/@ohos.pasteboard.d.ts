@@ -381,16 +381,20 @@ declare namespace pasteboard {
   /**
    * 用于表示允许的数据字段类型。
    * 从API 26.1.0开始，支持在
-   * [createData]{@link pasteboard.createData(mimeType: string, value: ValueType)}、
-   * [createRecord]{@link pasteboard.createRecord(mimeType: string, value: ValueType)}和
-   * [addEntry]{@link PasteDataRecord.addEntry(type: string, value: ValueType)}中，
-   * 使用[VirtualFileInfo]{@link pasteboard.VirtualFileInfo}类型。
+   * [createData]{@link @ohos.pasteboard:pasteboard.createData(mimeType: string, value: ValueType)}、
+   * [createRecord]{@link @ohos.pasteboard:pasteboard.createRecord(mimeType: string, value: ValueType)}、
+   * [addRecord]{@link @ohos.pasteboard:PasteData.addRecord(mimeType: string, value: ValueType)}和
+   * [addEntry]{@link @ohos.pasteboard:PasteDataRecord.addEntry(type: string, value: ValueType)}中，
+   * 使用[VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo}类型。
+   * 向剪贴板写入[VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo}后，
+   * 在UI线程调用同步接口（如[fs.readSync]{@link @ohos.file.fs:fileIo.readSync}）
+   * 会直接失败以避免线程自锁，建议使用对应的异步接口。
    *
    * @unionmember { string } 表示string的类型。
    * @unionmember { image.PixelMap } 表示[image.PixelMap]{@link @ohos.multimedia.image:image.PixelMap}的类型。
    * @unionmember { Want } 表示[Want]{@link @ohos.app.ability.Want:Want}的类型。
    * @unionmember { ArrayBuffer } 表示ArrayBuffer的类型。
-   * @unionmember { VirtualFileInfo } 表示[VirtualFileInfo]{@link pasteboard.VirtualFileInfo}的类型。 [since 26.1.0]
+   * @unionmember { VirtualFileInfo } 表示[VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo}的类型。 [since 26.1.0]
    * @syscap SystemCapability.MiscServices.Pasteboard
    * @crossplatform [since 24]
    * @atomicservice [since 11]
@@ -1002,8 +1006,9 @@ declare namespace pasteboard {
     addUriRecord(uri: string): void;
 
     /**
-     * 向当前剪贴板内容中添加一条数据内容条目，同时也会将数据类型添加到[PasteDataProperty]{@link pasteboard.PasteDataProperty}的mimeTypes中。
+     * 向当前剪贴板内容中添加一条数据内容条目，同时也会将数据类型添加到[PasteDataProperty]{@link @ohos.pasteboard:pasteboard.PasteDataProperty}的mimeTypes中。
      * 入参均不能为空，否则添加失败。当剪贴板内容需要包含多种类型的数据（如同时包含纯文本和HTML）时，使用此方法向已有的PasteData对象添加额外的数据条目。
+     * 从API 26.1.0开始，支持添加值为[VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo}的URI类型数据内容条目。
      *
      * @param { string } mimeType - 数据的MIME类型，取值范围：长度不超过1024字节。超出范围时返回错误码401。
      * @param { ValueType } value - 数据内容，设置后更新剪贴板内容的属性信息，包括时间戳、数据类型、粘贴范围等。

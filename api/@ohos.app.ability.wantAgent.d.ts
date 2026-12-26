@@ -62,7 +62,7 @@ declare namespace wantAgent {
    *
    * @param { WantAgent } agent - Target WantAgent object.
    * @param { AsyncCallback<string> } callback - Callback used to return the bundle name.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000151 - Invalid wantAgent object.
@@ -79,7 +79,7 @@ declare namespace wantAgent {
    *
    * @param { WantAgent } agent - Target WantAgent object.
    * @returns { Promise<string> } Promise used to return the bundle name.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000151 - Invalid wantAgent object.
@@ -96,7 +96,7 @@ declare namespace wantAgent {
    *
    * @param { WantAgent } agent - Target WantAgent object.
    * @param { AsyncCallback<int> } callback - Callback used to return the user ID.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000151 - Invalid wantAgent object.
@@ -113,7 +113,7 @@ declare namespace wantAgent {
    *
    * @param { WantAgent } agent - Target WantAgent object.
    * @returns { Promise<int> } Promise used to return the user ID.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000151 - Invalid wantAgent object.
@@ -131,7 +131,7 @@ declare namespace wantAgent {
    * @param { WantAgent } agent - Target WantAgent object.
    * @param { AsyncCallback<Want> } callback - Callback used to return the Want.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000015 - Service timeout.
@@ -150,7 +150,7 @@ declare namespace wantAgent {
    * @param { WantAgent } agent - Target WantAgent object.
    * @returns { Promise<Want> } Promise used to return the Want.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000015 - Service timeout.
@@ -168,7 +168,7 @@ declare namespace wantAgent {
    *
    * @param { WantAgent } agent - Target WantAgent object.
    * @param { AsyncCallback<void> } callback - Callback used to return the result.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000151 - Invalid wantAgent object.
@@ -185,7 +185,7 @@ declare namespace wantAgent {
    *
    * @param { WantAgent } agent - Target WantAgent object.
    * @returns { Promise<void> } Promise used to return the result.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000151 - Invalid wantAgent object.
@@ -203,7 +203,7 @@ declare namespace wantAgent {
    * @param { WantAgent } agent - Target WantAgent object.
    * @param { TriggerInfo } triggerInfo - {@link TriggerInfo} object.
    * @param { AsyncCallback<CompleteData> } [callback] - Callback used to return the result.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @atomicservice [since 12]
@@ -245,7 +245,7 @@ declare namespace wantAgent {
    * @param { WantAgent } otherAgent - The second WantAgent object.
    * @param { AsyncCallback<boolean> } callback - Callback used to return the result. The value <code>true</code> means
    *     that the two WantAgent objects are equal, and <code>false</code> means the opposite.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @atomicservice [since 12]
@@ -263,7 +263,7 @@ declare namespace wantAgent {
    * @param { WantAgent } otherAgent - The second WantAgent object.
    * @returns { Promise<boolean> } Promise used to return the result. The value <code>true</code> means that the two
    *     WantAgent objects are equal, and <code>false</code> means the opposite.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @atomicservice [since 12]
@@ -281,7 +281,7 @@ declare namespace wantAgent {
    *     allowed to specify its own UIAbility.
    * @param { AsyncCallback<WantAgent> } callback - Callback function. When the WantAgent is created successfully, err is
    *     undefined and data is the created WantAgent; otherwise, err is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000151 - Invalid wantAgent object.
@@ -300,7 +300,7 @@ declare namespace wantAgent {
    *     target UIAbility, operation type, and request code. In **WantAgentInfo**, a third-party application is only
    *     allowed to specify its own UIAbility.
    * @returns { Promise<WantAgent> } Promise used to return the WantAgent object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000151 - Invalid wantAgent object.
@@ -317,7 +317,7 @@ declare namespace wantAgent {
    *
    * @param { WantAgent } agent - Target WantAgent object.
    * @param { AsyncCallback<int> } callback - Callback used to return the operation type.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000015 - Service timeout.
@@ -335,7 +335,7 @@ declare namespace wantAgent {
    *
    * @param { WantAgent } agent - Indicates the WantAgent.
    * @returns { Promise<int> } Returns the OperationType of the WantAgent.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 16000007 - Service busy. There are concurrent tasks. Try again later.
    * @throws { BusinessError } 16000015 - Service timeout.
@@ -353,7 +353,7 @@ declare namespace wantAgent {
    * @param { boolean } isMultithreadingSupported - Whether to enable the multithreading feature. The value
    *     <code>true</code> means to enable multithreading, and <code>false</code> means the opposite.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi

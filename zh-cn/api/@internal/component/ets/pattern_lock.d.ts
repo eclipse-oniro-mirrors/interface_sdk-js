@@ -173,8 +173,6 @@ declare class PatternLockController {
  *
  * > **说明：**
  * >
- * > - 该组件从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
- * >
  * > - 如果开发者有其他功能需求，可以使用[自定义组件](docroot://ui/state-management/arkts-create-custom-components.md)。例如自定义组件<!--RP1-->
  * > [CustomPatternLock](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/UI/CustomPatternLock)
  * > <!--RP1End-->，通过[Canvas]{@link @global:Canvas}组件实现了图案密码锁功能，开发者可在此基础上自行进行功能扩展。
@@ -402,8 +400,6 @@ declare class PatternLockAttribute extends CommonMethod<PatternLockAttribute> {
  * 件区域按下时开始进入输入状态，手指离开屏幕时结束输入状态完成密码输入。
  *
  * > **说明：**
- * >
- * > - 该组件从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
  * >
  * > - 如果开发者有其他功能需求，可以使用[自定义组件](docroot://ui/state-management/arkts-create-custom-components.md)。例如自定义组件<!--RP1-->
  * > [CustomPatternLock](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/UI/CustomPatternLock)

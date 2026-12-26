@@ -17,6 +17,7 @@
  * @file PIN authentication
  * @kit UserAuthenticationKit
  */
+
 /**
  * The **pinAuth** module is part of the OpenHarmony User Identity and Access Management(UserIAM) system and is
  * dedicated to PIN authentication management. This module provides an interface for system applications to configure
@@ -27,7 +28,6 @@
  * @stagemodelonly
  * @since 26.1.0 dynamic&static
  */
-
 declare namespace pinAuth {
   /**
    * Set the validity period of the PIN. After the policy is set, when the PIN expires, a security message is displayed,

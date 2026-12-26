@@ -391,6 +391,13 @@ declare namespace onScreen {
    *     |CollectStrategy|Obtains the screen collection strategy.<br> **Since:** 26.0.0|
    *     |SmartAutoFill|Intelligently fills the content of the page input box.<br> **Since:** 26.0.0|
    *     |SmartAutoFillSwitch|Subscribes to or unsubscribes from the smart fill switch status of page content.<br> **Usage Specification**: Only the smart fill application (com.huawei.hms.textautofill) is allowed to call this API. Calling by non-trustlisted applications returns error code 34000002.<br> **Since:** 26.0.0|
+   *     |PrivacyWindow|Listen for whether there is a privacy window.<br> **Since:** 26.1.0|
+   *     |ModalDialog|Listen for whether there is a system modal dialog.<br> **Since:** 26.1.0|
+   *     |SystemNotification|Listen for whether there is a system notification.<br> **Since:** 26.1.0|
+   *     |MagicPointerClick|Magic Pointer click; obtain perception information within the clicked area.<br> **Since:** 26.1.0|
+   *     |MagicPointerAreaSelect|Magic Pointer area selection; obtain perception information within the selected area.<br> **Since:** 26.1.0|
+   *     |SceneModel|Invoke the scene classification model.<br> **Since:** 26.1.0|
+   *     |FullScreenshot|Obtain a full-screen screenshot.<br> **Since:** 26.1.0|
    *
    *   * groupId Capability List<br>
    *     A set of capabilities preset for business scenarios. Business scenarios can be subscribed to in a unified manner, as follows:
@@ -403,6 +410,10 @@ declare namespace onScreen {
    *     |SmartEdge|Activity|Obtains the awareness information of basic services.|
    *     |CeliaMemory|Article|Obtains the awareness information of the reading scenario.|
    *     |SmartBar|SmartAutoFill|Intelligently fills the content of the page input box.|
+   *     |StateAwareness|PrivacyWindow|Listen for whether there is a privacy window.|
+   *     |StateAwareness|ModalDialog|Listen for whether there is a system modal dialog.|
+   *     |StateAwareness|SystemNotification|Listen for whether there is a system notification.|
+   *     |MagicPointer|NA|Magic Pointer hover perception.|
    *
    * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
    * @systemapi
@@ -753,6 +764,222 @@ declare namespace onScreen {
   }
 
   /**
+   * Enumerates the screen page scenarios for data donation.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenPageItemName {
+    /**
+     * Live streaming scenario.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    LIVE = 0,
+  }
+
+  /**
+   * Enumerates the data item types of the screen page for data donation.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenPageItemType {
+    /**
+     * Onscreen awareness.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    ONSCREEN_SCENARIO = 0,
+  }
+
+  /**
+   * Enumerates the live streaming status.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export enum OnscreenLiveStatus {
+    /**
+     * Live streaming starts.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    START = 0,
+    /**
+     * Live streaming stops.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    STOP = 1,
+    /**
+     * Live streaming pauses.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    PAUSE = 2,
+    /**
+     * Live streaming resumes.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    RESUME = 3,
+  }
+
+  /**
+   * Provides data donation data item information.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageItemInfo {
+    /**
+     * Data item name.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemName: OnscreenPageItemName;
+    /**
+     * Data item type.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemType: OnscreenPageItemType;
+    /**
+     * Live streaming status.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    liveStatus?: OnscreenLiveStatus;
+  }
+
+  /**
+   * Defines the data donation content of the onscreen page.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageItem {
+    /**
+     * Data item information.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    itemInfo: OnscreenPageItemInfo;
+  }
+
+  /**
+   * Provides onscreen page information.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageInfo {
+    /**
+     * Application bundle name.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bundleName: string;
+    /**
+     * Application name.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    appName: string;
+    /**
+     * Applet ID, for example, the ID of a WeChat or Alipay mini program. If this parameter is not set, the page is
+     * not a mini-program page.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    miniProgramId?: string;
+    /**
+     * Name of a third-party mini program. If this parameter is not set, the page is not a mini-program page.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    miniProgramName?: string;
+    /**
+     * Application session ID.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    sessionId: long;
+    /**
+     * Data item information, which contains at least 1 and at most 50 data donation data items.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    items: OnscreenPageItem[];
+  }
+
+  /**
+   * Provides the page information entry to update, which consists of the unique key of the page information
+   * returned by declarePageInfo and the new page information.
+   *
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface OnscreenPageInfoEntry {
+    /**
+     * Unique key of the page information returned by declarePageInfo.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    key: string;
+    /**
+     * Page information.
+     *
+     * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    info: OnscreenPageInfo;
+  }
+
+  /**
    * Enables proactive awareness on screen content and subscribes to a screen awareness result.
    *
    * @permission ohos.permission.GET_SCREEN_CONTENT [since 23 - 24]
@@ -902,6 +1129,8 @@ declare namespace onScreen {
     * |SmartEdge|Todo|Obtains the to-do scenario awareness information.|
     * |SmartEdge|Activity|Obtains the basic service awareness information.|
     * |CeliaMemory|Article|Obtains the reading scenario awareness information.|
+    * |MagicPointer|MagicPointerClick|Obtain perception information within the clicked area.|
+    * |MagicPointer|MagicPointerAreaSelect|Obtain perception information within the selected area.|
     *
     * @permission ohos.permission.GET_SCREEN_CONTENT [since 23 - 24]
     * @permission ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS [since 26.0.0]
@@ -991,5 +1220,39 @@ declare namespace onScreen {
    * @since 23 dynamic&static
    */
   function offReadingScreenPermissionListener(callback?: Callback<ReadingScreenPermissionStatus>): void;
+
+  /**
+   * Declares the current page status.
+   *
+   * @param { OnscreenPageInfo } info - Page information.
+   * @returns { Promise<string> } Promise used to return the system-generated unique key of the page information.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function declarePageInfo(info: OnscreenPageInfo): Promise<string>;
+
+  /**
+   * Updates the current page status.
+   *
+   * @param { OnscreenPageInfoEntry[] } infoList - Page information entry list. Each entry consists of the unique key
+   *     <br> of the page information returned by declarePageInfo and the new page information. The list contains
+   *     <br> 1 to 50 entries.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 34000001 - Service exception.
+   * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function updatePageInfo(infoList: OnscreenPageInfoEntry[]): Promise<void>;
 }
 export default onScreen;

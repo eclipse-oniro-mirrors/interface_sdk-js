@@ -1694,7 +1694,7 @@ declare enum WebContextMenuItemId {
 declare interface WebContextMenuOptions {
   /**
    * Whether the context menu item is enabled.
-   * Default value: Default value: false.
+   * Default value: false.
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
@@ -4795,8 +4795,6 @@ declare interface IntelligentTrackingPreventionDetails {
  */
 interface WebInterface {
   /**
-   * Sets Value.
-   *
    * > **NOTE**
    * >
    * > - Transition animation is not supported.
@@ -8480,10 +8478,10 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * >
    * > The change of the partial scrolling position cannot trigger this callback.
    * >
-   * > To determine whether a page is globally scrolled, print **window.pagYOffset** or **window.pagXOffset** before and
+   * > To determine whether a page is globally scrolled, print **window.pageYOffset** or **window.pageXOffset** before and
    * > after scrolling.
    * >
-   * > If the web page is scrolled globally, the value of **window.pagYOffset** or **window.pagXOffset** changes after
+   * > If the web page is scrolled globally, the value of **window.pageYOffset** or **window.pageXOffset** changes after
    * > the web page is scrolled. Otherwise, the value does not change.
    *
    * @param { function } callback - Callback triggered when the page is scrolled to a specified position. [since 9 - 11]
@@ -9745,7 +9743,7 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * or delete menu options in the callback to dynamically update the menu.
    *
    * If this method is used together with
-   * [selectionMenuOptions<sup>(deprecated)</sup>]{@link WebAttribute#selectionMenuOptions}, the
+   * selectionMenuOptions<sup>(deprecated)</sup>, the
    * **selectionMenuOptions<sup> (deprecated) </sup>** method does not take effect.
    *
    * @param { EditMenuOptions } editMenu - Custom text menu options for the Web component.
@@ -10156,7 +10154,8 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
 
   /**
    * Enables or disables the blank screen monitor. When the monitor is enabled, the onMonitoredBlankScreen callback
-   * will be triggered after blank screen is monitored.
+   * will be triggered after a blank screen is monitored and root cause attribution is complete. When this attribute
+   * is not explicitly called, the blank screen monitor is disabled by default.
    *
    * @param { boolean } enable - Whether to enable the blank screen monitor. The value **true** means to enable the
    *     monitor, and **false** means to disable it.
@@ -10851,8 +10850,8 @@ declare interface NestedScrollOptionsExt {
 
 /**
  * Configuration for Web same-layer rendering. Configures Web same-layer rendering options, including support for fixed
- * size and CSS display properties. It is suitable for scenarios where same-layer element rendering optimization is
- * required, improving rendering compatibility and flexibility.
+ * size, CSS display, and other properties. It is suitable for scenarios where same-layer element rendering optimization
+ * is required, improving rendering compatibility and flexibility.
  *
  * @syscap SystemCapability.Web.Webview.Core
  * @since 16 dynamic
@@ -10888,13 +10887,16 @@ declare interface EmbedOptions {
    *
    * Otherwise, CSS attributes are not displayed, and only same-layer tags are visible relative to the viewport.
    *
+   * Default value: **false**.
+   *
    * @default false
    * @syscap SystemCapability.Web.Webview.Core
    * @since 20 dynamic
    */
   supportCssDisplayChange?: boolean;
   /**
-   * Whether the same-layer rendering component supports CSS transform rotate and skew.
+   * Whether the same-layer rendering component supports CSS transform rotate and skew (where rotate rotates an element
+   * around a fixed point, and skew tilts an element).
    * This attribute takes effect only when enableNativeEmbedMode is enabled and cannot be dynamically modified.
    * When set to **true**, the same-layer rendering component correctly handles CSS transform rotate/skew.
    * When set to **false** or not set, retains the original behavior.

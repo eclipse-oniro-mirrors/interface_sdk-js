@@ -961,6 +961,10 @@ declare namespace bundle {
 
   /**
    *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { BundleFlag } bundleFlag - Flag used to specify the information contained in the returned bundle
    *     information object. Value range: see the bundle information related flags
@@ -994,6 +998,10 @@ declare namespace bundle {
   function getBundleInfos(bundleFlag: BundleFlag, callback: AsyncCallback<Array<BundleInfo>>): void;
 
   /**
+   *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { BundleFlag } bundleFlag - Flag used to specify the information contained in the
@@ -1050,6 +1058,10 @@ declare namespace bundle {
 
   /**
    *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { number } bundleFlags - Flag used to specify the information contained in the returned
    *     application information object. Value range: see the application information related flags
@@ -1084,6 +1096,10 @@ declare namespace bundle {
   function getApplicationInfos(bundleFlags: number, callback: AsyncCallback<Array<ApplicationInfo>>): void;
 
   /**
+   *
+   * > **说明：**
+   * >
+   * > 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { number } bundleFlags - Flag used to specify the information contained in the returned application

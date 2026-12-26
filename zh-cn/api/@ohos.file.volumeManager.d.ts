@@ -1276,7 +1276,7 @@ declare namespace volumeManager {
     freeSize: long;
 
     /**
-     * 卷设备的挂载地址，一般为/mnt/data/external/{uuid}。格式化卷设备会改变其挂载路径。
+     * 卷设备的挂载路径，一般为/mnt/data/external/{uuid}。格式化卷设备会改变其挂载路径。
      *
      * @syscap SystemCapability.FileManagement.StorageService.Volume
      * @stagemodelonly
@@ -1393,7 +1393,12 @@ declare namespace volumeManager {
    *
    * @permission ohos.permission.GET_STORAGE_VOLUME_INFO
    * @returns { Promise<Array<LocalDiskInfo>> } Promise对象，返回本地磁盘硬件信息列表。
-   * @throws { BusinessError } 201 - Permission verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 13600001 - IPC error.
    * @syscap SystemCapability.FileManagement.StorageService.Volume
    * @stagemodelonly
@@ -1404,14 +1409,18 @@ declare namespace volumeManager {
   /**
    * 获取指定磁盘自出厂以来的完整启停次数，使用Promise异步回调。如果ioctl读取失败（如SATA HDD不支持），返回0。
    *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_DISK
+   * @permission ohos.permission.ACCESS_DISK_PHY_INFO
    * @param { string } sysPath - 磁盘设备节点的物理路径，如/sys/block/nvme0n1。
    * @returns { Promise<int> } Promise对象，返回磁盘启停次数。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 13600001 - IPC error.
-   * @throws { BusinessError } 13600002 - The file system is not supported.
-   * @throws { BusinessError } 13600008 - The object does not exist.
+   * @throws { BusinessError } 13600002 - Not supported filesystem.
+   * @throws { BusinessError } 13600008 - No such object.
    * @syscap SystemCapability.FileManagement.StorageService.Volume
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
@@ -1421,14 +1430,18 @@ declare namespace volumeManager {
   /**
    * 获取指定磁盘自出厂以来的总通电时长，使用Promise异步回调。如果ioctl读取失败（如SATA HDD不支持），返回0。
    *
-   * @permission ohos.permission.ENTERPRISE_MANAGE_DISK
+   * @permission ohos.permission.ACCESS_DISK_PHY_INFO
    * @param { string } sysPath - 磁盘设备节点的物理路径，如/sys/block/nvme0n1。
    * @returns { Promise<int> } Promise对象，返回磁盘通电时长。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *         <br>1. The hardware does not support the capability.
+   *         <br>2. The chip does not support the capability.
+   *         <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 13600001 - IPC error.
-   * @throws { BusinessError } 13600002 - The file system is not supported.
-   * @throws { BusinessError } 13600008 - The object does not exist.
+   * @throws { BusinessError } 13600002 - Not supported filesystem.
+   * @throws { BusinessError } 13600008 - No such object.
    * @syscap SystemCapability.FileManagement.StorageService.Volume
    * @stagemodelonly
    * @since 26.1.0 dynamic&static

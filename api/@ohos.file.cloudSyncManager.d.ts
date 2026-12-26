@@ -1040,6 +1040,7 @@ declare namespace cloudSyncManager {
    * 取消订阅云盘校验完成事件。
    *
    * @permission ohos.permission.CLOUDFILE_SYNC_MANAGER
+   * @param { Callback<CheckTriggerInfo> } [callback] - 回调函数。传入时取消订阅该回调；不传入时取消订阅所有已注册回调。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1050,16 +1051,16 @@ declare namespace cloudSyncManager {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function offCheckTrigger(): void;
+  function offCheckTrigger(callback?: Callback<CheckTriggerInfo>): void;
 
   /**
    * 触发指定应用的云文件校验。使用Promise异步回调。
    *
    * @permission ohos.permission.CLOUDFILE_SYNC_MANAGER
    * @param { int } userId - 用户ID。
-   *     <br>取值限定为整数。
+   *     <br>取值需与当前用户 ID 一致。
    * @param { string } bundleName - 应用包名
-   * @returns { Promise<int> } Promise对象，返回API调用状态。值为**0**表示请求已接受；其他值为错误码，错误码对应信息见下方。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1076,7 +1077,7 @@ declare namespace cloudSyncManager {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function triggerCloudCheck(userId: int, bundleName: string): Promise<int>;
+  function triggerCloudCheck(userId: int, bundleName: string): Promise<void>;
 }
 
 export default cloudSyncManager;

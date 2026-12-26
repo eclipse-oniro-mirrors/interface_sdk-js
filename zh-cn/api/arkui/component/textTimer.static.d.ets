@@ -336,8 +336,9 @@ export declare function TextTimer(
  * @param { CustomBuilderT<TextTimerAttribute> } style - TextTimer属性的实例。
  * @returns { TextTimerAttribute }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @unpublished
  * @stagemodelonly
- * @since 26.0.0 staticonly
+ * @since 26.0.1 staticonly
  * @noninterop
  */
 @Builder

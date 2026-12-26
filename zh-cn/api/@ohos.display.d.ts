@@ -552,8 +552,8 @@ declare namespace display {
   /**
    * 检查该设备是否被bundle名称列表中的任何应用抓拍、投影或录制。
    *
-   * @param { Array<string> } bundleNameList - 需要检查的应用包名称列表。数组的最大大小为100。
-   * @returns { boolean } true表示该设备包名称列表中的任何应用捕获、投影或录制。
+   * @param { Array<string> } bundleNameList - 需要检查的应用列表。数组最大长度为100，超过最大长度返回1400004错误码。
+   * @returns { boolean } boolean值，返回设备的屏幕显示信息是否存在被获取的情况。返回true表示设备的屏幕信息正在被指定应用列表中的应用获取；返回false表示设备的屏幕信息当前没有被指定应用列表中的应用获取。
    * @throws { BusinessError } 1400003 - This display manager service works abnormally.
    * @throws { BusinessError } 1400004 - Parameter error. Possible cause:
    *     1.The size of bundleNameList is larger than 100.
@@ -703,7 +703,7 @@ declare namespace display {
    * @permission ohos.permission.ACCESS_VIRTUAL_SCREEN
    * @param { long } screenId - 屏幕ID，与创建的虚拟屏幕ID保持一致，即使用[createVirtualScreen()]{@link display.createVirtualScreen}接口成功创建对
    *     应虚拟屏幕时的返回值，该参数仅支持整数输入。
-   * @returns { Promise<void> } 无返回结果的Promise对象。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
@@ -724,7 +724,7 @@ declare namespace display {
    * @param { long } screenId - 屏幕ID，与创建的虚拟屏幕ID保持一致，即使用[createVirtualScreen()]{@link display.createVirtualScreen}接口成功创建对
    *     应虚拟屏幕时的返回值，该参数仅支持整数输入。
    * @param { string } surfaceId - 代表虚拟屏幕绑定的surfaceId，由用户指定某一实际存在的surface对应的surfaceId，该参数最大长度为4096个字节，超出最大长度时则取前4096个字节。
-   * @returns { Promise<void> } 无返回结果的Promise对象。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
@@ -784,7 +784,7 @@ declare namespace display {
    *
    * @permission ohos.permission.ACCESS_VIRTUAL_SCREEN
    * @param { long } screenId - 要设置成异源模式的屏幕ID。其中id应为大于0的整数，否则返回401错误码。
-   * @returns { Promise<void> } 无返回结果的Promise对象。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
@@ -837,7 +837,7 @@ declare namespace display {
   function removeVirtualScreenBlocklist(windowIds: Array<int>): Promise<void>;
 
   /**
-   * 将指定屏幕左上角为原点的相对坐标转换成主屏左上角为原点的全局坐标，仅支持主屏和扩展屏的坐标转换。
+   * 将主屏左上角为原点的全局坐标转换成displayId指定屏幕左上角为原点的相对坐标，仅支持主屏和扩展屏的坐标转换。若未传入displayId，默认转换为全局坐标所在屏幕的相对坐标系。若全局坐标不在任何屏幕上，默认转换成主屏的相对坐标。
    *
    * @param { RelativePosition } relativePosition - 需要转化为全局坐标的相对坐标。
    * @returns { Position } 返回相对于主屏左上角的全局坐标。
@@ -851,7 +851,7 @@ declare namespace display {
   function convertRelativeToGlobalCoordinate(relativePosition: RelativePosition): Position;
 
   /**
-   * 将主屏左上角为原点的全局坐标转换成displayId指定屏幕左上角为原点的相对坐标。若未传入displayId，默认转换为全局坐标所在屏幕的相对坐标系。若全局坐标不在任何屏幕上，默认转换成主屏的相对坐标。
+   * 将主屏左上角为原点的全局坐标转换成displayId指定屏幕左上角为原点的相对坐标，仅支持主屏和扩展屏的坐标转换。若未传入displayId，默认转换为全局坐标所在屏幕的相对坐标系。若全局坐标不在任何屏幕上，默认转换成主屏的相对坐标。
    *
    * @param { Position } position - 需要转化为相对坐标的全局坐标。
    * @param { long } [displayId] - 相对坐标系原点所在的屏幕ID，传递该参数表示以指定屏幕左上角为原点转换相对坐标。不指定则不传参，默认转换成全局坐标所在屏幕的相对坐标，若全局坐标不在任何屏幕上，则默认转换
@@ -1421,7 +1421,7 @@ declare namespace display {
    */
   interface BrightnessInfo {
     /**
-     * 屏幕的亮度，该参数为大于0的浮点数。默认值为500.0。
+     * 屏幕的亮度，单位为nit，该参数为大于0的浮点数。默认值为500.0。
      *
      * @syscap SystemCapability.Window.SessionManager
      * @atomicservice
@@ -1447,6 +1447,18 @@ declare namespace display {
      * @since 23 static
      */
     readonly maxHeadroom: double;
+    /**
+     * 当前屏幕亮度所对应的亮度条位置，该参数为浮点数，取值范围[0.0, 1.0]，默认值为0.0。0.0表示当前屏幕亮度最低，1.0表示当前屏幕亮度最高。该参数返回的亮度条位置与实际亮度条位置可能存在精度为0.01的误差。
+     * 0到1。
+     * 取值范围：[0,1]。默认值：0。
+     *
+     * @readonly
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.0.0 dynamic&static
+     */
+    readonly brightnessPosition?: double;
   }
 
   /**
@@ -1642,8 +1654,6 @@ declare namespace display {
   interface Display {
     /**
      * 显示设备的屏幕ID，该参数为大于等于0的整数。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 10]
@@ -1655,8 +1665,6 @@ declare namespace display {
 
     /**
      * 显示设备的名称。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @atomicservice [since 12]
@@ -1667,8 +1675,6 @@ declare namespace display {
 
     /**
      * 显示设备的启用状态，表示设备是否处于正常运行状态。true表示已启用，处于正常运行状态；false表示未启用，未处于正常运行状态。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @atomicservice [since 12]
@@ -1679,8 +1685,6 @@ declare namespace display {
 
     /**
      * 显示设备的状态。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @atomicservice [since 12]
@@ -1691,8 +1695,6 @@ declare namespace display {
 
     /**
      * 显示设备当前采用的刷新率，该参数为整数，单位为Hz。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @atomicservice [since 12]
@@ -1711,8 +1713,6 @@ declare namespace display {
      * 值为2时，表示显示设备屏幕顺时针旋转为180°；
      * 
      * 值为3时，表示显示设备屏幕顺时针旋转为270°。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 26.0.1]
@@ -1724,8 +1724,6 @@ declare namespace display {
 
     /**
      * 显示设备的屏幕宽度，单位为px，该参数为整数。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 10]
@@ -1737,8 +1735,6 @@ declare namespace display {
 
     /**
      * 显示设备的屏幕高度，单位为px，该参数为整数。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 10]
@@ -1751,9 +1747,7 @@ declare namespace display {
     /**
      * 显示设备的可用区域宽度，单位为px，该参数为大于0的整数。
      * 
-     * SystemCapability.WindowManager.WindowManager.Core
-     * 
-     * 该接口在2in1设备、Tablet设备中可正常调用；在其他设备中不可用，请通过width属性获取当前设备屏幕的可用区域宽度。
+     * 在搭载OpenHarmony 7.0.0及以上版本的设备上，该接口可正常调用。针对OpenHarmony 7.0.0以下版本的设备，该接口在PC/2in1设备、Tablet设备中可正常调用；在其他设备中不可用，请通过width属性获取当前设备屏幕的可用区域宽度。
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform
@@ -1765,10 +1759,8 @@ declare namespace display {
 
     /**
      * 显示设备的可用区域高度，单位为px，该参数为大于0的整数。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
-     * 
-     * 该接口在2in1设备、Tablet设备中可正常调用；在其他设备中不可用，请通过height属性获取当前设备屏幕的可用区域高度。
+     *
+     * 在搭载OpenHarmony 7.0.0及以上版本的设备上，该接口可正常调用。针对OpenHarmony 7.0.0以下版本的设备，该接口在PC/2in1设备、Tablet设备中可正常调用；在其他设备中不可用，请通过height属性获取当前设备屏幕的可用区域高度。
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform
@@ -1780,8 +1772,6 @@ declare namespace display {
 
     /**
      * 显示设备的物理像素密度，表示每英寸上的像素点数。该参数为浮点数，单位为px。一般取值160.0、480.0等，实际能取到的值取决于不同设备设置里提供的可选值。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 11]
@@ -1793,8 +1783,6 @@ declare namespace display {
 
     /**
      * 表示显示设备当前显示的方向。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform
@@ -1808,8 +1796,6 @@ declare namespace display {
      * 显示设备逻辑像素的密度，代表物理像素与逻辑像素的缩放系数，计算方式为：![densityPixels](docroot://reference/apis-arkui/figures/densityPixels.jpg)
      * 
      * 该参数为浮点数，受densityDPI范围限制，取值范围在[0.5，4.0]。一般取值1.0、3.0等，实际取值取决于不同设备提供的densityDPI。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 11]
@@ -1821,8 +1807,6 @@ declare namespace display {
 
     /**
      * 显示设备上的字体的缩放因子。该参数为浮点数，通常与densityPixels相同。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 11]
@@ -1834,8 +1818,6 @@ declare namespace display {
 
     /**
      * x轴方向中每英寸屏幕的确切物理像素值，该参数为浮点数。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 20]
@@ -1847,8 +1829,6 @@ declare namespace display {
 
     /**
      * y轴方向中每英寸屏幕的确切物理像素值，该参数为浮点数。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @crossplatform [since 20]
@@ -1860,8 +1840,6 @@ declare namespace display {
 
     /**
      * 显示设备支持的所有色域类型。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @atomicservice [since 12]
@@ -1872,8 +1850,6 @@ declare namespace display {
 
     /**
      * 显示设备支持的所有HDR格式。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @atomicservice [since 12]
@@ -2018,9 +1994,13 @@ declare namespace display {
     offAvailableAreaChange(callback?: Callback<Rect>): void;
 
     /**
-     * Get current display capability, including foldstatus, displaymode, rotation, and orientation information.
+     * 获取当前设备屏幕的折叠状态、显示模式、旋转角度和显示方向信息。
      *
-     * @returns { string } Indicates the current foldstatus, displaymode, rotation, and orientation information.
+     * @returns { string } JSON字符串，包含以下字段：
+     *        capability：设备支持的各折叠状态foldStatus（取值及含义可见[FoldStatus]{@link display.FoldStatus}）与显示模式foldDisplayMode（取值及含义可见[FoldDisplayMode]{@link display.FoldDisplayMode}）组合，以及各组合下支持的旋转角度rotation（取值及含义可见[Display属性]{@link display.Display}中的rotation属性）和显示方向orientation（取值及含义可见[Orientation]{@link display.Orientation}）。
+     *        foldScreenType：设备折叠产品类型。例如“6,1,0,0”，其中第一位参数表示：1：大折叠（内折），2：小折叠，3：大折叠（外折），4：阔折叠，5：折叠PC，6：双折轴设备；第二位参数表示存在几块物理屏幕；第三、四位参数暂未使用，返回默认值0。
+     *        buildin_screen：设备是否存在内置屏幕。值为“0”时表示无内置屏幕，值为“1”时表示有内置屏幕。
+     *        allCreaseRegion：各显示模式foldDisplayMode（取值及含义可见[FoldDisplayMode]{@link display.FoldDisplayMode}）下不同显示方向displayOrientation（取值及含义可见[Orientation]{@link display.Orientation}）对应的折痕区域creaseRects（取值及含义可见[FoldCreaseRegion]{@link display.FoldCreaseRegion}）。该字段仅在可折叠设备上返回。
      * @throws { BusinessError } 801 - Capability not supported.
      * @throws { BusinessError } 1400001 - Invalid display or screen.
      * @throws { BusinessError } 1400003 - This display manager service works abnormally.
@@ -2034,8 +2014,6 @@ declare namespace display {
 
     /**
      * 显示设备的显示模式枚举，默认值为DisplaySourceMode.NONE。
-     * 
-     * SystemCapability.Window.SessionManager
      *
      * @syscap SystemCapability.Window.SessionManager
      * @atomicservice
@@ -2045,9 +2023,7 @@ declare namespace display {
     sourceMode?: DisplaySourceMode;
 
     /**
-     * 显示设备的屏幕形状，默认值为RECTANGLE。
-     * 
-     * SystemCapability.WindowManager.WindowManager.Core
+     * 显示设备的屏幕形状，默认值为ScreenShape.RECTANGLE。
      *
      * @syscap SystemCapability.WindowManager.WindowManager.Core
      * @atomicservice
@@ -2058,8 +2034,6 @@ declare namespace display {
 
     /**
      * 显示设备左上角相对于原点的y轴坐标，原点为主屏左上角，单位为px，该参数为整数，默认值为0。仅DisplaySourceMode为MAIN和EXTEND时返回实际值，其余默认返回默认值0。
-     * 
-     * SystemCapability.Window.SessionManager
      *
      * @syscap SystemCapability.Window.SessionManager
      * @atomicservice
@@ -2070,8 +2044,6 @@ declare namespace display {
 
     /**
      * 显示设备左上角相对于原点的y轴坐标，原点为主屏左上角，单位为px，该参数为整数，默认值为0。仅DisplaySourceMode为MAIN和EXTEND时返回实际值，其余默认返回默认值0。
-     * 
-     * SystemCapability.Window.SessionManager
      *
      * @syscap SystemCapability.Window.SessionManager
      * @atomicservice
@@ -2081,9 +2053,7 @@ declare namespace display {
     y?: long;
 
     /**
-     * 显示设备支持的所有刷新率，从小到大排序。刷新率值为正整数，单位为Hz。默认为空。
-     * 
-     * SystemCapability.Window.SessionManager
+     * 显示设备支持的所有刷新率，从小到大排序。刷新率值为正整数，单位为Hz。默认为空数组。
      *
      * @syscap SystemCapability.Window.SessionManager
      * @atomicservice

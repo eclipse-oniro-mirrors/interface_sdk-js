@@ -132,7 +132,7 @@ declare namespace privacyManager {
    *     <br>Default value: Please refer to [AddPermissionUsedRecordOptions]{@link
    *     privacyManager.AddPermissionUsedRecordOptions} for the default values of each property in the structure.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -187,7 +187,7 @@ declare namespace privacyManager {
    *     <br>The value should be an integer. Value constraint: The value must be a non-negative integer.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -221,7 +221,7 @@ declare namespace privacyManager {
    * @permission ohos.permission.PERMISSION_USED_STATS
    * @param { PermissionUsedRequest } request - Request for querying permission usage records.
    * @returns { Promise<PermissionUsedResponse> } Promise used to return the queried permission usage record.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -246,7 +246,7 @@ declare namespace privacyManager {
    * @param { AsyncCallback<PermissionUsedResponse> } callback - Callback used to return the result. If the operation is
    *     successful, **err** is **undefined**, and data is the permission usage record is obtained. Otherwise,
    *     **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -283,7 +283,7 @@ declare namespace privacyManager {
    *     code 12100001.
    *     <br>Value constraint: The permission name length cannot exceed 256 characters.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -331,7 +331,7 @@ declare namespace privacyManager {
    * @param { PermissionUsedType } [usedType] - Access mode for the sensitive permission.
    *     <br>Default value: NORMAL_TYPE.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -437,7 +437,7 @@ declare namespace privacyManager {
    *     <br>Value constraint: The permission name length cannot exceed 256 characters.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -482,7 +482,7 @@ declare namespace privacyManager {
    *     error code 12100001.
    *     <br>Value constraint: The permission name length cannot exceed 256 characters.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -490,7 +490,7 @@ declare namespace privacyManager {
    * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, the permissionName exceeds 256
    *     characters, or the type of the specified tokenID is not of the application type.
    * @throws { BusinessError } 12100003 - The specified permission does not exist or is not a user_grant permission.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -520,7 +520,7 @@ declare namespace privacyManager {
    *     <br>Value constraint: The permission name length cannot exceed 256 characters.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -528,7 +528,7 @@ declare namespace privacyManager {
    * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, the permissionName exceeds 256
    *     characters, or the type of the specified tokenID is not of the application type.
    * @throws { BusinessError } 12100003 - The specified permission does not exist or is not a user_grant permission.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -573,7 +573,7 @@ declare namespace privacyManager {
    *     256 characters, the type of the specified tokenID is not of the application type, or the enhancedIdentity
    *     in PermissionUsingOptions exceeds 48 characters.
    * @throws { BusinessError } 12100003 - The specified permission does not exist or is not a user_grant permission.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -614,7 +614,7 @@ declare namespace privacyManager {
    *     <br>Value constraint: The array length cannot exceed 1024.
    * @param { Callback<ActiveChangeResponse> } callback - Callback used to return the object of subscribing to state
    *     changes of the specified permission.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -697,13 +697,13 @@ declare namespace privacyManager {
    *     the status change event of the specified tokenId and permission names. Must be consistent with the callback
    *     passed to on. If this parameter is not provided, all callback functions under permissionList will be deleted in
    *     batch. <br>Value constraint: The array length cannot exceed 1024.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left
    *     unspecified; 2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
    * @throws { BusinessError } 202 - Not system app. Interface caller is not a system app.
    * @throws { BusinessError } 12100001 - Invalid parameter. The permissionList is not in the listening list.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'on'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'on()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -739,7 +739,7 @@ declare namespace privacyManager {
    *     "ohos.permission.PERMISSION_USED_STATS".
    * @throws { BusinessError } 202 - Not system app. Interface caller is not a system app.
    * @throws { BusinessError } 12100001 - Invalid parameter. The permissionList is not in the listening list.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'on'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'onActiveStateChange()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -1315,11 +1315,9 @@ declare namespace privacyManager {
      */
     enhancedIdentity?: string;
     /**
-     * Identity identifier of the target application. Only valid when permissionName is
-     * ohos.permission.AUTOMATION_CONTROL, indicating the target application being controlled in an
-     * automation control scenario. A value of 0 indicates a normal permission record (non-automation control).
-     * The value should be an integer.
-     * <br>Default value: 0.
+     * Identity identifier of the target application under automated control. Valid only when querying
+     * automated control records; for non-automated control records, the value is 0. Must be an integer.
+     * Default value: 0.
      *
      * @syscap SystemCapability.Security.AccessToken
      * @systemapi
@@ -1328,11 +1326,9 @@ declare namespace privacyManager {
      */
     targetTokenId?: int;
     /**
-     * Bundle name of the target application. Only valid when permissionName is
-     * ohos.permission.AUTOMATION_CONTROL, indicating the bundle name of the target application being
-     * controlled in an automation control scenario. An empty string indicates a normal permission
-     * record (non-automation control).
-     * <br>Default value: "".
+     * Bundle name of the target application under automated control. Valid only when querying
+     * automated control records; for non-automated control records, the value is an empty string.
+     * Default value: empty string.
      *
      * @syscap SystemCapability.Security.AccessToken
      * @systemapi
@@ -1599,7 +1595,7 @@ declare namespace privacyManager {
    *     "ohos.permission.PERMISSION_USED_STATS".
    * @throws { BusinessError } 202 - Not system app. Interface caller is not a system app.
    * @throws { BusinessError } 12100004 - This API must be used together with
-   *     [setPermissionUsedRecordToggleStatus]{@link privacyManager.setPermissionUsedRecordToggleStatus(status: boolean)}. [since 26.0.1]
+   *     [setPermissionUsedRecordToggleStatus()]{@link privacyManager.setPermissionUsedRecordToggleStatus(status: boolean)}. [since 26.0.1]
    * @throws { BusinessError } 12100007 - Service exception.
    * @syscap SystemCapability.Security.AccessToken
    * @systemapi
@@ -1654,7 +1650,7 @@ declare namespace privacyManager {
    *     (error code 12100004).
    *     <br>The value should be an integer. Default value: -1, indicating no response based on process lifecycle.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_USED_STATS".
@@ -1662,7 +1658,7 @@ declare namespace privacyManager {
    * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, the permissionName exceeds 256
    *     characters, or the type of the specified tokenID is not of the application type.
    * @throws { BusinessError } 12100003 - The specified permission does not exist or is not a user_grant permission.
-   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission'.
+   * @throws { BusinessError } 12100004 - The API is not used in pair with 'startUsingPermission()'.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100008 - Out of memory.
    * @syscap SystemCapability.Security.AccessToken
@@ -1690,13 +1686,13 @@ declare namespace privacyManager {
    * @param { boolean } status - Setting of the permission usage record switch. The value **true** means the switch is
    *     toggled on; the value **false** means the opposite.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
    *     "ohos.permission.PERMISSION_RECORD_TOGGLE".
    * @throws { BusinessError } 202 - Not system app. Interface caller is not a system app.
    * @throws { BusinessError } 12100006 - Operation not allowed. The toggle status of the specified permission has
-   *     already been set by [setPermissionUsedRecordToggleStatus]{@link privacyManager.setPermissionUsedRecordToggleStatus(status: boolean, subProfileId: int)}. [since 26.0.1]
+   *     already been set by [setPermissionUsedRecordToggleStatus()]{@link privacyManager.setPermissionUsedRecordToggleStatus(status: boolean, subProfileId: int)}. [since 26.0.1]
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100009 - Common inner error. Possible causes: 1. Database error. 2. Failed to query
    *     all applications under the user.
@@ -1729,7 +1725,7 @@ declare namespace privacyManager {
    * @throws { BusinessError } 801 - Capability not supported.
    * @throws { BusinessError } 12100001 - Invalid parameter. The specified subProfileId does not exist for the current user.
    * @throws { BusinessError } 12100006 - Operation not allowed. The toggle status of the specified permission has
-   *     already been set by [setPermissionUsedRecordToggleStatus]{@link privacyManager.setPermissionUsedRecordToggleStatus(status:boolean)}.
+   *     already been set by [setPermissionUsedRecordToggleStatus()]{@link privacyManager.setPermissionUsedRecordToggleStatus(status:boolean)}.
    * @throws { BusinessError } 12100007 - Service exception.
    * @throws { BusinessError } 12100009 - Common inner error. Possible causes: 1. Database error. 2. Failed to query
    *     all applications under the user.

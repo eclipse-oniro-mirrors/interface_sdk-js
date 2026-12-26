@@ -57,7 +57,8 @@ declare class LiveFormExtensionContext extends ExtensionContext {
    * @param { Want } want - 需要被拉起的应用页面信息。取值原则：仅支持使用显式Want，必须包含bundleName和abilityName字段。详见
    *     [使用显式Want启动应用组件](docroot://application-models/ability-startup-with-explicit-want.md)。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 801 - Capability not supported due to limited device capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
+   *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
    * @throws { BusinessError } 16500050 - An IPC connection error happened.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
@@ -92,8 +93,7 @@ declare class LiveFormExtensionContext extends ExtensionContext {
    * @returns { long } 返回连接id，客户端可以通过
    *     [disconnectServiceExtensionAbility]{@link LiveFormExtensionContext#disconnectServiceExtensionAbility}传入该连接id来断开
    *     连接。
-   * @throws { BusinessError } 202 - Permission verification failed,
-   *     application which is not a system application uses system API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16500100 - Failed to obtain the configuration information.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
    * @throws { BusinessError } 16501011 - The form can not support this operation
@@ -115,8 +115,7 @@ declare class LiveFormExtensionContext extends ExtensionContext {
    * @param { long } connectionId - 连接的ServiceExtensionAbility的连接id，即
    *     [connectServiceExtensionAbility]{@link LiveFormExtensionContext#connectServiceExtensionAbility}返回的connectionId。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 202 - Permission verification failed,
-   *     application which is not a system application uses system API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16501000 - An internal functional error occurred.
    * @throws { BusinessError } 16501011 - The form can not support this operation
    * @syscap SystemCapability.Ability.Form

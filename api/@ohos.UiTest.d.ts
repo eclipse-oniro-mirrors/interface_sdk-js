@@ -1397,10 +1397,12 @@ declare interface UIElementInfo {
  */
 declare interface UIEventObserver {
   /**
-   * Subscribes to events of the toast component. This API uses a callback to return the result.
+   * Starts listening for a toast show event. This API triggers a callback only once when the first toast show event
+   * is detected.
    *
-   * @param { 'toastShow' } type - Event type. The value is fixed at **'toastShow'**.
-   * @param { Callback<UIElementInfo> } callback - Callback used to return the result.
+   * @param { 'toastShow' } type - Type of the event to subscribe to, which can be **toastShow**. This event is
+   *     triggered when a toast is displayed.
+   * @param { Callback<UIElementInfo> } callback - Callback triggered to return event information when an event occurs.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Test.UiTest
@@ -1411,9 +1413,10 @@ declare interface UIEventObserver {
   once(type: 'toastShow', callback: Callback<UIElementInfo>): void;
 
   /**
-   * Listen for toast show once
+   * Starts listening for a toast show event. This API triggers a callback only once when the first toast show event
+   * is detected.
    *
-   * @param { Callback<UIElementInfo> } callback - function, returns the monitored UIElementInfo.
+   * @param { Callback<UIElementInfo> } callback - Callback triggered to return event information when an event occurs.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Test.UiTest
@@ -1423,10 +1426,12 @@ declare interface UIEventObserver {
   onceToastShow(callback: Callback<UIElementInfo>): void;
 
   /**
-   * Subscribes to events of the dialog component. This API uses a callback to return the result.
+   * Starts listening for a dialog show event. This API triggers a callback only once when the first dialog show event
+   * is detected.
    *
-   * @param { 'dialogShow' } type - Event type. The value is fixed at **'dialogShow'**.
-   * @param { Callback<UIElementInfo> } callback - Callback used to return the result.
+   * @param { 'dialogShow' } type - Type of the event to subscribe to, which can be **dialogShow**. This event is
+   *     triggered when a dialog is displayed.
+   * @param { Callback<UIElementInfo> } callback - Callback triggered to return event information when an event occurs.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Test.UiTest
@@ -1437,9 +1442,10 @@ declare interface UIEventObserver {
   once(type: 'dialogShow', callback: Callback<UIElementInfo>): void;
 
   /**
-   * Listen for dialog show once
+   * Starts listening for a dialog show event. This API triggers a callback only once when the first dialog show event
+   * is detected.
    *
-   * @param { Callback<UIElementInfo> } callback - function, returns the monitored UIElementInfo.
+   * @param { Callback<UIElementInfo> } callback - Callback triggered to return event information when an event occurs.
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Test.UiTest

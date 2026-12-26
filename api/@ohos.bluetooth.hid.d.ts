@@ -14,7 +14,7 @@
  */
 
 /**
- * @file
+ * @file Bluetooth HID Module
  * @kit ConnectivityKit
  */
 
@@ -23,7 +23,13 @@ import { Callback } from './@ohos.base';
 import type common from './@ohos.bluetooth.common';
 
 /**
- * Provides methods to accessing bluetooth HID(Human Interface Device)-related capabilities.
+ * The **hid** module provides Bluetooth capabilities based on Bluetooth Classic's
+ * [Human Interface Device Profile (HID)](docroot://connectivity/bluetooth/terminology.md#hid), such as obtaining the
+ * Bluetooth connection status.
+ *
+ * When the local device is registered as an HID device, you can use the APIs provided by
+ * [HidDeviceProfile]{@link hid.HidDeviceProfile}. The local device can connect to and interact with only classic
+ * Bluetooth devices.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @since 10 dynamic
@@ -31,7 +37,8 @@ import type common from './@ohos.bluetooth.common';
  */
 declare namespace hid {
   /**
-   * Base interface of profile.
+   * Defines the **BaseProfile** API, which provides common capabilities such as subscription to connection status and
+   * connection status obtaining.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 10 dynamic
@@ -40,7 +47,7 @@ declare namespace hid {
   type BaseProfile = baseProfile.BaseProfile;
 
   /**
-   * Bluetooth device address.
+   * Defines the address information of a Bluetooth device, including the address and address type.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -50,9 +57,15 @@ declare namespace hid {
   type BluetoothAddress = common.BluetoothAddress;
 
   /**
-   * create the instance of hid profile.
+   * Creates a Bluetooth [HID host](docroot://connectivity/bluetooth/terminology.md#hid-host) instance. Through this
+   * instance, you can use the local device as the HID host and implement functions such as obtaining the Bluetooth HID
+   * connection status.
    *
-   * @returns { HidHostProfile } Returns the instance of hid profile.
+   * @returns { HidHostProfile } HID host instance.
+   *     <br>- The **HidHostProfile** class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can
+   *     use the APIs in its parent class.
+   *     <br>- The counterpart of the HID host role is the
+   *     [HID device](docroot://connectivity/bluetooth/terminology.md#hid-device) role.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -64,7 +77,10 @@ declare namespace hid {
   function createHidHostProfile(): HidHostProfile;
 
   /**
-   * Manager hid host profile.
+   * The **HidHostProfile** class provides functions such as connecting to and disconnecting from Bluetooth HID devices.
+   * It is applicable to scenarios where the system app manages Bluetooth HID devices. Before using the
+   * **HidHostProfile** APIs, you need to create an instance of this class by using
+   * [createHidHostProfile()]{@link hid.createHidHostProfile}.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 10 dynamic
@@ -72,10 +88,12 @@ declare namespace hid {
    */
   interface HidHostProfile extends BaseProfile {
     /**
-     * Initiate an HID connection to a remote device.
+     * Connects to the HidHost service of a device. Use scenarios: When an app needs to connect to HID peripherals such
+     * as Bluetooth keyboards, mouse devices, and game handle controls for input interaction, this API is called to
+     * initiate an HID connection to the host.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -99,10 +117,12 @@ declare namespace hid {
     connect(deviceId: string): void;
 
     /**
-     * Disconnect the HID connection with the remote device.
+     * Disconnects from the HidHost service of a device. Use scenarios: When the HID device is no longer used, another
+     * HID device needs to be switched, or the Bluetooth HID connection resources need to be released, call this API to
+     * terminate the HID connection to the host.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -127,9 +147,15 @@ declare namespace hid {
   }
 
   /**
-   * Creates the instance of HID device profile.
+   * Creates a Bluetooth [HID device](docroot://connectivity/bluetooth/terminology.md#hid-device) instance. Through this
+   * instance, you can use the local device as the HID device and implement functions such as obtaining the Bluetooth
+   * HID connection status.
    *
-   * @returns { HidDeviceProfile } Returns the instance of HID device profile.
+   * @returns { HidDeviceProfile } HidDeviceProfile HID device instance.
+   *     <br>- The **HidDeviceProfile** class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can
+   *     use the APIs in its parent class.
+   *     <br>- The counterpart of the HID device role is the
+   *     [HID host](docroot://connectivity/bluetooth/terminology.md#hid-host) role.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -142,7 +168,18 @@ declare namespace hid {
   function createHidDeviceProfile(): HidDeviceProfile;
 
   /**
-   * Manager HID device profile.
+   * Represents the [HID Device](docroot://connectivity/bluetooth/terminology.md#hid-device) role in Bluetooth HID
+   * communication.
+   *
+   * <br>- This class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can use the APIs in its parent
+   * class.
+   * <br>- Before using the APIs of this class, you need to construct an instance of the class by calling
+   * [createHidDeviceProfile]{@link hid.createHidDeviceProfile}.
+   * <br>- You can use this instance to operate the device, for example, call
+   * [registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice} to register an HID device and call
+   * [sendReport]{@link hid.HidDeviceProfile.sendReport} to send a report.
+   * <br>- The role corresponding to this instance role is
+   * [HID host](docroot://connectivity/bluetooth/terminology.md#hid-host).
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -151,20 +188,30 @@ declare namespace hid {
    */
   interface HidDeviceProfile extends BaseProfile {
     /**
-     * Application registers the HID Device capability.
-     * The application will only successfully call this API when it's in the foreground.
-     * If the application that has registered the HID Device capability is switched to the background, the system
-     * automatically cancels the HID Device capability registration. The application can listen to the appStatusChange
-     * callback to detect the status change.
+     * Registers an HID device so that the application can communicate with an HID host (such as a computer or mobile
+     * phone). This API uses an asynchronous callback to return the result.
+     *
+     * <br>- After calling this API to register the HID device successfully, the application can call the
+     * [connect]{@link hid.HidDeviceProfile.connect} API to connect to the HID host.
+     * <br>- Only one application can successfully register an HID device at a time. If the same application registers the
+     * HID device repeatedly, the registration will fail. After the registration is successful, other applications will
+     * also fail to register the HID device.
+     * <br>- When the application no longer needs the HID device, it needs to call the
+     * [unregisterHidDevice]{@link hid.HidDeviceProfile.unregisterHidDevice} API to unregister the HID device.
+     * <br>- When this API is called, the application must be in the foreground. Otherwise, the registration will fail.
+     * <br>- After the registration is successful, if the application transitions to the background, the HID device will be
+     * automatically unregistered. The registration status change is reported to the upper-layer application through a
+     * callback.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { HidDeviceSdp } sdp - Describe the hid device capability fields of this endpoint being queried.
-     * @param { HidDeviceQos } inQos - Describe the In Quality of Service (QoS) settings
-     *     for the Bluetooth HID device application.
-     * @param { HidDeviceQos } outQos - Describe the Out Quality of Service (QoS) settings
-     *     for the Bluetooth HID device application.
-     * @param { Callback<boolean> } callback - Callback for HID device registration status changes,
-     *     {@code true} indicates register success or {@code false} otherwise.
+     * @param { HidDeviceSdp } sdp - Service capability record of an HID device, which defines the device type,
+     *     descriptor, and other information.
+     * @param { HidDeviceQos } inQos - QoS configuration of the input channel, which is used to define the data flow
+     *     parameters from the peer end to the local end.
+     * @param { HidDeviceQos } outQos - QoS configuration of the output channel, which is used to define the data flow
+     *     parameters from the local end to the peer end.
+     * @param { Callback<boolean> } callback - Callback used to return the registration status. **true** is returned if
+     *     the HID device is registered; **false** otherwise.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -183,7 +230,11 @@ declare namespace hid {
     registerHidDevice(sdp: HidDeviceSdp, inQos: HidDeviceQos, outQos: HidDeviceQos, callback: Callback<boolean>): void;
 
     /**
-     * Application unregisters the HID Device capability.
+     * Unregisters an HID device and releases all related resources.
+     *
+     * <br>- If the local end has established a connection with the HID host by calling
+     * [connect]{@link hid.HidDeviceProfile.connect} before this API is called, the connection will be disconnected
+     * after this API is called.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -202,10 +253,20 @@ declare namespace hid {
     unregisterHidDevice(): void;
 
     /**
-     * Initiate an HID connection to a remote HID host device.
+     * Initiates a connection to a specified HID host.
+     *
+     * <br>- Before calling this API, call [registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice} to register the
+     * HID device.
+     * <br>- You can call
+     * [on('connectionStateChange')]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile.on(type: 'connectionStateChange', callback: Callback<StateChangeParam>)}
+     * to subscribe to connection status change events.
+     * <br>- When the connection is no longer needed, call [disconnect]{@link hid.HidDeviceProfile.disconnect} to
+     * disconnect. In addition, calling [unregisterHidDevice]{@link hid.HidDeviceProfile.unregisterHidDevice} to
+     * unregister also disconnects the existing HID host connection.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { BluetoothAddress } deviceId -  Indicates the address of the remote Bluetooth device.
+     * @param { BluetoothAddress } deviceId - Address information of the peer Bluetooth device to be connected.
+     *     **rawAddressType** is not involved in the HID device and does not need to be set.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -224,7 +285,11 @@ declare namespace hid {
     connect(deviceId: BluetoothAddress): void;
 
     /**
-     * Disconnect the HID connection with the remote device.
+     * Disconnects from the HID host and releases related resources.
+     *
+     * <br>- After the call is successful, the capability registration status of the current HID device is not affected. The
+     * application is still in the registration status and can call [connect]{@link hid.HidDeviceProfile.connect} again
+     * to connect to a new HID host.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -244,11 +309,22 @@ declare namespace hid {
     disconnect(): void;
 
     /**
-     * Send report to a remote HID host device.
+     * Sends report data to a connected HID host.
+     *
+     * <br>- Before calling this API, ensure that [registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice} has been
+     * called to complete the registration and [connect]{@link hid.HidDeviceProfile.connect} has been called to
+     * establish a connection with the HID host.
+     * <br>- The length and content of the report data must be the same as those defined by
+     * [HidDeviceSdp]{@link hid.HidDeviceSdp} during HID device registration. Otherwise, the HID host cannot correctly
+     * parse the report data.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { int } id - Report ID defined in the descriptor.
-     * @param { Uint8Array } reportData - Report data sent to the host device.
+     * @param { int } id - Report ID defined in the descriptor provided by [HidDeviceSdp]{@link hid.HidDeviceSdp} during
+     *     HID device registration, which is used to identify the report type. For a simple device without an ID, this
+     *     parameter must be set to **0**. For a device that defines multiple report IDs, the corresponding ID value
+     *     must be passed, which must be the same as the value defined in the descriptor.
+     * @param { Uint8Array } reportData - Report data. The content length and parsing mode must strictly match the
+     *     format defined for the report ID in the descriptor.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -267,13 +343,23 @@ declare namespace hid {
     sendReport(id: int, reportData: Uint8Array): void;
 
     /**
-     * Reply report to a remote HID host device.
+     * Replies to a specific request from a connected HID host.
+     *
+     * <br>- Before calling this API, ensure that [registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice} has been
+     * called to complete the registration and [connect]{@link hid.HidDeviceProfile.connect} has been called to
+     * establish a connection with the HID host.
+     * <br>- You can call [onGetReport]{@link hid.HidDeviceProfile.onGetReport(callback: Callback<GetReportData>)} to
+     * subscribe to events for receiving requests from hosts.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { ReportType } type - Report type for reply
-     * @param { int } id - Report Id, as defined in descriptor.
-     *     It can be 0 in case Report Id are not defined in descriptor.
-     * @param { Uint8Array } reportData - Report Data send to host.
+     * @param { ReportType } type - Report type, which must be the same as the type received in the
+     *     [onGetReport]{@link hid.HidDeviceProfile.onGetReport(callback: Callback<GetReportData>)} callback.
+     * @param { int } id - Report ID defined in the descriptor provided by [HidDeviceSdp]{@link hid.HidDeviceSdp} during
+     *     HID device registration, which is used to identify the report type. For a simple device without an ID, this
+     *     parameter must be set to **0**. For a device that defines multiple report IDs, the corresponding ID value
+     *     must be passed, which must be the same as the value defined in the descriptor.
+     * @param { Uint8Array } reportData - Report data. The content length and parsing mode must strictly match the
+     *     format defined for the report ID in the descriptor.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -292,10 +378,17 @@ declare namespace hid {
     replyReport(type: ReportType, id: int, reportData: Uint8Array): void;
 
     /**
-     * Report error to a remote HID host device.
+     * Reports errors of a specific type to a connected HID host. This API is usually used to report an error when the
+     * data received from the [onGetReport]{@link hid.HidDeviceProfile.onGetReport(callback: Callback<GetReportData>)}
+     * or [onSetReport]{@link hid.HidDeviceProfile.onSetReport(callback: Callback<SetReportData>)} callback does not
+     * meet the expectation.
+     *
+     * <br>- Before calling this API, ensure that [registerHidDevice]{@link hid.HidDeviceProfile.registerHidDevice} has been
+     * called to complete the registration and [connect]{@link hid.HidDeviceProfile.connect} has been called to
+     * establish a connection with the HID host.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { ErrorReason } error - error reason to send.
+     * @param { ErrorReason } error - Type of the error to be reported to the HID host.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -314,10 +407,14 @@ declare namespace hid {
     reportError(error: ErrorReason): void;
 
     /**
-     * Subscribe to the event reported when GET_REPORT message is received from the remote.
+     * Subscribes to the events for sending [GET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)
+     * transmission requests by an HID host to an HID device. This API uses an asynchronous callback to return the
+     * result. After receiving the callback, you can call the [replyReport]{@link hid.HidDeviceProfile.replyReport} API
+     * to reply. When the received data does not meet the expectation, you can call the
+     * [reportError]{@link hid.HidDeviceProfile.reportError} API to reply.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<GetReportData> } callback - Callback used to listen for event.
+     * @param { Callback<GetReportData> } callback - Callback used to return the received report data.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -332,10 +429,14 @@ declare namespace hid {
     onGetReport(callback: Callback<GetReportData>): void;
 
     /**
-     * Unsubscribe from the event that a GET_REPORT message is received from the peer device.
+     * Unsubscribes from the events for sending [GET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)
+     * transmission requests by an HID host to an HID device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<GetReportData> } [callback] - Callback used to listen for event.
+     * @param { Callback<GetReportData> } [callback] - Callback to unregister. If this parameter is specified, it must
+     *     be the same as the callback in
+     *     [onGetReport]{@link hid.HidDeviceProfile.onGetReport(callback: Callback<GetReportData>)}. If this parameter
+     *     is not specified, all callbacks corresponding to the event type are unsubscribed.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -350,10 +451,13 @@ declare namespace hid {
     offGetReport(callback?: Callback<GetReportData>): void;
 
     /**
-     * Subscribe to the event reported when SET_REPORT message is received from the remote.
+     * Subscribes to the events for sending [SET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)
+     * transmission requests by an HID host to an HID device. This API uses an asynchronous callback to return the
+     * result. When the received data does not meet the expectation, you can call the
+     * [reportError]{@link hid.HidDeviceProfile.reportError} API to reply.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<SetReportData> } callback - Callback used to listen for event.
+     * @param { Callback<SetReportData> } callback - Callback used to return the received report data.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -368,10 +472,14 @@ declare namespace hid {
     onSetReport(callback: Callback<SetReportData>): void;
 
     /**
-     * Unsubscribe from the event that a SET_REPORT message is received from the peer device.
+     * Unsubscribes from the events for sending [SET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid)
+     * transmission requests by an HID host to an HID device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<SetReportData> } [callback] - Callback used to listen for event.
+     * @param { Callback<SetReportData> } [callback] - Callback to unregister. If this parameter is specified, it must
+     *     be the same as the callback in
+     *     [onSetReport]{@link hid.HidDeviceProfile.onSetReport(callback: Callback<SetReportData>)}. If this parameter
+     *     is not specified, all callbacks corresponding to the event type are unsubscribed.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -386,10 +494,13 @@ declare namespace hid {
     offSetReport(callback?: Callback<SetReportData>): void;
 
     /**
-     * Subscribe to the event reported when InterruptData is received from the remote.
+     * Subscribes to the events where an HID host sends data through the interrupt transfer channel. This API uses an
+     * asynchronous callback to return the result. After receiving the interrupt data, the app can parse and process the
+     * data based on the report ID. For example, the app can process the output report (such as the keyboard LED status)
+     * delivered by the host.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<InterruptData> } callback - Callback used to listen for event.
+     * @param { Callback<InterruptData> } callback - Callback used to return the received interrupt data.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -404,10 +515,13 @@ declare namespace hid {
     onInterruptDataReceived(callback: Callback<InterruptData>): void;
 
     /**
-     * Unsubscribe from the event reported when InterruptData is received from the remote.
+     * Unsubscribes from the events where an HID host sends data through the interrupt transfer channel.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<InterruptData> } [callback] - Callback used to listen for event.
+     * @param { Callback<InterruptData> } [callback] - Callback to unregister. If this parameter is specified, it must
+     *     be the same as the callback in
+     *     [onInterruptDataReceived]{@link hid.HidDeviceProfile.onInterruptDataReceived(callback: Callback<InterruptData>)}.
+     *     If this parameter is not specified, all callbacks corresponding to the event type are unsubscribed.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -422,10 +536,11 @@ declare namespace hid {
     offInterruptDataReceived(callback?: Callback<InterruptData>): void;
 
     /**
-     * Subscribe to the event reported when SET_PROTOCOL message is received from the remote.
+     * Subscribes to the events for sending [SET_PROTOCOL](docroot://connectivity/bluetooth/terminology.md#hid) requests
+     * by an HID host to an HID device. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<ProtocolData> } callback - Callback used to listen for event.
+     * @param { Callback<ProtocolData> } callback - Callback used to return the received protocol data.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -440,10 +555,14 @@ declare namespace hid {
     onSetProtocol(callback: Callback<ProtocolData>): void;
 
     /**
-     * Unsubscribe from the event that a SET_PROTOCOL message is received from the peer device.
+     * Unsubscribes from the events for sending [SET_PROTOCOL](docroot://connectivity/bluetooth/terminology.md#hid)
+     * requests by an HID host to an HID device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<ProtocolData> } [callback] - Callback used to listen for event.
+     * @param { Callback<ProtocolData> } [callback] - Callback to unregister. If this parameter is specified, it must be
+     *     the same as the callback in
+     *     [onSetProtocol]{@link hid.HidDeviceProfile.onSetProtocol(callback: Callback<ProtocolData>)}. If this
+     *     parameter is not specified, all callbacks corresponding to the event type are unsubscribed.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -458,10 +577,11 @@ declare namespace hid {
     offSetProtocol(callback?: Callback<ProtocolData>): void;
 
     /**
-     * Subscribe to the event reported when virtual Cable is removed.
+     * Subscribes to the events where an HID host disconnects the virtual link from an HID device. This API uses an
+     * asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<void> } callback - Callback used to listen for event.
+     * @param { Callback<void> } callback - Callback returned when the host disconnects the virtual link.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -476,10 +596,13 @@ declare namespace hid {
     onVirtualCableUnplug(callback: Callback<void>): void;
 
     /**
-     * Unsubscribe from the event reported when virtual Cable is removed.
+     * Unsubscribes from the events where an HID host disconnects the virtual link from an HID device.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<void> } [callback] - Callback used to listen for event.
+     * @param { Callback<void> } [callback] - Callback to unregister. If this parameter is specified, it must be the
+     *     same as the callback in
+     *     [onVirtualCableUnplug]{@link hid.HidDeviceProfile.onVirtualCableUnplug(callback: Callback<void>)}. If this
+     *     parameter is not specified, all callbacks corresponding to the event type are unsubscribed.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -495,7 +618,10 @@ declare namespace hid {
   }
 
   /**
-   * Describe the HID device capability fields of this endpoint being queried.
+   * Describes the service registration configuration of an HID device in the service discovery protocol (
+   * [SDP](docroot://connectivity/bluetooth/terminology.md#sdp)). This API defines the identity, capability description,
+   * and protocol characteristics of an HID device, which are key parameters for an HID host to discover, identify, and
+   * connect an HID device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -504,7 +630,7 @@ declare namespace hid {
    */
   interface HidDeviceSdp {
     /**
-     * name of this Bluetooth hid device. Maximum length is 50 bytes.
+     * Name of an HID device, in bytes. The value range is [1, 50].
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -513,7 +639,7 @@ declare namespace hid {
      */
     name: string;
     /**
-     * description for this Bluetooth hid device. Maximum length is 50 bytes.
+     * Description of an HID device, in bytes. The value range is [1, 50].
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -522,7 +648,7 @@ declare namespace hid {
      */
     description: string;
     /**
-     * provider of this Bluetooth hid device. Maximum length is 50 bytes.
+     * Manufacturer information of an HID device, in bytes. The value range is [1, 50].
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -531,7 +657,7 @@ declare namespace hid {
      */
     provider: string;
     /**
-     * Subclass of this Bluetooth HID device. Subclass represents the specific HID device type.
+     * Type of an HID device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -540,7 +666,9 @@ declare namespace hid {
      */
     subclass: Subclass;
     /**
-     * descriptors identifies the descriptors associated with the bluetooth hid device.
+     * Descriptor used to define Bluetooth HID device capabilities. The descriptors will assign a unique ID to each
+     * supported report and define the length, structure, and field meanings in the report. Setting this parameter must
+     * comply with the [USB HID](https://www.usb.org/hid) specifications.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -551,7 +679,9 @@ declare namespace hid {
   }
 
   /**
-   * Represents the Quality of Service (QoS) settings for a bluetooth hid device application.
+   * Describes the QoS parameters of an HID device. This API defines the traffic control, delay guarantee, and
+   * reliability policy of an HID data transmission channel, optimizing Bluetooth transmission performance and ensuring
+   * real-time responsiveness of the device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -560,7 +690,7 @@ declare namespace hid {
    */
   interface HidDeviceQos {
     /**
-     * L2CAP service type, default = SERVICE_BEST_EFFORT.
+     * Service type. The default value is **SERVICE_BEST_EFFORT**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -569,7 +699,8 @@ declare namespace hid {
      */
     serviceType?: ServiceType;
     /**
-     * L2CAP tokenRate, means transmission rate, default = 0.
+     * Average amount of data that can be transmitted per unit time, in byte/s. The default value is **0**, indicating
+     * that there is no limit on the average amount of data.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -578,7 +709,8 @@ declare namespace hid {
      */
     tokenRate?: int;
     /**
-     * L2CAP token bucket size, default = 0.
+     * Maximum amount of data that can exceed the value of **tokenRate** in a short period of time, in bytes. The
+     * default value is **0**, indicating that there is no limit on the maximum amount of data.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -587,7 +719,8 @@ declare namespace hid {
      */
     tokenBucketSize?: int;
     /**
-     * L2CAP peak bandwidth, default = 0.
+     * Maximum transfer rate, in bytes/s. The default value is **0**, indicating that there is no limit on the transfer
+     * rate.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -596,7 +729,7 @@ declare namespace hid {
      */
     peakBandwidth?: int;
     /**
-     * L2CAP latency, default = -1.
+     * Maximum latency allowed, in μs. The default value is **-1**, indicating that there is no latency limit.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -605,7 +738,8 @@ declare namespace hid {
      */
     latency?: int;
     /**
-     * L2CAP delay variation, default = -1.
+     * Latency fluctuation range allowed, in μs. The default value is **-1**, indicating that there is no latency
+     * fluctuation range limit.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -616,9 +750,9 @@ declare namespace hid {
   }
 
   /**
-   * Describe the GET_REPORT data is received from remote host.
+   * Describes the events for sending [GET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid) transmission
+   * requests by an HID host to an HID device.
    *
-   * @typedef GetReportData
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
    * @since 23 dynamic
@@ -626,7 +760,7 @@ declare namespace hid {
    */
   interface GetReportData {
     /**
-     * reportType of GET_REPORT data.
+     * Report type.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -635,7 +769,10 @@ declare namespace hid {
      */
     type: ReportType;
     /**
-     * id of GET_REPORT data.
+     * Report ID defined in the descriptor provided by [HidDeviceSdp]{@link hid.HidDeviceSdp} during HID device
+     * registration, which is used to identify the report type. For a simple device without an ID, this parameter must
+     * be set to **0**. For a device that defines multiple report IDs, the corresponding ID value must be passed, which
+     * must be the same as the value defined in the descriptor.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -644,7 +781,7 @@ declare namespace hid {
      */
     id: int;
     /**
-     * bufferSize of GET_REPORT data, maximum number of octets to transfer during data phase.
+     * Length of received data, in bytes.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -655,7 +792,8 @@ declare namespace hid {
   }
 
   /**
-   * Describe the SET_REPORT data is received from remote host.
+   * Describes the events for sending [SET_REPORT](docroot://connectivity/bluetooth/terminology.md#hid) transmission
+   * requests by an HID host to an HID device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -664,7 +802,7 @@ declare namespace hid {
    */
   interface SetReportData {
     /**
-     * reportType of SET_REPORT data.
+     * Report type.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -673,7 +811,10 @@ declare namespace hid {
      */
     type: ReportType;
     /**
-     * id of SET_REPORT data.
+     * Report ID defined in the descriptor provided by [HidDeviceSdp]{@link hid.HidDeviceSdp} during HID device
+     * registration, which is used to identify the report type. For a simple device without an ID, this parameter must
+     * be set to **0**. For a device that defines multiple report IDs, the corresponding ID value must be passed, which
+     * must be the same as the value defined in the descriptor.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -682,7 +823,8 @@ declare namespace hid {
      */
     id: int;
     /**
-     * data of SET_REPORT data.
+     * Configuration data. The content length and parsing mode must strictly match the format defined for the report ID
+     * in the descriptor.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -693,7 +835,7 @@ declare namespace hid {
   }
 
   /**
-   * Describe the interrupt data is received from remote host.
+   * Describes the interrupt data received from an HID host.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -702,7 +844,10 @@ declare namespace hid {
    */
   interface InterruptData {
     /**
-     * id of interrupt data.
+     * Report ID defined in the descriptor provided by [HidDeviceSdp]{@link hid.HidDeviceSdp} during HID device
+     * registration, which is used to identify the report type. For a simple device without an ID, this parameter must
+     * be set to **0**. For a device that defines multiple report IDs, the corresponding ID value must be passed, which
+     * must be the same as the value defined in the descriptor.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -711,7 +856,8 @@ declare namespace hid {
      */
     id: int;
     /**
-     * data of interrupt data.
+     * Interrupt data. The content length and parsing mode must strictly match the format defined for the report ID in
+     * the descriptor provided by [HidDeviceSdp]{@link hid.HidDeviceSdp} during HID device registration.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -722,7 +868,7 @@ declare namespace hid {
   }
 
   /**
-   * Describe the protocol data is received from remote host.
+   * Describes the communication protocol data received from an HID host.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -731,7 +877,7 @@ declare namespace hid {
    */
   interface ProtocolData {
     /**
-     * protocol of protocol data.
+     * Communication protocol type of the host.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -742,7 +888,7 @@ declare namespace hid {
   }
 
   /**
-   * Describe the subclass.
+   * Enumerates HID device types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -751,7 +897,7 @@ declare namespace hid {
    */
   enum Subclass {
     /**
-     * Uncategorized subclass.
+     * Uncategorized HID device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -760,7 +906,7 @@ declare namespace hid {
      */
     SUBCLASS_UNCATEGORIZED = 0,
     /**
-     * Joystick subclass.
+     * Joystick.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -769,7 +915,7 @@ declare namespace hid {
      */
     SUBCLASS_JOYSTICK = 1,
     /**
-     * Gamepad subclass.
+     * Gamepad.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -778,7 +924,7 @@ declare namespace hid {
      */
     SUBCLASS_GAMEPAD = 2,
     /**
-     * Remote control subclass.
+     * Remote control.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -787,7 +933,7 @@ declare namespace hid {
      */
     SUBCLASS_REMOTE_CONTROL = 3,
     /**
-     * Sensing device subclass.
+     * Sensing device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -796,7 +942,7 @@ declare namespace hid {
      */
     SUBCLASS_SENSING_DEVICE = 4,
     /**
-     * digitizer tablet subclass.
+     * Digital tablet.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -805,7 +951,7 @@ declare namespace hid {
      */
     SUBCLASS_DIGITIZER_TABLET = 5,
     /**
-     * Card reader subclass.
+     * Card reader.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -814,7 +960,7 @@ declare namespace hid {
      */
     SUBCLASS_CARD_READER = 6,
     /**
-     * Keyboard subclass.
+     * Standard keyboard.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -823,7 +969,7 @@ declare namespace hid {
      */
     SUBCLASS_KEYBOARD = 64,
     /**
-     * Mouse subclass.
+     * Standard mouse.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -832,7 +978,7 @@ declare namespace hid {
      */
     SUBCLASS_MOUSE = 128,
     /**
-     * Combo subclass.
+     * Composite input device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -843,7 +989,7 @@ declare namespace hid {
   }
 
   /**
-   * Describe the report type.
+   * Enumerates report types.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -852,7 +998,7 @@ declare namespace hid {
    */
   enum ReportType {
     /**
-     * Report type input.
+     * Input report, indicating the data sent by the local end to an HID host.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -861,7 +1007,7 @@ declare namespace hid {
      */
     REPORT_TYPE_INPUT = 1,
     /**
-     * Report type output.
+     * Output report, indicating the data sent by the host of the HID connection to the local device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -870,7 +1016,7 @@ declare namespace hid {
      */
     REPORT_TYPE_OUTPUT = 2,
     /**
-     * Report type feature.
+     * Feature report, indicating the configuration data for bidirectional transmission.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -881,7 +1027,7 @@ declare namespace hid {
   }
 
   /**
-   * Describe the l2cap service type.
+   * Enumerates the service types of the connection between an HID host and an HID device.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -890,7 +1036,8 @@ declare namespace hid {
    */
   enum ServiceType {
     /**
-     * Service type no traffic.
+     * Low-power mode. Only the connection is maintained, and no application data is transmitted. The power consumption
+     * is the lowest.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -899,7 +1046,8 @@ declare namespace hid {
      */
     SERVICE_NO_TRAFFIC = 0,
     /**
-     * Service type best effort.
+     * High-speed mode. The transmission rate is the fastest, but data packets may be lost or out of order. This mode is
+     * applicable to scenarios that are sensitive to latency but insensitive to packet loss.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -908,7 +1056,8 @@ declare namespace hid {
      */
     SERVICE_BEST_EFFORT = 1,
     /**
-     * Service type guaranteed.
+     * Reliable mode. The transmission speed is slow, but data is correctly delivered. This mode is applicable to
+     * scenarios such as file transfer.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -919,7 +1068,7 @@ declare namespace hid {
   }
 
   /**
-   * Describe the error reason.
+   * Enumerates error causes.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -928,7 +1077,7 @@ declare namespace hid {
    */
   enum ErrorReason {
     /**
-     * Constant representing success response for set report.
+     * Success. No exception occurs.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -937,7 +1086,7 @@ declare namespace hid {
      */
     RSP_SUCCESS = 0,
     /**
-     * Constant representing error response for set report due to not ready.
+     * The device is not ready to process the request. It is recommended that the host retry the operation later.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -946,7 +1095,8 @@ declare namespace hid {
      */
     RSP_NOT_READY = 1,
     /**
-     * Constant representing error response for set report due to invalid report ID.
+     * Invalid report ID. It is recommended that the host confirm the supported ID list and resend the message using the
+     * correct ID.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -955,7 +1105,8 @@ declare namespace hid {
      */
     RSP_INVALID_REPORT_ID = 2,
     /**
-     * Constant representing error response for set report due to unsupported request.
+     * The current request is not supported. It is recommended that the host check whether the current request type or
+     * report type is supported by the local end in the current protocol mode.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -964,7 +1115,8 @@ declare namespace hid {
      */
     RSP_UNSUPPORTED_REQ = 3,
     /**
-     * Constant representing error response for set report due to invalid parameter.
+     * Invalid parameter. It is recommended that the host check whether the parameters in the request are beyond the
+     * scope declared by the local end or do not comply with the definition of the report descriptor.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -973,7 +1125,7 @@ declare namespace hid {
      */
     RSP_INVALID_PARAM = 4,
     /**
-     * Constant representing error response for Set Report with unknown reason.
+     * Unknown error. It is recommended that the host record the error context and try again.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -984,7 +1136,7 @@ declare namespace hid {
   }
 
   /**
-   * Describe the protocol type.
+   * Enumerates the protocol types for communication between an HID device and an HID host.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -993,7 +1145,9 @@ declare namespace hid {
    */
   enum ProtocolType {
     /**
-     * Protocol type boot mode.
+     * Compatible mode. Ensures that the device can be identified as a basic input device during system startup and on
+     * all platforms. This mode provides the best compatibility but limited capabilities, and is suitable for simple
+     * peripheral development such as keyboards and mice.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -1002,7 +1156,9 @@ declare namespace hid {
      */
     PROTOCOL_BOOT_MODE = 0,
     /**
-     * Protocol type report mode.
+     * Complete report protocol mode, which allows the device to use the complete HID descriptor and all report types.
+     * This mode is suitable for complex peripherals that require rich capabilities and custom data formats, such as
+     * gamepads and touchscreens.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly

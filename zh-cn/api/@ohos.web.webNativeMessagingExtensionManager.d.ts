@@ -118,7 +118,7 @@ declare namespace webNativeMessagingExtensionManager {
   }
 
   /**
-   * 作为连接网络原生消息扩展时的输入参数，它用于接收连接期间的状态变化。
+   * 作为连接原生消息扩展时的输入参数，它用于接收连接期间的状态变化。
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly

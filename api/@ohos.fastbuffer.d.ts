@@ -191,9 +191,9 @@ declare namespace fastbuffer {
      *
      * @param { FastBuffer | Uint8Array } buf1 - First buffer for comparison
      * @param { FastBuffer | Uint8Array } buf2 - Second buffer for comparison
-     * @returns { -1 | 0 | 1 } 0 is returned if target is the same as buf
-     *         1 is returned if target should come before buf when sorted.
-     *        -1 is returned if target should come after buf when sorted.
+     * @returns { -1 | 0 | 1 } 0 is returned if buf1 is the same as buf2.
+     *         1 is returned if buf1 comes after buf2 when sorted.
+     *        -1 is returned if buf1 comes before buf2 when sorted.
      * @throws { BusinessError } 10200068 - The underlying ArrayBuffer is null or detach.
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform

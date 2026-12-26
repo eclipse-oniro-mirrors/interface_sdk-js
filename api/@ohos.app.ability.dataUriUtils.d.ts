@@ -32,7 +32,7 @@ declare namespace dataUriUtils {
    *
    * @param { string } uri - Target URI object.
    * @returns { double } ID obtained.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
@@ -46,7 +46,7 @@ declare namespace dataUriUtils {
    * @param { string } uri - Target URI object.
    * @param { double } id - ID to be attached.
    * @returns { string } URI object with the ID attached.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
@@ -59,7 +59,7 @@ declare namespace dataUriUtils {
    *
    * @param { string } uri - URI object from which the ID is to be deleted.
    * @returns { string } URI object with the ID deleted.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
@@ -73,7 +73,7 @@ declare namespace dataUriUtils {
    * @param { string } uri - Target URI object.
    * @param { double } id - New ID.
    * @returns { string } URI object with the new ID.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic

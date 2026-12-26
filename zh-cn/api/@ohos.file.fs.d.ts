@@ -714,6 +714,7 @@ declare function copyDirSync(src: string, dest: string, mode?: number): void;
  * @param { string | number } dest - 目标文件路径或目标文件的文件描述符。
  * @param { number } [mode] - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
  * @returns { Promise<void> } Promise对象。无返回值。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -745,6 +746,7 @@ declare function copyFile(src: string | number, dest: string | number, mode?: nu
  * @param { string | number } src - 待复制文件的路径或待复制文件的文件描述符。
  * @param { string | number } dest - 目标文件路径或目标文件的文件描述符。
  * @param { AsyncCallback<void> } callback - 异步复制文件之后的回调。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -776,6 +778,7 @@ declare function copyFile(src: string | number, dest: string | number, callback:
  * @param { string | number } dest - 目标文件路径或目标文件的文件描述符。
  * @param { number } mode - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
  * @param { AsyncCallback<void> } callback - 异步复制文件之后的回调。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -811,6 +814,7 @@ declare function copyFile(
  * @param { string | number } src - 待复制文件的路径或待复制文件的文件描述符。
  * @param { string | number } dest - 目标文件路径或目标文件的文件描述符。
  * @param { number } [mode] - mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。
+ * @throws { BusinessError } 13900001 - Operation not permitted
  * @throws { BusinessError } 13900002 - No such file or directory
  * @throws { BusinessError } 13900004 - Interrupted system call
  * @throws { BusinessError } 13900005 - I/O error
@@ -3789,6 +3793,7 @@ declare interface File {
    * @throws { BusinessError } 13900042 - Unknown error
    * @throws { BusinessError } 14300002 - Invalid URI
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @since 10 dynamic
    */
   readonly path: string;
@@ -3799,6 +3804,7 @@ declare interface File {
    * @throws { BusinessError } 13900005 - I/O error
    * @throws { BusinessError } 13900042 - Unknown error
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @since 10 dynamic
    */
   readonly name: string;
@@ -5708,6 +5714,7 @@ export interface WriteOptions extends Options {
  * 可选项类型，支持listFile接口使用。
  *
  * @syscap SystemCapability.FileManagement.File.FileIO
+ * @crossplatform [since 26.1.0]
  * @atomicservice
  * @since 11 dynamic
  */
@@ -5716,6 +5723,7 @@ export interface ListFileOptions {
    * 是否递归子目录下文件名。可选，默认为false。当recursion为false时，返回当前目录下满足过滤要求的文件名及目录名。当recursion为true时，返回此目录下所有满足过滤要求的文件的相对路径（以“/”开头）。
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */
@@ -5725,6 +5733,7 @@ export interface ListFileOptions {
     * 列出文件名数量。可选，当设置0时，列出所有文件，默认为0。
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */
@@ -5734,6 +5743,7 @@ export interface ListFileOptions {
     * 文件过滤配置项。 可选，设置过滤条件。
    *
    * @syscap SystemCapability.FileManagement.File.FileIO
+   * @crossplatform [since 26.1.0]
    * @atomicservice
    * @since 11 dynamic
    */

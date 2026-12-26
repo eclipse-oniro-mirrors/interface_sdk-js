@@ -113,13 +113,14 @@ declare namespace sendablePreferences {
    *     This instance inherits from [ISendable](../../arkts-utils/arkts-sendable.md#isendable) and can be passed
    *     between concurrent ArkTS instances (including the main thread and the TaskPool or Worker threads)
    *     by reference. For details, see [Using Sendable Objects](../../arkts-utils/sendable-guide.md).
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500000 - Inner error.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
@@ -139,13 +140,14 @@ declare namespace sendablePreferences {
    *     This instance inherits from [ISendable](../../arkts-utils/arkts-sendable.md#isendable) and can be passed 
    *     between concurrent ArkTS instances (including the main thread and the TaskPool or Worker threads)
    *     by reference. For details, see [Using Sendable Objects](../../arkts-utils/sendable-guide.md).
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500000 - Inner error.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
@@ -163,13 +165,14 @@ declare namespace sendablePreferences {
    * @param { Context } context - Application context.
    * @param { Options } options - Configuration options of the **Preferences** instance.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500000 - Inner error.
    * @throws { BusinessError } 15500010 - Failed to delete the user preferences persistence file.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
@@ -191,13 +194,14 @@ declare namespace sendablePreferences {
    * @param { Context } context - Application context.
    * @param { Options } options - Configuration options of the **Preferences** instance.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500000 - Inner error.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
@@ -217,13 +221,14 @@ declare namespace sendablePreferences {
    *
    * @param { Context } context - Application context.
    * @param { Options } options - Configuration options of the **Preferences** instance.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     1. The hardware does not support the capability; 2. The chip does not support the capability;
-   *     3. A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability;
+   *     <br>2. The chip does not support the capability;
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 15500000 - Inner error.
    * @throws { BusinessError } 15501001 - The operations is supported in stage mode only.
    * @throws { BusinessError } 15501002 - Invalid dataGroupId.
@@ -258,7 +263,7 @@ declare namespace sendablePreferences {
      *     This instance inherits from [ISendable](../../arkts-utils/arkts-sendable.md#isendable) and can be passed 
      *     between concurrent ArkTS instances (including the main thread and the TaskPool or Worker threads)
      *     by reference. For details, see [Using Sendable Objects](../../arkts-utils/sendable-guide.md).
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -282,7 +287,7 @@ declare namespace sendablePreferences {
      *     This instance inherits from [ISendable](../../arkts-utils/arkts-sendable.md#isendable) and can be passed
      *     between concurrent ArkTS instances (including the main thread and the TaskPool or Worker threads)
      *     by reference. For details, see [Using Sendable Objects](../../arkts-utils/sendable-guide.md).
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -332,7 +337,7 @@ declare namespace sendablePreferences {
      *     see [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants).
      * @returns { Promise<boolean> } Promise used to return the result. The value **true** means the **Preferences** 
      *     instance contains the KV pair; the value **false** means the opposite.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -352,7 +357,7 @@ declare namespace sendablePreferences {
      *     see [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants).
      * @returns { boolean } The value **true** means the **Preferences** instance contains the KV pair; the value 
      *     **false** means the opposite.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -372,7 +377,7 @@ declare namespace sendablePreferences {
      *     see [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants).
      * @param { lang.ISendable } value - Value to write.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -391,7 +396,7 @@ declare namespace sendablePreferences {
      *     details,
      *     see [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants).
      * @param { lang.ISendable } value - Value to write.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -410,7 +415,7 @@ declare namespace sendablePreferences {
      *     details,
      *     see [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants).
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -428,7 +433,7 @@ declare namespace sendablePreferences {
      * @param { string } key - Key to be deleted. The value cannot be empty, and the maximum length is 1024 bytes. For 
      *     details,
      *     see [MAX_KEY_LENGTH](docroot://reference/apis-arkdata/js-apis-data-sendablePreferences.md#constants).
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -490,7 +495,7 @@ declare namespace sendablePreferences {
      *
      * @param { 'change' } type - Event type. The value is **'change'**, which indicates data changes.
      * @param { Callback<string> } callback - Callback used to return the key whose value is changed.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -512,7 +517,7 @@ declare namespace sendablePreferences {
      * @param { 'multiProcessChange' } type - Event type. The value is **'multiProcessChange'**, which indicates inter-
      *     process data changes.
      * @param { Callback<string> } callback - Callback used to return the key whose value is changed.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -533,7 +538,7 @@ declare namespace sendablePreferences {
      * @param { Callback<lang.ISendable> } callback - Callback used to return the KV pairs changed. The keys are the 
      *     keys observed, and the values are the new values. The values support the following types: number, string, 
      *     boolean, bigint, and serializable object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -550,7 +555,7 @@ declare namespace sendablePreferences {
      * @param { 'change' } type - Event type. The value is **'change'**, which indicates data changes.
      * @param { Callback<string> } callback - Callback to unregister. If this parameter is not specified, this API 
      *     unregisters all callbacks for data changes.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -571,7 +576,7 @@ declare namespace sendablePreferences {
      *     process data changes.
      * @param { Callback<string> } callback - Callback to unregister. If this parameter is not specified, this API 
      *     unregisters all callbacks for data changes.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.
@@ -590,7 +595,7 @@ declare namespace sendablePreferences {
      *     unsubscribes from the changes of all keys.
      * @param { Callback<lang.ISendable> } callback - Callback to unregister. If this parameter is not specified, this 
      *     API unregisters all callbacks for the changes of the specified data.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.

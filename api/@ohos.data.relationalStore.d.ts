@@ -84,7 +84,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_NORMAL,
+    ASSET_NORMAL = 1,
 
     /**
      * The asset is to be inserted to the cloud.
@@ -94,7 +94,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_INSERT,
+    ASSET_INSERT = 2,
 
     /**
      * The asset is to be updated to the cloud.
@@ -104,7 +104,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_UPDATE,
+    ASSET_UPDATE = 3,
 
     /**
      * The asset is to be deleted from the cloud.
@@ -114,7 +114,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_DELETE,
+    ASSET_DELETE = 4,
 
     /**
      * The asset is in abnormal status.
@@ -124,7 +124,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_ABNORMAL,
+    ASSET_ABNORMAL = 5,
 
     /**
      * The asset is being downloaded to a local device.
@@ -134,7 +134,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_DOWNLOADING,
+    ASSET_DOWNLOADING = 6,
 
     /**
      * ASSET_TO_DOWNLOAD: means the asset will be downloaded.
@@ -143,7 +143,7 @@ declare namespace relationalStore {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    ASSET_TO_DOWNLOAD
+    ASSET_TO_DOWNLOAD = 7
   }
 
   /**
@@ -1469,7 +1469,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_TIME_FIRST,
+    SYNC_MODE_TIME_FIRST = 4,
 
     /**
      * Synchronize data from a local device to the cloud.
@@ -1479,7 +1479,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_NATIVE_FIRST,
+    SYNC_MODE_NATIVE_FIRST = 5,
 
     /**
      * Synchronize data from the cloud to a local device.
@@ -1489,7 +1489,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_CLOUD_FIRST
+    SYNC_MODE_CLOUD_FIRST = 6
   }
 
   /**

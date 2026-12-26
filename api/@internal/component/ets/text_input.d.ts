@@ -1937,22 +1937,26 @@ declare class TextInputAttribute extends CommonMethod<TextInputAttribute> {
   customKeyboard(value: CustomBuilder | ComponentContent | undefined, options?: KeyboardOptions): TextInputAttribute;
 
   /**
-   * Sets whether to display the counter when the number of characters entered through InputCounterOptions exceeds the
-   * threshold. When the showCounter API is not called, the counter is not displayed by default.
+   * Sets the counter to be displayed when the number of entered characters exceeds the threshold,
+   * configured through [InputCounterOptions]{@link InputCounterOptions}.
+   * When the showCounter API is not called, the counter is not displayed by default.
    *
-   * Only when the value parameter is true can options be set. The text box enables the counter subscript feature, which
-   * must be used together with [maxLength]{@link TextInputAttribute#maxLength} (which sets the maximum character limit
-   * ). The character counter displays the current number of entered characters / the maximum number of enterable
+   * Only when the value parameter is true can options be set. The input box enables the counter subscript feature,
+   * which must be used together with [maxLength]{@link TextInputAttribute#maxLength}
+   * (which sets the maximum number of enterable characters).
+   * The character counter displays the current number of entered characters / the maximum number of enterable
    * characters.
    *
-   * When the number of entered characters is greater than the maximum number of characters multiplied by the percentage
-   * value, the character counter is displayed. If the user does not set InputCounterOptions when setting the counter,
-   * the border and the counter subscript turn red when the current number of entered characters exceeds the maximum
-   * number of characters. If the user sets the value parameter to true and
-   * [InputCounterOptions]{@link InputCounterOptions} at the same time, when the thresholdPercentage value is within the
-   * valid range and the number of entered characters exceeds the maximum number of characters, the border and the
-   * counter subscript turn red and the box shakes. If highlightBorder is set to false, the red border is not displayed,
-   * the counter is displayed in red by default, and the box shakes.
+   * When the number of entered characters is greater than the maximum number of enterable characters multiplied by the
+   * thresholdPercentage percentage value in [InputCounterOptions]{@link InputCounterOptions}, the character counter is
+   * displayed. If the user does not set InputCounterOptions when setting the counter,
+   * the border and the counter subscript
+   * turn red when the current number of entered characters exceeds the maximum number of enterable characters.
+   * If the user sets the value parameter to true and [InputCounterOptions]{@link InputCounterOptions} at the same time,
+   * when the thresholdPercentage value in InputCounterOptions is within the valid range [1, 100]
+   * and the number of entered characters exceeds the maximum number of enterable characters,
+   * the border and the counter subscript turn red and the box shakes.
+   * If highlightBorder in InputCounterOptions is set to false, the red border is not displayed.
    *
    * The character counter is not displayed in the inline mode of [TextInputStyle]{@link TextInputStyle} or in
    * [Password Mode](docroot://ui/arkts-common-components-text-input.md#password-mode).

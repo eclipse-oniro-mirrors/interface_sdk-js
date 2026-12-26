@@ -149,7 +149,7 @@ declare namespace quickFixManager {
    *     **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Not system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 18500002 - Invalid patch package.
    * @throws { BusinessError } 18500008 - Internal error.
@@ -168,7 +168,7 @@ declare namespace quickFixManager {
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Not system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 18500002 - Invalid patch package.
    * @throws { BusinessError } 18500008 - Internal error.
@@ -188,7 +188,7 @@ declare namespace quickFixManager {
    *     **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - The application does not have permission to call the interface.
    * @throws { BusinessError } 202 - The application is not system-app, can not use system-api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 18500001 - The bundle does not exist or no patch has been applied.
    * @throws { BusinessError } 18500009 - The application has an ongoing quick fix task.
@@ -207,7 +207,7 @@ declare namespace quickFixManager {
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - The application does not have permission to call the interface.
    * @throws { BusinessError } 202 - The application is not system-app, can not use system-api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 18500001 - The bundle does not exist or no patch has been applied.
    * @throws { BusinessError } 18500009 - The application has an ongoing quick fix task.
@@ -226,7 +226,7 @@ declare namespace quickFixManager {
    * @param { AsyncCallback<ApplicationQuickFixInfo> } callback - Callback used to return the quick fix information.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Not system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 18500001 - The bundle does not exist or no patch has been applied.
    * @throws { BusinessError } 18500008 - Internal error.
@@ -245,7 +245,7 @@ declare namespace quickFixManager {
    * @returns { Promise<ApplicationQuickFixInfo> } Promise used to return the quick fix information.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Not system application.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types.
    * @throws { BusinessError } 18500001 - The bundle does not exist or no patch has been applied.
    * @throws { BusinessError } 18500008 - Internal error.

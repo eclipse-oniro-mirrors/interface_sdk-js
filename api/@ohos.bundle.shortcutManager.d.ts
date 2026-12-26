@@ -33,6 +33,8 @@ import { ShortcutInfo as _ShortcutInfo, ShortcutWant as _ShortcutWant, Parameter
 declare namespace shortcutManager {
   /**
    * Adds a shortcut for the given user. This API uses a promise to return the result.
+   * To add shortcuts for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.MANAGE_SHORTCUTS
    * @param { ShortcutInfo } shortcutInfo - Shortcut information.
@@ -41,7 +43,7 @@ declare namespace shortcutManager {
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700001 - The specified bundle name is not found.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
@@ -65,7 +67,7 @@ declare namespace shortcutManager {
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
    * @syscap SystemCapability.BundleManager.BundleFramework.Launcher
@@ -100,6 +102,8 @@ declare namespace shortcutManager {
 
   /**
    * Obtains the information about all shortcuts of the given user.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.MANAGE_SHORTCUTS
    * @param { int } userId - ID of the user to query, which can be obtained by calling
@@ -108,7 +112,7 @@ declare namespace shortcutManager {
    *     application configuration file.
    * @throws { BusinessError } 201 - Verify permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700004 - The specified user ID is not found.
    * @syscap SystemCapability.BundleManager.BundleFramework.Launcher
@@ -234,6 +238,8 @@ declare namespace shortcutManager {
 
   /**
    * Queries the shortcut information of a specified UIAbility under a specified user.
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or
    *     (ohos.permission.GET_BUNDLE_INFO_PRIVILEGED and ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS)

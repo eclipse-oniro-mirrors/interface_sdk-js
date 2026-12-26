@@ -29,13 +29,14 @@ import { WebNetErrorList } from './@ohos.web.netErrorList';
 
 /**
   * WebView模块是HarmonyOS ArkWeb框架提供的Web控制能力模块，用于在应用侧对Web组件的行为进行编程式控制。
-  * 该模块不涉及网页的显示渲染（显示能力由Web组件提供），而是聚焦于Web组件运行过程中的控制逻辑，包括
-  * 页面加载与导航、JavaScript脚本执行与双向消息通信、Cookie与存储管理、下载任务管理、网络请求拦截与自
-  * 定义响应、代理配置、地理位置权限管理、广告过滤、前进后退缓存、媒体播放托管、PDF生成等能力。
+  * 该模块不涉及网页的显示渲染（显示能力由Web组件提供），而是聚焦于Web组件运行
+  * 过程中的控制逻辑，包括页面加载与导航、JavaScript脚本执行与双向消息通信、Cookie管理、数据库管理、
+  * Web组件存储操作、下载任务管理、网络请求拦截与自定义响应、代理配置、地理位置权限管理、广告过滤、
+  * 前进后退缓存、媒体播放托管、PDF生成等能力。
   *
-  * 开发者在使用Web组件展示网页内容时，如需在应用侧对网页行为进行干预、监听或扩展（例如：向网页发送消
-  * 息、拦截特定Scheme请求并返回本地资源、管理下载流程、配置代理、控制缓存策略等），应通过本模块提供
-  * 的Controller和各类Manager/Delegate来实现。
+  * 开发者在使用Web组件展示网页内容时，如需在应用侧对网页行为进行干预、监听或扩展（例如：向网页发送
+  * 消息、拦截特定Scheme请求并返回本地资源、管理下载流程、配置代理、控制缓存策略等），应通过本模块
+  * 提供的Controller和各类Manager/Delegate来实现。
   *
   * 网页显示的能力请参考[组件描述]{@link @global:Web}。
   *
@@ -677,10 +678,10 @@ declare namespace webview {
          * Deletes all data in the specified origin.
          *
          * @param { string } origin - Index of the origin, which is obtained through {@link getOrigins}.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -693,10 +694,10 @@ declare namespace webview {
          *
          * @returns { Promise<Array<WebStorageOrigin>> } - Promise used to return the information about the origins.
          *                                                 For details, see {@link WebStorageOrigin}.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100012 - Invalid web storage origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -709,10 +710,10 @@ declare namespace webview {
          *
          * @param { AsyncCallback<Array<WebStorageOrigin>> } callback - Callback used to return the information about the
          *                                                              origins. For details, see {@link WebStorageOrigin}.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100012 - Invalid web storage origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -723,8 +724,10 @@ declare namespace webview {
          * Get the web storage quota with the origin.
          * @param { string } origin -  The origin which to be inquired.
          * @returns { Promise<double> } - the promise returned by the function. Unit: byte.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-         * <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @static
          * @syscap SystemCapability.Web.Webview.Core
@@ -736,10 +739,10 @@ declare namespace webview {
          * Get the web storage quota with the origin.
          * @param { string } origin -  The origin which to be inquired.
          * @param { AsyncCallback<double> } callback - the callback of getOriginQuota.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @static
          * @syscap SystemCapability.Web.Webview.Core
@@ -751,10 +754,10 @@ declare namespace webview {
          * Get the web amount of storage with the origin.
          * @param { string } origin -  The origin which to be inquired.
          * @returns { Promise<double> } - the promise returned by the function. Unit: byte.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @static
          * @syscap SystemCapability.Web.Webview.Core
@@ -766,10 +769,10 @@ declare namespace webview {
          * Get the web amount of storage with the origin.
          * @param { string } origin -  The origin which to be inquired.
          * @param { AsyncCallback<double> } callback - the callback of getOriginUsage.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @static
          * @syscap SystemCapability.Web.Webview.Core
@@ -810,8 +813,10 @@ declare namespace webview {
          * @param { string } host - The host to which the credentials apply.
          * @param { string } realm - The realm to which the credentials apply.
          * @returns { Array<string> } Return an array containing username and password.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-         * <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -823,10 +828,10 @@ declare namespace webview {
          * @param { string } realm - Realm to which HTTP authentication credentials apply.
          * @param { string } username - User name.
          * @param { string } password - Password.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         * 1. Mandatory parameters are left unspecified.
-         * 2. Incorrect parameter types.
-         * 3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -2560,6 +2565,38 @@ declare namespace webview {
     static isActiveWebEngineEvergreen(): boolean;
 
         /**
+         * 设置当前进程WebEngine的数据目录后缀。
+         * 
+         * 设置的后缀会被追加到数据目录路径上，以实现不同进程间的数据隔离。若未调用本接口，则不使用后缀，
+         * 当前进程WebEngine使用默认数据目录。本接口必须在WebEngine初始化之前调用。
+         *
+         * @param { string } suffix - 数据目录后缀。
+         *     <br>最大长度为128。
+         *     <br>不能包含路径分隔符。
+         *     <br>该值不能为空。
+         * @throws { BusinessError } 17100025 - Engine already initialized.
+         *     The suffix must be set before the web engine is initialized.
+         * @throws { BusinessError } 17100026 - Data directory suffix has already been set.
+         *     Only one suffix can be set per process.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        static setDataDirectorySuffix(suffix: string): void;
+
+        /**
+         * 获取当前进程的数据目录后缀。
+         * 
+         * 若未设置数据目录后缀，则返回空字符串。
+         *
+         * @returns { string } 当前的数据目录后缀，未设置时返回空字符串。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        static getDataDirectorySuffix(): string;
+
+        /**
          * Checks whether the web page can go forward.
          * @returns { boolean } True if the web page can go forward else false.
          * @throws { BusinessError } 17100001 - Init error.
@@ -2759,9 +2796,10 @@ declare namespace webview {
          *     The value 1 indicates that the page is not zoomed.
          *     A value smaller than 1 indicates zoom-out, and a value greater than 1 indicates zoom-in.
          *     <br>Value range: (0, 100].
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
          *     <br>1. Mandatory parameters are left unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @throws { BusinessError } 17100004 - Function not enabled.
@@ -3127,9 +3165,10 @@ declare namespace webview {
          * @param { boolean } top - Whether to jump to the top of the page, if set to false,
          *     the page content will scroll up half the size of the view frame,
          *     and when set to true, it will jump to the top of the page.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
          *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3142,9 +3181,10 @@ declare namespace webview {
          * @param { boolean } bottom - Whether to jump to the bottom of the page, if set to false,
          *     the page content will scroll down half the size of the view frame,
          *     and when set to true, it will jump to the bottom of the page.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
          *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3266,9 +3306,10 @@ declare namespace webview {
          *     <br>Unit: millisecond, The value range is all integers, If the value is not passed, or is negative or 0,
          *     there is no
          *     animation.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3286,9 +3327,10 @@ declare namespace webview {
          * @param { int } [duration] - the scroll animation duration.
          *     <br>Unit: millisecond, The value range is all integers,
          *     If the value is not passed, or is negative or 0, there is no animation.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3301,9 +3343,10 @@ declare namespace webview {
          *
          * @param { double } vx - the x speed of the speed. The unit is vp/s.
          * @param { double } vy - the y speed of the speed. The unit is vp/s.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3339,6 +3382,7 @@ declare namespace webview {
          * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
          * <br>2. Incorrect parameter types.
          * @throws { BusinessError } 17100020 - Failed to register custom schemes.
+         *     Custom schemes cannot be registered after the WebView engine has been initialized.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -3352,6 +3396,7 @@ declare namespace webview {
          *     temporarily stores the registered schemes, which will be passed to WebEngine when it actually
          *     initializes. When false: The interface automatically performs WebEngine initialization internally.
          * @throws { BusinessError } 17100020 - Failed to register custom schemes.
+         *     Custom schemes cannot be registered after the WebView engine has been initialized.
          * @throws { BusinessError } 401 - Parameter error. Possible causes:
          *     1. The length of the schemes array is greater than 10.
          *     2. The character length of the scheme is greater than 32.
@@ -3587,9 +3632,10 @@ declare namespace webview {
          *     When ScrollType is not specified,it indicates that all types of webpage scrolling are prohibited.
          *     When the input parameter enable is true, regardless of whether ScrollType is specified, it indicates that
          *     all types of webpage scrolling are allowed.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
          *     <br>1. Mandatory parameters are left unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -4225,9 +4271,10 @@ declare namespace webview {
          *     In a nested scrolling scenario, calling scrollByWithResult will not trigger nested scrolling of the
          *     parent component.
          *     This interface does not guarantee sliding frame rate performance.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -4250,7 +4297,10 @@ declare namespace webview {
          * Get the page offset. And the unit is virtual pixel.
          *
          * @returns { ScrollOffset } page offset
-         * @throws { BusinessError } 801 This functionality is not supported.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -4430,7 +4480,10 @@ declare namespace webview {
          *     <br>Unit: vp.
          * @throws { BusinessError } 17100001 - Init error.
          *                           The WebviewController must be associated with a Web component.
-         * @throws { BusinessError } 801 - Capability not supported.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability;
+         *     <br>2. The chip does not support the capability;
+         *     <br>3. A dependent service feature is not supported.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -4762,11 +4815,11 @@ declare namespace webview {
         executeAIPageCommand(command: string): Promise<string>;
 
         /**
-         * 调用此接口设置当前网页的浏览器级缩放倍率。文字与图片同时缩放，页面重新布局（reflow）以适应Web组件宽度。
+         * 调用此接口设置当前网页的页面缩放倍率。文字与图片同时缩放，页面重新布局（reflow）以适应Web组件宽度。
          * 该接口与{@link zoom}、{@link zoomIn}、{@link zoomOut}（仅视觉缩放，不触发重新布局）以及
          * {@link textZoomRatio}（仅缩放文字）相互独立。缩放倍率仅作用于当前Web组件实例，页面内跨文档跳转后保持不变。
          *
-         * @param { double } zoomFactor - 要设置的浏览器级缩放倍率。**1**表示不缩放，小于**1**表示缩小，大于**1**表示放大。
+         * @param { double } zoomFactor - 要设置的页面缩放倍率。**1**表示不缩放，小于**1**表示缩小，大于**1**表示放大。
          *     <br>取值范围：[0.25, 5]。
          *     <br>超出该范围的值会被裁剪到边界值。
          * @throws { BusinessError } 17100001 - Init error.
@@ -4778,9 +4831,9 @@ declare namespace webview {
         setZoomFactor(zoomFactor: double): void;
 
         /**
-         * 获取当前网页的浏览器级缩放倍率。
+         * 获取当前网页的页面缩放倍率。
          *
-         * @returns { double } 当前浏览器级缩放倍率。**1**表示不缩放。
+         * @returns { double } 当前页面缩放倍率。**1**表示不缩放。
          *     <br>取值范围：[0.25, 5.0]，默认值为**1**。
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
@@ -4879,6 +4932,119 @@ declare namespace webview {
          * @since 26.1.0 static
          */
         removeNavigationEntryUserData(key: string): void;
+
+        /**
+         * 为当前Web组件设置WebDevicePermissionDelegate。
+         * 重复调用会替换之前注册的 delegate。
+         *
+         * @param { WebDevicePermissionDelegate } delegate - 用于接收设备权限事件。
+         * @throws { BusinessError } 17100001 - Init error.
+         *     <br>The WebviewController must be associated with a Web component.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void;
+
+        /**
+         * 撤销指定硬件类型下所有网站、所有设备的权限。
+         *
+         * @param { WebHardwareType } hardwareType - 硬件设备类型。
+         * @param { boolean } [incognito] - 是否处于无痕模式。默认值：false。
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void;
+
+        /**
+         * 撤销指定硬件类型下指定网站的所有设备权限。
+         *
+         * @param { WebHardwareType } hardwareType - 硬件设备类型。
+         * @param { string } origin - 网站。须符合 RFC 6454，最大长度为512。
+         *     <br>非法或超长时抛出 17100011。
+         * @param { boolean } [incognito] - 是否处于无痕模式。默认值：false。
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @throws { BusinessError } 17100011 - Invalid origin.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void;
+
+        /**
+         * 撤销指定硬件类型下指定网站中指定设备的权限。
+         *
+         * @param { WebHardwareType } hardwareType - 硬件设备类型。
+         * @param { string } origin - 网站。须符合 RFC 6454，最大长度为512。
+         *     <br>非法或超长时抛出 17100011。
+         * @param { WebDeviceIdentifier } device - 设备标识。
+         * @param { boolean } [incognito] - 是否处于无痕模式。默认值：false。
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @throws { BusinessError } 17100011 - Invalid origin.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void;
+
+        /**
+         * 设置指定硬件类型的设备访问防护策略。
+         *
+         * @param { WebHardwareType } hardwareType - 硬件设备类型。
+         * @param { WebDeviceGuardPolicy } policy - 防护策略。指定 origin 时可取 ASK/BLOCK/DEFAULT。
+         *     <br>未指定 origin（设置全局策略）时只能取 ASK/BLOCK，取 DEFAULT 时按 ASK 处理。
+         * @param { string } [origin] - 网站。须符合 RFC 6454。
+         *     <br>最大长度为512。
+         *     <br>未指定时设置全局策略；非法或超长时抛出 17100011。
+         * @param { boolean } [incognito] - 是否处于无痕模式。
+         *     <br>默认值：false。
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @throws { BusinessError } 17100011 - Invalid origin.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void;
+
+        /**
+         * 查询指定硬件类型、指定网站的当前设备访问防护策略。
+         *
+         * @param { WebHardwareType } hardwareType - 硬件设备类型。
+         * @param { string } [origin] - 网站。须符合 RFC 6454。
+         *     <br>最大长度为512。
+         *     <br>未指定时查询全局策略；非法或超长时抛出 17100011。
+         * @param { boolean } [incognito] - 是否处于无痕模式。
+         *     <br>默认值：false。
+         * @returns { WebDeviceGuardPolicy } 当前防护策略。网站级可取 ASK/BLOCK/DEFAULT；全局只返回 ASK/BLOCK。
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @throws { BusinessError } 17100011 - Invalid origin.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy;
 
         /**
          * 删除指定日期之后发生变化的已访问链接记录。
@@ -6202,6 +6368,7 @@ declare namespace webview {
         /**
          * 导航请求的URL。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6211,6 +6378,7 @@ declare namespace webview {
         /**
          * 是否为主帧导航。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6220,6 +6388,7 @@ declare namespace webview {
         /**
          * 导航是否由用户手势触发。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6229,6 +6398,7 @@ declare namespace webview {
         /**
          * 是否为服务端重定向。仅在 willRedirectRequest 中有效。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6239,6 +6409,7 @@ declare namespace webview {
          * 页面跳转值，由[PageTransition]{@link webview.PageTransition}中定义的核心类型与修饰标志按位或得到。
          * 可使用掩码常量（`CORE_MASK`、`QUALIFIER_MASK`、`IS_REDIRECT_MASK`）进行拆解。取值限定为整数。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6249,6 +6420,7 @@ declare namespace webview {
          * 导航请求的 HTTP 方法，如`GET`、`POST`。
          * 在 willStartRequest 阶段首次有效；在 willRedirectRequest 阶段可能更新（如重定向可能改变方法）；后续阶段保持不变。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6260,6 +6432,7 @@ declare namespace webview {
          * `false`表示由浏览器进程发起（如通过 API 调用）。
          * 在 willStartRequest 阶段首次有效；后续阶段保持不变。
          *
+         * @group Navigation Request Information[导航请求信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6270,6 +6443,7 @@ declare namespace webview {
          * 响应的HTTP状态码，有效范围【100,599】。仅在willProcessResponse中有效。
          * 取值限定为整数。
          *
+         * @group Navigation Response Information[导航响应信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6279,6 +6453,7 @@ declare namespace webview {
         /**
          * 响应的MIME（多用途Internet邮件扩展）类型。仅在willProcessResponse中有效。
          *
+         * @group Navigation Response Information[导航响应信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6288,6 +6463,7 @@ declare namespace webview {
         /**
          * 响应的Content-Disposition头。仅在willProcessResponse中有效。
          *
+         * @group Navigation Response Information[导航响应信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6297,6 +6473,7 @@ declare namespace webview {
         /**
          * 网络错误码。仅在 willFailRequest 中有效。详情参见{@link WebNetErrorList}。
          *
+         * @group Navigation Failure Information[导航失败信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -6306,6 +6483,7 @@ declare namespace webview {
         /**
          * 错误描述。仅在willFailRequest中有效。
          *
+         * @group Navigation Failure Information[导航失败信息]
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -8047,6 +8225,115 @@ declare namespace webview {
     type OneParamFn<T,V=void> = (param: T) => V;
 
     /**
+     * 设备权限支持的硬件设备类型。具体设备由 WebDeviceIdentifier 表示。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    enum WebHardwareType {
+        /**
+         * USB设备类型。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        USB = 0,
+
+        /**
+         * 串口设备类型。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        SERIAL = 1,
+
+        /**
+         * 人机接口设备类型。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        HID = 2,
+
+        /**
+         * 蓝牙设备类型。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        BLUETOOTH = 3
+    }
+
+    /**
+     * 设备访问防护策略。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    enum WebDeviceGuardPolicy {
+        /**
+         * 每次设备访问请求时询问用户意见。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        ASK = 0,
+
+        /**
+         * 不询问用户意见，直接阻止设备访问。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        BLOCK = 1,
+
+        /**
+         * 配置网站策略时，实时跟随全局策略。
+         * 配置全局策略时，等价于配置 ASK。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        DEFAULT = 2
+    }
+
+    /**
+     * 设备授权的设备列表更新操作。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    enum WebDeviceListUpdateAction {
+        /**
+         * 将新设备添加到设备授权列表中。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        ADD = 0,
+
+        /**
+         * 从设备授权列表中删除设备。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        REMOVE = 1
+    }
+
+    /**
      * 网站配置查询触发来源枚举。
      *
      * @syscap SystemCapability.Web.Webview.Core
@@ -8407,6 +8694,482 @@ declare namespace webview {
     type OnQueryWebSiteConfigCallback =
         (params: WebSiteConfigParams) => WebSiteConfigResult;
 
+    /**
+     * 设备授权的基本信息。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionRequestInfo {
+        /**
+         * 设备授权的硬件设备类型。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        hardwareType: WebHardwareType;
+
+        /**
+         * 触发设备授权的顶层网站。须符合 RFC 6454。
+         * 最大长度为512。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        origin: string;
+
+        /**
+         * 设备授权是否来自无痕模式。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        incognito: boolean;
+    }
+
+    /**
+     * 表示一个具体的硬件设备，其类型为 WebHardwareType 之一。
+     * 应用伪造的标识无法匹配真实设备，相关操作将被忽略。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDeviceIdentifier {
+        /**
+         * 设备厂商ID。应从ArkWeb提供的标识中复制，不应伪造。
+         * 取值应为[0,65535]内的整数。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        vendorId: int;
+
+        /**
+         * 设备产品ID。应从ArkWeb提供的标识中复制，不应伪造。
+         * 取值应为[0,65535]内的整数。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        productId: int;
+
+        /**
+         * 设备的匿名化标识。应从ArkWeb提供的标识中复制，不应伪造。
+         * 最大长度为256。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        deviceKey: string;
+
+        /**
+         * 便于显示的设备名称，由设备上报。应从ArkWeb提供的标识中复制，不应伪造。
+         * 最大长度为256。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        deviceName: string;
+    }
+
+    /**
+     * 撤销设备权限时的事件数据。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionRevokeEvent {
+        /**
+         * 硬件设备类型。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        hardwareType: WebHardwareType;
+
+        /**
+         * 被撤销权限的网站。
+         * 最大长度为512。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        origin: string;
+
+        /**
+         * 被撤销权限的设备标识。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        device: WebDeviceIdentifier;
+
+        /**
+         * 是否处于无痕模式。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        incognito: boolean;
+    }
+
+    /**
+     * 在设备授权显示期间设备列表更新事件的数据。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDeviceListUpdateEvent {
+        /**
+         * 与设备授权匹配的唯一请求ID。
+         * 最大长度为64。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        requestId: string;
+
+        /**
+         * 更新类型。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        action: WebDeviceListUpdateAction;
+
+        /**
+         * 本次变化的增量设备列表。
+         * 数组最大长度为256。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        devices: Array<WebDeviceIdentifier>;
+    }
+
+    /**
+     * 用于获取完整设备权限配置的查询对象。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionQuery {
+        /**
+         * 提供完整的设备权限配置，全量覆盖现有配置。
+         * 未出现的 hardwareType 视为无授权、防护策略取默认值 ASK。
+         * 同一 hardwareType 只允许出现一次，重复时仅采用第一个。
+         * config 为空数组时等价于清空全部权限。
+         * 与 cancel 互斥，第一次调用即最终决策，调用后本次查询结束，再次调用被忽略。
+         *
+         * @param { Array<WebDevicePermissionConfig> } config - 完整的设备权限配置。
+         *     <br>数组最大长度为 WebHardwareType 枚举数量。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        reply(config: Array<WebDevicePermissionConfig>): void;
+
+        /**
+         * 取消本次配置查询。ArkWeb 保留当前配置；首次查询时为无授权、防护策略取默认值 ASK。
+         * 第一次调用即最终决策，与 reply 互斥，调用后本次查询结束，再次调用被忽略。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        cancel(): void;
+    }
+
+    /**
+     * 单个硬件类型的完整设备权限配置。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionConfig {
+        /**
+         * 硬件设备类型。同一 hardwareType 只允许出现一次；非法枚举值时该配置项被忽略。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        hardwareType: WebHardwareType;
+
+        /**
+         * 该硬件类型下的授权记录列表。最大长度为1024。
+         * 由应用在 reply() 中构造；设备字段应从ArkWeb提供的标识中复制，不应伪造。
+         * 每条记录表示一个网站与一个设备的授权关系，网站与设备为多对多关系。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        permissionList: Array<WebDevicePermissionItem>;
+
+        /**
+         * 该硬件类型的防护策略配置。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        guard: WebDeviceGuardConfig;
+    }
+
+    /**
+     * 单条设备授权记录，表示一个网站与一个设备的授权关系。
+     * 由应用在 reply() 中构造；设备字段应从ArkWeb提供的标识中复制，不应伪造。
+     * 网站与设备为多对多关系：同一设备可授权给多个网站，同一网站也可访问多个设备。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionItem {
+        /**
+         * 设备厂商ID。应从ArkWeb提供的标识中复制，不应伪造。
+         * 超出范围时该记录被忽略。取值应为[0,65535]内的整数。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        vendorId: int;
+
+        /**
+         * 设备产品ID。应从ArkWeb提供的标识中复制，不应伪造。
+         * 超出范围时该记录被忽略。取值应为[0,65535]内的整数。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        productId: int;
+
+        /**
+         * 设备的匿名化标识。应从ArkWeb提供的标识中复制，不应伪造。
+         * 最大长度为256；超长时该记录被忽略。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        deviceKey: string;
+
+        /**
+         * 被授权的网站。须符合 RFC 6454，最大长度为512；非法或超长时该记录被忽略。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        origin: string;
+
+        /**
+         * 是否处于无痕模式。
+         * 默认值：false。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        incognito?: boolean;
+    }
+
+    /**
+     * 单个硬件类型的防护策略配置。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDeviceGuardConfig {
+        /**
+         * 全局防护策略。只能取 ASK 或 BLOCK；取 DEFAULT 时按 ASK 处理。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        globalPolicy: WebDeviceGuardPolicy;
+
+        /**
+         * 网站级覆盖策略列表。最大长度为256。
+         * 同一 origin 只能出现一次；重复时仅采用第一个。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        sitePolicies: Array<WebDeviceSiteGuardPolicy>;
+    }
+
+    /**
+     * 网站级防护策略。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDeviceSiteGuardPolicy {
+        /**
+         * 网站。须符合 RFC 6454，最大长度为512；非法或超长时该条策略被忽略。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        origin: string;
+
+        /**
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        policy: WebDeviceGuardPolicy;
+
+        /**
+         * 是否处于无痕模式。
+         * 默认值：false。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        incognito?: boolean;
+    }
+
+    /**
+     * 表示来自ArkWeb的设备授权。
+     * 应用可以调用此对象上的方法来提交用户选择结果。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionRequest {
+        /**
+         * 获取设备授权的基本信息。
+         *
+         * @returns { WebDevicePermissionRequestInfo } 设备授权基本信息。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        getRequestInfo(): WebDevicePermissionRequestInfo;
+
+        /**
+         * 获取用于匹配后续设备列表更新的唯一请求ID。
+         *
+         * @returns { string } 唯一的请求标识符。
+         *     <br>最大长度为64。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        getRequestId(): string;
+
+        /**
+         * 获取可选设备列表。
+         *
+         * @returns { Array<WebDeviceIdentifier> } 可进行授权的设备列表。
+         *     <br>数组最大长度为256；无设备时返回空数组。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        getDeviceList(): Array<WebDeviceIdentifier>;
+
+        /**
+         * 选择设备进行授权。与 cancel 互斥，只能调用一次。
+         *
+         * @param { WebDeviceIdentifier } device - 用户选择的设备。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        select(device: WebDeviceIdentifier): void;
+
+        /**
+         * 取消设备授权。与 select 互斥，只能调用一次。
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        cancel(): void;
+    }
+
+    /**
+     * Web设备权限委托类，用于处理 ArkWeb 与应用之间的设备权限交互。
+     * 委托方法在 UI 线程同步执行，应用须及时应答，请勿执行耗时操作。
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    class WebDevicePermissionDelegate {
+        /**
+         * ArkWeb 需要获取完整设备权限配置时调用。
+         *
+         * @param { Callback<WebDevicePermissionQuery> } query - 本次查询的设备权限配置。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        onQueryDevicePermission(query: Callback<WebDevicePermissionQuery>): void;
+
+        /**
+         * ArkWeb 需要撤销设备权限时调用。
+         *
+         * @param { Callback<WebDevicePermissionRevokeEvent> } event - 本次权限撤销事件。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        onDevicePermissionRevoke(event: Callback<WebDevicePermissionRevokeEvent>): void;
+
+        /**
+         * ArkWeb 请求应用让用户授权设备时调用。
+         *
+         * @param { Callback<WebDevicePermissionRequest> } request - 本次设备授权。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        onDeviceSelect(request: Callback<WebDevicePermissionRequest>): void;
+
+        /**
+         * ArkWeb 需要通知设备列表更新时调用。
+         *
+         * @param { Callback<WebDeviceListUpdateEvent> } event - 本次设备列表更新事件。
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        onDeviceListUpdate(event: Callback<WebDeviceListUpdateEvent>): void;
+    }
 }
 
 export default webview;

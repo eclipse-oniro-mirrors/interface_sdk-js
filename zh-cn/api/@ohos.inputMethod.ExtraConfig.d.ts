@@ -36,7 +36,7 @@
  * | CustomValueType | 扩展信息值的联合类型，支持`number`、`string`、`boolean`三种值类型，接口参数具体类型根据其功能而定。 |
  * <br>
  * <br>本模块为纯数据定义模块，`InputMethodExtraConfig`作为数据类型需与其他模块的API组合使用。典型组合为：在`TextInput`控件的
- * `onWillAttachIME`方法中，通过`IMEClient.setExtraConfig`将`InputMethodExtraConfig`传递给输入法应用，输入法应用侧通过`@ohos.inputMethodEngine`模块的`EditorAttribute`接收并处理该配置。
+ * `onWillAttachIME()`方法中，通过`IMEClient.setExtraConfig()`将`InputMethodExtraConfig`传递给输入法应用，输入法应用侧通过`@ohos.inputMethodEngine`模块的`EditorAttribute`接收并处理该配置。
  * <br>
  * <br>```javascript
  * <br>// 以下为阐述调用逻辑的伪代码
@@ -98,7 +98,7 @@ export type CustomValueType = int | string | boolean;
  * <br> - 开发建议：键名建议采用有意义的命名规范（如'inputMode'、'showEmojiPanel'），便于输入法应用解析和使用；避免使用过于简短或无意义的键名（如'a'、'x1'），以免降低可读性和可维护性。
  * <br> - 开发建议：键名应避免与输入法框架内部使用的键名冲突。建议使用应用专属前缀（如'com.example.chat.inputMode'）以防止命名冲突。
  * <br>- 相关接口间的配合/制约关系：典型组合为：在`TextInput`控件的
- * `onWillAttachIME`方法中，通过`IMEClient.setExtraConfig`将`InputMethodExtraConfig`传递给输入法应用，输入法应用侧通过`@ohos.inputMethodEngine`模块的`EditorAttribute`接收并处理该配置。
+ * `onWillAttachIME()`方法中，通过`IMEClient.setExtraConfig()`将`InputMethodExtraConfig`传递给输入法应用，输入法应用侧通过`@ohos.inputMethodEngine`模块的`EditorAttribute`接收并处理该配置。
  *
  * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @since 22 dynamic

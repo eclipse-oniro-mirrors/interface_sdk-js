@@ -97,8 +97,20 @@ declare class BackupExtensionAbility {
    *
    * @param { string } backupInfo BackupInfo to be backup, the param is a JSON string,
    * it is an array, each array element includes detail and type now.
-   * @returns { string | Promise<string> } Return backup result, support promise, the result is a JSON string,
-   * it includes type, errorCode and errorInfo now.
+   * @returns { string | Promise<string> } The custom backup result as a JSON string or a Promise that resolves
+   *     to that string.
+   *     <br>**Example return value**
+   *     <br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`
+   *     <br>**Fields**
+   *     <br>Each element of the `resultInfo` array represents one result. The framework identifies the result by its
+   *     `type` field. An `ErrorInfo` result reports the outcome of the application’s operation and has three fields:
+   *     <br>`type` (string): Result type. The value `"ErrorInfo"` is case-sensitive.
+   *     <br>`errorCode` (number): Application-specific status code.
+   *     <br>`errorInfo` (string): Error description.
+   *     <br>In this example, an `errorCode` of `0` and an empty `errorInfo` indicate success. A nonzero code alone
+   *     does not cause the framework to treat the callback as failed.
+   *     <br>Use `JSON.stringify()` to serialize the top-level object. Return `'{}'` if there is nothing to report.
+   *     If you return an empty string (`''`), the framework attempts to call `onBackup`.
    * @syscap SystemCapability.FileManagement.StorageService.Backup
    * @StageModelOnly
    * @since 12 dynamic
@@ -125,8 +137,20 @@ declare class BackupExtensionAbility {
    * @param { BundleVersion } bundleVersion Bundle version to be restore.
    * @param { string } restoreInfo RestoreInfo to be restore, the param is a JSON string,
    * it is an array, each array element includes detail and type now.
-   * @returns { string | Promise<string> } Return restore result, support promise. the result is a JSON string,
-   * it includes type, errorCode and errorInfo now.
+   * @returns { string | Promise<string> } The custom restore result as a JSON string or a Promise that resolves
+   *     to that string.
+   *     <br>**Example return value**
+   *     <br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`
+   *     <br>**Fields**
+   *     <br>Each element of the `resultInfo` array represents one result. The framework identifies the result by its
+   *     `type` field. An `ErrorInfo` result reports the outcome of the application’s operation and has three fields:
+   *     <br>`type` (string): Result type. The value `"ErrorInfo"` is case-sensitive.
+   *     <br>`errorCode` (number): Application-specific status code.
+   *     <br>`errorInfo` (string): Error description.
+   *     <br>In this example, an `errorCode` of `0` and an empty `errorInfo` indicate success. A nonzero code alone
+   *     does not cause the framework to treat the callback as failed.
+   *     <br>Use `JSON.stringify()` to serialize the top-level object. Return `'{}'` if there is nothing to report.
+   *     If you return an empty string (`''`), the framework attempts to call `onRestore`.
    * @syscap SystemCapability.FileManagement.StorageService.Backup
    * @StageModelOnly
    * @since 12 dynamic

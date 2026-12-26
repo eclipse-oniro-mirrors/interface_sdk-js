@@ -1307,7 +1307,7 @@ declare namespace rpc {
      * - 判断缓冲区使用情况。
      * - 在数据传输前检查数据大小。
      *
-     * @returns { int } 获取的MessageSequence实例的数据大小。以字节为单位。用于调整数据读取范围，建议设置为实际写入数据的大小。
+     * @returns { int } 获取的MessageSequence实例的数据大小。以字节为单位。
      * @syscap SystemCapability.Communication.IPC.Core
      * @since 9 dynamic
      * @since 23 static
@@ -4495,7 +4495,7 @@ declare namespace rpc {
      *
      * > **说明：**
      * >
-     * > 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem}进行映射。
+     * > 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem}进行映射。
      *
      * @param { number } size - 要读取的数据的大小，以字节为单位。
      * @param { number } offset - 要读取的数据在此Ashmem对象关联的内存区间的起始位置。
@@ -4512,7 +4512,7 @@ declare namespace rpc {
      *
      * > **说明：**
      * >
-     * > 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem}进行映射。
+     * > 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem}进行映射。
      *
      * @param { number } size - 要读取的数据的大小，以字节为单位。
      * @param { number } offset - 要读取的数据在此Ashmem对象关联的内存区间的起始位置。
@@ -4533,7 +4533,7 @@ declare namespace rpc {
      *
      * > **说明：**
      * >
-     * > 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem}进行映射。
+     * > 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem]{@link rpc.Ashmem#mapReadWriteAshmem}进行映射。
      *
      * @param { int } size - 要读取的数据的大小，以字节为单位。
      * @param { int } offset - 要读取的数据在此Ashmem对象关联的内存区间的起始位置。

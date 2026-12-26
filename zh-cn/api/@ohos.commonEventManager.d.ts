@@ -2181,6 +2181,19 @@ declare namespace commonEventManager {
     COMMON_EVENT_DISK_VOLUME_STATE_CHANGE = 'usual.event.data.DISK_VOLUME_STATE_CHANGE',
 
     /**
+     * 表示外置存储设备状态变更的公共事件。
+     *
+     * 当外置存储设备状态变更（插入、移除、挂载、卸载等）时，会发送此公共事件。
+     *
+     * 要订阅此事件，您的应用必须具备ohos.permission.GET_STORAGE_VOLUME_INFO权限。
+     *
+     * @syscap SystemCapability.Notification.CommonEvent
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    COMMON_EVENT_EXTERNAL_STORAGE_STATE_CHANGE = 'usual.event.data.EXTERNAL_STORAGE_STATE_CHANGE',
+
+    /**
      * （预留事件，暂未支持）用户已表示希望删除外部存储介质时发送此公共事件。
      *
      * 要订阅此事件，您的应用必须具备ohos.permission.STORAGE_MANAGER权限（该权限仅系统应用可申请）。
@@ -2258,8 +2271,6 @@ declare namespace commonEventManager {
 
     /**
      * （预留事件，暂未支持）表示账户可见更改的公共事件的动作。
-     *
-     * 要订阅此事件，您的应用必须具备ohos.permission.GET_APP_ACCOUNTS权限（该权限仅系统应用可申请）。
      *
      * @syscap SystemCapability.Notification.CommonEvent
      * @since 9 dynamic
@@ -2508,7 +2519,7 @@ declare namespace commonEventManager {
      *
      * 在设备接收服务信息短信完成时，将会触发事件通知服务发布该系统公共事件。
      *
-     * 要订阅此事件，您的应用必须具备ohos.permission.RECEIVE_SMS权限（该权限仅系统应用可申请）
+     * 要订阅此事件，您的应用必须具备ohos.permission.RECEIVE_MMS权限（该权限仅系统应用可申请）
      *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi
@@ -2681,8 +2692,6 @@ declare namespace commonEventManager {
      *
      * 与这个公共事件相关的接口：removeOsAccount、DomainAccountManager.auth、updateAccountToken, 这些为系统API，具体参看
      * [@ohos.account.osAccount](docroot://reference/js-apis-osAccount.md)。
-     *
-     * 要订阅此事件，您的应用必须具备ohos.permission.GET_LOCAL_ACCOUNTS权限（该权限仅系统应用可申请）
      *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi
@@ -3074,8 +3083,6 @@ declare namespace commonEventManager {
      * 表示系统中发生了屏幕共享事件。
      *
      * 这是一个受保护的公共事件，只能由系统发送。
-     *
-     * 要订阅此事件，您的应用必须具备ohos.permission.RECEIVE_SMS权限（该权限仅系统应用可申请）
      *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi

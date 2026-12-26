@@ -21,6 +21,8 @@
 import type { AsyncCallback } from './@ohos.base';
 import type Want from './@ohos.app.ability.Want';
 import type osAccount from './@ohos.account.osAccount';
+import bundleManager from './@ohos.bundle.bundleManager';
+import rpc from './@ohos.rpc';
 
 /**
  * This module provides device account management capabilities, including forbidding the creation of local accounts.
@@ -102,6 +104,38 @@ declare namespace accountManager {
      * @since 26.0.1
      */
     supportUKeyAuthentication?: boolean;
+  }
+
+  /**
+   * Defines the callback used to receive connection state changes when connecting to an
+   * AppServiceExtensionAbility.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  interface ConnectCallback {
+    /**
+     * Called when the connection to the AppServiceExtensionAbility is established.
+     *
+     * @param { bundleManager.ElementName } elementName - ElementName of the target ability.
+     * @param { rpc.IRemoteObject } remote - IRemoteObject instance used for IPC communication
+     *     with the target ability.
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    onConnect(elementName: bundleManager.ElementName, remote: rpc.IRemoteObject): void;
+
+    /**
+     * Called when the connection to the AppServiceExtensionAbility is disconnected.
+     *
+     * @param { bundleManager.ElementName } elementName - ElementName of the target ability.
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    onDisconnect(elementName: bundleManager.ElementName): void;
   }
 
   /**
@@ -504,6 +538,60 @@ declare namespace accountManager {
    * @since 26.0.0
    */
   function activateOsAccount(admin: Want, accountId: number): Promise<void>;
+
+  /**
+   * Connects to an AppServiceExtensionAbility across OS accounts. This API connects to the
+   * AppServiceExtensionAbility running in the specified OS account through the MDM service.
+   *
+   * @permission ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
+   * @param { Want } want - Want information for connecting to the AppServiceExtensionAbility.
+   * @param { ConnectCallback } callback - Callback for receiving connection state changes.
+   * @param { number } accountId - OS account ID.
+   * @returns { Promise<number> } Connection ID. A value greater than 0 indicates that the connection
+   *     request is accepted. The connection result is notified through the callback.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200006 - The specified account ID is invalid.
+   * @throws { BusinessError } 9200015 - The ability does not exist.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201069 - Failed to connect the AppServiceExtensionAbility.
+   * @throws { BusinessError } 9201070 - Incorrect ability type.
+   * @throws { BusinessError } 9201071 - The target ability is invisible.
+   * @throws { BusinessError } 9201073 - Permission denied to access the target ability.
+   * @throws { BusinessError } 9201074 - The target ability has not been started yet.
+   * @throws { BusinessError } 9201075 - The target application does not have the AppService permission.
+   * @throws { BusinessError } 9201076 - Cross-user connection to AppServiceExtensionAbility is not allowed in private space.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function connectAppServiceExtensionAbilityByOsAccount(want: Want, callback: ConnectCallback, accountId: number): Promise<number>;
+
+  /**
+   * Disconnects from an AppServiceExtensionAbility.
+   *
+   * @permission ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
+   * @param { number } connectionId - Connection ID returned by
+   *     connectAppServiceExtensionAbilityByOsAccount.
+   * @returns { Promise<void> } Indicates whether the disconnection is successful.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
+   * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
+   * @throws { BusinessError } 9200016 - Service timeout.
+   * @throws { BusinessError } 9201077 - The connection does not exist.
+   * @throws { BusinessError } 9201078 - Failed to disconnect the AppServiceExtensionAbility.
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  function disconnectAppServiceExtensionAbility(connectionId: number): Promise<void>;
 }
 
 export default accountManager;

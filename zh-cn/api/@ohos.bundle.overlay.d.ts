@@ -47,7 +47,7 @@ declare namespace overlay {
    * @param { boolean } isEnabled - 值为true表示启用，值为false表示禁用。
    * @param { AsyncCallback<void> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}，当设置指定module的overlay禁用启用状态
    *     成功时，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700002 - The specified module name is not found.
    * @throws { BusinessError } 17700033 - The specified module is not an overlay module.
@@ -63,7 +63,7 @@ declare namespace overlay {
    * @param { string } moduleName - 当前应用中具有overlay特征模块名称。
    * @param { boolean } isEnabled - 值为true表示启用，值为false表示禁用。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700002 - The specified module name is not found.
    * @throws { BusinessError } 17700033 - The specified module is not an overlay module.
@@ -84,7 +84,7 @@ declare namespace overlay {
    * @param { boolean } isEnabled - 值为true表示使能，值为false表示禁用。
    * @param { AsyncCallback<void> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}。当设置指定应用的overlay module的禁用
    *     使能状态成功时，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
@@ -109,7 +109,7 @@ declare namespace overlay {
    * @param { string } moduleName - 指定应用的overlay module的名称。
    * @param { boolean } isEnabled - 值为true表示使能，值为false表示禁用。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
@@ -131,7 +131,7 @@ declare namespace overlay {
    * @param { AsyncCallback<OverlayModuleInfo> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}，当获取当前应用中指定的
    *     module的[OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}信息成功时，err返回undefined。否则回调函
    *     数返回具体错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700002 - The specified module name is not found.
    * @throws { BusinessError } 17700032 - The specified bundle does not contain any overlay module.
@@ -148,7 +148,7 @@ declare namespace overlay {
    * @param { string } moduleName - 指定当前应用中的overlay特征模块的名称。
    * @returns { Promise<OverlayModuleInfo> } Promise对象，返回
    *     [OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700002 - The specified module name is not found.
    * @throws { BusinessError } 17700032 - The specified bundle does not contain any overlay module.
@@ -167,7 +167,7 @@ declare namespace overlay {
    * @param { AsyncCallback<Array<OverlayModuleInfo>> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}，当获取指定
    *     的目标module的[OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}成功时，err返回undefined。否则回调
    *     函数返回具体错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700002 - The specified module name is not found.
    * @throws { BusinessError } 17700034 - The specified module is an overlay module.
@@ -184,7 +184,7 @@ declare namespace overlay {
    * @param { string } targetModuleName - 指定当前应用中的目标module的名称。
    * @returns { Promise<Array<OverlayModuleInfo>> } Promise对象，返回<Array<
    *     [OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}>>。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 17700002 - The specified module name is not found.
    * @throws { BusinessError } 17700034 - The specified module is an overlay module.
@@ -204,7 +204,7 @@ declare namespace overlay {
    * @param { AsyncCallback<Array<OverlayModuleInfo>> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}，当获取指定
    *     应用中所有module的[OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}信息成功时，err返回undefined。
    *     否则回调函数返回具体错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
@@ -229,7 +229,7 @@ declare namespace overlay {
    * @param { AsyncCallback<Array<OverlayModuleInfo>> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}，当获取指定
    *     应用中指定module的[OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}信息成功时，err返回undefined。
    *     否则回调函数返回具体错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
@@ -254,7 +254,7 @@ declare namespace overlay {
    * @param { string } [moduleName] - 指定应用中的overlay特征module的名称。缺省该字段时，查询接口将查询指定应用中所有module的OverlayModuleInfo信息。
    * @returns { Promise<Array<OverlayModuleInfo>> } Promise对象，返回<Array<
    *     [OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}>>。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
@@ -279,7 +279,7 @@ declare namespace overlay {
    * @param { AsyncCallback<Array<OverlayModuleInfo>> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}，当获取指定
    *     应用中所有module关联的所有[OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}信息成功时，err返回
    *     undefined。否则回调函数返回具体错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
@@ -304,7 +304,7 @@ declare namespace overlay {
    * @param { AsyncCallback<Array<OverlayModuleInfo>> } callback - [AsyncCallback]{@link @ohos.base:AsyncCallback}，当获取指定
    *     应用中指定module关联的所有[OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}信息成功时，err返回
    *     undefined。否则回调函数返回具体错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.
@@ -329,7 +329,7 @@ declare namespace overlay {
    * @param { string } [moduleName] - 指定应用中的目标module的名称。默认值：缺省该字段时，查询接口将查询指定应用中所有module所关联的OverlayModuleInfo信息。
    * @returns { Promise<Array<OverlayModuleInfo>> } Promise对象，返回<Array<
    *     [OverlayModuleInfo]{@link ./bundleManager/OverlayModuleInfo:OverlayModuleInfo}>>。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.
    *     Incorrect parameter types.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Permission denied, non-system app called system api.

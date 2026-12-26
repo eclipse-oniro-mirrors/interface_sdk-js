@@ -122,7 +122,7 @@ declare interface CustomDialogControllerOptions {
   offset?: Offset;
 
   /**
-   * Whether to use a custom style for the dialog box. **true** means a custom style cannot be used for the dialog box,
+   * Whether to use a custom style for the dialog box. **true** means a custom style can be used for the dialog box,
    * and **false** means the opposite.
    *
    * Default value: **false**
@@ -913,7 +913,7 @@ declare class CustomDialogController {
    *
    * > **NOTE**
    * >
-   * > **CustomDialog** with subwindow display (**showInSubwindow** set to **true**) is not supported in input method
+   * > **CustomDialog** with subwindow display (**showInSubWindow** set to **true**) is not supported in input method
    * > windows.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full

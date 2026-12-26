@@ -167,8 +167,10 @@ declare namespace vibrator {
    *     <br> required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br> 2. Incorrect parameter types; 3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14600101 - Device operation failed.
    * @syscap SystemCapability.Sensors.MiscDevice
    * @crossplatform [since 22]
@@ -198,8 +200,10 @@ declare namespace vibrator {
    *     <br> required to call the API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br> 2. Incorrect parameter types; 3. Parameter verification failed.
-   * @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device
-   *     <br> capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br> 1. The hardware does not support the capability;
+   *     <br> 2. The chip does not support the capability;
+   *     <br> 3. A dependent service feature is not supported.
    * @throws { BusinessError } 14600101 - Device operation failed.
    * @syscap SystemCapability.Sensors.MiscDevice
    * @crossplatform [since 22]
@@ -615,7 +619,7 @@ declare namespace vibrator {
     EFFECT_IME_STRENGTH1 = 'haptic.grade.normal.strength1',
 
     /**
-     * 输入法键盘的振动效果。强度为2。
+     * 输入法键盘的振动效果，强度为2。
      *
      * @syscap SystemCapability.Sensors.MiscDevice
      * @stagemodelonly
@@ -766,7 +770,6 @@ declare namespace vibrator {
      */
     systemUsage?: boolean;
   }
-
   /**
    * 马达振动效果，支持以下四种：在调用
    * [vibrator.startVibration<sup>9+</sup>]{@link vibrator.startVibration(effect: VibrateEffect, attribute: VibrateAttribute, callback: AsyncCallback<void>)}
@@ -775,7 +778,6 @@ declare namespace vibrator {
    * 接口时，此参数的四种类型表示以四种不同的形式触发振动。
    *
    * @unionmember { VibrateTime } 按照指定时长触发马达振动。适用于仅需控制振动时长的基础场景。
-   *    <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
    * @unionmember { VibratePreset } 按照预置振动类型触发马达振动。适用于交互反馈类的短振场景，推荐使用以确保与系统整体振感反馈体验风格一致。
    * @unionmember { VibrateFromFile } 按照自定义振动配置文件触发马达振动。适用于需要精细振动控制的复杂场景。
    * @unionmember { VibrateFromPattern } 按照自定义振动效果触发马达振动。适用于需要灵活组合振动事件的场景。

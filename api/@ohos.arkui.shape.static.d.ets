@@ -291,7 +291,7 @@ export declare class AnimatableRectShape extends BaseShape {
      *
      * @param { double | string | Array<double | string> } radius - Corner radius of the rectangle shape. Only the first
      *     four elements of the array are accepted, which represent the corner radii of the top-left, top-right,
-     *     bottom-left, and bottom-right corners of the rectangle, respectively.
+     *     bottom-right, and bottom-left corners of the rectangle, respectively.
      *     <br>If the type is double, the value range is [0, +∞); if the type is string, the value is specified by [Length]{@link Length}.
      *     <br>Unit: vp
      *     <br>If the value is abnormal, 0 vp is used.

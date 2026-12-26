@@ -130,12 +130,11 @@ import { ItemState, ToolBar, ToolBarOption, ToolBarOptions, ToolBarModifier } fr
 import {
   ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, ToolBarV2ItemText, ToolBarV2ItemTextOptions,
   ToolBarV2ItemIconType, ToolBarV2ItemImage, ToolBarV2ItemImageOptions, ToolBarV2, ToolBarV2Item, ToolBarV2ItemOptions,
-  AdvancedToolBarV2ItemParams, ToolBarV2ResizeConfigsOptions,
-  ToolBarV2ResizeConfigs, ToolBarV2ResizeMode,
-  ToolBarV2Modifier, ToolBarV2ItemAction, AdvancedToolBarV2Item, AdvancedToolBarV2ItemOptions,
-  AdvancedToolBarV2Modifier, BarBackgroundVisibility, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions,
+  ToolBarV2Modifier, ToolBarV2ItemAction, AdvancedToolBarV2Item,
+  AdvancedToolBarV2Modifier, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions,
   ToolBarV2ItemPlacement, ToolBarV2OverflowMenuStyle, ToolBarV2PaddingOptions, ToolBarV2StyleConfigs,
-  ToolBarV2StyleOptions, ToolBarV2TitleConfigs, ToolBarV2TitleOptions, ToolBarV2TitleStyle, ToolBarV2TitleStyleOptions, ToolBarV2MaterialStyle
+  ToolBarV2StyleOptions, ToolBarV2TitleConfigs, ToolBarV2TitleOptions, ToolBarV2TitleStyle, ToolBarV2TitleStyleOptions, ToolBarV2MaterialStyle,
+  AdvancedToolBarV2ItemParams, ToolBarV2ResizeOptions, ToolBarV2ResizeConfigs, ToolBarV2ResizeMode
 } from '@ohos.arkui.advanced.ToolBarV2';
 import {
   ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, HandednessAdaptationMode,
@@ -187,7 +186,9 @@ import {
   PromptAction, Router, UIContext, UIInspector, UIObserver, PageInfo, SwiperDynamicSyncScene, SwiperDynamicSyncSceneType, MarqueeDynamicSyncScene,
   MarqueeDynamicSyncSceneType, MeasureUtils, FrameCallback, OverlayManagerOptions, TargetInfo, TextMenuController,
   NodeIdentity, NodeRenderState, NodeRenderStateChangeCallback, Magnifier, ResolvedUIContext, TextSelectionClearPolicy, CustomKeyboardContinueFeature,
-  BackgroundLuminanceSamplingConfigs, LuminanceSampler
+  BackgroundLuminanceSamplingConfigs, LuminanceSampler,
+  NodeSensitiveInputCallback, NodeSensitiveInputEventType, NodeSensitiveInputInfo,
+  ApplicationShortcutCallbackInfo, ResolveStrategy
 } from '@ohos.arkui.UIContext';
 import curves from '@ohos.curves';
 import {
@@ -375,15 +376,14 @@ export {
   TipsDialog, ToolBar, ToolBarOption, ToolBarOptions, ToolBarModifier, Translation, TreeController, TreeListenType, TreeListener,
   ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, ToolBarV2ItemText, ToolBarV2ItemTextOptions, ToolBarV2ItemIconType,
   ToolBarV2ItemImage, ToolBarV2ItemImageOptions, ToolBarV2, ToolBarV2Item, ToolBarV2ItemOptions, ToolBarV2Modifier, ToolBarV2ItemAction,
-  AdvancedToolBarV2Item, AdvancedToolBarV2ItemOptions,
-  AdvancedToolBarV2Modifier, BarBackgroundVisibility, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions,
+  AdvancedToolBarV2Item,
+  AdvancedToolBarV2Modifier, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions,
   ToolBarV2ItemPlacement, ToolBarV2OverflowMenuStyle, ToolBarV2PaddingOptions, ToolBarV2StyleConfigs,
   ToolBarV2StyleOptions, ToolBarV2TitleConfigs, ToolBarV2TitleOptions, ToolBarV2TitleStyle, ToolBarV2TitleStyleOptions, ToolBarV2MaterialStyle,
   ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, HandednessAdaptationMode, ToolBarFloatingOptions, ToolBarFloatingConfigs,
   ToolBarMinimizeOptions, ToolBarMinimizeConfigs, ToolBarController, ToolBarInitialParams, ToolBarParams, ToolBarConfigs, ToolBarCallbacks, ToolBarDockOffsetOptions, ToolBarSafeAreaOptions,
   ToolBarContainerOptions, ToolBarContainerConfigs, ToolBarContainer, ToolBarDragStateCallback, ToolBarDragOffsetCallback, ToolBarStateCallback, ToolBarDockCallback,
-  AdvancedToolBarV2ItemParams, ToolBarV2ResizeConfigsOptions,
-  ToolBarV2ResizeConfigs, ToolBarV2ResizeMode,
+  AdvancedToolBarV2ItemParams, ToolBarV2ResizeOptions, ToolBarV2ResizeConfigs, ToolBarV2ResizeMode,
   ToolBarHideMode, ToolBarHideController, ToolBarScrollController,
   TreeListenerManager, TreeView, UIContext, UIInspector, UIObserver, PlaceholderRegister, PageInfo, WindowExtensionAbility, WindowExtensionContext, WithEnv, WithEnvAttribute, XComponentNode,
   LengthMetrics, LengthUnit, ColorMetrics, BackgroundBlur, ContentBlur, ForegroundBlur, LengthMetricsUnit, LayoutConstraint, ComponentContent, ReactiveComponentContent, NodeContent, Content, Edges,
@@ -438,6 +438,8 @@ export {
   StepperModifier, TextMenuController, InputEventType, GestureListenerType, GestureActionPhase, GestureTriggerInfo, GestureObserverConfigs,
   GestureListenerCallback, NodeIdentity, NodeRenderState, NodeRenderStateChangeCallback, UIPickerComponentModifier, SwiperContentInfo, SwiperItemInfo,
   ResolvedUIContext, imageGeneration, CustomComponentLifecycle, CustomComponentLifecycleObserver, CustomComponentLifecycleState,
+  NodeSensitiveInputCallback, NodeSensitiveInputEventType, NodeSensitiveInputInfo,
+  ApplicationShortcutCallbackInfo, ResolveStrategy,
   ComponentInit, ComponentAppear, ComponentBuilt, ComponentReuse, ComponentRecycle, ComponentDisappear,
   ComponentActive, ComponentInactive,
   CollectionType, ConnectOptionsCollections, uiMaterial,

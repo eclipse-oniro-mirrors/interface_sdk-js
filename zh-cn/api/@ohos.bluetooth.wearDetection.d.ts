@@ -29,10 +29,10 @@ import type { AsyncCallback, Callback } from './@ohos.base';
  */
 declare namespace wearDetection {
   /**
-   * 使能佩戴检测。使用Callback异步回调。
+   * 使能佩戴检测。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
    * @param { AsyncCallback<void> } callback - 回调函数。当使能佩戴检测成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -59,7 +59,7 @@ declare namespace wearDetection {
    * 使能佩戴检测。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -83,10 +83,10 @@ declare namespace wearDetection {
   function enableWearDetection(deviceId: string): Promise<void>;
 
   /**
-   * 禁用佩戴检测。使用Callback异步回调。
+   * 禁用佩戴检测。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
    * @param { AsyncCallback<void> } callback - 回调函数。当禁用佩戴检测成功，err为undefined，否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -113,7 +113,7 @@ declare namespace wearDetection {
    * 禁用佩戴检测。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -137,10 +137,10 @@ declare namespace wearDetection {
   function disableWearDetection(deviceId: string): Promise<void>;
 
   /**
-   * 判断设备是否支持佩戴检测能力。使用Callback异步回调。
+   * 判断设备是否支持佩戴检测能力。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
    * @param { AsyncCallback<boolean> } callback - 回调函数。当接口调用成功，err为undefined，data为true表示支持佩戴检测能力，data为false表示不支持佩戴检测能力；否
    *     则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -168,7 +168,7 @@ declare namespace wearDetection {
    * 判断设备是否支持佩戴检测能力。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
    * @returns { Promise<boolean> } Promise对象。返回true表示支持佩戴检测能力；返回false表示不支持佩戴检测能力。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -192,10 +192,10 @@ declare namespace wearDetection {
   function isWearDetectionSupported(deviceId: string): Promise<boolean>;
 
   /**
-   * 判断设备佩戴检测能力是否开启。使用Callback异步回调。
+   * 判断设备佩戴检测能力是否开启。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
    * @param { AsyncCallback<boolean> } callback - 回调函数。当接口调用成功，err为undefined，data为true表示佩戴检测能力已开启，data为false表示佩戴检测能力未开启；
    *     否则为错误对象。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -223,7 +223,7 @@ declare namespace wearDetection {
    * 判断设备佩戴检测能力是否开启。使用Promise异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
    * @returns { Promise<boolean> } Promise对象。返回true表示佩戴检测能力开启；返回false表示佩戴检测能力未开启。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.

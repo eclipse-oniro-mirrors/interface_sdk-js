@@ -286,4 +286,18 @@ export class EAWorker {
      * @since 26.0.0 staticonly
      */
     postTask(task: () => void): void;
+
+    /**
+     * Executes a callback synchronously on the original operating system stack of the current interoperability-enabled
+     * EAWorker.Asynchronous operations and nested exclusiveScope calls are not allowed while the callback is executing.
+     *
+     * @param { function } callback - the callback function to execute.
+     * @returns { T } the return value of the callback
+     * @throws { Error } if the callback throws, the calling context is unsupported,
+     *     the worker does not support interoperability, or the worker is shutting down
+     * @syscap SystemCapability.Utils.Lang
+     * @stagemodelonly
+     * @since 26.0.1 staticonly
+     */
+    static exclusiveScope<T>(callback: () => T): T;
 }

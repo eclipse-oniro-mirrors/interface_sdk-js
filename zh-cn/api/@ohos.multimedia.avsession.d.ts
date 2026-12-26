@@ -869,96 +869,6 @@ declare namespace avSession {
   function offDistributedSessionChange(distributedSessionType: DistributedSessionType, callback?: Callback<Array<AVSessionController>>): void;
 
   /**
-   * 为特定音区注册会话创建回调。
-   *
-   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
-   * @param { int } userId - 指定某个音区的用户ID。
-   *     <br>取值限定为整数。
-   * @param { Callback<AVSessionDescriptor> } callback - 用于处理（'sessionCreate'命令）。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 6700101 - Session service is not running.
-   * @syscap SystemCapability.Multimedia.AVSession.Manager
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  function onSessionCreateForAudioZone(userId: int, callback: Callback<AVSessionDescriptor>): void;
-
-  /**
-   * 取消注册特定音区的会话创建回调。
-   *
-   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
-   * @param { int } userId - 指定属于音区的用户ID。
-   *     <br>取值限定为整数。
-   * @param { Callback<AVSessionDescriptor> } [callback] - Used to handle ('sessionCreate' command).
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 6700101 - Session service is not running.
-   * @syscap SystemCapability.Multimedia.AVSession.Manager
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  function offSessionCreateForAudioZone(userId: int, callback?: Callback<AVSessionDescriptor>): void;
-
-  /**
-   * 注册特定音区的会话销毁回调。
-   *
-   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
-   * @param { int } userId - 属于音区的用户ID。
-   *     <br>取值限定为整数。
-   * @param { Callback<AVSessionDescriptor> } callback - 用于注销（'sessionDestroy'）命令的侦听器。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 6700101 - Session service is not running.
-   * @syscap SystemCapability.Multimedia.AVSession.Manager
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  function onSessionDestroyForAudioZone(userId: int, callback: Callback<AVSessionDescriptor>): void;
-
-  /**
-   * 取消注册特定音区的会话销毁回调。
-   *
-   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
-   * @param { int } userId - 属于音区的用户ID。
-   *     <br>取值限定为整数。
-   * @param { Callback<AVSessionDescriptor> } [callback] - Used to unregister listener for ('sessionDestroy') command.
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 6700101 - Session service is not running.
-   * @syscap SystemCapability.Multimedia.AVSession.Manager
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  function offSessionDestroyForAudioZone(userId: int, callback?: Callback<AVSessionDescriptor>): void;
-
-  /**
-   * 注册特定音区的top会话更改回调。
-   *
-   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
-   * @param { int } userId - 属于音区的用户ID。
-   *     <br>取值限定为整数。
-   * @param { Callback<AVSessionDescriptor> } callback - 用于为（'topSessionChange'）命令注销侦听器。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 6700101 - Session service is not running.
-   * @syscap SystemCapability.Multimedia.AVSession.Manager
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  function onTopSessionChangeForAudioZone(userId: int, callback: Callback<AVSessionDescriptor>): void;
-
-  /**
-   * 取消注册特定音区的top会话更改回调。
-   *
-   * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
-   * @param { int } userId - 属于音区的用户ID。
-   *     <br>取值限定为整数。
-   * @param { Callback<AVSessionDescriptor> } [callback] - Used to unregister listener for ('topSessionChange') command.
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 6700101 - Session service is not running.
-   * @syscap SystemCapability.Multimedia.AVSession.Manager
-   * @stagemodelonly
-   * @since 26.0.1 dynamic&static
-   */
-  function offTopSessionChangeForAudioZone(userId: int, callback?: Callback<AVSessionDescriptor>): void;
-
-  /**
    * 发送按键事件给置顶会话。结果通过callback异步回调方式返回。
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
@@ -3828,6 +3738,47 @@ declare namespace avSession {
      */
     sendCustomData(data: Record<string, Object>): Promise<void>;
 
+   /**
+     * 设置是否抢占当前AVSession对象
+     * 在应用内多个模块复用一个会话时使用该接口进行抢占
+     *
+     * @param { string } [moduleName] - 抢占会话的模块名，用于通知被抢占者抢占来源。当传入为空时，moduleName为空字符串。
+     *     moduleName会在{@link @ohos.multimedia.avsession:avSession.AVSession.onOccupiedLost}注册的回调函数中，以入参的形式传入。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    occupy(moduleName?: string): Promise<void>;
+
+    /**
+     * 设置监听当前的AVSession是否被抢占。
+     * 在应用内多个模块复用一个会话时需要注册该监听。
+     *
+     * @param { Callback<string> } callback - 处理会话抢占事件的回调。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    onOccupiedLost(callback: Callback<string>): void;
+
+    /**
+     * 取消监听当前的AVSession是否被抢占。
+     * 在应用内多个模块复用一个会话时需要注册该监听。
+     *
+     * @param { Callback<string> } [callback] - 处理会话抢占事件的回调。当传入有效值时，取消对应的抢占事件监听，当传入为空时，取消当前进程所有的抢占事件监听。
+     * @throws { BusinessError } 6600102 - The session does not exist.
+     * @syscap SystemCapability.Multimedia.AVSession.Core
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    offOccupiedLost(callback?: Callback<string>): void;
+
     /**
      * 结束投播。结果通过callback异步回调方式返回。
      *
@@ -5320,6 +5271,37 @@ declare namespace avSession {
   }
 
   /**
+   * AVCastPicker状态变化相关属性。
+   * 此处的AVCastPicker指通过{@link @ohos.multimedia.avsession:avSession.AVCastPickerHelper}创建的投播半模态窗口。
+   *
+   * @syscap SystemCapability.Multimedia.AVSession.AVCast
+   * @stagemodelonly
+   * @atomicservice
+   * @since 26.1.0 dynamic&static
+   */
+  interface AVCastPickerStateWithId {
+    /**
+     * AVCastPicker的唯一标识。
+     *
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    id: int;
+
+    /**
+     * AVCastPicker半模态窗口状态。
+     *
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    state: AVCastPickerState;
+  }
+
+  /**
    * 投播半模态对象，可拉起半模态窗口，选择投播设备。在使用前，需要创建AVCastPickerHelper实例。
    *
    * > **说明：**
@@ -5363,6 +5345,19 @@ declare namespace avSession {
      * @since 23 static
      */
     select(options?: AVCastPickerOptions): Promise<void>;
+
+    /**
+     * 通过选择模式拉起AVCastPicker界面
+     * 在需要投播组件的ID时使用此接口拉起此界面
+     *
+     * @param { AVCastPickerOptions } [options] - AVCastPicker选择选项。无此参数时，以AVCastPickerOptions默认值拉起。
+     * @returns { Promise<int> } Promise对象。当命令发送成功，返回组件ID，否则返回错误对象。
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    selectForId(options?: AVCastPickerOptions): Promise<int>;
 
     /**
      * 将应用通话设备恢复至默认设备。例如，在语音通话场景下，手机设备的通话装置将恢复为听筒。使用Promise异步回调。
@@ -5423,6 +5418,58 @@ declare namespace avSession {
      * @since 23 static
      */
     offPickerStateChange(callback?: Callback<AVCastPickerState>) : void;
+
+    /**
+     * 注册Picker状态监听。
+     * Picker在页面出现/关闭时会触发回调。当需要感知某个具体Picker状态时，使用该接口监听Picker状态
+     *
+     * @param { Callback<AVCastPickerStateWithId> } callback - 用于监听Picker状态变化的callback函数。
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    onPickerStateChangeForId(callback: Callback<AVCastPickerStateWithId>) : void;
+
+    /**
+     * 取消半模态窗口变化事件监听。
+     *
+     * @param { Callback<AVCastPickerStateWithId> } [callback] - 取消半模态窗口变化事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    offPickerStateChangeForId(callback?: Callback<AVCastPickerStateWithId>) : void;
+
+    /**
+     * 关闭由本PickerHelper实例创建的AVCastPicker。
+     * 当传入pickerId为有效值时，关闭对应的AVCastPicker。当传入为空时，关闭本PickerHelper下所有的AVCastPicker。
+     * 如果需要再次显示AVCastPicker，调用select接口再次拉起即可。
+     *
+     * @param { int } [pickerId] - picker的唯一标识。
+     *     <br>取值限定为整数。
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    close(pickerId?: int) : Promise<void>;
+
+    /**
+     * 关闭本进程下所有由PickerHelper创建的AVCastPicker。
+     * 如果需要再次显示AVCastPicker，调用select接口再次拉起即可。
+     *
+     * @returns { Promise<void> } Promise对象，无返回结果。
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @syscap SystemCapability.Multimedia.AVSession.AVCast
+     * @systemapi
+     * @stagemodelonly
+     * @atomicservice
+     * @since 26.1.0 dynamic&static
+     */
+    static closeAll() : Promise<void>;
   }
 
   /**

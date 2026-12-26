@@ -14,14 +14,19 @@
  */
 
 /**
- * @file
+ * @file Bluetooth OPP Module
  * @kit ConnectivityKit
  */
 
 import type { Callback } from './@ohos.base';
 
 /**
- * Provides methods to accessing bluetooth OPP(OBEX OBJECT PUSH Profile)-related capabilities.
+ * The OPP module provides the Bluetooth-based file transfer functions, including sending files, receiving files, and
+ * obtaining the file transfer progress.
+ *
+ * > **NOTE**
+ * >
+ * > This topic describes only the system APIs provided by the module.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @stagemodelonly
@@ -30,9 +35,9 @@ import type { Callback } from './@ohos.base';
  */
 declare namespace opp {
   /**
-   * create the instance of OPP server profile.
+   * Creates an **OppServerProfile** instance.
    *
-   * @returns { OppServerProfile } Returns the instance of opp profile.
+   * @returns { OppServerProfile } **OppServerProfile** instance.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
@@ -47,7 +52,8 @@ declare namespace opp {
   function createOppServerProfile(): OppServerProfile;
 
   /**
-   * Manager OPP server profile.
+   * Represents the **OppServerProfile** class. Before using APIs of this class, you need to create an
+   * **OppServerProfile** instance by using the [createOppServerProfile ()]{@link opp.createOppServerProfile}.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -56,11 +62,15 @@ declare namespace opp {
    */
   interface OppServerProfile {
     /**
-     * Subscribe the event reported when the file transfer status changes.
+     * Subscribes to the progress and status changes of Bluetooth file transfer.
+     * This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { 'transferStateChange' } type - Type of transport state change event to listen for.
-     * @param { Callback<OppTransferInformation> } callback - Callback used to listen for event.
+     * @param { 'transferStateChange' } type - Event type. The field has a fixed value of **transferStateChange**. After
+     *     **on('transferStateChange')** is called, the file transfer progress and status change events will be
+     *     returned.
+     * @param { Callback<OppTransferInformation> } callback - Callback used to return the file transfer progress and
+     *     status change events.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -81,6 +91,7 @@ declare namespace opp {
 
     /**
      * Subscribe the event reported when the file transfer status changes.
+     * This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { Callback<OppTransferInformation> } callback - Callback used to listen for event.
@@ -103,10 +114,12 @@ declare namespace opp {
     onTransferStateChange(callback: Callback<OppTransferInformation>): void;
 
     /**
-     * Unsubscribe the event reported when the file transfer status changes.
+     * Unsubscribes from the progress and status changes of Bluetooth file transfer.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { 'transferStateChange' } type - Type of transport state change event to listen for.
+     * @param { 'transferStateChange' } type - Event type. The field has a fixed value of **transferStateChange**. After
+     *     **off('transferStateChange')** is called, the file transfer progress and status change events will not be
+     *     returned.
      * @param { Callback<OppTransferInformation> } [callback] - Callback used to listen for event.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -150,11 +163,13 @@ declare namespace opp {
     offTransferStateChange(callback?: Callback<OppTransferInformation>): void;
 
     /**
-     * Subscribe to the event of receiving a file transfer request.
+     * Subscribes to Bluetooth file transfer start events. This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { 'receiveIncomingFile' } type - Type of the event for receiving a file request to listen for.
-     * @param { Callback<OppTransferInformation> } callback - Callback used to listen for event.
+     * @param { 'receiveIncomingFile' } type - Event type. The field has a fixed value of **receiveIncomingFile**. After
+     *     **on('receiveIncomingFile')** is called, an event will be returned when file transfer begins.
+     * @param { Callback<OppTransferInformation> } callback - Callback used to return the file transfer progress and
+     *     status change events.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -175,6 +190,7 @@ declare namespace opp {
 
     /**
      * Subscribe to the event of receiving a file transfer request.
+     * This API uses an asynchronous callback to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { Callback<OppTransferInformation> } callback - Callback used to listen for event.
@@ -197,10 +213,11 @@ declare namespace opp {
     onReceiveIncomingFile(callback: Callback<OppTransferInformation>): void;
 
     /**
-     * Unsubscribe to the event of receiving a file transfer request.
+     * Unsubscribes from Bluetooth file transfer events.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { 'receiveIncomingFile' } type - Type of the event for receiving a file request to listen for.
+     * @param { 'receiveIncomingFile' } type - Event type. The field has a fixed value of **receiveIncomingFile**. After
+     *     **off('receiveIncomingFile')** is called, an event will not be returned when file transfer stops.
      * @param { Callback<OppTransferInformation> } [callback] - Callback used to listen for event.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -221,7 +238,7 @@ declare namespace opp {
     off(type: 'receiveIncomingFile', callback?: Callback<OppTransferInformation>): void;
 
     /**
-     * Unsubscribe to the event of receiving a file transfer request.
+     * Unsubscribes from Bluetooth file transfer events.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
      * @param { Callback<OppTransferInformation> } [callback] - Callback used to listen for event.
@@ -244,12 +261,13 @@ declare namespace opp {
     offReceiveIncomingFile(callback?: Callback<OppTransferInformation>): void;
 
     /**
-     * Send files to the remote device.
+     * Sends files over Bluetooth. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { Array<FileHolder> } fileHolds - Indicates the information about files to be sent.
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Bluetooth MAC address of the receiver.
+     * @param { Array<FileHolder> } fileHolds - File data to transfer. Data is sent according to the sequence it is
+     *     inserted into the array.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -278,13 +296,13 @@ declare namespace opp {
     sendFile(deviceId: string, fileHolds: Array<FileHolder>): Promise<void>;
 
     /**
-     * Set the user confirmation information for incoming files.
+     * Receives files over Bluetooth. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { boolean } accept - Indicates whether to accept the incoming file, {@code true} indicates accept or
-     *     {@code false} otherwise.
-     * @param { int } fileFd : the receive file fd to receive need contains open when accepting.
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { boolean } accept - Whether to accept the file receiving request. The value **true** means to accept the
+     *     file receiving request, and the value **false** means the opposite.
+     * @param { int } fileFd - File descriptor, which must be enabled during file receiving.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -308,10 +326,10 @@ declare namespace opp {
     setIncomingFileConfirmation(accept: boolean, fileFd: int): Promise<void>;
 
     /**
-     * cancel the current file transfer action.
+     * Cancels Bluetooth file transfer. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @returns { Promise<void> } Returns the promise object.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -334,10 +352,10 @@ declare namespace opp {
     cancelTransfer(): Promise<void>;
 
     /**
-     * Obtains the information about the file that is being transferred.
+     * Obtains the information about the file that is being transferred. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @returns { Promise<OppTransferInformation> } Returns the promise object.
+     * @returns { Promise<OppTransferInformation> } Promise used to return the current file information object.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -360,11 +378,11 @@ declare namespace opp {
     getCurrentTransferInformation(): Promise<OppTransferInformation>;
 
     /**
-     * Set the URI of the last received file.
+     * Sets the URI of the last received file. This API uses a promise to return the result.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } uri - the uri of last received file.
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } uri - URI of the last received file.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -386,7 +404,7 @@ declare namespace opp {
     setLastReceivedFileUri(uri: string): Promise<void>;
   }
   /**
-   * Enum for file transfer direction.
+   * Enumerates file transfer directions.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -396,7 +414,7 @@ declare namespace opp {
    */
   enum DirectionType {
     /**
-     * The file transfer direction to send.
+     * File sending.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -407,7 +425,7 @@ declare namespace opp {
     OUTBOUND = 0,
 
     /**
-     * The file transfer direction to receive.
+     * File receiving.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -419,7 +437,7 @@ declare namespace opp {
   }
 
   /**
-   * Enum for the file transfer status.
+   * Enumerates the file transfer states.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -429,7 +447,7 @@ declare namespace opp {
    */
   enum TransferStatus {
     /**
-     * The file is waiting next operate.
+     * Waiting for transfer.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -440,7 +458,7 @@ declare namespace opp {
     PENDING = 0,
 
     /**
-     * The file is transfering.
+     * File transfer in progress.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -451,7 +469,7 @@ declare namespace opp {
     RUNNING = 1,
 
     /**
-     * The file is transfer finished.
+     * File transfer completed.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -463,7 +481,7 @@ declare namespace opp {
   }
 
   /**
-   * Enum for the file transfer result.
+   * Enumerates file transfer results.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -473,7 +491,7 @@ declare namespace opp {
    */
   enum TransferResult {
     /**
-     * Success
+     * File transfer is successful.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -484,7 +502,7 @@ declare namespace opp {
     SUCCESS = 0,
 
     /**
-     * The transfer file type is not supported.
+     * The type of files to be transferred is not supported.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -495,7 +513,7 @@ declare namespace opp {
     ERROR_UNSUPPORTED_TYPE = 1,
 
     /**
-     * The peer device cannot process the request.
+     * The peer device cannot process the file transfer request.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -506,7 +524,7 @@ declare namespace opp {
     ERROR_BAD_REQUEST = 2,
 
     /**
-     * The peer device refuses to receive the file.
+     * The peer device rejects the file transfer request.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -517,7 +535,7 @@ declare namespace opp {
     ERROR_NOT_ACCEPTABLE = 3,
 
     /**
-     * The peer device cancels the ongoing file transfer process.
+     * The peer device cancels the file transfer.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -528,7 +546,7 @@ declare namespace opp {
     ERROR_CANCELED = 4,
 
     /**
-     * Failed to connect to the peer device.
+     * The peer device is disconnected.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -539,7 +557,7 @@ declare namespace opp {
     ERROR_CONNECTION_FAILED = 5,
 
     /**
-     * Indicates that the file transfer fails.
+     * An error occurs during file transfer.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -550,7 +568,7 @@ declare namespace opp {
     ERROR_TRANSFER_FAILED = 6,
 
     /**
-     * Unknown error
+     * An unknown error occurs.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -562,7 +580,7 @@ declare namespace opp {
   }
 
   /**
-   * Describes the transferred file information.
+   * Describes the file transfer information.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -572,7 +590,7 @@ declare namespace opp {
    */
   interface OppTransferInformation {
     /**
-     * Path of the file to be transferred.
+     * URI of the file to be sent, for example, **file://media/Photo/1/IMG_1739266559_000/test.jpg**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -583,7 +601,7 @@ declare namespace opp {
     filePath: string;
 
     /**
-     * Device name of the peer transmission object
+     * Name of the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -594,7 +612,7 @@ declare namespace opp {
     remoteDeviceName: string;
 
     /**
-     * Device Address of the peer transmission object
+     * MAC address of the peer device.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -605,7 +623,7 @@ declare namespace opp {
     remoteDeviceId: string;
 
     /**
-     * File Transfer Direction
+     * Transfer direction.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -616,7 +634,7 @@ declare namespace opp {
     direction: DirectionType;
 
     /**
-     * File transfer status
+     * Transfer status.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -627,7 +645,7 @@ declare namespace opp {
     status: TransferStatus;
 
     /**
-     * File transfer result
+     * Transfer result.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -638,7 +656,7 @@ declare namespace opp {
     result: TransferResult;
 
     /**
-     * Number of bytes of the file that have been transferred currently
+     * Number of transferred bytes.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -649,7 +667,7 @@ declare namespace opp {
     currentBytes: long;
 
     /**
-     * Total number of file bytes to transfer
+     * Total number of bytes to be transferred.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -660,7 +678,7 @@ declare namespace opp {
     totalBytes: long;
 
     /**
-     * Number of files currently transferred
+     * Sequence number of the file to be transferred.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -671,7 +689,7 @@ declare namespace opp {
     currentCount: int;
 
     /**
-     * Total number of transferred files
+     * Total number of transferred files.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -683,7 +701,7 @@ declare namespace opp {
   }
 
   /**
-   * Describes the file info for transfer
+   * Describes the information about the file to be sent.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -693,7 +711,7 @@ declare namespace opp {
    */
   interface FileHolder {
     /**
-     * The file path
+     * URI of the file to be sent, for example, **file://media/Photo/1/IMG_1739266559_000/test.jpg**.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -704,7 +722,7 @@ declare namespace opp {
     filePath: string;
 
     /**
-     * The file size
+     * Size of the file to be sent, in bytes.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -715,7 +733,8 @@ declare namespace opp {
     fileSize: long;
 
     /**
-     * The file fd
+     * Opened file descriptor of the file to be sent. The file descriptor must be kept open until the file transfer is
+     * complete.
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi

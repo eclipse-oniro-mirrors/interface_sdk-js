@@ -312,6 +312,56 @@ declare namespace vpn {
   function getConnectedVpnAppInfo(): Promise<Array<string>>;
 
   /**
+   * 获取全部已授权的VPN信息。使用Promise异步返回结果。
+   * 查询范围为调用此接口的应用进程所属的设备本地用户。
+   * 结果包含已连接和未连接的授权VPN应用，按应用包名去重。
+   *
+   * @permission ohos.permission.MANAGE_VPN
+   * @returns { Promise<Array<VpnAppInfo>> } Promise对象，返回VPN应用信息列表。
+   *     没有符合条件的应用时返回空数组。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 19900002 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Vpn
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getVpnAppInfoList(): Promise<Array<VpnAppInfo>>;
+
+  /**
+   * 已获得VPN授权的应用信息。
+   *
+   * @syscap SystemCapability.Communication.NetManager.Vpn
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface VpnAppInfo {
+    /**
+     * VPN应用的包名。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Vpn
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bundleName: string;
+
+    /**
+     * VPN应用是否已连接。
+     * true表示该应用至少有一条已建立的VPN连接，false表示该应用没有已建立的VPN连接。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Vpn
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isConnected: boolean;
+  }
+
+  /**
    * VPN 连接对象。在调用 VpnConnection 的方法前，需要先通过[vpn.createVpnConnection]{@link vpn.createVpnConnection}创建 VPN 连接对象。
    *
    * @syscap SystemCapability.Communication.NetManager.Vpn

@@ -53,14 +53,15 @@ declare namespace faceAuth {
 
     /**
      * 用于在录入人脸时设置人脸预览界面的SurfaceId。该接口需要配合
-     * [addCredential]{@link @ohos.account.osAccount:osAccount.UserIdentityManager#addCredential}使用，通过
-     * [getXComponentSurfaceId]{@link XComponentController#getXComponentSurfaceId}方法获取XComponent组件的SurfaceId来显示人脸预览画面。
+     * [addCredential()]{@link @ohos.account.osAccount:osAccount.UserIdentityManager#addCredential}使用，通过
+     * [getXComponentSurfaceId()]{@link XComponentController#getXComponentSurfaceId}方法获取XComponent组件的SurfaceId来显示人脸预览
+     * 画面。
      *
      * @permission ohos.permission.MANAGE_USER_IDM
-     * @param { string } surfaceId - [XComponent]{@link ./@internal/component/ets/xcomponent}持有Surface的ID。用于在人脸录入过程中显示人脸
-     *     预览画面。
-     *     <br>**说明**：需在XComponent完成初始化后，通过[getXComponentSurfaceId]{@link XComponentController#getXComponentSurfaceId}方法
-     *     获取有效的surfaceId，若传入无效的surfaceId可能导致预览画面无法正常显示或接口调用失败。
+     * @param { string } surfaceId - [XComponent]{@link @global:XComponent}持有Surface的ID。用于在人脸录入过程中显示
+     *     人脸预览画面。<br>**说明**：需在XComponent完成初始化后，通过
+     *     [getXComponentSurfaceId()]{@link XComponentController#getXComponentSurfaceId}方法获取有效的surfaceId，若传入无效的
+     *     surfaceId可能导致预览画面无法正常显示或接口调用失败。
      * @throws { BusinessError } 201 - Permission denied.
      * @throws { BusinessError } 202 - Permission denied. Called by non-system application.
      * @throws { BusinessError } 12700001 - The service is unavailable.

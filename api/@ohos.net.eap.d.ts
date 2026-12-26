@@ -36,18 +36,26 @@ declare namespace eap {
    * The system will encapsulate the eligible EAP packets into the callback function for enterprise applications to
    * retrieve.
    *
+   * When eapCode is 99, this API subscribes to non-standard EAP code packets. Such packets do not enter the system EAP
+   * state machine, and the application can process them in the callback.
+   *
+   * Only one network interface (WLAN or Ethernet) can subscribe to code 99 at a time. A later registration overwrites
+   * the previous one.
+   *
    * @permission ohos.permission.MANAGE_ENTERPRISE_WIFI_CONNECTION
    * @param { int } netType - Network type. The value is **1** or **2**.
    *     <br>netType=**1** indicates WLAN (WLAN is supported only on PC/2-in-1 devices), and netType=**2** indicates
    *     Ethernet.
    * @param { int } eapCode - EAP code. The value can be any of the following:
-   *     <br>code=1 Request, code=2 Response, code=3 Success, code=4 Failure.
+   *     <br>code=1 Request, code=2 Response, code=3 Success, code=4 Failure. Starting from API version 26.1.0,
+   *     code=99 can be used to customize non-standard EAP code packets.
    * @param { int } eapType - EAP method. The value range is [0, 255].
    *     <br>Common values include the following: eapType=1 Identity, eapType=2 Notification, eapType=3 NAK, eapType=4
    *     MD5-Challenge, eapType=5 OTP (One-Time Password), eapType=6 GTC (Generic Token Card), eapType=13 EAP-TLS,
    *     eapType=21 EAP-TTLS, eapType=25 EAP-PEAP, eapType=254 Expanded Types, and eapType=255 Experimental use.
    * @param { Callback<EapData> } callback - Callback function, which returns the packet of the specified eapCode+
-   *     eapType.
+   *     eapType. When eapCode is 99, the callback returns non-standard EAP packets, and the actual eapCode can be
+   *     parsed from the EAP header of EapData.eapBuffer.
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 33200006 - Invalid net type.
    * @throws { BusinessError } 33200007 - Invalid eap code.
@@ -64,11 +72,18 @@ declare namespace eap {
    * Unregisters the custom handler of EAP packets for extensible authentication. This API returns the result
    * asynchronously through a callback.
    *
+   * Only callbacks registered by eap.regCustomEapHandler are canceled. The callback is matched by
+   * (netType, eapCode, eapType), and the callback parameter is not used for matching. Only one callback is retained for
+   * the same (netType, eapCode, eapType) in an application; repeated registration does not add a new callback. When
+   * eapCode is 99, all callbacks for non-standard EAP code packets registered by the current process under the
+   * specified netType are canceled.
+   *
    * @permission ohos.permission.MANAGE_ENTERPRISE_WIFI_CONNECTION
    * @param { int } netType - Network type. The value **1** indicates WLAN (WLAN is supported only on PCs/2-in-1
    *     devices), and the value **2** indicates Ethernet.
    * @param { int } eapCode - EAP code. The value can be any of the following:
-   *     <br>code=1 Request, code=2 Response, code=3 Success, code=4 Failure.
+   *     <br>code=1 Request, code=2 Response, code=3 Success, code=4 Failure. Starting from API version 26.1.0,
+   *     code=99 can be used to cancel customization of non-standard EAP code packets.
    * @param { int } eapType - EAP method. The value range is [0, 255].
    *     <br>Common values include the following: eapType=1 Identity, eapType=2 Notification, eapType=3 NAK, eapType=4
    *     MD5-Challenge, eapType=5 OTP (One-Time Password), eapType=6 GTC (Generic Token Card), eapType=13 EAP-TLS,

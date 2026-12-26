@@ -20,10 +20,10 @@
 
 /**
  * 用于描述矩形绘制组件的绘制属性。
- * 
  * > **说明：**
  * >
- * > 为规范匿名对象的定义，API 18版本修改了此处的元素定义。其中，保留了历史匿名对象的起始版本信息，会出现外层元素@since版本号高于内层元素版本号的情况，但这不影响接口的使用。
+ * > 为规范匿名对象的定义，API 18版本修改了此处的元素定义。其中，保留了历史匿名对象的起始版本信息，
+ * > 会出现外层元素@since版本号高于内层元素版本号的情况，但这不影响接口的使用。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -34,13 +34,7 @@
  */
 declare interface RectOptions {
   /**
-   * 宽度，取值范围≥0。
-   * 
-   * 默认值：0
-   * 
-   * 默认单位：vp。
-   * 
-   * 异常值undefined、null、NaN和Infinity按照默认值处理。
+   * 宽度，取值范围≥0。<br/>默认值：0<br/>默认单位：vp。<br/>异常值undefined、null、NaN和Infinity按照默认值处理。
    *
    * @type { ?(number | string) } [since 7 - 19]
    * @type { ?Length } [since 20]
@@ -54,13 +48,7 @@ declare interface RectOptions {
   width?: Length;
 
   /**
-   * 高度，取值范围≥0。
-   * 
-   * 默认值：0
-   * 
-   * 默认单位：vp。
-   * 
-   * 异常值undefined、null、NaN和Infinity按照默认值处理。
+   * 高度，取值范围≥0。<br/>默认值：0<br/>默认单位：vp。<br/>异常值undefined、null、NaN和Infinity按照默认值处理。
    *
    * @type { ?(number | string) } [since 7 - 19]
    * @type { ?Length } [since 20]
@@ -74,15 +62,9 @@ declare interface RectOptions {
   height?: Length;
 
   /**
-   * 圆角半径，支持分别设置四个角的圆角半径大小，取值范围≥0。
-   * 
-   * 该属性和radiusWidth/radiusHeight属性效果类似，在组合使用时优先于radiusWidth/radiusHeight生效。
-   * 
-   * 默认值：0
-   * 
-   * 默认单位：vp。
-   * 
-   * 异常值undefined、null、NaN和Infinity按照默认值处理。
+   * 圆角半径，支持分别设置四个角的圆角半径大小，取值范围≥0。<br/>该属性和radiusWidth/radiusHeight属性效果类似，
+   * 在组合使用时优先于radiusWidth/radiusHeight生效。<br/>默认值：0<br/>默认单位：vp。<br/>异常值undefined、null、
+   * NaN和Infinity按照默认值处理。
    *
    * @type { ?(number | string | Array<any>) } [since 7 - 19]
    * @type { ?(Length | Array<any>) } [since 20]
@@ -261,17 +243,20 @@ interface RectInterface {
  */
 declare class RectAttribute extends CommonShapeMethod<RectAttribute> {
   /**
-   * 设置圆角的宽度。仅设置radiusWidth时，圆角的宽度和高度相同。该属性与[radius]{@link RectAttribute#radius}属性效果类似，当与radius组合使用时，radius属性优先于本属性生效。支持
-   * [attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。异常值undefined、null、NaN和Infinity按照默认值处理。
+   * 设置圆角的宽度。仅设置radiusWidth时，圆角的宽度和高度相同。
+   * 该属性与[radius]{@link RectAttribute#radius}属性效果类似，当与[radius]{@link RectAttribute#radius}组合使用时，
+   * [radius]{@link RectAttribute#radius}属性优先于本属性生效。支持
+   * [attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。异常值undefined、null、
+   * NaN和Infinity按照默认值处理。
    *
-   * @param { number | string } value - 圆角的宽度，取值范围≥0。
-   *     <br>默认值：0
-   *     <br>默认单位：vp。
-   *     <br>异常值undefined、null、NaN和Infinity按照默认值处理。 [since 7 - 19]
-   * @param { Length } value - 圆角的宽度，取值范围≥0。
-   *     <br>默认值：0
-   *     <br>默认单位：vp。
-   *     <br>异常值undefined、null、NaN和Infinity按照默认值处理。 [since 20]
+   * @param { number | string } value - 圆角的宽度，取值范围≥0。<br/>
+   *     默认值：0<br/>
+   *     默认单位：vp。<br/>
+   *     异常值undefined、null、NaN和Infinity按照默认值处理。 [since 7 - 19]
+   * @param { Length } value - 圆角的宽度，取值范围≥0。<br/>
+   *     默认值：0<br/>
+   *     默认单位：vp。<br/>
+   *     异常值undefined、null、NaN和Infinity按照默认值处理。 [since 20]
    * @returns { RectAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -305,18 +290,19 @@ declare class RectAttribute extends CommonShapeMethod<RectAttribute> {
   radiusHeight(value: Length): RectAttribute;
 
   /**
-   * 设置圆角半径大小，取值范围≥0，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。该属性与
-   * [radiusWidth]{@link RectAttribute#radiusWidth}、[radiusHeight]{@link RectAttribute#radiusHeight}属性效果类似，在组合使用时优先于
-   * radiusWidth和radiusHeight生效。异常值undefined、null、NaN和Infinity按照默认值处理。
+   * 设置圆角半径大小，取值范围≥0，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
+   * 该属性与[radiusWidth]{@link RectAttribute#radiusWidth}、[radiusHeight]{@link RectAttribute#radiusHeight}
+   * 属性效果类似，在组合使用时优先于[radiusWidth]{@link RectAttribute#radiusWidth}和
+   * [radiusHeight]{@link RectAttribute#radiusHeight}生效。异常值undefined、null、NaN和Infinity按照默认值处理。
    *
-   * @param { number | string | Array<any> } value - 圆角半径大小。
-   *     <br>默认值：0
-   *     <br>默认单位：vp 
-   *     <br>异常值undefined、null、NaN和Infinity按照[[0, 0], [0, 0], [0, 0], [0, 0]]处理。 [since 7 - 19]
-   * @param { Length | Array<any> } value - 圆角半径大小。
-   *     <br>默认值：0
-   *     <br>默认单位：vp 
-   *     <br>异常值undefined、null、NaN和Infinity按照[[0, 0], [0, 0], [0, 0], [0, 0]]处理。 [since 20]
+   * @param { number | string | Array<any> } value - 圆角半径大小。<br/>
+   *     默认值：0<br/>
+   *     默认单位：vp <br/>
+   *     异常值undefined、null、NaN和Infinity按照[[0, 0], [0, 0], [0, 0], [0, 0]]处理。 [since 7 - 19]
+   * @param { Length | Array<any> } value - 圆角半径大小。<br/>
+   *     默认值：0<br/>
+   *     默认单位：vp <br/>
+   *     异常值undefined、null、NaN和Infinity按照[[0, 0], [0, 0], [0, 0], [0, 0]]处理。 [since 20]
    * @returns { RectAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel

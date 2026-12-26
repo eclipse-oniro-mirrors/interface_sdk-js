@@ -3554,9 +3554,18 @@ declare namespace socket {
      * CA certificate of the server for certificate authentication. The certificate content starts with "-----BEGIN
      * CERTIFICATE-----" and ends with "-----END CERTIFICATE-----". This field is optional since API version 12.
      *
+     * > **NOTE**
+     * >
+     * > The application needs the `ohos.permission.ACCESS_CERT_MANAGER` permission only when `certAlias` is set.
+     * > Error code 201 indicates that the application lacks the required certificate management permission.
+     * > If the application has not requested the `ohos.permission.ACCESS_CERT_MANAGER` permission,
+     * > using `certAlias` returns error code 201.
+     *
      * @param { TLSConnectOptions } options - Parameters required for the TLS socket connection.
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful, no
      *     value is returned. If the operation fails, an error message is returned.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API. [since 26.1.0]
      * @throws { BusinessError } 401 - Parameter error.
      * @throws { BusinessError } 2303104 - Interrupted system call.
      * @throws { BusinessError } 2303109 - Bad file number.
@@ -3580,6 +3589,9 @@ declare namespace socket {
      * @throws { BusinessError } 2301211 - Socks5 failed to receive the message. [since 18]
      * @throws { BusinessError } 2301212 - Socks5 serialization error. [since 18]
      * @throws { BusinessError } 2301213 - Socks5 deserialization error. [since 18]
+     * @throws { BusinessError } 2303604 - Certificate alias not found or the certificate is unavailable. [since 26.1.0]
+     * @throws { BusinessError } 2303605 - Certificate manager service error. [since 26.1.0]
+     * @throws { BusinessError } 2303606 - Access to the private key of the alias is denied. [since 26.1.0]
      * @syscap SystemCapability.Communication.NetStack
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -3596,8 +3608,17 @@ declare namespace socket {
      * content starts with "-----BEGIN CERTIFICATE-----" and ends with "-----END CERTIFICATE-----". This field is
      * optional since API version 12.
      *
+     * > **NOTE**
+     * >
+     * > The application needs the `ohos.permission.ACCESS_CERT_MANAGER` permission only when `certAlias` is set.
+     * > Error code 201 indicates that the application lacks the required certificate management permission.
+     * > If the application has not requested the `ohos.permission.ACCESS_CERT_MANAGER` permission,
+     * > using `certAlias` returns error code 201.
+     *
      * @param { TLSConnectOptions } options - Parameters required for the connection.
      * @returns { Promise<void> } Promise that returns no value.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API. [since 26.1.0]
      * @throws { BusinessError } 401 - Parameter error.
      * @throws { BusinessError } 2303104 - Interrupted system call.
      * @throws { BusinessError } 2303109 - Bad file number.
@@ -3621,6 +3642,9 @@ declare namespace socket {
      * @throws { BusinessError } 2301211 - Socks5 failed to receive the message. [since 18]
      * @throws { BusinessError } 2301212 - Socks5 serialization error. [since 18]
      * @throws { BusinessError } 2301213 - Socks5 deserialization error. [since 18]
+     * @throws { BusinessError } 2303604 - Certificate alias not found or the certificate is unavailable. [since 26.1.0]
+     * @throws { BusinessError } 2303605 - Certificate manager service error. [since 26.1.0]
+     * @throws { BusinessError } 2303606 - Access to the private key of the alias is denied. [since 26.1.0]
      * @syscap SystemCapability.Communication.NetStack
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -3708,6 +3732,10 @@ declare namespace socket {
   /**
    * TLS security options. When **cert** (local certificate) and **key** (private key) are not empty, the two-way
    * authentication mode is enabled. If **cert** or **key** is empty, one-way authentication is enabled.
+   *
+   * These rules apply when `certAlias` is unset. If set, the system uses the client certificate and private key
+   * associated with the alias and ignores `cert`, `key`, and `password`.
+   * The client authenticates itself only when the server requests a client certificate.
    *
    * @syscap SystemCapability.Communication.NetStack
    * @crossplatform [since 10]
@@ -3815,7 +3843,36 @@ declare namespace socket {
      */
     isBidirectionalAuthentication?: boolean;
 
-
+    /**
+     * The certificate key alias. The default value is `undefined`. The alias must be 1 to 256 bytes long and can
+     * contain only ASCII characters from `0x20` to `0x7E`. Invalid values such as empty or space-only strings fail
+     * parameter validation.
+     * <br/>- If set, the system obtains the application's client certificate through the
+     * [system certificate management module]{@link @ohos.security.certManager:certificateManager} and uses its
+     * private key to sign during the TLS handshake. The private key is kept within the system.
+     * <br/>- If `certAlias` is unset or `undefined`, the system uses the existing `cert`, `key`, and `password`
+     * settings. If `certAlias` is set, the system ignores those settings. If the specified alias cannot be found,
+     * the certificate is unavailable, or the application lacks permission to use the private key, the connection
+     * fails with an error without falling back to the existing settings.
+     * <br/>- This property is supported only by
+     * [TLSSocket.connect()]{@link @ohos.net.socket:socket.TLSSocket.connect(options: TLSConnectOptions)}.
+     * Setting it for
+     * [TLSSocketServer.listen()]{@link @ohos.net.socket:socket.TLSSocketServer.listen(options: TLSConnectOptions)}
+     * results in a parameter error.
+     * <br/>- The alias identifies a certificate credential for the current application. It is case-sensitive and
+     * preserves leading and trailing spaces.
+     * <br/>- This property applies regardless of the value of `isBidirectionalAuthentication`. The client looks up
+     * and loads the credential by alias when establishing the connection. Changes to this property or updates to
+     * the credential take effect on a new connection. To apply them, close the current connection and establish a
+     * new `TLSSocket` connection.
+     *
+     * @permission ohos.permission.ACCESS_CERT_MANAGER
+     * @syscap SystemCapability.Communication.NetStack
+     * @stagemodelonly
+     * @crossplatform
+     * @since 26.1.0 dynamic&static
+     */
+    certAlias?: string;
   }
 
   /**

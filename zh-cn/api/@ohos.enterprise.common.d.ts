@@ -498,7 +498,15 @@ declare namespace common {
      * @stagemodelonly
      * @since 26.0.1
      */
-    SUPER_PRIVACY = 9
+    SUPER_PRIVACY = 9,
+    /**
+     * 增强信息能力
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    ADVANCED_MESSAGE = 10
   }
 
   /**
@@ -566,6 +574,33 @@ declare namespace common {
      * @since 26.1.0
      */
     content: string;
+  }
+
+  /**
+   * 枚举网络接口状态。
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export enum NetworkInterfaceState {
+    /**
+     * 网络接口已启动且处于活动状态。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    UP = 0,
+
+    /**
+     * 网络接口已关闭且处于非活动状态。
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    DOWN = 1
   }
 
   /**
@@ -863,7 +898,7 @@ declare namespace common {
    * @stagemodelonly
    * @since 26.1.0
    */
-  export enum SlotType {
+  export enum NotificationType {
     /**
      * 普通通知。非实况窗通知均为该值，包含发布方未声明通知渠道类型的通知。
      *
@@ -936,7 +971,7 @@ declare namespace common {
      * @stagemodelonly
      * @since 26.1.0
      */
-    slotType: SlotType;
+    notificationType: NotificationType;
   }
 }
 

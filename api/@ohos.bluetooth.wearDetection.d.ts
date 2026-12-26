@@ -14,14 +14,16 @@
  */
 
 /**
- * @file Bluetooth wear detection module
+ * @file Bluetooth Wear Detection Module
  * @kit ConnectivityKit
  */
 
 import type { AsyncCallback, Callback } from './@ohos.base';
 
 /**
- * Provides methods to manage the wearing detection function.
+ * The **bluetooth.wearDetection** module provides APIs for checking whether a Bluetooth audio device (such as a
+ * Bluetooth earphone) supports wear detection and whether wear detection is enabled, and enabling or disabling wear
+ * detection for a device.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @since 11 dynamic
@@ -29,11 +31,12 @@ import type { AsyncCallback, Callback } from './@ohos.base';
  */
 declare namespace wearDetection {
   /**
-   * Turn on the wearing detection switch.
+   * Enables wear detection for a device. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID.For example, "11:22:33:AA:BB:FF",
-   * @param { AsyncCallback<void> } callback - the Callback result.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+   *     **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -56,11 +59,11 @@ declare namespace wearDetection {
   function enableWearDetection(deviceId: string, callback: AsyncCallback<void>): void;
 
   /**
-   * Turn on the wearing detection switch.
+   * Enables wear detection for a device. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID.For example, "11:22:33:AA:BB:FF",
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -83,11 +86,12 @@ declare namespace wearDetection {
   function enableWearDetection(deviceId: string): Promise<void>;
 
   /**
-   * Turn off the wearing detection switch.
+   * Disables wear detection for a device. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID.For example, "11:22:33:AA:BB:FF",
-   * @param { AsyncCallback<void> } callback - the Callback result.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @param { AsyncCallback<void> } callback - Callback used to return the result. If the operation is successful,
+   *     **err** is **undefined**. Otherwise, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -110,11 +114,11 @@ declare namespace wearDetection {
   function disableWearDetection(deviceId: string, callback: AsyncCallback<void>): void;
 
   /**
-   * Turn off the wearing detection switch.
+   * Disables wear detection for a device. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID.For example, "11:22:33:AA:BB:FF",
-   * @returns { Promise<void> } Returns the promise object.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -137,11 +141,14 @@ declare namespace wearDetection {
   function disableWearDetection(deviceId: string): Promise<void>;
 
   /**
-   * Checks whether the device supports wear detection.
+   * Checks whether the device supports wearing detection. This API uses an asynchronous callback to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID.For example, "11:22:33:AA:BB:FF",
-   * @param { AsyncCallback<boolean> } callback - the Callback result.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @param { AsyncCallback<boolean> } callback - Callback used to return the result. If the API is successfully called,
+   *     **err** is **undefined**. If **data** is **true**, it indicates that the wearing detection capability is
+   *     supported. If **data** is **false**, the wearing detection capability is not supported. If the API call fails,
+   *     **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -164,11 +171,12 @@ declare namespace wearDetection {
   function isWearDetectionSupported(deviceId: string, callback: AsyncCallback<boolean>): void;
 
   /**
-   * Checks whether the device supports wear detection.
+   * Checks whether the device supports wearing detection. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID.For example, "11:22:33:AA:BB:FF",
-   * @returns { Promise<boolean> } Returns the promise object.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that wearing
+   *     detection is supported, and the value **false** indicates the opposite.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -191,11 +199,14 @@ declare namespace wearDetection {
   function isWearDetectionSupported(deviceId: string): Promise<boolean>;
 
   /**
-   * Check whether the wearing detection is enabled.
+   * Checks whether wearing detection is enabled for a device. This API uses an asynchronous callback to return the
+   * result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID.For example, "11:22:33:AA:BB:FF",
-   * @param { AsyncCallback<boolean> } callback - the Callback result.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @param { AsyncCallback<boolean> } callback - If the API is successfully called, **err** is **undefined**. If
+   *     **data** is **true**, it indicates that the wearing detection capability is enabled. If **data** is **false**,
+   *     the wearing detection capability is disabled. If the API call fails, **err** is an error object.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -218,11 +229,12 @@ declare namespace wearDetection {
   function isWearDetectionEnabled(deviceId: string, callback: AsyncCallback<boolean>): void;
 
   /**
-   * Check whether the wearing detection is enabled.
+   * Checks whether wearing detection is enabled for a device. This API uses a promise to return the result.
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
-   * @param { string } deviceId - Indicates device ID.For example, "11:22:33:AA:BB:FF",
-   * @returns { Promise<boolean> } Returns the promise object.
+   * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+   * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that wearing
+   *     detection is enabled, and the value **false** indicates the opposite.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

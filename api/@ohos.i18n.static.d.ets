@@ -624,6 +624,22 @@ declare namespace i18n {
      * @since 23 static
      */
     static getUsingNumericalDatePattern(): string;
+
+    /**
+     * Restore the local settings, such as the system language, system region, and system time, to factory defaults.
+     *
+     * @permission ohos.permission.UPDATE_CONFIGURATION
+     * @returns { boolean }true - The factory defaults are restored successfully. false - Reverting to factory
+     *     defaults failed.
+     * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+     *     required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @syscap SystemCapability.Global.I18n
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    static restoreLocalizationSettings(): boolean;
   }
 
   /**

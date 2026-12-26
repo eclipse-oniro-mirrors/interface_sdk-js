@@ -53,7 +53,7 @@ export declare interface WithEnvAttribute {
      * @stagemodelonly
      * @since 26.0.0 static
      */
-    customEnv<T>(key: CustomEnvKey<T>,  value: T): this;
+    customEnv<T>(key: CustomEnvKey<T>, value: T): this;
     /**
      * Sets WithEnv options.
      *

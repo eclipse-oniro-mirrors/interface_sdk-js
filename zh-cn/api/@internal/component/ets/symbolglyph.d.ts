@@ -821,10 +821,14 @@ declare class SymbolGlyphAttribute extends CommonMethod<SymbolGlyphAttribute> {
    */
   symbolEffect(symbolEffect: SymbolEffect, isActive?: boolean): SymbolGlyphAttribute;
 
-  /**
-   * 设置SymbolGlyph组件动效策略及播放触发器。未通过该接口设置时，默认动效为SymbolEffect对象，默认触发器值为-1。
-   *
-   * @param { SymbolEffect } [symbolEffect] - SymbolGlyph组件动效策略。
+   /**
+    * 设置SymbolGlyph组件动效策略及播放触发器。未通过该接口设置时，默认动效为SymbolEffect对象，默认触发器值为-1。
+    *
+    * > **说明：**
+    * >
+    * > 动效属性，仅支持使用effectStrategy属性或单个symbolEffect属性，不支持多种动效属性混合使用。
+    *
+    * @param { SymbolEffect } [symbolEffect] - SymbolGlyph组件动效策略。
    * @param { number } [triggerValue] - SymbolGlyph组件动效播放触发器，在数值变更时触发动效。
    *     <br>如果首次不希望触发动效，设置-1。
    * @returns { SymbolGlyphAttribute } The attribute of the SymbolGlyph.

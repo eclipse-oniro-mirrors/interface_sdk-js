@@ -23,8 +23,9 @@ import type baseProfile from './@ohos.bluetooth.baseProfile';
 import type constant from './@ohos.bluetooth.constant';
 
 /**
- * 本模块提供基于电话簿访问协议（Phone Book Access Profile，PBAP）的蓝牙电话簿访问能力，支持创建
- * PSE服务端实例、获取设备间蓝牙电话簿服务连接状态等，适用于本端设备作为PSE对外提供电话簿访问服务的场景，可帮助开发者快速实现蓝牙电话簿的共享与连接管理功能。
+ * 本模块提供基于电话簿访问协议（Phone Book Access Profile，[PBAP](docroot://connectivity/bluetooth/terminology.md#pbap)）的蓝牙电话簿访问能力，支持创建
+ * [PSE](docroot://connectivity/bluetooth/terminology.md#pse)服务端实例、获取设备间蓝牙电话簿服务连接状态等，适用于本端设备作为PSE对外提供电话簿访问服务的场景，可帮助开发者快速
+ * 实现蓝牙电话簿的共享与连接管理功能。
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @since 11 dynamic
@@ -89,12 +90,12 @@ declare namespace pbap {
   }
 
   /**
-   * 创建蓝牙电话簿访问协议中的PSE实例。通过该实例可使用本端作为PSE设备的接口，如：获取本端和其他设备间的蓝牙电话簿服务
+   * 创建蓝牙电话簿访问协议中的[PSE](docroot://connectivity/bluetooth/terminology.md#pse)实例。通过该实例可使用本端作为PSE设备的接口，如：获取本端和其他设备间的蓝牙电话簿服务
    * 连接状态。典型使用场景包括：车载蓝牙系统访问手机电话簿、跨设备联系人同步等需要本端作为电话簿服务端的场景。
    *
    * @returns { PbapServerProfile } 返回PSE实例。
-   *     该类继承于[BaseProfile]{@link pbap.BaseProfile}，因此可以使用其父类中的方法。
-   *     和该实例角色相对应的是PCE角色。
+   *     <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   *     <br>- 和该实例角色相对应的是[PCE](docroot://connectivity/bluetooth/terminology.md#pce)角色。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     1. The hardware does not support the capability;
    *     2. The chip does not support the capability;
@@ -106,9 +107,12 @@ declare namespace pbap {
   function createPbapServerProfile(): PbapServerProfile;
 
   /**
-   * 创建PBAP客户端配置文件的实例。
+   * 创建蓝牙电话簿访问协议中的[PCE](docroot://connectivity/bluetooth/terminology.md#pce)实例。通过该实例可使用本端作为PCE设备时提供的接口，如：获取电话簿同步状态、订阅电话簿
+   * 同步状态变化事件等。典型使用场景包括：车载蓝牙系统作为PCE访问手机电话簿、跨设备联系人同步等。
    *
-   * @returns { PbapClientProfile } 返回pbap客户端配置文件的实例。
+   * @returns { PbapClientProfile } 返回PCE实例。
+   *     <br>- 该类继承于[BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}，因此可以使用其父类中的方法。
+   *     <br>- 和该实例角色相对应的是[PSE](docroot://connectivity/bluetooth/terminology.md#pse)角色。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     1. The hardware does not support the capability;
    *     2. The chip does not support the capability;
@@ -132,7 +136,7 @@ declare namespace pbap {
      * 断开连接设备的Pbap服务。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -156,10 +160,10 @@ declare namespace pbap {
     disconnect(deviceId: string): void;
 
     /**
-     * 设置电话簿信息的共享类型。使用Callback异步回调。
+     * 设置电话簿信息的共享类型。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 表示远端设备地址，例如："11:22:33:44:55:66"。
      * @param { ShareType } type - 表示共享类型的枚举值。
      * @param { AsyncCallback<void> } callback - 回调函数。当设置成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -188,9 +192,9 @@ declare namespace pbap {
      * 设置电话簿信息的共享类型。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 表示远端设备地址，例如："11:22:33:44:55:66"。
      * @param { ShareType } type - 表示共享类型的枚举值。
-     * @returns { Promise<void> } 以Promise的形式返回结果。如果成功，err为undefined，否则为错误对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -214,10 +218,10 @@ declare namespace pbap {
     setShareType(deviceId: string, type: ShareType): Promise<void>;
 
     /**
-     * 获取电话簿信息的共享类型。使用Callback异步回调。
+     * 获取电话簿信息的共享类型。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 表示远端设备地址，例如："11:22:33:44:55:66"。
      * @param { AsyncCallback<ShareType> } callback - 回调函数。当获取成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -245,8 +249,8 @@ declare namespace pbap {
      * 获取电话簿信息的共享类型。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @returns { Promise<ShareType> } 以Promise的形式返回结果。如果成功，err为undefined，否则为错误对象。
+     * @param { string } deviceId - 表示远端设备地址，例如："11:22:33:44:55:66"。
+     * @returns { Promise<ShareType> } Promise对象，返回电话簿信息的共享类型。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -270,12 +274,12 @@ declare namespace pbap {
     getShareType(deviceId: string): Promise<ShareType>;
 
     /**
-     * Set the phone book access authorization.
+     * 设置电话簿信息的访问权限。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AccessAuthorization } authorization - Indicates the permission.
-     * @param { AsyncCallback<void> } callback - the callback result.
+     * @param { string } deviceId - 表示远端设备地址，例如："11:22:33:44:55:66"。
+     * @param { AccessAuthorization } authorization - 表示访问权限枚举值。
+     * @param { AsyncCallback<void> } callback - 回调函数。当设置成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -306,9 +310,9 @@ declare namespace pbap {
      * 设置电话簿信息的访问权限。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 表示远端设备地址，例如："11:22:33:44:55:66"。
      * @param { AccessAuthorization } authorization - 表示访问权限枚举值。
-     * @returns { Promise<void> } 以Promise的形式返回结果。如果成功，err为undefined，否则为错误对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -332,10 +336,10 @@ declare namespace pbap {
     setPhoneBookAccessAuthorization(deviceId: string, authorization: AccessAuthorization): Promise<void>;
 
     /**
-     * 获取电话簿信息的访问权限。使用Callback异步回调。
+     * 获取电话簿信息的访问权限。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 表示远端设备地址，例如："11:22:33:44:55:66"。
      * @param { AsyncCallback<AccessAuthorization> } callback - 回调函数。当获取成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -363,8 +367,8 @@ declare namespace pbap {
      * 获取电话簿信息的访问权限。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - 表示远端设备地址，例如："XX:XX:XX:XX:XX:XX"。
-     * @returns { Promise<AccessAuthorization> } 以Promise的形式返回结果。如果成功，err为undefined，否则为错误对象。
+     * @param { string } deviceId - 表示远端设备地址，例如："11:22:33:44:55:66"。
+     * @returns { Promise<AccessAuthorization> } Promise对象，返回电话簿信息的访问权限。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -398,10 +402,10 @@ declare namespace pbap {
    */
   interface PbapClientProfile extends BaseProfile {
     /**
-     * 将PBAP客户端连接与远程设备连接。
+     * 连接PBAP客户端与远端设备。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 设备ID。例如，“11:22:33:AA:BB:FF”。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -422,10 +426,10 @@ declare namespace pbap {
     connect(deviceId: string): void;
 
     /**
-     * 断开PBAP客户端与远程设备的连接。
+     * 断开PBAP客户端与远端设备的连接。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 设备ID。例如，“11:22:33:AA:BB:FF”。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -446,10 +450,10 @@ declare namespace pbap {
     disconnect(deviceId: string): void;
 
     /**
-     * 获取PBAP电话本同步状态，只上报同步子状态。
+     * 获取PBAP电话簿同步状态，只上报同步子状态。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 设备ID。例如，“11:22:33:AA:BB:FF”。
+     * @param { string } deviceId - 远端设备地址，例如："11:22:33:44:55:66"。
      * @returns { SyncStateType } 返回电话簿同步状态。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -471,11 +475,10 @@ declare namespace pbap {
     getSyncState(deviceId: string): SyncStateType;
 
     /**
-     * 订阅电话本同步状态变化事件。
-     * 只上报同步子状态。
+     * 订阅电话簿同步状态变化事件。使用callback异步回调。只上报同步子状态。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<SyncStateChangeParam> } callback - 用于监听事件的回调。
+     * @param { Callback<SyncStateChangeParam> } callback - 回调函数，返回电话簿同步状态变化信息。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -488,10 +491,11 @@ declare namespace pbap {
     onSyncStateChange(callback: Callback<SyncStateChangeParam>): void;
 
     /**
-     * 取消订阅电话本同步状态变化事件。
+     * 取消订阅电话簿同步状态变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<SyncStateChangeParam> } [callback] - 用于监听事件的回调。
+     * @param { Callback<SyncStateChangeParam> } [callback] - 指定取消订阅的回调函数通知。
+     *     <br>若传参，则需与[onSyncStateChange]{@link @ohos.bluetooth.pbap:pbap.PbapClientProfile.onSyncStateChange}中的回调函数一致；若无传参，则取消订阅该事件的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -505,7 +509,7 @@ declare namespace pbap {
   }
 
   /**
-   * 电话本同步状态变化信息。
+   * 电话簿同步状态变化信息。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -515,7 +519,7 @@ declare namespace pbap {
    */
   interface SyncStateChangeParam {
     /**
-     * 远程设备的地址。
+     * 远端设备地址。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -537,7 +541,7 @@ declare namespace pbap {
   }
 
   /**
-   * 电话本同步状态类型。
+   * 电话簿同步状态类型的枚举。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -567,7 +571,7 @@ declare namespace pbap {
      */
     PHONEBOOK_STATE_DOWNLOADING = 1,
     /**
-     * 电话本下载完成。
+     * 电话簿下载完成。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -577,7 +581,7 @@ declare namespace pbap {
      */
     PHONEBOOK_STATE_DOWNLOADED = 2,
     /**
-     * 电话本下载错误。
+     * 电话簿下载错误。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi

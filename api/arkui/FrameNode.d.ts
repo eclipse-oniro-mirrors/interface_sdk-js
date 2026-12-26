@@ -517,6 +517,12 @@ export class FrameNode {
    * This API supports TouchEvent, MouseEvent, and AxisEvent. KeyEvent is dispatched by
    * {@link FrameNode#dispatchKeyEvent} instead.
    *
+   * > **NOTE**
+   * >
+   * > - When [hitTestBehavior]{@link CommonMethod#hitTestBehavior} of the component is set to
+   * > **HitTestMode.Transparent**, do not use dispatchInputEvent, because doing so can cause event sequence
+   * > exceptions.
+   *
    * @param { InputEventType } event - Input event to dispatch.
    * @param { CompetitionStrategy } [competitionStrategy] - Competition strategy for dispatching the event.
    *     By default, the event is dispatched without a competition strategy.

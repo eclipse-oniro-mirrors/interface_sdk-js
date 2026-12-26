@@ -58,7 +58,7 @@ declare class DistributedExtensionAbility {
   onCreate(want: Want): void;
 
   /**
-   * Callback invoked to clear resources when a **ServiceExtensionAbility** instance is destroyed.
+   * Callback invoked to clear resources when a **DistributedExtensionAbility** instance is destroyed.
    *
    * @syscap SystemCapability.DistributedSched.AppCollaboration
    * @stagemodelonly

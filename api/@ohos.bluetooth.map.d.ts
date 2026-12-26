@@ -14,7 +14,7 @@
  */
 
 /**
- * @file
+ * @file Bluetooth MAP Module
  * @kit ConnectivityKit
  */
 
@@ -22,7 +22,11 @@ import type baseProfile from './@ohos.bluetooth.baseProfile';
 import type constant from './@ohos.bluetooth.constant';
 
 /**
- * Provides methods to accessing bluetooth MAP(Message Access Profile)-related capabilities.
+ * This module provides Bluetooth message access capability based on
+ * [Message Access Profile (MAP)](docroot://connectivity/bluetooth/terminology.md#map), and supports functions such as
+ * creating MSE instances and obtaining and subscribing to the Bluetooth message service connection status between
+ * devices. This module is applicable to scenarios where the Bluetooth protocol is used for message access and
+ * connection management.
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @since 11 dynamic
@@ -30,7 +34,8 @@ import type constant from './@ohos.bluetooth.constant';
  */
 declare namespace map {
   /**
-   * Base interface of profile.
+   * **BaseProfile** class, which provides public capabilities such as obtaining the connection status and listening for
+   * connection status changes.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -49,9 +54,13 @@ declare namespace map {
   type AccessAuthorization = constant.AccessAuthorization;
 
   /**
-   * create the instance of MAP MSE profile.
+   * Creates a [Message Server Equipment (MSE)](docroot://connectivity/bluetooth/terminology.md#mse) instance. Through
+   * this instance, you can use API provided when the local device is used as the MSE and implement functions such as
+   * obtaining the Bluetooth message service connection status of the local device. This API is applicable to scenarios
+   * such as Bluetooth message synchronization and viewing messages of the Bluetooth car kit.
    *
-   * @returns { MapMseProfile } Returns the instance of map mse profile.
+   * @returns { MapMseProfile } **MapMseProfile** instance. This instance can be used by the local device as an MSE to
+   *     access Bluetooth messages.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     1. The hardware does not support the capability;
    *     2. The chip does not support the capability;
@@ -63,7 +72,13 @@ declare namespace map {
   function createMapMseProfile(): MapMseProfile;
 
   /**
-   * Manager MAP MSE profile.
+   * Represents the [MSE](docroot://connectivity/bluetooth/terminology.md#mse) role in MAP.
+   *
+   * <br>- The **MapMseProfile** class is inherited from [BaseProfile]{@link @ohos.bluetooth.baseProfile:baseProfile.BaseProfile}. Therefore, you can use the
+   * APIs in its parent class.
+   * <br>- Before using the APIs of this class, you need to construct an MSE instance by calling
+   * [createMapMseProfile]{@link map.createMapMseProfile}.
+   * <br>- The counterpart of the MSE role is the [MCE](docroot://connectivity/bluetooth/terminology.md#mce) role.
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @since 11 dynamic
@@ -71,10 +86,11 @@ declare namespace map {
    */
   interface MapMseProfile extends BaseProfile {
     /**
-     * Disconnect the map connection with the remote device.
+     * Disconnects the MAP service for a device. This method is applicable to scenarios such as switchover, connection
+     * recovery, and termination of Bluetooth message synchronization initiated by the user.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -98,12 +114,17 @@ declare namespace map {
     disconnect(deviceId: string): void;
 
     /**
-     * Set the message access authorization.
+     * Sets the message access authorization for a device. This API uses a promise to return the result. This API is
+     * applicable to scenarios where permissions to access messages are granted or revoked before Bluetooth message
+     * synchronization, for example, when the user manages permissions to read Bluetooth messages on vehicle-mounted
+     * devices or wearables.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @param { AccessAuthorization } authorization - Indicates the permission.
-     * @returns { Promise<void> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @param { AccessAuthorization } authorization - Authorization status of message access permissions, for example,
+     *     **ACCESS_ALLOWED** or **ACCESS_DENIED**. For details about the enumerated values and their meanings, see
+     *     [AccessAuthorization]{@link @ohos.bluetooth.constant:constant.AccessAuthorization}.
+     * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -127,11 +148,13 @@ declare namespace map {
     setMessageAccessAuthorization(deviceId: string, authorization: AccessAuthorization): Promise<void>;
 
     /**
-     * Get the message access authorization.
+     * Obtains the message access authorization of a device. This API uses a promise to return the result. This API can
+     * be used to check whether the device has been granted permissions to read messages before Bluetooth message
+     * synchronization.
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-     * @param { string } deviceId - Indicates device ID. For example, "11:22:33:AA:BB:FF".
-     * @returns { Promise<AccessAuthorization> } Returns the promise object.
+     * @param { string } deviceId - Address of the remote device, for example, XX:XX:XX:XX:XX:XX.
+     * @returns { Promise<AccessAuthorization> } Promise used to return the access authorization.
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.

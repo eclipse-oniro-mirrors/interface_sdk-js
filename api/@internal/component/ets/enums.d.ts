@@ -1409,7 +1409,7 @@ declare enum Edge {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Top,
+  Top = 0,
 
   /**
    * Center position in the vertical direction.
@@ -1420,7 +1420,7 @@ declare enum Edge {
    * @since 7 dynamiconly
    * @deprecated since 9
    */
-  Center,
+  Center = 1,
 
   /**
    * Bottom edge in the vertical direction.
@@ -1430,7 +1430,7 @@ declare enum Edge {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Bottom,
+  Bottom = 2,
 
   /**
    * Text baseline position in the cross axis direction.
@@ -1441,7 +1441,7 @@ declare enum Edge {
    * @since 7 dynamiconly
    * @deprecated since 9
    */
-  Baseline,
+  Baseline = 3,
 
   /**
    * Start position in the horizontal direction.
@@ -1451,7 +1451,7 @@ declare enum Edge {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Start,
+  Start = 4,
 
   /**
    * Center position in the horizontal direction.
@@ -1462,7 +1462,7 @@ declare enum Edge {
    * @since 7 dynamiconly
    * @deprecated since 9
    */
-  Middle,
+  Middle = 5,
 
   /**
    * End position in the horizontal direction.
@@ -1472,7 +1472,7 @@ declare enum Edge {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  End
+  End = 6
 }
 
 /**
@@ -1633,7 +1633,7 @@ declare enum BarState {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Off,
+  Off = 0,
 
   /**
    * Displayed when the screen is touched and hidden after 2s.
@@ -1645,7 +1645,7 @@ declare enum BarState {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  Auto,
+  Auto = 1,
 
   /**
    * Always displayed.
@@ -1657,7 +1657,7 @@ declare enum BarState {
    * @atomicservice [since 11]
    * @since 7 dynamic
    */
-  On
+  On = 2
 }
 
 /**
@@ -4362,7 +4362,7 @@ declare enum NestedScrollMode {
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
-  SELF_ONLY,
+  SELF_ONLY = 0,
 
   /**
    * The component scrolls first, and when it hits the boundary, the parent component scrolls. When the parent component
@@ -4375,7 +4375,7 @@ declare enum NestedScrollMode {
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
-  SELF_FIRST,
+  SELF_FIRST = 1,
 
   /**
    * The parent component scrolls first, and when it hits the boundary, the component scrolls. When the component hits
@@ -4388,7 +4388,7 @@ declare enum NestedScrollMode {
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
-  PARENT_FIRST,
+  PARENT_FIRST = 2,
 
   /**
    * The component and its parent component scroll at the same time. When both the component and its parent component
@@ -4401,7 +4401,7 @@ declare enum NestedScrollMode {
    * @atomicservice [since 11]
    * @since 10 dynamic
    */
-  PARALLEL
+  PARALLEL = 3
 }
 
 /**
@@ -6742,6 +6742,7 @@ declare enum EdgeLightPosition {
  * input events.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
  * @stagemodelonly
  * @crossplatform
  * @atomicservice

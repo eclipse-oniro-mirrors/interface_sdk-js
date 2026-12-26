@@ -20,18 +20,18 @@
 
 import type { AsyncCallback, Callback } from './@ohos.base';
 import type constant from './@ohos.bluetooth.constant';
-/*** if arkts dynamic */
 import type common from './@ohos.bluetooth.common';
-/*** endif */
 import type connection from './@ohos.bluetooth.connection';
 
 /**
- * 本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，BLE）技术的蓝牙能力，支持发起BLE扫描、发送BLE
- * 广播报文、以及基于通用属性协议（Generic Attribute Profile，GATT）的连接和传输数据。适用于智能
+ * 本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](docroot://connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，支持发起BLE扫描、发送BLE
+ * 广播报文、以及基于通用属性协议（Generic Attribute Profile，[GATT](docroot://connectivity/bluetooth/terminology.md#gatt)）的连接和传输数据。适用于智能
  * 穿戴设备、健康监测、物联网设备互联等低功耗短距离无线通信场景，有助于降低设备功耗、延长续航时间。
  *
- * 接口中涉及的UUID服务，可以通过工具函数
- * [util.generateRandomUUID]{@link @ohos.util:util.generateRandomUUID}生成。
+ * > **说明：**
+ * >
+ * > - 接口中涉及的[UUID](docroot://connectivity/bluetooth/terminology.md#uuid)服务，可以通过工具函数
+ * > [util.generateRandomUUID]{@link @ohos.util:util.generateRandomUUID}生成。
  *
  * @syscap SystemCapability.Communication.Bluetooth.Core
  * @stagemodelonly
@@ -56,7 +56,6 @@ declare namespace ble {
   /**
    * 描述蓝牙设备地址信息的参数结构，包括地址与地址类型。
    *
-   * @typedef { common.BluetoothAddress } BluetoothAddress
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
    * @since 23 dynamic
@@ -78,7 +77,7 @@ declare namespace ble {
   /**
    * 创建[GattServer]{@link ble.GattServer}实例，表示GATT连接中的server端。
    *
-   * 通过该实例可以操作server端的行为，如添加服务[addService]{@link ble.GattServer.addService}、通知特征值变化
+   * <br>- 通过该实例可以操作server端的行为，如添加服务[addService]{@link ble.GattServer.addService}、通知特征值变化
    * [notifyCharacteristicChanged]{@link ble.GattServer.notifyCharacteristicChanged( deviceId: string, notifyCharacteristic: NotifyCharacteristic, callback: AsyncCallback<void> )}
    * 等。
    *
@@ -95,15 +94,15 @@ declare namespace ble {
   /**
    * 创建[GattClientDevice]{@link ble.GattClientDevice}实例，表示GATT连接中的client端。
    *
-   * 该接口仅支持BLE传输类型，若需自定义传输类型[BluetoothTransport]{@link @ohos.bluetooth.connection:connection.BluetoothTransport}，可使用
+   * <br>- 该接口仅支持BLE传输类型，若需自定义传输类型[BluetoothTransport]{@link @ohos.bluetooth.connection:connection.BluetoothTransport}，可使用
    * [createGattClientDevice]{@link ble.createGattClientDevice}。
-   * 通过该实例可以操作client端行为，如调用[connect]{@link ble.GattServer.connect}向对端设备发起连接，调用
-   * [getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}获取对端设备支持的所有服务能力。
-   * 创建该实例所需要的设备地址表示server端设备。可以通过[ble.startBLEScan]{@link ble.startBLEScan}或[BleScanner]{@link ble.BleScanner}的
+   * <br>- 通过该实例可以操作client端行为，如调用[connect]{@link ble.GattServer.connect}向对端设备发起连接，调用
+   * [getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}获取对端设备支持的所有服务能力。
+   * <br>- 创建该实例所需要的设备地址表示server端设备。可以通过[ble.startBLEScan]{@link ble.startBLEScan}或[BleScanner]{@link ble.BleScanner}的
    * [startScan]{@link ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}接口获取server端设备地址，且需保证
    * server端设备的BLE广播是可连接的。
    *
-   * @param { string } deviceId - 对端设备地址， 例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 对端设备地址， 例如："11:22:33:44:55:66"。
    * @returns { GattClientDevice } client端类，使用client端方法之前需要创建该类的实例进行操作。
    * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
@@ -123,21 +122,25 @@ declare namespace ble {
   function createGattClientDevice(deviceId: string): GattClientDevice;
 
   /**
-   * 创建[GattClientDevice]{@link ble.GattClientDevice}实例，表示GATT连接中的client端，可通过[GattSetting]{@link ble.GattSetting}设置GATT连
+   * 创建[GattClientDevice]{@link ble.GattClientDevice}实例，表示GATT连接中的client端，可通过[GattSetting]{@link @ohos.bluetooth.ble:ble.GattSetting}设置GATT连
    * 接参数。
    *
-   * 通过该实例可以操作client端行为，如调用[connect]{@link ble.GattServer.connect}向对端设备发起连接，调用
-   * [getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}获取对端设备支持的所有服务能力。
-   * 创建该实例所需要的设备地址表示server端设备。可以通过[ble.startBLEScan]{@link ble.startBLEScan}或[BleScanner]{@link ble.BleScanner}的
+   * <br>- 通过该实例可以操作client端行为，如调用[connect]{@link ble.GattServer.connect}向对端设备发起连接，调用
+   * [getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}获取对端设备支持的所有服务能力。
+   * <br>- 创建该实例所需要的设备地址表示server端设备。可以通过[ble.startBLEScan]{@link ble.startBLEScan}或[BleScanner]{@link ble.BleScanner}的
    * [startScan]{@link ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}接口获取server端设备地址，且需保证
    * server端设备的BLE广播是可连接的。
-   * 通过[GattSetting]{@link ble.GattSetting}设置连接的传输类型transport时，若不清楚设备的传输类型
+   * <br>- 通过[GattSetting]{@link @ohos.bluetooth.ble:ble.GattSetting}设置连接的传输类型transport时，若不清楚设备的传输类型
    * [BluetoothTransport]{@link @ohos.bluetooth.connection:connection.BluetoothTransport}，默认为
    * [TRANSPORT_LE]{@link @ohos.bluetooth.connection:connection.BluetoothTransport}，但不能设置为
    * [TRANSPORT_UNKNOWN]{@link @ohos.bluetooth.connection:connection.BluetoothTransport}（未知的设备传输方式），否则无法成功创建
    * [GattClientDevice]{@link ble.GattClientDevice}实例。
+   * <br>- 若支持远端设备可用时自动连接，即GattSetting参数autoConnect设为true时，对端的
+   * [蓝牙设备地址类型](docroot://connectivity/bluetooth/bluetooth-overview.md#蓝牙设备地址类型)须为Public Address（公共设备地址）、Static Random
+   * Address（静态随机地址）或者是通过[connection.pairDevice]{@link @ohos.bluetooth.connection:connection.pairDevice(deviceId: string, callback: AsyncCallback<void>)}配对后的Resolvable
+   * Private Address（可解析私有地址）。未配对的Resolvable Private Address（可解析私有地址）不支持远端设备可用时自动连接，调用connect也无法连接到对端设备。
    *
-   * @param { string } deviceId - 对端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+   * @param { string } deviceId - 对端设备的MAC地址，例如："11:22:33:44:55:66"。
    * @param { GattSetting } setting - GATT连接设置。
    * @returns { GattClientDevice } client端类，使用client端方法之前需要创建该类的实例进行操作。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -168,15 +171,15 @@ declare namespace ble {
   /**
    * 获取和本机设备已连接GATT的BLE设备集合。
    *
-   * 建议给server端使用，client端使用返回的设备地址集合为空。
+   * <br>- 建议给server端使用，client端使用返回的设备地址集合为空。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @returns { Array<string> } 返回和本机设备已建立GATT连接的BLE设备地址集合。
-   *     基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
-   *     若和该设备地址配对成功后，该地址不会变更。
-   *     若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
-   *     若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
-   *     若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方
+   *     <br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
+   *     <br>- 若和该设备地址配对成功后，该地址不会变更。
+   *     <br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
+   *     <br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
+   *     <br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方
    *     法。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -198,18 +201,19 @@ declare namespace ble {
   /**
    * 根据指定的本机设备Profile协议类型，获取和本机设备已连接GATT的BLE设备集合。
    *
-   * 若指定本机设备作为client端，则返回与本机设备连接的所有server端设备地址集合。
-   * 若指定本机设备作为server端，则返回与本机设备连接的所有client端设备地址集合。
-   * 若指定本机设备同时作为client端和server端，则返回与本机设备连接的所有client端和server端设备地址集合。
+   * <br>- 若指定本机设备作为client端，则返回与本机设备连接的所有server端设备地址集合。
+   * <br>- 若指定本机设备作为server端，则返回与本机设备连接的所有client端设备地址集合。
+   * <br>- 若指定本机设备同时作为client端和server端，则返回与本机设备连接的所有client端和server端设备地址集合。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { BleProfile } profile - 当前设备的Profile协议类型，表明该设备在GATT链路中的通信角色。
-   *     GATT_CLIENT表示指定本机设备为client端角色，与其建立GATT连接的所有对端设备为server端角色。
+   *     <br>- GATT_CLIENT表示指定本机设备为client端角色，与其建立GATT连接的所有对端设备为server端角色。
    * @returns { Array<string> } 返回和本机设备已建立GATT连接的BLE设备地址集合。
-   *     基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
-   *     若和该设备地址配对成功后，该地址不会变更。
-   *     取消配对该设备或蓝牙关闭后，若重新获取，该虚拟地址会变更。蓝牙子系统会根据该地址的实际使用情况决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
-   *     若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方法
+   *     <br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。
+   *     <br>- 若和该设备地址配对成功后，该地址不会变更。
+   *     <br>- 取消配对该设备或蓝牙关闭后，若重新获取，该虚拟地址会变更。蓝牙子系统会根据该地址的实际使用情况决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
+   *     <br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方
+   *     法。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -229,14 +233,14 @@ declare namespace ble {
   /**
    * 发起BLE扫描流程。
    *
-   * 扫描结果会通过[ble.on('BLEDeviceFind')]{@link ble.on(type: 'BLEDeviceFind', callback: Callback<Array<ScanResult>>)}的回调函数
+   * <br>- 扫描结果会通过[ble.on('BLEDeviceFind')]{@link ble.on(type: 'BLEDeviceFind', callback: Callback<Array<ScanResult>>)}的回调函数
    * 获取到。只能扫描BLE设备，调用[ble.stopBLEScan]{@link ble.stopBLEScan}可以停止该方法开启的扫描流程。
-   * 该接口只支持单路扫描，即应用同时只能调用一次，下一次调用前，需要先调用[ble.stopBLEScan]{@link ble.stopBLEScan}停止上一次的扫描流程。
-   * 若需要使用多路扫描，可使用[BleScanner]{@link ble.BleScanner}。
+   * <br>- 该接口只支持单路扫描，即应用同时只能调用一次，下一次调用前，需要先调用[ble.stopBLEScan]{@link ble.stopBLEScan}停止上一次的扫描流程。
+   * <br>- 若需要使用多路扫描，可使用[BleScanner]{@link ble.BleScanner}。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Array<ScanFilter> } filters - 表示扫描结果过滤策略集合，符合过滤条件的设备会被保留。
-   *     若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。
+   *     <br>- 若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。
    * @param { ScanOptions } [options] - 表示扫描的参数配置。不填写时使用默认配置。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -290,9 +294,9 @@ declare namespace ble {
   /**
    * 停止BLE扫描流程。
    *
-   * 停止的BLE扫描由[ble.startBLEScan]{@link ble.startBLEScan}触发。
-   * 当应用不再需要扫描BLE设备时，需主动调用该方法停止扫描。
-   * 调用此接口后将不再收到扫描结果上报，重新开启BLE扫描即可再次扫到BLE设备。
+   * <br>- 停止的BLE扫描由[ble.startBLEScan]{@link ble.startBLEScan}触发。
+   * <br>- 当应用不再需要扫描BLE设备时，需主动调用该方法停止扫描。
+   * <br>- 调用此接口后将不再收到扫描结果上报，重新开启BLE扫描即可再次扫到BLE设备。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -316,8 +320,8 @@ declare namespace ble {
   /**
    * 开始发送BLE广播报文。
    *
-   * 当应用不再需要发送BLE广播报文时，需主动调用[ble.stopAdvertising]{@link ble.stopAdvertising}停止发送。
-   * 同步接口，不要和API version 11的[ble.stopAdvertising]{@link ble.stopAdvertising}搭配使用。
+   * <br>- 当应用不再需要发送BLE广播报文时，需主动调用[ble.stopAdvertising]{@link ble.stopAdvertising}停止发送。
+   * <br>- 同步接口，不要和API version 11的[ble.stopAdvertising]{@link ble.stopAdvertising}搭配使用。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 10 - 22]
    * @permission ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and
@@ -352,9 +356,9 @@ declare namespace ble {
   /**
    * 停止发送BLE广播报文。
    *
-   * 停止的BLE广播是由[ble.startAdvertising]{@link ble.startAdvertising}触发的。
-   * 不可以和API version 11的[ble.startAdvertising]{@link ble.startAdvertising}搭配使用。
-   * 当应用不再需要发送BLE广播报文时，需主动调用该方法停止发送。
+   * <br>- 停止的BLE广播是由[ble.startAdvertising]{@link ble.startAdvertising}触发的。
+   * <br>- 不可以和API version 11的[ble.startAdvertising]{@link ble.startAdvertising}搭配使用。
+   * <br>- 当应用不再需要发送BLE广播报文时，需主动调用该方法停止发送。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -376,12 +380,12 @@ declare namespace ble {
   function stopAdvertising(): void;
 
   /**
-   * 首次启动发送BLE广播报文。使用Callback异步回调。
+   * 首次启动发送BLE广播报文。使用callback异步回调。
    *
-   * 启动成功后，蓝牙子系统会分配相关资源，并使用Callback异步返回该广播的标识。
-   * 若携带了发送广播持续时间，则达到该持续时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising]{@link ble.enableAdvertising}重新启动发送该广播。
-   * 从API version 15开始，应用可多次调用，支持发起多路广播，每一路广播通过不同的ID标识管理。
-   * 当应用不再需要该广播时，需调用API version 11开始支持的[ble.stopAdvertising]{@link ble.stopAdvertising}完全停止该广播，不要与API version 10开始支持的
+   * <br>- 启动成功后，蓝牙子系统会分配相关资源，并使用callback异步返回该广播的标识。
+   * <br>- 若携带了发送广播持续时间，则达到该持续时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising]{@link ble.enableAdvertising}重新启动发送该广播。
+   * <br>- 从API version 15开始，应用可多次调用，支持发起多路广播，每一路广播通过不同的ID标识管理。
+   * <br>- 当应用不再需要该广播时，需调用API version 11开始支持的[ble.stopAdvertising]{@link ble.stopAdvertising}完全停止该广播，不要与API version 10开始支持的
    * [ble.stopAdvertising]{@link ble.stopAdvertising}混用。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 11 - 22]
@@ -415,17 +419,17 @@ declare namespace ble {
   /**
    * 首次启动发送BLE广播报文。使用Promise异步回调。
    *
-   * 启动成功后，蓝牙子系统会分配相关资源，并使用Promise异步返回该广播的标识。
-   * 若携带了发送广播持续时间，则达到该持续时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising]{@link ble.enableAdvertising}重新启动发送该广播。
-   * 从API version 15开始，应用可多次调用，支持发起多路广播，每一路广播通过不同的ID标识管理。
-   * 当应用不再需要该广播时，需调用API version 11开始支持的[ble.stopAdvertising]{@link ble.stopAdvertising}完全停止该广播，不要与API version 10开始支持的
+   * <br>- 启动成功后，蓝牙子系统会分配相关资源，并使用Promise异步返回该广播的标识。
+   * <br>- 若携带了发送广播持续时间，则达到该持续时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising]{@link ble.enableAdvertising}重新启动发送该广播。
+   * <br>- 从API version 15开始，应用可多次调用，支持发起多路广播，每一路广播通过不同的ID标识管理。
+   * <br>- 当应用不再需要该广播时，需调用API version 11开始支持的[ble.stopAdvertising]{@link ble.stopAdvertising}完全停止该广播，不要与API version 10开始支持的
    * [ble.stopAdvertising]{@link ble.stopAdvertising}混用。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH [since 11 - 22]
    * @permission ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and
    *     ohos.permission.MANAGE_BLUETOOTH_ADVERTISER_NAME) [since 23]
    * @param { AdvertisingParams } advertisingParams - 启动BLE广播的相关参数。
-   * @returns { Promise<int> } 广播ID标识，通过promise形式获取。
+   * @returns { Promise<int> } Promise对象，返回广播ID标识。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
@@ -450,13 +454,13 @@ declare namespace ble {
   function startAdvertising(advertisingParams: AdvertisingParams): Promise<int>;
 
   /**
-   * 重新启动指定标识的BLE广播。使用Callback异步回调。
+   * 重新启动指定标识的BLE广播。使用callback异步回调。
    *
-   * [AdvertisingEnableParams]{@link ble.AdvertisingEnableParams}中advertisingId对应的广播资源已在
+   * <br>- [AdvertisingEnableParams]{@link ble.AdvertisingEnableParams}中advertisingId对应的广播资源已在
    * [ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配。
-   * 若[ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时指定了广播持续时间，超时后广播自动停止，调用此接口可重新启动同一路BLE广播。
-   * 通过[ble.disableAdvertising]{@link ble.disableAdvertising}停止的广播，调用此接口可重新启动同一路BLE广播。
-   * 通过
+   * <br>- 若[ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时指定了广播持续时间，超时后广播自动停止，调用此接口可重新启动同一路BLE广播。
+   * <br>- 通过[ble.disableAdvertising]{@link ble.disableAdvertising}停止的广播，调用此接口可重新启动同一路BLE广播。
+   * <br>- 通过
    * [ble.on('advertisingStateChange')]{@link ble.on(type: 'advertisingStateChange', callback: Callback<AdvertisingStateChangeInfo>)}
    * 回调获取重新启动广播结果。
    *
@@ -487,11 +491,11 @@ declare namespace ble {
   /**
    * 重新启动指定标识的BLE广播。使用Promise异步回调。
    *
-   * [AdvertisingEnableParams]{@link ble.AdvertisingEnableParams}中advertisingId对应的广播资源已在
+   * <br>- [AdvertisingEnableParams]{@link ble.AdvertisingEnableParams}中advertisingId对应的广播资源已在
    * [ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配。
-   * 若[ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时指定了广播持续时间，超时后广播自动停止，调用此接口可重新启动同一路BLE广播。
-   * 通过[ble.disableAdvertising]{@link ble.disableAdvertising}停止的广播，调用此接口可重新启动同一路BLE广播。
-   * 通过
+   * <br>- 若[ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时指定了广播持续时间，超时后广播自动停止，调用此接口可重新启动同一路BLE广播。
+   * <br>- 通过[ble.disableAdvertising]{@link ble.disableAdvertising}停止的广播，调用此接口可重新启动同一路BLE广播。
+   * <br>- 通过
    * [ble.on('advertisingStateChange')]{@link ble.on(type: 'advertisingStateChange', callback: Callback<AdvertisingStateChangeInfo>)}
    * 回调获取启动广播结果。
    *
@@ -520,12 +524,12 @@ declare namespace ble {
   function enableAdvertising(advertisingEnableParams: AdvertisingEnableParams): Promise<void>;
 
   /**
-   * 停止指定标识的BLE广播。使用Callback异步回调。
+   * 停止指定标识的BLE广播。使用callback异步回调。
    *
-   * 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising]{@link ble.enableAdvertising}可重新启动此方法停止的广播。
-   * [AdvertisingDisableParams]{@link ble.AdvertisingDisableParams}中advertisingId对应的广播资源已在
+   * <br>- 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising]{@link ble.enableAdvertising}可重新启动此方法停止的广播。
+   * <br>- [AdvertisingDisableParams]{@link ble.AdvertisingDisableParams}中advertisingId对应的广播资源已在
    * [ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配。
-   * 通过
+   * <br>- 通过
    * [ble.on('advertisingStateChange')]{@link ble.on(type: 'advertisingStateChange', callback: Callback<AdvertisingStateChangeInfo>)}
    * 回调获取停止广播结果。
    *
@@ -556,10 +560,10 @@ declare namespace ble {
   /**
    * 停止指定标识的BLE广播。使用Promise异步回调。
    *
-   * 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising]{@link ble.enableAdvertising}可重新启动此方法停止的广播。
-   * [AdvertisingDisableParams]{@link ble.AdvertisingDisableParams}中advertisingId对应的广播资源已在
+   * <br>- 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising]{@link ble.enableAdvertising}可重新启动此方法停止的广播。
+   * <br>- [AdvertisingDisableParams]{@link ble.AdvertisingDisableParams}中advertisingId对应的广播资源已在
    * [ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配。
-   * 通过
+   * <br>- 通过
    * [ble.on('advertisingStateChange')]{@link ble.on(type: 'advertisingStateChange', callback: Callback<AdvertisingStateChangeInfo>)}
    * 回调获取停止广播结果。
    *
@@ -588,12 +592,12 @@ declare namespace ble {
   function disableAdvertising(advertisingDisableParams: AdvertisingDisableParams): Promise<void>;
 
   /**
-   * 完全停止发送BLE广播。使用Callback异步回调。
+   * 完全停止发送BLE广播。使用callback异步回调。
    *
-   * 与API version 11开始支持的[ble.startAdvertising]{@link ble.startAdvertising}搭配使用，会释放已经申请的广播资源。
-   * [ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配的广播标识也将失效。
-   * 不可以和API version 10开始支持的[ble.startAdvertising]{@link ble.startAdvertising}接口搭配使用。
-   * 通过
+   * <br>- 与API version 11开始支持的[ble.startAdvertising]{@link ble.startAdvertising}搭配使用，会释放已经申请的广播资源。
+   * <br>- [ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配的广播标识也将失效。
+   * <br>- 不可以和API version 10开始支持的[ble.startAdvertising]{@link ble.startAdvertising}接口搭配使用。
+   * <br>- 通过
    * [ble.on('advertisingStateChange')]{@link ble.on(type: 'advertisingStateChange', callback: Callback<AdvertisingStateChangeInfo>)}
    * 回调获取完全停止广播结果。
    *
@@ -625,10 +629,10 @@ declare namespace ble {
   /**
    * 完全停止发送BLE广播。使用Promise异步回调。
    *
-   * 与API version 11开始支持的[ble.startAdvertising]{@link ble.startAdvertising}搭配使用，会释放已经申请的广播资源。
-   * [ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配的广播标识也将失效。
-   * 不可以和API version 10开始支持的[ble.startAdvertising]{@link ble.startAdvertising}接口搭配使用。
-   * 通过
+   * <br>- 与API version 11开始支持的[ble.startAdvertising]{@link ble.startAdvertising}搭配使用，会释放已经申请的广播资源。
+   * <br>- [ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配的广播标识也将失效。
+   * <br>- 不可以和API version 10开始支持的[ble.startAdvertising]{@link ble.startAdvertising}接口搭配使用。
+   * <br>- 通过
    * [ble.on('advertisingStateChange')]{@link ble.on(type: 'advertisingStateChange', callback: Callback<AdvertisingStateChangeInfo>)}
    * 回调获取完全停止广播结果。
    *
@@ -658,11 +662,11 @@ declare namespace ble {
   function stopAdvertising(advertisingId: int): Promise<void>;
 
   /**
-   * 订阅BLE广播状态。使用Callback异步回调。
+   * 订阅BLE广播状态。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'advertisingStateChange' } type - 事件回调类型，支持的事件为'advertisingStateChange'，表示广播状态事件。
-   *     当调用[ble.startAdvertising]{@link ble.startAdvertising}、[ble.stopAdvertising]{@link ble.stopAdvertising}、
+   *     <br>当调用[ble.startAdvertising]{@link ble.startAdvertising}、[ble.stopAdvertising]{@link ble.stopAdvertising}、
    *     [ble.enableAdvertising]{@link ble.enableAdvertising}、[ble.disableAdvertising]{@link ble.disableAdvertising}，广播状
    *     态改变时，均会触发该事件。
    * @param { Callback<AdvertisingStateChangeInfo> } callback - 指定订阅的回调函数，会携带广播状态信息。
@@ -681,7 +685,7 @@ declare namespace ble {
   function on(type: 'advertisingStateChange', callback: Callback<AdvertisingStateChangeInfo>): void;
 
   /**
-   * 订阅BLE广播状态。使用Callback异步回调。
+   * 订阅BLE广播状态。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { Callback<AdvertisingStateChangeInfo> } callback - 指定订阅的回调函数，会携带广播状态信息。
@@ -698,14 +702,13 @@ declare namespace ble {
    * @since 26.1.0 static
    */
   function onAdvertisingStateChange(callback: Callback<AdvertisingStateChangeInfo>): void;
-
   /**
    * 取消订阅BLE广播状态。广播停止或启动将不再收到通知。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'advertisingStateChange' } type - 事件回调类型，支持的事件为'advertisingStateChange'，表示广播状态事件。
    * @param { Callback<AdvertisingStateChangeInfo> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与
+   *     <br>若传参，则需与
    *     [ble.on('advertisingStateChange')]{@link ble.on(type: 'advertisingStateChange', callback: Callback<AdvertisingStateChangeInfo>)}
    *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -745,11 +748,11 @@ declare namespace ble {
   function offAdvertisingStateChange(callback?: Callback<AdvertisingStateChangeInfo>): void;
 
   /**
-   * 订阅BLE设备扫描结果上报事件。使用Callback异步回调。
+   * 订阅BLE设备扫描结果上报事件。使用callback异步回调。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'BLEDeviceFind' } type - 事件回调类型，支持的事件为'BLEDeviceFind'，表示BLE设备扫描结果上报事件。
-   *     当调用[ble.startBLEScan]{@link ble.startBLEScan} 后，开始BLE扫描，若扫描到BLE设备，触发该事件。
+   *     <br>当调用[ble.startBLEScan]{@link ble.startBLEScan} 后，开始BLE扫描，若扫描到BLE设备，触发该事件。
    * @param { Callback<Array<ScanResult>> } callback - 指定订阅的回调函数，会携带扫描结果的集合。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
@@ -767,7 +770,7 @@ declare namespace ble {
   function on(type: 'BLEDeviceFind', callback: Callback<Array<ScanResult>>): void;
 
   /**
-   * 订阅BLE设备扫描结果上报事件。使用Callback异步回调。
+   * 订阅BLE设备扫描结果上报事件。使用callback异步回调。
    * 如果应用使用 ohos.permission.GET_BLUETOOTH_PEERS_MAC 权限，则对端设备地址的类型为真实类型。
    * 否则，对端设备地址的类型为虚拟类型。
    *
@@ -790,12 +793,12 @@ declare namespace ble {
   /**
    * 取消订阅BLE设备扫描结果上报事件。
    *
-   *  若不再需要扫描BLE设备，调用[ble.stopBLEScan]{@link ble.stopBLEScan}方法后，需要调用此方法取消订阅。
+   * <br>- 若不再需要扫描BLE设备，调用[ble.stopBLEScan]{@link ble.stopBLEScan}方法后，需要调用此方法取消订阅。
    *
    * @permission ohos.permission.ACCESS_BLUETOOTH
    * @param { 'BLEDeviceFind' } type - 事件回调类型，支持的事件为'BLEDeviceFind'，表示BLE设备扫描结果上报事件。
    * @param { Callback<Array<ScanResult>> } [callback] - 指定取消订阅的回调函数通知。
-   *     若传参，则需与
+   *     <br>若传参，则需与
    *     [ble.on('BLEDeviceFind')]{@link ble.on(type: 'BLEDeviceFind', callback: Callback<Array<ScanResult>>)}中的回调函数一致；若
    *     无传参，则取消订阅该type对应的所有回调函数通知。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -838,12 +841,12 @@ declare namespace ble {
   /**
    * GATT通信中的服务端类。
    *
-   * 通过[ble.createGattServer]{@link ble.createGattServer}方法可以构造server实例。
-   * 通过该实例可以操作server端的行为，如添加服务[addService]{@link ble.GattServer.addService}、通知特征值变化
+   * <br>- 通过[ble.createGattServer]{@link ble.createGattServer}方法可以构造server实例。
+   * <br>- 通过该实例可以操作server端的行为，如添加服务[addService]{@link ble.GattServer.addService}、通知特征值变化
    * [notifyCharacteristicChanged]{@link ble.GattServer.notifyCharacteristicChanged( deviceId: string, notifyCharacteristic: NotifyCharacteristic, callback: AsyncCallback<void> )}
    * 等。
-   * 可通过订阅
-   * [on('connectionStateChange')]{@link ble.GattServer.on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>)}
+   * <br>- 可通过订阅
+   * [on('connectionStateChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>)}
    * 事件来感知连接状态，以及发起连接的client端设备地址。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
@@ -859,7 +862,7 @@ declare namespace ble {
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { GattService } service - server端的service数据。表示支持的特定功能。
-     *     例如：00001800-0000-1000-8000-00805f9b34fb表示通用访问服务；00001801-0000-1000-8000-00805f9b34fb表示通用属性服务等。
+     *     <br>例如：00001800-0000-1000-8000-00805f9b34fb表示通用访问服务；00001801-0000-1000-8000-00805f9b34fb表示通用属性服务等。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -885,7 +888,7 @@ declare namespace ble {
     /**
      * 删除server端已添加的服务。
      *
-     * 该服务曾通过[addService]{@link ble.GattServer.addService}添加。
+     * <br>- 该服务曾通过[addService]{@link ble.GattServer.addService}添加。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { string } serviceUuid - 即将删除的服务的UUID。例如：00001810-0000-1000-8000-00805F9B34FB。
@@ -936,8 +939,8 @@ declare namespace ble {
     /**
      * 获取指定的server端服务能力。
      *
-     * 该服务已经通过[addService]{@link ble.GattServer.addService}方法添加后才能返回有效值。
-     * 一个应用可以通过[ble.createGattServer]{@link ble.createGattServer}方法创建多个[GattServer]{@link ble.GattServer}实例。本方法仅支持获取当前
+     * <br>- 该服务已经通过[addService]{@link ble.GattServer.addService}方法添加后才能返回有效值。
+     * <br>- 一个应用可以通过[ble.createGattServer]{@link ble.createGattServer}方法创建多个[GattServer]{@link ble.GattServer}实例。本方法仅支持获取当前
      * 实例添加过的服务，无法获取当前应用创建的其他实例或由其他应用创建的实例添加过的服务。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -964,7 +967,7 @@ declare namespace ble {
     /**
      * server端获取本端已添加的服务能力。
      *
-     * 一个应用可以通过[ble.createGattServer]{@link ble.createGattServer}方法创建多个[GattServer]{@link ble.GattServer}实例。本方法仅支持获取当前
+     * <br>- 一个应用可以通过[ble.createGattServer]{@link ble.createGattServer}方法创建多个[GattServer]{@link ble.GattServer}实例。本方法仅支持获取当前
      * 实例添加过的服务，无法获取当前应用创建的其他实例或由其他应用创建的实例添加过的服务。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -1011,15 +1014,16 @@ declare namespace ble {
     /**
      * 调用方充当GATT客户端，发起和远端BLE设备连接，通过参数autoConnect设置是否直接连接到远端设备或者在远端设备可用时自动重连。
      *
-     * 若要实现在远端设备可用时自动重连（即[autoConnect]{@link ble.GattSetting}为true），需保证client端
-     * [createGattClientDevice]{@link ble.createGattClientDevice}发起连接，并设置[autoConnect]{@link ble.GattSetting}为true。
-     * server端可通过订阅
-     * [on('BLEConnectionStateChange')]{@link ble.GattClientDevice.on(type: 'BLEConnectionStateChange', callback: Callback<BLEConnectionChangeState>)}
+     * <br>- 若要实现在远端设备可用时自动重连（即[autoConnect]{@link @ohos.bluetooth.ble:ble.GattSetting}为true），需保证client端
+     * [createGattClientDevice]{@link ble.createGattClientDevice}发起连接，并设置[autoConnect]{@link @ohos.bluetooth.ble:ble.GattSetting}为true。
+     * <br>- server端可通过订阅
+     * [on('connectionStateChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>)}
      * 事件感知连接状态。
-     * 当server端想要断开连接时，可主动调用[disconnect]{@link ble.GattServer.disconnect}。
+     * <br>- 当server端想要断开连接时，可主动调用[disconnect]{@link ble.GattServer.disconnect}。
+     * <br>- 调用该接口进行直接连接（[autoConnect]{@link @ohos.bluetooth.ble:ble.GattSetting}为false）时，若连接未成功建立，最多等待30秒后会返回超时失败。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 对端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 对端设备的MAC地址，例如："11:22:33:44:55:66"。
      * @param { boolean } [autoConnect] - 是否直接连接到远端设备或者在远端设备可用时自动连接。true表示在远端设备可用时自动连接，false表示直接连接到远端设备。默认值为false。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1042,11 +1046,11 @@ declare namespace ble {
      * 调用方充当GATT客户端，主动发起与远端设备断连，或停止正在进行的连接。
      *
      * 可通过订阅
-     * [on('BLEConnectionStateChange')]{@link ble.GattClientDevice.on(type: 'BLEConnectionStateChange', callback: Callback<BLEConnectionChangeState>)}
+     * [on('connectionStateChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>)}
      * 事件来感知连接状态。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 对端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 对端设备的MAC地址，例如："11:22:33:44:55:66"。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1065,18 +1069,18 @@ declare namespace ble {
     disconnect(deviceId: string): void;
 
     /**
-     * server端发送特征值变化通知或者指示给client端。使用Callback异步回调。
+     * server端发送特征值变化通知或者指示给client端。使用callback异步回调。
      *
-     * 建议该特征值的Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）notification（通知）或
+     * <br>- 建议该特征值的Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）notification（通知）或
      * indication（指示）能力已被使能。
-     * 蓝牙标准协议规定Client Characteristic Configuration描述符的数据内容长度为2字节，bit0和bit1分别表示notification（通知）和indication（指示）能力是否使能，例如
+     * <br>- 蓝牙标准协议规定Client Characteristic Configuration描述符的数据内容长度为2字节，bit0和bit1分别表示notification（通知）和indication（指示）能力是否使能，例如
      * bit0 = 1表示notification enabled。
-     * 该特征值数据内容变化时调用。
-     * [notifyCharacteristic]{@link ble.NotifyCharacteristic}入参的characteristicValue数据长度默认限制为（MTU-3）字节，MTU大小可从订阅的回调
-     * [on('BLEMtuChange')]{@link ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}获取。
+     * <br>- 该特征值数据内容变化时调用。
+     * <br>- [notifyCharacteristic]{@link ble.NotifyCharacteristic}入参的characteristicValue数据长度默认限制为（MTU-3）字节，MTU（最大传输单元）大小可从订阅的回调
+     * [on('BLEMtuChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}获取。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 接收通知的client设备地址。例如：“XX:XX:XX:XX:XX:XX”。
+     * @param { string } deviceId - 接收通知的client设备地址。例如：“11:22:33:44:55:66”。
      * @param { NotifyCharacteristic } notifyCharacteristic - 通知给client的特征值数据对象。
      * @param { AsyncCallback<void> } callback - 回调函数。当通知成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -1108,17 +1112,17 @@ declare namespace ble {
     /**
      * server端发送特征值变化通知或者指示给client端。使用Promise异步回调。
      *
-     * 建议该特征值的Client Characteristic Configuration描述符notification（通知）或indication（指示）能力已被使能。
-     * 蓝牙标准协议规定Client Characteristic Configuration描述符的数据内容长度为2字节，bit0和bit1分别表示notification（通知）和indication（指示）能力是否使能，例如
+     * <br>- 建议该特征值的Client Characteristic Configuration描述符notification（通知）或indication（指示）能力已被使能。
+     * <br>- 蓝牙标准协议规定Client Characteristic Configuration描述符的数据内容长度为2字节，bit0和bit1分别表示notification（通知）和indication（指示）能力是否使能，例如
      * bit0 = 1表示notification enabled。
-     * 该特征值数据内容变化时调用。
-     * [notifyCharacteristic]{@link ble.NotifyCharacteristic}入参的characteristicValue数据长度默认限制为（MTU-3）字节，MTU大小可从订阅的回调
-     * [on('BLEMtuChange')]{@link ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}获取。
+     * <br>- 该特征值数据内容变化时调用。
+     * <br>- [notifyCharacteristic]{@link ble.NotifyCharacteristic}入参的characteristicValue数据长度默认限制为（MTU-3）字节，MTU大小可从订阅的回调
+     * [on('BLEMtuChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}获取。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 接收通知的client设备地址。例如：“XX:XX:XX:XX:XX:XX”。
+     * @param { string } deviceId - 接收通知的client设备地址。例如：“11:22:33:44:55:66”。
      * @param { NotifyCharacteristic } notifyCharacteristic - 通知给client的特征值数据对象。
-     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -1142,19 +1146,17 @@ declare namespace ble {
     notifyCharacteristicChanged(deviceId: string, notifyCharacteristic: NotifyCharacteristic): Promise<void>;
 
     /**
-     * 通过异步回调发送指定本地特征更改的通知。
+     * 通过异步回调发送指定本地特征更改的通知。使用Promise异步回调。
      *
      * 对于请求通知的每个BLE外围设备都应该调用此方法。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { string } deviceId - 设备ID。例如，“11:22:33:AA:BB:FF”。
      * @param { NotifyCharacteristic } notifyCharacteristic - 指示已更改的本地特征。
-     * @param { boolean } isCongestionReportEnabled - 是否上报连接的拥塞状态
-     *     通过此次调用的结果。
-     *     {@code true}表示开启报表功能。如果连接拥塞，此时
-     *     方法被调用，该API失败，错误代码为2901004，并且数据未发送。
-     *     而值{@code false}表示禁用报表。
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { boolean } isCongestionReportEnabled - 是否通过该接口的调用结果上报连接的拥塞状态。
+     *     {@code true}表示开启上报：若调用该接口时连接已处于拥塞状态，接口报错误码2901004，且数据不发送。
+     *     {@code false}表示关闭上报。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1182,14 +1184,11 @@ declare namespace ble {
      *
      * client请求是指通过下述接口订阅回调收到的请求消息：
      *
-     * [on('characteristicRead')]{@link ble.GattServer.on(type: 'characteristicRead', callback: Callback<CharacteristicReadRequest>)}
-     *
-     * [on('characteristicWrite')]{@link ble.GattServer.on(type: 'characteristicWrite', callback: Callback<CharacteristicWriteRequest>)}
+     * - [on('characteristicRead')]{@link ble.GattServer.on(type: 'characteristicRead', callback: Callback<CharacteristicReadRequest>)}
+     * - [on('characteristicWrite')]{@link ble.GattServer.on(type: 'characteristicWrite', callback: Callback<CharacteristicWriteRequest>)}
      * ，需根据[CharacteristicWriteRequest]{@link ble.CharacteristicWriteRequest}中的needRsp决定是否需要回复。
-     *
-     * [on('descriptorRead')]{@link ble.GattServer.on(type: 'descriptorRead', callback: Callback<DescriptorReadRequest>)}
-     *
-     * [on('descriptorWrite')]{@link ble.GattServer.on(type: 'descriptorWrite', callback: Callback<DescriptorWriteRequest>)}
+     * - [on('descriptorRead')]{@link ble.GattServer.on(type: 'descriptorRead', callback: Callback<DescriptorReadRequest>)}
+     * - [on('descriptorWrite')]{@link ble.GattServer.on(type: 'descriptorWrite', callback: Callback<DescriptorWriteRequest>)}
      * ，需根据[DescriptorWriteRequest]{@link ble.DescriptorWriteRequest}中的needRsp决定是否需要回复。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -1220,7 +1219,7 @@ declare namespace ble {
      * 获取当前与client端设备的连接状态。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 要查询连接状态的对端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 要查询连接状态的对端蓝牙设备地址。例如："11:22:33:44:55:66"。
      * @returns { ProfileConnectionState } 蓝牙设备的profile连接状态。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1242,13 +1241,13 @@ declare namespace ble {
     /**
      * 获取server端和指定设备连接链路的物理通道类型。使用Promise异步回调。
      *
-     * 需先由client端发起连接，并等待连接成功后，再调用该方法。
-     * deviceId为对端client的蓝牙设备地址，可从server端订阅的
-     * [on('connectionStateChange')]{@link ble.GattServer.on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>)}
+     * <br>- 需先由client端发起连接，并等待连接成功后，再调用该方法。
+     * <br>- deviceId为对端client的蓝牙设备地址，可从server端订阅的
+     * [on('connectionStateChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>)}
      * 回调中获取。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 需要读取物理通道类型的client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 需要读取物理通道类型的client端蓝牙设备地址。例如："11:22:33:44:55:66"。
      * @returns { Promise<PhyValue> } Promise对象，返回server端和指定设备连接链路的物理通道类型。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1269,13 +1268,13 @@ declare namespace ble {
     /**
      * server端设置和指定设备连接链路的物理通道类型。使用Promise异步回调。
      *
-     * 需先由client端发起连接，并等待连接成功后，再调用该方法。
-     * 本端server调用setPhy设置和指定设备连接链路的物理通道类型后，底层会根据对端设备能力，协商出本端和对端设备均支持的物理通道类型作为最终结果。例如本端支持并设置
+     * <br>- 需先由client端发起连接，并等待连接成功后，再调用该方法。
+     * <br>- 本端server调用setPhy设置和指定设备连接链路的物理通道类型后，底层会根据对端设备能力，协商出本端和对端设备均支持的物理通道类型作为最终结果。例如本端支持并设置
      * [BLE_PHY_2M]{@link ble.BlePhy}，但对端设备仅支持[BLE_PHY_1M]{@link ble.BlePhy}，则最终设置的结果仍为[BLE_PHY_1M]{@link ble.BlePhy}。
-     * 协商后的最终物理通道类型可通过订阅[onBlePhyUpdate]{@link ble.GattServer.onBlePhyUpdate(callback: Callback<PhyValue>)}事件获取。
+     * <br>- 协商后的最终物理通道类型可通过订阅[onBlePhyUpdate]{@link @ohos.bluetooth.ble:ble.GattServer.onBlePhyUpdate(callback: Callback<PhyValue>)}事件获取。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { string } deviceId - 需要设置物理通道类型的client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * @param { string } deviceId - 需要设置物理通道类型的client端蓝牙设备地址。例如："11:22:33:44:55:66"。
      * @param { PhyValue } phyValue - 连接链路的物理通道类型配置参数。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -1295,12 +1294,11 @@ declare namespace ble {
     setPhy(deviceId: string, phyValue: PhyValue): Promise<void>;
 
     /**
-     * server端订阅client的特征值读请求事件，server端收到该事件后需要调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。使用Callback异
-     * 步回调。
+     * server端订阅client的特征值读请求事件，server端收到该事件后需要调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'characteristicRead' } type - 事件回调类型，支持的事件为'characteristicRead'，表示特征值读请求事件。
-     *     当收到client端设备的读取特征值请求时，触发该事件。
+     *     <br>当收到client端设备的读取特征值请求时，触发该事件。
      * @param { Callback<CharacteristicReadRequest> } callback - 指定订阅的回调函数，会携带client端发送的读请求数据。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1317,8 +1315,7 @@ declare namespace ble {
     on(type: 'characteristicRead', callback: Callback<CharacteristicReadRequest>): void;
 
     /**
-     * server端订阅client的特征值读请求事件，server端收到该事件后需要调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。使用Callback异
-     * 步回调。
+     * server端订阅client的特征值读请求事件，server端收到该事件后需要调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。使用callback异步回调。
      * 如果应用使用 ohos.permission.GET_BLUETOOTH_PEERS_MAC 权限，则对端设备地址的类型为真实类型。
      * 否则，对端设备地址的类型为虚拟类型。
      *
@@ -1336,14 +1333,13 @@ declare namespace ble {
      * @since 26.1.0 static
      */
     onCharacteristicRead(callback: Callback<CharacteristicReadRequest>): void;
-
     /**
      * server端取消订阅client的特征值读请求事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'characteristicRead' } type - 事件回调类型，支持的事件为'characteristicRead'，表示特征值读请求事件。
      * @param { Callback<CharacteristicReadRequest> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与
+     *     <br>若传参，则需与
      *     [on('characteristicRead')]{@link ble.GattServer.on(type: 'characteristicRead', callback: Callback<CharacteristicReadRequest>)}
      *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -1384,13 +1380,12 @@ declare namespace ble {
 
     /**
      * server端订阅client的特征值写请求事件，server端收到该事件后需要根据[CharacteristicWriteRequest]{@link ble.CharacteristicWriteRequest}中的
-     * needRsp决定是否调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。
+     * needRsp决定是否调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'characteristicWrite' } type - 事件回调类型，支持的事件为'characteristicWrite'，表示特征值写请求事件。
-     *     当收到client端设备的写特征值请求时，触发该事件。
-     * @param { Callback<CharacteristicWriteRequest> } callback -
-     指定订阅的回调函数，会携带client端发送的写请求数据。
+     *     <br>当收到client端设备的写特征值请求时，触发该事件。
+     * @param { Callback<CharacteristicWriteRequest> } callback - 指定订阅的回调函数，会携带client端发送的写请求数据。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1407,7 +1402,7 @@ declare namespace ble {
 
     /**
      * server端订阅client的特征值写请求事件，server端收到该事件后需要根据[CharacteristicWriteRequest]{@link ble.CharacteristicWriteRequest}中的
-     * needRsp决定是否调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。
+     * needRsp决定是否调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。使用callback异步回调。
      *
      * 如果应用使用 ohos.permission.GET_BLUETOOTH_PEERS_MAC 权限，则对端设备地址的类型为真实类型。
      * 否则，对端设备地址的类型为虚拟类型。
@@ -1426,14 +1421,13 @@ declare namespace ble {
      * @since 26.1.0 static
      */
     onCharacteristicWrite(callback: Callback<CharacteristicWriteRequest>): void;
-
     /**
      * server端取消订阅client的特征值写请求事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'characteristicWrite' } type - 事件回调类型，支持的事件为'characteristicWrite'，表示特征值写请求事件。
      * @param { Callback<CharacteristicWriteRequest> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与
+     *     <br>若传参，则需与
      *     [on('characteristicWrite')]{@link ble.GattServer.on(type: 'characteristicWrite', callback: Callback<CharacteristicWriteRequest>)}
      *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -1449,13 +1443,11 @@ declare namespace ble {
      * @since 10 dynamic
      */
     off(type: 'characteristicWrite', callback?: Callback<CharacteristicWriteRequest>): void;
-
     /**
      * server端取消订阅client的特征值写请求事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<CharacteristicWriteRequest> } [callback]
-     指定取消订阅的回调函数通知。
+     * @param { Callback<CharacteristicWriteRequest> } [callback] - 指定取消订阅的回调函数通知。
      *     若传参，则需与
      *     [onCharacteristicWrite]{@link ble.GattServer.onCharacteristicWrite(callback: Callback<CharacteristicWriteRequest>)}
      *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
@@ -1473,11 +1465,11 @@ declare namespace ble {
     offCharacteristicWrite(callback?: Callback<CharacteristicWriteRequest>): void;
 
     /**
-     * server端订阅client的描述符读请求事件，server端收到该事件后需要调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。
+     * server端订阅client的描述符读请求事件，server端收到该事件后需要调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'descriptorRead' } type - 事件回调类型，支持的事件为'descriptorRead'，表示描述符读请求事件。
-     *     当收到client端设备的读取描述符请求时，触发该事件。
+     *     <br>当收到client端设备的读取描述符请求时，触发该事件。
      * @param { Callback<DescriptorReadRequest> } callback - 指定订阅的回调函数，会携带client端发送的读请求数据。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1494,10 +1486,10 @@ declare namespace ble {
     on(type: 'descriptorRead', callback: Callback<DescriptorReadRequest>): void;
 
     /**
-     * Subscribe descriptor read event.
+     * server端订阅client的描述符读请求事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<DescriptorReadRequest> } callback - Callback used to listen for the descriptor read event.
+     * @param { Callback<DescriptorReadRequest> } callback - 指定订阅的回调函数，会携带client端发送的读请求数据。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1510,14 +1502,13 @@ declare namespace ble {
      * @since 26.1.0 static
      */
     onDescriptorRead(callback: Callback<DescriptorReadRequest>): void;
-
     /**
      * server端取消订阅client的描述符读请求事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'descriptorRead' } type - 事件回调类型，支持的事件为'descriptorRead'，表示描述符读请求事件。
      * @param { Callback<DescriptorReadRequest> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与
+     *     <br>若传参，则需与
      *     [on('descriptorRead')]{@link ble.GattServer.on(type: 'descriptorRead', callback: Callback<DescriptorReadRequest>)}
      *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -1535,10 +1526,10 @@ declare namespace ble {
     off(type: 'descriptorRead', callback?: Callback<DescriptorReadRequest>): void;
 
     /**
-     * Unsubscribe descriptor read event.
+     * server端取消订阅client的描述符读请求事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<DescriptorReadRequest> } [callback] - Callback used to listen for the descriptor read event.
+     * @param { Callback<DescriptorReadRequest> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1554,11 +1545,11 @@ declare namespace ble {
 
     /**
      * server端订阅client的描述符写请求事件，server端收到该事件后需要根据[DescriptorWriteRequest]{@link ble.DescriptorWriteRequest}里的needRsp决定是否
-     * 调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。
+     * 调用[sendResponse]{@link ble.GattServer.sendResponse}接口回复client。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'descriptorWrite' } type - 事件回调类型，支持的事件为'descriptorWrite'，表示描述符写请求事件。
-     *     当收到client端设备的写描述符请求时，触发该事件。
+     *     <br>当收到client端设备的写描述符请求时，触发该事件。
      * @param { Callback<DescriptorWriteRequest> } callback - 指定订阅的回调函数，会携带client端发送的写请求数据。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1575,10 +1566,10 @@ declare namespace ble {
     on(type: 'descriptorWrite', callback: Callback<DescriptorWriteRequest>): void;
 
     /**
-     * Subscribe descriptor write event.
+     * server端订阅client的描述符写请求事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<DescriptorWriteRequest> } callback - Callback used to listen for the descriptor write event.
+     * @param { Callback<DescriptorWriteRequest> } callback - 指定订阅的回调函数，会携带client端发送的写请求数据。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1591,14 +1582,13 @@ declare namespace ble {
      * @since 26.1.0 static
      */
     onDescriptorWrite(callback: Callback<DescriptorWriteRequest>): void;
-
     /**
      * server端取消订阅client的描述符写请求事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'descriptorWrite' } type - 事件回调类型，支持的事件为'descriptorWrite'，表示描述符写请求事件。
      * @param { Callback<DescriptorWriteRequest> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与
+     *     <br>若传参，则需与
      *     [on('descriptorWrite')]{@link ble.GattServer.on(type: 'descriptorWrite', callback: Callback<DescriptorWriteRequest>)}
      *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -1616,10 +1606,10 @@ declare namespace ble {
     off(type: 'descriptorWrite', callback?: Callback<DescriptorWriteRequest>): void;
 
     /**
-     * Unsubscribe descriptor write event.
+     * server端取消订阅client的描述符写请求事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<DescriptorWriteRequest> } [callback] - Callback used to listen for the descriptor write event.
+     * @param { Callback<DescriptorWriteRequest> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1634,14 +1624,13 @@ declare namespace ble {
     offDescriptorWrite(callback?: Callback<DescriptorWriteRequest>): void;
 
     /**
-     * server端订阅GATT profile协议的连接状态变化事件。使用Callback异步回调。
+     * server端订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'connectionStateChange' } type - 事件回调类型，支持的事件为'connectionStateChange'，表示GATT profile连接状态发生变化的事件。
-     *     当client和server端之间的连接状态发生变化时，触发该事件。
-     *     例如：收到连接请求或者断连请求时，可能引起连接状态发生变化。
-     * @param { Callback<BLEConnectionChangeState> } callback -
-     指定订阅的回调函数，会携带连接状态。
+     *     <br>当client和server端之间的连接状态发生变化时，触发该事件。
+     *     <br>例如：收到连接请求或者断连请求时，可能引起连接状态发生变化。
+     * @param { Callback<BLEConnectionChangeState> } callback - 指定订阅的回调函数，会携带连接状态。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1657,11 +1646,10 @@ declare namespace ble {
     on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>): void;
 
     /**
-     * Subscribe server connection state changed event.
+     * server端订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<BLEConnectionChangeState> } callback -
-     *     Callback used to listen for the connection state changed event.
+     * @param { Callback<BLEConnectionChangeState> } callback - 指定订阅的回调函数，会携带连接状态。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1674,15 +1662,14 @@ declare namespace ble {
      * @since 26.1.0 static
      */
     onConnectionStateChange(callback: Callback<BLEConnectionChangeState>): void;
-
     /**
      * server端取消订阅GATT profile协议的连接状态变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'connectionStateChange' } type - 事件回调类型，支持的事件为'connectionStateChange'，表示GATT profile连接状态发生变化的事件。
      * @param { Callback<BLEConnectionChangeState> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与
-     *     [on('connectionStateChange')]{@link ble.GattServer.on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>)}
+     *     <br>若传参，则需与
+     *     [on('connectionStateChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'connectionStateChange', callback: Callback<BLEConnectionChangeState>)}
      *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1699,11 +1686,10 @@ declare namespace ble {
     off(type: 'connectionStateChange', callback?: Callback<BLEConnectionChangeState>): void;
 
     /**
-     * Unsubscribe server connection state changed event.
+     * server端取消订阅GATT profile协议的连接状态变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<BLEConnectionChangeState> } [callback]
-     *     - Callback used to listen for the connection state changed event.
+     * @param { Callback<BLEConnectionChangeState> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1718,11 +1704,11 @@ declare namespace ble {
     offConnectionStateChange(callback?: Callback<BLEConnectionChangeState>): void;
 
     /**
-     * server端订阅MTU（最大传输单元）大小变更事件。使用Callback异步回调。
+     * server端订阅MTU大小变更事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLEMtuChange' } type - 事件回调类型，支持的事件为'BLEMtuChange'，表示MTU状态变化事件。
-     *     当收到client端发起的MTU协商请求时，触发该事件。
+     *     <br>当收到client端发起的MTU协商请求时，触发该事件。
      * @param { Callback<int> } callback - 指定订阅的回调函数，会携带协商后的MTU大小。单位：Byte。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1738,10 +1724,10 @@ declare namespace ble {
     on(type: 'BLEMtuChange', callback: Callback<int>): void;
 
     /**
-     * Subscribe mtu changed event.
+     * server端订阅MTU大小变更事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<int> } callback - Callback used to listen for the mtu changed event.
+     * @param { Callback<int> } callback - 指定订阅的回调函数，会携带协商后的MTU大小。单位：Byte。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1756,12 +1742,12 @@ declare namespace ble {
     onBLEMtuChange(callback: Callback<int>): void;
 
     /**
-     * server端取消订阅MTU（最大传输单元）大小变更事件。
+     * server端取消订阅MTU大小变更事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLEMtuChange' } type - 事件回调类型，支持的事件为"BLEMtuChange"，表示MTU状态变化事件。
      * @param { Callback<int> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与[on('BLEMtuChange')]{@link ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}中的回调函数
+     *     <br>若传参，则需与[on('BLEMtuChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}中的回调函数
      *     一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -1777,10 +1763,10 @@ declare namespace ble {
     off(type: 'BLEMtuChange', callback?: Callback<int>): void;
 
     /**
-     * Unsubscribe mtu changed event.
+     * server端取消订阅MTU大小变更事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<int> } [callback] - Callback used to listen for the mtu changed event.
+     * @param { Callback<int> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1795,11 +1781,11 @@ declare namespace ble {
     offBLEMtuChange(callback?: Callback<int>): void;
 
     /**
-     * 订阅物理通道类型变更事件。使用Callback异步回调。
+     * 订阅物理通道类型变更事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<PhyValue> } callback - 指定订阅的回调函数，会携带变更后最新的物理通道类型。
-     *     当本端server调用[setPhy]{@link ble.GattServer.setPhy}或对端变更当前物理通道类型后，如订阅此事件，均会收到携带最新物理通道类型的回调函数。
+     *     <br>当本端server调用[setPhy]{@link @ohos.bluetooth.ble:ble.GattServer.setPhy}或对端变更当前物理通道类型后，如订阅此事件，均会收到携带最新物理通道类型的回调函数。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1814,12 +1800,12 @@ declare namespace ble {
     onBlePhyUpdate(callback: Callback<PhyValue>): void;
 
     /**
-     * 取消订阅物理通道类型变更事件。使用Callback异步回调。
+     * 取消订阅物理通道类型变更事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<PhyValue> } [callback] - 指定取消订阅的回调函数。若传参，则需与
-     *     [onBlePhyUpdate]{@link ble.GattServer.onBlePhyUpdate(callback: Callback<PhyValue>)}中的回调函数一致，
-     *     若无传参，则取消订阅所有物理通道类型变更的回调函数通知。
+     *     [onBlePhyUpdate]{@link @ohos.bluetooth.ble:ble.GattServer.onBlePhyUpdate(callback: Callback<PhyValue>)}中的回调函数一致，
+     *     <br>若无传参，则取消订阅所有物理通道类型变更的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1834,7 +1820,7 @@ declare namespace ble {
     offBlePhyUpdate(callback?: Callback<PhyValue>): void;
 
     /**
-     * 订阅GATT流控拥塞状态改变事件。
+     * 订阅GATT流控拥塞状态改变事件。使用callback异步回调。
      *
      * 当该设备的GATT连接进入或退出拥塞状态时，会调用该回调。
      *
@@ -1867,8 +1853,8 @@ declare namespace ble {
   /**
    * GATT客户端类，提供了和服务端进行连接和数据传输等操作方法。
    *
-   *  使用该类的方法前，需通过[createGattClientDevice]{@link ble.createGattClientDevice}方法构造该类的实例。
-   *  通过创建不同的该类实例，可以管理多路GATT连接。
+   * <br>- 使用该类的方法前，需通过[createGattClientDevice]{@link ble.createGattClientDevice}方法构造该类的实例。
+   * <br>- 通过创建不同的该类实例，可以管理多路GATT连接。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -1881,10 +1867,13 @@ declare namespace ble {
     /**
      * client端主动发起和server蓝牙设备的GATT协议连接。
      *
-     *  远端设备地址已通过[createGattClientDevice]{@link ble.createGattClientDevice}方法中的deviceId参数指定。
-     *  client可通过订阅
+     * <br>- 远端设备地址已通过[createGattClientDevice]{@link ble.createGattClientDevice}方法中的deviceId参数指定。
+     * <br>- client可通过订阅
      * [on('BLEConnectionStateChange')]{@link ble.GattClientDevice.on(type: 'BLEConnectionStateChange', callback: Callback<BLEConnectionChangeState>)}
      * 事件来感知连接是否成功。
+     * <br>- 调用该接口进行直接连接时，若连接未成功建立，最多等待30秒后会返回超时失败。直接连接的场景包括：
+     * <br>- 通过[createGattClientDevice]{@link ble.createGattClientDevice}方法创建实例后，调用此接口。
+     * <br>- 从API版本26.0.0开始，通过[createGattClientDevice]{@link ble.createGattClientDevice}方法创建实例时，将[GattSetting]{@link @ohos.bluetooth.ble:ble.GattSetting}参数中的autoConnect设为false，再调用此接口。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -1908,7 +1897,7 @@ declare namespace ble {
     /**
      * client断开与远端蓝牙低功耗设备的连接。
      *
-     *  client可通过订阅
+     * <br>- client可通过订阅
      * [on('BLEConnectionStateChange')]{@link ble.GattClientDevice.on(type: 'BLEConnectionStateChange', callback: Callback<BLEConnectionChangeState>)}
      * 事件来感知断连是否成功。
      *
@@ -1954,12 +1943,12 @@ declare namespace ble {
     close(): void;
 
     /**
-     * client获取server端设备名称。使用Callback异步回调。
+     * client获取server端设备名称。使用callback异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
+     * 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { AsyncCallback<string> } callback - 回调函数。当读取成功，err为undefined，data为server端设备名称。
+     * @param { AsyncCallback<string> } callback - 回调函数。当读取成功，err为undefined，data为获取到的server端设备名称；否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -1980,10 +1969,10 @@ declare namespace ble {
     /**
      * client获取server端设备名称。使用Promise异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
+     * 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @returns { Promise<string> } Promise对象，携带server端设备名称。
+     * @returns { Promise<string> } Promise对象，返回server端设备名称。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -2002,25 +1991,19 @@ declare namespace ble {
     getDeviceName(): Promise<string>;
 
     /**
-     * client获取server端支持的所有服务能力，即服务发现流程。使用Callback异步回调。
+     * client获取server端支持的所有服务能力，即服务发现流程。使用callback异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
-     *  应用调用该方法后，才能调用其他读写特征值、描述符等其他方法，且需确保server支持的服务能力中包含需要操作的特征值或描述符。包含接口如下所示：
-     *
-     * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
-     *
-     * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
-     *
-     * [writeCharacteristicValue]{@link ble.GattClientDevice.writeCharacteristicValue( characteristic: BLECharacteristic, writeType: GattWriteType, callback: AsyncCallback<void> )}
-     *
-     * [writeDescriptorValue]{@link ble.GattClientDevice.writeDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<void>)}
-     *
-     * [setCharacteristicChangeNotification]{@link ble.GattClientDevice.setCharacteristicChangeNotification( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
-     *
-     * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
+     * <br>- 应用调用该方法后，才能调用其他读写特征值、描述符等其他方法，且需确保server支持的服务能力中包含需要操作的特征值或描述符。包含接口如下所示：
+     * - [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
+     * - [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
+     * - [writeCharacteristicValue]{@link ble.GattClientDevice.writeCharacteristicValue( characteristic: BLECharacteristic, writeType: GattWriteType, callback: AsyncCallback<void> )}
+     * - [writeDescriptorValue]{@link ble.GattClientDevice.writeDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<void>)}
+     * - [setCharacteristicChangeNotification]{@link ble.GattClientDevice.setCharacteristicChangeNotification( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
+     * - [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { AsyncCallback<Array<GattService>> } callback - 回调函数。当读取成功，err为undefined，data为server端的服务列表。
+     * @param { AsyncCallback<Array<GattService>> } callback - 回调函数。当读取成功，err为undefined，data为获取到的server端的服务列表；否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -2041,7 +2024,7 @@ declare namespace ble {
     /**
      * client端获取server端支持的所有服务能力，即服务发现流程。使用Promise异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
+     * 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @returns { Promise<Array<GattService>> } Promise对象，返回获取到的server端服务列表。
@@ -2063,11 +2046,11 @@ declare namespace ble {
     getServices(): Promise<Array<GattService>>;
 
     /**
-     * client端从指定的server端特征值读取数据。使用Callback异步回调。
+     * client端从指定的server端特征值读取数据。使用callback异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且包含指定的入参特征值UUID；否则会读取失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2080,7 +2063,7 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  读取特征值过程中，需确保[BLECharacteristic]{@link ble.BLECharacteristic}入参特征值的serviceUuid、characteristicUuid准确。
+     * <br>- 读取特征值过程中，需确保[BLECharacteristic]{@link ble.BLECharacteristic}入参特征值的serviceUuid、characteristicUuid准确。
      * characteristicValue表示的数据内容长度可由用户任意指定，不会影响实际读取到的特征值数据内容。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -2118,9 +2101,9 @@ declare namespace ble {
     /**
      * client端从指定的server端特征值读取数据。使用Promise异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且包含指定的入参特征值UUID；否则会读取失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2133,7 +2116,7 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  读取特征值过程中，需确保[BLECharacteristic]{@link ble.BLECharacteristic}入参特征值的serviceUuid、characteristicUuid准确。
+     * <br>- 读取特征值过程中，需确保[BLECharacteristic]{@link ble.BLECharacteristic}入参特征值的serviceUuid、characteristicUuid准确。
      * characteristicValue表示的数据内容长度可由用户任意指定，不会影响实际读取到的特征值数据内容。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -2167,11 +2150,11 @@ declare namespace ble {
     readCharacteristicValue(characteristic: BLECharacteristic): Promise<BLECharacteristic>;
 
     /**
-     * client端从指定的server端描述符读取数据。使用Callback异步回调。
+     * client端从指定的server端描述符读取数据。使用callback异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且包含指定的入参描述符UUID；否则会读取失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2184,7 +2167,7 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  读取描述符过程中，需确保[BLEDescriptor]{@link ble.BLEDescriptor}入参描述符的serviceUuid、characteristicUuid、descriptorUuid准确。
+     * <br>- 读取描述符过程中，需确保[BLEDescriptor]{@link ble.BLEDescriptor}入参描述符的serviceUuid、characteristicUuid、descriptorUuid准确。
      * descriptorValue表示的数据内容长度可由用户任意指定，不会影响实际读取到的描述符数据内容。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -2220,9 +2203,9 @@ declare namespace ble {
     /**
      * client端从指定的server端描述符读取数据。使用Promise异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且包含指定的入参描述符UUID；否则会读取失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2235,12 +2218,12 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  读取描述符过程中，需确保[BLEDescriptor]{@link ble.BLEDescriptor}入参描述符的serviceUuid、characteristicUuid、descriptorUuid准确。
+     * <br>- 读取描述符过程中，需确保[BLEDescriptor]{@link ble.BLEDescriptor}入参描述符的serviceUuid、characteristicUuid、descriptorUuid准确。
      * descriptorValue表示的数据内容长度可由用户任意指定，不会影响实际读取到的描述符数据内容。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { BLEDescriptor } descriptor - 需要读取的描述符。
-     * @returns { Promise<BLEDescriptor> } - Promise对象，返回获取到的描述符对象，包含读取到的数据内容。
+     * @returns { Promise<BLEDescriptor> } Promise对象，返回获取到的描述符对象，包含读取到的数据内容。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -2269,11 +2252,11 @@ declare namespace ble {
     readDescriptorValue(descriptor: BLEDescriptor): Promise<BLEDescriptor>;
 
     /**
-     * client端向指定的server端特征值写入数据。使用Callback异步回调。
+     * client端向指定的server端特征值写入数据。使用callback异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且包含指定的入参特征值UUID；否则会写入失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2286,11 +2269,11 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  应用单次可写入的特征值数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
+     * <br>- 应用单次可写入的特征值数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
      * 单次可写入的特征值数据长度。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { BLECharacteristic } characteristic - Indicates the characteristic to write.
+     * @param { BLECharacteristic } characteristic - 需要写入的特征值，包含写入的数据内容。
      * @param { GattWriteType } writeType - 写入特征值的方式。
      * @param { AsyncCallback<void> } callback - 回调函数。当写入成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -2328,9 +2311,9 @@ declare namespace ble {
     /**
      * client端向指定的server端特征值写入数据。使用Promise异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且包含指定的入参特征值UUID；否则会写入失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2343,13 +2326,13 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  应用单次可写入的特征值数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
+     * <br>- 应用单次可写入的特征值数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
      * 单次可写入的特征值数据长度。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { BLECharacteristic } characteristic - 需要写入的特征值，包含写入的数据内容。
      * @param { GattWriteType } writeType - 写入特征值的方式。
-     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -2379,17 +2362,15 @@ declare namespace ble {
     writeCharacteristicValue(characteristic: BLECharacteristic, writeType: GattWriteType): Promise<void>;
 
     /**
-     * 写入BLE外围设备的特征。
+     * 写入BLE外围设备的特征。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { BLECharacteristic } characteristic - 指示要写入的特征。
      * @param { GattWriteType } writeType - 特征的写入类型。
-     * @param { boolean } isCongestionReportEnabled - Whether to report the congestion state of the connection
-     *     through the result of this call.
-     *     The value {@code true} indicates that report is enabled. If the connection is congested when this
-     *     method is called, the API fails with error code 2901004 and the data is not sent.
-     *     And the value {@code false} indicates that report is disabled.
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @param { boolean } isCongestionReportEnabled - 是否通过该接口的调用结果上报连接的拥塞状态。
+     *     {@code true}表示开启上报：若调用该接口时连接已处于拥塞状态，接口报错误码2901004，且数据不发送。
+     *     {@code false}表示关闭上报。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -2418,15 +2399,15 @@ declare namespace ble {
     ): Promise<void>;
 
     /**
-     * client端向指定的server端特征值写入数据，适用于需要获取server端写入响应信息的应用场景（如设备配置指令下发、健康数据同步等）。使用Promise异步回调。
+     * client端向指定的server端特征值写入数据。使用Promise异步回调。
      *
-     *  与
+     * <br>- 与
      * [writeCharacteristicValue]{@link ble.GattClientDevice.writeCharacteristicValue( characteristic: BLECharacteristic, writeType: GattWriteType, callback: AsyncCallback<void> )}
      * 接口不同，此接口新增了返回server端响应信息的功能。在完成特征值写入操作后，调用方可以获取本端接收到server端回复消息的时间戳等信息。
-     *  为获取server端的响应信息，此接口仅支持writeType为[WRITE]{@link ble.GattWriteType}的写入模式。
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 为获取server端的响应信息，此接口仅支持writeType为[WRITE]{@link ble.GattWriteType}的写入模式。
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且这些能力中需包含指定的入参特征值UUID；否则会写入失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2439,7 +2420,7 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  应用单次可写入的特征值数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
+     * <br>- 应用单次可写入的特征值数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
      * 单次可写入的特征值数据长度。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -2471,11 +2452,11 @@ declare namespace ble {
       characteristic: BLECharacteristic, writeType: GattWriteType): Promise<GattRspContext>;
 
     /**
-     * client端向指定的server端描述符写入数据。使用Callback异步回调。
+     * client端向指定的server端描述符写入数据。使用callback异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且包含指定的入参描述符UUID；否则会写入失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2488,9 +2469,9 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  应用单次可写入的描述符数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
+     * <br>- 应用单次可写入的描述符数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
      * 单次可写入的描述符数据长度。
-     *  Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）和 Server Characteristic
+     * <br>- Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）和 Server Characteristic
      * Configuration描述符（UUID：00002903-0000-1000-8000-00805f9b34fb）较为特殊，蓝牙标准协议规定内容长度为2字节，写入内容长度应设置为2字节。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
@@ -2527,9 +2508,9 @@ declare namespace ble {
     /**
      * client端向指定的server端描述符写入数据。使用Promise异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且包含指定的入参描述符UUID；否则会写入失败。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2542,14 +2523,14 @@ declare namespace ble {
      * 和
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 。
-     *  应用单次可写入的描述符数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
+     * <br>- 应用单次可写入的描述符数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}接口指定MTU大小，进而修改
      * 单次可写入的描述符数据长度。
-     *  Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）和 Server Characteristic
+     * <br>- Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）和 Server Characteristic
      * Configuration描述符（UUID：00002903-0000-1000-8000-00805f9b34fb）较为特殊，蓝牙标准协议规定内容长度为2字节，写入内容长度应设置为2字节。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { BLEDescriptor } descriptor - 需要写入的描述符，包含写入的数据内容。
-     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -2579,9 +2560,9 @@ declare namespace ble {
     writeDescriptorValue(descriptor: BLEDescriptor): Promise<void>;
 
     /**
-     * client端获取GATT连接链路信号强度 (Received Signal Strength Indication, RSSI)。使用Callback异步回调。
+     * client端获取GATT连接链路信号强度 (Received Signal Strength Indication, RSSI)。使用callback异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { AsyncCallback<int> } callback - 回调函数。获取链路信号强度成功，err为undefined，data为获取到的信号强度值，单位：dBm；否则为错误对象。
@@ -2605,7 +2586,7 @@ declare namespace ble {
     /**
      * client端获取GATT连接链路信号强度 (Received Signal Strength Indication, RSSI)。使用Promise异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @returns { Promise<int> } Promise对象。返回链路的信号强度，单位：dBm。
@@ -2627,11 +2608,12 @@ declare namespace ble {
     getRssiValue(): Promise<int>;
 
     /**
-     * client端同server端协商MTU（最大传输单元）大小。
+     * client端同server端协商[MTU](docroot://connectivity/bluetooth/terminology.md#mtu)大小。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
-     *  通过[on('BLEMtuChange')]{@link ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}，订阅MTU协商结果。
-     *  如果未协商，MTU大小默认为23字节。
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
+     * <br>- 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。
+     * <br>- 通过[on('BLEMtuChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}，订阅MTU协商结果。
+     * <br>- 如果未协商，MTU大小默认为23字节。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { int } mtu - 需要协商的mtu大小，取值范围：[23, 517]，单位：Byte。
@@ -2653,13 +2635,14 @@ declare namespace ble {
     setBLEMtuSize(mtu: int): void;
 
     /**
-     * client端同server端协商MTU（最大传输单元）大小。与
+     * client端同server端协商[MTU](docroot://connectivity/bluetooth/terminology.md#mtu)大小。与
      * [setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}相比，本接口直接通过Promise返回实际协商成功的MTU结果，无需额外订阅
-     * [on('BLEMtuChange')]{@link ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}事件获取协商结果。
+     * [on('BLEMtuChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}事件获取协商结果。使用Promise异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
-     *  需保证入参符合取值范围，不在取值范围内会直接返回异常。
-     *  如果未协商，MTU大小默认为23字节。
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
+     * <br>- 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。
+     * <br>- 需保证入参符合取值范围，不在取值范围内会直接返回异常。
+     * <br>- 如果未协商，MTU大小默认为23字节。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { int } mtu - 需要协商的mtu大小，取值范围：[23, 517]，单位：Byte。
@@ -2682,19 +2665,19 @@ declare namespace ble {
     setBLEMtu(mtu: int): Promise<int>;
 
     /**
-     * client端启用或者禁用接收server端特征值内容变更通知的能力。使用Callback异步回调。
+     * client端启用或者禁用接收server端特征值内容变更通知的能力。使用callback异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且需包含指定的入参特征值UUID。
-     *  server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端
+     * <br>- server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端
      * 才能支持发送变更通知。
-     *  若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的通知能力。
-     *  若禁用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，禁用server端的通知能力。
-     *  通过
+     * <br>- 若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的通知能力。
+     * <br>- 若禁用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，禁用server端的通知能力。
+     * <br>- 通过
      * [on('BLECharacteristicChange')]{@link ble.GattClientDevice.on(type: 'BLECharacteristicChange', callback: Callback<BLECharacteristic>)}
      * 接收server端特征值内容变更通知。
-     *  若client端收到server端特征值内容变更通知后，无需回复确认。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 若client端收到server端特征值内容变更通知后，无需回复确认。
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2711,7 +2694,7 @@ declare namespace ble {
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { BLECharacteristic } characteristic - 需要管理的server端特征值。
      * @param { boolean } enable - 是否启用接收server端特征值通知的能力。
-     *     true表示启用，false表示禁用。
+     *     <br>true表示启用，false表示禁用。
      * @param { AsyncCallback<void> } callback - 回调函数。当调用成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -2743,17 +2726,17 @@ declare namespace ble {
     /**
      * client端启用或者禁用接收server端特征值内容变更通知的能力。使用Promise异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且需包含指定的入参特征值UUID。
-     *  server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端
+     * <br>- server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端
      * 才能支持发送变更通知。
-     *  若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的通知能力。
-     *  若禁用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，禁用server端的通知能力。
-     *  通过
+     * <br>- 若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的通知能力。
+     * <br>- 若禁用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，禁用server端的通知能力。
+     * <br>- 通过
      * [on('BLECharacteristicChange')]{@link ble.GattClientDevice.on(type: 'BLECharacteristicChange', callback: Callback<BLECharacteristic>)}
      * 接收server端特征值内容变更通知。
-     *  若client端收到server端特征值内容变更通知后，无需回复确认。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 若client端收到server端特征值内容变更通知后，无需回复确认。
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2770,8 +2753,8 @@ declare namespace ble {
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { BLECharacteristic } characteristic - 需要管理的server端特征值。
      * @param { boolean } enable - 是否启用接收server端特征值通知的能力。
-     *     true表示启用，false表示禁用。
-     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+     *     <br>true表示启用，false表示禁用。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -2796,19 +2779,19 @@ declare namespace ble {
     setCharacteristicChangeNotification(characteristic: BLECharacteristic, enable: boolean): Promise<void>;
 
     /**
-     * client端启用或者禁用接收server端特征值内容变更指示的能力。使用Callback异步回调。
+     * client端启用或者禁用接收server端特征值内容变更指示的能力。使用callback异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且需包含指定的入参特征值UUID。
-     *  server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端
+     * <br>- server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端
      * 才能支持发送变更指示。
-     *  若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的指示能力。
-     *  若禁用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，禁用server端的指示能力。
-     *  通过
+     * <br>- 若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的指示能力。
+     * <br>- 若禁用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，禁用server端的指示能力。
+     * <br>- 通过
      * [on('BLECharacteristicChange')]{@link ble.GattClientDevice.on(type: 'BLECharacteristicChange', callback: Callback<BLECharacteristic>)}
      * 接收server端特征值内容变更指示。
-     *  若client端收到server端特征值内容变更指示后，系统蓝牙服务会主动回复确认，应用无需关注。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 若client端收到server端特征值内容变更指示后，系统蓝牙服务会主动回复确认，应用无需关注。
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2825,7 +2808,7 @@ declare namespace ble {
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { BLECharacteristic } characteristic - 需要管理的server端特征值。
      * @param { boolean } enable - 是否启用接收server端特征值指示的能力。
-     *     true表示启用，false表示禁用。
+     *     <br>true表示启用，false表示禁用。
      * @param { AsyncCallback<void> } callback - 回调函数。当调用成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -2857,17 +2840,17 @@ declare namespace ble {
     /**
      * client端启用或者禁用接收server端特征值内容变更指示的能力。使用Promise异步回调。
      *
-     *  需要先调用[getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
+     * <br>- 需要先调用[getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}，获取到
      * server端所有支持的能力，且需包含指定的入参特征值UUID。
-     *  server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端
+     * <br>- server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端
      * 才能支持发送变更指示。
-     *  若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的指示能力。
-     *  若禁用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，禁用server端的指示能力。
-     *  通过
+     * <br>- 若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的指示能力。
+     * <br>- 若禁用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，禁用server端的指示能力。
+     * <br>- 通过
      * [on('BLECharacteristicChange')]{@link ble.GattClientDevice.on(type: 'BLECharacteristicChange', callback: Callback<BLECharacteristic>)}
      * 接收server端特征值内容变更指示。
-     *  若client端收到server端特征值内容变更指示后，系统蓝牙服务会主动回复确认，应用无需关注。
-     *  异步回调结果返回后，才能调用下一次读取或者写入操作，如
+     * <br>- 若client端收到server端特征值内容变更指示后，系统蓝牙服务会主动回复确认，应用无需关注。
+     * <br>- 异步回调结果返回后，才能调用下一次读取或者写入操作，如
      * [readCharacteristicValue]{@link ble.GattClientDevice.readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback<BLECharacteristic>)}
      * 、
      * [readDescriptorValue]{@link ble.GattClientDevice.readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback<BLEDescriptor>)}
@@ -2884,8 +2867,8 @@ declare namespace ble {
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { BLECharacteristic } characteristic - 需要管理的server端特征值。
      * @param { boolean } enable - 是否启用接收server端特征值指示的能力。
-     *     true表示启用，false表示禁用。
-     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+     *     <br>true表示启用，false表示禁用。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
@@ -2934,12 +2917,12 @@ declare namespace ble {
     /**
      * 向对端设备发起连接参数更新请求，调用成功后可以切换与对端数据传输速度。使用Promise异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法，等GATT profile连接成功后才能使用。
-     *  不调用该接口时，默认连接参数类型为[ble.ConnectionParam.BALANCED]{@link ble.ConnectionParam}。
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，等GATT profile连接成功后才能使用。
+     * <br>- 不调用该接口时，默认连接参数类型为[ble.ConnectionParam.BALANCED]{@link ble.ConnectionParam}。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { ConnectionParam } param - 连接参数类型。
-     * @returns { Promise<void> } Promise对象。无返回结果。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -2961,7 +2944,7 @@ declare namespace ble {
     /**
      * 获取client端连接链路的物理通道类型。使用Promise异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法发起连接，并等待连接成功后，再调用该方法。
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法发起连接，并等待连接成功后，再调用该方法。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @returns { Promise<PhyValue> } Promise对象，返回client端连接链路的物理通道类型。
@@ -2984,10 +2967,10 @@ declare namespace ble {
     /**
      * client端设置连接链路的物理通道类型。使用Promise异步回调。
      *
-     *  需先调用[connect]{@link ble.GattServer.connect}方法发起连接，并等待连接成功后，再调用该方法。
-     *  本端client调用setPhy设置物理通道类型后，底层会根据对端设备能力，协商出本端和对端设备均支持的物理通道类型作为最终结果。例如本端支持并设置[BLE_PHY_2M]{@link ble.BlePhy}，但对端设备仅
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法发起连接，并等待连接成功后，再调用该方法。
+     * <br>- 本端client调用setPhy设置物理通道类型后，底层会根据对端设备能力，协商出本端和对端设备均支持的物理通道类型作为最终结果。例如本端支持并设置[BLE_PHY_2M]{@link ble.BlePhy}，但对端设备仅
      * 支持[BLE_PHY_1M]{@link ble.BlePhy}，则最终设置的结果仍为[BLE_PHY_1M]{@link ble.BlePhy}。
-     *  协商后的最终物理通道类型可通过订阅[onBlePhyUpdate]{@link ble.GattServer.onBlePhyUpdate(callback: Callback<PhyValue>)}事件获取。
+     * <br>- 协商后的最终物理通道类型可通过订阅[onBlePhyUpdate]{@link @ohos.bluetooth.ble:ble.GattServer.onBlePhyUpdate(callback: Callback<PhyValue>)}事件获取。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { PhyValue } phyValue - 连接链路的物理通道类型配置参数。
@@ -3009,14 +2992,17 @@ declare namespace ble {
     setPhy(phyValue: PhyValue): Promise<void>;
 
     /**
-     * 刷新已连接的BLE外围设备的服务缓存。
+     * client端刷新已连接server端设备的服务信息。使用Promise异步回调。
      *
-     * 对端设备缓存的业务被清除，刷新后重新发现。承诺是
-     * 当刷新请求被传递到服务时，重新发现将异步进行。
-     * 调用getServices获取刷新后的服务列表。
+     * <br>- 调用本接口后会清空client端缓存的server端服务信息，并异步重新执行服务发现。刷新请求下发成功后，重新发现将异步进行。可通过
+     * [getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}方法获取刷新后的服务列表。
+     * <br>- 需先调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}方法，待GATT profile连接成功后方可使用；建议已通过
+     * [getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}方法获取过服务信息后再调用本接
+     * 口。
+     * <br>- 调用本接口会重新触发服务发现，属于耗时操作，建议在服务发现失败后尝试恢复等场景调用。比如：设备MTU异常导致服务发现失败场景；server端添加或删除服务时，client端未感知场景等。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @returns { Promise<void> } 不返回任何值的Promise。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3032,9 +3018,9 @@ declare namespace ble {
     refreshServices(): Promise<void>;
 
     /**
-     * client端订阅server端特征值变化事件。使用Callback异步回调。
+     * client端订阅server端特征值变化事件。使用callback异步回调。
      *
-     *   需调用
+     * <br>- 需调用
      * [setCharacteristicChangeNotification]{@link ble.GattClientDevice.setCharacteristicChangeNotification( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
      * 或者
      * [setCharacteristicChangeIndication]{@link ble.GattClientDevice.setCharacteristicChangeIndication( characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback<void> )}
@@ -3042,7 +3028,7 @@ declare namespace ble {
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLECharacteristicChange' } type - 事件回调类型，支持的事件为'BLECharacteristicChange'，表示server端特征值变化事件。
-     *     当client端收到server端特征值内容变更的通知或者指示时，触发该事件。
+     *     <br>当client端收到server端特征值内容变更的通知或者指示时，触发该事件。
      * @param { Callback<BLECharacteristic> } callback - 指定订阅的回调函数，会携带server端变化后的特征值内容。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -3059,11 +3045,10 @@ declare namespace ble {
     on(type: 'BLECharacteristicChange', callback: Callback<BLECharacteristic>): void;
 
     /**
-     * Subscribe characteristic value changed event.
+     * client端订阅server端特征值变化事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<BLECharacteristic> } callback
-     *     - Callback used to listen for the characteristic value changed event.
+     * @param { Callback<BLECharacteristic> } callback - 指定订阅的回调函数，会携带server端变化后的特征值内容。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3074,14 +3059,13 @@ declare namespace ble {
      * @since 26.1.0 static
      */
     onBLECharacteristicChange(callback: Callback<BLECharacteristic>): void;
-
     /**
      * client端取消订阅server端特征值变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLECharacteristicChange' } type - 事件回调类型，支持的事件为'BLECharacteristicChange'，表示server端特征值变化事件。
      * @param { Callback<BLECharacteristic> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与
+     *     <br>若传参，则需与
      *     [on('BLECharacteristicChange')]{@link ble.GattClientDevice.on(type: 'BLECharacteristicChange', callback: Callback<BLECharacteristic>)}
      *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -3099,11 +3083,10 @@ declare namespace ble {
     off(type: 'BLECharacteristicChange', callback?: Callback<BLECharacteristic>): void;
 
     /**
-     * Unsubscribe characteristic value changed event.
+     * client端取消订阅server端特征值变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<BLECharacteristic> } [callback]
-     *     - Callback used to listen for the characteristic value changed event.
+     * @param { Callback<BLECharacteristic> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3117,12 +3100,12 @@ declare namespace ble {
     offBLECharacteristicChange(callback?: Callback<BLECharacteristic>): void;
 
     /**
-     * client端订阅GATT profile协议的连接状态变化事件。使用Callback异步回调。
+     * client端订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLEConnectionStateChange' } type - 事件回调类型，支持的事件为'BLEConnectionStateChange'，表示连接状态变化事件。
-     *     client和server端之间的连接状态发生变化时，触发该事件。
-     *     当client端调用[connect]{@link ble.GattServer.connect}或[disconnect]{@link ble.GattServer.disconnect}时，可能引起连接状态
+     *     <br>client和server端之间的连接状态发生变化时，触发该事件。
+     *     <br>当client端调用[connect]{@link @ohos.bluetooth.ble:ble.GattClientDevice.connect}或[disconnect]{@link ble.GattClientDevice.disconnect}时，可能引起连接状态
      *     发生变化。
      * @param { Callback<BLEConnectionChangeState> } callback - 指定订阅的回调函数，会携带连接状态信息。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -3140,11 +3123,10 @@ declare namespace ble {
     on(type: 'BLEConnectionStateChange', callback: Callback<BLEConnectionChangeState>): void;
 
     /**
-     * Subscribe client connection state changed event.
+     * client端订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<BLEConnectionChangeState> } callback
-     *     - Callback used to listen for the connection state changed event.
+     * @param { Callback<BLEConnectionChangeState> } callback - 指定订阅的回调函数，会携带连接状态信息。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3157,14 +3139,13 @@ declare namespace ble {
      * @since 26.1.0 static
      */
     onBLEConnectionStateChange(callback: Callback<BLEConnectionChangeState>): void;
-
     /**
      * client端取消订阅GATT profile协议的连接状态变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLEConnectionStateChange' } type - 事件回调类型，支持的事件为'BLEConnectionStateChange'，表示连接状态变化事件。
      * @param { Callback<BLEConnectionChangeState> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与
+     *     <br>若传参，则需与
      *     [on('BLEConnectionStateChange')]{@link ble.GattClientDevice.on(type: 'BLEConnectionStateChange', callback: Callback<BLEConnectionChangeState>)}
      *     中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -3182,11 +3163,10 @@ declare namespace ble {
     off(type: 'BLEConnectionStateChange', callback?: Callback<BLEConnectionChangeState>): void;
 
     /**
-     * Unsubscribe client connection state changed event.
+     * client端取消订阅GATT profile协议的连接状态变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<BLEConnectionChangeState> } [callback]
-     *     - Callback used to listen for the connection state changed event.
+     * @param { Callback<BLEConnectionChangeState> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3200,11 +3180,11 @@ declare namespace ble {
     offBLEConnectionStateChange(callback?: Callback<BLEConnectionChangeState>): void;
 
     /**
-     * client端订阅MTU（最大传输单元）大小变更事件。使用Callback异步回调。
+     * client端订阅MTU大小变更事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLEMtuChange' } type - 事件回调类型，支持的事件为'BLEMtuChange'，表示MTU大小变更事件。
-     *     当调用[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}方法，client端发起MTU大小协商后，会触发该事件。
+     *     <br>当调用[setBLEMtuSize]{@link ble.GattClientDevice.setBLEMtuSize}方法，client端发起MTU大小协商后，会触发该事件。
      * @param { Callback<int> } callback - 指定订阅的回调函数，会携带协商后的MTU大小。单位：Byte。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -3221,10 +3201,10 @@ declare namespace ble {
     on(type: 'BLEMtuChange', callback: Callback<int>): void;
 
     /**
-     * Subscribe mtu changed event.
+     * client端订阅MTU大小变更事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<int> } callback - Callback used to listen for the mtu changed event.
+     * @param { Callback<int> } callback - 指定订阅的回调函数，会携带协商后的MTU大小。单位：Byte。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3238,12 +3218,12 @@ declare namespace ble {
     onBLEMtuChange(callback: Callback<int>): void;
 
     /**
-     * client端取消订阅MTU（最大传输单元）大小变更事件。
+     * client端取消订阅MTU大小变更事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLEMtuChange' } type - 事件回调类型，支持的事件为'BLEMtuChange'，表示MTU大小变更事件。
      * @param { Callback<int> } [callback] - 指定取消订阅的回调函数通知。若传参，则需与
-     *     [on('BLEMtuChange')]{@link ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}中的回调函数一致；若无传参，则取消
+     *     [on('BLEMtuChange')]{@link @ohos.bluetooth.ble:ble.GattServer.on(type: 'BLEMtuChange', callback: Callback<int>)}中的回调函数一致；若无传参，则取消
      *     订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -3260,10 +3240,10 @@ declare namespace ble {
     off(type: 'BLEMtuChange', callback?: Callback<int>): void;
 
     /**
-     * Unsubscribe mtu changed event.
+     * server端取消订阅MTU大小变更事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<int> } [callback] - Callback used to listen for the mtu changed event.
+     * @param { Callback<int> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3278,16 +3258,16 @@ declare namespace ble {
     offBLEMtuChange(callback?: Callback<int>): void;
 
     /**
-     * client端设备订阅server端设备服务变化的通知事件，使用Callback异步回调。
+     * client端设备订阅server端设备服务变化的通知事件，使用callback异步回调。
      *
-     *  如client端已订阅该事件，当server端添加或删除服务时，client端均会收到服务变化通知。
-     *  client端收到服务变化通知时，建议重新调用
-     * [getServices]{@link ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}获取server端设备支持的最
+     * <br>- 如client端已订阅该事件，当server端添加或删除服务时，client端均会收到服务变化通知。
+     * <br>- client端收到服务变化通知时，建议重新调用
+     * [getServices]{@link @ohos.bluetooth.ble:ble.GattClientDevice.getServices(callback: AsyncCallback<Array<GattService>>)}获取server端设备支持的最
      * 新服务能力。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'serviceChange' } type - 事件回调类型，支持的事件为'serviceChange'，表示服务变化通知事件。
-     *     当server端添加或删除服务时，会触发该事件通知client端。
+     *     <br>当server端添加或删除服务时，会触发该事件通知client端。
      * @param { Callback<void> } callback - 通知client端设备，server端服务已发生变更。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
@@ -3303,11 +3283,11 @@ declare namespace ble {
     on(type: 'serviceChange', callback: Callback<void>): void;
 
     /**
-     * Subscribe to GATT service changed event. Receiving this event indicates that
-     * the peer GATT database has been refreshed, and it is necessary to re-fetch the GATT service list.
+     * 订阅GATT服务变化事件。使用callback异步回调。
+     * 接收到该事件表示对端GATT数据库已刷新，需要重新获取GATT服务列表。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<void> } callback - Callback used to listen for the service changed event.
+     * @param { Callback<void> } callback - 通知client端设备，server端服务已发生变更。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3323,11 +3303,11 @@ declare namespace ble {
     /**
      * client端设备取消订阅server端设备服务变化的通知事件。
      *
-     *  取消订阅后，server端设备服务变化，client端将不再收到事件通知。
+     * <br>- 取消订阅后，server端设备服务变化，client端将不再收到事件通知。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'serviceChange' } type - 事件回调类型，支持的事件为'serviceChange'，表示服务变化通知事件。
-     *     当server端添加或删除服务时，会触发该事件通知client端。
+     *     <br>当server端添加或删除服务时，会触发该事件通知client端。
      * @param { Callback<void> } [callback] - 指定取消订阅服务变化的回调函数通知。若传参，则需与
      *     [on('serviceChange')]{@link ble.GattClientDevice.on(type: 'serviceChange', callback: Callback<void>)}中传入的回调函数
      *     一致；若无传参，则取消订阅该type对应的所有回调函数通知。
@@ -3345,10 +3325,10 @@ declare namespace ble {
     off(type: 'serviceChange', callback?: Callback<void>): void;
 
     /**
-     * Unsubscribe to GATT service changed event.
+     * 取消订阅GATT服务变化事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<void> } [callback] - Callback used to listen for the service changed event.
+     * @param { Callback<void> } [callback] - 指定取消订阅服务变化的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3362,11 +3342,11 @@ declare namespace ble {
     offServiceChange(callback?: Callback<void>): void;
 
     /**
-     * 订阅物理通道类型变更事件。使用Callback异步回调。
+     * 订阅物理通道类型变更事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<PhyValue> } callback - 指定订阅的回调函数，会携带变更后最新的物理通道类型。
-     *     当本端client调用[setPhy]{@link ble.GattServer.setPhy}或对端变更当前物理通道类型后，如订阅此事件，均会收到携带最新物理通道类型的回调函数。
+     *     <br>当本端client调用[setPhy]{@link @ohos.bluetooth.ble:ble.GattServer.setPhy}或对端变更当前物理通道类型后，如订阅此事件，均会收到携带最新物理通道类型的回调函数。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3381,12 +3361,12 @@ declare namespace ble {
     onBlePhyUpdate(callback: Callback<PhyValue>): void;
 
     /**
-     * 取消订阅物理通道类型变更事件。使用Callback异步回调。
+     * 取消订阅物理通道类型变更事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Callback<PhyValue> } [callback] - 指定取消订阅的回调函数。若传参，则需与
-     *     [onBlePhyUpdate]{@link ble.GattServer.onBlePhyUpdate(callback: Callback<PhyValue>)}中的回调函数一致。
-     *     若无传参，则取消订阅所有物理通道类型变更的回调函数通知。
+     *     [onBlePhyUpdate]{@link @ohos.bluetooth.ble:ble.GattServer.onBlePhyUpdate(callback: Callback<PhyValue>)}中的回调函数一致，
+     *     <br>若无传参，则取消订阅所有物理通道类型变更的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3401,7 +3381,7 @@ declare namespace ble {
     offBlePhyUpdate(callback?: Callback<PhyValue>): void;
 
     /**
-     * 订阅GATT流控拥塞状态改变事件。
+     * 订阅GATT流控拥塞状态改变事件。使用callback异步回调。
      *
      * 当该设备的GATT连接进入或退出拥塞状态时，会调用该回调。
      *
@@ -3442,8 +3422,8 @@ declare namespace ble {
   /**
    * BLE扫描类，提供了扫描相关的操作方法。
    *
-   *  使用该类的方法前，需通过[createBleScanner]{@link ble.createBleScanner}方法构造该类的实例。
-   *  通过创建不同的该类实例，可以管理多路不同的扫描流程。
+   * <br>- 使用该类的方法前，需通过[createBleScanner]{@link ble.createBleScanner}方法构造该类的实例。
+   * <br>- 通过创建不同的该类实例，可以管理多路不同的扫描流程。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -3456,19 +3436,19 @@ declare namespace ble {
     /**
      * 发起BLE扫描流程。使用Promise异步回调。
      *
-     *  该接口只能扫描BLE设备。
-     *  扫描结果会通过[on('BLEDeviceFind')]{@link ble.BleScanner.on(type: 'BLEDeviceFind', callback: Callback<ScanReport>)}的回调
+     * <br>- 该接口只能扫描BLE设备。
+     * <br>- 扫描结果会通过[on('BLEDeviceFind')]{@link ble.BleScanner.on(type: 'BLEDeviceFind', callback: Callback<ScanReport>)}的回调
      * 函数获取到。
-     *  调用[stopScan]{@link ble.BleScanner.stopScan}可以停止该方法开启的扫描流程。
+     * <br>- 调用[stopScan]{@link ble.BleScanner.stopScan}可以停止该方法开启的扫描流程。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { Array<ScanFilter> } filters - 扫描BLE广播的过滤条件集合，符合过滤条件的设备会被上报。
-     *     - 若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。
-     *     - 围栏模式下（[ScanReportMode]{@link ble.ScanReportMode}设置为FENCE_SENSITIVITY_LOW或FENCE_SENSITIVITY_HIGH时），该参数不可
+     *     <br>- 若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。
+     *     <br>- 围栏模式下（[ScanReportMode]{@link ble.ScanReportMode}设置为FENCE_SENSITIVITY_LOW或FENCE_SENSITIVITY_HIGH时），该参数不可
      *     设置为null，需传入非空过滤器。
-     *     - 过滤器资源为所有应用共享，建议单个应用使用过滤器数量不超过3个，否则过滤器资源占满将导致开启扫描失败，返回2900009错误码。
+     *     <br>- 过滤器资源为所有应用共享，建议单个应用使用过滤器数量不超过3个，否则过滤器资源占满将导致开启扫描失败，返回2900009错误码。
      * @param { ScanOptions } [options] - 扫描的配置参数。不填写时使用默认配置。
-     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes:
@@ -3493,18 +3473,17 @@ declare namespace ble {
     startScan(filters: Array<ScanFilter>, options?: ScanOptions): Promise<void>;
 
     /**
-     * Starts scanning for specified BLE devices with filters.
+     * 发起BLE扫描流程。使用Promise异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Array<ScanFilter> | null } filters - Indicates the list of filters used to filter out specified devices.
-     *     If you do not want to use filter, set this parameter to {@code null}.
-     * @param { ScanOptions } [options] - Indicates the parameters for scanning and if the user does not assign a value,
-     *     the default value will be used. {@link ScanOptions#interval} set to 0,
-     *     and {@link ScanOptions#dutyMode} set to {@link SCAN_MODE_LOW_POWER}
-     *     and {@link ScanOptions#matchMode} set to {@link MATCH_MODE_AGGRESSIVE}.
+     * @param { Array<ScanFilter> | null } filters - 表示用于过滤指定设备的过滤条件集合。若不需要过滤，
+     *     该参数请设置为{@code null}。
+     * @param { ScanOptions } [options] - 表示扫描的配置参数。若不赋值，则使用默认值：
+     *     {@link ScanOptions#interval}为0、{@link ScanOptions#dutyMode}为{@link SCAN_MODE_LOW_POWER}、
+     *     {@link ScanOptions#matchMode}为{@link MATCH_MODE_AGGRESSIVE}。
      *     and {@link ScanOptions#phyType} set to {@link PHY_LE_ALL_SUPPORTED}.
      *     and {@link ScanOptions#reportMode} set to {@link ScanReportMode#NORMAL}.
-     * @returns { Promise<void> } Promise used to return the result.
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3525,11 +3504,11 @@ declare namespace ble {
     /**
      * 停止正在进行的BLE扫描。使用Promise异步回调。
      *
-     *  停止的扫描是由[startScan]{@link ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}触发的。
-     *  当应用不再需要扫描BLE设备时，需主动调用该方法停止扫描。
+     * <br>- 停止的扫描是由[startScan]{@link ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)}触发的。
+     * <br>- 当应用不再需要扫描BLE设备时，需主动调用该方法停止扫描。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
+     * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3548,11 +3527,11 @@ declare namespace ble {
      */
     stopScan(): Promise<void>;
     /**
-     * 订阅BLE设备扫描结果上报事件。使用Callback异步回调。
+     * 订阅BLE设备扫描结果上报事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLEDeviceFind' } type - 事件回调类型，支持的事件为'BLEDeviceFind'，表示BLE设备扫描结果上报事件。
-     *     当调用[startScan]{@link ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)} 后，开始BLE
+     *     <br>当调用[startScan]{@link ble.BleScanner.startScan(filters: Array<ScanFilter>, options?: ScanOptions)} 后，开始BLE
      *     扫描，若扫描到BLE设备，触发该事件。
      * @param { Callback<ScanReport> } callback - 指定订阅的回调函数，会携带扫描结果的集合。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -3571,10 +3550,10 @@ declare namespace ble {
     on(type: 'BLEDeviceFind', callback: Callback<ScanReport>): void;
 
     /**
-     * Subscribe BLE scan result.
+     * 订阅BLE扫描结果上报事件。使用callback异步回调。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<ScanReport> } callback - Callback used to listen for the scan result event.
+     * @param { Callback<ScanReport> } callback - 指定订阅的回调函数，会携带扫描结果的集合。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3591,12 +3570,12 @@ declare namespace ble {
     /**
      * 取消订阅BLE设备扫描结果上报事件。
      *
-     *  若不再需要扫描BLE设备，调用[stopScan]{@link ble.BleScanner.stopScan}方法后，需要调用此方法取消订阅。
+     * <br>- 若不再需要扫描BLE设备，调用[stopScan]{@link ble.BleScanner.stopScan}方法后，需要调用此方法取消订阅。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
      * @param { 'BLEDeviceFind' } type - 事件回调类型，支持的事件为'BLEDeviceFind'，表示BLE设备扫描结果上报事件。
      * @param { Callback<ScanReport> } [callback] - 指定取消订阅的回调函数通知。
-     *     若传参，则需与
+     *     <br>若传参，则需与
      *     [on('BLEDeviceFind')]{@link ble.BleScanner.on(type: 'BLEDeviceFind', callback: Callback<ScanReport>)}中的回调函数一
      *     致；若无传参，则取消订阅该type对应的所有回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
@@ -3615,10 +3594,10 @@ declare namespace ble {
     off(type: 'BLEDeviceFind', callback?: Callback<ScanReport>): void;
 
     /**
-     * Unsubscribe BLE scan result.
+     * 取消订阅BLE扫描结果上报事件。
      *
      * @permission ohos.permission.ACCESS_BLUETOOTH
-     * @param { Callback<ScanReport> } [callback] - Callback used to listen for the scan result event.
+     * @param { Callback<ScanReport> } [callback] - 指定取消订阅的回调函数通知。
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -3882,7 +3861,7 @@ declare namespace ble {
      */
     serviceUuid: string;
     /**
-     * 内容发生变化的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。
+     * 特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -3893,7 +3872,7 @@ declare namespace ble {
      */
     characteristicUuid: string;
     /**
-     * 特征值对应的数据内容。
+     * 特征值的数据内容。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -3927,7 +3906,7 @@ declare namespace ble {
    */
   interface CharacteristicReadRequest {
     /**
-     * client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * client端蓝牙设备地址。例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -3961,7 +3940,7 @@ declare namespace ble {
      */
     offset: int;
     /**
-     * client端需要读取的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。
+     * 特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -3996,7 +3975,7 @@ declare namespace ble {
    */
   interface CharacteristicWriteRequest {
     /**
-     * client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * client端蓝牙设备地址。例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4065,7 +4044,7 @@ declare namespace ble {
      */
     value: ArrayBuffer;
     /**
-     * client端需要写入的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。
+     * 特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4100,7 +4079,7 @@ declare namespace ble {
    */
   interface DescriptorReadRequest {
     /**
-     * client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * client端蓝牙设备地址。例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4134,7 +4113,7 @@ declare namespace ble {
      */
     offset: int;
     /**
-     * client端需要读取的描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。
+     * 描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4180,7 +4159,7 @@ declare namespace ble {
    */
   interface DescriptorWriteRequest {
     /**
-     * client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * client端蓝牙设备地址。例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4192,7 +4171,6 @@ declare namespace ble {
     deviceId: string;
     /**
      * client端写请求的标识符，server端回复时需填写相同的transId。
-     * 取值限定为整数。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4250,7 +4228,7 @@ declare namespace ble {
      */
     value: ArrayBuffer;
     /**
-     * client端需要写入的描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。
+     * 描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4296,7 +4274,7 @@ declare namespace ble {
    */
   interface ServerResponse {
     /**
-     * client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * client端蓝牙设备地址。例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4363,7 +4341,7 @@ declare namespace ble {
    */
   interface BLEConnectionChangeState {
     /**
-     * 对端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * 对端蓝牙设备地址。例如："11:22:33:44:55:66"。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4478,16 +4456,16 @@ declare namespace ble {
    */
   interface ScanResult {
     /**
-     * 扫描到的蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。
+     * 扫描到的蓝牙设备地址。例如："11:22:33:44:55:66"。
      *
      * 基于信息安全考虑，若应用开启扫描时没有在[ScanFilter]{@link ble.ScanFilter}中配置
      * [实际MAC地址]{@link @ohos.bluetooth.common:common.BluetoothAddressType}，则此处获取的设备地址为
      * [虚拟MAC地址]{@link @ohos.bluetooth.common:common.BluetoothAddressType}。
      *
-     *  若和该设备地址配对成功后，该地址不会变更。
-     *  若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
-     *  若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
-     *  若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方法。
+     * <br>- 若和该设备地址配对成功后，该地址不会变更。
+     * <br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。
+     * <br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。
+     * <br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId]{@link @ohos.bluetooth.access:access.addPersistentDeviceId}方法。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4566,7 +4544,7 @@ declare namespace ble {
     /**
      * 扫描到的设备制造商数据集合，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0xFF。若广播报文中携带设备制造商数据，则该字段有值，否则内容为undefined。
      *
-     *  Map的key表示制造商ID，value表示对应制造商数据的具体内容。
+     * <br>- Map的key表示制造商ID，value表示对应制造商数据的具体内容。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4580,7 +4558,7 @@ declare namespace ble {
     /**
      * 扫描到的设备服务数据集合，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x16。若广播报文中携带设备服务数据，则该字段有值，否则内容为undefined。
      *
-     *  Map的key表示服务UUID，value表示对应UUID服务的具体内容。
+     * <br>- Map的key表示服务UUID，value表示对应UUID服务的具体内容。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4619,8 +4597,8 @@ declare namespace ble {
     /**
      * 扫描到的设备广播数据集，从原始数据data字段中解析而来。
      *
-     *  Map的key表示广播数据类型，value表示对应数据类型的具体内容，如advertisingDataMap字段中key为0x0A的对应value含义为txPowerLevel值。
-     *  若广播报文中携带任意广播数据内容，则该字段有值，否则内容为undefined。
+     * <br>- Map的key表示广播数据类型，value表示对应数据类型的具体内容，如advertisingDataMap字段中key为0x0A的对应value含义为txPowerLevel值。
+     * <br>- 若广播报文中携带任意广播数据内容，则该字段有值，否则内容为undefined。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4681,7 +4659,7 @@ declare namespace ble {
     /**
      * 广播发送间隔。
      *
-     * 取值范围：[32, 16777215]，单位：slot（时间槽），一个slot代表0.625毫秒，默认值为1600。
+     * 取值范围：[32, 16777215]，单位：slot（时隙），一个slot代表0.625毫秒，默认值为1600。
      *
      * 其中传统广播的最大值是16384。
      *
@@ -4732,7 +4710,7 @@ declare namespace ble {
   /**
    * 描述BLE广播报文数据内容，也可以用作回复扫描请求的广播报文数据内容。支持传统广播和扩展广播，传统广播报文最大长度为31个字节，扩展广播报文最大长度由蓝牙芯片能力决定。若超出最大长度限制，会导致启动广播失败。
    *
-   *  传统广播模式下，若携带了所有参数，尤其是携带了广播名称（通过includeDeviceName或advertiseName进行设置），需要注意广播报文长度。
+   * <br>- 传统广播模式下，若携带了所有参数，尤其是携带了广播名称（通过includeDeviceName或advertiseName进行设置），需要注意广播报文长度。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @stagemodelonly
@@ -4923,7 +4901,7 @@ declare namespace ble {
    */
   interface AdvertisingDisableParams {
     /**
-     * 需要停止的广播标识。该值由[ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配。
+     * 需要启动的广播标识。该值由[ble.startAdvertising]{@link ble.startAdvertising}首次启动广播时分配。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -4988,7 +4966,7 @@ declare namespace ble {
      */
     manufactureId: int;
     /**
-     * 制造商特定的数据。
+     * 要携带的制造商数据内容。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -5012,7 +4990,7 @@ declare namespace ble {
    */
   interface ServiceData {
     /**
-     * 服务UUID。
+     * 要携带的服务UUID。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -5023,7 +5001,7 @@ declare namespace ble {
      */
     serviceUuid: string;
     /**
-     * 服务数据。
+     * 要携带的服务数据内容。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -5047,8 +5025,7 @@ declare namespace ble {
    */
   interface ScanFilter {
     /**
-     * 过滤该BLE设备地址的广播报文。例如："XX:XX:XX:XX:XX:XX"。若同时设置了address参数，
-     * 则以address参数为准，deviceId不生效。
+     * 过滤该BLE设备地址的广播报文。例如："11:22:33:44:55:66"。若同时设置了address参数，则以address参数为准，deviceId不生效。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -5072,8 +5049,8 @@ declare namespace ble {
      */
     address?: BluetoothAddress;
     /**
-     * 通过蓝牙设备地址解析密钥（Identity Resolving Key, IRK）过滤携带
-     * [可解析私有地址]{@link @ohos.bluetooth.common:common.BluetoothRawAddressType}的BLE广播报文。默认值为空，表示不按IRK过滤广播报文。
+     * 通过蓝牙设备地址解析密钥（Identity Resolving Key, IRK）过滤携带可解析私有地址(
+     * [BluetoothRawAddressType]{@link @ohos.bluetooth.common:common.BluetoothRawAddressType})的BLE广播报文。
      *
      * 蓝牙设备的可解析私有地址会随时间变化，若已知该设备的IRK和Public类型地址或者Static Random类型的地址，即可过滤同一个蓝牙设备在不同时间发出的BLE广播报文。
      *
@@ -5238,8 +5215,8 @@ declare namespace ble {
     /**
      * 扫描结果上报的延迟时间，单位：ms，默认值为0。搭配[ScanReportMode]{@link ble.ScanReportMode}使用。
      *
-     * 在常规或围栏扫描上报模式下，该值不生效，扫描到符合过滤条件的广播报文后立即上报。
-     * 在批量扫描上报模式下，该值生效，扫描到符合过滤条件的广播报文后，会存入缓存队列，延迟上报。若不设置该值或设置在
+     * <br>- 在常规或围栏扫描上报模式下，该值不生效，扫描到符合过滤条件的广播报文后立即上报。
+     * <br>- 在批量扫描上报模式下，该值生效，扫描到符合过滤条件的广播报文后，会存入缓存队列，延迟上报。若不设置该值或设置在
      * [0, 5000)范围内，蓝牙子系统会默认设置延迟时间为5000ms。延迟时间内，若符合过滤条件的广播报文数量超过硬件缓存能力，蓝牙子系统会提前上报扫描结果。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
@@ -5423,8 +5400,7 @@ declare namespace ble {
     /**
      * 该特征值是否存在扩展属性。
      *
-     * true表示存在扩展属性，即该特征值关联了特征值扩展属性描述符（UUID：00002900-0000-1000-8000-00805f9b34fb），用于定义附加的特征值属性（如可靠写入等）；false表示不存在扩展属性。默认
-     * 值为false。
+     * true表示存在扩展属性；false表示不存在扩展属性。默认值为false。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -5647,7 +5623,7 @@ declare namespace ble {
   }
 
   /**
-   * Describes the configuration of scan enhance mode.
+   * 描述扫描增强模式的配置。
    *
    * @syscap SystemCapability.Communication.Bluetooth.Core
    * @systemapi
@@ -5689,7 +5665,6 @@ declare namespace ble {
   interface CongestionChangeState {
     /**
      * 对端设备地址。
-     *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5930,9 +5905,9 @@ declare namespace ble {
     /**
      * 批量扫描上报模式。
      *
-     *  该模式需要使用[BleScanner]{@link ble.BleScanner}类下的接口发起扫描。
-     *  该模式可通过降低蓝牙芯片上报扫描结果频率，使系统更长时间地保持在休眠状态，从而降低整机功耗。
-     *  该模式下，扫描到符合过滤条件的BLE广播报文后不会立刻上报，需要缓存一段时间（[ScanOptions]{@link ble.ScanOptions}中的interval字段）后上报。
+     * <br>- 该模式需要使用[BleScanner]{@link ble.BleScanner}类下的接口发起扫描。
+     * <br>- 该模式可通过降低蓝牙芯片上报扫描结果频率，使系统更长时间地保持在休眠状态，从而降低整机功耗。
+     * <br>- 该模式下，扫描到符合过滤条件的BLE广播报文后不会立刻上报，需要缓存一段时间（[ScanOptions]{@link ble.ScanOptions}中的interval字段）后上报。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -5944,10 +5919,10 @@ declare namespace ble {
     /**
      * 低灵敏度围栏上报模式。
      *
-     *  围栏模式表示只在广播进入或离开围栏时上报。
-     *  扫描到的广播信号强度高且广播数量多时，可进入低灵敏度围栏。
-     *  首次扫描到广播即进入围栏，触发一次上报。
-     *  一段时间内扫描不到广播即离开围栏，触发一次上报。
+     * <br>- 围栏模式表示只在广播进入或离开围栏时上报。
+     * <br>- 扫描到的广播信号强度高且广播数量多时，可进入低灵敏度围栏。
+     * <br>- 首次扫描到广播即进入围栏，触发一次上报。
+     * <br>- 一段时间内扫描不到广播即离开围栏，触发一次上报。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -5960,10 +5935,10 @@ declare namespace ble {
     /**
      * 高灵敏度围栏上报模式。
      *
-     *  围栏模式表示只在广播进入或离开围栏时上报。
-     *  扫描到的广播信号强度低且广播数量少时，可进入高灵敏度围栏。
-     *  首次扫描到广播即进入围栏，触发一次上报。
-     *  一段时间内扫描不到广播即离开围栏，触发一次上报。
+     * <br>- 围栏模式表示只在广播进入或离开围栏时上报。
+     * <br>- 扫描到的广播信号强度低且广播数量少时，可进入高灵敏度围栏。
+     * <br>- 首次扫描到广播即进入围栏，触发一次上报。
+     * <br>- 一段时间内扫描不到广播即离开围栏，触发一次上报。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -6000,6 +5975,8 @@ declare namespace ble {
     /**
      * 当不再扫描到符合过滤条件的BLE广播报文时，触发上报，只搭配围栏上报模式使用。
      *
+     * **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。
+     *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
      * @crossplatform
@@ -6011,6 +5988,8 @@ declare namespace ble {
     /**
      * 扫描到符合过滤条件的BLE广播报文时，以[ScanOptions]{@link ble.ScanOptions}中的interval字段为周期触发上报，只搭配批量上报模式（
      * [BATCH]{@link ble.ScanReportMode}）使用。
+     *
+     * **原子化服务API**：从API version 19开始，该接口支持在原子化服务中使用。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -6092,7 +6071,7 @@ declare namespace ble {
     /**
      * 高速率模式，传输数据速度快，但功耗多。
      *
-     *  当需要快速传输大量数据时应采用该连接参数，传输完成后，应请求BALANCED连接参数，以减少功耗。
+     * <br>- 当需要快速传输大量数据时应采用该连接参数，传输完成后，应请求BALANCED连接参数，以减少功耗。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @stagemodelonly
@@ -6190,7 +6169,7 @@ declare namespace ble {
      */
     BLE_SCAN_ENHANCE_MODE_BALANCED = 0,
     /**
-     * 尽量保障扫描性能，对蓝牙其他业务性能有一定影响。
+     * 扫描性能有所提升，对蓝牙其他业务性能有轻微影响。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -6200,7 +6179,7 @@ declare namespace ble {
      */
     BLE_SCAN_ENHANCE_MODE_MEDIUM = 1,
     /**
-     * 优先保障扫描速度，对蓝牙其他业务有一定影响。
+     * 尽量保障扫描性能，对蓝牙其他业务性能有一定影响。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi
@@ -6210,7 +6189,7 @@ declare namespace ble {
      */
     BLE_SCAN_ENHANCE_MODE_FAST = 2,
     /**
-     * 全力保障扫描速度，对蓝牙其他业务有较大影响。
+     * 全力保障扫描性能，对蓝牙其他业务性能有较大影响。
      *
      * @syscap SystemCapability.Communication.Bluetooth.Core
      * @systemapi

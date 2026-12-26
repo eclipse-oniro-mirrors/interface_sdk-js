@@ -308,6 +308,56 @@ declare namespace vpn {
   function getConnectedVpnAppInfo(): Promise<Array<string>>;
 
   /**
+   * Gets information about all authorized VPN apps. This API uses a promise to return the result.
+   * The query is scoped to the local device user that the calling app process belongs to.
+   * The result includes connected and disconnected authorized VPN apps, with one entry per bundle name.
+   *
+   * @permission ohos.permission.MANAGE_VPN
+   * @returns { Promise<Array<VpnAppInfo>> } Promise used to return the list of VPN app information.
+   *     The array is empty if no apps match.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 19900002 - System internal error.
+   * @syscap SystemCapability.Communication.NetManager.Vpn
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getVpnAppInfoList(): Promise<Array<VpnAppInfo>>;
+
+  /**
+   * Information about an authorized VPN app.
+   *
+   * @syscap SystemCapability.Communication.NetManager.Vpn
+   * @systemapi Hide this for inner system use.
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export interface VpnAppInfo {
+    /**
+     * Bundle name of the VPN app.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Vpn
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bundleName: string;
+
+    /**
+     * Whether the VPN app is connected.
+     * The value is true if the app has at least one established VPN connection and false if it has none.
+     *
+     * @syscap SystemCapability.Communication.NetManager.Vpn
+     * @systemapi Hide this for inner system use.
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isConnected: boolean;
+  }
+
+  /**
    * VPN connection object. Before calling the methods of **VpnConnection**, you must create a VPN connection object
    * through [vpn.createVpnConnection]{@link vpn.createVpnConnection}.
    *

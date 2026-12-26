@@ -388,7 +388,7 @@ export declare class RectShape extends BaseShape<RectShape> {
    * 设置矩形形状的圆角半径，设置后各角圆弧宽高相等（圆形弧）。与radiusWidth/radiusHeight分别设置圆弧宽高（允许椭圆弧）不同，radius可通过数组分别指定四个角的圆角半径值；需要圆形圆角时使用radius，需要
    * 椭圆形圆角时使用radiusWidth和radiusHeight。
    *
-   * @param { number | string | Array<number | string> } radius - 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。
+   * @param { number | string | Array<number | string> } radius - 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、右下、左下的圆角半径。
    *     <br> 类型为number时取值范围是[0, +∞)，string时是[Length]{@link Length}。
    *     <br>单位：vp
    *     <br>取值为异常值时按照0vp处理。
@@ -462,7 +462,7 @@ export declare class AnimatableRectShape extends BaseShape<AnimatableRectShape> 
    * 设置矩形边框圆角的半径。设置后，每个角的弧宽和弧高相等（圆弧）。
    *
    * @param { number | string | Array<number | string> } radius - 矩形形状的圆角半径。仅接受数组的前四个元素，
-   *     分别为矩形左上、右上、左下、右下的圆角半径。
+   *     分别为矩形左上、右上、右下、左下的圆角半径。
    *     <br>若类型为number，有效值范围为[0, +∞)，若类型为string，该值必须符合[Length]{@link Length}类型规范。
    *     <br>单位：vp。
    *     <br>取值为异常值时按照0vp处理。

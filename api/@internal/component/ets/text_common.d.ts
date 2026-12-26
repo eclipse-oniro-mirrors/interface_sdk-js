@@ -2206,6 +2206,7 @@ declare interface FontWeightConfigs {
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
+ * @form [since 26.1.0]
  * @atomicservice
  * @since 20 dynamic
  */
@@ -2217,6 +2218,7 @@ declare class ShaderStyle {}
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
+ * @form [since 26.1.0]
  * @atomicservice
  * @since 20 dynamic
  */
@@ -2230,6 +2232,7 @@ declare class LinearGradientStyle extends ShaderStyle {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice
    * @since 20 dynamic
    */
@@ -2241,6 +2244,7 @@ declare class LinearGradientStyle extends ShaderStyle {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice
    * @since 20 dynamic
    */
@@ -2253,6 +2257,7 @@ declare class LinearGradientStyle extends ShaderStyle {
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
+ * @form [since 26.1.0]
  * @atomicservice
  * @since 20 dynamic
  */
@@ -2264,6 +2269,7 @@ declare class RadialGradientStyle extends ShaderStyle {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice
    * @since 20 dynamic
    */
@@ -2275,6 +2281,7 @@ declare class RadialGradientStyle extends ShaderStyle {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice
    * @since 20 dynamic
    */
@@ -2287,6 +2294,7 @@ declare class RadialGradientStyle extends ShaderStyle {
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
+ * @form [since 26.1.0]
  * @atomicservice
  * @since 20 dynamic
  */
@@ -2298,6 +2306,7 @@ declare class ColorShaderStyle extends ShaderStyle {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice
    * @since 20 dynamic
    */
@@ -2309,6 +2318,7 @@ declare class ColorShaderStyle extends ShaderStyle {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
+   * @form [since 26.1.0]
    * @atomicservice
    * @since 20 dynamic
    */

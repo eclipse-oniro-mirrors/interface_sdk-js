@@ -517,7 +517,7 @@ declare namespace usbManager {
    * >
    * > 在USB编程中，claim interface是一个常见操作，指的是应用请求操作系统将某个USB接口从内核驱动中释放并交由用户空间程序控制。
    * 
-   * > 下面用到的claim通信接口都表示claim interface操作。
+   * > 下面提到的claim相关接口都表示claim interface操作。
    *
    * @param { USBDevicePipe } pipe - 用于确定总线地址和设备地址，需要调用[connectDevice]{@link usbManager.connectDevice}获取。
    * @param { USBInterface } iface - 用于确定需要获取控制的接口对象，需要调用[getDevices]{@link usbManager.getDevices}获取设备信息并通过id确定唯一接口。
@@ -673,7 +673,7 @@ declare namespace usbManager {
    *     体设备和控制请求类型设置。
    * @param { number } [timeout] - 超时时间（单位：毫秒），可选参数，指定时间内等待控制传输完成，若在指定时间内传输完成则正常返回，否则返回超时；默认值为0，表示无限等待直到传输完成。
    *     传入负数时抛出参数错误异常。用户按需选择。
-   * @returns { Promise<number> } Promise对象，获取传输或接收到的数据块大小。失败返回其他错误码如下：
+   * @returns { Promise<number> } Promise对象，返回传输或接收到的数据块大小。失败返回其他错误码如下：
    *     <br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *
@@ -695,7 +695,7 @@ declare namespace usbManager {
    *     类型请参考USB协议规范，根据具体设备和控制请求类型设置。
    * @param { int } [timeout] - 超时时间（单位：毫秒），可选参数，指定时间内等待控制传输完成，若在指定时间内传输完成则正常返回，否则返回超时；默认值为0，表示无限等待直到传输完成。
    *     传入负数时抛出参数错误异常。用户按需选择。
-   * @returns { Promise<int> } Promise对象，获取传输或接收到的数据块大小。失败返回其他错误码如下：
+   * @returns { Promise<int> } Promise对象，返回传输或接收到的数据块大小。失败返回其他错误码如下：
    *     <br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *
@@ -727,7 +727,7 @@ declare namespace usbManager {
    * @param { Uint8Array } buffer - 用于写入或读取数据的缓冲区，数组长度即为缓冲区大小。用于批量传输时写入或读取数据。
    * @param { int } [timeout] - 超时时间（单位：毫秒），可选参数，指定时间内等待批量传输完成，若在指定时间内传输完成则正常返回，否则返回超时；默认值为0，表示无限等待直到传输完成。
    *     传入负数时抛出参数错误异常。用户按需选择。
-   * @returns { Promise<int> } Promise对象，获取传输或接收到的数据块大小。失败返回其他错误码如下：
+   * @returns { Promise<int> } Promise对象，返回传输或接收到的数据块大小。失败返回其他错误码如下：
    *     <br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *

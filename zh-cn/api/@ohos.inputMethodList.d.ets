@@ -26,7 +26,7 @@
  * <br>本模块与输入法框架其他模块的关系如下：
  * <br>
  * <br>- [@ohos.inputMethod]{@link @ohos.inputMethod:inputMethod}：面向普通前台应用，提供输入法的控制与管理能力（如显示/隐藏软键盘、切换输入法等），可通过程序化接口
- * `switchInputMethod`切换输入法，适用于无需交互式选择界面的场景。
+ * `switchInputMethod()`切换输入法，适用于无需交互式选择界面的场景。
  * <br>- [@ohos.inputMethodEngine]{@link @ohos.inputMethodEngine:inputMethodEngine}：面向输入法应用，提供创建软键盘窗口、插入/删除字符等输入法服务端能力。
  * <br>- @ohos.inputMethodList（本模块）：面向系统应用和输入法应用，提供可视化的输入法切换列表弹窗控件，适用于需要交互式选择界面的场景。
  * <br>
@@ -203,7 +203,7 @@ export interface Pattern {
  * <br>使用后效果：调用此控件后，将弹出输入法切换列表弹窗。用户在弹窗中选择输入法后，系统将切换到指定的输入法；若用户选择了默认输入法的模式选项，系统将按指定模式显示键盘布局。
  * <br>
  * <br>相似接口差异点及选取原则：与[inputMethod.switchInputMethod]{@link @ohos.inputMethod:inputMethod.switchInputMethod}接口相比，本控件提供了可视化的输入
- * 法选择界面，适用于需要交互式选择界面的场景；switchInputMethod接口适用于程序化切换输入法的场景，无需用户手动选择。
+ * 法选择界面，适用于需要交互式选择界面的场景；switchInputMethod()接口适用于程序化切换输入法的场景，无需用户手动选择。
  * <br>
  * <br>使用限制：本组件仅系统应用和输入法应用可调用，patternOptions参数仅系统预置输入法支持。
  * 

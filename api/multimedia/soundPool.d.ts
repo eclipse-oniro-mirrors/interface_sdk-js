@@ -359,8 +359,8 @@ export declare interface SoundPool {
    * @param {PlayParameters} params - Playback parameters.
    * @param {AsyncCallback<int>} callback - Callback used to return the audio stream ID. A valid value must be greater
    *     than 0.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -375,8 +375,8 @@ export declare interface SoundPool {
    * @param {int} soundID - Sound ID, which is obtained by calling **load()**.
    * @param {AsyncCallback<int>} callback - Callback used to return the audio stream ID. A valid value must be greater
    *     than 0.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -390,8 +390,8 @@ export declare interface SoundPool {
    * @param {int} soundID - Sound ID, which is obtained by calling **load()**.
    * @param {PlayParameters} params - Playback parameters.
    * @returns {Promise<int>} Promise used to return the audio stream ID. A valid value must be greater than 0
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -405,8 +405,8 @@ export declare interface SoundPool {
    * @param {int} streamID - Audio stream ID, which is obtained by calling **play()**.
    * @param {AsyncCallback<void>} callback - Callback function. If the operation is successful, **err** is
    *     **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -419,8 +419,8 @@ export declare interface SoundPool {
    *
    * @param {int} streamID - Audio stream ID, which is obtained by calling **play()**.
    * @returns {Promise<void>} Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -437,8 +437,8 @@ export declare interface SoundPool {
    *     floating-point number, only the integer part is used.
    * @param {AsyncCallback<void>} callback - Callback function. If the operation is successful, **err** is
    *     **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -454,8 +454,8 @@ export declare interface SoundPool {
    *     of times the content is actually played is the value of **loop** plus 1.<br>If this parameter is set to a
    *     floating-point number, only the integer part is used.
    * @returns {Promise<void>} Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -471,8 +471,8 @@ export declare interface SoundPool {
    *     or equal to 0.
    * @param {AsyncCallback<void>} callback - Callback function. If the operation is successful, **err** is
    *     **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -487,8 +487,8 @@ export declare interface SoundPool {
    * @param {int} priority - Priority. The value **0** means the lowest priority. The value is an integer greater than
    *     or equal to 0.
    * @returns {Promise<void>} Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -503,8 +503,8 @@ export declare interface SoundPool {
    * @param {audio.AudioRendererRate} rate - Playback rate.
    * @param {AsyncCallback<void>} callback - Callback function. If the operation is successful, **err** is
    *     **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -518,8 +518,8 @@ export declare interface SoundPool {
    * @param {int} streamID - Audio stream ID, which is obtained by calling **play()**.
    * @param {audio.AudioRendererRate} rate - Playback rate.
    * @returns {Promise<void>} Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -536,8 +536,8 @@ export declare interface SoundPool {
    *     volume for the right channel does not take effect. The volume set for the left channel is used.
    * @param {AsyncCallback<void>} callback - Callback function. If the operation is successful, **err** is
    *     **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by callback.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by callback.
    * @throws { BusinessError } 5400105 - Service died. Return by callback.
    * @syscap SystemCapability.Multimedia.Media.SoundPool
@@ -553,8 +553,8 @@ export declare interface SoundPool {
    * @param {double} rightVolume - Volume of the right channel. The value range is [0.0, 1.0]. Currently, setting the
    *     volume for the right channel does not take effect. The volume set for the left channel is used.
    * @returns {Promise<void>} Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed. Return by promise.
+   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+   *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 5400102 - Operation not allowed. Return by promise.
    * @throws { BusinessError } 5400105 - Service died. Return by promise.
    * @syscap SystemCapability.Multimedia.Media.SoundPool

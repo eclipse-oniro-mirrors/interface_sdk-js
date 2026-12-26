@@ -312,8 +312,9 @@ export declare function Gauge(
  * @param { CustomBuilder } [content_] - 子组件。
  * @returns { GaugeAttribute }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @unpublished
  * @stagemodelonly
- * @since 26.0.0 staticonly
+ * @since 26.0.1 staticonly
  * @noninterop
  */
 @Builder

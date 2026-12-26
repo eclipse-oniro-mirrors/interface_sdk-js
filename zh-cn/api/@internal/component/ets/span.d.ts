@@ -100,7 +100,7 @@ declare class BaseSpan<T> extends CommonMethod<T> {
   textBackgroundStyle(style: TextBackgroundStyle): T;
 
   /**
-   * 设置Span基线的偏移量，适用于上下标排版、混合字号文本对齐微调等场景。此属性与父组件的baselineOffset是共存的。未通过该接口设置时，默认偏移量为0。
+   * 设置Span基线的偏移量，适用于上下标排版、混合字号文本对齐微调等场景。此属性与父组件的baselineOffset属性同时生效，互不影响。未通过该接口设置时，默认偏移量为0。
    *
    * @param { LengthMetrics } value - 设置Span基线的偏移量，设置该值为百分比时，按默认值显示。
    *     <br>正数内容向上偏移，负数向下偏移。
@@ -121,8 +121,6 @@ declare class BaseSpan<T> extends CommonMethod<T> {
  * 不同样式的场景，如不同字体颜色的文本、添加装饰线或阴影效果等。
  *
  * > **说明：**
- * >
- * > - 该组件从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
  * >
  * > - 该组件从API version 10开始支持继承父组件Text的属性，即如果子组件未设置属性且父组件设置属性，则继承父组件设置的属性。支持继承的属性仅包括：fontColor、fontSize、fontStyle、
  * > fontWeight、decoration、letterSpacing、textCase、fontFamily、textShadow。
@@ -313,6 +311,12 @@ declare class SpanAttribute extends BaseSpan<SpanAttribute> {
   /**
    * 设置文本装饰线样式及其颜色。未通过该接口设置时，默认装饰线类型为TextDecorationType.None（无装饰线），颜色为Color.Black（黑色），样式为TextDecorationStyle.SOLID（实线）。
    *
+   * > **说明：**
+   * >
+   * > 当文字的下边缘轮廓与装饰线位置相交时，会触发下划线避让规则，下划线将在这些字符处避让文字。常见"gjyqp"等英文字符。
+   * >
+   * > 当文本装饰线的颜色设置为Color.Transparent时，装饰线颜色将跟随每行第一个字的字体颜色。当文本装饰线的颜色设置为透明色16进制对应值"#00FFFFFF"时，装饰线颜色设置为透明色。
+   *
    * @param { object } value - 文本装饰线样式对象。
    *     <br>**说明：**
    *     <br>style参数不支持卡片能力。 [since 7 - 11]
@@ -329,7 +333,7 @@ declare class SpanAttribute extends BaseSpan<SpanAttribute> {
   decoration(value: DecorationStyleInterface): SpanAttribute;
 
   /**
-   * 设置文本字符间距。取值小于0，字符聚集重叠，取值大于0且随着数值变大，字符间距越来越大，稀疏分布。适用于标题排版、标签文字等需要调整字符紧凑度或稀疏度的场景。string类型支持number类型取值的字符串形式，可以附带单位，例如
+   * 设置文本字符间距。未通过该接口设置时，文本字符间距默认为0。取值小于0，字符聚集重叠，取值大于0且随着数值变大，字符间距越来越大，文本呈稀疏分布。适用于标题排版、标签文字等需要调整字符紧凑度或稀疏度的场景。string类型支持number类型取值的字符串形式，可以附带单位，例如
    * "10"、"10fp"。
    *
    * @param { number | string } value - 文本字符间距。
@@ -411,8 +415,6 @@ declare class SpanAttribute extends BaseSpan<SpanAttribute> {
  * 不同样式的场景，如不同字体颜色的文本、添加装饰线或阴影效果等。
  *
  * > **说明：**
- * >
- * > - 该组件从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
  * >
  * > - 该组件从API version 10开始支持继承父组件Text的属性，即如果子组件未设置属性且父组件设置属性，则继承父组件设置的属性。支持继承的属性仅包括：fontColor、fontSize、fontStyle、
  * > fontWeight、decoration、letterSpacing、textCase、fontFamily、textShadow。

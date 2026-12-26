@@ -23,8 +23,6 @@
  *
  * > **说明：**
  * >
- * > - 该组件从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
- * >
  * > - 该组件仅支持与系统浏览器配合使用。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -77,8 +75,6 @@ declare class HyperlinkAttribute extends CommonMethod<HyperlinkAttribute> {
  * 超链接组件，支持文本和图片两种展示形式，在组件宽高范围内点击可实现跳转到指定网页。适用于应用内打开外部网页链接的场景，该组件仅支持与系统浏览器配合使用。
  *
  * > **说明：**
- * >
- * > - 该组件从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
  * >
  * > - 该组件仅支持与系统浏览器配合使用。
  *

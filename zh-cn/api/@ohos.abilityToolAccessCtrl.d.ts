@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @file 工具访问控制
  * @kit AbilityKit
@@ -1252,9 +1253,13 @@ declare namespace abilityToolAccessCtrl {
    * @returns { Promise<ControlAppStatusResult[]> } Promise对象，返回控制权限状态结果列表，与输入列表顺序一一对应。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 24010000 - Invalid parameter. appInfo is empty, bundleName is invalid, etc.
-   * @throws { BusinessError } 24010001 - Service is abnormal. possible cause: IPC failed.
-   * @throws { BusinessError } 24010002 - Common internal error. possible cause: dependent service unavailable,
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 24010000 - Invalid parameter. AppInfo is empty, bundleName is invalid, etc.
+   * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
+   * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
    *     resource access failure, etc.
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -1273,10 +1278,14 @@ declare namespace abilityToolAccessCtrl {
    * @returns { Promise<ControlAppStatusResult[]> } Promise对象，返回控制权限状态结果列表，与输入列表顺序一一对应。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 24010000 - Invalid parameter. context is invalid, appInfo is empty,
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 24010000 - Invalid parameter. Context is invalid, appInfo is empty,
    *     bundleName is invalid, etc.
-   * @throws { BusinessError } 24010001 - Service is abnormal. possible cause: IPC failed.
-   * @throws { BusinessError } 24010002 - Common internal error. possible cause: dependent service unavailable,
+   * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
+   * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
    *     resource access failure, etc.
    * @syscap SystemCapability.Security.Asset
    * @FaAndStageModel
@@ -1310,6 +1319,10 @@ declare namespace abilityToolAccessCtrl {
    * @permission ohos.permission.CONTROL_DEVICE
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
    * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
    *     resource access failure, etc.
@@ -1328,7 +1341,11 @@ declare namespace abilityToolAccessCtrl {
    * @param { ResultCallback } callback - 用于接收模拟点击操作结果的回调函数。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 24010000 - Invalid parameter. callback is invalid.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 24010000 - Invalid parameter. Callback is invalid.
    * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
    * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
    *     resource access failure, etc.

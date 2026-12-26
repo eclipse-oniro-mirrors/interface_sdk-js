@@ -218,7 +218,7 @@ declare namespace promptAction {
      * For details, see the description of **bottom**.<br>
      * **NOTE**<br>
      * The figure below shows the position of the toast in different alignment modes.<br>
-     * ![en-us_image_0001](figures/toast_alignment.PNG)<br>
+     * ![en-us_image_0001](docroot://reference/apis-arkui/figures/toast_alignment.PNG)<br>
      * The text display of the toast is always left-aligned; other alignment modes are not supported.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1702,6 +1702,20 @@ declare namespace promptAction {
      * @since 18 dynamic
      */
     backgroundBlurStyle?: BlurStyle;
+
+    /**
+     * Adds a color filter effect to the dialog content. The color filter transforms
+     * pixels through a 4x5 color matrix, which can be used to implement visual effects
+     * such as eye-care mode and color temperature adjustment.
+     * The value is a [ColorFilter] object.
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 26.1.0 dynamic
+     */
+    colorFilterEffect?: ColorFilter;
   }
   /**
    * Describes the action menu response result.

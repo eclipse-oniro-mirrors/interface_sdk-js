@@ -596,6 +596,35 @@ declare namespace notificationSubscribe {
   function distributeOperation(hashcode: string, operationInfo?: OperationInfo): Promise<void>;
 
   /**
+   * Triggers a user reply to the application. This API uses a promise to return the result.
+   *
+   * @permission ohos.permission.NOTIFICATION_CONTROLLER
+   * @param { string } operationName - Operation name. Currently, only **com.ohos.liveview.userReply** is
+   *     supported.
+   * @param { string } hashcode - Unique notification ID. It is the value of **hashCode** in the
+   *     [NotificationRequest]{@link ./notification/notificationRequest:NotificationRequest} object of
+   *     [SubscribeCallbackData]{@link ./notification/notificationSubscriber:SubscribeCallbackData} used in the
+   *     [onConsume]{@link ./notification/notificationSubscriber:NotificationSubscriber.onConsume} callback.
+   * @param { OperationInfo } operationInfo - Operation information.
+   * @returns { Promise<void> } Promise that returns no value.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 1600001 - Internal error. Possible causes: 1. The notification service is stopping or
+   *     running out of memory. 2. The time service is unavailable, so the timeout for the reply could not be scheduled.
+   * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
+   * @throws { BusinessError } 1600003 - Failed to connect to the service.
+   * @throws { BusinessError } 1600007 - The notification does not exist.
+   * @throws { BusinessError } 1600010 - Reply operation failed.
+   * @throws { BusinessError } 1600021 - Reply operation timed out.
+   * @syscap SystemCapability.Notification.Notification
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function triggerUserReply(operationName: string, hashcode: string, operationInfo: OperationInfo): Promise<void>;
+
+  /**
    * Describes the 
    * [cross-device collaboration](docroot://notification/notification-glossary.md#cross-device-collaboration) operation 
    * information.

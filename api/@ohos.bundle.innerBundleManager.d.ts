@@ -61,6 +61,9 @@ declare namespace innerBundleManager {
    * > [getLauncherAbilityInfo]{@link @ohos.bundle.launcherBundleManager:launcherBundleManager.getLauncherAbilityInfo}
    * > instead.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
    * @param { number } userId - User ID. The value must be greater than or equal to 0.
@@ -84,6 +87,9 @@ declare namespace innerBundleManager {
    * > This API has been supported since API version 8 and deprecated since API version 9. You are advised to use
    * > [getLauncherAbilityInfo]{@link @ohos.bundle.launcherBundleManager:launcherBundleManager.getLauncherAbilityInfo}
    * > instead.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { string } bundleName - Bundle name.
@@ -193,6 +199,9 @@ declare namespace innerBundleManager {
    * > [getAllLauncherAbilityInfo]{@link @ohos.bundle.launcherBundleManager:launcherBundleManager.getAllLauncherAbilityInfo}
    * > instead.
    *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
+   *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { number } userId - User ID. The value must be greater than or equal to 0.
    * @param { AsyncCallback<Array<LauncherAbilityInfo>> } callback - Callback used to return an array of the launcher
@@ -213,6 +222,9 @@ declare namespace innerBundleManager {
    * > This API has been supported since API version 8 and deprecated since API version 9. You are advised to use
    * > [getAllLauncherAbilityInfo]{@link @ohos.bundle.launcherBundleManager:launcherBundleManager.getAllLauncherAbilityInfo}
    * > instead.
+   *
+   * To query information for other local accounts, the permission
+   * ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS must also be granted.
    *
    * @permission ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
    * @param { number } userId - User ID. The value must be greater than or equal to 0.

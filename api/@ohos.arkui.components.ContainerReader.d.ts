@@ -19,8 +19,8 @@
  */
 import { Size } from './arkui/Graphics';
 /**
- * Defines the configuration options for the **ContainerReader** component, used to specify parameters for reading 
- * container size and obtaining breakpoint values. The component size and breakpoint values cannot be changed through 
+ * Defines the configuration options for the **ContainerReader** component, used to specify parameters for reading
+ * container size and obtaining breakpoint values. The component size and breakpoint values cannot be changed through
  * this parameter.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -33,11 +33,11 @@ import { Size } from './arkui/Graphics';
 export interface ContainerReaderInfo {
   /**
    * Size of the **ContainerReader** component, used for layout analysis and breakpoint calculation.
-   * 
+   *
    * Note:
-   * 
-   * This parameter supports two-way binding through 
-   * [!!](docroot://ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters). 
+   *
+   * This parameter supports two-way binding through
+   * [!!](docroot://ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).
    * After binding, when the component size value changes, the bound variable of **size** automatically updates.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -49,14 +49,14 @@ export interface ContainerReaderInfo {
    */
   size: Size;
   /**
-   * Width breakpoint of the container, which is the obtained width breakpoint enum value of the **ContainerReader** 
+   * Width breakpoint of the container, which is the obtained width breakpoint enum value of the **ContainerReader**
    * component.
-   * 
+   *
    * Note:
-   * 
-   * This parameter supports two-way binding through 
-   * [!!](docroot://ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters). 
-   * After binding, when the component width breakpoint value changes, the bound variable of **widthBreakpoint** 
+   *
+   * This parameter supports two-way binding through
+   * [!!](docroot://ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).
+   * After binding, when the component width breakpoint value changes, the bound variable of **widthBreakpoint**
    * automatically updates.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -68,14 +68,14 @@ export interface ContainerReaderInfo {
    */
   widthBreakpoint?: WidthBreakpoint;
   /**
-   * Height breakpoint of the container, which is the height breakpoint enum value of the **ContainerReader** component 
+   * Height breakpoint of the container, which is the height breakpoint enum value of the **ContainerReader** component
    * under different aspect ratio thresholds.
-   * 
+   *
    * Note:
-   * 
-   * This parameter supports two-way binding through 
-   * [!!](docroot://ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters). 
-   * After binding, when the component height breakpoint value changes, the bound variable of **heightBreakpoint** 
+   *
+   * This parameter supports two-way binding through
+   * [!!](docroot://ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).
+   * After binding, when the component height breakpoint value changes, the bound variable of **heightBreakpoint**
    * automatically updates.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -89,7 +89,7 @@ export interface ContainerReaderInfo {
 }
 
 /**
- * Defines the breakpoint configuration options, which are used to specify threshold parameters for container size 
+ * Defines the breakpoint configuration options, which are used to specify threshold parameters for container size
  * analysis.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -102,11 +102,11 @@ export interface ContainerReaderInfo {
 export interface BreakpointOptions {
   /**
    * Array of width breakpoint values. The array must be monotonically increasing.
-   * 
+   *
    * Default value: **[320, 600, 840, 1440]**, in vp, consistent with the default window width breakpoints.
-   * 
+   *
    * Note:
-   * 
+   *
    * A maximum of 5 breakpoints are supported, meaning the maximum array length is 4.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -120,11 +120,11 @@ export interface BreakpointOptions {
   /**
    * Array of height breakpoint values. The height breakpoint value is the ratio of the component's height to its width.
    * No unit. The array must be monotonically increasing.
-   * 
+   *
    * Default value: **[0.8, 1.2]**, consistent with the default window height breakpoints.
-   * 
+   *
    * Note:
-   * 
+   *
    * A maximum of 3 breakpoints are supported, meaning the maximum array length is 2.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -139,31 +139,31 @@ export interface BreakpointOptions {
 
 /**
  * **ContainerReader** is a container breakpoint component used to obtain breakpoint information based on container size
- * in dynamic scenarios and perform responsive layout. This component returns the container's size and breakpoint in 
- * real time through 
+ * in dynamic scenarios and perform responsive layout. This component returns the container's size and breakpoint in
+ * real time through
  * [two-way binding](docroot://ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters),
  * enabling you to create and lay out components based on container size.
- * 
+ *
  * > **NOTE**
  * >
- * > - To use **ContainerReader**, the parent component of **ContainerReader** should not rely on its child components 
+ * > - To use **ContainerReader**, the parent component of **ContainerReader** should not rely on its child components
  * > to determine its own size.
  * >
- * > - Container breakpoints determine height and width breakpoint values based on the component's own actual size and 
- * > breakpoint threshold array. The component size and breakpoint information only apply to the current component and 
+ * > - Container breakpoints determine height and width breakpoint values based on the component's own actual size and
+ * > breakpoint threshold array. The component size and breakpoint information only apply to the current component and
  * > its child components. Multiple containers on the same page can have their own independent breakpoint states.
  * >
- * > - The size of the **ContainerReader** component is determined by its parent container and its own layout, and is 
- * > not affected by its child components. Layout specifications under different parent containers: when the parent 
- * > container is [Flex]{@link @global:Flex}, [Column]{@link @global:Column}, or 
- * > [Row]{@link @global:Row}, the remaining space of **ContainerReader** is filled; when the parent 
+ * > - The size of the **ContainerReader** component is determined by its parent container and its own layout, and is
+ * > not affected by its child components. Layout specifications under different parent containers: when the parent
+ * > container is [Flex]{@link @global:Flex}, [Column]{@link @global:Column}, or
+ * > [Row]{@link @global:Row}, the remaining space of **ContainerReader** is filled; when the parent
  * > container is of other types, the parent container is filled.
  * >
  * > - The parameters of the **ContainerReader** API must use state variables combined with the two-way binding (
- * > [!! syntax](docroot://ui/state-management/arkts-new-binding.md)) so that the frontend is promptly notified to 
+ * > [!! syntax](docroot://ui/state-management/arkts-new-binding.md)) so that the frontend is promptly notified to
  * > refresh the UI when the backend calculates size changes.
  * >
- * > - For more development guidance and complete examples on container breakpoints, see 
+ * > - For more development guidance and complete examples on container breakpoints, see
  * > [Container Breakpoint (ContainerReader)](docroot://ui/arkts-layout-development-container-reader.md).
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -192,7 +192,7 @@ export interface ContainerReaderInterface {
 
 /**
  * The [universal attributes]{@link CommonMethod} are supported.
- * 
+ *
  * The [Universal events]{@link CommonMethod} are supported.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -220,35 +220,35 @@ export declare class ContainerReaderAttribute extends CommonMethod<ContainerRead
 }
 /**
  * **ContainerReader** is a container breakpoint component used to obtain breakpoint information based on container size
- * in dynamic scenarios and perform responsive layout. This component returns the container's size and breakpoint in 
- * real time through 
+ * in dynamic scenarios and perform responsive layout. This component returns the container's size and breakpoint in
+ * real time through
  * [two-way binding](docroot://ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters),
  * enabling you to create and lay out components based on container size.
- * 
+ *
  * > **NOTE**
  * >
- * > - To use **ContainerReader**, the parent component of **ContainerReader** should not rely on its child components 
+ * > - To use **ContainerReader**, the parent component of **ContainerReader** should not rely on its child components
  * > to determine its own size.
  * >
- * > - Container breakpoints determine height and width breakpoint values based on the component's own actual size and 
- * > breakpoint threshold array. The component size and breakpoint information only apply to the current component and 
+ * > - Container breakpoints determine height and width breakpoint values based on the component's own actual size and
+ * > breakpoint threshold array. The component size and breakpoint information only apply to the current component and
  * > its child components. Multiple containers on the same page can have their own independent breakpoint states.
  * >
- * > - The size of the **ContainerReader** component is determined by its parent container and its own layout, and is 
- * > not affected by its child components. Layout specifications under different parent containers: when the parent 
- * > container is [Flex]{@link @global:Flex}, [Column]{@link @global:Column}, or 
- * > [Row]{@link @global:Row}, the remaining space of **ContainerReader** is filled; when the parent 
+ * > - The size of the **ContainerReader** component is determined by its parent container and its own layout, and is
+ * > not affected by its child components. Layout specifications under different parent containers: when the parent
+ * > container is [Flex]{@link @global:Flex}, [Column]{@link @global:Column}, or
+ * > [Row]{@link @global:Row}, the remaining space of **ContainerReader** is filled; when the parent
  * > container is of other types, the parent container is filled.
  * >
  * > - The parameters of the **ContainerReader** API must use state variables combined with the two-way binding (
- * > [!! syntax](docroot://ui/state-management/arkts-new-binding.md)) so that the frontend is promptly notified to 
+ * > [!! syntax](docroot://ui/state-management/arkts-new-binding.md)) so that the frontend is promptly notified to
  * > refresh the UI when the backend calculates size changes.
  * >
- * > - For more development guidance and complete examples on container breakpoints, see 
+ * > - For more development guidance and complete examples on container breakpoints, see
  * > [Container Breakpoint (ContainerReader)](docroot://ui/arkts-layout-development-container-reader.md).
- * 
+ *
  * ###### Child Components
- * 
+ *
  * Supported
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full

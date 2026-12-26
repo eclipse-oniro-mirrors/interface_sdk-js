@@ -31,7 +31,7 @@ declare namespace dataUriUtils {
    *
    * @param { string } uri - 表示uri对象。
    * @returns { double } 返回uri路径末尾的ID。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
@@ -45,7 +45,7 @@ declare namespace dataUriUtils {
    * @param { string } uri - 表示uri对象。
    * @param { double } id - 表示要附加的ID。
    * @returns { string } 返回附加ID之后的uri对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
@@ -58,7 +58,7 @@ declare namespace dataUriUtils {
    *
    * @param { string } uri - 表示要从中删除ID的uri对象。
    * @returns { string } 返回删除ID之后的uri对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
@@ -72,7 +72,7 @@ declare namespace dataUriUtils {
    * @param { string } uri - 表示uri对象
    * @param { double } id - 表示要更新的ID
    * @returns { string } 返回更新ID之后的uri对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic

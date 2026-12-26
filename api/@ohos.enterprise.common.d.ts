@@ -508,7 +508,16 @@ declare namespace common {
      * @stagemodelonly
      * @since 26.0.1
      */
-    SUPER_PRIVACY = 9
+    SUPER_PRIVACY = 9,
+
+    /**
+     * Enhanced information capacity
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    ADVANCED_MESSAGE = 10
   }
 
   /**
@@ -577,6 +586,33 @@ declare namespace common {
      * @since 26.1.0
      */
     content: string;
+  }
+
+  /**
+   * Enumerates network interface states.
+   *
+   * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+   * @stagemodelonly
+   * @since 26.1.0
+   */
+  export enum NetworkInterfaceState {
+    /**
+     * The network interface is up and active.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    UP = 0,
+
+    /**
+     * The network interface is down and inactive.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    DOWN = 1
   }
 
   /**
@@ -874,7 +910,7 @@ declare namespace common {
    * @stagemodelonly
    * @since 26.1.0
    */
-  export enum SlotType {
+  export enum NotificationType {
     /**
      * Normal notification. Notifications that are not live view notifications use this value, including notifications whose slot type is not declared by the publishing application.
      *
@@ -947,7 +983,7 @@ declare namespace common {
      * @stagemodelonly
      * @since 26.1.0
      */
-    slotType: SlotType;
+    notificationType: NotificationType;
   }
 }
 

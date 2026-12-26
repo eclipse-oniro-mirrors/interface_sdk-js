@@ -1905,7 +1905,7 @@ export class ChipV2Options {
    * ChipV2前缀图标。<br>
    * 默认值：不显示前缀图标。<br>
    * 值为undefined时，按默认值处理。<br>
-   * 图标为Symbol类型时，fontColor默认值为：normalFontColor：[$r('sys.color.chip_usually_icon_color')]、activatedFontColor：[$r('sys.color.chip_active_icon_color')]。fontSize默认值为16。<br>
+   * 图标为Symbol类型时，非激活态下图标颜色默认值为[$r('sys.color.chip_usually_icon_color')]，激活态下图标颜色默认值为[$r('sys.color.chip_active_icon_color')]。fontSize默认值为16。<br>
    * 图标为Image类型时，fillColor默认值为：$r('sys.color.chip_usually_icon_color')，activatedFillColor默认值为：$r('sys.color.chip_active_icon_color')。
    * fillColor和activatedFillColor对颜色的解析与Image组件保持一致，仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效；非SVG图片不应用默认值。
    *
@@ -1923,7 +1923,7 @@ export class ChipV2Options {
    * 默认值：不显示后缀图标。<br>
    * 值为undefined时，按默认值处理。<br>
    * 说明：当suffixIcon有传入参数时，allowClose属性不生效。<br>
-   * 图标为Symbol类型时，fontColor默认值为：normalFontColor：`[$r('sys.color.chip_usually_icon_color')]`、activatedFontColor：`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>
+   * 图标为Symbol类型时，非激活态下图标颜色默认值为`[$r('sys.color.chip_usually_icon_color')]`，激活态下图标颜色默认值为`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>
    * 图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`。
    * fillColor和activatedFillColor对颜色的解析与Image组件保持一致，仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效。
    *

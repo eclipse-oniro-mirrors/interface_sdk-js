@@ -454,7 +454,7 @@ declare namespace nearlinkConstant {
      */
     DEVICE_INTELLIGENT_SHAVER = 0x000903,
     /**
-     * HVAC.
+     * Heating, Ventilating and Air Conditioning (HVAC).
      *
      * @syscap SystemCapability.Communication.NearLink.Base
      * @stagemodelonly

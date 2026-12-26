@@ -1245,6 +1245,14 @@ declare interface GestureStyleInterface {
  * 在API版本26.0.0之前，如果属性字符串段落内首个占位为[CustomSpan]{@link CustomSpan}或[ImageAttachment]{@link ImageAttachment}时，设置在该段落上的段落样式不生
  * 效。从API版本26.0.0开始，设置段落样式生效。
  *
+ * > **说明：**
+ * >
+ * > - 属性字符串的maxLines和overflow仅在Text中生效，建议在组件侧设置。
+ * >
+ * > - textAlign只能调整文本整体的布局，不影响字符的显示顺序。若需要调整字符的显示顺序，请参考[镜像状态字符对齐](docroot://ui/arkts-internationalization.md#镜像状态字符对齐)。
+ * >
+ * > - tailIndents数组在同一段落内的每一行按数组索引依次取值做缩进；新的段落首行重新从tailIndents数组索引0位置开始取值做缩进。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1408,9 +1416,13 @@ declare class ParagraphStyle {
 
   /**
    * 获取属性字符串文本段落的文本尾部缩进距离。
+   *
    * 单位：[vp](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：[0, INT32_MAX]
+   *
    * 值为0时不做尾部缩进。
+   *
    * **说明：** tailIndents数组在同一段落内的每一行按数组索引依次取值做缩进；新的段落首行重新从tailIndents数组索引0位置开始取值做缩进。
    * 单位为：[vp](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)。
    *
@@ -1799,12 +1811,14 @@ UserDataSpan | BackgroundColorStyle | LineSpacingStyle;
 
 /**
  * 继承于[StyledString]{@link StyledString}类。
- * 
- * > **以下接口异常入参处理统一说明：**
+ *
+ * > **说明：**
  * >
- * > 当start和length越界或者必填传入undefined时，会抛出异常；
+ * > 以下接口异常入参统一处理：
  * >
- * > 当styledKey和styledValue传入异常值或者两者对应关系不匹配时，会抛出异常。
+ * > - 当start和length越界或者必填传入undefined时，会抛出异常；
+ * >
+ * > - 当styledKey和styledValue传入异常值或者两者对应关系不匹配时，会抛出异常。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1890,10 +1904,14 @@ declare class MutableStyledString extends StyledString {
    */
   replaceStyle(spanStyle: SpanStyle): void;
 
-  /**
-   * 为指定范围内容设置指定类型新样式。
-   *
-   * @param { SpanStyle } spanStyle - 样式对象。
+   /**
+    * 为指定范围内容设置指定类型新样式。
+    *
+    * > **说明：**
+    * >
+    * > 样式的最小颗粒度是StyledStringValue，如果设置了多个相同的StyledStringValue，只有最后一次设置会生效。如设置两个属性不同的TextStyle，则只有第二次设置的TextStyle生效。
+    *
+    * @param { SpanStyle } spanStyle - 样式对象。
    *     <br>默认不清空原有样式，叠加新样式。如果StyledStringValue类型相同，则新样式将覆盖旧样式。
    *     <br>当SpanStyle的styledKey为IMAGE或CUSTOM_SPAN时，只有当start的位置当前是image或CustomSpan且长度为1，才会生效，其余情况无效果。
    * @throws { BusinessError } 401 - The parameter check failed.
@@ -2817,7 +2835,9 @@ declare interface CustomSpanMeasureInfo {
 declare interface LeadingMarginSpanDrawInfo {
   /**
    * 当前行相对于组件的水平偏移。direction为RTL时，返回当前行右侧与组件右边缘的距离。
+   *
    * 单位：[px](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：大于等于0。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2830,7 +2850,9 @@ declare interface LeadingMarginSpanDrawInfo {
 
   /**
    * 行顶与组件上边缘的距离。
+   *
    * 单位：[px](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：大于等于0。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2843,7 +2865,9 @@ declare interface LeadingMarginSpanDrawInfo {
 
   /**
    * 行底与组件上边缘的距离。
+   *
    * 单位：[px](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：大于等于0。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2856,7 +2880,9 @@ declare interface LeadingMarginSpanDrawInfo {
 
   /**
    * 当前行的基线与组件上边缘的距离。
+   *
    * 单位：[px](docroot://reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
+   *
    * 取值范围：大于等于0。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
