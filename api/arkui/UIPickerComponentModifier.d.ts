@@ -28,7 +28,7 @@
  * @crossplatform
  * @atomicservice
  * @since 22 dynamic
-*/
+ */
 export declare class UIPickerComponentModifier extends UIPickerComponentAttribute implements AttributeModifier<UIPickerComponentAttribute> {
 
   /**

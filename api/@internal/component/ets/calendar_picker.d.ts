@@ -472,8 +472,8 @@ declare class CalendarPickerAttribute extends CommonMethod<CalendarPickerAttribu
   /**
    * Sets the first day of the week for the CalendarPicker.
    *
-   * @param { CalendarFirstDayOfWeek } value - First day of the week.<br>
-   *     Default value: **CalendarFirstDayOfWeek.LOCAL** (follows the system region).
+   * @param { CalendarFirstDayOfWeek } value - First day of the week.
+   *     <br>Default value: **CalendarFirstDayOfWeek.LOCAL** (follows the system region).
    * @returns { CalendarPickerAttribute } the attribute of the calendar picker.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -895,6 +895,7 @@ declare interface CalendarDialogOptions extends CalendarOptions {
    * Sets the first day of the week for the calendar picker dialog.
    *
    * Default value: **CalendarFirstDayOfWeek.LOCAL** (follows the system region).
+   *
    * @default CalendarFirstDayOfWeek.LOCAL
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

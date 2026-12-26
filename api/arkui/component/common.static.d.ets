@@ -3854,6 +3854,7 @@ export declare interface PickerTextStyle {
 /**
  * Provide an interface for the button style of picker
  *
+ * @interface PickerDialogButtonStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -3862,6 +3863,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button style.
      *
+     * @type { ?ButtonType }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3870,6 +3872,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button style.
      *
+     * @type { ?ButtonStyleMode }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3878,6 +3881,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button role.
      *
+     * @type { ?ButtonRole }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3886,6 +3890,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button text size.
      *
+     * @type { ?Length }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3894,6 +3899,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button text color.
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3902,6 +3908,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button font weight.
      *
+     * @type { ?(FontWeight | int | string) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3910,6 +3917,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button font style.
      *
+     * @type { ?FontStyle }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3918,6 +3926,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button font family.
      *
+     * @type { ?(Resource | string) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3926,6 +3935,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button background color.
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3934,6 +3944,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Describes the button border radius.
      *
+     * @type { ?(Length | BorderRadiuses) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -3942,6 +3953,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * Define whether the button default to responding to the Enter key
      *
+     * @type { ?boolean }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -16793,6 +16805,7 @@ export declare enum EdgeLightMode {
 /**
  * Defines a range of dates.
  *
+ * @interface DateRange
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -16801,6 +16814,7 @@ export declare interface DateRange {
     /**
      * Defines the start date of the date range.
      *
+     * @type { ?Date }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -16809,6 +16823,7 @@ export declare interface DateRange {
     /**
      * Defines the end date of the date range.
      *
+     * @type { ?Date }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -17205,6 +17220,7 @@ export declare interface GravityCenterOptions {
 /**
  * Defines the text style shared by DatePickerComponent and UIPickerComponent.
  *
+ * @interface PickerComponentTextStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 26.1.0 static
@@ -17213,6 +17229,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * Font color.
    *
+   * @type { ?ResourceColor }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -17222,6 +17239,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * Text style. Only size and weight are supported.
    *
+   * @type { ?Font }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -17232,6 +17250,7 @@ export declare interface PickerComponentTextStyle {
    * Minimum font size for the text. Used with maxFontSize to enable font scaling. When both minFontSize and
    * maxFontSize are set, the size property in font is ignored. For details, see minFontSize of TextAttribute.
    *
+   * @type { ?(double | ResourceStr) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -17242,6 +17261,7 @@ export declare interface PickerComponentTextStyle {
    * Maximum font size for the text. Used with minFontSize to enable font scaling. When both minFontSize and
    * maxFontSize are set, the size property in font is ignored. For details, see maxFontSize of TextAttribute.
    *
+   * @type { ?(double | ResourceStr) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -17252,6 +17272,7 @@ export declare interface PickerComponentTextStyle {
    * Text overflow handling. The default value is **TextOverflow.Clip**. After **overflow** is set, each option is
    * displayed in only one line. For details, see textOverflow of TextAttribute.
    *
+   * @type { ?TextOverflow }
    * @default TextOverflow.Clip
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

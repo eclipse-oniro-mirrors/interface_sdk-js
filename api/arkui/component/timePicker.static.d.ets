@@ -19,12 +19,12 @@
  * @kit ArkUI
  */
 import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
-import { ResourceColor, Offset, VoidCallback } from "./units";
+import { ResourceColor, Offset, VoidCallback } from './units';
 import { CommonMethod, PickerTextStyle, PickerDialogButtonStyle, Rectangle, BlurStyle, ShadowOptions, ShadowStyle, HoverModeAreaType, BackgroundBlurStyleOptions, BackgroundEffectOptions, Callback, DateTimeOptions, Bindable, DistortionMode, EdgeLightMode, SystemUiMaterial } from './common';
-import { DialogAlignment } from "./alertDialog";
-import { CrownSensitivity } from "./enums";
-import { ComponentBuilder, CustomBuilder, CustomBuilderT, Builder } from './builder';
-import { AttributeModifier } from "./common";
+import { DialogAlignment } from './alertDialog';
+import { CrownSensitivity } from './enums';
+import { ComponentBuilder, CustomBuilderT, Builder } from './builder';
+import { AttributeModifier } from './common';
 
 /**
  * Defines the struct of TimePickerResult.
@@ -65,6 +65,7 @@ export declare interface TimePickerResult {
 }
 /**
  * Type of the TimePicker that need to be displayed.
+ *
  * @enum {int}
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -72,20 +73,22 @@ export declare interface TimePickerResult {
  */
 export declare enum TimePickerFormat {
   /**
-   * Hour and minute and second
+   * Hour and minute.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static
    */
-  HOUR_MINUTE_SECOND = 1,
+  HOUR_MINUTE,
 
   /**
-   * Hour and minute.
+   * Hour and minute and second
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static
    */
-  HOUR_MINUTE = 0
+  HOUR_MINUTE_SECOND
 }
 /**
  * Defines the options of TimePicker.
@@ -178,6 +181,7 @@ export declare interface TimePickerAttribute extends CommonMethod {
   default useMilitaryTime(value: boolean | undefined): this;
   /**
    * Sets whether to enable the wheel mode.
+   *
    * @param { boolean | undefined } value - indicates whether to enable the wheel mode.
    * @returns { TimePickerAttribute } the attribute of the time picker
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -246,9 +250,18 @@ export declare interface TimePickerAttribute extends CommonMethod {
    */
   default onEnterSelectedArea(callback: Callback<TimePickerResult> | undefined): this;
   /**
-   * Enable or disable haptic feedback.
+   * Sets whether haptic feedback is supported.
    *
-   * @param { boolean | undefined } enable - Default value is true, set false to disable haptic feedback.
+   * To enable haptic feedback, you must declare the following permission under **requestPermissions** in
+   * **module** in **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   *
+   * @param { boolean | undefined } enable - Whether haptic feedback is supported.
+   *     <br>Default value: **true**.
+   *     <br>If the value of **enable** is **undefined**, the default value is used.
+   *     <br>**true** means that haptic feedback is enabled, and **false** means that haptic feedback is disabled.
+   *     <br>Whether this parameter takes effect after being set to **true** depends on hardware support.
+   * @default true
    * @returns { TimePickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -536,7 +549,19 @@ export declare interface TimePickerDialogOptions extends TimePickerOptions {
    */
   hoverModeArea?: HoverModeAreaType;
   /**
-   * Enable or disable haptic feedback.
+   * Whether to enable haptic feedback.
+   *
+   * - **true**: Enable haptic feedback.
+   * - **false**: Disable haptic feedback.
+   *
+   * Default value: **true**.
+   *
+   * **NOTE**
+   *
+   * 1. Whether this parameter takes effect after being set to **true** depends on hardware support.
+   * 2. To enable haptic feedback, you must declare the following permission under **requestPermissions** in
+   * **module** in **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @type { ?boolean }
    * @default true

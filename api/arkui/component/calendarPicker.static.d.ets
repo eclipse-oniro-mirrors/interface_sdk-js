@@ -21,12 +21,13 @@
 import { HandednessFollowMode } from '../../@ohos.arkui.dialog';
 import { Resource } from '../../global/resource';
 import { CommonMethod, PickerTextStyle, Callback, BlurStyle, PickerDialogButtonStyle, ShadowOptions, ShadowStyle, HoverModeAreaType, DateRange, BackgroundBlurStyleOptions, BackgroundEffectOptions, DistortionMode, EdgeLightMode, SystemUiMaterial } from './common';
-import { Offset, ResourceColor, VoidCallback } from "./units";
-import { ComponentBuilder, CustomBuilder, CustomBuilderT, Builder } from './builder';
-import { AttributeModifier } from "./common";
+import { Offset, ResourceColor, VoidCallback } from './units';
+import { ComponentBuilder, CustomBuilderT, Builder } from './builder';
+import { AttributeModifier } from './common';
 
 /**
  * The type of alignment between entry and calendar.
+ *
  * @enum { int }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -35,6 +36,7 @@ import { AttributeModifier } from "./common";
 export declare enum CalendarAlign {
   /**
    * The value of calendar align type start.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static
@@ -42,6 +44,7 @@ export declare enum CalendarAlign {
   START = 0,
   /**
    * The value of calendar align type center.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static
@@ -49,6 +52,7 @@ export declare enum CalendarAlign {
   CENTER = 1,
   /**
    * The value of calendar align type end.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static
@@ -132,6 +136,7 @@ export declare enum CalendarFirstDayOfWeek {
 
 /**
  * Defines the options of CalendarPicker.
+ *
  * @interface CalendarOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -140,6 +145,7 @@ export declare enum CalendarFirstDayOfWeek {
 export declare interface CalendarOptions {
   /**
    * Specifies the radius of the background of the day in calendar.
+   *
    * @type { ?(double | Resource) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -148,6 +154,7 @@ export declare interface CalendarOptions {
   hintRadius?: double | Resource;
   /**
    * Specifies the date selector check date.
+   *
    * @type { ?Date }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -206,6 +213,7 @@ export declare interface CalendarPickerAttribute extends CommonMethod {
   default setCalendarPickerOptions(options?: CalendarOptions): this;
   /**
    * Set the alignment between entry and calendar dialog.
+   *
    * @param { CalendarAlign | undefined } alignType - The type of alignment between entry and calendar dialog.
    * @param { Offset } [offset] - The offset between entry and calendar dialog.
    * @returns { CalendarPickerAttribute } the attribute of the CalendarPicker.
@@ -216,6 +224,7 @@ export declare interface CalendarPickerAttribute extends CommonMethod {
   default edgeAlign(alignType: CalendarAlign | undefined, offset?: Offset): this;
   /**
    * Sets the text style of entry
+   *
    * @param { PickerTextStyle | undefined } value - indicates the text style of entry.
    * @returns { CalendarPickerAttribute } the attribute of the CalendarPicker.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -226,6 +235,7 @@ export declare interface CalendarPickerAttribute extends CommonMethod {
   /**
    * Callback for selected date changed.
    * Anonymous Object Rectification.
+   *
    * @param { Callback<Date> | undefined } callback - callback for selected date changed.
    * @returns { CalendarPickerAttribute } the attribute of the CalendarPicker.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -255,9 +265,11 @@ export declare interface CalendarPickerAttribute extends CommonMethod {
   default attributeModifier(modifier: AttributeModifier<CalendarPickerAttribute> | AttributeModifier<CommonMethod> | undefined): this;
 
   /**
-   * Sets the first day of the week for the calendar picker.
+   * Sets the first day of the week for the calendar picker. If this API is not called, the default value is
+   * **CalendarFirstDayOfWeek.LOCAL** (follows the system region).
    *
-   * @param { CalendarFirstDayOfWeek | undefined } value - First day of the week for the calendar picker.
+   * @param { CalendarFirstDayOfWeek | undefined } value - Sets the first day of the week for the calendar picker.<br>
+   *     If the value is undefined, the default value is used.
    * @returns { CalendarPickerAttribute } the attribute of the calendar picker.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -267,6 +279,7 @@ export declare interface CalendarPickerAttribute extends CommonMethod {
 }
 /**
  * Defines the DatePickerDialogOptions for Calendar Picker Dialog.
+ *
  * @extends CalendarOptions
  * @interface CalendarDialogOptions
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -277,6 +290,7 @@ export declare interface CalendarDialogOptions extends CalendarOptions {
   /**
    * Called when the OK button in the dialog is clicked.
    * Anonymous Object Rectification.
+   *
    * @type { ?Callback<Date> }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -286,6 +300,7 @@ export declare interface CalendarDialogOptions extends CalendarOptions {
   /**
    * Called when the Cancel button in the dialog is clicked.
    * Anonymous Object Rectification.
+   *
    * @type { ?VoidCallback }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -295,6 +310,7 @@ export declare interface CalendarDialogOptions extends CalendarOptions {
   /**
    * This event is triggered when a date is selected in dialog.
    * Anonymous Object Rectification.
+   *
    * @type { ?Callback<Date> }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -469,6 +485,8 @@ export declare interface CalendarDialogOptions extends CalendarOptions {
   /**
    * Sets the first day of the week for the calendar picker dialog.
    *
+   * Default value: **CalendarFirstDayOfWeek.LOCAL** (follows the system region).
+   *
    * @default CalendarFirstDayOfWeek.LOCAL
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -493,6 +511,7 @@ export declare interface CalendarDialogOptions extends CalendarOptions {
 }
 /**
  * Defines CalendarPickerDialog which uses show method to show CalendarPicker dialog.
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -500,7 +519,8 @@ export declare interface CalendarDialogOptions extends CalendarOptions {
 export declare class CalendarPickerDialog {
   /**
    * Invoking method display.
-   * @param { CalendarDialogOptions } [options] - the option of th calendarPicker.
+   *
+   * @param { CalendarDialogOptions } [options] - the option of the calendarPicker.
    * @static
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

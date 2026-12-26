@@ -14,8 +14,8 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
 
 /**
@@ -261,7 +261,7 @@ declare type OnTimePickerChangeCallback = (result: TimePickerResult) => void;
 
 /**
  * 除支持[通用属性]{@link ./common}外，还支持以下属性：
- * 
+ *
  * 除支持[通用事件]{@link ./common}外，还支持以下事件：
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -489,7 +489,7 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
    * 12小时制默认为"numeric"，即没有前导0。
    *     <br>minute: 默认为"2-digit"，设置minute是否按照2位数字显示，如果实际数值小于10，则会补充前导0并显示，即为"0X"。
    *     <br>second: 默认为"2-digit"，设置second是否按照2位数字显示，如果实际数值小于10，则会补充前导0并显示，即为"0X"。
-   *     <br> 当hour、minute、second的值设置为undefined时，显示效果与其默认值规则一致。
+   *     <br>当hour、minute、second的值设置为undefined时，显示效果与其默认值规则一致。
    * @returns { TimePickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -509,7 +509,7 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
    * 12小时制默认为"numeric"，即没有前导0。
    *     <br>minute: 默认为"2-digit"，设置minute是否按照2位数字显示，如果实际数值小于10，则会补充前导0并显示，即为"0X"。
    *     <br>second: 默认为"2-digit"，设置second是否按照2位数字显示，如果实际数值小于10，则会补充前导0并显示，即为"0X"。
-   *     <br> 当hour、minute、second的值设置为undefined时，显示效果与其默认值规则一致。
+   *     <br>当hour、minute、second的值设置为undefined时，显示效果与其默认值规则一致。
    * @returns { TimePickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -589,6 +589,7 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
    * 设置是否开启触控反馈。
    *
    * 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限，配置如下：
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * > **说明：**
    * >
@@ -614,6 +615,7 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
    * enable参数新增了对undefined类型的支持。
    *
    * 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限，配置如下：
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @param { Optional<boolean> } enable - 设置是否开启触控反馈。
    *     <br>- true：开启触控反馈。
@@ -665,7 +667,7 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
 
 /**
  * 时间选择器弹窗选项。
- * 
+ *
  * 继承自[TimePickerOptions]{@link TimePickerOptions}。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full

@@ -29,8 +29,8 @@
  */
 declare interface TextPickerRangeContent {
   /**
-   * Image resource. When **icon** is of the string type, it indicates the path of the image, for example, "/common/
-   * hello.png"; when **icon** is of the Resource type, it indicates a resource reference.
+   * Image resource. When **icon** is of the string type, it indicates the path of the image, for example,
+   * "/common/hello.png"; when **icon** is of the Resource type, it indicates a resource reference.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1190,13 +1190,17 @@ declare class TextPickerAttribute extends CommonMethod<TextPickerAttribute> {
   /**
    * Sets whether to enable haptic feedback.
    *
+   * To enable haptic feedback, you must declare the following permission under **requestPermissions** in **module** in
+   * **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   *
    * @param { Optional<boolean> } enable - Whether to enable haptic feedback.
-   *     <br>- true: Enables haptic feedback.
-   *     <br>- false: Disables haptic feedback.
-   *     <br>Default value: true
-   *     <br>After it is set to true, whether it takes effect depends on whether the system hardware supports it. If the
-   *     hardware does not support haptic feedback, enabling this feature does not produce a haptic feedback effect, nor
-   *     does it throw an exception.
+   *     <br>- **true**: Enable haptic feedback.
+   *     <br>- **false**: Disable haptic feedback.
+   *     <br>Default value: **true**
+   *     <br>Whether this parameter takes effect after being set to **true** depends on hardware support. If the
+   *     hardware does not support haptic feedback, enabling this feature will not produce any haptic feedback effect
+   *     or throw an exception.
    * @returns { TextPickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
