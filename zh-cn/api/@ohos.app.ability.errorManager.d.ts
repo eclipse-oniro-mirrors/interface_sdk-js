@@ -45,7 +45,7 @@ declare namespace errorManager {
    * @param { ErrorObserver } observer - 错误观测器。
    * @returns { number } 观测器的索引值，与观测器一一对应。可用于`errorManager.off`函数中的`observerId`参数。
    * 没有具体的单位。结果返回值是observerId。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16000003 - 指定的ID不存在。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -63,7 +63,7 @@ declare namespace errorManager {
    * @param { 'error' } type - 填写'error'，表示错误观测器。
    * @param { number } observerId - 由on方法返回的观测器的index值。没有具体的单位。
    * @param { AsyncCallback<void> } callback - 表示指定的回调方法。
-   * @throws { BusinessError } 401 - [Async] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16000003 - 指定的ID不存在。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -81,7 +81,7 @@ declare namespace errorManager {
    * @param { 'error' } type - 填写'error'，表示错误观测器。
    * @param { number } observerId - 由on方法返回的观测器的index值。没有具体的单位。
    * @returns { Promise<void> } Promise对象。无返回结果的Promise对象。
-   * @throws { BusinessError } 401 - [Async] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16000003 - 指定的ID不存在。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -99,7 +99,7 @@ declare namespace errorManager {
    * @param { 'loopObserver' } type - 填写'loopObserver'，表示注册主线程消息处理耗时监听器。
    * @param { number } timeout - 表示事件执行阈值（单位：毫秒）。 阈值必须大于0。 单位为毫秒（ms）。
    * @param { LoopObserver } observer - 注册主线程消息处理耗时监听器。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @crossplatform [since 19]
@@ -115,7 +115,7 @@ declare namespace errorManager {
    *
    * @param { 'loopObserver' } type - 填写'loopObserver'，表示应用主线程观测器。
    * @param { LoopObserver } [observer] - 应用主线程观测器标志。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 请在主线程中调用。
    * @throws { BusinessError } 16300004 - 观测器不存在。
@@ -133,7 +133,7 @@ declare namespace errorManager {
    *
    * @param { 'unhandledRejection' } type - 填写'unhandledRejection'，表示注册被拒绝promise监听器。
    * @param { UnhandledRejectionObserver } observer - 注册被拒绝promise监听器。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 请在主线程中调用。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -147,7 +147,7 @@ declare namespace errorManager {
    * Register unhandled rejection observer.
    *
    * @param { UnhandledRejectionObserver } observer - 注册被拒绝promise监听器。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 24 static
@@ -162,7 +162,7 @@ declare namespace errorManager {
    * @param { 'unhandledRejection' } type - 填写'unhandledRejection'，表示注册被拒绝promise监听器。
    * @param { UnhandledRejectionObserver } [observer] - 注册了被拒绝promise监听器。建议使用该参数，缺省时默认清除所有通过on注册的相同env的observer，否则删除指定
    *     observer。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 请在主线程中调用。
    * @throws { BusinessError } 16300004 - 观测器不存在。
@@ -177,7 +177,7 @@ declare namespace errorManager {
    * Unregister unhandled rejection observer.
    *
    * @param { UnhandledRejectionObserver } [observer] - the registered observer
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16300004 - 观测器不存在。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -231,7 +231,7 @@ declare namespace errorManager {
    *
    * @param { 'globalUnhandledRejectionDetected'} type - 填写'globalUnhandledRejectionDetected'，表示注册被拒绝promise监听器。
    * @param { GlobalObserver } observer - 注册被拒绝promise的callback。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 调用者无效。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -248,7 +248,7 @@ declare namespace errorManager {
    * @param { 'globalUnhandledRejectionDetected'} type - 填写'globalUnhandledRejectionDetected'，表示注册被拒绝promise监听器。
    * @param { GlobalObserver } [observer] - 由on接口注册的被拒绝promise的callback。建议使用该参数，缺省时默认清除所有通过on注册的相同env的callback，否则删除指定
    *     callback。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 调用者无效。
    * @throws { BusinessError } 16300004 - 观测器不存在。
@@ -285,7 +285,7 @@ declare namespace errorManager {
    *
    * @param { 'freeze' } type - 填写'freeze'，表示应用主线程freeze观测器。
    * @param { FreezeObserver } observer - 由on接口注册的freeze监听的callback。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @atomicservice
@@ -300,7 +300,7 @@ declare namespace errorManager {
    * 如果多次注册，后注册的将覆盖之前的。
    *
    * @param { FreezeObserver } observer - 应用主线程freeze观测器。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 调用者无效。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -313,7 +313,7 @@ declare namespace errorManager {
    *
    * @param { 'globalErrorOccurred'} type - 填写'globalErrorOccurred'，表示错误观测器。
    * @param { GlobalObserver } observer - 自定义异常处理回调函数。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 调用者无效。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -483,7 +483,7 @@ declare namespace errorManager {
    *
    * @param { 'freeze' } type - 填写'freeze'，表示应用主线程freeze观测器。
    * @param { FreezeObserver } [observer] - 由on接口注册的freeze监听的callback。建议使用该参数，如果参数不填会直接清空callback，否则删除指定的callback。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16300004 - 观测器不存在。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -497,7 +497,7 @@ declare namespace errorManager {
    * 此函数只能在主线程中调用。
    *
    * @param { FreezeObserver } [observer] - 冻屏事件观测器。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 调用者无效。
    * @throws { BusinessError } 16300004 - 观测器不存在。
@@ -513,7 +513,7 @@ declare namespace errorManager {
    *
    * @param { 'globalErrorOccurred'} type - 填写'globalErrorOccurred'，表示错误观测器。
    * @param { GlobalObserver } [observer] - 由on方法注册的callback。建议使用该参数，缺省时默认清除所有通过on注册的相同env的callback，否则删除指定callback。
-   * @throws { BusinessError } 401 - [Sync] 参数错误。可能的原因：1. 必填参数未填写；
+   * @throws { BusinessError } 401 - 参数错误。可能的原因：1. 必填参数未填写；
    *     2. 参数类型不正确；3. 参数校验失败。
    * @throws { BusinessError } 16200001 - 调用者无效。
    * @throws { BusinessError } 16300004 - 观测器不存在。

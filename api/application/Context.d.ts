@@ -269,7 +269,7 @@ declare class Context extends BaseContext {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -298,7 +298,7 @@ declare class Context extends BaseContext {
    *
    * @param { string } moduleName - Module name.
    * @returns { Context } Context created.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -322,7 +322,7 @@ declare class Context extends BaseContext {
    * @param { string } bundleName - Bundle name.
    * @param { string } moduleName - Module name.
    * @returns { Context } Context created.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -341,7 +341,7 @@ declare class Context extends BaseContext {
    * @param { string } bundleName - Bundle name.
    * @param { string } moduleName - Module name.
    * @returns { resmgr.ResourceManager } Returns the system HSP module resource manager.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16400001 - The input bundleName is not a system HSP.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -359,7 +359,7 @@ declare class Context extends BaseContext {
    *
    * @returns { ApplicationContext } Application context, which provides application-level context capabilities,
    *     including application lifecycle management and environment variable configuration.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -378,7 +378,7 @@ declare class Context extends BaseContext {
    * @param { AsyncCallback<string> } callback - Callback used to return the result. If the API call is successful,
    *     **err** is **undefined** and **data** is the shared directory obtained (or empty if or is empty if non-existent
    *     ). Otherwise, an error object is returned.<br>Note: Only the EL2 encryption level is supported.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -396,7 +396,7 @@ declare class Context extends BaseContext {
    *     type is created.
    * @returns { Promise<string> } Promise used to return the result. If no shared directory exists, null is returned.
    *     Only the encryption level EL2 is supported.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -417,7 +417,7 @@ declare class Context extends BaseContext {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -448,7 +448,7 @@ declare class Context extends BaseContext {
    *
    * @param { long } displayId - Display ID.
    * @returns { Context } Context with the specified screen information.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly

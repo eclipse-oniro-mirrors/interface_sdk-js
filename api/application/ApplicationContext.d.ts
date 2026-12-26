@@ -63,7 +63,7 @@ declare class ApplicationContext extends Context {
    * @param { AbilityLifecycleCallback } callback - Callback triggered when the UIAbility lifecycle changes.
    * @returns { number } ID of the callback registered. This ID is used to unregister the corresponding callback in
    *     [ApplicationContext.off('abilityLifecycle')]{@link ApplicationContext#off(type: 'abilityLifecycle', callbackId: number, callback: AsyncCallback<void>)}.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -111,7 +111,7 @@ declare class ApplicationContext extends Context {
    *     API is called to register a listener for the lifecycle of a UIAbility within the application.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the deregistration is successful,
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -146,7 +146,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.on('abilityLifecycle')]{@link ApplicationContext#on(type: 'abilityLifecycle', callback: AbilityLifecycleCallback)}
    *     API is called to register a listener for the lifecycle of a UIAbility within the application.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -212,7 +212,7 @@ declare class ApplicationContext extends Context {
    * @param { EnvironmentCallback } callback - Callback triggered when the system environment changes.
    * @returns { number } ID of the callback registered. This ID is used to unregister the corresponding callback in
    *     [ApplicationContext.off('environment')]{@link ApplicationContext#off(type: 'environment', callbackId: number, callback: AsyncCallback<void>)}.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -244,7 +244,7 @@ declare class ApplicationContext extends Context {
    *     API is called to register a listener for system environment changes.
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the deregistration is successful,
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -275,7 +275,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.on('environment')]{@link ApplicationContext#on(type: 'environment', callback: EnvironmentCallback)}
    *     API is called to register a listener for system environment changes.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2
    *     .Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -304,7 +304,7 @@ declare class ApplicationContext extends Context {
    *     **'applicationStateChange'**.
    * @param { ApplicationStateChangeCallback } callback - Callback invoked when the current application
    *     process state changes.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -335,7 +335,7 @@ declare class ApplicationContext extends Context {
    *     [ApplicationContext.on('applicationStateChange')]{@link ApplicationContext#on(type: 'applicationStateChange', callback: ApplicationStateChangeCallback)}
    *     or empty.<br>- If a defined callback is passed in, the listener for that callback is unregistered.<br>- If no
    *     value is passed in, all the listeners for the corresponding event are unregistered.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -391,7 +391,7 @@ declare class ApplicationContext extends Context {
    *
    * @returns { Promise<Array<ProcessInformation>> } Promise used to return the API call result and the process running
    *     information. You can perform error handling or custom processing in this callback.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -409,7 +409,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { AsyncCallback<Array<ProcessInformation>> } callback - Callback used to return the information about the
    *     running processes.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -454,7 +454,7 @@ declare class ApplicationContext extends Context {
    * > [terminateSelf()]{@link UIAbilityContext:UIAbilityContext#terminateSelf()}.
    *
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -476,7 +476,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { boolean } clearPageStack - Whether to clear the page stack. **true** to clear, **false** otherwise.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - [Async] If the input parameter is not valid parameter.
+   * @throws { BusinessError } 401 - If the input parameter is not valid parameter.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -497,7 +497,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If all the processes are killed,
    *     **err** is **undefined**. Otherwise, **err** is an error object.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -520,7 +520,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { ConfigurationConstant.ColorMode } colorMode - Dark or light color mode, including dark mode, light
    *     mode, and unset color mode (default).
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
@@ -596,7 +596,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { AsyncCallback<void> } callback - Callback used to return the result. If the application data is cleared
    *     up, <code>error</code> is <code>undefined</code>; otherwise, <code>error</code> is an error object.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error.
@@ -628,7 +628,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { Want } want - Want parameter, which carries the information about the UIAbility to start. The system
    *     only verifies the validity of the abilityName field, and does not verify the bundleName field.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000050 - Internal error.
    * @throws { BusinessError } 16000053 - The ability is not on the top of the UI.
@@ -658,7 +658,7 @@ declare class ApplicationContext extends Context {
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
@@ -698,7 +698,7 @@ declare class ApplicationContext extends Context {
    *
    * @param { boolean } isSupported - Whether the application's process supports resource caching. true if supported,
    *     false otherwise.
-   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support
    *     the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
@@ -978,7 +978,7 @@ declare class ApplicationContext extends Context {
    * @param { number } callbackId - ID returned when the
    *     [ApplicationContext.registerAbilityLifecycleCallback]{@link ApplicationContext#registerAbilityLifecycleCallback}
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi
@@ -1028,7 +1028,7 @@ declare class ApplicationContext extends Context {
    * @param { number } callbackId - ID returned when the
    *     [ApplicationContext.registerEnvironmentCallback]{@link ApplicationContext#registerEnvironmentCallback}
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
    *     2.Incorrect parameter types.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi

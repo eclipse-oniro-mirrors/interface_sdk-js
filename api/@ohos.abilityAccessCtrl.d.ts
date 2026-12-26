@@ -190,7 +190,7 @@ declare namespace abilityAccessCtrl {
      *     error code 12100001.
      *     <br>Value constraint: The permission name length cannot exceed 256 characters.
      * @returns { GrantStatus } Permission grant state.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, or the permissionName exceeds 256
      *     characters.
@@ -221,7 +221,7 @@ declare namespace abilityAccessCtrl {
      *     error code 12100001.
      *     <br>Value constraint: The permission name length cannot exceed 256 characters.
      * @returns { Promise<GrantStatus> } Promise used to return the authorization status result.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2.Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, or the permissionName exceeds 256
      *     characters.
@@ -258,7 +258,7 @@ declare namespace abilityAccessCtrl {
      *     error code 12100001.
      *     <br>Value constraint: The permission name length cannot exceed 256 characters.
      * @returns { GrantStatus } Permission grant state.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. The tokenID is 0, or the permissionName exceeds 256
      *     characters.
@@ -302,7 +302,7 @@ declare namespace abilityAccessCtrl {
      *     complete, error information is returned through **err**, and the permission request result object is
      *     returned through **data**. The developer can determine whether the user has authorized, whether a dialog box
      *     has been displayed, and the reason for failure based on the permission request result.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - (Deprecated in 12) Invalid parameter. The context is invalid when it
      *     does not belong to the application itself.
@@ -339,7 +339,7 @@ declare namespace abilityAccessCtrl {
      * @returns { Promise<PermissionRequestResult> } Promise used to return the permission request result object, which
      *     contains information such as the permission array, the authorization result of each permission, whether to
      *     show a dialog box, and the failure reason.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - (Deprecated in 12) Invalid parameter. The context is invalid when it
      *     does not belong to the application itself.
@@ -419,7 +419,7 @@ declare namespace abilityAccessCtrl {
      *     <br>- 64: If the user selects to allow only this time, the permission is granted only for this session. The
      *     authorization is revoked when the app switches to the background or exits.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GRANT_SENSITIVE_PERMISSIONS".
@@ -463,7 +463,7 @@ declare namespace abilityAccessCtrl {
      *     authorization is revoked when the app switches to the background or exits.
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the permission grant is
      *     successful, **err** is **undefined**. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GRANT_SENSITIVE_PERMISSIONS".
@@ -518,7 +518,7 @@ declare namespace abilityAccessCtrl {
      *     <br>- 64: If the user selects to allow only this time, the permission is granted only for this session.
      *     The authorization is revoked when the app switches to the background or exits.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.REVOKE_SENSITIVE_PERMISSIONS".
@@ -561,7 +561,7 @@ declare namespace abilityAccessCtrl {
      *     The permission is revoked after the app switches to the background or exits.
      * @param { AsyncCallback<void> } callback - Callback used to return the result. If the permission revocation is
      *     successful, **err** is **undefined**. Otherwise, **err** is an error object.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.REVOKE_SENSITIVE_PERMISSIONS".
@@ -601,7 +601,7 @@ declare namespace abilityAccessCtrl {
      * @returns { Promise<int> } Promise used to return the queried permission flag value. For details about the
      *     meaning of the flag value, see the description of the grantFlags field in
      *     [PermissionStatusInfo]{@link abilityAccessCtrl.PermissionStatusInfo}.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission specified below.
      * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
@@ -632,7 +632,7 @@ declare namespace abilityAccessCtrl {
      *     <br>Value constraint: The permission name length cannot exceed 256 characters.
      * @param { PermissionRequestToggleStatus } status - Toggle state to set.
      * @returns { Promise<void> } Promise that returns no value.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission specified below.
      * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
@@ -695,7 +695,7 @@ declare namespace abilityAccessCtrl {
      *     <br>Value constraint: The permission name length cannot exceed 256 characters.
      * @returns { Promise<PermissionRequestToggleStatus> } Promise used to return the toggle status of the dialog box
      *     for the specified permission.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission specified below.
      * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
@@ -769,7 +769,7 @@ declare namespace abilityAccessCtrl {
      *     <br>The maximum length is 1024 and cannot be empty. Value constraint: The permission name length cannot
      *     exceed 256 characters.
      * @returns { Promise<Array<PermissionStatus>> } Promise used to return the list of queried permission statuses.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GET_SENSITIVE_PERMISSIONS".
@@ -814,7 +814,7 @@ declare namespace abilityAccessCtrl {
      *     name, and its length cannot exceed 256 characters.
      * @param { Callback<PermissionStateChangeInfo> } callback - Callback used to return the result. Callback for
      *     subscribing to the status change events of the specified tokenID and permission name.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GET_SENSITIVE_PERMISSIONS".
@@ -910,7 +910,7 @@ declare namespace abilityAccessCtrl {
      *     name, and its length cannot exceed 256 characters.
      * @param { Callback<PermissionStateChangeInfo> } callback - Callback used to return the result. Callback for
      *     subscribing to status change events of the specified permission name.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. Possible causes: 1. The permissionList exceeds
      *     the size limit; 2. The permissionNames in the list are all invalid.
@@ -999,7 +999,7 @@ declare namespace abilityAccessCtrl {
      *     the callback registered in [on]{@link abilityAccessCtrl.AtManager.on}.
      *     If this parameter is not passed, all listener callbacks that exactly match tokenIDList and permissionList
      *     will be canceled.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 201 - Permission denied. Interface caller does not have permission
      *     "ohos.permission.GET_SENSITIVE_PERMISSIONS".
@@ -1091,7 +1091,7 @@ declare namespace abilityAccessCtrl {
      * @param { Callback<PermissionStateChangeInfo> } [callback] - Callback function. Callback for unsubscribing from
      *     the status change event of the specified permission names. If this parameter is not passed, all callback
      *     functions associated with permissionList will be deleted in batch.
-     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
      *     unspecified; 2. Incorrect parameter types.
      * @throws { BusinessError } 12100004 - The API is not used in pair with 'on()'.
      * @throws { BusinessError } 12100007 - Service exception.
@@ -1252,7 +1252,7 @@ declare namespace abilityAccessCtrl {
      * @param { SwitchType } type - Specifies the type of global switch to request to enable.
      * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates the current global
      *     switch is enabled, and **false** indicates the current global switch is still disabled.
-     * @throws { BusinessError } 401 - [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     2. Incorrect parameter types.
      * @throws { BusinessError } 12100001 - Invalid parameter. Possible causes: 1. The context is invalid because
      *     it does not belong to the application itself; 2. The type of global switch is not supported.
