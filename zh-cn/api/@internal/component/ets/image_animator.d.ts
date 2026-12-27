@@ -290,6 +290,20 @@ declare class ImageAnimatorAttribute extends CommonMethod<ImageAnimatorAttribute
   fillMode(value: FillMode): ImageAnimatorAttribute;
 
   /**
+   * 设置帧图片的插值效果。该属性可以缓解图片缩放时的锯齿问题。该属性不适用于SVG图片。
+   *
+   * @param { ImageInterpolation } value - 帧图片的插值效果。<br>默认值：
+   *     **ImageInterpolation.Low**<br>设置为**undefined**时，按**ImageInterpolation.Low**处理。
+   * @returns { ImageAnimatorAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  interpolation(value: ImageInterpolation): ImageAnimatorAttribute;
+
+  /**
    * 设置播放次数。
    *
    * @param { number } value - 默认播放一次；-1表示无限次播放，小于-1的负数取默认值1；浮点数向下取整。<br/>默认值：1
