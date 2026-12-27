@@ -986,8 +986,9 @@ declare class TextPickerAttribute extends CommonMethod<TextPickerAttribute> {
 
   /**
    * 设置选中项在数据选择列表中的索引值，优先级高于[TextPickerOptions]{@link TextPickerOptions}中的"value"属性。单列数据选择器使用
-   * number类型，多列数据选择器使用number[]类型。与[selectedIndex<sup>10+</sup>]
-   * {@link TextPickerAttribute#selectedIndex(value: number | number[])}相比，index参数新增了对undefined类型的支持。
+   * number类型，多列数据选择器使用number[]类型。
+   * 与[selectedIndex<sup>10+</sup>]{@link TextPickerAttribute#selectedIndex(value: number | number[])}相比，
+   * index参数新增了对undefined类型的支持。
    *
    * @param { Optional<number | number[]> } index - 选中项在数据选择列表中的索引值，索引从0开始。
    *     <br>默认值：0

@@ -31,6 +31,16 @@ import drawing from './@ohos.graphics.drawing';
 /**
  * Represents the result of loading an image resource or URI.
  *
+ * @example
+ * ```ts
+ * import { DrawableDescriptor, DrawableDescriptorLoadedResult } from '@kit.ArkUI';
+ *
+ * async function getImageSize(drawable: DrawableDescriptor): Promise<string> {
+ *   const result: DrawableDescriptorLoadedResult = await drawable.load();
+ *   return `width: ${result.imageWidth}, height: ${result.imageHeight}`;
+ * }
+ * ```
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -171,9 +181,10 @@ export class DrawableDescriptor {
    */
   invalidate(): void;
   /**
-   * set svg resource limit level.
+   * Sets the resource limit level for SVG decoding. If this API is not called, the default level is
+   * **image.SVGResourceLimitLevel.NONE**.
    *
-   * @param { image.SVGResourceLimitLevel } limit - svg resource limit level.
+   * @param { image.SVGResourceLimitLevel } limit - Resource limit level for SVG decoding.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi Hide this for inner system use.
    * @stagemodelonly
@@ -573,8 +584,7 @@ export class AnimatedDrawableDescriptor extends DrawableDescriptor {
    *     <br>In addition, [AnimatedDrawableDescriptor]{@link AnimatedDrawableDescriptor} supports the feature for
    *     automatically pausing animation playback when the bound component is not visible (for example, when the
    *     component is scrolled out of the screen or hidden). For specific implementation details, see
-   *     [onVisibleAreaChange]
-   *     {@link CommonMethod#onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback)}.
+   *     [onVisibleAreaChange]{@link CommonMethod#onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback)}.
    * @returns { AnimationController | undefined } Animation controller object.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

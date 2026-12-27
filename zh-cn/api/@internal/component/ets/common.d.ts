@@ -21724,7 +21724,7 @@ declare class CommonMethod<T> {
    * 设置组件的边框图片。
    *
    * @param { BorderImageOption } value - 边框图片或边框渐变。
-   * @returns { T }
+   * @returns { T } 返回当前组件。
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform
    * @form

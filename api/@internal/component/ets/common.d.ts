@@ -21966,7 +21966,7 @@ declare class CommonMethod<T> {
    * Sets the border image of the component.
    *
    * @param { BorderImageOption } value - Border image or border gradient.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform
    * @form
