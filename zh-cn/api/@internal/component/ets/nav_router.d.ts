@@ -103,9 +103,12 @@ declare interface NavRouterInterface {
 }
 
 /**
-* 路由模式。
-*
-*
+ * 路由模式。
+ *
+ * > **说明：**
+ * >
+ * > 从API version 10开始支持，从API version 13开始废弃，建议使用[NavPathStack]{@link NavPathStack}和[navDestination]{@link NavigationAttribute#navDestination}替代。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -168,13 +171,15 @@ declare enum NavRouteMode {
 declare class NavRouterAttribute extends CommonMethod<NavRouterAttribute> {
 
   /**
-   * 组件激活状态切换时触发该回调。开发者点击激活NavRouter，加载对应的NavDestination子组件时，回调onStateChange(true)。NavRouter对应的NavDestination子组件不再显示时，回调
-   * onStateChange(false)。
+   * 组件激活状态切换时触发该回调。开发者点击激活NavRouter，加载对应的NavDestination子组件时，回调onStateChange(true)。NavRouter对应的NavDestination子组件不再显示时，回调onStateChange(false)。
    *
+   * > **说明：**
+   * >
+   * > 从API version 9开始支持，从API version 13开始废弃，建议使用[onShown]{@link NavDestinationAttribute#onShown}和[onHidden]{@link NavDestinationAttribute#onHidden}替代。
    *
    * @param { function } callback - isActivated为true时表示激活，为false时表示未激活。
    * @returns { NavRouterAttribute }
-      * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]
    * @since 9 dynamiconly
@@ -186,6 +191,9 @@ declare class NavRouterAttribute extends CommonMethod<NavRouterAttribute> {
   /**
    * 设置指定点击NavRouter跳转到NavDestination页面时，使用的路由模式。
    *
+   * > **说明：**
+   * >
+   * > 从API version 10开始支持，从API version 13开始废弃，建议使用[LaunchMode]{@link LaunchMode}替代。
    *
    * @param { NavRouteMode } mode - 指定点击NavRouter跳转到NavDestination页面时，使用的路由模式。<br/>默认值：NavRouteMode.PUSH_WITH_RECREATE
    * @returns { NavRouterAttribute } Returns the instance of the NavRouterAttribute.
@@ -201,25 +209,14 @@ declare class NavRouterAttribute extends CommonMethod<NavRouterAttribute> {
 }
 
 /**
-* 导航组件，默认提供点击响应处理，不需要开发者自定义点击事件逻辑。
-*
-*
-* ###### 子组件
-*
-* 必须包含两个子组件，其中第二个子组件必须为[NavDestination]{@link @global:NavDestination}。
-*
-* > **说明：**
-* >
-* > 子组件个数异常时：
-* >
-* > 1. 有且仅有1个时，触发路由到NavDestination的能力失效。
-* >
-* > 2. 有且仅有1个时，且使用NavDestination场景下，不进行路由。
-* >
-* > 3. 大于2个时，后续的子组件不显示。
-* >
-* > 4. 第二个子组件不为NavDestination时，触发路由功能失效。
-*
+ * 导航组件，默认提供点击响应处理，不需要开发者自定义点击事件逻辑。
+ *
+ * > **说明：**
+ * >
+ * > 从API version 13开始，该组件不再维护，推荐使用[NavPathStack]{@link NavPathStack}配合navDestination属性进行页面路由。
+ * >
+ * > 该组件从API version 9开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @crossplatform [since 10]
  * @atomicservice [since 11]

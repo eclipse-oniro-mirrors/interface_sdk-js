@@ -236,7 +236,11 @@ declare interface TerminationInfo {
  */
 declare class EmbeddedComponentAttribute extends CommonMethod<EmbeddedComponentAttribute> {
   /**
-   * 被拉起的EmbeddedUIExtensionAbility通过调用terminateSelfWithResult或者terminateSelf正常退出时，触发本回调函数。
+   * 被拉起的EmbeddedUIExtensionAbility通过调用[terminateSelfWithResult]{@link @ohos.app.ability.UIExtensionContentSession:UIExtensionContentSession#terminateSelfWithResult}或者[terminateSelf]{@link @ohos.app.ability.UIExtensionContentSession:UIExtensionContentSession#terminateSelf}正常退出时，触发本回调函数。
+   *
+   * > **说明：**
+   * >
+   * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
    * @param { import('../api/@ohos.base').Callback<TerminationInfo> } callback - 回调函数，
    *         入参用于接收EmbeddedUIExtensionAbility的返回结果，类型为TerminationInfo。
@@ -264,7 +268,11 @@ declare class EmbeddedComponentAttribute extends CommonMethod<EmbeddedComponentA
   onError(callback: import('../api/@ohos.base').ErrorCallback): EmbeddedComponentAttribute;
 
   /**
-   * 被拉起的EmbeddedUIExtensionAbility绘制第一帧时触发该回调。
+   * 被拉起的[EmbeddedUIExtensionAbility]{@link @ohos.app.ability.EmbeddedUIExtensionAbility:EmbeddedUIExtensionAbility}绘制第一帧时触发该回调。
+   *
+   * > **说明：**
+   * >
+   * > 该接口不支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
    * @param { Callback<void> } callback - 回调函数，在EmbeddedUIExtensionAbility绘制第一帧时触发。
    * @returns { EmbeddedComponentAttribute }
@@ -277,7 +285,19 @@ declare class EmbeddedComponentAttribute extends CommonMethod<EmbeddedComponentA
 }
 
 /**
- * 创建跨进程嵌入式组件，用于显示同包名或满足跨应用权限条件的EmbeddedUIExtensionAbility的UI。
+ * EmbeddedComponent用于支持在当前页面嵌入本应用内或满足跨应用权限条件的其他[EmbeddedUIExtensionAbility]{@link @ohos.app.ability.EmbeddedUIExtensionAbility:EmbeddedUIExtensionAbility}提供的UI。EmbeddedUIExtensionAbility在独立进程中运行，完成页面布局和渲染。
+ *
+ * 通常用于有进程隔离诉求的模块化开发场景。
+ *
+ * > **说明：**
+ * >
+ * > - 该组件从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+ * >
+ * > - 本模块接口仅可在Stage模型下使用。
+ * >
+ * > - API版本26.0.0之前，EmbeddedComponent组件获焦时，其拉起的EmbeddedUIExtensionAbility进程内焦点直接下发到第一个可获焦子节点。从API版本26.0.0开始，如果外部走焦到EmbeddedUIExtensionAbility，焦点正常下发到第一个可获焦子节点。如果由于层级页面切换导致焦点转移到EmbeddedUIExtensionAbility，则采用与UIAbility一致的规则。EmbeddedUIExtensionAbility和UIAbility在拉起一个层级页面且该页面未设置[defaultFocus]{@link CommonMethod#defaultFocus}、未[主动请求焦点](docroot://ui/arkts-common-events-focus-event.md#主动获焦失焦)时，焦点均停留在根容器，不下发到子节点。
+ * >
+ * > - EmbeddedComponent不支持在EmbeddedUIExtensionAbility中嵌套拉起使用。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

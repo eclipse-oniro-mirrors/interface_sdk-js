@@ -176,9 +176,11 @@ export class UIInspector {
   createComponentObserver(id: string): inspector.ComponentObserver;
 
   /**
-   * 注册组件布局和组件绘制送显完成回调通知。例如，开发者可在组件布局完成后获取组件精确尺寸，或在送显完成后执行截图、动画同步等操作。
+   * 注册组件布局和组件绘制送显完成回调通知。送显指节点的绘制命令发送到图形服务并完成显示。例如，开发者可在组件布局完成后获取组件精确尺寸，或在送显完成后执行截图、动画同步等操作。
    *
-   * @param { string | number } id - 指定组件id，该id通过通用属性id或者key设置。
+   * 相比[createComponentObserver](#createcomponentobserver)，新增支持传入UniqueID（系统为节点分配的唯一标识）。
+   *
+   * @param { string | number } id - 类型为string时，为指定的组件id，该id通过通用属性[id]{@link CommonMethod#id}或者[key]{@link CommonMethod#key}设置。使用组件id创建监听句柄时，请确保该id对应的组件已经存在，否则后续监听无法生效。类型为number时，为系统为节点分配的唯一标识UniqueID，UniqueID通过[getUniqueId()]{@link FrameNode#getUniqueId}获取。使用UniqueID创建监听句柄时，请确保UniqueID对应的节点已经存在，否则后续监听无法生效。number的取值范围为1~2147483647的整数。
    * @returns { inspector.ComponentObserver } 组件回调事件监听句柄，用于注册和取消注册监听回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -734,7 +736,7 @@ export class Router {
 /**
  * 组件属性、方法参数可使用CustomBuilderWithId类型来自定义UI描述，并且可以指定组件ID生成用户自定义组件。
  *
- * @param { number } id
+ * @param { number } id - 组件ID。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1506,7 +1508,7 @@ export class DialogPresenter {
  * 定义了用于在UIObserver中监听点击事件的回调类型。
  *
  * @param { ClickEvent } event - 触发事件监听的点击事件的相关信息。
- * @param { FrameNode } [node] - 触发事件监听的点击事件所绑定的组件。
+ * @param { FrameNode } [node] - 触发事件监听的点击事件所绑定的组件。不传入该参数时，默认值为undefined。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1516,11 +1518,11 @@ export class DialogPresenter {
 declare type ClickEventListenerCallback = (event: ClickEvent, node?: FrameNode) => void;
 
 /**
- * Pan手势事件监听函数类型。
+ * Pan手势事件监听函数类型，可用于需要监听组件拖拽、平移等Pan手势交互的场景。
  *
  * @param { GestureEvent } event - 触发事件监听的手势事件的相关信息。
  * @param { GestureRecognizer } current - 触发事件监听的手势识别器的相关信息。
- * @param { FrameNode } [node] - 触发事件监听的手势事件所绑定的组件。
+ * @param { FrameNode } [node] - 触发事件监听的手势事件所绑定的组件。不传入该参数时，默认值为undefined。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1543,8 +1545,7 @@ declare type PanListenerCallback = (event: GestureEvent, current: GestureRecogni
 declare type GestureEventListenerCallback = (event: GestureEvent, node?: FrameNode) => void;
 
 /**
- * 定义节点标识类型。对于string类型，代表指定组件id，该id通过通用属性[id]{@link CommonMethod#id}设置。对于number类型，
- * 代表系统分配的唯一标识的节点UniqueID，可通过[getUniqueId]{@link @ohos.arkui.node:FrameNode.getUniqueId}获取。
+ * 组件标识。
  *
  * @unionmember { string }
  * @unionmember { number } 系统分配的节点唯一标识UniqueID，可通过[getUniqueId]{@link @ohos.arkui.node:FrameNode.getUniqueId}获取。
@@ -1559,8 +1560,8 @@ export declare type NodeIdentity = string | number;
 /**
  * 定义了用于在UIObserver中监控某个特定节点渲染状态的回调类型。
  *
- * @param { NodeRenderState } state - 触发事件监听的手势事件的相关信息。
- * @param { FrameNode } [node] - 触发事件监听的手势事件所绑定的组件，如果组件被释放将返回null。
+ * @param { NodeRenderState } state - 节点当前的渲染状态，用于表示被监控节点是否处于可渲染状态。
+ * @param { FrameNode } [node] - 触发渲染状态变化监听的组件。当需要获取发生渲染状态变化的组件节点信息时，可通过该参数获取；如果组件被释放将返回null。不传入该参数时，默认值为undefined。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1570,9 +1571,7 @@ export declare type NodeIdentity = string | number;
 export declare type NodeRenderStateChangeCallback = (state: NodeRenderState, node?: FrameNode) => void;
 
 /**
- * 定义可通过节点敏感输入监听器上报的输入事件类型。
- * 事件对象由[NodeSensitiveInputInfo]{@link NodeSensitiveInputInfo}中与该类型匹配的成员字段承载；
- * 例如，取值为**TOUCH**时，事件对象由**touchEvent**承载。
+ * 定义可通过节点敏感输入监听器上报的输入事件类型。事件对象由[NodeSensitiveInputInfo]{@link NodeSensitiveInputInfo}中与该类型匹配的成员字段承载。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1616,7 +1615,7 @@ export const enum NodeSensitiveInputEventType {
 }
 
 /**
- * 定义输入事件分发到**nodeIdentity**指定节点时上报的信息。
+ * 定义输入事件分发到[onNodeSensitiveInput]{@link @ohos.arkui.UIContext:UIObserver#onNodeSensitiveInput}接口中nodeIdentity指定节点时上报的信息。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1686,10 +1685,10 @@ export interface NodeSensitiveInputInfo {
 }
 
 /**
- * 定义监听指定节点输入事件的回调类型。
+ * 定义监听指定节点输入事件的回调类型，用于[onNodeSensitiveInput]{@link @ohos.arkui.UIContext:UIObserver#onNodeSensitiveInput}和[offNodeSensitiveInput]{@link @ohos.arkui.UIContext:UIObserver#offNodeSensitiveInput}接口。
  *
  * @param { NodeSensitiveInputInfo } info - 分发到节点的输入事件信息。
- * @param { FrameNode } [node] - 接收输入事件的组件；若组件已释放，则返回**null**。
+ * @param { FrameNode } [node] - 接收输入事件的组件；若组件已释放，则返回null。不设置该参数时，默认值为undefined，表示无需指定接收输入事件的组件。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1750,9 +1749,7 @@ export interface PageInfo {
 /**
  * 定义拦截Overlay侧滑返回事件的回调类型。
  *
- * @returns { boolean } Whether to intercept the back-press event.
- *     If **true** is returned, the event is intercepted and is prevented from reaching the lower-layer component.
- *     If **false** is returned, the event is transparently transmitted to the lower-layer component.
+ * @returns { boolean } 是否拦截返回事件。<br/>返回true表示拦截返回事件，事件不会向下层组件传递；返回false表示不拦截，事件将向下层组件透传。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -2640,24 +2637,10 @@ export class UIObserver {
   off(type: 'nodeRenderState', nodeIdentity: NodeIdentity, callback?: NodeRenderStateChangeCallback): void;
 
   /**
-   * 注册回调，监听**nodeIdentity**指定节点的输入事件。注册后，在输入事件（触摸、鼠标或按键事件）
-   * 分发到节点前触发回调，无论该事件由用户还是Agent生成。可以通过
-   * [NodeSensitiveInputInfo]{@link NodeSensitiveInputInfo}中的**isAgent**判断事件是否由系统Agent生成，
-   * 或由具有ohos.permission.CONTROL_COMPONENT权限的应用注入。
+   * 监听指定节点自身的触摸、鼠标或按键输入，在事件分发前触发回调。用户输入、Agent输入及被[agentControlMode]{@link CommonMethod#agentControlMode}阻止的Agent输入均可触发监听；命中测试目标为子节点的事件不上报。
    *
-   * 即使事件最终未分发到节点，也会触发回调。例如，被
-   * [agentControlMode]{@link CommonMethod#agentControlMode}阻止的Agent生成事件仍会上报，以便感知对
-   * 敏感控件的操控尝试。
-   *
-   * 仅上报命中测试目标为节点自身的事件；命中测试目标为子节点的事件不上报。
-   *
-   * 同一**nodeIdentity**可以注册多个回调，所有回调都会在输入事件分发前执行。如果节点不存在，
-   * 注册不生效，且不上报事件。
-   *
-   * @param { NodeIdentity } nodeIdentity - 节点ID。string类型表示通过[id]{@link CommonMethod#id}属性设置的
-   *     inspector ID；number类型表示通过FrameNode的[getUniqueId]{@link FrameNode#getUniqueId}获取的唯一ID。
-   * @param { NodeSensitiveInputCallback } callback - 用于返回结果的回调，通过**NodeSensitiveInputInfo**提供
-   *     输入事件信息，通过[FrameNode]{@link FrameNode}提供组件信息。
+   * @param { NodeIdentity } nodeIdentity - 需要监听的节点标识。节点不存在时，注册不生效。
+   * @param { NodeSensitiveInputCallback } callback - 事件分发前执行的回调。同一节点可注册多个回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
@@ -2668,11 +2651,10 @@ export class UIObserver {
   onNodeSensitiveInput(nodeIdentity: NodeIdentity, callback: NodeSensitiveInputCallback): void;
 
   /**
-   * 注销监听**nodeIdentity**指定节点输入事件的回调。
+   * 注销指定节点的敏感输入事件监听。
    *
-   * @param { NodeIdentity } nodeIdentity - 节点ID。
-   * @param { NodeSensitiveInputCallback } [callback] - 待注销的目标监听器。未传入此参数时，注销指定节点的
-   *     全部敏感输入事件监听器。
+   * @param { NodeIdentity } nodeIdentity - 节点标识。
+   * @param { NodeSensitiveInputCallback } [callback] - 待注销的目标回调。不传时，注销该节点的全部敏感输入事件监听器。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
@@ -2740,8 +2722,8 @@ export class UIObserver {
    * 注册回调函数以监听手势触发信息。
    *
    * @param { GestureListenerType } type - 要监听的手势类型。
-   * @param { GestureObserverConfigs } option - 绑定全局监听器时的配置选项。
-   * @param { GestureListenerCallback } callback - 手势状态更新时的回调函数。
+   * @param { GestureObserverConfigs } option - 绑定全局手势监听器时的配置选项，用于指定需要监听的手势触发阶段等信息，例如通过actionPhases配置GestureActionPhase枚举值。
+   * @param { GestureListenerCallback } callback - 手势状态更新时的回调函数，用于接收手势触发信息；回调参数包含[GestureTriggerInfo]{@link GestureTriggerInfo}，可获取手势事件、触发阶段等信息。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -2993,13 +2975,9 @@ export class ComponentUtils {
    *
    * > **说明：**
    * >
-   * > 该接口需要在目标组件布局完成以后获取目标组件区域大小信息，建议在[布局回调]{@link @ohos.arkui.inspector:inspector}中使用该接口。如果组件动态创建但未挂载组件树，则无法通过该接口获取正常的
-   * > 组件信息。因为此时组件一般未经过UI框架的测量与布局，请确保组件已挂载到组件树后再尝试获取组件信息。
+   * > 该接口需要在目标组件布局完成以后获取目标组件区域大小信息，建议在[布局回调]{@link @ohos.arkui.inspector:inspector}中使用该接口。如果组件动态创建但未挂载到组件树，则无法通过该接口获取经过测量与布局后的组件信息。因为此时组件一般未经过UI框架的测量与布局，请确保组件已挂载到组件树后再尝试获取组件信息。
    * >
-   * > 该接口返回的组件位置为布局位置，某些属性计算不支持，如位置设置类[offset]{@link CommonMethod#offset}、[markAnchor]{@link CommonMethod#markAnchor}、[Edges]{@link Edges}
-   * 和[LocalizedEdges]{@link LocalizedEdges}类型的[position]{@link CommonMethod#position}，以及图形变换类[rotate]{@link CommonMethod#rotate}、
-   * [translate]{@link CommonMethod#translate}、[scale]{@link CommonMethod#scale}、[transform]{@link CommonMethod#transform}。
-   * 可使用替代接口[getPositionToWindowWithTransform]{@link FrameNode#getPositionToWindowWithTransform}，获取组件相对于窗口且带有绘制属性的位置偏移。
+   * > 该接口返回的组件位置为布局位置，某些属性计算不支持，如位置设置类[offset]{@link CommonMethod#offset}、[markAnchor]{@link CommonMethod#markAnchor}、[Edges]{@link Edges}和[LocalizedEdges]{@link LocalizedEdges}类型的[position]{@link CommonMethod#position}，以及图形变换类[rotate]{@link CommonMethod#rotate(value: RotateOptions)}、[translate]{@link CommonMethod#translate(value: TranslateOptions)}、[scale]{@link CommonMethod#scale(value: ScaleOptions)}、[transform]{@link CommonMethod#transform(value: object)}。可使用替代接口[getPositionToWindowWithTransform]{@link FrameNode#getPositionToWindowWithTransform}，获取组件相对于窗口且带有绘制属性的位置偏移。
    *
    * @param { string } id - 组件唯一标识id，需确保该id对应的组件已挂载到组件树且完成布局。
    * @returns { componentUtils.ComponentInfo } 组件大小、位置、平移、缩放、旋转及仿射矩阵属性信息。
@@ -3236,6 +3214,10 @@ export interface AtomicServiceBar {
   /**
    * 通过该方法设置原子化服务menuBar是否可见。
    *
+   * > **说明：**
+   * >
+   * > 从API version 12开始，原子化服务menuBar默认隐藏并以悬浮按钮替代。**在原子化服务中调用setVisible()时，visible参数将被忽略，无法实现menuBar的显示或隐藏。**
+   *
    * @param { boolean } visible - 原子化服务menuBar是否可见。true表示设置menuBar可见，false表示设置menuBar不可见。
    *         从API version 12开始，在原子化服务中该参数将被忽略。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -3247,6 +3229,10 @@ export interface AtomicServiceBar {
 
   /**
    * 通过该方法设置原子化服务menuBar的背景颜色。
+   *
+   * > **说明：**
+   * >
+   * > 从API version 12开始，原子化服务menuBar背景默认隐藏。**在原子化服务中调用setBackgroundColor()时，color参数将被忽略，无法设置menuBar的背景颜色。**
    *
    * @param { Nullable< Color | number | string> } color - 原子化服务menuBar的背景颜色，undefined代表使用默认颜色。
    *         number为HEX格式颜色，支持rgb或者argb，示例：0xffffff。string为rgb或者argb格式颜色，示例：'#ffffff'。从API version 12开始，在原子化服务中该参数将被忽略。
@@ -3260,6 +3246,10 @@ export interface AtomicServiceBar {
   /**
    * 通过该方法设置原子化服务menuBar的标题内容。
    *
+   * > **说明：**
+   * >
+   * > 从API version 12开始，原子化服务menuBar标题默认隐藏。**在原子化服务中调用setTitleContent()时，content参数将被忽略，无法设置menuBar的标题内容。**
+   *
    * @param { string } content - 原子化服务menuBar中的标题内容。从API version 12开始，在原子化服务中该参数将被忽略。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -3270,6 +3260,10 @@ export interface AtomicServiceBar {
 
   /**
    * 通过该方法设置原子化服务menuBar标题的字体样式。
+   *
+   * > **说明：**
+   * >
+   * > 从API version 12开始，原子化服务menuBar标题默认隐藏。**在原子化服务中调用setTitleFontStyle()时，font参数将被忽略，无法设置menuBar标题的字体样式，例如斜体显示。**
    *
    * @param { FontStyle } font - 原子化服务menuBar标题中的字体样式。从API version 12开始，在原子化服务中该参数将被忽略。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -3282,6 +3276,10 @@ export interface AtomicServiceBar {
   /**
    * 通过该方法设置原子化服务menuBar图标的颜色。
    *
+   * > **说明：**
+   * >
+   * > 从API version 12开始，原子化服务menuBar默认隐藏并以悬浮按钮替代。**在原子化服务中调用setIconColor()时，color参数将被忽略，无法设置menuBar图标颜色。**
+   *
    * @param { Nullable< Color | number | string> } color - 原子化服务menuBar图标的颜色，undefined代表使用默认颜色。
    *         number为HEX格式颜色，支持rgb或者argb，示例：0xffffff。string为rgb或者argb格式颜色，示例：'#ffffff'。从API version 12开始，在原子化服务中该参数将被忽略。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -3293,6 +3291,10 @@ export interface AtomicServiceBar {
 
   /**
    * 获取原子化服务menuBar相对窗口的布局信息。
+   *
+   * > **说明：**
+   * >
+   * > 布局信息反映的menuBar位置已考虑其左右margin的影响。
    *
    * @returns { Frame } 原子化服务menuBar的大小和位置。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -3493,11 +3495,7 @@ export class MarqueeDynamicSyncScene extends DynamicSyncScene {
 }
 
 /**
- * 提供发起主动拖拽的能力，当应用接收到触摸或长按等事件时可以主动发起拖拽的动作，并在其中携带拖拽信息。
- *
- * > **说明：**
- * >
- * > 以下API需先使用UIContext中的[getDragController()]{@link UIContext#getDragController}方法获取DragController实例，再通过此实例调用对应方法。
+ * 提供发起主动拖拽的能力，当应用接收到触摸或长按等事件时可以主动发起拖拽的动作，并在其中携带拖拽信息。本文仅介绍DragController的系统接口，其他公开接口参见[DragController]{@link @ohos.arkui.UIContext:DragController}。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3510,12 +3508,7 @@ export class DragController {
   /**
    * 主动发起拖拽能力，传入拖拽发起后跟手效果所拖拽的对象以及携带拖拽信息。通过回调返回拖拽事件结果。
    *
-   * @param { CustomBuilder | DragItemInfo } custom - 拖拽发起后跟手效果所拖拽的对象。当仅需通过builder生成当次拖拽中显示的图片时，使用CustomBuilder；当需要同时提供
-   *     pixelMap、builder或extraInfo等拖拽项信息时，使用DragItemInfo。 
-   *     <br> **说明：** 
-   *     <br>CustomBuilder不支持全局builder。如果builder中使用了[Image]{@link @global:Image}组件，建议开启同步加载，即配置Image的
-   *     [syncLoad]{@link ImageAttribute#syncLoad}为true。该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。
-   *     builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。
+   * @param { CustomBuilder | DragItemInfo } custom - 拖拽发起后跟手效果所拖拽的对象。当仅需通过builder生成当次拖拽中显示的图片时，使用CustomBuilder；当需要同时提供pixelMap、builder或extraInfo等拖拽项信息时，使用DragItemInfo。 <br> **说明：** <br>CustomBuilder不支持全局builder。如果builder中使用了[Image]{@link @global:Image}组件，建议开启同步加载，即配置Image的[syncLoad]{@link ImageAttribute#syncLoad}为true。该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。
    * @param { dragController.DragInfo } dragInfo - 拖拽信息对象，用于指定发起拖拽的触摸点、拖拽过程中携带的数据、额外信息等拖拽配置信息。
    * @param { AsyncCallback<{ event: DragEvent, extraParams: string }> } callback - Callback used to return the result.<br>
    *     - **event**: drag event information that includes only the drag result.<br>- **extraParams**: extra
@@ -3543,11 +3536,8 @@ export class DragController {
    * <br> **说明：** <br>CustomBuilder不支持全局builder。如果builder中使用了Image组件，应尽量开启同步加载，即配置Image的[syncLoad]{@link ImageAttribute#syncLoad}为true。
    * 该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。
    * @param { dragController.DragInfo } dragInfo - 拖拽信息对象。
-   * @returns { Promise<{ event: DragEvent, extraParams: string }> } Callback used to return the result.
-   *     <br>- **event**: drag event information that includes only the drag result.
-   *     <br>- **extraParams**: extra information about the drag event. [since 11 - 11]
-   * @returns { Promise<dragController.DragEventParam> } Promise对象。resolve返回拖拽结束结果：
-   * <br/>- event：拖拽事件信息，仅包括拖拽结果。<br/>- extraParams：拖拽事件额外信息。reject返回错误信息。 [since 12]
+   * @returns { Promise<dragController.DragEventParam> } Promise对象。resolve返回拖拽结束结果：<br/>- event：拖拽事件信息，仅包括拖拽结果。<br/>- extraParams：拖拽事件额外信息。reject返回错误信息。 [since 11 - 11]
+   * @returns { Promise<dragController.DragEventParam> } Promise对象。resolve返回拖拽结束结果：<br/>- event：拖拽事件信息，仅包括拖拽结果。<br/>- extraParams：拖拽事件额外信息。reject返回错误信息。 [since 12]
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -3563,17 +3553,15 @@ export class DragController {
     : Promise<dragController.DragEventParam>;
 
   /**
-   * 创建拖拽的Action对象，需要显式指定拖拽背板图（可多个），以及拖拽的数据，跟手点等信息；当通过一个已创建的Action对象发起的拖拽未结束时，无法再次创建新的Action对象，接口会抛出异常；当Action对象的生命周期结束
-   * 后，注册在该对象上的回调函数会失效，因此需要在一个尽量长的作用域下持有该对象，并在每次发起拖拽前通过createDragAction返回新的对象覆盖旧值。
+   * 创建拖拽的Action对象时，需要显式指定拖拽背板图（可多个）、拖拽的数据、跟手点等信息。当通过一个已创建的Action对象发起的拖拽未结束时，无法再次创建新的Action对象，接口会抛出异常。当Action对象的生命周期结束后，注册在该对象上的回调函数会失效。因此，需要在需要接收该对象回调期间持有该对象，并在每次发起拖拽前通过createDragAction返回新的对象覆盖旧值。
    *
    * > **说明：**
    * >
-   * > 建议控制传递的拖拽背板数量，传递过多容易导致拖起的效率问题。
+   * > 建议控制传递的拖拽背板数量，避免因拖拽背板数量增加导致拖起耗时增加。
    *
    * @param { Array<CustomBuilder | DragItemInfo> } customArray - 拖拽发起后跟手效果所拖拽的对象。
-   * @param { dragController.DragInfo } dragInfo - 拖拽信息。
-   * @returns { dragController.DragAction } **DragAction** object, which is used to subscribe to drag state changes and
-   *     start the drag service.
+   * @param { dragController.DragInfo } dragInfo - 拖拽信息对象。
+   * @returns { dragController.DragAction } 创建拖拽Action对象，主要用于后面实现注册监听拖拽状态改变事件和启动拖拽服务。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -3590,8 +3578,7 @@ export class DragController {
   /**
    * 返回一个代表拖拽背板的对象。
    *
-   * @returns { dragController.DragPreview } **DragPreview** object. It provides the API for setting the preview style.
-   *     It does not work in the **OnDrop** and **OnDragEnd** callbacks.
+   * @returns { dragController.DragPreview } 返回一个代表拖拽背板的对象，提供背板样式设置的接口；在onDrop和onDragEnd回调中使用该对象设置背板样式不生效。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform [since 18]
@@ -3601,9 +3588,9 @@ export class DragController {
   getDragPreview(): dragController.DragPreview;
 
   /**
-   * 当目标从父组件拖拽到子组件时，通过该方法设置是否会触发父组件的onDragLeave的回调。
+   * 当拖拽对象从父组件拖拽到子组件时，是否会触发父组件的onDragLeave回调。
    *
-   * @param { boolean } enable - 将目标从父组件拖拽到子组件时，是否会触发父组件的onDragLeave的回调。true表示触发父组件的onDragLeave的回调，false表示不触发。
+   * @param { boolean } enable - 当拖拽对象从父组件拖拽到子组件时，是否会触发父组件的onDragLeave回调。true表示触发父组件的onDragLeave回调，false表示不触发。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3613,9 +3600,9 @@ export class DragController {
   setDragEventStrictReportingEnabled(enable: boolean): void;
 
   /**
-   * 控制应用是否可以发起拖拽。
+   * 控制应用是否可以发起拖拽。该接口通常与组件的onPreDrag和onDragStart回调配合使用：在拖拽开始但数据尚未准备完成时，可在onDragStart回调中调用notifyDragStartRequest(DragStartRequestStatus.WAITING)，阻止立即发起拖拽；待拖拽数据和预览资源准备完成后，再调用notifyDragStartRequest(DragStartRequestStatus.READY)，允许继续发起拖拽。若未按拖拽准备流程正确上报状态，可能导致拖拽无法按预期启动，或启动时拖拽数据尚未准备完成。
    *
-   * @param { dragController.DragStartRequestStatus } requestStatus - 定义应用是否可以发起拖拽。
+   * @param { dragController.DragStartRequestStatus } requestStatus - 定义应用是否可以发起拖拽。取值为WAITING时，表示应用数据仍在准备阶段，暂不允许发起拖拽；取值为READY时，表示应用数据已准备完成，允许继续发起拖拽。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -3637,7 +3624,7 @@ export class DragController {
   cancelDataLoading(key: string): void;
 
   /**
-   * 中断待执行的跟手变形落位动效，并立即触发其收尾流程。
+   * 中断由[executeFollowHandMorphDropAnimation](#executefollowhandmorphdropanimation)触发的待执行跟手变形落位动效，并立即触发其注册的回调函数[onAnimationFinished](#executefollowhandmorphdropanimation)，适用于用户取消拖拽、页面切换或需要终止未完成跟手变形落位动效的场景。
    *
    * @returns { boolean } 返回中断结果。<br>返回true表示中断成功，返回false表示当前不存在待中断的跟手变形落位动效。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -3648,12 +3635,9 @@ export class DragController {
   interruptFollowHandMorphDropAnimation(): boolean;
 
   /**
-   * 当组件的类型与配置的[allowDrop]{@link CommonMethod#allowDrop}无交集时可显示禁用角标。通常，当组件可以接收或处理拖拽数据，或当它返回DragBehavior.COPY向系统声明数据以复制方式
-   * 处理时，拖拽对象会显示加号及数据编号的角标。如果返回DragBehavior.MOVE以向系统声明数据以剪切方式处理，拖拽对象将只显示数据编号的角标。当目标进行拖拽时，若系统决定或组件显式声明无法处理拖拽数据，可通过该方法检查是否
-   * 应显示拖拽禁止角标。该接口暂不支持[UIExtension]{@link @ohos.arkui.uiExtension:uiExtension}。
+   * 当拖拽数据类型与组件配置的[allowDrop]{@link CommonMethod#allowDrop}允许接收的数据类型无交集时，可显示禁用角标。通常，当组件可以接收或处理拖拽数据，或当它返回DragBehavior.COPY向系统声明数据以复制方式处理时，拖拽对象会显示加号及数据编号的角标。如果返回DragBehavior.MOVE以向系统声明数据以剪切方式处理，拖拽对象将只显示数据编号的角标。当拖拽对象经过目标区域时，若系统决定或组件显式声明无法处理拖拽数据，可通过该方法设置是否显示拖拽禁止角标。该接口暂不支持[UIExtension]{@link @ohos.arkui.uiExtension:uiExtension}。
    *
-   * @param { boolean } enabled - 当组件的类型与配置的[allowDrop]{@link CommonMethod#allowDrop}无交集时可显示禁用角标，当目标进行拖拽时，通过
-   *     enableDropDisallowedBadge方法检查是否显示拖拽禁止角标。true表示显示拖拽禁止角标，false表示不显示拖拽禁止角标。默认值为false。
+   * @param { boolean } enabled - 当拖拽数据类型与组件配置的[allowDrop]{@link CommonMethod#allowDrop}允许接收的数据类型无交集时，可显示禁用角标；当拖拽对象经过目标组件时，通过enableDropDisallowedBadge方法设置是否显示拖拽禁止角标。true表示显示拖拽禁止角标，false表示不显示拖拽禁止角标。未调用该接口时不显示拖拽禁止角标。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3887,7 +3871,7 @@ export class CursorController {
    * >
    * > 该接口调用后不会立即生效，而是在下一帧改变鼠标光标样式。
    *
-   * @param { PointerStyle } value - 光标样式。
+   * @param { PointerStyle } value - 鼠标光标样式，指定要设置的系统预定义光标类型（如箭头、手型指针、十字准星等），各样式含义详见PointerStyle枚举说明。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -3904,7 +3888,7 @@ export class CursorController {
    * > - 该接口调用后不会立即生效，而是在下一帧改变鼠标光标样式。
    * > - 仅支持设置静态图片，不支持设置动态图片。
    *
-   * @param { image.PixelMap } value - 自定义鼠标光标样式的像素图。最大尺寸为256*256px，超过该尺寸时设置自定义鼠标光标样式不生效。
+   * @param { image.PixelMap } value - 自定义鼠标光标样式的像素图。仅支持静态图片，不支持动态图片。最大尺寸为256*256px，超过该尺寸时，本次设置不会生效，鼠标光标保持当前样式不变。
    * @param { int } [focusX] - 自定义光标焦点的X坐标。以光标图片左上角为原点，向右为正方向。该焦点将在显示时与系统鼠标指针的屏幕坐标对齐，鼠标的点击、拖拽等操作均以此点为准。
    * <br>默认值：0<br>单位：px<br>取值范围：[0, 图片宽度]，超出取值范围时按默认值处理。
    * @param { int } [focusY] - 自定义光标焦点的Y坐标。以光标图片左上角为原点，向下为正方向。结合focusX共同确定图像内代表实际交互位置的点。
@@ -3999,8 +3983,8 @@ export abstract class FrameCallback {
 }
 
 /**
-* 当前组件所在Ability的上下文。
-*
+ * 当前组件所在Ability（应用组件）的上下文。
+ *
  * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @StageModelOnly
  * @crossplatform
@@ -4040,7 +4024,7 @@ export class ComponentSnapshot {
    *     <br>**说明：** 不支持未挂树组件，当传入的组件标识是离屏或缓存未挂树的节点时，系统不会对其进行截图。
    * @param { AsyncCallback<image.PixelMap> } callback - 回调函数。当截图返回结果成功，err为undefined，data为获取到的image.
    *     [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}；否则为错误对象。
-   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。
+   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。当需要自定义截图缩放比例、等待渲染完成策略等配置时传入；不传入时使用系统默认截图配置。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -4056,7 +4040,7 @@ export class ComponentSnapshot {
   get(id: string, callback: AsyncCallback<image.PixelMap>, options?: componentSnapshot.SnapshotOptions): void;
 
   /**
-   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，适用于生成组件预览图、保存或分享局部UI截图等场景。使用Promise异步回调。
+   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod#id}，找到对应组件进行截图，适用于生成组件预览图、保存或分享局部UI截图等场景。使用Promise异步回调。
    *
    * > **说明：**
    * >
@@ -4064,8 +4048,8 @@ export class ComponentSnapshot {
    *
    * @param { string } id - 目标组件的[组件标识]{@link CommonMethod}。
    *     <br>**说明：** 不支持未挂树组件，当传入的组件标识是离屏或缓存未挂树的节点时，系统不会对其进行截图。
-   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。
-   * @returns { Promise<image.PixelMap> } Promise used to return the snapshot object.
+   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。当需要自定义截图缩放比例、等待渲染完成策略等配置时传入；不传入时使用系统默认截图配置。
+   * @returns { Promise<image.PixelMap> } Promise对象，返回组件截图对象。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -4081,27 +4065,22 @@ export class ComponentSnapshot {
   get(id: string, options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
 
   /**
-   * 传入[CustomBuilder]{@link @global:CustomBuilder}自定义组件，系统对其进行离屏构建后进行截图，适用于生成未上屏
-   * 组件预览图、分享卡片或导出临时构建组件图片等场景。使用callback异步回调。
+   * 传入[CustomBuilder]{@link CustomBuilder}自定义组件，系统对其进行离屏构建后进行截图，适用于生成未上屏组件预览图、分享卡片或导出临时构建组件图片等场景。使用callback异步回调。
    *
    * > **说明：**
    * >
    * > - 由于需要等待组件构建、渲染成功，离屏截图的回调有500ms以内的延迟，不适宜使用在对性能敏感的场景。
    * >
-   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、
-   * > [Web]{@link @global:Web}组件。
+   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、[Web]{@link @global:Web}组件。
+   * >
+   * > - 当未给CustomBuilder根组件设置宽高时，系统以屏幕尺寸作为默认测量约束，截取区域不超过屏幕范围。
    *
    * @param { CustomBuilder } builder - 自定义组件构建函数。<br/>**说明：** 不支持全局builder。<br/>builder的根组件宽高为0时，截图操作会失败并抛出100001错误码。
    * @param { AsyncCallback<image.PixelMap> } callback - 回调函数。当截图返回结果成功，err为undefined，data为获取到的image.
    *     [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}；否则为错误对象。支持在回调中获取离屏组件绘制区域坐标和大小。
-   * @param { number } [delay] - 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。
-   *     资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<br/>
-   *     当使用PixelMap资源或对Image组件设置[syncLoad]{@link ImageAttribute#syncLoad}为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调
-   *     用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br/>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图
-   *     接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br/> 默认值：300 <br/> 单位：毫秒 <br/> 取值范围：[0, +∞)，小于0时按默认值处理。
-   * @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异
-   *     常。<br/>默认值：false
-   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。
+   * @param { number } [delay] - 指定触发截图指令的延迟时间。当布局中使用了Image组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议优先使用不需要解码的PixelMap资源。<br> 当使用PixelMap资源或对Image组件设置[syncLoad]{@link ImageAttribute#syncLoad}为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建；如果必须使用状态变量控制子组件构建，在调用截图接口时，相关状态变量的值不应再变化，以避免出现截图不符合预期的情况。<br> 默认值：300 <br> 单位：ms <br> 取值范围：[0, +∞)，小于0时按默认值处理。
+   * @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成；如果存在未完成解码的Image组件，则会放弃截图并返回异常；如果为false，则不会在截图之前检查Image组件解码状态。<br>默认值：false
+   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。当需要自定义截图缩放比例、等待渲染完成策略等配置时传入；不传入时使用系统默认截图配置。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -4121,24 +4100,21 @@ export class ComponentSnapshot {
     delay?: number, checkImageStatus?: boolean, options?: componentSnapshot.SnapshotOptions): void;
 
   /**
-   * 传入[CustomBuilder]{@link @global:CustomBuilder}自定义组件，系统对其进行离屏构建后进行截图。使用Promise异步回调。
+   * 传入[CustomBuilder]{@link CustomBuilder}自定义组件，系统对其进行离屏构建后进行截图，适用于生成未上屏组件预览图、分享卡片或导出临时构建组件图片等场景。使用Promise异步回调。
    *
    * > **说明：**
    * >
    * > - 由于需要等待组件构建、渲染成功，离屏截图的回调有500ms以内的延迟，不适宜使用在对性能敏感的场景。
    * >
-   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、
-   * > [Web]{@link @global:Web}组件。
+   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、[Web]{@link @global:Web}组件。
+   * >
+   * > - 当未给CustomBuilder根组件设置宽高时，系统以屏幕尺寸作为默认测量约束，截取区域不超过屏幕范围。
    *
    * @param { CustomBuilder } builder - 自定义组件构建函数。<br/>**说明：** 不支持全局builder。<br/>builder的根组件宽高为0时，截图操作会失败并抛出100001错误码。
-   * @param { number } [delay] - 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<
-   *     br/> 当使用PixelMap资源或对Image组件设置[syncLoad]{@link ImageAttribute#syncLoad}为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调
-   *     用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br/>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图
-   *     接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br/> 默认值：300 <br/> 单位：毫秒<br/> 取值范围：[0, +∞)，小于0时按默认值处理。
-   * @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异
-   *     常。<br/>默认值：false
-   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。
-   * @returns { Promise<image.PixelMap> } Promise used to return the snapshot object.
+   * @param { number } [delay] - 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议优先使用不需要解码的PixelMap资源。<br> 当使用PixelMap资源或对Image组件设置[syncLoad]{@link ImageAttribute#syncLoad}为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建；如果必须使用状态变量控制子组件构建，在调用截图接口时，相关状态变量的值不应再变化，以避免出现截图不符合预期的情况。<br> 默认值：300 <br> 单位：ms<br> 取值范围：[0, +∞)，小于0时按默认值处理。
+   * @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成；如果存在未完成解码的Image组件，则会放弃截图并返回异常。<br>默认值：false
+   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。当需要自定义截图缩放比例、等待渲染完成策略等配置时传入；不传入时使用系统默认截图配置。
+   * @returns { Promise<image.PixelMap> } Promise对象，返回组件截图对象。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -4158,18 +4134,16 @@ export class ComponentSnapshot {
     checkImageStatus?: boolean, options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
 
   /**
-   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod}，找到对应组件进行截图，同步等待截图完成返回
-   * [PixelMap]{@link @ohos.multimedia.image:image.PixelMap}，适用于需要即时获取截图结果且对性能要求不高的场景。本方法会阻塞主线程，请谨慎使用。接口的最大等待时间为3s，如果3s后
-   * 未返回将会抛出异常。
+   * 获取已加载的组件的截图，传入组件的[组件标识]{@link CommonMethod#id}，找到对应组件进行截图，同步等待截图完成返回[PixelMap]{@link @ohos.multimedia.image:image.PixelMap}，适用于需要即时获取截图结果且对性能要求不高的场景。本方法会阻塞主线程，请谨慎使用。接口的最大等待时间为3s，如果3s后未返回将会抛出异常。
    *
    * > **说明：**
    * >
    * > 截图会获取最近一帧的绘制内容。如果在组件触发更新的同时调用截图，更新的渲染内容不会被截取到，截图会返回上一帧的绘制内容。
    *
-   * @param { string } id - 目标组件的[组件标识]{@link CommonMethod}。 
+   * @param { string } id - 目标组件的[组件标识]{@link CommonMethod}。
    *     <br>**说明：** 不支持未挂树组件，当传入的组件标识是离屏或缓存未挂树的节点时，系统不会对其进行截图。
    * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。
-   * @returns { image.PixelMap } Promise used to return the result.
+   * @returns { image.PixelMap } 截图返回的结果。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -4186,7 +4160,7 @@ export class ComponentSnapshot {
   getSync(id: string, options?: componentSnapshot.SnapshotOptions): image.PixelMap;
 
   /**
-   * 获取已加载的组件的截图，传入组件的uniqueId，找到对应组件进行截图。使用Promise异步回调。
+   * 获取已加载的组件的截图，传入组件的uniqueId，找到对应组件进行截图，适用于通过FrameNode等节点对象管理组件并需要按节点唯一ID生成组件截图的场景。使用Promise异步回调。
    *
    * > **说明：**
    * >
@@ -4196,7 +4170,7 @@ export class ComponentSnapshot {
    *     [getUniqueId]{@link @ohos.arkui.node:FrameNode.getUniqueId}接口获取。
    *     <br>**说明：** 不支持未挂树组件，当传入的组件uniqueId对应的是离屏或缓存未挂树的节点时，系统不会对其进行截图。
    * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。
-   * @returns { Promise<image.PixelMap> } Promise used to return the snapshot object.
+   * @returns { Promise<image.PixelMap> } Promise对象，返回组件截图对象。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -4212,7 +4186,7 @@ export class ComponentSnapshot {
   getWithUniqueId(uniqueId: number, options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
 
   /**
-   * 获取已加载的组件的截图，传入组件的uniqueId，找到对应组件进行截图。同步等待截图完成返回[PixelMap]{@link @ohos.multimedia.image:image.PixelMap}。
+   * 获取已加载的组件的截图，传入组件的uniqueId，找到对应组件进行截图，适用于通过FrameNode等节点对象管理组件且需要同步获取组件截图的场景。同步等待截图完成返回[PixelMap]{@link @ohos.multimedia.image:image.PixelMap}。本方法会阻塞主线程，请谨慎使用；如无同步获取截图的强诉求，建议使用[getWithUniqueId](#getwithuniqueid15)异步获取截图。
    *
    * > **说明：**
    * >
@@ -4221,8 +4195,8 @@ export class ComponentSnapshot {
    * @param { number } uniqueId - 目标组件的uniqueId。FrameNode节点的uniqueId可通过
    *     [getUniqueId]{@link @ohos.arkui.node:FrameNode.getUniqueId}接口获取。
    *     <br>**说明：** 不支持未挂树组件，当传入的uniqueId对应离屏或缓存未挂树的节点时，系统不会对其进行截图。
-   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。
-   * @returns { image.PixelMap } Promise used to return the result.
+   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。当需要自定义截图缩放比例、等待渲染完成策略等配置时传入；不传入时使用系统默认截图配置。
+   * @returns { image.PixelMap } 截图返回的结果。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -4239,18 +4213,19 @@ export class ComponentSnapshot {
   getSyncWithUniqueId(uniqueId: number, options?: componentSnapshot.SnapshotOptions): image.PixelMap;
 
   /**
-   * 将传入的content对象进行截图。使用Promise异步回调。
+   * 将传入的content对象进行截图。与createFromBuilder传入CustomBuilder由系统离屏构建不同，createFromComponent传入的是已构建的ComponentContent对象，适用于已经通过ComponentContent管理组件内容的场景（如弹窗、节点管理等）。使用Promise异步回调。
+   *
+   * > **说明：**
+   * >
+   * > - 由于需要等待组件构建、渲染成功，截图的返回有一定的延迟，不适宜使用在对性能敏感的场景。
+   * >
+   * > - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的[Image]{@link @global:Image}组件、[Web]{@link @global:Web}组件。
    *
    * @param { ComponentContent<T> } content - 当前UIContext显示的组件内容。
-   * @param { number } [delay] - 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<
-   *     br/> 当使用PixelMap资源或对Image组件设置[syncLoad]{@link ImageAttribute#syncLoad}为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调
-   *     用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br/>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图
-   *     接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br/> 取值范围：[0,+∞) ，小于0时按默认值处理。<br/>默认值：300 <br/> 单位：毫秒
-   * @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异
-   *     常。<br/>默认值：false
-   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。可以指定截图时图形侧绘制pixelmap的缩放比例与是否强制等待系统执行截图指令前所有绘制指令
-   *     都执行完成之后再截图。
-   * @returns { Promise<image.PixelMap> } Promise used to return the snapshot object.
+   * @param { number } [delay] - 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议优先使用不需要解码的PixelMap资源。<br> 当使用PixelMap资源或对Image组件设置[syncLoad]{@link ImageAttribute#syncLoad}为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的content对象进行截图处理，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的content对象中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br> 取值范围：[0,+∞) ，小于0时按默认值处理。<br>默认值：300 <br> 单位：ms
+   * @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成；如果存在未完成解码的Image组件，则会放弃截图并返回异常。<br>默认值：false
+   * @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数，可以指定截图时图形侧绘制PixelMap的缩放比例与是否强制等待系统执行截图指令前所有绘制指令都执行完成之后再截图。当需要自定义截图缩放比例或等待渲染完成策略时传入；不传入时使用系统默认截图配置。
+   * @returns { Promise<image.PixelMap> } Promise对象，返回组件截图对象。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     <br> 1. Mandatory parameters are left unspecified.
    *     <br> 2. Incorrect parameters types.
@@ -4293,9 +4268,9 @@ export class ComponentSnapshot {
     options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
 
   /**
-   * 查询组件截图的最大尺寸限制。
+   * 查询组件截图的最大尺寸限制，适用于在执行组件截图前校验目标组件尺寸是否超过系统限制的场景。
    *
-   * @returns { componentSnapshot.SnapshotSizeLimitation } Size limit of a component screenshot.
+   * @returns { componentSnapshot.SnapshotSizeLimitation } 组件截图的尺寸限制信息。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -4602,8 +4577,8 @@ export class SmartGestureController {
    * > **说明：**
    * >
    * > - 该接口仅影响智慧手势的敲一敲和划一划手势，不影响翻腕手势。
-   * >
-   * > - 关闭后，组件侧[smartGestureShortcut]{@link CommonMethod#smartGestureShortcut}配置仍会保留，但不会响应智慧手势的敲一敲和划一划手势。
+   * > - 关闭后，组件侧[smartGestureShortcut()]{@link CommonMethod#smartGestureShortcut}配置仍会保留，但不会响应智慧手势的敲一敲和划一划手势。
+   * > - 该接口不支持在子窗场景下使用。
    *
    * @param { boolean } enabled - 是否启用智慧手势的敲一敲和划一划手势处理。true表示启用，false表示关闭。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -4614,20 +4589,15 @@ export class SmartGestureController {
   enableSmartTapAndSlideGestures(enabled: boolean): void;
 
   /**
-   * 注册智慧手势监听回调。在系统处理当前智慧手势前，应用可接收当前手势的默认动作处理并进行自定义干预。使用callback异步回调。
+   * 注册智慧手势监听回调。在系统处理当前智慧手势前，应用可通过callback接收当前手势的默认动作处理并进行自定义干预，返回值用于声明是否消费当前智慧手势以及是否替换默认动作处理。使用callback异步回调。
    *
    * > **说明：**
    * >
    * > - 该接口使应用能够在系统处理当前智慧手势事件前接收其处理意图，并进行自定义干预。
-   * >
-   * > - 用户可通过该回调自定义决策本次智慧手势的行为。
-   * >
-   * > - 用户可注册多个监听回调，按照后注册先执行的顺序触发，当某个监听回调消费智慧手势事件后，即返回值[GestureHandlingResolution]{@link GestureHandlingResolution}.
-   * > isConsumed为true时，后续监听回调不再执行。
-   * >
-   * > - 当用户重复注册相同回调时，只会保存首次注册的回调，重复注册不生效。
-   * >
-   * > - 回调返回值必须是合法的[GestureHandlingResolution]{@link GestureHandlingResolution}实例，否则本次改写不生效。
+   * > - 应用可通过该回调自定义决策本次智慧手势的行为。
+   * > - 应用可注册多个监听回调，按照后注册先执行的顺序触发，当某个监听回调消费智慧手势事件后，即返回值[Class (GestureHandlingResolution)]{@link GestureHandlingResolution}.isConsumed为true时，后续监听回调不再执行。
+   * > - 当应用重复注册相同回调时，只会保存首次注册的回调，重复注册不生效。
+   * > - 回调返回值必须是合法的[Class (GestureHandlingResolution)]{@link GestureHandlingResolution}实例，否则本次改写不生效。
    *
    * @param { Callback<BaseGestureHandlingProposal, GestureHandlingResolution> } monitorCallback - 智慧手势监听回调。回调参数为系统给出的默认
    *     动作处理，返回值用于声明是否消费当前智慧手势以及是否替换默认动作处理。
@@ -4660,16 +4630,14 @@ export class SmartGestureController {
   clearMonitors(): void;
 
   /**
-   * 请求将指定组件设置为当前智慧手势选中节点。成功选中后会显示选中提示框，选中框样式根据设备有所不同。
+   * 请求将指定组件设置为当前智慧手势选中节点。成功选中后会显示选中框，其样式根据设备有所不同。
    *
    * > **说明：**
    * >
-   * > - 仅当目标组件满足以下全部条件时，请求才会生效：组件可以响应智慧手势，且组件在屏幕内可见，且组件绑定了
-   * > [onClick]{@link CommonMethod#onClick(event: Callback<ClickEvent>, distanceThreshold: number)}或绑定了单击手势[TapGesture]{@link TapGesture}。
-   * >
-   * > - 组件能否响应智慧手势由[smartGestureShortcut]{@link CommonMethod#smartGestureShortcut}中的enabled决定。
+   * > - 仅当目标组件满足以下全部条件时，请求才会生效：组件可以响应智慧手势，组件在屏幕内可见，且组件绑定了[onClick()]{@link CommonMethod#onClick(event: (event: ClickEvent) => void)}或绑定了单击手势[TapGesture()]{@link TapGesture}。
+   * > - 组件能否响应智慧手势由[smartGestureShortcut()]{@link CommonMethod#smartGestureShortcut}中的enabled决定；组件能否被智慧手势选中由其中的selectable决定。
    *
-   * @param { string } id - 组件的[id]{@link CommonMethod#id}。
+   * @param { string } id - 组件的[id]{@link CommonMethod#id}，该id对应的目标组件需满足：可以响应智慧手势、在屏幕内可见，且组件绑定了[onClick()]{@link CommonMethod#onClick(event: (event: ClickEvent) => void)}或绑定了单击手势[TapGesture()]{@link TapGesture}。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice

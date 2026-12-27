@@ -2225,8 +2225,7 @@ declare interface CacheCountInfo {
 }
 
 /**
- * 描述一个二维坐标。
- *
+ * 描述一个二维坐标系。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2271,7 +2270,7 @@ declare interface Coordinate2D {
 declare type ResponsiveFillType = PresetFillType;
 
 /**
- * 定义一个适用于WaterFlow、Grid、List、Swiper和LazyVWaterFlowLayout组件的响应式布局策略。LazyVWaterFlowLayout组件从API版本26.0.0开始支持。
+ * 定义一个适用于WaterFlow、Grid、List、Swiper、LazyVWaterFlowLayout和LazyVGridLayout组件的响应式布局策略。LazyVWaterFlowLayout组件从API版本26.0.0开始支持，LazyVGridLayout组件从API版本26.1.0开始支持。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
