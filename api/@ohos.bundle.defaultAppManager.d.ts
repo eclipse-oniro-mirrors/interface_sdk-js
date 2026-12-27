@@ -636,6 +636,32 @@ declare namespace defaultAppManager {
    */
   function getDefaultApplicationCandidates(type: ApplicationType, abilityFlags: int,
   userId?: int): Promise<Array<AbilityInfo>>;
+
+/**
+ * Obtains the list of system preset default applications. If appType is not passed, all default
+ * applications are returned. If appType is passed, only the default applications of that type are returned.
+ *
+ * @permission ohos.permission.GET_DEFAULT_APPLICATION
+ * @param { ApplicationType } [appType] - Passed
+ *     [ApplicationType]{@link @ohos.bundle.defaultAppManager:defaultAppManager.ApplicationType} enum value.
+ * @returns { Promise<Map<ApplicationType, BundleInfo>> } Promise used to return the list of system preset
+ *     default applications.
+ * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+ *     required to call the API.
+ * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+ * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+ *     <br>1. The hardware does not support the capability.
+ *     <br>2. The chip does not support the capability.
+ *     <br>3. A dependent service feature is not supported.
+ * @throws { BusinessError } 17700023 - The specified default app does not exist.
+ * @throws { BusinessError } 17700025 - The specified type is invalid.
+ * @throws { BusinessError } 17700101 - Bundle manager service exception.
+ * @syscap SystemCapability.BundleManager.BundleFramework.DefaultApp
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 dynamic&static
+ */
+function getPresetDefaultApplications(appType?: ApplicationType): Promise<Map<ApplicationType, BundleInfo>>;
 }
 
 export default defaultAppManager;
