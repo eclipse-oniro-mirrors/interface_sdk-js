@@ -24,13 +24,12 @@ import type Want from './@ohos.app.ability.Want';
 /**
  * class of static subscriber extension context.
  *
- * @extends ExtensionContext
  * @syscap SystemCapability.Location.Location.Geofence
  * @stagemodelonly
  * @since 14 dynamic
  * @since 26.0.1 static
  */
-export default class FenceExtensionContext extends ExtensionContext {
+declare class FenceExtensionContext extends ExtensionContext {
   /**
    * Starts a new service extension ability.
    * If the target service extension ability is visible, you can start the target service extension ability;
@@ -62,3 +61,4 @@ export default class FenceExtensionContext extends ExtensionContext {
    */
   startAbility(want: Want): Promise<void>;
 }
+export default FenceExtensionContext;

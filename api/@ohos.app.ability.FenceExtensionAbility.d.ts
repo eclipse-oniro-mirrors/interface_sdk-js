@@ -29,7 +29,7 @@ import geoLocationManager from './@ohos.geoLocationManager';
  * @since 14 dynamic
  * @since 26.0.1 static
  */
-export default class FenceExtensionAbility {
+declare class FenceExtensionAbility {
   /**
    * Indicates the fence extension context.
    *
@@ -63,3 +63,4 @@ export default class FenceExtensionAbility {
    */
   onDestroy(): void;
 }
+export default FenceExtensionAbility;
