@@ -1085,7 +1085,7 @@ export interface ToolBarV2PaddingOptions {
 }
 
 /**
- * 溢出菜单弹出窗口的样式配置。
+ * 定义高级工具栏溢出菜单的样式。溢出菜单用于收纳工具栏空间不足时被折叠的子项，菜单项按displayPriority从大到小排列。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1199,7 +1199,7 @@ export interface ToolBarV2TitleStyleOptions {
 }
 
 /**
- * 标题文本样式配置。
+ * 定义高级工具栏标题的样式。该样式类同时用于主标题（style）和副标题（subTitleStyle）。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1346,11 +1346,17 @@ export interface ToolBarV2TitleOptions {
 }
 
 /**
- * 标题配置。如果不提供，则不会渲染标题。
+ * 定义高级工具栏的标题配置。设置后，承载该配置的子项仅作为标题的配置载体，不再作为普通子项渲染。
  *
- * 标题参与布局，与工具栏项处于同一级别。
- * 标题重用ToolBarV2ItemPlacement
- * 来确定渲染区域，并与具有相同位置的项目排列在同一区域。
+ * 标题参与布局，与工具栏子项处于同一级别。标题复用ToolBarV2ItemPlacement来确定渲染区域，并与具有相同位置的项目排列在同一区域。
+ *
+ * > **说明：**
+ * >
+ * > - 工具栏空间不足时，优先压缩标题宽度，仍不足时按displayPriority从低到高折叠子项至溢出菜单。标题仅在水平布局（direction为Axis.Horizontal）时生效。未配置副标题时标题单行显示；配置副标题（subTitleContent）时，主标题在上、副标题在下分两行显示，副标题跟随标题的placement和visible。主标题与副标题均为单行显示，超出可用宽度时以省略号显示。
+ * > - 普通子项指在工具栏中按自身content、icon或builder渲染为按钮、可点击并参与折叠与溢出菜单收纳的子项。作为标题载体时，该子项不显示content文本和icon图标，不响应action点击事件，不参与折叠与溢出菜单收纳；state、builder、itemSize、isShowSeparator、isShowText、activatedBackgroundColor、displayPriority、isShowOverflowMenu及accessibilityText、accessibilityDescription、accessibilityLevel等子项级字段均不生效。
+ * > - 标题区域由titleConfigs.placement决定，默认值为ToolBarV2ItemPlacement.LEADING；承载子项自身的placement不生效。
+ * > - content为ToolBarV2ItemOptions的必填字段，作为标题载体时仍需传入，但传入内容不渲染为子项文本，标题文本由titleConfigs.content决定。
+ * > - 标题与溢出菜单按钮默认不作为可收纳项，不会被折叠隐藏；极端空间不足时二者可能发生重叠，可通过减小titleConfigs.style.minLength或设置titleConfigs.visible为false隐藏标题来保障显示效果。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2232,10 +2238,10 @@ export declare class AdvancedToolBarV2Modifier {
    */
   style(styleConfigs: ToolBarV2StyleConfigs): AdvancedToolBarV2Modifier;
   /**
-   * 设置溢出菜单弹出窗口的样式配置。
+   * 设置工具栏溢出菜单的样式。未通过该接口设置时，溢出菜单使用系统默认样式。
    *
    * @param { ToolBarV2OverflowMenuStyle } menuStyle - 溢出菜单样式配置对象。
-   * @returns { AdvancedToolBarV2Modifier } 返回用于链接的此修饰符。
+   * @returns { AdvancedToolBarV2Modifier } 返回该modifier对象，可用于链式调用其他方法。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

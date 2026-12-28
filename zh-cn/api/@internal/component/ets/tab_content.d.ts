@@ -1098,7 +1098,7 @@ declare class TabContentAttribute extends CommonMethod<TabContentAttribute> {
   onWillHide(event: VoidCallback): TabContentAttribute;
 
   /**
-   * 设置选项卡的默认可见性。
+   * 设置选项卡的可见性。未通过该接口设置时，选项卡可见性默认为TabVisibility.VISIBLE。
    *
    * > **说明**
    * >

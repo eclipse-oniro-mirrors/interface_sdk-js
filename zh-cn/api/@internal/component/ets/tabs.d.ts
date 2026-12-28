@@ -1101,9 +1101,9 @@ declare enum TabBarStyle {
 }
 
 /**
- * 定义可搜索侧边栏标签栏的选项。
+ * Tabs侧边页签栏搜索框的搜索过滤函数。
  *
- * @param { number } tabIndex - 要筛选的选项卡的索引。
+ * @param { number } tabIndex - 待判断是否进行过滤的页签索引。<br/>取值范围：[0, 页签总数-1]，页签包含被搜索过滤隐藏的页签和通过tabBarVisibility属性隐藏的页签。
  * @param { string } text - 当前搜索文本。
  * @returns { boolean } 如果选项卡与搜索条件匹配，则返回**true**，否则返回**false**。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1116,6 +1116,10 @@ declare type TabsSidebarSearchFilterCallback = (tabIndex: number, text: string) 
 
 /**
  * 定义可搜索侧边栏标签栏的选项。
+ *
+ * > **说明：**
+ * >
+ * > - 页签默认搜索规则：在页签对应的文本信息中查找搜索输入框的内容（忽略大小写），如果能够找到，则认为页签匹配搜索条件，页签会显示；如果找不到则认为不匹配，页签不显示。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1171,10 +1175,7 @@ declare interface TabsSidebarSearchableOptions {
 }
 
 /**
- * 枚举不同Tabs容器大小下标签栏的实际显示方式。
- * 此枚举用于[barDisplayModeBreakpoint]{@link TabsAttribute#barDisplayModeBreakpoint}中指定
- * 不同断点大小的显示模式。只有当**TabBarStyle**设置为
- * **侧栏自适应表**或**侧栏**。
+ * 不同Tabs容器断点下页签栏的实际显示模式枚举。该枚举用于[barDisplayModeBreakpoint]{@link TabsAttribute#barDisplayModeBreakpoint}接口指定不同断点下的显示模式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1905,11 +1906,13 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   barStyle(style: Optional<TabBarStyle>): TabsAttribute;
 
   /**
-   * 设置侧边栏标签栏的位置。
-   * 侧边栏标签栏的位置不受**垂直***属性的影响。
-   * 它始终位于Tabs容器的开始或结束一侧，无论**垂直**设置如何。
+   * 设置侧边页签栏的位置，未通过该接口设置时，侧边页签栏的位置默认为BarPosition.Start。
    *
-   * @param { Optional<BarPosition> } position - 侧边栏标签栏的位置。开始**。
+   * > **说明：**
+   * >
+   * > - 侧边页签栏的位置不受vertical和barPosition属性影响。BarPosition.Start表示侧边页签栏位于Tabs容器的起始侧，当语言方向为LTR时显示在左侧，RTL时显示在右侧；BarPosition.End表示侧边页签栏位于Tabs容器的结束侧，当语言方向为LTR时显示在右侧，RTL时显示在左侧。
+   *
+   * @param { Optional<BarPosition> } position - 侧边页签栏的显示位置。<br/>设置undefined时，恢复默认显示位置。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1920,9 +1923,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarPosition(position: Optional<BarPosition>): TabsAttribute;
 
   /**
-   * 设置侧边栏标签栏的标题内容。
+   * 设置侧边页签栏的头部内容，未通过该接口设置时，侧边页签栏不显示自定义头部区域。
    *
-   * @param { Optional<ComponentContent> } header - Header content of the sidebar tab bar.
+   * @param { Optional<ComponentContent> } header - 侧边页签栏的头部内容。<br/>设置undefined时，侧边页签栏不显示自定义头部区域。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1933,9 +1936,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarHeader(header: Optional<ComponentContent>): TabsAttribute;
 
   /**
-   * 设置侧边栏标签栏的搜索选项。
+   * 设置侧边页签栏的搜索选项。
    *
-   * @param { TabsSidebarSearchableOptions } [searchOptions] - 侧边栏标签栏的搜索选项。
+   * @param { TabsSidebarSearchableOptions } [searchOptions] - 侧边页签栏的搜索选项。不设置时不显示搜索框。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1946,10 +1949,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarSearchable(searchOptions?: TabsSidebarSearchableOptions): TabsAttribute;
 
   /**
-   * 为不同的Tabs容器大小设置tab栏的显示方式。
+   * 设置不同Tabs容器断点下页签栏的显示模式，仅当barStyle属性设置为TabBarStyle.SIDEBAR_ADAPTABLE时生效。未通过该接口设置时，显示模式默认值为：{ sm: TabBarDisplayMode.BOTTOM_TABBAR, md: TabBarDisplayMode.BOTTOM_TABBAR, lg: TabBarDisplayMode.SIDEBAR }。
    *
-   * @param { Optional<TabsBreakpointType<TabBarDisplayMode>> } style - Display mode of the tab bar for different Tabs
-   *     container sizes.
+   * @param { Optional<TabsBreakpointType<TabBarDisplayMode>> } style - 不同Tabs容器断点下页签栏的显示模式。<br/>设置undefined时，恢复默认显示模式。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1960,7 +1962,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   barDisplayModeBreakpoint(style: Optional<TabsBreakpointType<TabBarDisplayMode>>): TabsAttribute;
 
   /**
-   * TabBar显示方式改变后触发。
+   * 页签栏显示模式切换事件。使用callback异步回调。
    *
    * @param { Optional<Callback<TabBarDisplayMode>> } callback - 显示模式变更回调。
    * @returns { TabsAttribute } -选项卡的属性。
@@ -1973,10 +1975,14 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   onBarDisplayModeChange(callback: Optional<Callback<TabBarDisplayMode>>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下选项卡图标的选定颜色。
+   * 设置Tabs侧边页签栏中页签图标的选中态颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下tab图标的选中颜色。
-   *     <br>默认值：**#ff182431**。
+   * > **说明：**
+   * >
+   * > - 该属性只适用于Symbol、SVG类型图片。
+   * > - 当页签样式为BottomTabBarStyle时，其iconStyle属性中TabBarIconStyle的selectedColor优先级高于sidebarSelectedIconColor。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签图标的选中态颜色，只适用于Symbol、SVG类型图片。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#ff182431**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1987,10 +1993,13 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarSelectedIconColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下选项卡文本的选定颜色。
+   * 设置Tabs侧边页签栏中页签文本的选中态颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下选项卡文本的选定颜色。
-   *     <br>默认值：**#ff182431**。
+   * > **说明：**
+   * >
+   * > - 当页签样式为SubTabBarStyle或BottomTabBarStyle时（二者作为tabBar参数互斥使用），其labelStyle属性中LabelStyle的selectedColor优先级高于sidebarSelectedTextColor。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签文本的选中态颜色。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#ff182431**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2001,10 +2010,14 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarSelectedTextColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下选项卡图标的未选中颜色。
+   * 设置Tabs侧边页签栏中页签图标的非选中态颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下选项卡图标的未选中颜色。
-   *     <br>默认值：**#99182431**。
+   * > **说明：**
+   * >
+   * > - 该属性只适用于Symbol、SVG类型图片。
+   * > - 当页签样式为BottomTabBarStyle时，其iconStyle属性中TabBarIconStyle的unselectedColor优先级高于sidebarUnselectedIconColor。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签图标的非选中态颜色，只适用于Symbol、SVG类型图片。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#99182431**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2015,10 +2028,13 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarUnselectedIconColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下选项卡文本的未选中颜色。
+   * 设置Tabs侧边页签栏中页签文本的非选中态颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下选项卡文本的未选中颜色。
-   *     <br>默认值：**#99182431**。
+   * > **说明：**
+   * >
+   * > - 当页签样式为SubTabBarStyle或BottomTabBarStyle时（二者作为tabBar参数互斥使用），其labelStyle属性中LabelStyle的unselectedColor优先级高于sidebarUnselectedTextColor。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签文本的非选中态颜色。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#99182431**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2029,10 +2045,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarUnselectedTextColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下tab板的选择颜色。
+   * 设置Tabs侧边页签栏中页签的背板颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下tab板选择的颜色。
-   *     <br>默认值：**#19007DFF**。
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签的背板颜色。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#19007DFF**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

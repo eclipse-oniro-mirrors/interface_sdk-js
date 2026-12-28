@@ -24580,14 +24580,16 @@ declare class CommonMethod<T> {
   shadow(options: Optional<ShadowOptions | ShadowStyle>): T;
 
   /**
-   * 设置组件的阴影形状。阴影按指定形状渲染。
+   * 设置组件阴影的渲染形状，阴影按指定形状渲染。该接口需与[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}属性配合使用：当组件设置了阴影后，阴影默认按组件自身形状（即组件大小、位置和圆角形成的形状）渲染，使用本接口后阴影将按指定的形状渲染。指定的形状对象的属性参数支持百分比尺寸。
    *
-   * 此接口与 [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)} 属性配合使用。组件大小变化时阴影形状会重新计算。
+   * > **说明：**
+   * >
+   * > - 该接口对[ShadowOptions]{@link ShadowOptions}中type取值为[ShadowType]{@link ShadowType}.BLUR的阴影不生效。
    *
    * @param { CircleShape | EllipseShape | PathShape | RectShape | undefined } shape - 阴影形状。
    *     当值类型为 {@link CircleShape}、{@link EllipseShape}、
    *     {@link PathShape} 或 {@link RectShape} 时，阴影渲染为对应形状。
-   *     当值为 **undefined** 时，清除阴影形状。
+   *     当shape的值为 **undefined** 时，清除阴影形状属性，阴影恢复为按组件自身形状渲染。
    * @returns { T } 当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -24598,10 +24600,13 @@ declare class CommonMethod<T> {
   shadowShape(shape: CircleShape | EllipseShape | PathShape | RectShape | undefined): T;
 
   /**
-   * 设置[阴影]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}不填充时的裁切方式。
-   * 仅在 [ShadowOptions#fill]{@link ShadowOptions#fill} 设为 **false** 时生效。
+   * 设置[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}在不填充时的裁剪方式：按指定形状对绘制的阴影进行裁切，阴影与该形状相交的部分被裁去，不予绘制。仅在[ShadowOptions]{@link ShadowOptions}的fill字段设为false（即阴影不内部填充）时生效。
    *
-   * @param { ShadowClipMode | undefined } mode - 阴影裁切方式。
+   * > **说明：**
+   * >
+   * > - 该接口对[ShadowOptions]{@link ShadowOptions}中type取值为[ShadowType]{@link ShadowType}.BLUR的阴影不生效。
+   *
+   * @param { ShadowClipMode | undefined } mode - 阴影裁切方式。<br>当mode的值为undefined时，恢复为默认裁切方式DEFAULT_SHAPE。
    * @returns { T } 当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
