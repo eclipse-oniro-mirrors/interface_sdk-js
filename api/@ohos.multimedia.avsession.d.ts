@@ -5866,7 +5866,7 @@ declare namespace avSession {
     RESOLUTION_2K = 3,
 
     /**
-     * Defination of 4K which typically resolution is 4096*3840.
+     * Defination of 4K which typically resolution is 3840*2160.
      *
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
