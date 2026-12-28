@@ -1682,7 +1682,7 @@ export declare interface SwiperContentWillScrollResult {
  *     取值范围为全体整数
  *     取值限定为整数。
  * @param { double } position - index页面相对于Swiper主轴起始位置（selectedIndex对应页面的起始位置）的移动比例。
- * @param { double } mainAxisLength - index页面相对于Swiper主轴起始位置（selectedIndex对应页面的起始位置）的移动比例。
+ * @param { double } mainAxisLength - index对应页面在主轴方向上的长度，单位vp。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static

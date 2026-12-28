@@ -1079,7 +1079,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    * > 该接口需要配合Navigation的[recoverable]{@link NavigationAttribute#recoverable}接口使用。
    *
    * @param { boolean } recoverable - NavDestination是否可恢复，默认为可恢复。<br/>默认值：true<br/>true：
-   *      路由栈可恢复，需配合Navigation的recoverable属性使用。<br/>false：路由栈不可恢复。
+   *      NavDestination可恢复，需配合Navigation的recoverable属性使用。<br/>false：NavDestination不可恢复。
    * @returns { NavDestinationAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

@@ -2264,10 +2264,10 @@ declare interface SwiperContentWillScrollResult {
 /**
 * Swiper滑动时触发的回调，参数可参考[SwiperContentTransitionProxy]{@link SwiperContentTransitionProxy}中的说明。
 *
- * @param { number } selectedIndex - index页面相对于Swiper主轴起始位置（selectedIndex对应页面的起始位置）的移动比例。
+ * @param { number } selectedIndex - 当前选中页面的索引。
  * @param { number } index - 视窗内页面的索引。
- * @param { number } position - 视窗内页面的索引。
- * @param { number } mainAxisLength - 视窗内页面的索引。
+ * @param { number } position - index页面相对于Swiper主轴起始位置（selectedIndex对应页面的起始位置）的移动比例。
+ * @param { number } mainAxisLength - index对应页面在主轴方向上的长度，单位vp。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
