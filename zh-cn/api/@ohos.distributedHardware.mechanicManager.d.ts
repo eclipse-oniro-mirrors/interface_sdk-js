@@ -120,9 +120,13 @@ declare namespace mechanicManager {
   function getCameraTrackingEnabled(): boolean;
 
   /**
-   * 注册跟踪状态变化事件的回调监听。使用callback异步回调。
+   * 注册摄像头跟踪状态变化事件的回调监听。
+   * 当摄像头跟踪状态发生变化时（例如：用户启用摄像头跟踪，取值为TrackingEvent.CAMERA_TRACKING_USER_ENABLED；
+   * 用户禁用摄像头跟踪，取值为TrackingEvent.CAMERA_TRACKING_USER_DISABLED；
+   * 摄像头跟踪构图变更，取值为TrackingEvent.CAMERA_TRACKING_LAYOUT_CHANGED）
+   * 在状态变化完成后执行回调，返回本次跟踪事件信息。使用callback异步回调。
    * @param { 'trackingStateChange' } type 注册监听事件的类型。取值为：'trackingStateChange'。
-   * @param { Callback<TrackingEventInfo> } callback 回调函数，返回跟踪事件信息。
+   * @param { Callback<TrackingEventInfo> } [callback] 回调函数，在摄像头跟踪状态变化完成后调用，返回跟踪事件信息。
    * @throws { BusinessError } 33300001 - Service exception.
    * @syscap SystemCapability.Mechanic.Core
    * @since 20 dynamic
@@ -130,8 +134,12 @@ declare namespace mechanicManager {
   function on(type: 'trackingStateChange', callback: Callback<TrackingEventInfo>): void;
 
   /**
-   * 注册跟踪状态变化事件的回调监听。使用callback异步回调。
-   * @param { Callback<TrackingEventInfo> } callback Callback used to return the tracking event information.
+   * 注册摄像头跟踪状态变化事件的回调监听。
+   * 当摄像头跟踪状态发生变化时（例如：用户启用摄像头跟踪，取值为TrackingEvent.CAMERA_TRACKING_USER_ENABLED；
+   * 用户禁用摄像头跟踪，取值为TrackingEvent.CAMERA_TRACKING_USER_DISABLED；
+   * 摄像头跟踪构图变更，取值为TrackingEvent.CAMERA_TRACKING_LAYOUT_CHANGED）
+   * 在状态变化完成后执行回调，返回本次跟踪事件信息。使用callback异步回调。
+   * @param { Callback<TrackingEventInfo> } [callback] 回调函数，在摄像头跟踪状态变化完成后调用，返回跟踪事件信息。
    * @throws { BusinessError } 33300001 - Service exception.
    * @syscap SystemCapability.Mechanic.Core
    * @since 23 static
@@ -139,9 +147,9 @@ declare namespace mechanicManager {
   function onTrackingStateChange(callback: Callback<TrackingEventInfo>): void;
 
   /**
-   * 取消注册跟踪状态变化事件的回调监听。使用callback异步回调。
+   * 取消注册摄像头跟踪状态变化事件的回调监听。使用callback异步回调。
    * @param { 'trackingStateChange' } type 取消注册的监听事件类型。取值为：'trackingStateChange'。
-   * @param { Callback<TrackingEventInfo> } [callback] 回调函数，返回跟踪事件信息。
+   * @param { Callback<TrackingEventInfo> } [callback] 需要取消注册的回调函数。若不传入该参数，则取消注册当前所有已注册的摄像头跟踪状态变化事件的回调。
    * @throws { BusinessError } 33300001 - Service exception.
    * @syscap SystemCapability.Mechanic.Core
    * @since 20 dynamic
@@ -149,8 +157,8 @@ declare namespace mechanicManager {
   function off(type: 'trackingStateChange', callback?: Callback<TrackingEventInfo>): void;
 
   /**
-   * 设置相机跟踪布局
-   * @param { Callback<TrackingEventInfo> } [callback] Callback used to return the tracking event information.
+   * 取消注册摄像头跟踪状态变化事件的回调监听。使用callback异步回调。
+   * @param { Callback<TrackingEventInfo> } [callback] 需要取消注册的回调函数。若不传入该参数，则取消注册当前所有已注册的摄像头跟踪状态变化事件的回调。
    * @throws { BusinessError } 33300001 - Service exception.
    * @syscap SystemCapability.Mechanic.Core
    * @since 23 static
@@ -317,7 +325,6 @@ declare namespace mechanicManager {
    */
   function getRotationAxesStatus(mechId: int): RotationAxesStatus;
 
-
   /**
    * 注册旋转轴状态变化事件的回调监听。使用callback异步回调。
    *
@@ -475,10 +482,16 @@ declare namespace mechanicManager {
   function doAction(mechId: int, actionType: ActionType): Promise<Result>;
 
   /**
-   * 订阅具身设备事件回调
+   * 订阅指定的具身设备事件。
+   * 当已订阅的任一事件发生时触发回调。典型触发场景包括：
+   * 机械设备吸附到底座（{@link MechEventType.DEVICE_ADSORBED}）、
+   * 机械设备从底座脱离（{@link MechEventType.DEVICE_UNADSORBED}）、
+   * 机械设备在移动过程中遇到悬崖（{@link MechEventType.REACH_CLIFF}）、
+   * 机械设备在移动过程中遇到障碍物（{@link MechEventType.REACH_OBSTACLE}），
+   * 以及机械设备电量过低（{@link MechEventType.LOW_POWER}）。
    *
    * @param { MechEventType[] } events - 订阅的事件列表。
-   * @param { Callback<MechEvent> } callback - 事件回调函数。
+   * @param { Callback<MechEvent> } callback - 当已订阅的任一事件发生时触发的回调函数，返回事件类型及对应的设备ID。
    * @throws { BusinessError } 202 - Not system application.
    * @throws { BusinessError } 33300001 - Service exception.
    * @throws { BusinessError } 33300002 - Device not connected.
@@ -616,7 +629,6 @@ declare namespace mechanicManager {
      */
     mechId: int;
 
-
     /**
      * 机械设备类型
      *
@@ -637,7 +649,6 @@ declare namespace mechanicManager {
      */
     mechName: string;
   }
-
 
   /**
    * 相对当前位置的旋转角度
@@ -768,7 +779,6 @@ declare namespace mechanicManager {
      */
     pitchSpeed?: double;
   }
-
 
   /**
    * 相对于参考点的旋转角度限制
@@ -2018,7 +2028,6 @@ declare namespace mechanicManager {
      */
     UNADSORBED = 1
   }
-
 
   /**
    * 设备电池电量信息
