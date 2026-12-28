@@ -2380,14 +2380,15 @@ declare namespace deviceSettings {
    *     are supported. If an invalid value is passed in, error code 9200012 is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
-   * @throws { BusinessError } 801 - Capability not supported.
-   *     Failed to call the API due to limited device capabilities. This API is not supported on non-PC devices.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
    * @throws { BusinessError } 9200016 - Service timeout.
-   * @throws { BusinessError } 9201086 - Cannot set the extension policy on the main screen, or no extended
-   *     screen is connected.
+   * @throws { BusinessError } 9201086 - Cannot set the extension policy on the main screen.
    * @throws { BusinessError } 9201087 - Screen does not exist.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
