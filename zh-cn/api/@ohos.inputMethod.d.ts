@@ -2556,7 +2556,11 @@ declare namespace inputMethod {
     off(type: 'getTextIndexAtCursor', callback?: () => number): void;
 
     /**
-     * 订阅输入法应用操作文本预览内容的事件。使用callback异步回调。
+     * 订阅输入法应用操作文本预览内容的事件。使用callback异步回调。当输入法应用调用
+     * [setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText(text: string, range: Range): Promise<void>}
+     * 或
+     * [setPreviewTextSync]{@link inputMethodEngine.InputClient.setPreviewTextSync(text: string, range: Range): void}
+     * 设置预上屏文本时触发回调。回调接收预上屏文本内容和范围，应用需在编辑框中显示该预上屏文本。
      * <br>
      * <br> > **说明：**
      * <br> >
@@ -2843,13 +2847,17 @@ declare namespace inputMethod {
     offGetTextIndexAtCursor(callback?:GetTextIndexAtCursorCallback): void;
 
    /**
-     * 订阅输入法应用操作文本预览内容的事件。使用callback异步回调。
+     * 订阅输入法应用操作文本预览内容的事件。使用callback异步回调。当输入法应用调用
+     * [setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText(text: string, range: Range): Promise<void>}
+     * 或
+     * [setPreviewTextSync]{@link inputMethodEngine.InputClient.setPreviewTextSync(text: string, range: Range): void}
+     * 设置预上屏文本时触发回调。回调接收预上屏文本内容和范围，应用需在编辑框中显示该预上屏文本。
      * <br>
      * <br> > **说明：**
      * <br> >
      * <br> > 使用预览文本功能，需在调用
-     * [attach]{@link inputMethod.InputMethodController.attach(showKeyboard: boolean, textConfig: TextConfig, callback: AsyncCallback<void>)}
-     * 前订阅此事件，并和
+     * <br> > [attach]{@link inputMethod.InputMethodController.attach(showKeyboard: boolean, textConfig: TextConfig, callback: AsyncCallback<void>)}
+     * <br> > 前订阅此事件，并和
      * [on('finishTextPreview')]{@link inputMethod.InputMethodController.on(type: 'finishTextPreview', callback: Callback<void>)}
      * 一起订阅。
      *

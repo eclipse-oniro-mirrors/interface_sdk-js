@@ -2762,7 +2762,12 @@ declare namespace inputMethod {
 
     /**
      * Subscribes to the event for text preview operations in an input method application. This API uses an asynchronous
-     * callback to return the result.
+     * callback to return the result. The callback is invoked when the input method application calls
+     * [setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText(text: string, range: Range): Promise<void>}
+     * or
+     * [setPreviewTextSync]{@link inputMethodEngine.InputClient.setPreviewTextSync(text: string, range: Range): void}
+     * to set the preview text. The callback receives the preview text content and range, and the application needs to
+     * display the preview text in the edit box.
      * <br>
      * <br> > **NOTE**
      * <br> >
@@ -3071,6 +3076,12 @@ declare namespace inputMethod {
 
    /**
      * <p>Subscribe 'setPreviewText' event.</p>
+     * <p>The callback is invoked when the input method application calls
+     * [setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText(text: string, range: Range): Promise<void>}
+     * or
+     * [setPreviewTextSync]{@link inputMethodEngine.InputClient.setPreviewTextSync(text: string, range: Range): void}
+     * to set the preview text. The callback receives the preview text content and range, and the application needs to
+     * display the preview text in the edit box.</p>
      * <p>To support the preview text feature, developers should subscribe to this event before calling attach.</p>
      *
      * @param { SetPreviewTextCallback } callback - the callback called when the input method setspreview text.
