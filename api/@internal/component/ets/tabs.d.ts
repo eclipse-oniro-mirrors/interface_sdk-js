@@ -1746,19 +1746,6 @@ declare enum TabBarStyle {
    * @since 26.1.0 dynamic
    */
   TOP = 3,
-
-  /**
-   * The adaptable top floating tab bar style. The tab bar position automatically switches between
-   * top and bottom floating based on the Tabs container size breakpoints.
-   * The **BarPosition** setting is ignored when this style is used.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  TOP_ADAPTABLE = 4
 }
 
 /**
