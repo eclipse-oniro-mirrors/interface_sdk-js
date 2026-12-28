@@ -2292,7 +2292,7 @@ export declare class RichEditorController extends RichEditorBaseController {
      */
     addBuilderSpan(value: CustomBuilder, options?: RichEditorBuilderSpanOptions): int | undefined;
     /**
-     * 在**RichEditor**中添加自定义布局（BuilderSpan），提供身份识别与生命周期感知能力。
+     * 在RichEditor中添加自定义布局（BuilderSpan），提供身份识别与生命周期感知能力。
      *
      * > **说明：**
      * >
@@ -2300,15 +2300,16 @@ export declare class RichEditorController extends RichEditorBaseController {
      * > [onDetach]{@link RichEditorBuilderSpan#onDetach}回调接收一个[BuilderSpanInfo]{@link BuilderSpanInfo}
      * > 对象，包含span的id和offset。
      * >
-     * > - 当**RichEditor**组件使用[RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}构造时，
+     * > - 当RichEditor组件使用[RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}构造时，
      * > 不支持此接口。
      * >
      * > - 撤销/重做不会还原BuilderSpan对象。通过撤销还原时，被移除的BuilderSpan会降级为空格文本Span。
      *
      * @param { RichEditorBuilderSpan } value - BuilderSpan对象，包含构造器、生命周期回调和无障碍配置。
-     * @param { BuilderSpanInfo } [info] - BuilderSpan的身份与位置信息。**info.id**用于标识BuilderSpan，
-     *     **info.offset**用于指定插入位置。省略时，BuilderSpan追加到末尾且id为undefined。
-     * @returns { int | undefined } 添加完成的builderSpan在所有Span中的索引位置。
+     * @param { BuilderSpanInfo } [info] - BuilderSpan的身份与位置信息。info.id用于标识BuilderSpan，
+     *     info.offset用于指定插入位置。省略时，BuilderSpan追加到末尾且id为undefined。
+     * @returns { int | undefined } 添加完成的builderSpan在所有Span中的索引位置。无法添加
+     *     BuilderSpan时返回undefined，例如value.builder不是函数，或builder执行后未生成自定义节点。
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 26.1.0 static

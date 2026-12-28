@@ -17,7 +17,7 @@
  * @file
  * @kit ArkUI
  */
- 
+
 /**
  * # Child Components
  * 
@@ -2973,34 +2973,38 @@ declare class RichEditorController extends RichEditorBaseController {
   addBuilderSpan(value: CustomBuilder, options?: RichEditorBuilderSpanOptions): number;
 
   /**
-   * Adds a custom layout (BuilderSpan) in **RichEditor**, providing identity recognition
-   * and lifecycle awareness capabilities.
+   * Add a customized layout(BuilderSpan) to RichEditor to provide identity identification and lifecycle awareness
+   * capabilities.
    *
-   * > **NOTE**
+   * > **Note: **
    * >
-   * > - The [onAttach]{@link RichEditorBuilderSpan#onAttach} and
-   * > [onDetach]{@link RichEditorBuilderSpan#onDetach} callbacks in the BuilderSpan object receive a
-   * > [BuilderSpanInfo]{@link BuilderSpanInfo} object containing the span's id and offset.
+   * > - [onAttach]{@link RichEditorBuilderSpan#onAttach} in BuilderSpan object and
+   * > [onDetach]{@link RichEditorBuilderSpan#onDetach}Callback to receive a [BuilderSpanInfo]{@link BuilderSpanInfo}
+   * > Object, including the ID and offset of the span.
    * >
-   * > - This interface is not supported when the **RichEditor** component is constructed with
-   * > [RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}.
+   * > - When the RichEditor component uses the [RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}
+   * > construct,
+   * > This interface is not supported.
    * >
-   * > - Undo/redo does not restore BuilderSpan objects. When restored via undo, removed BuilderSpans
-   * > degrade to whitespace text Spans.
+   * > - Undo/Redo does not restore BuilderSpan objects. When you restore by undo, the removed BuilderSpan is demoted to
+   * > a space text Span.
    *
-   * @param { RichEditorBuilderSpan } value - BuilderSpan object, containing the builder, lifecycle callbacks,
-   *     and accessibility configuration.
-   * @param { BuilderSpanInfo } [info] - Identity and position information of the BuilderSpan. **info.id** is used
-   *     to identify the BuilderSpan, **info.offset** specifies the insertion position. When omitted, the
-   *     BuilderSpan is appended to the end with id as **undefined**.
-   * @returns { number } Index position of the added BuilderSpan among all Spans.
+   *
+   * @param { RichEditorBuilderSpan } value - BuilderSpan object that contains constructors, lifecycle callbacks,
+   *     and barrier-free configuration.
+   * @param { BuilderSpanInfo } [info] - Identity and location information for BuilderSpan. info.id identifies
+   *     BuilderSpan and info.offset specifies where to insert. When omitted, BuilderSpan is appended to the end and the
+   *     id is undefined.
+   * @returns { number | undefined }Add the index position of the builderSpan in all spans. Undefined is returned
+   *     when BuilderSpan cannot be added. For example, value.builder is not a function, or no custom node is generated
+   *     after builder execution.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  addRichEditorBuilderSpan(value: RichEditorBuilderSpan, info?: BuilderSpanInfo): number;
+  addRichEditorBuilderSpan(value: RichEditorBuilderSpan, info?: BuilderSpanInfo): number | undefined;
 
   /**
    * Adds an icon symbol (**SymbolSpan**) to **RichEditor**. If the component cursor is blinking, the cursor position is
@@ -3090,30 +3094,30 @@ declare class RichEditorController extends RichEditorBaseController {
   /**
    * Obtains the identity and position information of BuilderSpans within the specified range.
    *
-   * > **NOTE**
+   * > **Note: **
    * >
-   * > - This interface is not supported when the **RichEditor** component is constructed with
-   * > [RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}.
+   * > - When the RichEditor component uses the [RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}
+     * > construct,
+     * > This interface is not supported.
    * >
-   * > - BuilderSpans created via the legacy [addBuilderSpan]{@link RichEditorController#addBuilderSpan}
-   * > interface have **undefined** as their id (anonymous) in the returned
-   * > [BuilderSpanInfo]{@link BuilderSpanInfo}.
+   * > - BuilderSpans created through interface [addBuilderSpan]{@link RichEditorController#addBuilderSpan},
+   * > The value of id in [BuilderSpanInfo]{@link BuilderSpanInfo} is undefined (anonymous).
    * >
-   * > - The **offset** field in the returned [BuilderSpanInfo]{@link BuilderSpanInfo} reflects the current
-   * > actual offset position and is dynamically updated as text content changes.
+   * > - The offset field in the returned [BuilderSpanInfo]{@link BuilderSpanInfo} indicates the actual offset position.
+   * > Dynamically updated as the text content changes.
    *
    * @param { RichEditorRange } [value] - Range of target BuilderSpans.
-   *     <br>When omitted, returns all BuilderSpan information.
-   * @returns { Array<BuilderSpanInfo> } Array of BuilderSpan identity and position information.
-   *     <br>Returns **undefined** when the controller is not bound to a component or the component bound
-   *     to the controller is released.
+   *     <br>When omitted, all BuilderSpan information is returned.
+   * @returns { Array<BuilderSpanInfo> | undefined }BuilderSpan identity and location information array.
+   *     <br>When the controller is not bound to any component or the component bound to the controller is released,
+   *     undefined is returned.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  getRichEditorBuilderSpans(value?: RichEditorRange): Array<BuilderSpanInfo>;
+  getRichEditorBuilderSpans(value?: RichEditorRange): Array<BuilderSpanInfo> | undefined;
 
   /**
    * Obtains the paragraph information within a specified range.

@@ -17,10 +17,10 @@
  * @file
  * @kit ArkUI
  */
- 
+
 /**
  * # 子组件
- * 
+ *
  * 不包含子组件。
  */
 
@@ -2871,7 +2871,7 @@ declare class RichEditorController extends RichEditorBaseController {
   addBuilderSpan(value: CustomBuilder, options?: RichEditorBuilderSpanOptions): number;
 
   /**
-   * 在**RichEditor**中添加自定义布局（BuilderSpan），提供身份识别与生命周期感知能力。
+   * 在RichEditor中添加自定义布局（BuilderSpan），提供身份识别与生命周期感知能力。
    *
    * > **说明：**
    * >
@@ -2879,22 +2879,23 @@ declare class RichEditorController extends RichEditorBaseController {
    * > [onDetach]{@link RichEditorBuilderSpan#onDetach}回调接收一个[BuilderSpanInfo]{@link BuilderSpanInfo}
    * > 对象，包含span的id和offset。
    * >
-   * > - 当**RichEditor**组件使用[RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}构造时，
+   * > - 当RichEditor组件使用[RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}构造时，
    * > 不支持此接口。
    * >
    * > - 撤销/重做不会还原BuilderSpan对象。通过撤销还原时，被移除的BuilderSpan会降级为空格文本Span。
    *
    * @param { RichEditorBuilderSpan } value - BuilderSpan对象，包含构造器、生命周期回调和无障碍配置。
-   * @param { BuilderSpanInfo } [info] - BuilderSpan的身份与位置信息。**info.id**用于标识BuilderSpan，
-   *     **info.offset**用于指定插入位置。省略时，BuilderSpan追加到末尾且id为undefined。
-   * @returns { number } 添加完成的builderSpan在所有Span中的索引位置。
+   * @param { BuilderSpanInfo } [info] - BuilderSpan的身份与位置信息。info.id用于标识BuilderSpan，
+   *     info.offset用于指定插入位置。省略时，BuilderSpan追加到末尾且id为undefined。
+   * @returns { number | undefined } 添加完成的builderSpan在所有Span中的索引位置。无法添加
+   *     BuilderSpan时返回undefined，例如value.builder不是函数，或builder执行后未生成自定义节点。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  addRichEditorBuilderSpan(value: RichEditorBuilderSpan, info?: BuilderSpanInfo): number;
+  addRichEditorBuilderSpan(value: RichEditorBuilderSpan, info?: BuilderSpanInfo): number | undefined;
 
   /**
    * 在RichEditor中添加图标小符号（SymbolSpan）。如果组件光标闪烁，插入后光标位置更新为新插入SymbolSpan的后面。
@@ -2981,26 +2982,26 @@ declare class RichEditorController extends RichEditorBaseController {
    *
    * > **说明：**
    * >
-   * > - 当**RichEditor**组件使用[RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}构造时，
+   * > - 当RichEditor组件使用[RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}构造时，
    * > 不支持此接口。
    * >
    * > - 通过接口[addBuilderSpan]{@link RichEditorController#addBuilderSpan}创建的BuilderSpan，
-   * > 返回的[BuilderSpanInfo]{@link BuilderSpanInfo}中id为**undefined**（匿名）。
+   * > 返回的[BuilderSpanInfo]{@link BuilderSpanInfo}中id为undefined（匿名）。
    * >
-   * > - 返回的[BuilderSpanInfo]{@link BuilderSpanInfo}中的**offset**字段反映当前实际偏移位置，
+   * > - 返回的[BuilderSpanInfo]{@link BuilderSpanInfo}中的offset字段反映当前实际偏移位置，
    * > 随文本内容变化动态更新。
    *
    * @param { RichEditorRange } [value] - 目标BuilderSpan的范围。
    *     <br>省略时，返回所有BuilderSpan信息。
-   * @returns { Array<BuilderSpanInfo> } BuilderSpan身份与位置信息数组。
-   *     <br>当controller未绑定组件或绑定controller的组件被释放时，返回**undefined**。
+   * @returns { Array<BuilderSpanInfo> | undefined } BuilderSpan身份与位置信息数组。
+   *     <br>当controller未绑定组件或绑定controller的组件被释放时，返回undefined。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  getRichEditorBuilderSpans(value?: RichEditorRange): Array<BuilderSpanInfo>;
+  getRichEditorBuilderSpans(value?: RichEditorRange): Array<BuilderSpanInfo> | undefined;
 
   /**
    * 获取指定范围的段落信息。
