@@ -643,9 +643,11 @@ declare namespace webview {
      *
      * @param {string} type Types of web event.
      * @param {Callback<void>} callback Indicate callback used to receive the web event.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     1. Mandatory parameters are left unspecified.
+     *     2. Incorrect parameter types.
+     *     3. Parameter verification failed.
      *
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     * <br>2. Incorrect parameter types. 3.Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 static
      */
@@ -3978,8 +3980,10 @@ declare namespace webview {
          *        and  * *1 * * indicates the multi-render subprocess mode.
          *        If an invalid number other than the enumerated value of  * *RenderProcessMode * * is passed,
          *        the multi-render subprocess mode is used by default.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-         * <br>2. Incorrect parameter types.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *        1. Mandatory parameters are left unspecified.
+         *        2. Incorrect parameter types.
+         *        3. Parameter verification failed.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */

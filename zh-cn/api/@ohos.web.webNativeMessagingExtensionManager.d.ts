@@ -167,7 +167,8 @@ declare namespace webNativeMessagingExtensionManager {
    * @param { WebExtensionConnectionCallback } callback - WebExtensionConnection状态的回调对象。
    * @returns { number } 连接的标识ID，由[connectNative]{@link webNativeMessagingExtensionManager.connectNative}方法返回，用于唯一标识一次
    *     Web原生消息扩展连接。连接建立后需要通过disconnectNative释放。
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
+   *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
    * @syscap SystemCapability.Web.Webview.Core
    * @stagemodelonly
    * @since 21 dynamic
@@ -182,8 +183,10 @@ declare namespace webNativeMessagingExtensionManager {
    *     [connectNative]{@link webNativeMessagingExtensionManager.connectNative}方法返回。建立连接后需要通过disconnectNative释放。需使用由
    *     connectNative返回的有效连接ID。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission verification failed.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the
+   *     permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
+   *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error. Possible causes: 1. Failed to connect to the system service;
    *     2. The system service failed to communicate with dependency module.

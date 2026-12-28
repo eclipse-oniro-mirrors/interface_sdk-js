@@ -1134,8 +1134,10 @@ declare namespace webview {
    *
    * @param {string} type - Web事件的类型，目前仅支持："webInited"（Web引擎初始化完成）。
    * @param {Callback<void>} callback - Web引擎初始化完成时触发的回调函数。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-   *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     1. Mandatory parameters are left unspecified.
+   *     2. Incorrect parameter types.
+   *     3. Parameter verification failed.
    * @syscap SystemCapability.Web.Webview.Core
    * @atomicservice [since 11]
    * @since 9 dynamic
@@ -5774,8 +5776,10 @@ declare namespace webview {
      *     举值0为单子进程模式，枚举值1为多子进程模式。
      *     <br>手机默认为单渲染子进程模式，平板和PC/2in1默认为多渲染子进程模式。
      *     <br>如果传入RenderProcessMode枚举值之外的非法数字，则默认识别为多渲染子进程模式。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     1. Mandatory parameters are left unspecified.
+     *     2. Incorrect parameter types.
+     *     3. Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
      * @since 12 dynamic
