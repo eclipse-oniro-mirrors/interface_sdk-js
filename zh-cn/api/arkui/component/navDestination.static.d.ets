@@ -730,7 +730,6 @@ export declare interface NavDestinationAttribute extends CommonMethod {
    * @returns { NavDestinationAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
-   * @crossplatform
    * @systemapi
    * @since 26.1.0 static
    */

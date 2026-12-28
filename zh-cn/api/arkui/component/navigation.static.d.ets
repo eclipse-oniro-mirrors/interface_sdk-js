@@ -310,7 +310,6 @@ export declare interface NavigationMenuItem {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @systemapi
-   * @crossplatform
    * @since 26.1.0 static
    */
   materialColor?: ResourceColor;
@@ -1760,7 +1759,6 @@ export declare enum BarStyle {
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @systemapi
- * @crossplatform
  * @since 26.1.0 static
  */
 export declare interface NavigationBackButtonOptions {
@@ -1770,7 +1768,6 @@ export declare interface NavigationBackButtonOptions {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @systemapi
-   * @crossplatform
    * @since 26.1.0 static
    */
   materialColor?: ResourceColor;
@@ -2031,7 +2028,6 @@ export declare interface NavigationAttribute extends CommonMethod {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @systemapi
-   * @crossplatform
    * @since 26.1.0 static
    */
   default backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier | undefined,
