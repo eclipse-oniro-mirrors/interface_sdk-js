@@ -1653,7 +1653,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * 设置页签超过容器宽度时是否渐隐消失。建议配合[barBackgroundColor](#barbackgroundcolor10)属性一起使用，
    * 未定义barBackgroundColor属性时，默认显示页签末端为白色的渐隐效果。
    *
-   * @param { boolean } value - 页签超过容器宽度时是否渐隐消失。<br />默认值：true，页签超过容器宽度时会渐隐消失。设置为false时，页签超过容器宽度直接截断显示，不产生渐变效果。
+   * @param { boolean } value - 页签超过容器宽度时是否渐隐消失。<br />默认值：true，页签超过容器宽度时会渐隐消失。设置为false时，页签超过容器宽度直接截断显示。若未设置[barBackgroundColor](#barbackgroundcolor10)属性，页签末端仍会显示默认的白色渐隐效果。
    * @returns { TabsAttribute } the attribute of the tabs
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
