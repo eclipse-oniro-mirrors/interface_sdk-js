@@ -8251,6 +8251,10 @@ declare namespace window {
      * 获取当前窗口的避让区边衬。
      *
      * @returns { AvoidAreaInsets } 避让区边衬。
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
@@ -8274,6 +8278,10 @@ declare namespace window {
      * > [TYPE_KEYBOARD]{@link window.AvoidAreaType}类型的避让区变化不会触发回调。
      *
      * @param { Callback<void> } callback - 回调函数。
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
@@ -8289,6 +8297,10 @@ declare namespace window {
      *
      * @param { Callback<void> } [callback] - 回调函数。如果传入参数，则关闭该监听。如果未传入参数，则关闭该窗口所有避让区边衬
      *     变化的监听。默认值：undefined。
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
