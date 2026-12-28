@@ -27,7 +27,7 @@ import type Want from './@ohos.app.ability.Want';
  * @syscap SystemCapability.Location.Location.Geofence
  * @stagemodelonly
  * @since 14 dynamic
- * @since 26.0.1 static
+ * @since 26.1.0 static
  */
 declare class FenceExtensionContext extends ExtensionContext {
   /**
@@ -57,7 +57,7 @@ declare class FenceExtensionContext extends ExtensionContext {
    * @systemapi
    * @stagemodelonly
    * @since 14 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   startAbility(want: Want): Promise<void>;
 }
