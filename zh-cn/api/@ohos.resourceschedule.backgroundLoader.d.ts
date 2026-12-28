@@ -78,7 +78,7 @@ declare namespace backgroundLoader {
   }
 
   /**
-   * 任务信息
+   * 后台加载任务信息
    *
    * @syscap SystemCapability.ResourceSchedule.WorkScheduler
    * @stagemodelonly
@@ -153,31 +153,17 @@ declare namespace backgroundLoader {
 
   /**
    * 注册后台加载任务。
-   * 使用 callee.on(ON_START)来接受系统测触发的任务
+   * 使用 callee.on(ON_START)来接收系统侧触发的启动任务
    *
    * @permission ohos.permission.KEEP_BACKGROUND_RUNNING
-   * @param { Taskinfo } taskinfo - 任务信息
+   * @param { Taskinfo } taskinfo - 后台加载任务信息
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
-   * @throws { BusinessError } 9710001 - Memory operation failed.
-   * @throws { BusinessError } 9710002 - Parcel operation failed.
-   * @throws { BusinessError } 9710003 - Background loader service operation failed.
-   * @throws { BusinessError } 9710004 - Parameter error.
-   * @throws { BusinessError } 9710005 - Background load failed.
-   * @throws { BusinessError } 9700006 - Background load prohibited.
-   * @syscap SystemCapability.ResourceSchedule.WorkScheduler
-   * @stagemodelonly
-   * @since 26.1.0 dynamic&static
-   */
-  function registerTask(taskInfo: TaskInfo): void;
-
-  /**
-   * 取消注册后台加载任务。
-   *
-   * @permission ohos.permission.KEEP_BACKGROUND_RUNNING
-   * @param { Taskinfo } taskinfo - The info of background load task.
-   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
-   *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9710001 - Memory operation failed.
    * @throws { BusinessError } 9710002 - Parcel operation failed.
    * @throws { BusinessError } 9710003 - Background loader service operation failed.
@@ -188,15 +174,44 @@ declare namespace backgroundLoader {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function unregisterTask(taskInfo: TaskInfo): void;
+  function registerTask(taskInfo: TaskInfo): Promise<void>;
+
+  /**
+   * 取消注册后台加载任务。
+   *
+   * @permission ohos.permission.KEEP_BACKGROUND_RUNNING
+   * @param { Taskinfo } taskinfo - 后台加载任务信息
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 9710001 - Memory operation failed.
+   * @throws { BusinessError } 9710002 - Parcel operation failed.
+   * @throws { BusinessError } 9710003 - Background loader service operation failed.
+   * @throws { BusinessError } 9710004 - Parameter error.
+   * @throws { BusinessError } 9710005 - Background load failed.
+   * @throws { BusinessError } 9710006 - Background load prohibited.
+   * @syscap SystemCapability.ResourceSchedule.WorkScheduler
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function unregisterTask(taskInfo: TaskInfo): Promise<void>;
 
   /**
    * 结束后台加载任务。
    *
    * @permission ohos.permission.KEEP_BACKGROUND_RUNNING
-   * @param { Taskinfo } taskinfo - The info of background load task.
+   * @param { Taskinfo } taskinfo - 后台加载任务信息
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9710001 - Memory operation failed.
    * @throws { BusinessError } 9710002 - Parcel operation failed.
    * @throws { BusinessError } 9710003 - Background loader service operation failed.
@@ -206,7 +221,7 @@ declare namespace backgroundLoader {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function finishTask(taskInfo: TaskInfo): void;
+  function finishTask(taskInfo: TaskInfo): Promise<void>;
 
   /**
    * 获取后台预取任务信息。
@@ -214,9 +229,13 @@ declare namespace backgroundLoader {
    * @permission ohos.permission.KEEP_BACKGROUND_RUNNING
    * @param { int } taskId - 后台加载任务id。
    *     <br>取值范围为全体整数。
-   * @returns { Promise<TaskInfo> } Promise对象， 返回任务信息。
+   * @returns { Promise<TaskInfo> } Promise对象，返回后台加载任务信息。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9710001 - Memory operation failed.
    * @throws { BusinessError } 9710002 - Parcel operation failed.
    * @throws { BusinessError } 9710003 - Background loader service operation failed.
