@@ -8658,6 +8658,10 @@ declare namespace window {
      * Obtains the avoid area insets of the current window.
      *
      * @returns { AvoidAreaInsets } Avoid area insets.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
@@ -8684,6 +8688,10 @@ declare namespace window {
      * > Changes in the avoid area of the [TYPE_KEYBOARD]{@link window.AvoidAreaType} type do not trigger the callback.
      *
      * @param { Callback<void> } callback - Callback function.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
@@ -8700,6 +8708,10 @@ declare namespace window {
      * @param { Callback<void> } [callback] - Callback function. If a value is passed in, the corresponding listener
      *     is disabled. If no value is passed in, all listeners for
      *     the change event are disabled. The default value is **undefined**.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
