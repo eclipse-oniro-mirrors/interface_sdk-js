@@ -381,13 +381,13 @@ declare namespace inputEventClient {
   interface MouseController {
 
     /**
-     * 将鼠标光标移动到指定的显示器坐标。使用Promise异步回调。
+     * 将鼠标光标移动到指定的屏幕坐标。使用Promise异步回调。
      *
      * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
      * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
-     * @param { int } displayId - 目标显示器ID。
-     * @param { int } displayX - 目标位置相对于显示器左边缘的X坐标，单位为像素（px）。若超出显示器有效范围，则实际坐标值会规约到有效范围[0, 显示器宽度-1]。
-     * @param { int } displayY - 目标位置相对于显示器上边缘的Y坐标，单位为像素（px）。若超出显示器有效范围，则实际坐标值会规约到有效范围[0, 显示器高度-1]。
+     * @param { int } displayId - 目标屏幕ID。
+     * @param { int } displayX - 目标位置相对于屏幕左边缘的X坐标，单位为像素（px）。若超出屏幕有效范围，则实际坐标值会规约到有效范围[0, 屏幕宽度-1]。
+     * @param { int } displayY - 目标位置相对于屏幕上边缘的Y坐标，单位为像素（px）。若超出屏幕有效范围，则实际坐标值会规约到有效范围[0, 屏幕高度-1]。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.

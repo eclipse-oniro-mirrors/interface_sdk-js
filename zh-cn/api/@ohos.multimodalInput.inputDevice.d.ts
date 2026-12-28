@@ -403,7 +403,7 @@ declare namespace inputDevice {
     isLocal?: boolean;
 
     /**
-     * 绑定的目标显示器ID。当系统中有绑定关系时存在该字段，未绑定时不存在该字段。
+     * 绑定的目标屏幕ID。当系统中有绑定关系时存在该字段，未绑定时不存在该字段。
      *
      * @syscap SystemCapability.MultimodalInput.Input.InputDevice
      * @stagemodelonly
@@ -807,11 +807,11 @@ declare namespace inputDevice {
   function setFunctionKeyEnabled(functionKey: FunctionKey, enabled: boolean): Promise<void>;
 
   /**
-   * 将输入设备绑定到显示器组。仅支持外接USB和蓝牙的鼠标、触摸板、键盘和游戏手柄。绑定后，输入设备将固定在指定显示器所在的显示器组上操作。使用Promise异步回调。
+   * 将输入设备绑定到屏幕组。仅支持外接USB和蓝牙的鼠标、触摸板、键盘和游戏手柄。绑定后，输入设备将固定在指定屏幕所在的屏幕组上操作。使用Promise异步回调。
    *
    * @permission ohos.permission.INPUT_DEVICE_CONTROLLER
    * @param { int } inputDeviceId - 输入设备的ID。如果输入服务重启或输入设备重连，此ID可能会发生变化。取值应为≥0的整数。
-   * @param { int } displayId - 目标显示器的ID。取值应为≥0的整数。
+   * @param { int } displayId - 目标屏幕的ID。取值应为≥0的整数。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
