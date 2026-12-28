@@ -27,7 +27,7 @@ import geoLocationManager from './@ohos.geoLocationManager';
  * @syscap SystemCapability.Location.Location.Geofence
  * @stagemodelonly
  * @since 14 dynamic
- * @since 26.0.1 static
+ * @since 26.1.0 static
  */
 declare class FenceExtensionAbility {
   /**
@@ -37,7 +37,7 @@ declare class FenceExtensionAbility {
    * @syscap SystemCapability.Location.Location.Geofence
    * @stagemodelonly
    * @since 14 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   context: FenceExtensionContext;
 
@@ -49,7 +49,7 @@ declare class FenceExtensionAbility {
    * @syscap SystemCapability.Location.Location.Geofence
    * @stagemodelonly
    * @since 14 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   onFenceStatusChange(transition: geoLocationManager.GeofenceTransition, additions: Record<string, string>): void;
 
@@ -59,7 +59,7 @@ declare class FenceExtensionAbility {
    * @syscap SystemCapability.Location.Location.Geofence
    * @stagemodelonly
    * @since 14 dynamic
-   * @since 26.0.1 static
+   * @since 26.1.0 static
    */
   onDestroy(): void;
 }
