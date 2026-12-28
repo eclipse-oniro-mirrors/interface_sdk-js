@@ -6930,7 +6930,6 @@ declare namespace photoAccessHelper {
      *     <br>2. Dialog result missing required parameters, system internal error.
      *     <br>3. Callback processing failed, system internal error, possible causes:
      *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
-     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
