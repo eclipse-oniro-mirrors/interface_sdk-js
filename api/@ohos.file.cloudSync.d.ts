@@ -1235,6 +1235,7 @@ declare namespace cloudSync {
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 401 - The input parameter is invalid.Possible causes:Incorrect parameter types.
      * @throws { BusinessError } 13600001 - IPC error.
+     * @throws { BusinessError } 22400001 - Cloud status not ready.
      * @syscap SystemCapability.FileManagement.DistributedFileService.CloudSync.Core
      * @since 12 dynamic
      * @since 23 static
@@ -1250,6 +1251,7 @@ declare namespace cloudSync {
      *     unspecified;
      *     <br>2.Incorrect parameter types.
      * @throws { BusinessError } 13600001 - IPC error.
+     * @throws { BusinessError } 22400001 - Cloud status not ready.
      * @syscap SystemCapability.FileManagement.DistributedFileService.CloudSync.Core
      * @since 12 dynamic
      * @since 23 static
@@ -1492,6 +1494,7 @@ declare namespace cloudSync {
      *
      * @param { Callback<MultiDownloadProgress> } [callback] - callback function with a `MultiDownloadProgress`
      *     argument.
+     * @throws { BusinessError } 13600001 - IPC error.
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:Incorrect parameter types.
      * @throws { BusinessError } 22400005 - Inner error. Possible causes:
      *     <br>1.Failed to access the database or execute the SQL statement.
@@ -2376,6 +2379,7 @@ declare namespace cloudSync {
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
      *     <br>1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 14000002 - Invalid URI.
+     * @throws { BusinessError } 22400001 - Cloud status not ready.
      * @throws { BusinessError } 22400002 - Network unavailable.
      * @throws { BusinessError } 22400005 - Inner error. Possible causes:
      *     <br>1.Failed to access the database or execute the SQL statement.
@@ -2433,6 +2437,7 @@ declare namespace cloudSync {
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
      *     <br>1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 14000002 - Invalid URI. Possible causes: 1.originalUri invalid; 2.versionUri invalid.
+     * @throws { BusinessError } 22400001 - Cloud status not ready.
      * @throws { BusinessError } 22400005 - Inner error. Possible causes:
      *     <br>1.Failed to access the database or execute the SQL statement.
      *     <br>2.System error, such as a null pointer, insufficient memory or a JS engine exception.
@@ -2464,6 +2469,7 @@ declare namespace cloudSync {
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
      *     <br>1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 14000002 - Invalid URI.
+     * @throws { BusinessError } 22400001 - Cloud status not ready.
      * @throws { BusinessError } 22400005 - Inner error. Possible causes:
      *     <br>1.Failed to access the database or execute the SQL statement.
      *     <br>2.System error, such as a null pointer, insufficient memory or a JS engine exception.
@@ -2487,6 +2493,7 @@ declare namespace cloudSync {
      * @throws { BusinessError } 13900020 - Invalid argument. Possible causes:
      *     <br>1.Mandatory parameters are left unspecified; 2.Incorrect parameter types.
      * @throws { BusinessError } 14000002 - Invalid URI.
+     * @throws { BusinessError } 22400001 - Cloud status not ready.
      * @throws { BusinessError } 22400005 - Inner error. Possible causes:
      *     <br>1.Failed to access the database or execute the SQL statement.
      *     <br>2.System error, such as a null pointer, insufficient memory or a JS engine exception.
