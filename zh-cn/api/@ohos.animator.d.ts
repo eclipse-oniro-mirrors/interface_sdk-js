@@ -395,8 +395,6 @@ export interface AnimatorResult {
   /**
    * 设置期望的帧率范围，包含最小、最大和期望帧率值。
    *
-   * 期望帧率是请求值，实际帧率受系统调度、设备能力与屏幕刷新率限制。
-   *
    * @param { ExpectedFrameRateRange } rateRange - 设置期望的帧率范围。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

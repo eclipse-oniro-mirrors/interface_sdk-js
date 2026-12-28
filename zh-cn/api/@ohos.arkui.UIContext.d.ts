@@ -3425,7 +3425,7 @@ export class DynamicSyncScene {
    * 
    * 最终结果不一定是设置的帧率，会由系统能力做综合决策，尽量满足开发者的设置帧率。
    *
-   * @param { ExpectedFrameRateRange } range - 设置期望的帧率范围。其中min表示期望的最小帧率，max表示期望的最大帧率，expected表示期望的最优帧率，需满足min ≤ expected ≤ max。<br/>默认值：{min: 0, max: 120, expected: 120}
+   * @param { ExpectedFrameRateRange } range - The range of frameRate.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
@@ -3436,7 +3436,7 @@ export class DynamicSyncScene {
   /**
    * 获取期望帧率范围。
    *
-   * @returns { ExpectedFrameRateRange } 当前动态同步场景配置的期望帧率范围，包含期望的最小帧率(min)、期望的最大帧率(max)和期望的最优帧率(expected)信息。
+   * @returns { ExpectedFrameRateRange } The range of frameRate.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @atomicservice
