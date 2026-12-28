@@ -215,14 +215,15 @@ declare namespace deviceInfo {
   /**
    * Hardware profile.
    * 
-   * **NOTE**
+   * **Note**
    * 
-   * This API is supported since API version 6 and deprecated since API version 9. You are advised to use [SystemCapability](docroot://reference/syscap.md) instead.
+   * This API is supported since API version 6 and deprecated since API version 9. You are advised to use
+   * [SystemCapability](docroot://reference/syscap.md) instead.
    * 
    * Example: default
    *
    * @syscap SystemCapability.Startup.SystemInfo
-   * @since 6 dynamic
+   * @since 6 dynamiconly
    * @deprecated since 9
    */
   const hardwareProfile: string;
@@ -230,7 +231,7 @@ declare namespace deviceInfo {
   /**
    * Serial number of the device. This API will start a temporary process during execution. When the system load is high, blocking may occur. To ensure the response of the main thread of your application, you are advised not to call this API in the main thread. This value varies depending on the device and is fixed. To improve performance, you can store this information on a local device after obtaining it for the first time.
    * 
-   * **NOTE**
+   * **Note**
    * 
    * The device serial number can be used as the unique identifier of a device.
    * 
