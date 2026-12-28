@@ -774,7 +774,7 @@ export type TabsCustomContentTransitionCallback = (from: int, to: int) => (TabCo
  * @param { int } currentIndex - 当前显示页面的index索引，索引从0开始计算。
  *     取值范围为全体整数
  *     取值限定为整数。
- * @param { int } comingIndex - 将要显示的新页面的index索引。
+ * @param { int } comingIndex - 将要显示的新页面的index索引，索引从0开始计算。
  *     取值范围为全体整数
  *     取值限定为整数。
  * @returns { boolean }
@@ -804,10 +804,7 @@ export type OnTabsContentWillChangeCallback = (currentIndex: int, comingIndex: i
  *     动画过程中，若刚好有一帧第0页和第1页分别占用视窗的30%和70%时，当前帧会触发两次回调。其中，第一次回调的position为-0.7，表示当前帧第0页在Tabs主轴起始位置的左侧，且第0页左侧位置距离Tabs主轴起始位置为
  *     视窗的70%，即第0页往左移动了视窗70%的距离。第二次回调的position为0.3，表示当前帧第1页在Tabs主轴起始位置的右侧，且第1页左侧位置距离Tabs主轴起始位置为视窗的30%，实际上第1页也是往左移动了视窗70%
  *     的距离。
- * @param { double } mainAxisLength - index页面相对于Tabs主轴起始位置（selectedIndex对应页面的起始位置）的移动比例。例如，一个横向Tabs中，当前选中的页签索引为0，从第0页往左切换到第1页的
- *     动画过程中，若刚好有一帧第0页和第1页分别占用视窗的30%和70%时，当前帧会触发两次回调。其中，第一次回调的position为-0.7，表示当前帧第0页在Tabs主轴起始位置的左侧，且第0页左侧位置距离Tabs主轴起始位置为
- *     视窗的70%，即第0页往左移动了视窗70%的距离。第二次回调的position为0.3，表示当前帧第1页在Tabs主轴起始位置的右侧，且第1页左侧位置距离Tabs主轴起始位置为视窗的30%，实际上第1页也是往左移动了视窗70%
- *     的距离。
+ * @param { double } mainAxisLength - index对应页面在主轴方向上的长度，单位：vp。例如，某一次回调的index为0，这一次回调的mainAxisLength为360，则表示当前帧第0页在主轴方向上的长度为360vp。横向Tabs代表的是页面宽度，竖向Tabs代表的是页面高度。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
