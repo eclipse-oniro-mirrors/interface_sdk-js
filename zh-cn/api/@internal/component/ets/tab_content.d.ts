@@ -1271,9 +1271,11 @@ declare class TabContentAttribute extends CommonMethod<TabContentAttribute> {
   sidebarSection(value: Optional<SidebarSection>): TabContentAttribute;
 
   /**
-   * 标记该TabContent为不可回收状态。当配置了cachedMaxCount时，若该TabContent的keepAlive设置为true，即使其超出缓存范围，也不会被缓存机制销毁。未通过该接口设置时，标记该TabContent为可回收状态。
+   * 标记该TabContent为不可回收状态。当配置了cachedMaxCount时，若该TabContent的keepAlive设置为true，
+   * 即使其超出缓存范围，也不会被缓存机制销毁。未通过该接口设置时，标记该TabContent为可回收状态。
    *
-   * @param { Optional<boolean> } keepAlive - 是否将该TabContent保持为常驻不可回收状态。设置为true时该TabContent不会被缓存机制销毁，设置为false时会被缓存机制销毁。设置undefined时恢复默认值false。
+   * @param { Optional<boolean> } keepAlive - 是否将该TabContent保持为常驻不可回收状态。设置为true时该TabContent不会被缓存机制销毁，
+   *     设置为false时会被缓存机制销毁。设置undefined时恢复默认值false。
    * @returns { TabContentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

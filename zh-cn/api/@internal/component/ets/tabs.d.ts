@@ -995,16 +995,6 @@ interface FloatingTabBarStyle {
   systemMaterial?: UIMaterial.ImmersiveMaterial;
 
   /**
-   * 页签栏中选中页签内的文本和图标的提亮压暗模式。
-   *
-   * 默认值：**VibrancyMode.DISABLED**
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamic
-   */
-  /**
    * 页签栏的最大宽度。不能以百分比形式设置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1504,7 +1494,7 @@ declare interface TabsBreakpointType<T> {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-declare interface TabsSidebarTitleBarOptions<T> {
+declare interface TabsSidebarTitleBarOptions {
   /**
    * 标题栏的图标。未设置时不显示图标。
    *

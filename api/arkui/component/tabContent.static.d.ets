@@ -859,8 +859,6 @@ export declare interface SidebarSection {
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
    * @since 26.1.0 static
    */
   titleStyle?: SidebarSectionTitleStyle;
