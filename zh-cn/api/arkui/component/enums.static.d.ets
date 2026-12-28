@@ -5530,11 +5530,9 @@ export declare enum ImmersiveStrategy {
   /**
    * 扩展bindSheet的标题区作为内容区的安全区。
    *
-   * > **NOTE**
-   * >
-   * > 通过UIContext.applyDefaultImmersiveStrategy应用此策略后，
-   * > bindSheet的SheetOptions.titleBarHoverMode默认为
-   * > SheetTitleBarHoverMode.SAFE_AREA_PADDING。
+   * 通过[applyDefaultImmersiveStrategy]{@link @ohos.arkui.UIContext:UIContext#applyDefaultImmersiveStrategy}应用此策略后，
+   * bindSheet的{@link SheetOptions.titleBarHoverMode}默认为
+   * {@link SheetTitleBarHoverMode.SAFE_AREA_PADDING}。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -5552,7 +5550,7 @@ export declare enum ImmersiveStrategy {
   NAVIGATION_EXPAND_SAFE_AREA = 8,
 
   /**
-   * 将Tabs组件的TabBar扩展为内容区的安全区域。通过UIContext.applyDefaultImmersiveStrategy应用此策略后，未显式设置barOverlap的Tabs默认使用BarOverlapMode.SAFE_AREA_PADDING模式。
+   * 将Tabs组件的TabBar扩展为内容区的安全区域。通过[applyDefaultImmersiveStrategy]{@link @ohos.arkui.UIContext:UIContext#applyDefaultImmersiveStrategy}应用此策略后，未显式设置barOverlap的Tabs默认使用BarOverlapMode.SAFE_AREA_PADDING模式。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
