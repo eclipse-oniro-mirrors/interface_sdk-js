@@ -6889,6 +6889,7 @@ declare namespace photoAccessHelper {
      *     <br>1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types.
      *     <br>3. Parameter verification failed.
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @atomicservice
      * @since 12 dynamic
@@ -6929,6 +6930,7 @@ declare namespace photoAccessHelper {
      *     <br>2. Dialog result missing required parameters, system internal error.
      *     <br>3. Callback processing failed, system internal error, possible causes:
      *     (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.
+     * @throws { BusinessError } 14000011 - Internal system error.
      * @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core
      * @stagemodelonly
      * @atomicservice
