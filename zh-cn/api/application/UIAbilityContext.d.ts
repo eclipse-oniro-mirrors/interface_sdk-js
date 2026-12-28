@@ -2278,7 +2278,9 @@ declare class UIAbilityContext extends Context {
    * @returns { Promise<void> } Promise对象，包含接口执行结果。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
-   * @throws { BusinessError } 16000050 - Internal error.
+   * @throws { BusinessError } 16000011 - The context does not exist.
+   * @throws { BusinessError } 16000050 - Internal error. Possible causes: 1. Connect to system service failed;
+   *     2.System service failed to communicate with dependency module.
    * @throws { BusinessError } 16000067 - The StartOptions check failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -2298,6 +2300,7 @@ declare class UIAbilityContext extends Context {
    * @returns { Promise<void> } 不返回任何值的Promise。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
+   * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error. Possible causes: 1. Connect to system service failed;
    *     2.System service failed to communicate with dependency module.
    * @throws { BusinessError } 16000067 - The StartOptions check failed.
@@ -2315,7 +2318,9 @@ declare class UIAbilityContext extends Context {
    * @returns { Promise<void> } Promise对象，包含接口执行结果。
    * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the
    *     capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.
-   * @throws { BusinessError } 16000050 - Internal error.
+   * @throws { BusinessError } 16000011 - The context does not exist.
+   * @throws { BusinessError } 16000050 - Internal error. Possible causes: 1. Connect to system service failed;
+   *     2.System service failed to communicate with dependency module.
    * @throws { BusinessError } 16000067 - The StartOptions check failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
