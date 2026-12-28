@@ -2563,6 +2563,8 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } devices - 指定的组网内的远程设备ID。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @since 9 dynamic
      * @since 23 static
@@ -2893,6 +2895,8 @@ declare namespace relationalStore {
      *
      * @param { int } value - 最大数据记录数，取值应为正整数，传入值小于等于0时，不会限制记录数量。
      * @returns { RdbPredicates } 返回可用于设置最大数据记录数的谓词。
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -2905,6 +2909,8 @@ declare namespace relationalStore {
      *
      * @param { int } rowOffset - 指定查询结果的起始位置，默认初始位置为结果集的最前端。当rowOffset为负数时，起始位置为结果集的最前端。当rowOffset超出结果集最后位置时，查询结果为空。
      * @returns { RdbPredicates } 返回具有指定返回结果起始位置的谓词。
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -2917,6 +2923,8 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } fields - 指定分组依赖的列名。
      * @returns { RdbPredicates } 返回分组查询列的谓词。
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -3803,10 +3811,12 @@ declare namespace relationalStore {
     /**
      * 从结果集中获取指定数量的数据，使用Promise异步回调。禁止与[ResultSet]{@link relationalStore.ResultSet}的其他接口并发调用，否则获取的数据可能非预期。
      *
-     * @param { int } maxCount - 正整数，指定要从结果集中获取数据的条数。不为正整数则参数非法。
-     * @param { int } [position] - 非负整数，指定从结果集中获取数据的起始位置，不填则从结果集的当前行（默认首次获取数据时为当前结果集的第一行）开始获取数据。不为非负整数则参数非法。
+     * @param { int } maxCount - 正整数，指定要从结果集中获取数据的条数。不为正整数则参数非法，抛出错误码401。
+     * @param { int } [position] - 非负整数，指定从结果集中获取数据的起始位置，不填则从结果集的当前行（默认首次获取数据时为当前结果集的第一行）开始获取数据。不为非负整数则参数非法，抛出错误码401。
      * @returns { Promise<Array<ValuesBucket>> } 返回maxCount条数据，剩余数据不足maxCount条则返回剩余数据，返回空数组时代表已经遍历到结果集的末尾。当结果集中包含重名列时，返回
      *     值会不符合预期，建议使用[getRowsData]{@link relationalStore.ResultSet.getRowsData}接口获取。
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800012 - ResultSet is empty or pointer index is out of bounds.

@@ -2726,6 +2726,8 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } devices - IDs of the remote devices to connect.
      * @returns { RdbPredicates } **RdbPredicates** object created.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @since 9 dynamic
      * @since 23 static
@@ -3073,6 +3075,8 @@ declare namespace relationalStore {
      * @param { int } value - Maximum number of data records. The value should be a positive integer. If a value less
      *     than or equal to **0** is specified, the number of records is not limited.
      * @returns { RdbPredicates } Predicates that specify the maximum number of records.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -3089,6 +3093,8 @@ declare namespace relationalStore {
      *     the result set. If **rowOffset** is a negative number, the start position is the beginning of the result set.
      *     If **rowOffset** exceeds the end of the result set, the query result is empty.
      * @returns { RdbPredicates } Predicates that specify the start position of the returned result.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -3101,6 +3107,8 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } fields - Names of columns to group.
      * @returns { RdbPredicates } Predicates that group rows with the same value.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
      * @since 9 dynamic
@@ -4041,6 +4049,8 @@ declare namespace relationalStore {
      *     array indicates that the end of the result set is reached. If the result set contains duplicate column names,
      *     the return values are not as expected. You are advised to use the
      *     [getRowsData]{@link relationalStore.ResultSet.getRowsData} API.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800012 - ResultSet is empty or pointer index is out of bounds.
