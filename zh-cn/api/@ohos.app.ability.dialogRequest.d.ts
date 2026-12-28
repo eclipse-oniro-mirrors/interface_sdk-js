@@ -173,8 +173,8 @@ declare namespace dialogRequest {
      * 设置请求结果
      *
      * @param { RequestResult } result - 模态弹框请求结果信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     2. Incorrect parameter types; 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
      * @stagemodelonly
      * @since 9 dynamic
@@ -192,8 +192,8 @@ declare namespace dialogRequest {
    *
    * @param { Want } want - 表示发起方请求弹框时传入的want信息。
    * @returns { RequestInfo } 请求方RequestInfo，用于绑定模态窗口。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-   *     2. Incorrect parameter types; 3. Parameter verification failed.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
    * @since 23 static
@@ -210,8 +210,8 @@ declare namespace dialogRequest {
    *
    * @param { Want } want - 表示发起方请求弹框时传入的want信息。
    * @returns { RequestCallback } 请求方RequestCallback，用于设置返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-   *     2. Incorrect parameter types; 3. Parameter verification failed.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @since 9 dynamic
    * @since 23 static
