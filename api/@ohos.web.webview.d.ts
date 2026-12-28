@@ -3664,8 +3664,8 @@ declare namespace webview {
     /**
      * Duration of frame interpolation.
      *
-     * The value range is the union of **[200, 2000]** and **{0}**, where **0** indicates that the duration is not
-     * specified and the system automatically sets a proper duration.
+     * The value range is the union of **[200, 2000]** and **{0}**. If this parameter is omitted or set to **0**,
+     * the system automatically sets a proper duration.
      *
      * Unit: ms.
      *
@@ -3679,8 +3679,8 @@ declare namespace webview {
      * Expiration time of the historical frame, in UTC time.
      *
      * **T** indicates the current UTC time. If the expiration time is 30 days, the value is 2592000000 ms. The value
-     * range is the union of **(T, T + 2592000000]** and **{0}**. **0** indicates that the expiration time is not
-     * specified and the default expiration time (7 days) is used.
+     * range is the union of **(T, T + 2592000000]** and **{0}**. If this parameter is omitted or set to **0**,
+     * the default expiration time (7 days) is used.
      *
      * Unit: ms.
      *
@@ -6202,9 +6202,8 @@ declare namespace webview {
      * parameter must be the prefetched resource cache key specified by
      * [prefetchResource]{@link webview.WebviewController#prefetchResource}.
      *
-     * @param { Array<string> } cacheKeyList - Key used to query the cache of prefetched resources. The value can
-     *     contain only letters and digits. If this parameter is not passed or is left empty, **url** is used by
-     *     default.
+     * @param { Array<string> } cacheKeyList - List of cache keys for the prefetched resources to clear. The list
+     *     must be non-empty. Each key must be a non-empty string containing only letters and digits.
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
      * @since 12 dynamic
@@ -6955,7 +6954,7 @@ declare namespace webview {
      * > [Declaring Permissions in the Configuration File](docroot://security/AccessToken/declare-permissions.md#declaring-permissions-in-the-configuration-file).
      *
      * @param { string } key - Key value that uniquely identifies the page.<br>The value cannot be empty and can contain
-     *     a maximum of 2048 characters.<br>Invalid values do not take effect.
+     *     a maximum of 2048 bytes.<br>Invalid values do not take effect.
      * @returns { BlanklessInfo } Prediction information about blankless loading, including the first screen similarity
      *     and first screen loading duration. The application determines whether to enable blankless loading based on
      *     the prediction information.
@@ -6984,7 +6983,7 @@ declare namespace webview {
      *
      * @param { string } key - Key value that uniquely identifies the page. This value must be the same as the **key**
      *     value of the **getBlanklessInfoWithKey** API.<br>The value cannot be empty and can contain a maximum of 2048
-     *     characters.<br>When an invalid value is set, the error code **WebBlanklessErrorCode** is returned, and the
+     *     bytes.<br>When an invalid value is set, the error code **WebBlanklessErrorCode** is returned, and the
      *     API does not take effect.
      * @param { boolean } is_start - Whether to enable frame interpolation. The value **true** means to enable frame
      *     interpolation, and **false** means the opposite.<br>If **undefined** or **null** is passed in, the value is
@@ -7011,7 +7010,7 @@ declare namespace webview {
      *     **key** value has been specified in
      *     [getBlanklessInfoWithKey]{@link webview.WebviewController#getBlanklessInfoWithKey}.<br>Default value: key
      *     list of all pages cached by the blankless optimization solution.<br>Valid value range: The key length cannot
-     *     exceed 2048 characters, and the number of keys must be less than or equal to 100. The key value is the same
+     *     exceed 2048 bytes, and the number of keys must be less than or equal to 100. The key value is the same
      *     as that input to the **Web** component during page loading.<br>Invalid value setting behavior: If
      *     **undefined** or **null** is passed, error code **401** is thrown. If the key length exceeds 2048, the key
      *     does not take effect. If the key length exceeds 100, the first 100 values are used. If the key is empty, the
@@ -7062,7 +7061,7 @@ declare namespace webview {
      *
      * @param { string } key - Key value that uniquely identifies the page. This value must be the same as the **key**
      *     value of the **getBlanklessInfoWithKey** API.
-     *     <br>The value cannot be empty and can contain a maximum of 2048 characters.
+     *     <br>The value cannot be empty and can contain a maximum of 2048 bytes.
      *     <br>When an invalid value is set, the error code **WebBlanklessErrorCode** is returned, and the API does not
      *     take effect.
      * @param { BlanklessLoadingParam } param - Parameters for frame interpolation of blankless loading.

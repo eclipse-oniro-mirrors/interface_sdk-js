@@ -4503,7 +4503,7 @@ declare namespace webview {
          * The value cannot be empty or exceed 2048 characters.
          * When an invalid value is set, this API does not take effect.
          * @returns { BlanklessInfo } The prediction information about the blankless loading solution.
-         * @throws { BusinessError } 801 Capability not supported.
+         * @throws { BusinessError } 801 - Capability not supported because blankless loading is available only on mobile devices.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -4525,7 +4525,7 @@ declare namespace webview {
          * The value can be true or false.
          * Action for setting an invalid value: N/A.
          * @returns { WebBlanklessErrorCode } WebBlanklessErrorCode.
-         * @throws { BusinessError } 801 Capability not supported.
+         * @throws { BusinessError } 801 - Capability not supported because blankless loading is available only on mobile devices.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -4547,7 +4547,7 @@ declare namespace webview {
          *     For details see {@Link BlanklessLoadingParam}.
          *     <br>na
          * @returns { WebBlanklessErrorCode } WebBlanklessErrorCode.
-         * @throws { BusinessError } 801 - Capability not supported.
+         * @throws { BusinessError } 801 - Capability not supported because blankless loading is available only on mobile devices.
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 23 static
@@ -4565,7 +4565,7 @@ declare namespace webview {
          * The URL is the same as that input to the Web component during page loading.
          * When the key length exceeds 2048 characters, the key does not take effect. When the number of keys
          * exceeds 100, the first 100 keys are used. If these parameters are left empty, the default values are used.
-         * @throws { BusinessError } 801 Capability not supported.
+         * @throws { BusinessError } 801 - Capability not supported because blankless loading is available only on mobile devices.
          * @static
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -4583,7 +4583,7 @@ declare namespace webview {
          * When the value is set to a number smaller than 0, the value 0 takes effect. When the value is set to a
          * number greater than 100, the value 100 takes effect.
          * @returns { int } The effective value that ranges from 0 MB to 100 MB.
-         * @throws { BusinessError } 801 Capability not supported.
+         * @throws { BusinessError } 801 - Capability not supported because blankless loading is available only on mobile devices.
          * @static
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
