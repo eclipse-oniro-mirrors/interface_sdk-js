@@ -22,7 +22,7 @@ arkts/                        # ArkTS 语言层 API 声明
 ├── @arkts.collections.d.ets
 ├── @arkts.math.Decimal.d.ets
 ├── @arkts.utils.d.ets
-└── builtin/                 # 内建类型（dynamic / static）
+└── builtin/                 # 内建类型（ArkTS-Dyn / ArkTS-Sta）
 kits/                         # Kit 聚合声明文件（@kit.×××.d.ts）
 zh-cn/                        # API 声明文件中文翻译
 build-tools/                  # API 相关工具链
@@ -35,22 +35,22 @@ docs/                         # 文档（AGENTS-*.md 知识库）
 |------|------|
 | `.d.ts` | TypeScript 声明文件 |
 | `.d.ets` | ArkTS 声明文件 |
-| `.static.d.ets` | ArkTS 静态类型声明文件 |
+| `.static.d.ets` | ArkTS-Sta API 声明文件 |
 
-## API Design Knowledge Index
+## API Design Knowledge Index（知识分类）
 
 AI agents and tools must use this root `AGENTS.md` as the stable knowledge entry.
 They must not assume or hardcode repository-internal paths; if a document moves,
 update only the links in this index.
 
-| Knowledge area | Required when | Entry |
+| 知识分类 | Required when | Entry |
 |----------------|---------------|-------|
-| API version rules and system/API version mapping | every API design or validation task | [AGENTS-version-rules.md](./docs/AGENTS-version-rules.md) |
 | JSDoc / declaration-comment rules | every API design or validation task | [AGENTS-jsdoc-rules.md](./docs/AGENTS-jsdoc-rules.md) |
+| External ArkTS language knowledge | ArkTS syntax, type-system semantics, or TS→ArkTS migration is needed | External: ODK ArkTS routing index (`ts-to-arkts`, `syntax-spec`, feature keys) |
 | ArkTS API metadata format and schema | generating, validating, or consuming ArkTS metadata | [AGENTS-api-metadata.md](./docs/AGENTS-api-metadata.md) |
-| ArkTS static type API rules | `.static.d.ets`, ArkTS static/dynamic decisions, or static SDK concerns | Prerequisite: `arkts-static-spec` → [AGENTS-arkts-static-types.md](./docs/AGENTS-arkts-static-types.md) |
-| Device support and behavior differences | device support, device removal, or per-device behavior | [AGENTS-device-models.md](./docs/AGENTS-device-models.md) |
+| ArkTS-Sta API declaration and SDK packaging rules | `.static.d.ets`, ArkTS-Sta/Dyn API declaration decisions, or ArkTS-Sta SDK packaging concerns | [AGENTS-arkts-sta.md](./docs/AGENTS-arkts-sta.md) |
 | Build pipeline & SDK packaging internals | working on `build/ohos/sdk` scripts, GN-gen flow, interface-source split, or SDK artifact layout | [build-tools/AGENTS.md](./build-tools/AGENTS.md) |
+| API common contract integration | every API design or validation task | Prerequisite: `ohos-design-api-common-contract` skill → [AGENTS-api-common-contract.md](./docs/AGENTS-api-common-contract.md) |
 
 The ArkTS metadata guide dynamically links to:
 
@@ -61,12 +61,20 @@ Consumers must resolve those artifacts through
 [AGENTS-api-metadata.md](./docs/AGENTS-api-metadata.md), not by hardcoding their
 paths.
 
-Load only the knowledge areas required by the task, but the version,
-declaration-comment, and applicable metadata-schema entries are mandatory for
-API contract generation. A deterministic repository rule, such as a
-system-release-to-API-version mapping, must be used directly and cited as the
-evidence source; do not ask the developer to reconfirm a fact already resolved
-by this knowledge index.
+Load the API common contract skill first: it owns shared API version and availability,
+multi-device support and behavior differences, and cross-language counterpart
+relationships. For ArkTS API design work, close all hit ArkTS language routes before
+reading the ArkTS API provider rules. The declaration-comment and applicable metadata-schema
+entries are mandatory for API contract generation. A deterministic shared rule,
+such as the system-release-to-API-version mapping, must be used directly and
+cited as the evidence source; do not ask the developer to reconfirm a fact
+already resolved by that rule.
+
+ArkTS language syntax and type-system semantics are not indexed in this
+repository. For ArkTS API work, resolve them through the ODK ArkTS routing
+index (`ts-to-arkts`, `syntax-spec`, and feature-specific keys). This repository
+indexes only ArkTS API provider rules: API declaration, metadata, JSDoc, and SDK packaging
+rules.
 
 ## Important Notes
 

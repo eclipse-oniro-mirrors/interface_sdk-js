@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openharmony.io/schemas/api-metadata/arkts-api-metadata-1.0.0.json",
+  "$id": "https://openharmony.io/schemas/api-metadata/arkts-api-metadata-2.0.0.json",
   "title": "OpenHarmony ArkTS API metadata",
   "description": "Structured metadata for ArkTS API declarations. The format is designed for .d.ts/.d.ets generation, validation, and semantic comparison.",
   "type": "object",
@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.0.0"
+      "const": "2.0.0"
     },
     "language": {
       "const": "arkts"
@@ -135,7 +135,8 @@
         "permissions",
         "platform",
         "applicationModel",
-        "description"
+        "description",
+        "counterpart"
       ],
       "properties": {
         "kind": {
@@ -179,14 +180,6 @@
         },
         "language": {
           "const": "arkts"
-        },
-        "changeKind": {
-          "enum": [
-            "added",
-            "modified",
-            "removed",
-            "deprecated"
-          ]
         },
         "isExported": {
           "type": "boolean"
@@ -244,6 +237,9 @@
         "description": {
           "$ref": "#/$defs/localizedApiDescription"
         },
+        "counterpart": {
+          "$ref": "#/$defs/counterpart"
+        },
         "deviceSupport": {
           "type": "array",
           "items": {
@@ -273,7 +269,7 @@
             "minLength": 1
           }
         },
-        "tagType": {
+        "ArkTSDynStaType": {
           "enum": [
             "static",
             "dynamic",
@@ -282,15 +278,23 @@
             "dynamic-and-static"
           ]
         },
-        "parentArkTs": {
-          "enum": [
-            "static",
-            "dynamic",
-            "static-only",
-            "dynamic-only",
-            "dynamic-and-static",
-            ""
-          ]
+        "pairedArkTSDynAPIs": {
+          "description": "ArkTS-Dyn declarations paired with this ArkTS-Sta declaration. Required when ArkTSDynStaType is static.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pairedArkTSStaAPIs": {
+          "description": "ArkTS-Sta declarations paired with this ArkTS-Dyn declaration. Required when ArkTSDynStaType is dynamic.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "annotation": {
           "$ref": "#/$defs/annotationKind"
@@ -411,9 +415,217 @@
               "$ref": "#/$defs/decoratorKind"
             }
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "ArkTSDynStaType": {
+                "const": "dynamic"
+              }
+            },
+            "required": [
+              "ArkTSDynStaType"
+            ]
+          },
+          "then": {
+            "required": [
+              "pairedArkTSStaAPIs"
+            ],
+            "properties": {
+              "pairedArkTSStaAPIs": {
+                "minItems": 1
+              }
+            },
+            "not": {
+              "required": [
+                "pairedArkTSDynAPIs"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArkTSDynStaType": {
+                "const": "static"
+              }
+            },
+            "required": [
+              "ArkTSDynStaType"
+            ]
+          },
+          "then": {
+            "required": [
+              "pairedArkTSDynAPIs"
+            ],
+            "properties": {
+              "pairedArkTSDynAPIs": {
+                "minItems": 1
+              }
+            },
+            "not": {
+              "required": [
+                "pairedArkTSStaAPIs"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ArkTSDynStaType": {
+                "enum": [
+                  "dynamic-only",
+                  "static-only",
+                  "dynamic-and-static"
+                ]
+              }
+            },
+            "required": [
+              "ArkTSDynStaType"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "pairedArkTSStaAPIs"
+                  ]
+                },
+                {
+                  "required": [
+                    "pairedArkTSDynAPIs"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "pairedArkTSStaAPIs"
+                ]
+              },
+              {
+                "required": [
+                  "pairedArkTSDynAPIs"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "ArkTSDynStaType"
+            ]
+          }
         }
       ],
       "unevaluatedProperties": false
+    },
+    "counterpart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "bound",
+            "none"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "language",
+              "apiId",
+              "differences"
+            ],
+            "properties": {
+              "language": {
+                "type": "string",
+                "enum": [
+                  "c"
+                ]
+              },
+              "apiId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "differences": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "error-reporting",
+                    "asynchronous-result",
+                    "event-registration",
+                    "memory-management",
+                    "threading",
+                    "type-mapping",
+                    "naming",
+                    "platform-context",
+                    "other"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "targets"
+            ],
+            "properties": {
+              "targets": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targets": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
     },
     "namespaceKind": {
       "type": "object",
