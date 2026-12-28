@@ -22,9 +22,6 @@
 import { BusinessError } from './@ohos.base';
 import intl from './@ohos.intl';
 /*** endif */
-/*** if arkts static */
-import { StyledString, TextStyle } from './arkui/component/styledString';
-/*** endif */
 
 /**
  * 本模块提供系统相关的以及增强的[国际化](docroot://internationalization/i18n-l10n.md)能力，包括区域管理、电话号码处理、日历等，相关接口为
@@ -49,7 +46,6 @@ import { StyledString, TextStyle } from './arkui/component/styledString';
  * @form [since 11]
  * @atomicservice [since 11]
  * @since 7 dynamic
- * @since 23 static
  */
 declare namespace i18n {
   /**
@@ -122,7 +118,6 @@ declare namespace i18n {
    * @form [since 11]
    * @atomicservice [since 11]
    * @since 9 dynamic
-   * @since 23 static
    */
   export class System {
     /**
@@ -140,7 +135,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getDisplayCountry(country: string, locale: string, sentenceCase?: boolean): string;
 
@@ -159,7 +153,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 11]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getDisplayLanguage(language: string, locale: string, sentenceCase?: boolean): string;
 
@@ -171,7 +164,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getSystemLanguages(): Array<string>;
 
@@ -187,7 +179,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getSystemCountries(language: string): Array<string>;
 
@@ -205,7 +196,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isSuggested(language: string, region?: string): boolean;
 
@@ -221,7 +211,6 @@ declare namespace i18n {
      * @form [since 11]
      * @atomicservice [since 11]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getSystemLanguage(): string;
 
@@ -246,7 +235,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 9 dynamic
-     * @since 23 static
      */
     static setSystemLanguage(language: string): void;
 
@@ -261,7 +249,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getSystemRegion(): string;
 
@@ -285,7 +272,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 9 dynamic
-     * @since 23 static
      */
     static setSystemRegion(region: string): void;
 
@@ -314,7 +300,6 @@ declare namespace i18n {
      * @crossplatform
      * @atomicservice
      * @since 20 dynamic
-     * @since 23 static
      */
     static getSystemLocaleInstance(): Intl.Locale;
 
@@ -348,7 +333,6 @@ declare namespace i18n {
      * @form [since 11]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static is24HourClock(): boolean;
 
@@ -368,7 +352,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 9 dynamic
-     * @since 23 static
      */
     static set24HourClock(option: boolean): void;
 
@@ -390,7 +373,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 9 dynamic
-     * @since 23 static
      */
     static addPreferredLanguage(language: string, index?: int): void;
 
@@ -411,7 +393,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 9 dynamic
-     * @since 23 static
      */
     static removePreferredLanguage(index: int): void;
 
@@ -423,7 +404,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getPreferredLanguageList(): Array<string>;
 
@@ -435,7 +415,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getFirstPreferredLanguage(): string;
 
@@ -450,7 +429,6 @@ declare namespace i18n {
      * @crossplatform [since 20]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     static setAppPreferredLanguage(language: string): void;
 
@@ -462,7 +440,6 @@ declare namespace i18n {
      * @crossplatform [since 20]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getAppPreferredLanguage(): string;
 
@@ -482,7 +459,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 9 dynamic
-     * @since 23 static
      */
     static setUsingLocalDigit(flag: boolean): void;
 
@@ -494,7 +470,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getUsingLocalDigit(): boolean;
 
@@ -511,7 +486,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 15 dynamic
-     * @since 23 static
      */
     static getSimplifiedLanguage(language?: string): string;
 
@@ -527,7 +501,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 18 dynamic
-     * @since 23 static
      */
     static setTemperatureType(type: TemperatureType): void;
 
@@ -539,7 +512,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     static getTemperatureType(): TemperatureType;
 
@@ -553,7 +525,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     static getTemperatureName(type: TemperatureType): string;
 
@@ -569,7 +540,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 18 dynamic
-     * @since 23 static
      */
     static setFirstDayOfWeek(type: WeekDay): void;
 
@@ -581,7 +551,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     static getFirstDayOfWeek(): WeekDay;
 
@@ -594,7 +563,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getSystemCollations(): Map<string, string>;
 
@@ -606,7 +574,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getUsingCollation(): string;
 
@@ -622,7 +589,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static setSystemCollation(identifier: string): void;
 
@@ -637,7 +603,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getSystemMeasurements(): Map<string, string>;
 
@@ -652,7 +617,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getUsingMeasurement(): string;
 
@@ -668,7 +632,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static setSystemMeasurement(identifier: string): void;
 
@@ -680,7 +643,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getUsingNumberingSystem(): string;
 
@@ -696,7 +658,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static setSystemNumberingSystem(identifier: string): void;
 
@@ -709,7 +670,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getSystemNumberingSystems(): Map<string, string>;
 
@@ -722,7 +682,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getSystemNumberPatterns(): Map<string, string>;
 
@@ -738,7 +697,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static setSystemNumberPattern(pattern: string): void;
 
@@ -750,7 +708,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getUsingNumberPattern(): string;
 
@@ -763,7 +720,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getSystemNumericalDatePatterns(): Map<string, string>;
 
@@ -779,7 +735,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static setSystemNumericalDatePattern(identifier : string): void;
 
@@ -791,7 +746,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 20 dynamic
-     * @since 23 static
      */
     static getUsingNumericalDatePattern(): string;
 
@@ -821,7 +775,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice
    * @since 18 dynamic
-   * @since 23 static
    */
   export enum WeekDay {
     /**
@@ -831,7 +784,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     MON = 1,
 
@@ -842,7 +794,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     TUE = 2,
 
@@ -853,7 +804,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     WED = 3,
 
@@ -864,7 +814,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     THU = 4,
 
@@ -875,7 +824,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     FRI = 5,
 
@@ -886,7 +834,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     SAT = 6,
 
@@ -897,7 +844,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     SUN = 7
   }
@@ -909,7 +855,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice
    * @since 18 dynamic
-   * @since 23 static
    */
   export enum TemperatureType {
     /**
@@ -919,7 +864,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     CELSIUS = 1,
 
@@ -930,7 +874,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     FAHRENHEIT = 2,
 
@@ -941,7 +884,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     KELVIN = 3
   }
@@ -978,7 +920,6 @@ declare namespace i18n {
    * @crossplatform [since 10]
    * @atomicservice [since 12]
    * @since 9 dynamic
-   * @since 23 static
    */
   export class I18NUtil {
     /**
@@ -996,7 +937,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static unitConvert(fromUnit: UnitInfo, toUnit: UnitInfo, value: double, locale: string, style?: string): string;
 
@@ -1010,7 +950,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getDateOrder(locale: string): string;
 
@@ -1029,7 +968,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     static getTimePeriodName(hour:int, locale?: string): string;
 
@@ -1047,7 +985,6 @@ declare namespace i18n {
      * @crossplatform
      * @atomicservice
      * @since 12 dynamic
-     * @since 23 static
      */
     static getBestMatchLocale(locale: string, localeList: string[]): string;
 
@@ -1065,7 +1002,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 12 dynamic
-     * @since 23 static
      */
     static getThreeLetterLanguage(locale: string): string;
 
@@ -1083,7 +1019,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 12 dynamic
-     * @since 23 static
      */
     static getThreeLetterRegion(locale: string): string;
 
@@ -1101,7 +1036,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 20 dynamic
-     * @since 23 static
      */
     static getUnicodeWrappedFilePath(path: string, delimiter?: string, locale?: Intl.Locale): string;
 
@@ -1160,7 +1094,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 8 dynamic
-   * @since 23 static
    */
   export interface UnitInfo {
     /**
@@ -1170,7 +1103,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     unit: string;
 
@@ -1181,7 +1113,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     measureSystem: string;
   }
@@ -1193,7 +1124,6 @@ declare namespace i18n {
    * @crossplatform [since 11]
    * @atomicservice [since 12]
    * @since 8 dynamic
-   * @since 23 static
    */
   export interface PhoneNumberFormatOptions {
     /**
@@ -1213,7 +1143,6 @@ declare namespace i18n {
      * @crossplatform [since 11]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     type?: string;
   }
@@ -1225,7 +1154,6 @@ declare namespace i18n {
    * @crossplatform [since 11]
    * @atomicservice [since 12]
    * @since 8 dynamic
-   * @since 23 static
    */
   export class PhoneNumberFormat {
     /**
@@ -1238,7 +1166,6 @@ declare namespace i18n {
      * @crossplatform [since 11]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     constructor(country: string, options?: PhoneNumberFormatOptions);
 
@@ -1252,7 +1179,6 @@ declare namespace i18n {
      * @crossplatform [since 11]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     isValidNumber(phoneNumber: string): boolean;
 
@@ -1270,7 +1196,6 @@ declare namespace i18n {
      * @crossplatform [since 11]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     format(phoneNumber: string): string;
 
@@ -1289,7 +1214,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     getLocationName(phoneNumber: string, locale: string): string;
   }
@@ -1307,7 +1231,6 @@ declare namespace i18n {
    * @crossplatform [since 10]
    * @atomicservice [since 12]
    * @since 8 dynamic
-   * @since 23 static
    */
   export function getCalendar(locale: string, type?: string): Calendar;
 
@@ -1318,7 +1241,6 @@ declare namespace i18n {
    * @crossplatform [since 10]
    * @atomicservice [since 12]
    * @since 7 dynamic
-   * @since 23 static
    */
   export class Calendar {
     /**
@@ -1331,7 +1253,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     setTime(date: Date): void;
 
@@ -1343,7 +1264,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     setTime(time: double): void;
 
@@ -1362,7 +1282,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     set(year: int, month: int, date:int, hour?: int, minute?: int, second?: int): void;
 
@@ -1374,7 +1293,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     setTimeZone(timezone: string): void;
 
@@ -1386,7 +1304,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     getTimeZone(): string;
 
@@ -1398,7 +1315,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     getFirstDayOfWeek(): int;
 
@@ -1410,7 +1326,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     setFirstDayOfWeek(value: int): void;
 
@@ -1422,7 +1337,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     getMinimalDaysInFirstWeek(): int;
 
@@ -1434,7 +1348,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     setMinimalDaysInFirstWeek(value: int): void;
 
@@ -1470,7 +1383,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     get(field: string): int;
 
@@ -1484,7 +1396,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     getDisplayName(locale: string): string;
 
@@ -1500,7 +1411,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     isWeekend(date?: Date): boolean;
 
@@ -1518,7 +1428,6 @@ declare namespace i18n {
      * @crossplatform
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     add(field: string, amount: int): void;
 
@@ -1530,7 +1439,6 @@ declare namespace i18n {
      * @crossplatform
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     getTimeInMillis(): long;
 
@@ -1548,7 +1456,6 @@ declare namespace i18n {
      * @crossplatform
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     compareDays(date: Date): int;
   }
@@ -1562,7 +1469,6 @@ declare namespace i18n {
    * @crossplatform [since 10]
    * @atomicservice [since 12]
    * @since 7 dynamic
-   * @since 23 static
    */
   export function isRTL(locale: string): boolean;
 
@@ -1576,7 +1482,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 8 dynamic
-   * @since 23 static
    */
   export function getLineInstance(locale: string): BreakIterator;
 
@@ -1587,7 +1492,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 8 dynamic
-   * @since 23 static
    */
   export class BreakIterator {
     /**
@@ -1598,7 +1502,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     current(): int;
 
@@ -1610,7 +1513,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     first(): int;
 
@@ -1622,7 +1524,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     last(): int;
 
@@ -1638,7 +1539,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     next(index?: int): int;
 
@@ -1651,7 +1551,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     previous(): int;
 
@@ -1663,7 +1562,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     setLineBreakText(text: string): void;
 
@@ -1676,7 +1574,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     following(offset: int): int;
 
@@ -1688,7 +1585,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     getLineBreakText(): string;
 
@@ -1702,7 +1598,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     isBoundary(offset: int): boolean;
   }
@@ -1718,7 +1613,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 8 dynamic
-   * @since 23 static
    */
   export function getInstance(locale?:string): IndexUtil;
 
@@ -1729,7 +1623,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 8 dynamic
-   * @since 23 static
    */
   export class IndexUtil {
     /**
@@ -1740,7 +1633,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     getIndexList(): Array<string>;
 
@@ -1753,7 +1645,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     addLocale(locale: string): void;
 
@@ -1766,7 +1657,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 8 dynamic
-     * @since 23 static
      */
     getIndex(text: string): string;
   }
@@ -1896,7 +1786,6 @@ declare namespace i18n {
    * @crossplatform [since 10]
    * @atomicservice [since 12]
    * @since 9 dynamic
-   * @since 23 static
    */
   export class Unicode {
     /**
@@ -1909,7 +1798,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isDigit(ch: string): boolean;
 
@@ -1923,7 +1811,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isSpaceChar(ch: string): boolean;
 
@@ -1937,7 +1824,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isWhitespace(ch: string): boolean;
 
@@ -1951,7 +1837,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isRTL(ch: string): boolean;
 
@@ -1965,7 +1850,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isIdeograph(ch: string): boolean;
 
@@ -1979,7 +1863,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isLetter(ch: string): boolean;
 
@@ -1993,7 +1876,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isLowerCase(ch: string): boolean;
 
@@ -2007,7 +1889,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static isUpperCase(ch: string): boolean;
 
@@ -2053,7 +1934,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getType(ch: string): string;
 
@@ -2184,7 +2064,6 @@ declare namespace i18n {
    * @crossplatform [since 10]
    * @atomicservice [since 12]
    * @since 7 dynamic
-   * @since 23 static
    */
   export function getTimeZone(zoneID?: string): TimeZone;
 
@@ -2195,7 +2074,6 @@ declare namespace i18n {
    * @crossplatform [since 10]
    * @atomicservice [since 12]
    * @since 7 dynamic
-   * @since 23 static
    */
   export class TimeZone {
     /**
@@ -2206,7 +2084,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 7 dynamic
-     * @since 23 static
      */
     getID(): string;
 
@@ -2221,7 +2098,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 7 dynamic
-     * @since 23 static
      */
     getDisplayName(locale?: string, isDST?: boolean): string;
 
@@ -2233,7 +2109,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 7 dynamic
-     * @since 23 static
      */
     getRawOffset(): int;
 
@@ -2246,7 +2121,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 7 dynamic
-     * @since 23 static
      */
     getOffset(date?: double): int;
 
@@ -2258,7 +2132,6 @@ declare namespace i18n {
      * @crossplatform [since 10]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getAvailableIDs(): Array<string>;
 
@@ -2269,7 +2142,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getAvailableZoneCityIDs(): Array<string>;
 
@@ -2283,7 +2155,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getCityDisplayName(cityID: string, locale: string): string;
 
@@ -2295,7 +2166,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getTimezoneFromCity(cityID: string): TimeZone;
 
@@ -2311,7 +2181,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice [since 12]
      * @since 10 dynamic
-     * @since 23 static
      */
     static getTimezonesByLocation(longitude: double, latitude: double): Array<TimeZone>;
 
@@ -2323,7 +2192,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 20 dynamic
-     * @since 23 static
      */
     public getZoneRules(): ZoneRules;
 
@@ -2377,7 +2245,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice
    * @since 20 dynamic
-   * @since 23 static
    */
   export class ZoneRules {
     /**
@@ -2390,7 +2257,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 20 dynamic
-     * @since 23 static
      */
     public nextTransition(date?: double): ZoneOffsetTransition;
   }
@@ -2402,7 +2268,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice
    * @since 20 dynamic
-   * @since 23 static
    */
   export class ZoneOffsetTransition {
     /**
@@ -2414,7 +2279,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 20 dynamic
-     * @since 23 static
      */
     public getMilliseconds(): double;
 
@@ -2427,7 +2291,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 20 dynamic
-     * @since 23 static
      */
     public getOffsetAfter(): int;
 
@@ -2440,7 +2303,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice
      * @since 20 dynamic
-     * @since 23 static
      */
     public getOffsetBefore(): int;
   }
@@ -2452,7 +2314,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 9 dynamic
-   * @since 23 static
    */
   export class Transliterator {
     /**
@@ -2463,7 +2324,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getAvailableIDs(): string[];
 
@@ -2476,7 +2336,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     static getInstance(id: string): Transliterator;
 
@@ -2489,7 +2348,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 9 dynamic
-     * @since 23 static
      */
     transform(text: string): string;
   }
@@ -2501,7 +2359,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 10 dynamic
-   * @since 23 static
    */
   export enum NormalizerMode {
     /**
@@ -2511,7 +2368,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 10 dynamic
-     * @since 23 static
      */
     NFC = 1,
     /**
@@ -2521,7 +2377,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 10 dynamic
-     * @since 23 static
      */
     NFD = 2,
     /**
@@ -2531,7 +2386,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 10 dynamic
-     * @since 23 static
      */
     NFKC = 3,
     /**
@@ -2541,7 +2395,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 10 dynamic
-     * @since 23 static
      */
     NFKD = 4
   }
@@ -2553,7 +2406,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 10 dynamic
-   * @since 23 static
    */
   export class Normalizer {
     /**
@@ -2567,7 +2419,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 10 dynamic
-     * @since 23 static
      */
     static getInstance(mode: NormalizerMode): Normalizer;
 
@@ -2582,7 +2433,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 10 dynamic
-     * @since 23 static
      */
     normalize(text: string): string;
   }
@@ -2593,7 +2443,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @systemapi
    * @since 10 dynamic
-   * @since 23 static
    */
   export enum SuggestionType {
     /**
@@ -2602,7 +2451,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     SUGGESTION_TYPE_NONE = 0,
     /**
@@ -2611,7 +2459,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     SUGGESTION_TYPE_RELATED = 1,
     /**
@@ -2620,7 +2467,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     SUGGESTION_TYPE_SIM = 2,
   }
@@ -2631,7 +2477,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @systemapi
    * @since 10 dynamic
-   * @since 23 static
    */
   export interface SortOptions {
     /**
@@ -2641,7 +2486,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     locale?: string;
 
@@ -2653,7 +2497,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     isUseLocalName?: boolean;
 
@@ -2664,7 +2507,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     isSuggestedFirst?: boolean;
   }
@@ -2675,7 +2517,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @systemapi
    * @since 10 dynamic
-   * @since 23 static
    */
   export interface LocaleItem {
     /**
@@ -2684,7 +2525,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     id: string;
 
@@ -2694,7 +2534,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     suggestionType: SuggestionType;
 
@@ -2704,7 +2543,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     displayName: string;
 
@@ -2714,7 +2552,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     localName?: string;
   }
@@ -2725,7 +2562,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @systemapi
    * @since 10 dynamic
-   * @since 23 static
    */
   export interface TimeZoneCityItem {
     /**
@@ -2734,7 +2570,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     zoneId: string;
 
@@ -2744,7 +2579,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     cityId: string;
 
@@ -2754,7 +2588,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     cityDisplayName: string;
 
@@ -2764,7 +2597,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     offset: int;
 
@@ -2774,7 +2606,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     zoneDisplayName: string;
 
@@ -2804,7 +2635,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     rawOffset?: int;
   }
@@ -2815,7 +2645,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @systemapi
    * @since 10 dynamic
-   * @since 23 static
    */
   export class SystemLocaleManager {
     /**
@@ -2826,7 +2655,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     constructor();
 
@@ -2844,7 +2672,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     getLanguageInfoArray(languages: Array<string>, options?: SortOptions): Array<LocaleItem>;
 
@@ -2863,7 +2690,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     getRegionInfoArray(regions: Array<string>, options?: SortOptions): Array<LocaleItem>;
 
@@ -2876,7 +2702,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @systemapi
      * @since 10 dynamic
-     * @since 23 static
      */
     static getTimeZoneCityItemArray(): Array<TimeZoneCityItem>;
   }
@@ -2888,7 +2713,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 11 dynamic
-   * @since 23 static
    */
   export interface HolidayInfoItem {
     /**
@@ -2898,7 +2722,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     baseName: string;
 
@@ -2909,7 +2732,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     year: int;
 
@@ -2920,7 +2742,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     month: int;
 
@@ -2931,7 +2752,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     day: int;
 
@@ -2942,7 +2762,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     localNames?: Array<HolidayLocalName>;
   }
@@ -2954,7 +2773,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 11 dynamic
-   * @since 23 static
    */
   export interface HolidayLocalName {
     /**
@@ -2964,7 +2782,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     language: string;
 
@@ -2975,7 +2792,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     name: string;
   }
@@ -2987,7 +2803,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 11 dynamic
-   * @since 23 static
    */
   export class HolidayManager {
     /**
@@ -3001,7 +2816,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     constructor(icsPath: String);
 
@@ -3019,7 +2833,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     isHoliday(date?: Date): boolean;
 
@@ -3036,7 +2849,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     getHolidayInfoItemArray(year?: int): Array<HolidayInfoItem>;
   }
@@ -3048,7 +2860,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 11 dynamic
-   * @since 23 static
    */
   export interface EntityInfoItem {
     /**
@@ -3058,7 +2869,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     begin: int;
 
@@ -3069,7 +2879,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     end: int;
 
@@ -3080,7 +2889,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     type: string;
   }
@@ -3092,7 +2900,6 @@ declare namespace i18n {
    * @crossplatform [since 24]
    * @atomicservice [since 12]
    * @since 11 dynamic
-   * @since 23 static
    */
   export class EntityRecognizer {
     /**
@@ -3108,7 +2915,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     constructor(locale?: string);
 
@@ -3123,7 +2929,6 @@ declare namespace i18n {
      * @crossplatform [since 24]
      * @atomicservice [since 12]
      * @since 11 dynamic
-     * @since 23 static
      */
     findEntityInfo(text: string): Array<EntityInfoItem>;
   }
@@ -3141,7 +2946,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @atomicservice
    * @since 20 dynamic
-   * @since 23 static
    */
   export function getSimpleDateTimeFormatByPattern(pattern: string, locale?: Intl.Locale): SimpleDateTimeFormat;
 
@@ -3176,7 +2980,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @atomicservice
    * @since 20 dynamic
-   * @since 23 static
    */
   export function getSimpleDateTimeFormatBySkeleton(skeleton: string, locale?: Intl.Locale): SimpleDateTimeFormat;
 
@@ -3204,7 +3007,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @atomicservice
    * @since 18 dynamic
-   * @since 23 static
    */
   export class SimpleDateTimeFormat {
     /**
@@ -3217,7 +3019,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     format(date: Date): string;
   }
@@ -3234,7 +3035,6 @@ declare namespace i18n {
    * @crossplatform
    * @atomicservice
    * @since 20 dynamic
-   * @since 23 static
    */
   export function getSimpleNumberFormatBySkeleton(skeleton: string, locale?: Intl.Locale): SimpleNumberFormat;
 
@@ -3261,7 +3061,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @atomicservice
    * @since 18 dynamic
-   * @since 23 static
    */
   export class SimpleNumberFormat {
     /**
@@ -3272,7 +3071,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     format(value: double): string;
   }
@@ -3283,7 +3081,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @atomicservice
    * @since 18 dynamic
-   * @since 23 static
    */
   export class StyledNumberFormat {
     /**
@@ -3294,7 +3091,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
      * @since 20 dynamic
-     * @since 23 static
      */
     constructor(numberFormat: Intl.NumberFormat | SimpleNumberFormat, options?: StyledNumberFormatOptions);
 
@@ -3319,7 +3115,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     format(value: double): StyledString;
   }
@@ -3330,7 +3125,6 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @atomicservice
    * @since 18 dynamic
-   * @since 23 static
    */
   export interface StyledNumberFormatOptions {
     /**
@@ -3339,7 +3133,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     integer?: TextStyle;
 
@@ -3349,7 +3142,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     decimal?: TextStyle;
 
@@ -3359,7 +3151,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     fraction?: TextStyle;
 
@@ -3369,7 +3160,6 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
      * @since 18 dynamic
-     * @since 23 static
      */
     unit?: TextStyle;
   }
@@ -3379,7 +3169,7 @@ declare namespace i18n {
    *
    * @syscap SystemCapability.Global.I18n
    * @atomicservice
-   * @since 23 dynamic&static
+   * @since 23 dynamic
    */
   export class StyledDateTimeFormat {
     /**
@@ -3389,7 +3179,7 @@ declare namespace i18n {
      * @param { StyledDateTimeFormatOptions } [ options ] - 指定时间日期格式化对象的配置项。默认值：默认的文本样式。
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     constructor(dateTimeFormat: Intl.DateTimeFormat | SimpleDateTimeFormat,
         options?: StyledDateTimeFormatOptions);
@@ -3403,7 +3193,7 @@ declare namespace i18n {
      * @returns { StyledString } 格式化后的富文本对象。
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     format(date: Date): StyledString;
   }
@@ -3413,7 +3203,7 @@ declare namespace i18n {
    *
    * @syscap SystemCapability.Global.I18n
    * @atomicservice
-   * @since 23 dynamic&static
+   * @since 23 dynamic
    */
   export interface StyledDateTimeFormatOptions {
     /**
@@ -3421,7 +3211,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     year?: TextStyle;
 
@@ -3430,7 +3220,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     month?: TextStyle;
 
@@ -3439,7 +3229,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     day?: TextStyle;
 
@@ -3448,7 +3238,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     hour?: TextStyle;
 
@@ -3457,7 +3247,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     minute?: TextStyle;
 
@@ -3466,7 +3256,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     second?: TextStyle;
 
@@ -3475,7 +3265,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     dayPeriod?: TextStyle;
 
@@ -3484,7 +3274,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     weekday?: TextStyle;
 
@@ -3493,7 +3283,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     era?: TextStyle;
 
@@ -3502,7 +3292,7 @@ declare namespace i18n {
      *
      * @syscap SystemCapability.Global.I18n
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     timeZoneName?: TextStyle;
   }
@@ -3513,7 +3303,7 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @stagemodelonly
    * @atomicservice
-   * @since 23 dynamic&static
+   * @since 23 dynamic
    */
   export class AdvancedMeasureFormat {
     /**
@@ -3526,7 +3316,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     constructor(numberFormat: Intl.NumberFormat, options?: AdvancedMeasureFormatOptions);
 
@@ -3538,7 +3328,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     format(num: double): string;
   }
@@ -3549,7 +3339,7 @@ declare namespace i18n {
    * @syscap SystemCapability.Global.I18n
    * @stagemodelonly
    * @atomicservice
-   * @since 23 dynamic&static
+   * @since 23 dynamic
    */
   export interface AdvancedMeasureFormatOptions {
     /**
@@ -3558,7 +3348,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     unitUsage?: UnitUsage;
   }
@@ -3569,7 +3359,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     export enum UnitUsage {
     /**
@@ -3578,7 +3368,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     AREA_LAND_AGRICULT = 1,
 
@@ -3588,7 +3378,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     AREA_LAND_COMMERCL = 2,
 
@@ -3598,7 +3388,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     AREA_LAND_RESIDNTL = 3,
 
@@ -3608,7 +3398,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_PERSON = 4,
 
@@ -3618,7 +3408,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_PERSON_SMALL = 5,
 
@@ -3628,7 +3418,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_RAINFALL = 6,
 
@@ -3638,7 +3428,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_ROAD = 7,
 
@@ -3648,7 +3438,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_ROAD_SMALL = 8,
 
@@ -3658,7 +3448,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_SNOWFALL = 9,
 
@@ -3668,7 +3458,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_VEHICLE = 10,
 
@@ -3678,7 +3468,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_VISIBLTY = 11,
 
@@ -3688,7 +3478,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_VISIBLTY_SMALL = 12,
 
@@ -3698,7 +3488,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_PERSON_INFORMAL = 13,
 
@@ -3708,7 +3498,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_PERSON_SMALL_INFORMAL = 14,
 
@@ -3718,7 +3508,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     LENGTH_ROAD_INFORMAL = 15,
 
@@ -3728,7 +3518,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     SPEED_ROAD_TRAVEL = 16,
 
@@ -3738,7 +3528,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     SPEED_WIND = 17,
 
@@ -3748,7 +3538,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     TEMPERATURE_PERSON = 18,
 
@@ -3758,7 +3548,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     TEMPERATURE_WEATHER = 19,
 
@@ -3768,7 +3558,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     VOLUME_VEHICLE_FUEL = 20,
 
@@ -3778,7 +3568,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     ELAPSED_TIME_SECOND = 21,
 
@@ -3788,7 +3578,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     SIZE_FILE_BYTE = 22,
 
@@ -3798,7 +3588,7 @@ declare namespace i18n {
      * @syscap SystemCapability.Global.I18n
      * @stagemodelonly
      * @atomicservice
-     * @since 23 dynamic&static
+     * @since 23 dynamic
      */
     SIZE_SHORTFILE_BYTE = 23
   }
