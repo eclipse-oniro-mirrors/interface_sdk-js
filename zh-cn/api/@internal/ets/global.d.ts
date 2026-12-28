@@ -447,34 +447,9 @@ export declare function getInspectorTree(): Object;
  * @param { string } params - 事件参数。当前支持的事件类型（Click和LongClick）均无需额外参数，请传空字符串 ""。
  * @returns { boolean } 找不到指定id的组件时返回false，其余情况返回true。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @since 9
- * @test
- */
-/**
- * 给指定id的组件发送事件。
- * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
- *
- * @param { string } id - 要触发事件的组件的id。
- * @param { number } action - 要触发的事件类型，目前支持取值：<br>- 点击事件Click: 10。<br>- 长按事件LongClick: 11。
- * @param { string } params - 事件参数。当前支持的事件类型（Click和LongClick）均无需额外参数，请传空字符串 ""。
- * @returns { boolean } 找不到指定id的组件时返回false，其余情况返回true。
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @since 10
- * @test
- */
-/**
- * 给指定id的组件发送事件。
- * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
- *
- * @param { string } id - 要触发事件的组件的id。
- * @param { number } action - 要触发的事件类型，目前支持取值：<br>- 点击事件Click: 10。<br>- 长按事件LongClick: 11。
- * @param { string } params - 事件参数。当前支持的事件类型（Click和LongClick）均无需额外参数，请传空字符串 ""。
- * @returns { boolean } 找不到指定id的组件时返回false，其余情况返回true。
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @atomicservice
- * @since 11 dynamic
+ * @crossplatform [since 10]
+ * @atomicservice [since 11]
+ * @since 9 dynamic
  * @test
  */
 export declare function sendEventByKey(id: string, action: number, params: string): boolean;
@@ -486,30 +461,9 @@ export declare function sendEventByKey(id: string, action: number, params: strin
  * @param { TouchObject } event - 触摸事件，event参数见[TouchObject]{@link TouchObject}的介绍。
  * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @since 9
- * @test
- */
-/**
- * 发送触摸事件。
- * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
- *
- * @param { TouchObject } event - 触摸事件，event参数见[TouchObject]{@link TouchObject}的介绍。
- * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @since 10
- * @test
- */
-/**
- * 发送触摸事件。
- * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
- *
- * @param { TouchObject } event - 触摸事件，event参数见[TouchObject]{@link TouchObject}的介绍。
- * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @atomicservice
- * @since 11 dynamic
+ * @crossplatform [since 10]
+ * @atomicservice [since 11]
+ * @since 9 dynamic
  * @test
  */
 export declare function sendTouchEvent(event: TouchObject): boolean;
@@ -521,30 +475,9 @@ export declare function sendTouchEvent(event: TouchObject): boolean;
  * @param { KeyEvent } event - 按键事件，event参数见[KeyEvent]{@link KeyEvent}介绍。
  * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @since 9
- * @test
- */
-/**
- * 发送按键事件。
- * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
- *
- * @param { KeyEvent } event - 按键事件，event参数见[KeyEvent]{@link KeyEvent}介绍。
- * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @since 10
- * @test
- */
-/**
- * 发送按键事件。
- * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
- *
- * @param { KeyEvent } event - 按键事件，event参数见[KeyEvent]{@link KeyEvent}介绍。
- * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @atomicservice
- * @since 11 dynamic
+ * @crossplatform [since 10]
+ * @atomicservice [since 11]
+ * @since 9 dynamic
  * @test
  */
 export declare function sendKeyEvent(event: KeyEvent): boolean;
@@ -556,30 +489,9 @@ export declare function sendKeyEvent(event: KeyEvent): boolean;
  * @param { MouseEvent } event - 鼠标事件，event参数见[MouseEvent]{@link MouseEvent}介绍。
  * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @since 9
- * @test
- */
-/**
- * 发送鼠标事件。
- * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
- *
- * @param { MouseEvent } event - 鼠标事件，event参数见[MouseEvent]{@link MouseEvent}介绍。
- * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @since 10
- * @test
- */
-/**
- * 发送鼠标事件。
- * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
- *
- * @param { MouseEvent } event - 鼠标事件，event参数见[MouseEvent]{@link MouseEvent}介绍。
- * @returns { boolean } 事件发送失败时返回false，其余情况返回true。
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @atomicservice
- * @since 11 dynamic
+ * @crossplatform [since 10]
+ * @atomicservice [since 11]
+ * @since 9 dynamic
  * @test
  */
 export declare function sendMouseEvent(event: MouseEvent): boolean;

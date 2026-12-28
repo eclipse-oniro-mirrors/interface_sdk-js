@@ -25871,24 +25871,9 @@ declare class CommonMethod<T> {
    * @returns { T } Current component, used for chained calls.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
+   * @crossplatform [since 23]
    * @atomicservice
    * @since 12 dynamic
-   * @test
-   */
-  /**
-   * Sets a unique identifier for this component, with uniqueness guaranteed by the user.<br>This API is used only
-   * for test purposes. When this attribute is used with **id**, the last assigned value takes effect. You are advised
-   * to set only **id**.
-   *
-   * @param { string } value - Unique identifier of the component. The uniqueness is guaranteed by the user. In
-   *     concurrent use with id, the attribute assigned later overrides the attribute assigned earlier. It is
-   *     recommended that only id be set.<br>Default value: ''
-   * @returns { T } Current component, used for chained calls.
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 23 dynamic
    * @test
    */
   key(value: string): T;

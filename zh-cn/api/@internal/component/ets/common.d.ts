@@ -24900,27 +24900,16 @@ declare class CommonMethod<T> {
   maskShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): T;
 
   /**
-   * 控件标识，开发者可以通过标识来区分不同控件
-   *
-   * @param { string } value
-   * @returns { T }
-      * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @atomicservice
-   * @since 12 dynamic
-   * @test
-   */
-  /**
    * 组件的唯一标识，唯一性由使用者保证。
    * 此接口仅用于对应用的测试。与id同时使用时，后赋值的属性会覆盖先赋值的属性，建议仅设置id。
    *
-   * @param { string } value - 组件的唯一标识，唯一性由使用者保证。与id同时使用时，后赋值的属性会覆盖先赋值的属性，建议仅设置id。
+   * @param { string } value - 组件的唯一标识，唯一性由使用者保证。与id同时使用时，后赋值的属性会覆盖先赋值的属性，建议仅设置id。<br>默认值：''
    * @returns { T } 返回当前组件，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
-   * @crossplatform
+   * @crossplatform [since 23]
    * @atomicservice
-   * @since 23 dynamic
+   * @since 12 dynamic
    * @test
    */
   key(value: string): T;
