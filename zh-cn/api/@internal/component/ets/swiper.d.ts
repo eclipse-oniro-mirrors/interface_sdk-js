@@ -2005,7 +2005,7 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
    *
    * 3、设置displayCount属性的swipeByGroup参数为true时，若同组中至少有一个页面在视窗内时，则会对同组中所有页面触发回调。
    *
-   * @param { ContentDidScrollCallback } handler - Swiper滑动时触发的回调，返回true表示允许滑动，false表示不允许滑动。
+   * @param { ContentDidScrollCallback } handler - Swiper滑动时触发的回调。
    * @returns { SwiperAttribute } the attribute of the swiper.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
