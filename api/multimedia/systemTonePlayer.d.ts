@@ -150,7 +150,6 @@ export declare interface SystemTonePlayer {
    * Start playing the system tone. By default, the audio and haptic will not be muted. Using tone options to mute audio
    * or haptics. If haptics is needed, caller should have the permission of ohos.permission.VIBRATE.
    *
-   * @permission ohos.permission.VIBRATE
    * @param { SystemToneOptions } toneOptions - Options of the system tone.
    * @returns { Promise<int> } Promise used to return the stream ID.
    * @throws { BusinessError } 201 - Permission denied.

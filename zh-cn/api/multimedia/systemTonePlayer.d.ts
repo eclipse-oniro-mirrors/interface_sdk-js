@@ -143,8 +143,11 @@ export declare interface SystemTonePlayer {
 
   /**
    * 开始播放提示音。使用Promise异步回调。
-   *
-   * @permission ohos.permission.VIBRATE
+   * 
+   * > **注意：**
+   * >
+   * > 应用需要触发振动时，必须申请ohos.permission.VIBRATE权限；未申请该权限时，仅播放声音，不触发振动。
+   * 
    * @param { SystemToneOptions } toneOptions - 系统提示音选项。
    * @returns { Promise<int> } Promise对象，返回streamID。
    * @throws { BusinessError } 201 - Permission denied.

@@ -241,8 +241,11 @@ declare namespace audioHaptic {
 
     /**
      * 创建音振播放器。使用Promise异步回调。
-     *
-     * @permission ohos.permission.VIBRATE
+     * 
+     * > **注意：**
+     * >
+     * > 应用需要触发振动时，必须申请ohos.permission.VIBRATE权限；未申请该权限时，仅播放声音，不触发振动。 
+     * 
      * @param { number } id - 通过[registerSource]{@link audioHaptic.AudioHapticManager.registerSource}或[registerSourceFromFd]{@link audioHaptic.AudioHapticManager.registerSourceFromFd}方法注册后返回的资源标识符，用于标识具体的音振资源。从API版本20开始支持registerSourceFromFd。
      * @param { AudioHapticPlayerOptions } options - 音振播放器选项，用于配置播放时的音频和振动行为（如是否静音音频、是否禁止振动）。当需要自定义播放行为时传入此参数，不传入时使用默认播放配置（正常播放声音和振动）。
      * @returns { Promise<AudioHapticPlayer> } Promise对象，返回创建的音振播放器。
@@ -260,7 +263,11 @@ declare namespace audioHaptic {
 
     /**
      * 创建音振播放器。使用Promise异步回调。
-     * @permission ohos.permission.VIBRATE
+     * 
+     * > **注意：**
+     * >
+     * > 应用需要触发振动时，必须申请ohos.permission.VIBRATE权限；未申请该权限时，仅播放声音，不触发振动。 
+     * 
      * @param { int } id - 通过[registerSource]{@link audioHaptic.AudioHapticManager.registerSource}或[registerSourceFromFd]{@link audioHaptic.AudioHapticManager.registerSourceFromFd}方法注册后返回的资源标识符，用于标识具体的音振资源。从API版本20开始支持registerSourceFromFd。
      * @param { AudioHapticPlayerOptions } [options] - 音振播放器选项，用于配置播放时的音频和振动行为（如是否静音音频、是否禁止振动）。当需要自定义播放行为时传入此参数，不传入时使用默认播放配置（正常播放声音和振动）。
      * @returns { Promise<AudioHapticPlayer | null> } Promise对象，返回创建的音振播放器。

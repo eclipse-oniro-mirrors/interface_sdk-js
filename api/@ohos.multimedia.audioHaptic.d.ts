@@ -193,12 +193,16 @@ declare namespace audioHaptic {
     setStreamUsage(id: int, usage: audio.StreamUsage): void;
 
     /**
-     * Create an audio haptic player. This method uses a promise to return the result. If haptics is needed, caller
-     * should have the permission of ohos.permission.VIBRATE.
-     *
-     * @permission ohos.permission.VIBRATE
-     * @param { number } id - Source ID.
+     * Create an audio-haptic player. This API uses a promise to return the result.
+     * 
+     * > **NOTE**
+     * >
+     * > To trigger vibration, the **ohos.permission.VIBRATE** permission must be requested. If this permission is not
+     * > requested, only the sound is played and no vibration is triggered.
+     * 
+     * @param { number } id - ID of the resource registered using.
      * @param { AudioHapticPlayerOptions } options - Options of the audio-haptic player.
+     *  [registerSource]
      * @returns { Promise<AudioHapticPlayer> } Promise used to return the audio-haptic player.
      * @throws { BusinessError } 201 - Permission denied.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
@@ -213,10 +217,13 @@ declare namespace audioHaptic {
     createPlayer(id: number, options?: AudioHapticPlayerOptions): Promise<AudioHapticPlayer>;
 
     /**
-     * Create an audio haptic player. This method uses a promise to return the result. If haptics is needed, caller
-     * should have the permission of ohos.permission.VIBRATE.
-     *
-     * @permission ohos.permission.VIBRATE
+     * Create an audio-haptic player. This API uses a promise to return the result.
+     * 
+     * > **NOTE**
+     * >
+     * > To trigger vibration, the **ohos.permission.VIBRATE** permission must be requested. If this permission is not
+     * > requested, only the sound is played and no vibration is triggered.
+     * 
      * @param { int } id - Source id.
      * @param { AudioHapticPlayerOptions } [options] - Options when creating audio haptic player.
      * @returns { Promise<AudioHapticPlayer | null> } Promise used to return the result.
