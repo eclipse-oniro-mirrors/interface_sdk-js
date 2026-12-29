@@ -13171,21 +13171,13 @@ export declare interface CommonMethod {
     /**
      * Add mask text to the current component. The layout is the same as that of the current component.
      *
-     * @param { string | CustomBuilder | ComponentContent<T> | undefined } value
+     * @param { string | CustomBuilder | ComponentContent<T> | undefined } value [since 23 - 24]
+     * @param { string | CustomBuilder | ComponentContent<Object> | undefined } value [since 26.0.0]
      * @param { OverlayOptions } [options]
      * @returns { this }
-     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @syscap SystemCapability.ArkUI.ArkUI.Full [since 23]
+     * @stagemodelonly [since 26.0.0]
      * @since 23 static
-     */
-    /**
-     * Add mask text to the current component. The layout is the same as that of the current component.
-     *
-     * @param { string | CustomBuilder | ComponentContent<Object> | undefined } value
-     * @param { OverlayOptions } [options]
-     * @returns { this }
-     * @syscap SystemCapability.ArkUI.ArkUI.Full
-     * @stagemodelonly
-     * @since 26.0.0 static
      */
     default overlay(value: string | CustomBuilder | ComponentContent<Object> | undefined, options?: OverlayOptions): this;
     /**

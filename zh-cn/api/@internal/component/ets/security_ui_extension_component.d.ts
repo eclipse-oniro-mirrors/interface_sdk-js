@@ -45,7 +45,17 @@ declare enum SecurityDpiFollowStrategy {
    * @stagemodelonly
    * @since 26.0.0 dynamic
    */
-  FOLLOW_UI_EXTENSION_ABILITY_DPI = 1
+  FOLLOW_UI_EXTENSION_ABILITY_DPI = 1,
+
+  /**
+   * 表示UIExtensionAbility的UI和子窗分辨率均跟随宿主。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  FOLLOW_HOST_DPI_ALL = 2
 }
 
 /**
@@ -151,7 +161,7 @@ declare interface SecurityUIExtensionProxy {
    *
    * @param { Record<string, Object> } data - 同步发送给被拉起的Ability的数据。
    * @returns { Record<string, Object> } 被拉起的Ability对同步发送请求处理后返回的响应数据。
-   * @throws { BusinessError } 100011 - No callback has been registered to response this request.
+   * @throws { BusinessError } 100011 - No callback has been registered to respond to this request.
    * @throws { BusinessError } 100012 - Transferring data failed.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi

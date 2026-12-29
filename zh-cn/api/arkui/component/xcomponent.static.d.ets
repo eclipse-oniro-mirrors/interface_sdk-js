@@ -132,6 +132,28 @@ export declare interface SurfaceConfig {
 }
 
 /**
+ * XComponent额外标志的枚举定义。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum XComponentExtraFlag {
+  /**
+   * 纯色图层标志。开启该标志后，系统侧会为XComponent创建纯色图层。
+   * 纯色图层的尺寸与XComponent尺寸一致，颜色由backgroundColor属性决定，默认为黑色。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  ENABLE_SOLID_COLOR = 0x01
+}
+
+
+/**
  * HDR视频的高动态范围渲染类型。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -501,6 +523,46 @@ export declare interface XComponentAttribute extends CommonMethod {
    * @since 24 static
    */
   default hdrBrightness(brightness: double | undefined, type?: HdrType): this;
+  /**
+   * 设置XComponent的额外标志，支持的能力参见[XComponentExtraFlag]{@link XComponentExtraFlag}枚举值说明。
+   *
+   * > **说明：**
+   * >
+   * > 仅type为SURFACE时有效。
+   * >
+   * > 不支持ArkUI NDK接口创建的XComponent组件。
+   *
+   * @param { int } flag - XComponent的额外标志，具体取值见[XComponentExtraFlag]{@link XComponentExtraFlag}枚举值。
+   * @returns { XComponentAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default setExtraFlag(flag: int): this;
+  /**
+   * 设置XComponent的buffer队列大小。未通过该接口设置时，默认大小为5。
+   *
+   * XComponent持有的Surface通过buffer队列进行渲染上屏：生产侧（应用、相机、播放器等）将渲染内容提交到buffer队列，
+   * 系统渲染侧从队列中获取buffer并显示到屏幕。buffer队列大小决定了渲染链路中可同时流转的buffer数量：
+   *
+   * - 队列越小，画面从生产到上屏的时延越低，占用的内存越少，适用于相机预览、投屏等对显示时延敏感的场景；
+   * - 队列越大，渲染缓冲越充裕，可更好地吸收生产侧的帧率波动，适用于视频播放等对流畅性要求较高、对时延不敏感的场景。
+   *
+   * 该属性支持运行时动态修改：组件创建后，可根据使用场景动态切换buffer队列大小。例如，从视频播放切换到相机预览时，
+   * 可将队列调小以降低显示时延；从相机预览切换到视频播放时，可将队列调大以获得更充裕的渲染缓冲。
+   *
+   * > **说明：**
+   * >
+   * > 在buffer轮转过程中修改buffer队列大小，可能引起丢帧。建议在切换前后短暂停止生产侧的渲染提交，以减少丢帧。
+   *
+   * @param { int } count - buffer队列大小。<br>取值范围：[2, 5]。大于5的值按5处理，小于2的值按2处理，传入非整数值时按默认值5处理。
+   * @returns { XComponentAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  default bufferQueueCount(count: int): this;
   /**
    * 为XComponent启用surface可见性生命周期。
    *
