@@ -1456,7 +1456,7 @@ interface FloatingTabBarStyle {
   vibrancyMode?: VibrancyMode;
 
   /**
-   * MiniBar configuration on the floating tabbar. Once set, the MiniBar node is mounted as a child of the tabbar,
+   * MiniBar configuration on the floating tab bar. Once set, the MiniBar node is mounted as a child of the tabbar,
    * rendering the configuration builder content and applying the specified width, style, and layout mode. If this
    * parameter is not set, the MiniBar is not displayed.
    *
