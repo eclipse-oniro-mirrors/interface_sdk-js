@@ -2437,8 +2437,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'play' } type - Command to register 'play'.
      * @param { function } callback - Used to handle ('play') command
@@ -2470,8 +2470,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'pause' } type - Command to register 'pause'.
      * @param { function } callback - Used to handle ('pause') command
@@ -2506,8 +2506,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'stop' } type - Command to register 'stop'.
      * @param { function } callback - Used to handle ('stop') command
@@ -2542,8 +2542,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'playNext' } type - Command to register 'playNext'.
      * @param { function } callback - Used to handle ('playNext') command
@@ -2575,8 +2575,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'playPrevious' } type - Command to register 'playPrevious'.
      * @param { function } callback - Used to handle ('playPrevious') command
@@ -2609,11 +2609,11 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'fastForward' } type - Command to register 'fastForward'.
-     * @param { function } callback - Used to handle ('fastForward') command, described by milliseconds.
+     * @param { function } callback - Callback used to return the result. The **time** parameter in the callback indicates the time to seek to, in seconds.
      * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types.
      * @throws { BusinessError } 6600101 - Session service exception.
@@ -2643,8 +2643,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'rewind' } type - Command to register 'rewind'.
      * @param { function } callback - Used to handle ('rewind') command, described by milliseconds.
