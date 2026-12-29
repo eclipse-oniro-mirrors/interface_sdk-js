@@ -87,9 +87,9 @@
  * <br>
  * 说明：三方输入法应用不可使用此参数。 |
  * <br>
- * <br>######  事件
+ * <br>###### 子组件
  * <br>
- * <br>不支持[通用事件]{@link ./@internal/component/ets/common}
+ * <br>无
  *
  * @file 输入法切换列表控件
  * @kit IMEKit
