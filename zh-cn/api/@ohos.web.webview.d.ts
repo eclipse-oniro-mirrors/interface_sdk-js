@@ -3635,7 +3635,7 @@ declare namespace webview {
      */
     disableServiceWorker?: boolean;
     /**
-     * 是否禁用WebRTC非代理UDP。true表示禁用，false表示不禁用。默认值：false。
+     * 是否禁用WebRTC（Web Real-Time Communications，网页实时通信）非代理UDP。true表示禁用，false表示不禁用。默认值：false。
      * 
      * WebRTC开启时可能导致恶意流量绕过代理通道，暴露用户的真实物理IP地址，造成隐私泄露。禁用后强制所有流量走TCP代理会增加延迟，视频通话、实时对讲等功能可能无法建立连接。匿名社交、出海业务、强制代理等场景建议禁用。
      *
@@ -4982,8 +4982,8 @@ declare namespace webview {
      *
      * @param { boolean } mute - 表示是否将网页设置为静音状态。
      *     <br>true表示将网页设置为静音状态，false表示将网页取消静音状态。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5408,8 +5408,9 @@ declare namespace webview {
     getLastJavascriptProxyCallingFrameUrl(): string;
 
     /**
-     * 开启当前网页摄像头捕获。使用摄像头功能前请在module.json5中添加权限: ohos.permission.CAMERA，具体权限的添加方法请参考
-     * [在配置文件中声明权限](docroot://security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+     * 开启当前网页摄像头捕获。
+     *
+     * 需要权限： ohos.permission.CAMERA
      *
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
@@ -5442,8 +5443,9 @@ declare namespace webview {
     closeCamera(): void;
 
     /**
-     * 恢复当前网页麦克风捕获。使用麦克风功能前请在module.json5中添加权限: ohos.permission.MICROPHONE，具体权限的添加方法请参考
-     * [在配置文件中声明权限](docroot://security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+     * 恢复当前网页麦克风捕获。
+     *
+     * 需要权限： ohos.permission.MICROPHONE
      *
      * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -8712,7 +8714,7 @@ declare namespace webview {
    */
   enum SuspendType {
     /**
-     * 页面进入BFCache。
+     * 页面进入BFCache（Back/Forward Cache，前进/后退缓存）。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 12 dynamic
@@ -9086,7 +9088,7 @@ declare namespace webview {
   }
 
   /**
-   * [CreateNativeMediaPlayerCallback]{@link webview.CreateNativeMediaPlayerCallback}回调函数的一个参数。包含了网页中媒体的信息。应用可以根据这些信息来创建
+   * [CreateNativeMediaPlayerCallback]{@link webview.CreateNativeMediaPlayerCallback}回调函数的一个参数，包含了网页中媒体的信息。应用可以根据这些信息来创建
    * 接管网页媒体播放的播放器。
    *
    * @syscap SystemCapability.Web.Webview.Core

@@ -3436,9 +3436,8 @@ declare namespace webview {
          * 设置网页静音。
          *
          * @param { boolean } mute - 表示是否将网页设置为静音状态。<br>true表示将网页设置为静音状态，false表示将网页取消静音状态。
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+         * <br>2. Incorrect parameter types; 3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3691,8 +3690,9 @@ declare namespace webview {
         getLastJavascriptProxyCallingFrameUrl(): string;
 
         /**
-         * 开启当前网页摄像头捕获。使用摄像头功能前请在module.json5中添加权限: ohos.permission.CAMERA，具体权限的添加方法请参考
-         * [在配置文件中声明权限](docroot://security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+         * 开启当前网页摄像头捕获。
+         *
+         * 需要权限： ohos.permission.CAMERA
          *
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
@@ -4774,8 +4774,9 @@ declare namespace webview {
         static enableAdvancedSecurityMode(securityParams: SecurityParams): void;
 
         /**
-         * 恢复当前网页麦克风捕获。使用麦克风功能前请在module.json5中添加权限: ohos.permission.MICROPHONE，具体权限的添加方法请参考
-         * [在配置文件中声明权限](docroot://security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+         * 恢复当前网页麦克风捕获。
+         *
+         * 需要权限： ohos.permission.MICROPHONE
          *
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
@@ -6733,7 +6734,7 @@ declare namespace webview {
      */
     enum SuspendType {
         /**
-         * 页面进入BFCache。
+         * 页面进入BFCache（Back/Forward Cache，前进/后退缓存）。
          *
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -7106,7 +7107,7 @@ declare namespace webview {
 
     /**
      * [CreateNativeMediaPlayerCallback](docroot://reference/apis-arkweb/arkts-apis-webview-t.md#createnativemediaplayercallback12)
-     * 回调函数的一个参数。包含了网页中媒体的信息。应用可以根据这些信息来创建接管网页媒体播放的播放器。
+     * 回调函数的一个参数，包含了网页中媒体的信息。应用可以根据这些信息来创建接管网页媒体播放的播放器。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 static
