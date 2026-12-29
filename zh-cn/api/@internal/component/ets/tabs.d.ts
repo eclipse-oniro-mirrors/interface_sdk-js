@@ -1294,7 +1294,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * 设置Tabs的页签位置。
    *
    * @param { BarPosition } value - 设置Tabs的页签位置。页签的具体位置受vertical属性影响：vertical为true时Start位于左侧、End位于右侧；
-   *       vertical为false时Start位于顶部、End位于底部。默认值：BarPosition.Start
+   *       vertical为false时Start位于顶部、End位于底部。默认值：垂直Tabs为BarPosition.End，非垂直Tabs为BarPosition.Start
    * @returns { TabsAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -1357,7 +1357,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   barMode(value: BarMode, options?: ScrollableBarModeOptions): TabsAttribute;
 
   /**
-   * 设置TabBar的宽度值。设置为小于0或大于Tabs宽度值时，按默认值显示。该接口也可以设置Tabs侧边页签栏的宽度，具体情况请参考sidebarWidth接口的说明。
+   * 设置TabBar的宽度值。设置为小于0或大于Tabs宽度值时，按默认值显示。设置为负值或undefined时按默认值处理。
    *
    * @param { number } value - Width of the tab bar.<br>Default value:<br>If the tab bar has the **vertical** attribute
    *     set to **false** and does not have [SubTabBarStyle]{@link SubTabBarStyle} or
@@ -1906,13 +1906,11 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   barStyle(style: Optional<TabBarStyle>): TabsAttribute;
 
   /**
-   * 设置侧边页签栏的位置，未通过该接口设置时，侧边页签栏的位置默认为BarPosition.Start。
+   * 设置侧边栏标签栏的位置。
+   * 侧边栏标签栏的位置不受**垂直***属性的影响。
+   * 它始终位于Tabs容器的开始或结束一侧，无论**垂直**设置如何。
    *
-   * > **说明：**
-   * >
-   * > - 侧边页签栏的位置不受vertical和barPosition属性影响。BarPosition.Start表示侧边页签栏位于Tabs容器的起始侧，当语言方向为LTR时显示在左侧，RTL时显示在右侧；BarPosition.End表示侧边页签栏位于Tabs容器的结束侧，当语言方向为LTR时显示在右侧，RTL时显示在左侧。
-   *
-   * @param { Optional<BarPosition> } position - 侧边页签栏的显示位置。<br/>设置undefined时，恢复默认显示位置。
+   * @param { Optional<BarPosition> } position - 侧边栏标签栏的位置。开始**。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

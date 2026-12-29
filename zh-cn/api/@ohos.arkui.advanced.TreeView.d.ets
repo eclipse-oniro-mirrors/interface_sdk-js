@@ -208,7 +208,7 @@ export declare struct TreeView {
 }
 
 /**
- * 树节点事件的回调参数，包含当前节点ID、父节点ID和子节点索引。
+ * Declare CallbackParam
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform [since 22]
@@ -262,7 +262,7 @@ export interface CallbackParam {
 }
 
 /**
- * 树节点配置，包含节点及父节点ID、标题、图标和文件夹标记等。
+ * Declare NodeParam
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform [since 22]

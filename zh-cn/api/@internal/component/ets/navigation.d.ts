@@ -694,7 +694,7 @@ declare class NavPathStack {
    *
    * @param { NavPathInfo } info - NavDestination页面的信息。
    * @param { boolean } [animated] - 是否支持转场动画。<br/>true：支持转场动画；false：不支持转场动画。<br/>默认值：true
-   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @returns { Promise<void> } 异步返回结果。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameters types.
@@ -1703,7 +1703,7 @@ declare interface ToolbarItem {
 }
 
 /**
-* 标题栏滚动模糊效果类型。
+* 滑动模糊效果类型。
 *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
