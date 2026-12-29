@@ -26262,8 +26262,6 @@ declare class CommonMethod<T> {
    * 
    * > **说明：**
    * >
-   * > - 普通应用的一般场景下，通过该属性设置组件的系统材质时，仅在Navigation或NavDestination的标题栏，或横向Tabs中barPosition为BarPosition.End的底部TabBar中生效。系统应用、Slider、Toggle及部分弹层等组件存在豁免，不适用该限制。
-   * >
    * > - [ImmersiveMaterial]{@link @ohos.arkui.uiMaterial:uiMaterial.ImmersiveMaterial}只有支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上
    * > 可设置但无效果，可通过[isImmersiveMaterialSupported]{@link @ohos.arkui.uiMaterial:uiMaterial.isImmersiveMaterialSupported}判断
    * > 设备是否支持沉浸式材质。在不支持沉浸式材质的设备上，设置ImmersiveMaterial后，组件的样式仍由已设置的通用属性决定，ImmersiveMaterial不会覆盖任何通用属性。

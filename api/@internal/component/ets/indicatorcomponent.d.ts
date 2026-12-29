@@ -168,7 +168,8 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
   /**
    * Sets the indicator style.
    *
-   * @param { DotIndicator | DigitIndicator } indicatorStyle - the style value
+   * @param { DotIndicator | DigitIndicator } indicatorStyle - Indicator style. **DotIndicator** (default) shows dots,
+   *     and **DigitIndicator** shows the current position as a number.
    * @returns { IndicatorComponentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -215,6 +216,10 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
 
   /**
    * Triggered when the currently selected navigation index changes. The callback provides the new index.
+   *
+   * For animated changes, **onChange** fires when the animation ends. The **Swiper** event **onSelected** fires as
+   * soon as the selection changes. When using **Swiper** with **LazyForEach**, do not refresh child pages from
+   * **onChange**.
    *
    * @param { Callback<number> } event - Callback invoked when the index of the currently displayed selected indicator changes.
    *     The callback parameter is the index value of the currently selected indicator.

@@ -550,7 +550,7 @@ export class Router {
    *
    * @param { number } index - Index of the target page to navigate to.
    *     <br>Value range: [0, +∞).
-   * @param { Object } [params] - Parameters carried when returning to the page.
+   * @param { Object } [params] - Optional parameters that the target page can retrieve with **getParams()**.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -657,6 +657,9 @@ export class Router {
 
   /**
    * Disables the display of a confirm dialog box before returning to the previous page.
+   *
+   * Call this method after **showAlertBeforeBackPage()** when confirmation is no longer needed, for example, after
+   * saving changes.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

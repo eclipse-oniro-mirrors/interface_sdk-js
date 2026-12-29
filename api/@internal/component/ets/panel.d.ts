@@ -69,6 +69,8 @@ declare enum PanelMode {
 /**
  * Sets the type of sliding panel.
  *
+ * Use **SheetSize** instead.
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
  * @crossplatform [since 10]
@@ -131,6 +133,8 @@ declare enum PanelType {
 
 /**
  * Enum for custom content display area.
+ *
+ * Use **SheetSize** instead.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
@@ -195,6 +199,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
   /**
    * Called when the initial state of the slidable panel is set.
    *
+   * Use **SheetOptions.preferType** instead.
+   *
    * @param { PanelMode } value
    * @returns { PanelAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -208,6 +214,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
 
   /**
    * Called when the slidable panel type is set.
+   *
+   * Use **SheetOptions.preferType** instead.
    *
    * @param { PanelType } value
    * @returns { PanelAttribute }
@@ -223,6 +231,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
   /**
    * Called when determining whether dragbar exists.
    *
+   * Use **SheetOptions.dragBar** instead.
+   *
    * @param { boolean } value
    * @returns { PanelAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -236,6 +246,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
 
   /**
    * Sets the height. It is valid only when PanelType is set to Custom.
+   *
+   * Use **SheetOptions.height** instead.
    *
    * @param {Dimension | PanelHeight} value - value - Content height to set.
    * @returns { PanelAttribute } Returns the component attribute.
@@ -251,6 +263,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
   /**
    * Called when the height in the full state is specified.
    *
+   * Use **SheetOptions.height** instead.
+   *
    * @param { number | string } value
    * @returns { PanelAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -264,6 +278,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
 
   /**
    * Called when the height in the half state is specified.
+   *
+   * Use **SheetOptions.height** instead.
    *
    * @param { number | string } value
    * @returns { PanelAttribute }
@@ -279,6 +295,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
   /**
    * Called when the height in the mini state is specified.
    *
+   * Use **SheetOptions.height** instead.
+   *
    * @param { number | string } value
    * @returns { PanelAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -292,6 +310,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
 
   /**
    * Called when the panel slidable panel pops up.
+   *
+   * Use the **isShow** parameter of **bindSheet** instead.
    *
    * @param { boolean } value
    * @returns { PanelAttribute }
@@ -307,6 +327,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
   /**
    * Called when the panel background mask is requested.
    *
+   * Use **SheetOptions.maskColor** instead.
+   *
    * @param { ResourceColor } color
    * @returns { PanelAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -320,6 +342,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
 
   /**
    * Called when the panel show close icon.
+   *
+   * Use **SheetOptions.showClose** instead.
    *
    * @param { boolean } value - used to set whether to display the close icon.
    * @returns { PanelAttribute } return the component attribute.
@@ -382,6 +406,8 @@ declare class PanelAttribute extends CommonMethod<PanelAttribute> {
 
   /**
    * Called when height of the panel is changed
+   *
+   * Use **SheetOptions.onHeightDidChange** instead.
    *
    * @param { function } callback
    * @returns { PanelAttribute }

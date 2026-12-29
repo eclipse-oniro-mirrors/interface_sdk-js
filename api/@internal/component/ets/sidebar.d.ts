@@ -479,6 +479,8 @@ declare class SideBarContainerAttribute extends CommonMethod<SideBarContainerAtt
    * Sets whether to display the control button. The control button is used to toggle the **showSideBar** attribute.
    * Tapping it shows or hides the sidebar and updates the **showSideBar** attribute value.
    *
+   * Tapping the control button animates the sidebar as it appears or disappears.
+   *
    * @param { boolean } value - Whether to display the sidebar control button.
    *     <br>**true**: The sidebar control button is displayed.
    *     <br>**false**: The sidebar control button is not displayed.

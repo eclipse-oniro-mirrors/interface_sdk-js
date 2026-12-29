@@ -784,7 +784,8 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    * >
    * > This API can be called in [attributeModifier]{@link CommonMethod#attributeModifier} since API version 22.
    *
-   * @param {Optional<Callback<ESObject>>} callback - Indicates callback when pop to the navDestination with result.
+   * @param {Optional<Callback<ESObject>>} callback - Callback that receives the **result** passed to
+   *     **pop**, **popToName**, or **popToIndex**, or **undefined** if the result is omitted.
    * @returns {NavDestinationAttribute}
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1443,9 +1444,12 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
   /**
    * Sets custom page state save callback.
    *
-   * Triggered when page becomes hidden. Save custom page state for potential restoration.
+   * Triggered after **onHidden**. Save custom page state for potential restoration.
    * The initial param used to create the page is preserved by Navigation separately.
    * State object must be serializable.
+   *
+   * Use this callback with **Navigation.configuration**. When the page is rebuilt, **onRestoreState** receives the
+   * saved state.
    *
    * @param { Optional<SaveStateCallback> } callback - Custom state save callback.
    * @returns { NavDestinationAttribute } Returns the instance of the NavDestinationAttribute.
@@ -1462,6 +1466,8 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    *
    * Triggered when page is reconstructed. The custom state saved by onSaveState is passed to this callback.
    * Null is passed if no custom state was saved.
+   *
+   * Use this callback with **Navigation.configuration**.
    *
    * @param { Optional<RestoreStateCallback> } callback - Custom state restore callback.
    * @returns { NavDestinationAttribute } Returns the instance of the NavDestinationAttribute.
@@ -1551,7 +1557,8 @@ declare type NavDestinationTransitionDelegate =
 /**
  * Custom page state save callback.
  *
- * @returns { Record<string, Object> | null } Custom page state.
+ * @returns { Record<string, Object> | null } Custom page state. Only serializable objects are saved.
+ *     Return **null** to skip saving the state.
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1563,7 +1570,7 @@ declare type SaveStateCallback = () => Record<string, Object> | null;
 /**
  * Custom page state restore callback.
  *
- * @param { Record<string, Object> | null } savedState - Custom page state saved by onSaveState.
+ * @param { Record<string, Object> | null } savedState - State from **onSaveState**, or **null** if none was saved.
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

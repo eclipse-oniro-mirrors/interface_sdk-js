@@ -1749,7 +1749,8 @@ declare enum TabBarStyle {
 /**
  * Search filter callback.
  *
- * @param { number } tabIndex - Index of the tab to filter.
+ * @param { number } tabIndex - Index of the tab to filter, ranging from 0 to the total number of tabs minus 1.
+ *     This count includes tabs hidden by the search filter or **tabBarVisibility**.
  * @param { string } text - The current search text.
  * @returns { boolean } Returns **true** if the tab matches the search criteria, **false** otherwise.
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1762,6 +1763,8 @@ declare type TabsSidebarSearchFilterCallback = (tabIndex: number, text: string) 
 
 /**
  * Defines the options for the searchable sidebar tab bar.
+ *
+ * By default, the sidebar displays only tabs whose text contains the search string. Matching is case-insensitive.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2547,6 +2550,8 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * Sets the background color of the tab bar.
    *
+   * This attribute can also set the background color of the sidebar. For details, see **sidebarBackgroundColor**.
+   *
    * @param { ResourceColor } value - Background color of the tab bar.<br/>**Note:**<br/>It is recommended to use this
    *     attribute together with [fadingEdge]{@link TabsAttribute#fadingEdge} to avoid the white fade effect at the end
    *     of the tab.<br/>Default value: **Color.Transparent**, transparent
@@ -2822,8 +2827,8 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * The sidebar tab bar position is not affected by the **vertical** attribute.
    * It is always on the start or end side of the Tabs container, regardless of the **vertical** setting.
    *
-   * @param { Optional<BarPosition> } position - Position of the sidebar tab bar.Start**.
-   *     <br>Default value: **BarPosition.
+   * @param { Optional<BarPosition> } position - Position of the sidebar tab bar.
+   *     <br>Set **position** to **undefined** to restore the default position, **BarPosition.Start**.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2837,6 +2842,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * Sets the header content of the sidebar tab bar.
    *
    * @param { Optional<ComponentContent> } header - Header content of the sidebar tab bar.
+   *     <br>No custom header is displayed by default or when **header** is **undefined**.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2850,6 +2856,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * Sets the search options for the sidebar tab bar.
    *
    * @param { TabsSidebarSearchableOptions } [searchOptions] - Search options for the sidebar tab bar.
+   *     <br>If omitted, the search box is hidden.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2862,8 +2869,11 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * Sets the display mode of the tab bar for different Tabs container sizes.
    *
+   * This setting applies only when **barStyle** is **TabBarStyle.SIDEBAR_ADAPTABLE**. By default, **sm** and **md**
+   * use **TabBarDisplayMode.BOTTOM_TABBAR**, and **lg** uses **TabBarDisplayMode.SIDEBAR**.
+   *
    * @param { Optional<TabsBreakpointType<TabBarDisplayMode>> } style - Display mode of the tab bar for different Tabs
-   *     container sizes.
+   *     container sizes. Set **style** to **undefined** to restore the default modes.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2876,7 +2886,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * Triggered after the TabBar display mode changes.
    *
-   * @param { Optional<Callback<TabBarDisplayMode>> } callback - Display mode change callback.
+   * @param { Optional<Callback<TabBarDisplayMode>> } callback - Asynchronous display mode change callback.
    * @returns { TabsAttribute } - the attribute of the tabs.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2889,7 +2899,11 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * Sets the selected color of the tab icon in sidebar mode.
    *
+   * This setting applies only to Symbol and SVG icons. For **BottomTabBarStyle**, **iconStyle.selectedColor** takes
+   * precedence.
+   *
    * @param { Optional<ResourceColor> } value - Selected color of the tab icon in sidebar mode.
+   *     <br>Set **value** to **undefined** to restore the system default color (**#ff182431**).
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2902,7 +2916,10 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * Sets the selected color of the tab text in sidebar mode.
    *
+   * For **SubTabBarStyle** and **BottomTabBarStyle**, **labelStyle.selectedColor** takes precedence.
+   *
    * @param { Optional<ResourceColor> } value - Selected color of the tab text in sidebar mode.
+   *     <br>Set **value** to **undefined** to restore the system default color (**#ff182431**).
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2915,7 +2932,11 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * Sets the unselected color of the tab icon in sidebar mode.
    *
+   * This setting applies only to Symbol and SVG icons. For **BottomTabBarStyle**, **iconStyle.unselectedColor**
+   * takes precedence.
+   *
    * @param { Optional<ResourceColor> } value - Unselected color of the tab icon in sidebar mode.
+   *     <br>Set **value** to **undefined** to restore the system default color (**#99182431**).
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2928,7 +2949,10 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * Sets the unselected color of the tab text in sidebar mode.
    *
+   * For **SubTabBarStyle** and **BottomTabBarStyle**, **labelStyle.unselectedColor** takes precedence.
+   *
    * @param { Optional<ResourceColor> } value - Unselected color of the tab text in sidebar mode.
+   *     <br>Set **value** to **undefined** to restore the system default color (**#99182431**).
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2942,6 +2966,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * Sets the selected color of the tab board in sidebar mode.
    *
    * @param { Optional<ResourceColor> } value - Selected color of the tab board in sidebar mode.
+   *     <br>Set **value** to **undefined** to restore the system default color (**#19007DFF**).
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

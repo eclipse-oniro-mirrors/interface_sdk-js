@@ -1216,6 +1216,13 @@ declare class TabContentAttribute extends CommonMethod<TabContentAttribute> {
    *
    * If the content exceeds the space provided by the tab bar, it will be clipped.
    *
+   * **TabContent** does not support the common **width** or **height** attributes. Its size is determined by
+   * **Tabs** and the space occupied by the tab bar. With a horizontal bar, the content spans the width of **Tabs**
+   * and uses the remaining height. With a vertical bar, these dimensions are exchanged.
+   * To scroll overflowing content, nest a **List** inside **TabContent**. Use the same **tabBar** parameter type for
+   * all tabs. If the content contains focusable components, only the keyboard arrow keys can move focus between the
+   * content and the tab bar. Changing tab bar attributes at runtime redraws the bar and resets all tab positions.
+   *
    * @param { string | Resource | { icon?: string | Resource; text?: string | Resource } } value [since 7 - 7]
    * @param { string | Resource | CustomBuilder | { icon?: string | Resource; text?: string | Resource } }
    *     value [since 8 - 17]
