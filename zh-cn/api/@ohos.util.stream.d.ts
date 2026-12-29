@@ -555,10 +555,10 @@ declare namespace stream {
     /**
      * 将数据推送到可读流缓冲区中。
      *
-     * @param {  Uint8Array | string | null } chunk - 读取的数据。 <br> API version22开始发生兼容性变更，在API version21及之前的版本其类型为：
+     * @param {  Uint8Array | string | null } chunk - 读取的数据。 <br> API version23开始发生兼容性变更，在API version22及之前的版本其类型为：
      * `Uint8Array | string | null`。 [since 12 - 22]
-     * @param {  Uint8Array | string | undefined | null } chunk - 读取的数据。 <br> API version22开始发生兼容性变更，在API
-     * version21及之前的版本其类型为：`Uint8Array | string | null`。 [since 23]
+     * @param {  Uint8Array | string | undefined | null } chunk - 读取的数据。 <br> API version23开始发生兼容性变更，在API
+     * version22及之前的版本其类型为：`Uint8Array | string | null`。 [since 23]
      * @param { string } [encoding] - 数据的字符编码类型。默认值是'utf8'，当前版本支持'utf8'、'gb18030'、'gbk'以及'gb2312'。
      * @returns { boolean } 可读流的缓冲区中是否还有空间。true表示缓冲区还有空间，false表示流的内部缓冲区已满。输入null时，固定返回false表示推送结束，没有数据块可推送。
      * @syscap SystemCapability.Utils.Lang
