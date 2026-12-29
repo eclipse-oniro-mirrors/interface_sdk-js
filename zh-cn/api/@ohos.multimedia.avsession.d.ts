@@ -149,8 +149,8 @@ declare namespace avSession {
    * @param { int } userId - 用户userid。
    *     <br>取值限定为整数。
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } 返回对应音区的会话列表
-   * @throws { BusinessError } 201 - permission denied
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6700101 - Session service is not running.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
