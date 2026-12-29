@@ -150,7 +150,6 @@ export declare interface SystemTonePlayer {
    * 
    * @param { SystemToneOptions } toneOptions - 系统提示音选项。
    * @returns { Promise<int> } Promise对象，返回streamID。
-   * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Caller is not a system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *                                 1.Mandatory parameters are left unspecified;
