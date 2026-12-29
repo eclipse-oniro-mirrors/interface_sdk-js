@@ -716,6 +716,18 @@ export interface FloatingTabBarStyle {
   offset?: Position | Edges | LocalizedEdges;
 
   /**
+   * 页签栏中选中页签内的文本和图标的提亮压暗模式。
+   *
+   * 默认值：**VibrancyMode.DISABLED**
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  vibrancyMode?: VibrancyMode;
+
+  /**
    * 浮动标签栏的MiniBar配置。
    * 设置后，MiniBar节点将作为标签栏的子节点挂载，从而呈现
    * 配置构建器内容并应用指定的宽度、样式和布局模式。
@@ -727,17 +739,6 @@ export interface FloatingTabBarStyle {
    */
   minibar?: TabsMiniBar;
 
-  /**
-   * 页签栏中选中页签内的文本和图标的提亮压暗模式。
-   *
-   * 默认值：**VibrancyMode.DISABLED**
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 static
-   */
-  vibrancyMode?: VibrancyMode;
   /**
    * 页签图标与文本的布局是否随断点变化自适应切换。设置为true时，会跟随断点变化在上下布局和水平布局间切换。设置为false时，不跟随切换。
    *
