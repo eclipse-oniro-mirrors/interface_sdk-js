@@ -1444,6 +1444,19 @@ interface FloatingTabBarStyle {
   offset?: Position | Edges | LocalizedEdges;
 
   /**
+   * MiniBar configuration on the floating tab bar. Once set, the MiniBar node is mounted as a child of the tab bar,
+   * rendering the configuration builder content and applying the specified width, style, and layout mode. If this
+   * parameter is not set, the MiniBar is not displayed.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  miniBar?: TabsMiniBar;
+
+  /**
    * Vibrancy mode of the text and icons in the selected tab.
    *
    * Default value: **VibrancyMode.DISABLED**
@@ -1467,19 +1480,6 @@ interface FloatingTabBarStyle {
    * @since 26.1.0 dynamic
    */
   adaptiveTabItemLayout?: boolean;
-
-  /**
-   * MiniBar configuration on the floating tab bar. Once set, the MiniBar node is mounted as a child of the tab bar,
-   * rendering the configuration builder content and applying the specified width, style, and layout mode. If this
-   * parameter is not set, the MiniBar is not displayed.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 26.1.0 dynamic
-   */
-  miniBar?: TabsMiniBar;
 }
 
 /**
