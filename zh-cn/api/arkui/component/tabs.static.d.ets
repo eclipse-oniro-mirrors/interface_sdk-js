@@ -737,7 +737,7 @@ export interface FloatingTabBarStyle {
    * @stagemodelonly
    * @since 26.1.0 static
    */
-  minibar?: TabsMiniBar;
+  miniBar?: TabsMiniBar;
 
   /**
    * 页签图标与文本的布局是否随断点变化自适应切换。设置为true时，会跟随断点变化在上下布局和水平布局间切换。设置为false时，不跟随切换。

@@ -704,7 +704,7 @@ export interface FloatingTabBarStyle {
    * @stagemodelonly
    * @since 26.1.0 static
    */
-  minibar?: TabsMiniBar;
+  miniBar?: TabsMiniBar;
 
   /**
    * Indicates whether to adaptively switch the layout of the tab icon and text with the change of the breakpoint. If
