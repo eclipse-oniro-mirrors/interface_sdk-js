@@ -21,9 +21,9 @@
 import { Callback }from './@ohos.base';
 
 /**
- * Provides model management capabilities for system applications, such as managing AI models. After a model is
- * connected to the model management module, you can check, download, suspend, resume, and cancel the model status,
- * query the status information, notify the authorization result, and subscribe to the model status.
+ * Provides model management capabilities for system applications, for example, managing AI models. After a model is
+ * connected to the model management module, you can perform update check, download, pause, resume, cancel, clear, query
+ * information, download authorization result notification, and model status subscription.
  *
  * @syscap SystemCapability.DistributedDataManager.ModelManager
  * @systemapi
@@ -81,6 +81,17 @@ declare namespace modelManager {
      * @since 26.1.0 dynamic&static
      */
     modelSize?: int;
+
+    /**
+     * Model ID, which is used only for query result return. When this parameter is used as an interface input
+     * parameter, the server does not parse its meaning. The maximum length is 256 bytes. Default value: ""
+     *
+     * @syscap SystemCapability.DistributedDataManager.ModelManager
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    modelId?: string;
 
     /**
      * Model extended parameter, which is defined by developers and has no fixed format requirements. The server does
@@ -142,8 +153,10 @@ declare namespace modelManager {
      * Error code delivered with the status. This parameter is valid only in event callback. When the user is waiting
      * for authorization, the value is 37004001. When the user rejects the authorization, the value is 37004002. When
      * the user agrees to the authorization, the value is 37004003. If the disk space of the device is insufficient
-     * during the decompression of the model file, the value is 37003005. 37001002 if the model download, copy, or
-     * installation fails for some other reason. The value must be an integer. Default value: undefined.
+     * during the decompression of the model file, the value is 37003005. If the download is suspended due to network
+     * problems, the value is 37003004. If the model fails to be downloaded, copied, or installed due to other reasons,
+     * the value is 37001002. If an internal service error occurs during model download, the value is 37001001. The
+     * value must be an integer. Default value: undefined.
      *
      * @syscap SystemCapability.DistributedDataManager.ModelManager
      * @systemapi
@@ -281,7 +294,27 @@ declare namespace modelManager {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    WAITING_AUTH = 11
+    WAITING_AUTH = 11,
+
+    /**
+     * The model is being deleted.
+     *
+     * @syscap SystemCapability.DistributedDataManager.ModelManager
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DELETING = 12,
+
+    /**
+     * Failed to delete the model.
+     *
+     * @syscap SystemCapability.DistributedDataManager.ModelManager
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DELETE_FAILED = 13
   }
 
   /**
@@ -304,21 +337,31 @@ declare namespace modelManager {
     DENIED = 0,
 
     /**
-     * The user agrees to download the authorization.
+     * The user approves the traffic download authorization.
      *
      * @syscap SystemCapability.DistributedDataManager.ModelManager
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    AUTHORIZED = 1
+    AUTHORIZED = 1,
+
+    /**
+     * The user agrees to the WLAN download authorization.
+     *
+     * @syscap SystemCapability.DistributedDataManager.ModelManager
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    AUTHORIZED_WLAN = 2
   }
 
   /**
    * Checks whether an updated version of the specified model is available. This interface only checks for updates and
    * does not trigger download. Use Promise asynchronous callback.
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - Indicates model information. If
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelVersion} is not transferred, the check is performed
    *     based on the installed version.
@@ -347,7 +390,7 @@ declare namespace modelManager {
   /**
    * Queries the status of a specified model. Use Promise asynchronous callbacks.
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { string } modelName - Indicates the model name. For details about the value, see.
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelName}.
    *     <br>The value contains a maximum of 256 bytes and cannot be empty.
@@ -371,6 +414,27 @@ declare namespace modelManager {
   export function getInstallModelInfo(modelName: string): Promise<ModelStatusInfo>;
 
   /**
+   * This API is used to query the status of a full model. Use Promise asynchronous callbacks.
+   *
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
+   * @returns { Promise<ModelStatusInfo[]> }Promise object, which returns the model status information array. An
+   *     empty array is returned when no model meets the conditions.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 37001001 - Internal service error.
+   * @syscap SystemCapability.DistributedDataManager.ModelManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export function getModelList(): Promise<ModelStatusInfo[]>;
+
+  /**
    * Download a specified model. Use Promise asynchronous callbacks.
    *
    * > **Note: * *
@@ -388,7 +452,7 @@ declare namespace modelManager {
    * > the status change and download progress will not be delivered.
    *
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - Indicates model information.
    * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -418,7 +482,7 @@ declare namespace modelManager {
   /**
    * Pauses the download of a specified model. Use Promise asynchronous callbacks.
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - Indicates model information.
    * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -443,7 +507,7 @@ declare namespace modelManager {
   /**
    * Restores the download of the specified model. Use Promise asynchronous callbacks.
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - Indicates model information.
    * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -458,6 +522,8 @@ declare namespace modelManager {
    * @throws { BusinessError } 37002003 - Model not supported.
    * @throws { BusinessError } 37003001 - Operation not allowed in current state.
    * @throws { BusinessError } 37003002 - Download task not found.
+   * @throws { BusinessError } 37003004 - Network unavailable.
+   * @throws { BusinessError } 37003006 - WLAN unavailable.
    * @syscap SystemCapability.DistributedDataManager.ModelManager
    * @systemapi
    * @stagemodelonly
@@ -481,7 +547,7 @@ declare namespace modelManager {
    * > {@link @ohos.data.modelManager:modelManager.downloadModel}.
    *
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - Indicates model information.
    * @returns { Promise<void> }Promise object. No result is returned.
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -506,7 +572,7 @@ declare namespace modelManager {
   /**
    * Subscribes to the listening event of the status change of a specified model.
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { string } modelName - Indicates the model name. For details about the value, see.
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelName}.
    *     <br>The value contains a maximum of 256 bytes and cannot be empty.
@@ -530,7 +596,7 @@ declare namespace modelManager {
   /**
    * This API is used to unsubscribe from status change events of a specified model.
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { string } [modelName] - Indicates the model name. For details about the value, see.
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelName}.
    *     <br>The value contains a maximum of 256 bytes and cannot be empty. Default value: Unsubscribe from all models
@@ -545,6 +611,7 @@ declare namespace modelManager {
    *     <br>2. The chip does not support the capability.
    *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 37001001 - Internal service error.
+   * @throws { BusinessError } 37002001 - Model not found.
    * @syscap SystemCapability.DistributedDataManager.ModelManager
    * @systemapi
    * @stagemodelonly
@@ -567,6 +634,10 @@ declare namespace modelManager {
    *     <br>2. The chip does not support the capability.
    *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 37001001 - Internal service error.
+   * @throws { BusinessError } 37002003 - Model not supported.
+   * @throws { BusinessError } 37003004 - Network unavailable.
+   * @throws { BusinessError } 37003005 - Insufficient disk space.
+   * @throws { BusinessError } 37003006 - WLAN unavailable.
    * @syscap SystemCapability.DistributedDataManager.ModelManager
    * @systemapi
    * @stagemodelonly
@@ -578,7 +649,7 @@ declare namespace modelManager {
    * Reports the usage behavior of a specified model. After the server verifies that the model name is valid, the server
    * records the latest timestamp of the model. Use Promise asynchronous callback.
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { string } modelName - Indicates the model name. For details about the value, see.
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelName}.
    *     <br>The value contains a maximum of 256 bytes and cannot be empty.
@@ -599,6 +670,37 @@ declare namespace modelManager {
    * @since 26.1.0 dynamic&static
    */
   export function reportModelUsage(modelName: string): Promise<void>;
+
+  /**
+   * Clear a specified model. Use Promise asynchronous callbacks.
+   *
+   * > **Note: **
+   * >
+   * > - Deletes a specified model file and updates the model status.
+   * >
+   * > - When the model is being used, the error code 37003007 is returned when this interface is invoked.
+   *
+   *
+   * @permission ohos.permission.DELETE_MODEL_FILE
+   * @param { ModelInfo } modelInfo - Indicates model information.
+   * @returns { Promise<void> }Promise object. No result is returned.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 37001001 - Internal service error.
+   * @throws { BusinessError } 37002001 - Model not found.
+   * @throws { BusinessError } 37003001 - Operation not allowed in current state.
+   * @throws { BusinessError } 37003007 - The model is in use.
+   * @syscap SystemCapability.DistributedDataManager.ModelManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export function cleanModel(modelInfo: ModelInfo): Promise<void>;
 }
 
 export default modelManager;
