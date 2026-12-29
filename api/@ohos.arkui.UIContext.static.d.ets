@@ -4995,8 +4995,7 @@ export declare class UIContext {
    * @stagemodelonly
    * @since 23 static
    */
-  unbindTabsFromNestedScrollable(tabsController: TabsController, parentScroller: Scroller,
-    childScroller: Scroller): void;
+  unbindTabsFromNestedScrollable(tabsController: TabsController, parentScroller: Scroller, childScroller: Scroller): void;
 
   /**
    * whether to enable or disable swipe to back event.

@@ -673,7 +673,6 @@ export declare interface NavDestinationAttribute extends CommonMethod {
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
-   * @crossplatform
    * @since 26.1.0 static
    */
   default backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier | undefined,

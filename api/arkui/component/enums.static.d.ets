@@ -5577,11 +5577,9 @@ export declare enum ImmersiveStrategy {
   /**
    * Expand the title area of bindSheet as safe area for the content region.
    *
-   * > **NOTE**
-   * >
-   * > When this strategy is applied via UIContext.applyDefaultImmersiveStrategy,
-   * > bindSheet's SheetOptions.titleBarHoverMode defaults to
-   * > SheetTitleBarHoverMode.SAFE_AREA_PADDING.
+   * When this strategy is applied via {@link UIContext.applyDefaultImmersiveStrategy},
+   * bindSheet's {@link SheetOptions.titleBarHoverMode} defaults to
+   * {@link SheetTitleBarHoverMode.SAFE_AREA_PADDING}.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -5589,7 +5587,9 @@ export declare enum ImmersiveStrategy {
    */
   BIND_SHEET_EXPAND_SAFE_AREA = 7,
   /**
-   * Expands the TitleBar and ToolBar of Navigation/NavDestination as safe areas for the content region.
+   * Expands the title bar and toolbar of the Navigation/NavDestination component as the safe area of the content area. If
+   * the title bar or toolbar style is explicitly set on the Navigation/NavDestination component, the explicit setting takes
+   * precedence over this configuration.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -5597,7 +5597,9 @@ export declare enum ImmersiveStrategy {
    */
   NAVIGATION_EXPAND_SAFE_AREA = 8,
   /**
-   * Expands the TabBar of Tabs as safe areas for the content region.
+   * Extends the TabBar of the Tabs component to the safe area of the content area. After this strategy is applied through
+   * UIContext.applyDefaultImmersiveStrategy, a Tabs component for which barOverlap is not explicitly set uses the
+   * BarOverlapMode.SAFE_AREA_PADDING mode by default.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
