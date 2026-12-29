@@ -872,7 +872,7 @@ export declare class Scene {
    *
    * 每个相机与对应位置的渲染目标参数一一对应，渲染完成后可通过返回的[RenderTarget]{@link RenderTarget}对象获取[PixelMap]{@link @ohos.multimedia.image:image.PixelMap}。
    * @param { Camera[] } cameras - 用于离屏渲染的相机列表。列表中的相机不能重复，且必须属于当前场景。
-   * 离屏渲染相机会占用相机槽位，槽位规则及上限说明请参见[Camera]{@link Camera}。
+   * 离屏渲染相机会占用相机槽位，槽位规则及上限说明请参见[Camera]{@link Camera}。出现以下任一情况时，系统抛出错误码25603001：
    * <ul>
    * <li>相机数组为空；</li>
    * <li>相机数组中存在重复相机；</li>
