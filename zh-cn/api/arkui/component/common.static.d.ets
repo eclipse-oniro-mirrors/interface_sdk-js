@@ -16522,7 +16522,10 @@ export declare enum ContentClipMode {
 }
 
 /**
- * 定义走焦滚动的对齐时机。
+ * 定义走焦时是否按指定位置对齐。
+ * 按需模式时，滚动组件会判断走焦露出对象是否位于有效可见区域内。例如，按钮紧贴列表边缘时，按钮本身虽然能完整显示，但焦点框可能显示不全。为此，滚动组件按以下方式确定有效可见区域。
+ * 在内容区的起始端和末端分别预留5vp，用于完整显示焦点框。如果设置了contentStartOffset或contentEndOffset，每一端取该端生效的偏移量和5vp中的较大值，两者不叠加。
+ * 对于ListItemGroup内的列表项，还需排除当前被吸顶header或吸底footer遮挡的区域。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @systemapi
@@ -16531,7 +16534,7 @@ export declare enum ContentClipMode {
  */
 export declare enum FocusScrollMode {
     /**
-     * 仅在焦点目标需要滚动露出时，按指定方式对齐。
+     * 按需模式。走焦露出对象完全位于有效可见区域内时，不滚动。如果走焦露出对象沿滚动方向的长度大于有效可见区域，且已覆盖整个区域，也不滚动。其他情况下，按指定的走焦对齐方式对齐。
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi
@@ -16541,7 +16544,7 @@ export declare enum FocusScrollMode {
     WHEN_NEEDED = 0,
 
     /**
-     * 每次触发走焦滚动时都按指定方式对齐，即使焦点目标已可见。
+     * 始终模式。每次走焦时，即使走焦露出对象完全可见，也按指定的走焦对齐方式对齐。已处于指定的对齐位置时不滚动。
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi
@@ -16552,7 +16555,7 @@ export declare enum FocusScrollMode {
 }
 
 /**
- * 定义走焦滚动的选项。
+ * focusScrollAlign属性的参数对象，用于设置走焦滚动模式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @systemapi
@@ -16561,7 +16564,7 @@ export declare enum FocusScrollMode {
  */
 export declare interface FocusScrollOptions {
     /**
-     * 走焦滚动模式。默认值为 **FocusScrollMode.WHEN_NEEDED**。
+     * 走焦滚动模式。未设置、传入undefined或无效值时，使用默认值FocusScrollMode.WHEN_NEEDED。
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi
@@ -16956,16 +16959,21 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
     default enableScrollWithKeyboard(enabled: boolean | undefined): this;
 
     /**
-     * 设置走焦时的对齐方式。
-     * 支持 List，以及沿横向或纵向滚动的 Scroll。
-     * 对于 ListItemGroup 内的列表项，顶部对齐避让吸顶 Header，尾部对齐避让吸底 Footer，自动对齐同时考虑两者。
-     * 按需居中时根据当前吸顶 Header 和吸底 Footer 判断可见性，居中位置以整个内容区为准。
+     * 设置走焦对齐方式和走焦滚动模式。仅支持List和沿横向或纵向滚动的Scroll。Grid、WaterFlow，以及自由方向滚动的Scroll，不支持该属性。
+     * 设置或重置该属性时，不会请求焦点，也不会立即滚动。下一次走焦时，按当前配置处理。未设置该属性时，沿用组件原有的走焦露出规则。
+     * 走焦滚动模式决定何时按指定位置对齐，走焦对齐方式决定对齐后走焦露出对象显示在什么位置。该属性不改变走焦顺序。
+     * 走焦触发滚动时，需要通过滚动显示的组件称为走焦露出对象。默认情况下，走焦露出对象是获焦组件。如果焦点框由获焦组件的祖先组件绘制，则以该祖先组件为走焦露出对象。
+     * ScrollAlign.START：起始端对齐。走焦露出对象与有效可见区域的起始端对齐。有效可见区域的起始端位置，取焦点框预留间距5vp与contentStartOffset中的较大值，两者不叠加。如果所在的ListItemGroup启用了吸顶header，则避让header，将走焦露出对象的起始端与header的末端对齐。
+     * ScrollAlign.END：末端对齐。走焦露出对象与有效可见区域的末端对齐。有效可见区域的末端位置，取焦点框预留间距5vp与contentEndOffset中的较大值，两者不叠加。如果所在的ListItemGroup启用了吸底footer，则避让footer，将走焦露出对象的末端与footer的起始端对齐。
+     * ScrollAlign.CENTER：居中对齐。走焦露出对象的中心与整个内容区的中心对齐。
+     * ScrollAlign.AUTO：自动对齐。在可滚动范围内尽量完整地显示走焦露出对象。可见范围相同时，优先选择滚动距离较短的方式。对于ListItemGroup内的列表项，还需避让吸顶header和吸底footer。按需模式和始终模式的效果相同。
+     * 对齐位置受可滚动范围限制。例如，List已滚动到起始位置时，如果首个列表项仍无法居中，List不会为了让它居中而在列表开头增加空白。
+     * 当List启用sticky时，ListItemGroup的header和footer占用的区域按整行计算。走焦露出对象为ListItemGroup本身、header、footer或这两个区域内的组件时，无需避让该ListItemGroup的header或footer。
+     * 选择居中对齐和按需模式时，如果走焦露出对象未完全位于有效可见区域内，例如部分被吸顶header或吸底footer遮挡，或未完整落入两端预留后的区域，则需要滚动。需要滚动时，将走焦露出对象的中心与整个内容区的中心对齐，计算中心时不扣除header和footer占用的空间。如果走焦露出对象完全位于有效可见区域内，则保持原位。
      *
-     * @param { ScrollAlign | undefined } align - 走焦漏出对象的对齐方式。传入 **undefined** 或无效值时重置此属性。
-     *     **ScrollAlign.AUTO** 使用自动露出规则。
-     * @param { FocusScrollOptions | undefined } [options] - 走焦滚动选项。省略滚动模式或传入无效模式时，
-     *     使用 **FocusScrollMode.WHEN_NEEDED**。采用 **ScrollAlign.AUTO** 时，两种模式的效果一致。
-     * @returns { this } 当前滚动容器组件。
+     * @param { ScrollAlign | undefined } align - 走焦对齐方式，指定滚动后走焦露出对象在内容区中的位置。传入undefined或无效值时，重置该属性，效果与未设置该属性相同。
+     * @param { FocusScrollOptions | undefined } [options] - 走焦滚动选项。通过mode设置走焦滚动模式，决定何时按指定位置对齐。未设置时，采用按需模式。
+     * @returns { this } 返回当前滚动组件。
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi

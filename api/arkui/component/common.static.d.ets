@@ -15299,7 +15299,15 @@ export declare enum ContentClipMode {
 }
 
 /**
- * Defines when focus scrolling aligns the target.
+ * Defines whether to align to the specified position when focus moves.
+ * In the when-needed mode, the scrollable component checks whether the focus reveal target is within the effective
+ * visible area. For example, when a button is close to the list edge, the button itself can be fully displayed, but
+ * the focus frame may not be fully displayed. Therefore, the scrollable component determines the effective visible
+ * area as follows:
+ * - Reserve 5 vp at the start and end of the content area to fully display the focus frame. If contentStartOffset or
+ *   contentEndOffset is set, each end uses the larger of the offset that takes effect at that end and 5 vp. The two
+ *   values are not added together.
+ * - For a list item in a ListItemGroup, also exclude the area currently covered by a sticky header or sticky footer.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @systemapi
@@ -15308,7 +15316,10 @@ export declare enum ContentClipMode {
  */
 export declare enum FocusScrollMode {
     /**
-     * Aligns the focus target only when it needs scrolling to be revealed.
+     * When-needed mode. If the focus reveal target is completely within the effective visible area, no scrolling is
+     * performed. If the length of the focus reveal target along the scrolling direction is greater than the effective
+     * visible area and the target already covers the entire area, no scrolling is performed either. In other cases, the
+     * target is aligned according to the specified focus scroll alignment.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi
@@ -15318,7 +15329,9 @@ export declare enum FocusScrollMode {
     WHEN_NEEDED = 0,
 
     /**
-     * Aligns the focus target whenever focus scrolling is triggered, even if it is already visible.
+     * Always mode. On each focus move, the target is aligned according to the specified focus scroll alignment even if
+     * the focus reveal target is completely visible. If the target is already at the specified alignment position, no
+     * scrolling is performed.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi
@@ -15329,7 +15342,7 @@ export declare enum FocusScrollMode {
 }
 
 /**
- * Defines options for scrolling to reveal a focus target.
+ * Parameter object of the focusScrollAlign attribute, used to set the focus scroll mode.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @systemapi
@@ -15338,7 +15351,8 @@ export declare enum FocusScrollMode {
  */
 export declare interface FocusScrollOptions {
     /**
-     * Focus scroll mode. The default value is **FocusScrollMode.WHEN_NEEDED**.
+     * Focus scroll mode. If this parameter is not set, or undefined or an invalid value is passed, the default value
+     * FocusScrollMode.WHEN_NEEDED is used.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi
@@ -15746,18 +15760,48 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
     default enableScrollWithKeyboard(enabled: boolean | undefined): this;
 
     /**
-     * Sets the alignment of the target revealed by focus scrolling.
-     * Supported by List and by Scroll when it scrolls horizontally or vertically.
-     * For a ListItemGroup item, start alignment avoids the sticky header, end alignment avoids the sticky footer,
-     * and automatic alignment accounts for both.
-     * When centering as needed, sticky headers and footers affect visibility. The center is calculated using
-     * the entire content area.
+     * Sets the focus scroll alignment and focus scroll mode. Supported only by List and by Scroll that scrolls
+     * horizontally or vertically. Grid, WaterFlow, and Scroll that scrolls in a free direction do not support this
+     * attribute.
+     * Setting or resetting this attribute does not request focus or scroll immediately. The next focus move uses the
+     * current configuration. If this attribute is not set, the component keeps its original focus reveal rules.
+     * The focus scroll mode determines when to align to the specified position. The focus scroll alignment determines
+     * where the focus reveal target is displayed after alignment. This attribute does not change the focus order.
+     * The component that needs to be displayed by scrolling when a focus move triggers scrolling is called the focus
+     * reveal target. By default, the focus reveal target is the focused component. If the focus frame is drawn by an
+     * ancestor of the focused component, that ancestor is the focus reveal target.
+     * ScrollAlign.START: Start alignment. Aligns the focus reveal target with the start of the effective visible area.
+     * The start of the effective visible area is the larger of the 5 vp reserved for the focus frame and
+     * contentStartOffset. The two values are not added together. If the ListItemGroup enables a sticky header, the
+     * header is avoided and the start of the focus reveal target is aligned with the end of the header.
+     * ScrollAlign.END: End alignment. Aligns the focus reveal target with the end of the effective visible area. The
+     * end of the effective visible area is the larger of the 5 vp reserved for the focus frame and contentEndOffset.
+     * The two values are not added together. If the ListItemGroup enables a sticky footer, the footer is avoided and
+     * the end of the focus reveal target is aligned with the start of the footer.
+     * ScrollAlign.CENTER: Center alignment. Aligns the center of the focus reveal target with the center of the entire
+     * content area.
+     * ScrollAlign.AUTO: Automatic alignment. Displays the focus reveal target as completely as possible within the
+     * scrollable range. If the visible ranges are the same, the shorter scrolling distance is preferred. For a list
+     * item in a ListItemGroup, the sticky header and sticky footer also need to be avoided. The when-needed mode and
+     * the always mode have the same effect.
+     * The alignment position is limited by the scrollable range. For example, if List has scrolled to the start and
+     * the first list item still cannot be centered, List does not add blank space at the start of the list to center it.
+     * When List enables sticky, the areas occupied by the header and footer of a ListItemGroup are calculated as a
+     * whole row. If the focus reveal target is the ListItemGroup itself, the header, the footer, or a component in
+     * these two areas, the header or footer of that ListItemGroup does not need to be avoided.
+     * When center alignment and the when-needed mode are selected, if the focus reveal target is not completely within
+     * the effective visible area, for example, it is partially covered by a sticky header or sticky footer, or it does
+     * not fully fall within the area after the reserved space at both ends, scrolling is required. When scrolling is
+     * required, the center of the focus reveal target is aligned with the center of the entire content area. The space
+     * occupied by the header and footer is not subtracted when the center is calculated. If the focus reveal target is
+     * completely within the effective visible area, the position is kept.
      *
-     * @param { ScrollAlign | undefined } align - Alignment of the focus reveal target. Passing **undefined**
-     *     or an invalid value resets this attribute. **ScrollAlign.AUTO** uses automatic focus reveal.
-     * @param { FocusScrollOptions | undefined } [options] - Focus scroll options. If the mode is omitted or invalid,
-     *     **FocusScrollMode.WHEN_NEEDED** is used. Both modes behave the same with **ScrollAlign.AUTO**.
-     * @returns { this } Current scrollable component.
+     * @param { ScrollAlign | undefined } align - Focus scroll alignment, which specifies the position of the focus
+     *     reveal target in the content area after scrolling. Passing undefined or an invalid value resets this
+     *     attribute. The effect is the same as when this attribute is not set.
+     * @param { FocusScrollOptions | undefined } [options] - Focus scroll options. mode sets the focus scroll mode, which
+     *     determines when to align to the specified position. If this parameter is not set, the when-needed mode is used.
+     * @returns { this } Returns the current scrollable component.
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @systemapi
