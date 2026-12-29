@@ -37,6 +37,8 @@ import ExtensionAbility from './@ohos.app.ability.ExtensionAbility';
  * ohos.permission.SUPPORT_APP_SERVICE_EXTENSION (available only for enterprise applications) is required.
  * Note that ohos.permission.SUPPORT_APP_SERVICE_EXTENSION is no longer open for application since API version 26.1.0;
  * applications that have been granted this permission can continue to use it on PC/2-in-1 devices.
+ * For details about how to apply for the permission, see
+ * [Declaring Permissions](docroot://security/AccessToken/declare-permissions.md).
  *
  * ###### Lifecycle
  *
