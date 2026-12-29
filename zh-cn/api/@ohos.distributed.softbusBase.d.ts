@@ -19,6 +19,8 @@
  * @since 26.0.1 dynamic&static
  */
 
+import type { Callback } from './@ohos.base';
+
 /**
  * **softbusBase**模块提供设备感知的API，包括启动感知和停止感知广播、启动和停止感知扫描、
  * 广告主切换到高频、获取发现的设备列表。

@@ -19,6 +19,8 @@
  * @since 26.0.1 dynamic&static
  */
 
+import type { Callback } from './@ohos.base';
+
 /**
  * The **softbusBase** module provides APIs for device perception, including starting and stopping perception
  * advertising, starting and stopping perception scanning, switching an advertiser to high frequency, and obtaining
