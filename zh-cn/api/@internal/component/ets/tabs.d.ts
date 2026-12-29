@@ -1910,7 +1910,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * 侧边栏标签栏的位置不受**垂直***属性的影响。
    * 它始终位于Tabs容器的开始或结束一侧，无论**垂直**设置如何。
    *
-   * @param { Optional<BarPosition> } position - 侧边栏标签栏的位置。开始**。
+   * @param { Optional<BarPosition> } position - 侧边页签栏的显示位置。<br/>设置undefined时，恢复默认显示位置。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

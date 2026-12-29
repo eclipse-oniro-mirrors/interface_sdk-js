@@ -156,8 +156,8 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
   /**
    * 设置可选导航点指示器样式。
    *
-   * @param { DotIndicator | DigitIndicator } indicatorStyle - 可选导航点指示器样式。<br/> - DotIndicator：圆点指示器样式。<br/> -
-   *     DigitIndicator：数字指示器样式。<br/>  默认类型：DotIndicator。
+   * @param { DotIndicator | DigitIndicator } indicatorStyle - 可选导航点指示器样式。<br/> - DotIndicator：圆点指示器样式，适用于展示简洁的位置提示。<br/> -
+   *     DigitIndicator：数字指示器样式，适用于需要明确显示当前位置的场景。<br/>  默认类型：DotIndicator。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

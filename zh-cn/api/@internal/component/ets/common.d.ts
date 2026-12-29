@@ -26268,8 +26268,7 @@ declare class CommonMethod<T> {
    * > 可设置但无效果，可通过[isImmersiveMaterialSupported]{@link @ohos.arkui.uiMaterial:uiMaterial.isImmersiveMaterialSupported}判断
    * > 设备是否支持沉浸式材质。在不支持沉浸式材质的设备上，设置ImmersiveMaterial后，组件的样式仍由已设置的通用属性决定，ImmersiveMaterial不会覆盖任何通用属性。
    * >
-   * > - 在同时设置了材质影响的通用属性发生冲突时，除阴影外，总体原则为后设置的生效，对于阴影属性取决于
-   * > [ImmersiveMaterial]{@link @ohos.arkui.uiMaterial:uiMaterial.ImmersiveMaterial}的applyShadow参数。
+   * > - 当[systemMaterial]{@link CommonMethod#systemMaterial}与其影响的通用属性（背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色[borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}、材质层滤镜[materialFilter]{@link CommonMethod#materialFilter}）同时设置时，二者会发生冲突。除阴影外，总体原则为后设置的生效；对于阴影属性，哪个生效取决于[ImmersiveMaterial]{@link @ohos.arkui.uiMaterial:uiMaterial.ImmersiveMaterial}的applyShadow参数。
    * >
    * > - 先设置[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}属性后设置
    * > [systemMaterial]{@link CommonMethod#systemMaterial}属性：backgroundColor属性被覆盖。在支持沉浸式材质的高算力和中算力设备上，背景色属性被清空为透明色；在支持沉浸
@@ -26282,6 +26281,8 @@ declare class CommonMethod<T> {
    * >
    * > - 对于所有设备算力档位均需要材质颜色的场景，可以通过[ImmersiveMaterial]{@link @ohos.arkui.uiMaterial:uiMaterial.ImmersiveMaterial}的
    * > materialColor参数承载，不再设置[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}属性。
+   * >
+   * > - 该样式仅限当前组件使用，不会影响或继承至子组件。
    *
    * @param { SystemUiMaterial | undefined } material - 组件的系统材质对象。仅在支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过
    *     [isImmersiveMaterialSupported]{@link @ohos.arkui.uiMaterial:uiMaterial.isImmersiveMaterialSupported}判断设备是否支持沉浸式
