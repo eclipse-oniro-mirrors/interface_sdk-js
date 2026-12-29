@@ -1967,7 +1967,7 @@ declare interface TabsBreakpointType<T> {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-declare interface TabsSidebarTitleBarOptions {
+declare interface TabsSidebarTitleBarOptions<T> {
   /**
    * Icon of the title bar.
    *

@@ -1494,7 +1494,7 @@ declare interface TabsBreakpointType<T> {
  * @atomicservice
  * @since 26.1.0 dynamic
  */
-declare interface TabsSidebarTitleBarOptions {
+declare interface TabsSidebarTitleBarOptions<T> {
   /**
    * 标题栏的图标。未设置时不显示图标。
    *

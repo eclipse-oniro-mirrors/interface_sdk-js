@@ -696,17 +696,6 @@ export interface FloatingTabBarStyle {
   vibrancyMode?: VibrancyMode;
 
   /**
-   * MiniBar configuration on the floating tab bar. Once set, the MiniBar node is mounted as a child of the tabbar,
-   * rendering the configuration builder content and applying the specified width, style, and layout mode. If this
-   * parameter is not set, the MiniBar is not displayed.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @since 26.1.0 static
-   */
-  miniBar?: TabsMiniBar;
-
-  /**
    * Indicates whether to adaptively switch the layout of the tab icon and text with the change of the breakpoint. If
    * this parameter is set to true, the top-down layout and horizontal layout are switched based on the breakpoint
    * change. If this parameter is set to false, the switchover is not performed. Default value: false.
