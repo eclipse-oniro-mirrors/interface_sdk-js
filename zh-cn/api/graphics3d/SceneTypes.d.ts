@@ -21,7 +21,9 @@
  */
 
 /**
- * 二维向量，通常用于表示2D空间中的点或方向，由x和y两个分量组成。
+ * 二维向量，由x和y两个分量组成，可用于表示二维空间中的点、方向或纹理坐标。
+ * <br>该类型不带固定的坐标系、原点和单位，各分量的具体含义由使用该类型的接口决定。
+ * 例如作为纹理坐标（UV）使用时，x、y分别对应U、V方向；作为屏幕坐标使用时，原点及方向以对应接口的说明为准。
  *
  * @typedef Vec2
  * @syscap SystemCapability.ArkUi.Graphics3D
@@ -30,7 +32,7 @@
  */
 export interface Vec2 {
   /**
-   * x轴分量，取值范围是实数。
+   * 向量在X轴方向的分量，取值范围为实数，具体含义取决于使用该类型的接口。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -40,7 +42,7 @@ export interface Vec2 {
   x: double;
 
   /**
-   * y轴分量，取值范围是实数。
+   * 向量在Y轴方向的分量，取值范围为实数，具体含义取决于使用该类型的接口。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -51,7 +53,8 @@ export interface Vec2 {
 }
 
 /**
- * 三维向量，通常用于表示3D空间中的点、方向或向量变换，由x、y和z三个分量组成。
+ * 三维向量，由x、y和z三个分量组成，可用于表示三维空间中的点、方向或缩放。
+ * <br>坐标系采用右手坐标系，Y轴向上。作为位置使用时，单位为世界坐标系下的场景单位（比如cm、m、km等）；作为方向或缩放使用时，各分量为无量纲值。
  *
  * @typedef Vec3
  * @syscap SystemCapability.ArkUi.Graphics3D
@@ -60,7 +63,7 @@ export interface Vec2 {
  */
 export interface Vec3 {
   /**
-   * x轴分量，取值范围是实数。
+   * 向量在X轴方向的分量，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -70,7 +73,7 @@ export interface Vec3 {
   x: double;
 
   /**
-   * y轴分量，取值范围是实数。
+   * 向量在Y轴方向的分量，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -80,7 +83,7 @@ export interface Vec3 {
   y: double;
 
   /**
-   * z轴分量，取值范围是实数。
+   * 向量在Z轴方向的分量，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -91,7 +94,9 @@ export interface Vec3 {
 }
 
 /**
- * 四维向量，通常用于表示4D空间中的点、方向或向量变换，由x、y、z和w四个分量组成。
+ * 四维向量，由x、y、z和w四个分量组成，可用于表示齐次坐标、RGBA颜色等需要四个分量的数据。
+ * <br>x、y、z分别为三个坐标轴方向的分量，w不是坐标轴分量，其含义取决于使用场景：作为齐次坐标使用时为齐次因子，
+ * 作为RGBA颜色使用时为透明度（alpha）分量，其他场景以具体接口说明为准。
  *
  * @typedef Vec4
  * @syscap SystemCapability.ArkUi.Graphics3D
@@ -100,7 +105,7 @@ export interface Vec3 {
  */
 export interface Vec4 {
   /**
-   * x轴分量，取值范围是实数。
+   * 向量在X轴方向的分量，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -110,7 +115,7 @@ export interface Vec4 {
   x: double;
 
   /**
-   * y轴分量，取值范围是实数。
+   * 向量在Y轴方向的分量，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -120,7 +125,7 @@ export interface Vec4 {
   y: double;
 
   /**
-   * z轴分量，取值范围是实数。
+   * 向量在Z轴方向的分量，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -130,7 +135,7 @@ export interface Vec4 {
   z: double;
 
   /**
-   * w轴分量，取值范围是实数。
+   * 第四个分量，不是坐标轴分量，含义取决于使用场景（如齐次坐标的齐次因子、RGBA颜色的透明度分量），取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -141,7 +146,8 @@ export interface Vec4 {
 }
 
 /**
- * 用于表示3D空间中旋转的数学结构。与传统的欧拉角相比，四元数在数值稳定性和避免万向节锁方面具有优势。
+ * 用于表示三维空间中旋转的四元数，形式为q = w + xi + yj + zk。与欧拉角相比，四元数在数值稳定性和避免万向节锁方面具有优势。
+ * <br>表示旋转时需使用单位四元数，即各分量满足x²+y²+z²+w²=1。默认表示无旋转的四元数为(0, 0, 0, 1)。
  *
  * @typedef Quaternion
  * @syscap SystemCapability.ArkUi.Graphics3D
@@ -150,7 +156,7 @@ export interface Vec4 {
  */
 export interface Quaternion {
   /**
-   * x轴分量，取值范围是实数。
+   * 四元数虚部i的系数，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -160,7 +166,7 @@ export interface Quaternion {
   x: double;
 
   /**
-   * y轴分量，取值范围是实数。
+   * 四元数虚部j的系数，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -170,7 +176,7 @@ export interface Quaternion {
   y: double;
 
   /**
-   * z轴分量，取值范围是实数。
+   * 四元数虚部k的系数，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -180,7 +186,7 @@ export interface Quaternion {
   z: double;
 
   /**
-   * w轴分量，取值范围是实数。
+   * 四元数实部，取值范围为实数。
    *
    * @type { double }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -549,7 +555,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   set topology(value: PrimitiveTopology | undefined);
 
   /**
-   * 模型的顶点数组。
+   * 模型的顶点数组，使用模型局部坐标系，单位为世界坐标系下的场景单位（比如cm、m、km等），数组长度需大于0。
    *
    * @return { Vec3[] }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -559,7 +565,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   get vertices(): Vec3[];
 
   /**
-   * 模型的顶点数组。
+   * 模型的顶点数组，使用模型局部坐标系，单位为世界坐标系下的场景单位（比如cm、m、km等），数组长度需大于0。
    *
    * @param { Vec3[] } value
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -569,7 +575,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   set vertices(value: Vec3[]);
 
   /**
-   * 顶点索引数组，数组中元素的取值范围大于等于0，默认值为undefined。
+   * 顶点索引数组，数组中元素的取值范围为[0, vertices数组长度-1]。默认值为undefined。
    *
    * @type { ?int[] }
    * @default undefined
@@ -579,7 +585,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   indices?: int[];
 
   /**
-   * 顶点索引数组，数组中元素的取值范围大于等于0，默认值为undefined。
+   * 顶点索引数组，数组中元素的取值范围为[0, vertices数组长度-1]。默认值为undefined。
    *
    * @return { int[] | undefined }
    * @default undefined
@@ -589,7 +595,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   get indices(): int[] | undefined;
 
   /**
-   * 顶点索引数组，数组中元素的取值范围大于等于0，默认值为undefined。
+   * 顶点索引数组，数组中元素的取值范围为[0, vertices数组长度-1]。默认值为undefined。
    *
    * @param { int[] | undefined } value
    * @default undefined
@@ -599,7 +605,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   set indices(value: int[] | undefined);
 
   /**
-   * 顶点数组对应的法向量数组，默认值为undefined。
+   * 顶点数组对应的法向量数组，每个法向量需为归一化后的单位向量。默认值为undefined。
    *
    * @type { ?Vec3[] }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -608,7 +614,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   normals?: Vec3[];
 
   /**
-   * 顶点数组对应的法向量数组，默认值为undefined。
+   * 顶点数组对应的法向量数组，每个法向量需为归一化后的单位向量。默认值为undefined。
    *
    * @return { Vec3[] | undefined }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -617,7 +623,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   get normals(): Vec3[] | undefined;
 
   /**
-   * 顶点数组对应的法向量数组，默认值为undefined。
+   * 顶点数组对应的法向量数组，每个法向量需为归一化后的单位向量。默认值为undefined。
    *
    * @param { Vec3[] | undefined } value
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -626,7 +632,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   set normals(value: Vec3[] | undefined);
 
   /**
-   * 顶点数组对应的UV坐标数组，默认值为undefined。
+   * 顶点数组对应的UV坐标数组，UV分量的取值范围大于等于0。(0, 0)表示纹理左上角，数组长度需与vertices数组长度一致，默认值为undefined。
    *
    * @type { ?Vec2[] }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -635,7 +641,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   uvs?: Vec2[];
 
   /**
-   * 顶点数组对应的UV坐标数组，默认值为undefined。
+   * 顶点数组对应的UV坐标数组，UV分量的取值范围大于等于0。(0, 0)表示纹理左上角，数组长度需与vertices数组长度一致，默认值为undefined。
    *
    * @return { Vec2[] | undefined }
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -644,7 +650,7 @@ export declare class CustomGeometry extends GeometryDefinition {
   get uvs(): Vec2[] | undefined;
 
   /**
-   * 顶点数组对应的UV坐标数组，默认值为undefined。
+   * 顶点数组对应的UV坐标数组，UV分量的取值范围大于等于0。(0, 0)表示纹理左上角，数组长度需与vertices数组长度一致，默认值为undefined。
    *
    * @param { Vec2[] | undefined } value
    * @syscap SystemCapability.ArkUi.Graphics3D
@@ -877,7 +883,7 @@ export type Position3 = Vec3;
 
 /**
  * 用于表示3维空间中物体的旋转。
- * 类型为三维向量，单位为弧度（rad），可取任意值。
+ * 类型为三维向量，单位为弧度（rad），可取任意值。三个分量依次表示绕X、Y、Z轴的旋转角，正值方向遵循右手定则。
  *
  * @typedef { Vec3 } 
  * @syscap SystemCapability.ArkUi.Graphics3D
