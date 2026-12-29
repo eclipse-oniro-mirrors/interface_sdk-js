@@ -729,7 +729,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @returns { Promise<void> } Promise对象，初始化扫描服务成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -741,7 +742,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @returns { Promise<void> } Promise对象，退出扫描服务成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -753,7 +755,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @returns { Promise<void> } Promise对象，开始发现扫描仪成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -766,7 +769,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - 要打开的扫描仪的ID，可以在startScannerDiscovery后通过scanDeviceFound回调获取。
      * @returns { Promise<void> } Promise对象，打开扫描仪成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -779,7 +783,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - 要关闭的扫描仪的ID，可以在startScannerDiscovery后通过scanDeviceFound回调获取。
      * @returns { Promise<void> } Promise对象，关闭扫描仪成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -792,7 +797,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - 扫描仪的ID，可以在startScannerDiscovery后通过scanDeviceFound回调获取。
      * @returns { Promise<ScannerParameter[]> } Promise对象，获取扫描仪参数成功时resolve并返回扫描仪参数数组，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -807,7 +813,8 @@ declare namespace scan {
      * @param { int } optionIndex - 要设置的选项的索引，可通过getScannerParameter()获取。
      * @param { ScannerOptionValue } value - 要设置的扫描仪选项值，包含值类型（valueType）及对应的数值（numValue）、字符串值（strValue）或布尔值（boolValue）。
      * @returns { Promise<void> } Promise对象，设置扫描仪参数成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -821,7 +828,8 @@ declare namespace scan {
      * @param { string } scannerId - 扫描仪的ID，可以在startScannerDiscovery后通过scanDeviceFound回调获取。
      * @param { int } optionIndex - 要设置为自动的选项的索引，可通过getScannerParameter()获取。
      * @returns { Promise<void> } Promise对象，设置扫描选项为自动模式成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -835,7 +843,8 @@ declare namespace scan {
      * @param { string } scannerId - 要获取当前设置的扫描仪的ID，可以在startScannerDiscovery后通过scanDeviceFound回调获取。
      * @param { int } optionIndex - 要获取的选项的索引，可通过getScannerParameter()获取。
      * @returns { Promise<ScannerOptionValue> } Promise对象，获取当前扫描仪设置成功时resolve并返回扫描仪选项值，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -850,7 +859,8 @@ declare namespace scan {
      * @param { string } scannerId - 扫描仪的ID，可以在startScannerDiscovery后通过scanDeviceFound回调获取。
      * @param { boolean } batchMode - 是否使用批处理模式。true表示使用批处理模式，可连续扫描多页文档；false表示不使用批处理模式，仅扫描单页。
      * @returns { Promise<void> } Promise对象，开始扫描成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -863,7 +873,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - 扫描仪的ID，可以在startScannerDiscovery后通过scanDeviceFound回调获取。
      * @returns { Promise<void> } Promise对象，取消扫描成功时resolve，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -876,7 +887,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { string } scannerId - 扫描仪的ID，可以在startScannerDiscovery后通过scanDeviceFound回调获取。
      * @returns { Promise<PictureScanProgress> } Promise对象，获取图片扫描进度成功时resolve并返回图片扫描进度信息，失败时reject。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      * @since 23 static
@@ -890,8 +902,9 @@ declare namespace scan {
      * @param { string } uniqueId - 扫描仪的唯一ID，由调用方指定，用于标识待添加的扫描仪设备。
      * @param { ScannerDiscoveryMode } discoveryMode - 扫描仪的发现模式。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -906,8 +919,9 @@ declare namespace scan {
      * @param { string } uniqueId - 扫描仪的唯一ID，可通过getAddedScanners()获取或从scan.on('scanDeviceAdd')事件回调中获得。
      * @param { ScannerDiscoveryMode } discoveryMode - 扫描仪的发现模式，需与添加该扫描仪时使用的发现模式保持一致。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -920,8 +934,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @returns { Promise<ScannerDevice[]> } Promise对象。resolve返回已添加的扫描仪设备数组，reject表示获取扫描仪设备失败。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -935,7 +950,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { 'scanDeviceFound' } type - 事件类型。
      * @param { Callback<ScannerDevice> } callback - 回调函数，返回扫描仪设备发现信息。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      */
@@ -946,7 +962,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<ScannerDevice> } callback - 回调函数，返回扫描仪设备发现信息。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -958,7 +975,8 @@ declare namespace scan {
      * @permission ohos.permission.PRINT
      * @param { 'scanDeviceFound' } type - 事件类型。
      * @param { Callback<ScannerDevice> } [callback] - 需要取消注册的回调函数。若不传入，则取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      */
@@ -969,7 +987,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.PRINT
      * @param { Callback<ScannerDevice> } [callback] - 回调函数，返回扫描仪设备发现信息。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -982,7 +1001,8 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { 'scanDeviceSync' } type - 事件类型。
      * @param { Callback<ScannerSyncDevice> } callback - 回调函数，返回扫描仪设备同步信息。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      */
@@ -993,7 +1013,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerSyncDevice> } callback - 回调函数，返回扫描仪设备同步信息。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -1005,7 +1026,8 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { 'scanDeviceSync' } type - 事件类型。
      * @param { Callback<ScannerSyncDevice> } [callback] - 需要取消注册的回调函数。若不传入，则取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 20 dynamic
      */
@@ -1016,7 +1038,8 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerSyncDevice> } [callback] - 回调函数，返回扫描仪设备同步信息。
-     * @throws { BusinessError } 201 - Permission denied.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
      * @syscap SystemCapability.Print.PrintFramework
      * @since 23 static
      */
@@ -1028,8 +1051,9 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { 'scanDeviceAdd' } type - 事件类型。
      * @param { Callback<ScannerDevice> } callback - 扫描仪设备添加事件的回调函数，当有扫描仪设备添加时触发，返回添加的扫描仪设备信息。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -1041,8 +1065,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerDevice> } callback - 扫描仪设备添加事件的回调函数，当有扫描仪设备添加时触发，返回添加的扫描仪设备信息。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 23 static
@@ -1055,8 +1080,9 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { 'scanDeviceAdd' } type - 事件类型。
      * @param { Callback<ScannerDevice> } [callback] - 需要取消注册的回调函数。若不传入，则取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -1068,8 +1094,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerDevice> } [callback] - 需要取消注册的回调函数。若不传入，则取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 23 static
@@ -1082,8 +1109,9 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { 'scanDeviceDel' } type - 事件类型。
      * @param { Callback<ScannerDevice> } callback - 扫描仪设备删除事件的回调函数，当有扫描仪设备删除时触发，返回删除的扫描仪设备信息。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -1095,8 +1123,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerDevice> } callback - 扫描仪设备删除事件的回调函数，当有扫描仪设备删除时触发，返回删除的扫描仪设备信息。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 23 static
@@ -1109,8 +1138,9 @@ declare namespace scan {
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { 'scanDeviceDel' } type - 事件类型。
      * @param { Callback<ScannerDevice> } [callback] - 需要取消注册的回调函数。若不传入，则取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 20 dynamic
@@ -1122,8 +1152,9 @@ declare namespace scan {
      *
      * @permission ohos.permission.MANAGE_PRINT_JOB
      * @param { Callback<ScannerDevice> } [callback] - 需要取消注册的回调函数。若不传入，则取消调用方所有已注册的回调。
-     * @throws { BusinessError } 201 - Permission denied.
-     * @throws { BusinessError } 202 - Not system application.
+     * @throws { BusinessError } 201 - Permission verification failed.
+     *     The application does not have the permission required to call the API.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @syscap SystemCapability.Print.PrintFramework
      * @systemapi Hide this for inner system use.
      * @since 23 static
