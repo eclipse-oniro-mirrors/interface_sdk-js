@@ -156,7 +156,11 @@ export function checkFileHasAvailableByFileName(sourceFileName: string): boolean
       return false;
     }
 
-    const fileContent: string = fs.readFileSync(sourceFileName, { encoding: 'utf-8' });
+    // LSP态currentProgram是当前编辑文件的Program，但sourceFileName可能是import引用的其他项目文件路径。
+    // 不校验文件路径一致性会拿当前编辑文件的内容去判断另一个文件是否含@Available，导致误判并缓存固化。
+    const fileContent = (globalObject.currentProgram?.sourceFilePath === sourceFileName 
+      && globalObject.currentProgram?.sourceCode) 
+      || fs.readFileSync(sourceFileName, { encoding: 'utf-8' });
     const availableContentChecker = /@Available/.test(fileContent);
     fileAvailableCheckCache.set(sourceFileName, availableContentChecker);
     return availableContentChecker;

@@ -17,21 +17,41 @@ import { Plugins, PluginContext } from '../common/plugin-context';
 import { GlobalObject, ProjectConfig } from './utils/api_check_plugin_typedef';
 import { createOrCleanProjectConfig, readCardPageSet, readPermissions, readSyscapInfo, readSystemModules, creatApiCheckConfig } from './utils/api_check_plugin_utils';
 import { ApiCheckWrapperServiceHost } from './api-check-wrapper';
-import { getApiCheckWrapperServiceHost } from './src/api_check_config';
+import { getApiCheckWrapperServiceHost, clearJsDocNodeCheckConfigCache } from './src/api_check_config';
 import { checkApiExpression, WrapperApi } from './api-check-wrapper/src/api_check_wrapper';
 import { getGlobalMonitor, API_CHECK_PLUGIN_ENABLED } from './utils/performance_monitor';
 import { PERF } from './utils/perf_constants';
+import { availableNodeCheckConfigCache } from './utils/validators/available_decorator_utils';
 
 export let externalApiCheckPlugin = new Map();
+const externalCheckersByConfig = new WeakMap<ProjectConfig, typeof externalApiCheckPlugin>();
 export let fileAvailableCheckCache: Map<string, boolean> = new Map<string, boolean>();
 export let fileApiAvailableCheckCache: Map<string, boolean> = new Map<string, boolean>();
 export let suppressWarningsCheckPlugin = new Map();
 
 /**
+ * 检测当前是否为LSP编辑态，LSP宿主通过isCoding()标识。
+ */
+function checkLspMode(context: PluginContext): void {
+  const pluginContext = context as PluginContext & { isCoding?: () => boolean };
+  if (typeof pluginContext.isCoding === 'function' && pluginContext.isCoding()) {
+    availableNodeCheckConfigCache.clear();
+    fileAvailableCheckCache.clear();
+    fileApiAvailableCheckCache.clear();
+    clearJsDocNodeCheckConfigCache();
+    suppressWarningsCheckPlugin.clear();
+    globalObject.isLspMode = true;
+  } else {
+    globalObject.isLspMode = false;
+  }
+}
+
+/**
  * 导出projectConfig作为全局变量
  */
 export const globalObject: GlobalObject = {
-  projectConfig: createOrCleanProjectConfig()
+  projectConfig: createOrCleanProjectConfig(),
+  isLspMode: false
 }
 
 /**
@@ -72,6 +92,7 @@ function apiCheckCallback(this: PluginContext): void {
       Object.assign(globalObject.projectConfig, currentProjectConfig);
       const ContextPtr = WrapperApi.arktsGlobal.compilerContext?.peer ?? this.getContextPtr();
       const apiCheckHost: ApiCheckWrapperServiceHost = getApiCheckWrapperServiceHost();
+      checkLspMode(this);
 
       monitor.start(PERF.CHECK_EXPR);
       checkApiExpression(apiCheckHost, ContextPtr);
@@ -100,19 +121,24 @@ function apiCheckCallback(this: PluginContext): void {
  */
 export function initApiCheckConfig(projectConfig: ProjectConfig): void {
   if (projectConfig.initApiCheckTag) {
+    externalApiCheckPlugin = externalCheckersByConfig.get(projectConfig) ?? new Map();
     return;
   }
+  externalApiCheckPlugin = new Map();
   Object.assign(projectConfig, creatApiCheckConfig());
-  projectConfig.initApiCheckTag = true;
   readPermissions(projectConfig);
   readCardPageSet(projectConfig);
   readSystemModules(projectConfig);
   readSyscapInfo(projectConfig);
+  externalCheckersByConfig.set(projectConfig, externalApiCheckPlugin);
+  projectConfig.initApiCheckTag = true;
 }
 
 function resetPlugins(): void {
+  clearJsDocNodeCheckConfigCache();
   externalApiCheckPlugin = new Map();
   fileAvailableCheckCache = new Map();
   fileApiAvailableCheckCache = new Map();
   suppressWarningsCheckPlugin = new Map();
+  globalObject.isLspMode = false;
 }

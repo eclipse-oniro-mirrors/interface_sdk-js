@@ -102,8 +102,8 @@ declare class LinkedList<T> {
   /**
    * Inserts an element at the specified position in this LinkedList.
    *
-   * @param { int } index - Index of the position where the element is to be inserted. The value must be less than or
-   *     equal to int32_max, that is, 2147483647.
+   * @param { int } index - Index of the position where the element is to be inserted. The value can range from 0 to
+   *     LinkedList.length, and must be less than or equal to int32_max, that is, 2147483647.
    * @param { T } element - Target element.
    * @throws { BusinessError } 10200011 - The insert method cannot be bound.
    * @throws { BusinessError } 10200001 - The value of index is out of range.
@@ -222,9 +222,10 @@ declare class LinkedList<T> {
   /**
    * Searches for an element based on its index and then removes it.
    *
-   * @param { number } index - Position index of the target element. The value must be less than or equal to int32_max,
-   *     that is, 2147483647.
-   * @returns { T } Element removed. If the element does not exist, **undefined** is returned.
+   * @param { number } index - Position index of the target element. The value range is [0, LinkedList.length-1], and
+   *     must be less than or equal to int32_max, that is, 2147483647.
+   * @returns { T } Returns the removed element. If the element is **undefined**, **undefined** is returned; if the
+   *     element is **null**, **null** is returned.
    * @throws { BusinessError } 10200011 - The removeByIndex method cannot be bound.
    * @throws { BusinessError } 10200001 - The value of index is out of range.
    * @syscap SystemCapability.Utils.Lang
@@ -340,10 +341,11 @@ declare class LinkedList<T> {
   /**
    * Replaces an element at the specified position in this LinkedList with a given element.
    *
-   * @param { int } index - Position index of the target element. The value must be less than or equal to int32_max,
-   *     that is, 2147483647.
+   * @param { int } index - Position index of the target element. The value range is [0, LinkedList.length-1], and
+   *     must be less than or equal to int32_max, that is, 2147483647.
    * @param { T } element - Element to be used for replacement.
-   * @returns { T } New element. If the element is empty, **undefined** is returned.
+   * @returns { T } Returns the replaced element. If the element is **undefined**, **undefined** is returned; if the
+   *     element is **null**, **null** is returned.
    * @throws { BusinessError } 10200011 - The set method cannot be bound.
    * @throws { BusinessError } 10200001 - The value of index is out of range.
    * @throws { BusinessError } 10200010 - Container is empty. [since 23] [staticonly]

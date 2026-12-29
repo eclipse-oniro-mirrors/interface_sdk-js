@@ -4835,8 +4835,6 @@ declare namespace image {
    * @param { AllocatorType } [allocatorType] Indicate which memory type will be used by the returned PixelMap.
    * @returns { Promise<PixelMap> } A Promise instance used to return the PixelMap object.
    * @throws { BusinessError } 7600201 - Unsupported operation.
-   * @throws { BusinessError } 7600301 - Memory alloc failed.
-   * @throws { BusinessError } 7600302 - Memory copy failed.
    * @syscap SystemCapability.Multimedia.Image.Core
    * @since 20 dynamic
    * @since 23 static
@@ -4855,8 +4853,6 @@ declare namespace image {
    * @param { AllocatorType } [allocatorType] Indicate which memory type will be used by the returned PixelMap.
    * @returns { PixelMap } Returns the instance if the operation is successful;Otherwise, return undefined.
    * @throws { BusinessError } 7600201 - Unsupported operation.
-   * @throws { BusinessError } 7600301 - Memory alloc failed.
-   * @throws { BusinessError } 7600302 - Memory copy failed.
    * @syscap SystemCapability.Multimedia.Image.Core
    * @since 20 dynamic
    * @since 23 static
@@ -4912,7 +4908,6 @@ declare namespace image {
    * @param { AllocatorType } [allocatorType] Indicate which memory type will be used by the returned PixelMap.
    * @returns { PixelMap } Returns the instance if the operation is successful;Otherwise, return undefined.
    * @throws { BusinessError } 7600201 - Unsupported operation.
-   * @throws { BusinessError } 7600301 - Memory alloc failed.
    * @syscap SystemCapability.Multimedia.Image.Core
    * @since 20 dynamic
    * @since 23 static
@@ -6062,7 +6057,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
 
     /**
      * Writes pixel data in the specified pixel format from a buffer to a certain area of the PixelMap.
-     * The supported source pixel formats are RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
+     * This API supports PixelMap with the following pixel formats: BGRA_8888, RGBA_8888, ARGB_8888, RGB_888, RGB_565,
+     * RGBA_F16, and RGBA_1010102.
      *
      * The value of PositionArea.stride must be greater than or equal to PositionArea.region.size.width multiplied by
      * the number of bytes per pixel of sourcePixelFormat. The minimum required buffer size is calculated as follows:
@@ -6072,7 +6068,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { PositionArea } area - Area of the PixelMap to write the data.
      *     Data will be copied from PositionArea.pixels to the PixelMap.
      * @param { PixelMapFormat } sourcePixelFormat - Pixel format of the source data.
-     *     The supported values are RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
+     *     The supported values are BGRA_8888, RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 7600104 - Failed to get image data.
      *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
@@ -6093,7 +6089,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
 
     /**
      * Writes pixel data in the specified pixel format from a buffer to a certain area of the PixelMap.
-     * The supported source pixel formats are RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
+     * This API supports PixelMap with the following pixel formats: BGRA_8888, RGBA_8888, ARGB_8888, RGB_888, RGB_565,
+     * RGBA_F16, and RGBA_1010102.
      *
      * The value of PositionArea.stride must be greater than or equal to PositionArea.region.size.width multiplied by
      * the number of bytes per pixel of sourcePixelFormat. The minimum required buffer size is calculated as follows:
@@ -6104,7 +6101,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { PositionArea } area - Area of the PixelMap to write the data.
      *     Data will be copied from PositionArea.pixels to the PixelMap.
      * @param { PixelMapFormat } sourcePixelFormat - Pixel format of the source data.
-     *     The supported values are RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
+     *     The supported values are BGRA_8888, RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
      * @throws { BusinessError } 7600104 - Failed to get image data.
      *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
@@ -6237,7 +6234,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
 
     /**
      * Writes pixel data in the specified pixel format from a buffer to the entire PixelMap.
-     * The supported source pixel formats are RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
+     * This API supports PixelMap with the following pixel formats: BGRA_8888, RGBA_8888, ARGB_8888, RGB_888, RGB_565,
+     * RGBA_F16, and RGBA_1010102.
      *
      * Source rows must be tightly packed without row padding. The minimum required buffer size is the PixelMap width
      * multiplied by the PixelMap height and the number of bytes per pixel of sourcePixelFormat. To write source data
@@ -6245,7 +6243,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { ArrayBuffer } src - Buffer that contains the source pixel data.
      * @param { PixelMapFormat } sourcePixelFormat - Pixel format of the source data.
-     *     The supported values are RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
+     *     The supported values are BGRA_8888, RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
      * @returns { Promise<void> } Promise that returns no value.
      * @throws { BusinessError } 7600104 - Failed to get image data.
      *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
@@ -6265,7 +6263,8 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
 
     /**
      * Writes pixel data in the specified pixel format from a buffer to the entire PixelMap.
-     * The supported source pixel formats are RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
+     * This API supports PixelMap with the following pixel formats: BGRA_8888, RGBA_8888, ARGB_8888, RGB_888, RGB_565,
+     * RGBA_F16, and RGBA_1010102.
      *
      * Source rows must be tightly packed without row padding. The minimum required buffer size is the PixelMap width
      * multiplied by the PixelMap height and the number of bytes per pixel of sourcePixelFormat. To write source data
@@ -6274,7 +6273,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { ArrayBuffer } src - Buffer that contains the source pixel data.
      * @param { PixelMapFormat } sourcePixelFormat - Pixel format of the source data.
-     *     The supported values are RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
+     *     The supported values are BGRA_8888, RGBA_8888, RGB_888, RGB_565, and RGBA_F16.
      * @throws { BusinessError } 7600104 - Failed to get image data.
      *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
@@ -6348,10 +6347,13 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
     writeBufferToPixelsSync(src: ArrayBuffer): void;
 
     /**
-     * Convert pixelmap to standard dynamic range.
+     * Converts HDR image content to SDR image content. Use Promise asynchronous callback.
      *
-     * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an error message is returned.
-     * @throws { BusinessError } 62980137 - Invalid image operation.
+     * @returns { Promise<void> } Promise object. No result is returned.
+     * @throws { BusinessError } 62980137 - Invalid image operation. Possible reasons:
+     *     1.The current PixelMap is not an HDR image. 2.The image memory is not of DMA allocation type.
+     *     3.The PixelMap format is ASTC or Y8. 4.The PixelMap is no longer editable.
+     *     5.Insufficient system memory. 6.Internal data exception in the PixelMap.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 12 dynamic
      * @since 23 static
@@ -6632,14 +6634,18 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { double } y - The scale ratio of height. Unit: Percentage.
      * @param { AntiAliasingLevel } [level] - The anti-aliasing algorithm to be used. Default value: NONE.
      * @returns { Promise<void> } A Promise that resolves when the operation completes.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is 0.
+     *     <br>2. x or y is not a finite value in the float range.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -6655,14 +6661,18 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { double } x - The scale ratio of width. Unit: Percentage.
      * @param { double } y - The scale ratio of height. Unit: Percentage.
      * @param { AntiAliasingLevel } [level] - The anti-aliasing algorithm to be used. Default value: NONE.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is 0.
+     *     <br>2. x or y is not a finite value in the float range.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -6777,8 +6787,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { double } y - Scale factor of the height.
      * @param { AntiAliasingLevel } level - Anti-aliasing level. The default value is **AntiAliasingLevel.NONE**.
      * @returns { Promise<PixelMap> } Promise used to return the PixelMap object.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
+     *     <br>4. The PixelMap format is not supported.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 18 dynamic
@@ -6794,8 +6807,11 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { double } y - Scale factor of the height.
      * @param { AntiAliasingLevel } level - Anti-aliasing level. The default value is **AntiAliasingLevel.NONE**.
      * @returns { PixelMap } PixelMap object. If the operation fails, an error is thrown.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified.
+     *     <br>2. Incorrect parameter types.
+     *     <br>3. Parameter verification failed.
+     *     <br>4. The PixelMap format is not supported.
      * @throws { BusinessError } 501 - Access denied because the resource is occupied by another thread.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 18 dynamic
@@ -6809,14 +6825,25 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { double } x - The distance in pixels to move in the horizontal direction. Unit: px.
      * @param { double } y - The distance in pixels to move in the vertical direction. Unit: px.
      * @returns { Promise<void> } A Promise that resolves when the operation completes.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is not a finite value in the float range.
+     *     <br>2. In YUV or ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0.
+     *     <br>3. In ASTC format, the parameters cause the width or height after translation to be beyond the
+     *     int32 range.
+     *     <br>4. In YUV format, x and y are both 0 after the fractional part is discarded, or the width or
+     *     height after translation exceeds one quarter of the maximum int32 value.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
+     *     <br>3. In non-YUV, non-ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0, or beyond the int32 range.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -6831,14 +6858,25 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { double } x - The distance in pixels to move in the horizontal direction. Unit: px.
      * @param { double } y - The distance in pixels to move in the vertical direction. Unit: px.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes:
+     *     <br>1. x or y is not a finite value in the float range.
+     *     <br>2. In YUV or ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0.
+     *     <br>3. In ASTC format, the parameters cause the width or height after translation to be beyond the
+     *     int32 range.
+     *     <br>4. In YUV format, x and y are both 0 after the fractional part is discarded, or the width or
+     *     height after translation exceeds one quarter of the maximum int32 value.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
+     *     <br>3. In non-YUV, non-ASTC formats, the parameters cause the width or height after translation to be
+     *     less than or equal to 0, or beyond the int32 range.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -6914,14 +6952,17 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { double } angle - The rotation angle in degrees. Unit: Degree.
      * @returns { Promise<void> } A Promise that resolves when the operation completes.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     *     Possible cause: angle is not a finite value in the float range.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -6937,14 +6978,17 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * Note: YUV format PixelMaps only support rotation angles that are multiples of 90 degrees.
      *
      * @param { double } angle - The rotation angle in degrees. Unit: Degree.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
      * @throws { BusinessError } 7600206 - Invalid parameter.
-     * @throws { BusinessError } 7600301 - Failed to allocate memory.
-     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     *     Possible cause: angle is not a finite value in the float range.
+     * @throws { BusinessError } 7600301 - Failed to allocate memory. Possible causes:
+     *     <br>1. The resulting PixelMap occupies too much memory.
+     *     <br>2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @crossplatform
@@ -7010,8 +7054,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { boolean } horizontal - Whether to flip horizontally.
      * @param { boolean } vertical - Whether to flip vertically.
      * @returns { Promise<void> } A Promise that resolves when the operation completes.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
@@ -7031,8 +7076,9 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { boolean } horizontal - Whether to flip horizontally.
      * @param { boolean } vertical - Whether to flip vertically.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
@@ -7112,12 +7158,15 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { Region } region - The region to crop.
      * @returns { Promise<void> } A Promise that resolves when the operation completes.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
+     *     <br>3. In ASTC format, the specified region is invalid or out of range of the current PixelMap.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600204 - The specified region is invalid or out of range.
+     * @throws { BusinessError } 7600204 - In non-ASTC formats, the specified region is invalid or out of
+     *     the range of the current PixelMap.
      * @throws { BusinessError } 7600301 - Failed to allocate memory.
      *     Possible causes: 1. Failed to process pixel data. 2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -7133,12 +7182,15 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * Crops the PixelMap.
      *
      * @param { Region } region - The region to crop.
-     * @throws { BusinessError } 7600104 - Failed to get image data.
-     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessError } 7600104 - Failed to get image data. Possible causes:
+     *     <br>1. Internal data is corrupted. Please check the logs for detailed information.
+     *     <br>2. The PixelMap format is not supported.
+     *     <br>3. In ASTC format, the specified region is invalid or out of range of the current PixelMap.
      * @throws { BusinessError } 7600105 - The PixelMap has been released.
      * @throws { BusinessError } 7600106 - The PixelMap has been passed to another thread.
      * @throws { BusinessError } 7600201 - Unsupported operation because the PixelMap is locked.
-     * @throws { BusinessError } 7600204 - The specified region is invalid or out of range.
+     * @throws { BusinessError } 7600204 - In non-ASTC formats, the specified region is invalid or out of
+     *     the range of the current PixelMap.
      * @throws { BusinessError } 7600301 - Failed to allocate memory.
      *     Possible causes: 1. Failed to process pixel data. 2. The system is out of memory.
      * @syscap SystemCapability.Multimedia.Image.Core
@@ -7209,6 +7261,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @returns { colorSpaceManager.ColorSpaceManager } Color space obtained.
      * @throws { BusinessError } 62980101 - The image data is abnormal.
      * @throws { BusinessError } 62980103 - The image data is not supported.
+     *     Possible cause: No color space is set for the PixelMap.
      * @throws { BusinessError } 62980115 - Invalid image parameter.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @crossplatform [since 11]
@@ -7542,10 +7595,19 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { double } y - Scale factor of the height. It must not be **0**.
      * @param { AntiAliasingLevel } [level] - Anti-aliasing level. Default value: **NONE**.
      * @returns { PixelMap } PixelMap object. If the operation fails, an error is thrown.
-     * @throws { BusinessError } 7600201 - The PixelMap has been released.
-     * @throws { BusinessError } 7600204 - Invalid region.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap has been released.
+     *     <br>2. The PixelMap is used across threads.
+     *     <br>3. The number of arguments is invalid, or x, y, or level is invalid.
+     * @throws { BusinessError } 7600204 - Invalid region. Possible causes:
+     *     <br>1. The specified region is invalid or cannot be cropped from the source PixelMap.
+     *     <br>2. The PixelMap has been locked.
+     *     <br>3. The crop operation fails, for example because memory allocation for the crop operation
+     *     fails or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
-     * @throws { BusinessError } 7600301 - Memory alloc failed.
+     * @throws { BusinessError } 7600301 - Memory allocation, data copying, or size validation failed when
+     *     creating the copy of the source PixelMap (for example, the byte count exceeds the upper limit, or
+     *     copying the pixel data fails).
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 22 dynamic
      * @since 23 static
@@ -7561,10 +7623,19 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { double } y - Scale factor of the height. It must not be **0**.
      * @param { AntiAliasingLevel } [level] - Anti-aliasing level. Default value: **NONE**.
      * @returns { Promise<PixelMap> } Promise used to return the PixelMap object.
-     * @throws { BusinessError } 7600201 - The PixelMap has been released.
-     * @throws { BusinessError } 7600204 - Invalid region.
+     * @throws { BusinessError } 7600201 - Unsupported operation. Possible causes:
+     *     <br>1. The PixelMap has been released.
+     *     <br>2. The PixelMap is used across threads.
+     *     <br>3. The number of arguments is invalid, or x, y, or level is invalid.
+     * @throws { BusinessError } 7600204 - Invalid region. Possible causes:
+     *     <br>1. The specified region is invalid or cannot be cropped from the source PixelMap.
+     *     <br>2. The PixelMap has been locked.
+     *     <br>3. The crop operation fails, for example because memory allocation for the crop operation
+     *     fails or pixel format conversion fails.
      * @throws { BusinessError } 7600205 - Unsupported memory format or pixel format.
-     * @throws { BusinessError } 7600301 - Memory alloc failed.
+     * @throws { BusinessError } 7600301 - Memory allocation, data copying, or size validation failed when
+     *     creating the copy of the source PixelMap (for example, the byte count exceeds the upper limit, or
+     *     copying the pixel data fails).
      * @syscap SystemCapability.Multimedia.Image.Core
      * @since 22 dynamic
      * @since 23 static
@@ -13851,7 +13922,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { XMPNamespace } xmpNamespace - The xmp namespace.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Invalid namespace format.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Invalid namespace format.
      *     2. The uri is already registered. 3. The prefix is already registered.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -13867,7 +13938,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } [value] - The specified value. If this parameter is not specified, the default value is empty.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid. 3. The path does not match the type. 4. The value is invalid for the type.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -13880,7 +13951,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *
      * @param { string } path - The specified path of the target XMP tag.(e.g., "dc:title").
      * @returns { Promise<XMPTag | null> } Promise used to return the XMP tag.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -13894,7 +13965,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } path - The specified path of the target XMP tag.(e.g., "dc:title").
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The path syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -13910,7 +13981,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { string } [rootPath] - Enumerate root path. If this parameter is not specified, the default value is root
      *     path.
      * @param { XMPEnumerateOptions } [options] - XMP enumerate option.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The rootPath syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -13929,7 +14000,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      *     path.
      * @param { XMPEnumerateOptions } [options] - XMP enumerate option.
      * @returns { Promise<Record<string, XMPTag>> } A Promise instance used to return all XMP tags.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. Namespace is not registered.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. Namespace is not registered.
      *     2. The rootPath syntax is invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
@@ -13943,7 +14014,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @param { ArrayBuffer } buffer - blob data.
      * @returns { Promise<void> } A Promise instance used to return the operation result. If the operation fails, an
      * error message is returned.
-     * @throws { BusinessError } 7600206 - Invalid argument. Possible causes: 1. The buffer is empty or invalid.
+     * @throws { BusinessError } 7600206 - Invalid parameter. Possible causes: 1. The buffer is empty or invalid.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
      * @since 26.0.0 dynamic&static

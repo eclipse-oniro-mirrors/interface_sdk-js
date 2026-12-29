@@ -1683,6 +1683,7 @@ declare namespace distributedDeviceManager {
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
      *     required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 11600101 - Failed to execute the function.
      * @throws { BusinessError } 11600102 - Failed to obtain service.
      * @throws { BusinessError } 11600106 - Get data from cloud fail.
      * @syscap SystemCapability.DistributedHardware.DeviceManager
@@ -1754,6 +1755,7 @@ declare namespace distributedDeviceManager {
      * @throws { BusinessError } 201 - Permission verification failed.
      *     The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 11600101 - Failed to execute the function.
      * @throws { BusinessError } 11600102 - Failed to obtain service.
      * @throws { BusinessError } 11600106 - Failed to get data from the cloud.
      * @throws { BusinessError } 11600107 - A login account is required.

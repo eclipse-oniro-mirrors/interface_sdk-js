@@ -14,8 +14,8 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
 
 /**
@@ -273,7 +273,7 @@ interface DatePickerInterface {
 
 /**
  * 除支持[通用属性]{@link CommonMethod}外，还支持以下属性：
- * 
+ *
  * 除支持[通用事件]{@link CommonMethod}外，还支持以下事件：
  *
  * @extends CommonMethod [since 8 - 10]
@@ -331,6 +331,8 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
   /**
    * 设置边缘项（以选中项为基准向上或向下的第二项）的文本样式。
    *
+   * 若选中项向上或向下的可视项数低于两项，则该方向无对应边缘项。
+   *
    * @param { PickerTextStyle } value - 边缘项的文本颜色、字号、字体粗细。
    *     <br>默认值：
    *     <br>{
@@ -353,6 +355,8 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
    * 设置边缘项（以选中项为基准向上或向下的第二项）的文本样式。与
    * [disappearTextStyle<sup>10+</sup>]{@link DatePickerAttribute#disappearTextStyle(value: PickerTextStyle)}相比，
    * style参数新增了对undefined类型的支持。
+   *
+   * 若选中项向上或向下的可视项数低于两项，则该方向无对应边缘项。
    *
    * @param { Optional<PickerTextStyle> } style - 边缘项的文本颜色、字号、字体粗细。
    *     <br>默认值：
@@ -521,6 +525,8 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
   /**
    * 设置表冠灵敏度。
    *
+   * 用于穿戴设备圆形屏幕。组件响应表冠事件前需要先获取焦点。
+   *
    * @param { Optional<CrownSensitivity> } sensitivity - 表冠响应灵敏度。
    *     <br>默认值：CrownSensitivity.MEDIUM，响应速度适中。
    * @returns { DatePickerAttribute }
@@ -534,6 +540,9 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
 
   /**
    * 设置是否开启触控反馈。
+   *
+   * 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限，配置如下：
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @param { Optional<boolean> } enable - 设置是否开启触控反馈。
    *     <br>- true：开启触控反馈。
@@ -583,7 +592,7 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
 declare interface LunarSwitchStyle {
   /**
    * 设置开关开启时开关的背景颜色。
-   * 
+   *
    * > 默认值：$r('sys.color.ohos_id_color_text_primary_actived')。
    *
    * @default $r('sys.color.ohos_id_color_text_primary_actived')
@@ -597,7 +606,7 @@ declare interface LunarSwitchStyle {
 
   /**
    * 设置开关未开启时开关的边框颜色。
-   * 
+   *
    * > 默认值：$r('sys.color.ohos_id_color_switch_outline_off')。
    *
    * @default $r('sys.color.ohos_id_color_switch_outline_off')
@@ -626,7 +635,7 @@ declare interface LunarSwitchStyle {
 
 /**
  * 日期选择器弹窗选项。
- * 
+ *
  * 继承自[DatePickerOptions]{@link DatePickerOptions}。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -839,7 +848,7 @@ declare interface DatePickerDialogOptions extends DatePickerOptions {
    * > <br>}
    * > <br>}
    *
-   * @default { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium } [since 11]
+   * @default { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium } } [since 11]
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1260,9 +1269,10 @@ declare interface DatePickerDialogOptions extends DatePickerOptions {
    *
    * > **系统接口：** 此接口为系统接口。
    *
-   * > **说明：** 当取值为 DISTORTION_AUTO 时，需设置[ImmersiveMaterial]{@link ImmersiveMaterial} 类型材质方可生效，
-   * > 并依据设备算力档位自动生效非线性效果（高中档算力设备生效，低档算力设备不生效）。非线性动画会增加渲染开销，建议在低端设备上谨慎使用。
-   * > 各枚举取值含义请参见[DistortionMode]{@link DistortionMode}。
+   * > **说明：** 当取值为 DISTORTION_AUTO 时，需设置
+   * > [ImmersiveMaterial]{@link ImmersiveMaterial} 类型材质方可生效，并依据设备算力档位和系统设置中的沉浸光感配置自动生效非线性效果。
+   * > 高算力设备在沉浸光感配置为强或均衡时生效，为弱时不生效；中算力和低算力设备均不生效。
+   * > 非线性动画会增加渲染开销，建议在低端设备上谨慎使用。各枚举取值含义请参见[DistortionMode]{@link DistortionMode}。
    *
    * @default DistortionMode.DISTORTION_AUTO
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1278,9 +1288,10 @@ declare interface DatePickerDialogOptions extends DatePickerOptions {
    *
    * > **系统接口：** 此接口为系统接口。
    *
-   * > **说明：** 当取值为 EDGELIGHT_AUTO 时，需设置[ImmersiveMaterial]{@link ImmersiveMaterial} 类型材质方可生效，
-   * > 并依据设备算力档位自动生效流光效果（高档算力设备生效，中低档算力设备不生效）。流光动画会增加渲染开销，建议在低端设备上谨慎使用。
-   * > 各枚举取值含义请参见[EdgeLightMode]{@link EdgeLightMode}。
+   * > **说明：** 当取值为 EDGELIGHT_AUTO 时，需设置
+   * > [ImmersiveMaterial]{@link ImmersiveMaterial} 类型材质方可生效，并依据设备算力档位和系统设置中的沉浸光感配置自动生效流光效果。
+   * > 高算力设备在沉浸光感配置为强或均衡时生效流光动画，为弱时不生效；中算力设备在沉浸光感配置为强时生效流光动画，为均衡或弱时不生效；低算力设备不生效。
+   * > 流光动画会增加渲染开销，建议在低端设备上谨慎使用。各枚举取值含义请参见[EdgeLightMode]{@link EdgeLightMode}。
    *
    * @default EdgeLightMode.EDGELIGHT_AUTO
    * @syscap SystemCapability.ArkUI.ArkUI.Full

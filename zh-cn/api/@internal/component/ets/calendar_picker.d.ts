@@ -14,8 +14,8 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
 
 /**
@@ -302,7 +302,7 @@ interface CalendarPickerInterface {
 
 /**
  * 除支持[通用属性]{@link CommonMethod}外，还支持以下属性：
- * 
+ *
  * 除支持[通用事件]{@link CommonMethod}，还支持以下事件：
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -462,9 +462,9 @@ declare class CalendarPickerAttribute extends CommonMethod<CalendarPickerAttribu
 
 /**
  * 日历选择器弹窗选项。
- * 
+ *
  * 继承自[CalendarOptions]{@link CalendarOptions}。
- * 
+ *
  * > **说明：**
  * >
  * > 在应用窗口缩小过程中，弹窗的宽度会被不断压缩，当缩小到一定程度时会导致其内容无法完整显示，保证CalendarPickerDialog内容能够完整显示的最小
@@ -802,9 +802,9 @@ declare interface CalendarDialogOptions extends CalendarOptions {
    * > **系统接口：** 此接口为系统接口。
    *
    * > **说明：** 当取值为 DISTORTION_AUTO 时，需设置
-   * > [ImmersiveMaterial]{@link ImmersiveMaterial}类型材质方可生效，并依据设备算力档位自动生效非线性效果（高中档算力设备生效，
-   * > 低档算力设备不生效）。非线性动画会增加渲染开销，建议在低端设备上谨慎使用。
-   * > 各枚举取值含义请参见[DistortionMode]{@link DistortionMode}。
+   * > [ImmersiveMaterial]{@link ImmersiveMaterial} 类型材质方可生效，并依据设备算力档位和系统设置中的沉浸光感配置自动生效非线性效果。
+   * > 高算力设备在沉浸光感配置为强或均衡时生效，为弱时不生效；中算力和低算力设备均不生效。
+   * > 非线性动画会增加渲染开销，建议在低端设备上谨慎使用。各枚举取值含义请参见[DistortionMode]{@link DistortionMode}。
    *
    * @default DistortionMode.DISTORTION_AUTO
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -821,8 +821,9 @@ declare interface CalendarDialogOptions extends CalendarOptions {
    * > **系统接口：** 此接口为系统接口。
    * >
    * > **说明：** 当取值为 EDGELIGHT_AUTO 时，需设置
-   * > [ImmersiveMaterial]{@link ImmersiveMaterial}类型材质方可生效，并依据设备算力档位自动生效流光效果（高档算力设备生效，
-   * > 中低档算力设备不生效）。流光动画会增加渲染开销，建议在低端设备上谨慎使用。各枚举取值含义请参见[EdgeLightMode]{@link EdgeLightMode}。
+   * > [ImmersiveMaterial]{@link ImmersiveMaterial} 类型材质方可生效，并依据设备算力档位和系统设置中的沉浸光感配置自动生效流光效果。
+   * > 高算力设备在沉浸光感配置为强或均衡时生效流光动画，为弱时不生效；中算力设备在沉浸光感配置为强时生效流光动画，为均衡或弱时不生效；低算力设备不生效。
+   * > 流光动画会增加渲染开销，建议在低端设备上谨慎使用。各枚举取值含义请参见[EdgeLightMode]{@link EdgeLightMode}。
    *
    * @default EdgeLightMode.EDGELIGHT_AUTO
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -835,6 +836,7 @@ declare interface CalendarDialogOptions extends CalendarOptions {
    * 设置日历选择器弹窗每周的起始日。
    *
    * 默认值：**CalendarFirstDayOfWeek.LOCAL**（跟随系统区域变化）。
+   *
    * @default CalendarFirstDayOfWeek.LOCAL
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

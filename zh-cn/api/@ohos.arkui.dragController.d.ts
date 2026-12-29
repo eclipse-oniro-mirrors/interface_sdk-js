@@ -130,7 +130,7 @@ declare namespace dragController {
   interface DragAction {
 
     /**
-     * 启动拖拽服务。使用Promise异步回调。
+     * 启动拖拽服务。适用于通过createDragAction创建DragAction对象后，主动发起多对象拖拽或自定义拖拽背板的场景。使用Promise异步回调。
      *
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 100001 - Internal handling failed.
@@ -317,7 +317,7 @@ declare namespace dragController {
   }
 
   /**
-   * 拖拽背板的对象，在OnDrop和OnDragEnd回调中使用不生效。
+   * 拖拽背板的对象，在onDrop和onDragEnd回调中使用不生效。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -328,9 +328,7 @@ declare namespace dragController {
   export class DragPreview {
 
     /**
-     * 设置背板蒙版颜色，在OnDrop和OnDragEnd回调中使用不生效，仅支持通过 
-     * [getDragPreview()]{@link @ohos.arkui.UIContext:DragController#getDragPreview}方法获取到的
-     * 对象上使用。
+     * 设置背板蒙版颜色，在onDrop和onDragEnd回调中使用不生效，仅支持通过 [getDragPreview()]{@link @ohos.arkui.UIContext:DragController#getDragPreview} 方法获取到的对象上使用。
      *
      * @param { ResourceColor } color - 背板蒙版颜色。
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -342,11 +340,9 @@ declare namespace dragController {
     setForegroundColor(color: ResourceColor): void;
 
     /**
-     * 设置背板蒙版颜色变化动效，在OnDrop和OnDragEnd回调中使用不生效，仅支持通过 
-     * [getDragPreview()]{@link @ohos.arkui.UIContext:DragController#getDragPreview}方法获取到的
-     * 对象上使用。
+     * 设置背板蒙版颜色变化动效，在onDrop和onDragEnd回调中使用不生效，仅支持通过 [getDragPreview()]{@link @ohos.arkui.UIContext:DragController#getDragPreview} 方法获取到的对象上使用。
      *
-     * @param { AnimationOptions } options - 动效参数。
+     * @param { AnimationOptions } options - 背板蒙版颜色变化的动效配置参数，用于设置动画持续时间、动画曲线等效果。
      * @param { function } handler - 用于修改背板蒙版颜色等属性的回调方法。
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -527,8 +523,6 @@ declare namespace dragController {
 
   /**
    * 定义拖拽的悬停检测状态的枚举类型。
-   * 默认系统配置下，如果没有触发CANCEL，状态报告如下：
-   * 保持Hover-->500ms-->BEGIN-->100ms-->UPDATE-->100ms-->UPDATE-->100ms-->UPDATE-->100ms-->END
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -583,8 +577,7 @@ declare namespace dragController {
   }
 
   /**
-   * 定义拖拽的悬停检测配置参数的接口。默认的配置参数通常已能满足需求。可以通过在绑定[onDragSpringLoading]{@link CommonMethod#onDragSpringLoading}时指定配置，或者通过在
-   * BEGIN状态期间使用[updateConfiguration]{@link dragController.SpringLoadingContext#updateConfiguration}方法动态修改的方式以自定义该配置参数。
+   * 定义拖拽的悬停检测配置参数的接口。默认的配置参数通常已能满足需求。可以在绑定[onDragSpringLoading]{@link CommonMethod#onDragSpringLoading}时指定配置，或者在BEGIN状态期间使用[updateConfiguration](#updateconfiguration20)方法动态修改该配置参数。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -640,7 +633,7 @@ declare namespace dragController {
   }
 
   /**
-   * 定义触发悬停检测时拖拽事件信息的接口。该接口提供了拖拽数据摘要和拖拽事件额外信息，应用程序可以据此决定是否响应悬停检测回调。
+   * 定义触发悬停检测时拖拽事件信息的接口。该接口提供了拖拽数据摘要和拖拽事件额外信息，应用可以据此决定是否响应悬停检测回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -674,7 +667,7 @@ declare namespace dragController {
   }
 
   /**
-   * 定义回调上下文信息的类，用于在悬停检测回调中传递给应用程序，使其能访问拖拽状态、动态刷新UI效果以及访问拖拽数据以确定是否处理拖拽操作。
+   * 定义回调上下文信息的类，用于在悬停检测回调中传递给应用，使其能访问拖拽状态、动态刷新UI效果以及访问拖拽数据以确定是否处理拖拽操作。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -729,7 +722,7 @@ declare namespace dragController {
     currentConfig?: DragSpringLoadingConfiguration;
 
     /**
-     * 终止后续的悬停检测。本方法不会触发CANCEL状态通知，应用程序需要在执行本方法时进行状态清理。
+     * 终止后续的悬停检测。该方法应在悬停检测回调中通过SpringLoadingContext对象调用。本方法不会触发CANCEL状态通知，应用需要在执行本方法时进行状态清理。
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -740,10 +733,9 @@ declare namespace dragController {
     abort(): void;
 
     /**
-     * 更新悬停检测的配置，仅在悬停检测状态为BEGIN时生效。应用程序通常在绑定[onDragSpringLoading]{@link CommonMethod#onDragSpringLoading}时设置悬停检测配置或使用默认配
-     * 置。该方法不会修改绑定时的原始配置，而是在后续悬停检测中更新动态的配置信息。请谨慎使用本方法，因为不同的拖拽数据类型可能需要不同的UX时间。
+     * 更新悬停检测的配置，仅在悬停检测状态为BEGIN时生效。应用通常在绑定[onDragSpringLoading]{@link CommonMethod#onDragSpringLoading}时设置悬停检测配置或使用默认配置。该方法不会修改绑定时的原始配置，而是在后续悬停检测中更新动态的配置信息。使用本方法时，应根据拖拽数据类型调整悬停检测相关时间配置，因为不同的拖拽数据类型可能需要不同的用户交互响应时间。
      *
-     * @param { DragSpringLoadingConfiguration } config - 悬停检测配置。
+     * @param { DragSpringLoadingConfiguration } config - 需要更新的悬停检测配置，用于动态设置进入BEGIN状态的静止时间、UPDATE通知间隔、通知次数和结束等待时间等，仅在悬停检测状态为BEGIN时生效。
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @crossplatform

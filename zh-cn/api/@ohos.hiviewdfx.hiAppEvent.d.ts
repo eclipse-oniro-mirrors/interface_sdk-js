@@ -122,7 +122,7 @@ declare namespace hiAppEvent {
 
   /**
    * 提供事件名称常量，包括系统事件名称常量和应用事件名称常量。
-   * <br>应用事件名称常量是为开发者在调用Write接口进行应用事件打点时预留的可选自定义事件名称。
+   * <br>应用事件名称常量是为开发者在调用write()接口进行应用事件打点时预留的可选自定义事件名称。
    *
    * @syscap SystemCapability.HiviewDFX.HiAppEvent
    * @crossplatform [since 19]
@@ -656,7 +656,7 @@ declare namespace hiAppEvent {
    *
    * > **说明：**
    * >
-   * > 从API版本26.0.0开始，configEventPolicy已支持本接口所有设置，推荐使用[configEventPolicy]{@link hiAppEvent.configEventPolicy}。
+   * > 从API版本26.0.0开始，configEventPolicy()已支持本接口所有设置，推荐使用[configEventPolicy]{@link hiAppEvent.configEventPolicy}。
    *
    * @param { string } name - 事件名称。
    * @param { Record<string, ParamType> } config - 事件自定义参数对象。参数名和参数值规格定义如下：
@@ -763,7 +763,7 @@ declare namespace hiAppEvent {
     /**
      * 类构造函数，用于创建订阅数据持有者实例。先通过[addWatcher]{@link hiAppEvent.addWatcher}添加事件观察者，再通过观察者名称关联到应用内已添加的观察者对象。
      *
-     * @param { string } watcherName - 已通过[addWatcher]{@link hiAppEvent.addWatcher}添加的事件观察者名称。若未通过addWatcher添加，则默认无数据。
+     * @param { string } watcherName - 已通过[addWatcher]{@link hiAppEvent.addWatcher}添加的事件观察者名称。若未通过addWatcher()添加，则默认无数据。
      * @syscap SystemCapability.HiviewDFX.HiAppEvent
      * @crossplatform [since 19]
      * @atomicservice [since 11]
@@ -787,7 +787,7 @@ declare namespace hiAppEvent {
     setSize(size: int): void;
 
     /**
-     * 设置每次取出的事件包的数据条数，优先级高于setSize，和setSize同时调用时仅setRow生效。
+     * 设置每次取出的事件包的数据条数，优先级高于setSize()，和setSize()同时调用时仅setRow()生效。
      *
      * @param { int } size - 事件条数，单位为条。取值范围(0, 2^31-1]，超出范围会抛异常。
      * @throws { BusinessError } 11104001 - Invalid size value. Possibly caused by the size value is less than or equal
@@ -803,9 +803,9 @@ declare namespace hiAppEvent {
     /**
      * 获取订阅事件。
      * 
-     * 系统根据setSize设置的数据大小阈值或setRow设置的条数来取出订阅事件数据，默认取1条订阅事件。当订阅事件数据全部被取出时返回null。
+     * 系统根据setSize()设置的数据大小阈值或setRow()设置的条数来取出订阅事件数据，默认取1条订阅事件。当订阅事件数据全部被取出时返回null。
      * 
-     * 当setRow和setSize同时调用时仅setRow生效。
+     * 当setRow()和setSize()同时调用时仅setRow()生效。
      *
      * @returns { AppEventPackage } 取出的事件包对象，订阅事件数据被全部取出后会返回null。
      * @syscap SystemCapability.HiviewDFX.HiAppEvent
@@ -818,11 +818,11 @@ declare namespace hiAppEvent {
     /**
      * 获取订阅事件。
      * 
-     * <br>系统根据 **setSize** 设置的数据大小阈值或
-     * **setRow** 设置的条数来取出订阅事件数据，默认取1条订阅事件。 
+     * <br>系统根据 **setSize()** 设置的数据大小阈值或
+     * **setRow()** 设置的条数来取出订阅事件数据，默认取1条订阅事件。
      * 当订阅事件数据全部被取出时返回null。
      * 
-     * <br>当 **setRow** 和 **setSize** 同时调用时仅 **setRow** 生效。
+     * <br>当 **setRow()** 和 **setSize()** 同时调用时仅 **setRow()** 生效。
      *
      * @returns { AppEventPackage | null } 取出的事件包对象，订阅事件数据被全部取出后
      *     会返回null。
@@ -1104,7 +1104,7 @@ declare namespace hiAppEvent {
   function setUserId(name: string, value: string): void;
 
   /**
-   * 获取通过setUserId接口设置的value值。
+   * 获取通过setUserId()接口设置的value值。
    *
    * @param { string } name - 用户ID的key。只能包含大小写字母、数字、下划线和 $，不能以数字开头，长度非空且不超过256个字符。
    * @returns { string } 用户ID的值。没有查到返回空字符串。
@@ -1138,7 +1138,7 @@ declare namespace hiAppEvent {
   function setUserProperty(name: string, value: string): void;
 
   /**
-   * 获取通过setUserProperty接口设置的value值。
+   * 获取通过setUserProperty()接口设置的value值。
    *
    * @param { string } name - 用户属性的key。只能包含大小写字母、数字、下划线和 $，不能以数字开头，长度非空且不超过256个字符。
    * @returns { string } 用户属性的值。没有查到返回空字符串。

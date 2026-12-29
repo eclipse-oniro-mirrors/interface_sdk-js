@@ -740,9 +740,10 @@ declare namespace drm {
     /**
      * 判断设备是否支持指定的DRM解决方案、媒体类型及内容保护级别。
      *
-     * @param { string } name - DRM解决方案名称。可通过[getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems}接口获取设备支持的DRM解决方案名称，如"com.clearplay.drm"。
+     * @param { string } name - DRM解决方案名称。可通过[getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems}接口
+     *     获取设备支持的DRM解决方案名称，如"com.clearplay.drm"。名称长度需在1-256字节范围内，超出范围时会抛出401异常。
      * @param { string } mimeType - 媒体类型，支持的媒体类型取决于DRM解决方案。
-     * @param { ContentProtectionLevel } level - 内容保护级别，用于指定DRM内容的安全保护程度，不同级别对应不同的解密能力和安全要求。
+     * @param { ContentProtectionLevel } level - 内容保护级别，用于指定DRM内容的安全保护程度，不同级别对应不同的解密能力和安全要求。取值范围为[0, 4]，超出范围时会抛出401异常。
      * @returns { boolean } 返回是否支持指定的DRM解决方案、媒体类型以及内容保护级别。当name、mimeType和level都支持时返回true，否则返回false。
      * @throws { BusinessError } 401 - The parameter check failed. Possibly because:
      *     1.Mandatory parameters are left unspecified. 2.Incorrect parameter types.
@@ -759,7 +760,8 @@ declare namespace drm {
     /**
      * 判断设备是否支持指定的DRM解决方案及媒体类型。
      *
-     * @param { string } name - DRM解决方案名称。从API版本12开始，可通过[getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems}接口获取设备支持的DRM解决方案名称，如"com.clearplay.drm"。
+     * @param { string } name - DRM解决方案名称。从API版本12开始，可通过[getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems}接口
+     *     获取设备支持的DRM解决方案名称，如"com.clearplay.drm"。名称长度需在1-256字节范围内，超出范围时会抛出401异常。
      * @param { string } mimeType - 媒体类型，支持的媒体类型取决于DRM解决方案，如：video/avc、video/hevc。
      * @returns { boolean } 返回是否支持指定的DRM解决方案及媒体类型。当name和mimeType都支持时返回true，否则返回false。
      * @throws { BusinessError } 401 - The parameter check failed. Possibly because:
@@ -777,11 +779,12 @@ declare namespace drm {
     /**
      * 判断设备是否支持指定的DRM解决方案。
      *
-     * @param { string } name - DRM解决方案名称，长度不超过4096字节。可通过[getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems}接口获取设备支持的DRM解决方案名称，如"com.clearplay.drm"。
+     * @param { string } name - DRM解决方案名称。可通过[getMediaKeySystems]{@link @ohos.multimedia.drm:drm.getMediaKeySystems}接口
+     *     获取设备支持的DRM解决方案名称，如"com.clearplay.drm"。名称长度需在1-256字节范围内，超出范围时会抛出401异常。
      * @returns { boolean } 返回是否支持指定的DRM解决方案。true表示支持，false表示不支持。
      * @throws { BusinessError } 401 - The parameter check failed. Possibly because:
      *     1.Mandatory parameters are left unspecified. 2.Parameter verification failed,
-     *     the param name's length is zero or too big(exceeds 4096 Bytes).
+     *     the param name's length is zero or too big(exceeds 256 Bytes).
      * @throws { BusinessError } 24700101 - All unknown errors.
      * @throws { BusinessError } 24700201 - Fatal service error, for example, service died.
      * @syscap SystemCapability.Multimedia.Drm.Core
@@ -1347,7 +1350,7 @@ declare namespace drm {
       /**
        * 监听密钥过期事件。使用callback异步回调。
        *
-       * @param { function } callback - 回调函数，返回事件信息。
+       * @param { function } callback - 回调函数，返回事件信息。当许可证密钥过期时触发该回调。
        * @throws { BusinessError } 24700101 - All unknown errors.
        * @syscap SystemCapability.Multimedia.Drm.Core
        * @since 23 static
@@ -1397,7 +1400,7 @@ declare namespace drm {
       /**
        * 监听DRM解决方案自定义事件。使用callback异步回调。
        *
-       * @param { function } callback - 回调函数，返回事件信息。
+       * @param { function } callback - 回调函数，返回事件信息。当底层DRM插件自定义事件发生时触发该回调。
        * @throws { BusinessError } 24700101 - All unknown errors.
        * @syscap SystemCapability.Multimedia.Drm.Core
        * @since 23 static
@@ -1447,7 +1450,7 @@ declare namespace drm {
       /**
        * 监听密钥过期更新事件。使用callback异步回调。
        *
-       * @param { function } callback - 回调函数，返回事件信息。
+       * @param { function } callback - 回调函数，返回事件信息。当密钥过期需要更新的时候触发该回调。
        * @throws { BusinessError } 24700101 - All unknown errors.
        * @syscap SystemCapability.Multimedia.Drm.Core
        * @since 23 static

@@ -126,7 +126,7 @@ declare namespace hiAppEvent {
 
   /**
    * Provides event name constants, including system event name constants and application event name constants.
-   * <br>The application event name constants are optional custom event names reserved when you call Write for
+   * <br>The application event name constants are optional custom event names reserved when you call write() for
    * application event logging.
    *
    * @syscap SystemCapability.HiviewDFX.HiAppEvent
@@ -846,11 +846,11 @@ declare namespace hiAppEvent {
     /**
      * Obtains the subscription event.
      *
-     * The system obtains the subscription event data based on the data size threshold specified by **setSize** or the
-     * number of data records specified by **setRow**. By default, one subscription event data record is obtained. When
-     * all subscription event data is obtained, **null** is returned.
+     * The system obtains the subscription event data based on the data size threshold specified by **setSize()** or
+     * the number of data records specified by **setRow()**. By default, one subscription event data record is
+     * obtained. When all subscription event data is obtained, **null** is returned.
      *
-     * When **setRow** and **setSize** are called at the same time, only **setRow** takes effect.
+     * When **setRow()** and **setSize()** are called at the same time, only **setRow()** takes effect.
      *
      * @returns { AppEventPackage } Event package object. If all subscription event data has been retrieved, **null** is
      *     returned.
@@ -863,10 +863,10 @@ declare namespace hiAppEvent {
 
     /**
      * Obtains the subscription event.
-     * <br>The system obtains the subscription event data based on the data size threshold specified by setSize or the
-     * number of data records specified by setRow. By default, one subscription event data record is obtained. When all
-     * subscription event data is obtained, null is returned.
-     * <br>When setRow and setSize are called at the same time, only setRow takes effect.
+     * <br>The system obtains the subscription event data based on the data size threshold specified by setSize() or
+     * the number of data records specified by setRow(). By default, one subscription event data record is obtained.
+     * When all subscription event data is obtained, null is returned.
+     * <br>When setRow() and setSize() are called at the same time, only setRow() takes effect.
      *
      * @returns { AppEventPackage | null } Event package object. If all subscription event data has been retrieved,
      *      null is returned.
@@ -1170,7 +1170,7 @@ declare namespace hiAppEvent {
   function setUserId(name: string, value: string): void;
 
   /**
-   * Obtains the value set through **setUserId**.
+   * Obtains the value set through **setUserId()**.
    *
    * @param { string } name - Key of a user ID. The value is string that contains a maximum of 256 characters, including
    *     digits (0 to 9), letters (a to z)(A to Z), underscore (_), and dollar sign ($). It must not start with a digit.
@@ -1208,7 +1208,7 @@ declare namespace hiAppEvent {
   function setUserProperty(name: string, value: string): void;
 
   /**
-   * Obtains the value set through **setUserProperty**.
+   * Obtains the value set through **setUserProperty()**.
    *
    * @param { string } name - Key of a user property. The value is string that contains a maximum of 256 characters,
    *     including digits (0 to 9), letters (a to z)(A to Z), underscore (_), and dollar sign ($). It must not start

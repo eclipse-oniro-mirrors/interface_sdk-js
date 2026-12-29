@@ -375,6 +375,8 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
   /**
    * Sets the text style for edge items (the second item above or below the selected item).
    *
+   * If fewer than two items are visible above or below the selected item, there is no edge item in that direction.
+   *
    * @param { PickerTextStyle } value - Text color, font size, and font weight of the edge items.
    *     <br>Default value:
    *     <br>{
@@ -397,6 +399,8 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
    * Sets the text style for edge items (the second item above or below the selected item). Compared to
    * [disappearTextStyle<sup>10+</sup>]{@link DatePickerAttribute#disappearTextStyle(value: PickerTextStyle)}, this API
    * supports the **undefined** type for the **style** parameter.
+   *
+   * If fewer than two items are visible above or below the selected item, there is no edge item in that direction.
    *
    * @param { Optional<PickerTextStyle> } style - Text color, font size, and font weight of the edge items.
    *     <br>Default value:
@@ -575,6 +579,9 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
   /**
    * Sets the sensitivity to the digital crown rotation.
    *
+   * This attribute is intended for round screens on wearable devices. The component must obtain focus before
+   * responding to digital crown events.
+   *
    * @param { Optional<CrownSensitivity> } sensitivity - Crown response sensitivity.
    *     <br>Default value: **CrownSensitivity.MEDIUM**, indicating a moderate response speed.
    * @returns { DatePickerAttribute }
@@ -588,6 +595,10 @@ declare class DatePickerAttribute extends CommonMethod<DatePickerAttribute> {
 
   /**
    * Sets whether to enable haptic feedback.
+   *
+   * To enable haptic feedback, you must declare the following permission under **requestPermissions** in **module** in
+   * **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @param { Optional<boolean> } enable - Whether to enable haptic feedback.
    *     <br>- **true**: enable haptic feedback.
@@ -931,7 +942,7 @@ declare interface DatePickerDialogOptions extends DatePickerOptions {
    *
    * }**
    *
-   * @default { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium } [since 11]
+   * @default { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium } } [since 11]
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1390,10 +1401,12 @@ declare interface DatePickerDialogOptions extends DatePickerOptions {
    * **System API:** This is a system API.
    *
    * **Note:** When the value is **DISTORTION_AUTO**, the
-   * {@link ImmersiveMaterial} material type must be set
-   * for it to take effect, and the distortion effect is automatically applied based on the device computing power tier
-   * (effective on high- and mid-tier devices, not effective on low-tier devices). Distortion animation increases
-   * rendering overhead, so use it with caution on low-end devices. For the meaning of each enum value, see
+   * [ImmersiveMaterial]{@link ImmersiveMaterial} material type must be set
+   * for the effect to take effect, and the distortion effect is automatically applied based on the device performance
+   * tier and the immersive light sensation configuration in system settings. It takes effect on high-tier devices
+   * when the immersive light sensation configuration is Strong or Balanced, and does not take effect when it is Weak;
+   * it does not take effect on mid- and low-tier devices. Distortion animation increases rendering overhead, so use
+   * it with caution on low-end devices. For the meaning of each enum value, see
    * {@link DistortionMode}.
    *
    * @default DistortionMode.DISTORTION_AUTO
@@ -1412,10 +1425,13 @@ declare interface DatePickerDialogOptions extends DatePickerOptions {
    * **System API:** This is a system API.
    *
    * **Note:** When the value is **EDGELIGHT_AUTO**, the
-   * {@link ImmersiveMaterial} material type must be set
-   * for it to take effect, and the edge light effect is automatically applied based on the device computing power tier
-   * (effective on high-tier devices, not effective on mid- and low-tier devices). Edge light animation increases
-   * rendering overhead, so use it with caution on low-end devices. For the meaning of each enum value, see
+   * [ImmersiveMaterial]{@link ImmersiveMaterial} material type must be set
+   * for the effect to take effect, and the edge light effect is automatically applied based on the device performance
+   * tier and the immersive light sensation configuration in system settings. It takes effect on high-tier devices
+   * when the immersive light sensation configuration is Strong or Balanced, and does not take effect when it is Weak;
+   * it takes effect on mid-tier devices when the configuration is Strong, and does not take effect when it is
+   * Balanced or Weak; it does not take effect on low-tier devices. Edge light animation increases rendering overhead,
+   * so use it with caution on low-end devices. For the meaning of each enum value, see
    * {@link EdgeLightMode}.
    *
    * @default EdgeLightMode.EDGELIGHT_AUTO

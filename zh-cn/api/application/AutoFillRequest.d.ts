@@ -195,7 +195,8 @@ export interface FillRequestCallback {
    *
    * @param { FillResponse } response - 自动填充响应信息。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @systemapi
@@ -224,9 +225,8 @@ export interface FillRequestCallback {
    * @param { string } [fillContent] - 表示通知自动填充取消后，返回给输入法框架的填充内容。 [since 12]
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 16000050 - Internal error.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     <br>1.The input parameter is not valid parameter;
-   *     <br>2. Mandatory parameters are left unspecified. [since 12]
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @systemapi
    * @stagemodelonly
@@ -240,7 +240,8 @@ export interface FillRequestCallback {
    *
    * @param { AutoFillPopupConfig } autoFillPopupConfig - 气泡弹窗尺寸和位置信息。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - Mandatory parameters are left unspecified.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @systemapi

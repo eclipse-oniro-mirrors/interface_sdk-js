@@ -36,7 +36,8 @@ export declare interface WithEnvAttribute {
      * 设置作用域内的系统环境变量。当前正式支持的系统环境变量键为WritableEnvKey.FONT_SCALE、WritableEnvKey.DIRECTION。
      *
      * @param { WritableSystemEnvKey<T> } key - 系统环境变量键。当前正式支持WritableEnvKey.FONT_SCALE和WritableEnvKey.DIRECTION。
-     * @param { T } value - 系统环境变量值。value的类型T对应WritableSystemEnvKey<T>中的类型T。当key为WritableEnvKey.FONT_SCALE时，value类型为number；当key为WritableEnvKey.DIRECTION时，value类型为Direction。
+     * @param { T } value - 系统环境变量值。value的类型T对应WritableSystemEnvKey<T>中的类型T。当key为WritableEnvKey.FONT_SCALE时，
+     *     value类型为number；当key为WritableEnvKey.DIRECTION时，value类型为Direction。
      * @returns { WithEnvAttribute } WithEnvAttribute对象。
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
@@ -53,7 +54,7 @@ export declare interface WithEnvAttribute {
      * @stagemodelonly
      * @since 26.0.0 static
      */
-    customEnv<T>(key: CustomEnvKey<T>,  value: T): this;
+    customEnv<T>(key: CustomEnvKey<T>, value: T): this;
     /**
      * 设置WithEnv选项。
      *

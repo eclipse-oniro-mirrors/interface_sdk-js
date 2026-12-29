@@ -358,8 +358,8 @@ declare namespace userAuth {
      * @param { UserAuthType } authType - Authentication type. Currently, **FACE** and **FINGERPRINT** are supported.
      * @param { AuthTrustLevel } authTrustLevel - Authentication trust level.
      * @param { IUserAuthCallback } callback - Callback used to return the result.
-     * @returns { Uint8Array } Context ID, which is used as the input parameter of
-     *     [cancelAuth]{@link userAuth.UserAuth#cancelAuth}.
+     * @returns { Uint8Array }contextId, which is used as the input parameter of the
+     *     [cancelAuth]{@link userAuth.UserAuth#cancelAuth} interface for canceling authentication.
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @since 8 dynamiconly
      * @deprecated since 9
@@ -908,9 +908,10 @@ declare namespace userAuth {
     QUESTION_AUTH = 3,
 
     /**
-     * After the old password is used for authentication and the screen lock password is changed, the old password is
-     * discarded. If the user forgets the current password, the user can use the old password to complete the
-     * authentication. After the authentication succeeds, the lock screen password is reset.
+     * If you forget the current screen lock password, you can use the last screen lock password for authentication.
+     * After the authentication is successful, you can reset the screen lock password. After the password is reset
+     * successfully, the new password becomes invalid immediately and is deleted. The system retains only the latest
+     * password as the reset credential. Older passwords cannot be used for authentication or reset.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @systemapi Hide this for inner system use.
@@ -1358,33 +1359,29 @@ declare namespace userAuth {
    * helps applications determine whether the authentication capability is available before initiating authentication,
    * preventing unnecessary authentication failures. If the query is successful(no error is thrown), the authentication
    * capability is available. If an error is thrown, the application should
-   * Determine the specific cause based on the error code and take corresponding measures.
+   * Determine the cause based on the error code and take corresponding measures.
    *
-   * Error code return sequence description:
+   *** Note: **
    *
    * If the corresponding executor is not registered, the system does not support the authentication capability and
    * returns 12500005.
-   *
    * If the corresponding executor has been registered, the function is not disabled, but the authentication security
    * level is lower than that specified by the service, 12500006 is returned.
-   *
    * If the corresponding executor has been registered, the function is not disabled, but the user does not register the
-   * credential, 12500010 needs to be returned.
+   * credential, 12500010 is returned.
+   * If the corresponding executor has been registered and the function is not disabled, but the password expires,
+   * 12500013 needs to be returned.
    *
-   * If the corresponding executor has been registered, the function is not disabled, but the password expires, 12500013
-   * needs to be returned.
-   *
-   *Note:
-   *
-   * If the screen lock password is a 4-digit PIN, the authentication trust level is ATL3. When this interface is
-   * invoked to query whether ATL4 password authentication is supported, 12500010 is returned.
    *
    * @permission ohos.permission.ACCESS_BIOMETRIC
-   * @param { UserAuthType } authType - Authentication type. This parameter specifies the authentication type to be
-   *     queried. The options are **FACE**, **FINGERPRINT**, **PIN**, and **COMPANION_DEVICE**.
-   *     <br>Note:
-   *     <br>PIN is supported since API version 11.
-   *     <br>COMPANION_DEVICE query is supported since API version 26.0.0.
+   * @param { UserAuthType } authType - Authentication type. The options are Face(face), Fingerprint(fingerprint),
+   *     PIN(password), and COMPANION_DEVICE(accompanying device).
+   *     <br>**Description**:
+   *     <br>PIN query is supported since API version 11.
+   *     <br>Compliant_DEVICE query is supported since API version 26.0.0.
+   *     <br>**Note**: If the lock screen password registered by a user is a 4-digit PIN and the authentication trust
+   *     level is ATL3, 12500010 is returned when this interface is invoked to query whether ATL4 password
+   *     authentication is supported.
    * @param { AuthTrustLevel } authTrustLevel - Authentication trust level. This parameter specifies the
    *     authentication trust level to be queried. The value can be ATL1(10000), ATL2(20000), ATL3(30000), or ATL4(
    *     40000). The higher the level, the higher the liveness detection capability of the certification scheme.
@@ -3474,7 +3471,7 @@ declare namespace userAuth {
     userInfo: string;
 
     /**
-     * Authentication trust level. Valid only when status is MATCH.
+     * Certification trust level. This parameter is valid only when status is set to MATCH.
      *
      * @syscap SystemCapability.UserIAM.UserAuth.Core
      * @stagemodelonly

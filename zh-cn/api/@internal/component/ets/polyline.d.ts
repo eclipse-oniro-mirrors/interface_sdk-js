@@ -95,8 +95,8 @@ interface PolylineInterface {
    * 用于绘制折线的构造函数。
    *
    * @param { PolylineOptions } [options] - Polyline绘制区域，用于设置Polyline组件的宽度和高度。
-   * 当需要指定Polyline的绘制区域大小时传入此参数，不传入时使用默认宽度和高度（均为0）。
-   * <br>异常值undefined和null按照无效值处理，本次设置不生效。 [since 18]
+   *     当需要指定Polyline的绘制区域大小时传入此参数，不传入时使用默认宽度和高度（均为0）。<br>
+   *     异常值undefined和null按照无效值处理，本次设置不生效。 [since 18]
    * @returns { PolylineAttribute } [since 18]
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel

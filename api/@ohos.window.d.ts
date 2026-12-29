@@ -5714,6 +5714,7 @@ declare namespace window {
      * If WindowPosition.TOP, the current window will be at the top of all application main windows.
      * If WindowPosition.BOTTOM, the current window will be at the bottom of all application main windows.
      *
+     * @permission ohos.permission.CONTROL_DEVICE
      * @default WindowPosition.TOP
      * @syscap SystemCapability.Window.SessionManager
      * @stagemodelonly
@@ -7821,20 +7822,8 @@ declare namespace window {
     isGestureBackEnabled(): boolean;
 
     /**
-     * Sets the preferred orientation for the main window. This API uses a promise to return the result. This API does
-     * not take effect when it is called by a child window.
-     *
-     * Before <!--RP1-->OpenHarmony 6.1<!--RP1End-->, this API can be called only by and takes effect for the main
-     * window. If it is called for other window types, it does not take effect.
-     *
-     * Starting from <!--RP1-->OpenHarmony 6.1<!--RP1End-->, this API can be called by the main window and the system
-     * window with **WindowType** set to **TYPE_WALLET_SWIPE_CARD**. If it is called for other window types, it does not
-     * take effect. When the system window calls the **setPreferredOrientation** API, if there is a higher-level window
-     * for which the display orientation has been set, the call will not take effect immediately. In this case, the set
-     * display orientation will be recorded. When there is a no higher-level window with the display orientation set,
-     * the last orientation request will be restored. When the display orientation is set for the system window whose
-     * **WindowType** is **TYPE_WALLET_SWIPE_CARD** and takes effect, the foreground application will transition to the
-     * background.
+     * Sets the preferred orientation for the main window. This API uses a promise to return the result.
+     * Calling this API on a non-main window neither takes effect nor returns an error.
      *
      * @param { Orientation } orientation - Display orientation.
      * @returns { Promise<void> } Promise that returns no value.
@@ -8173,22 +8162,10 @@ declare namespace window {
     offOcclusionStateChanged(callback?: Callback<OcclusionState>): void;
 
     /**
-     * Sets the preferred orientation for this window. This API uses an asynchronous callback to return the result. For
-     * details about the development practices of orientation, see
-     * [Display Orientation Switching](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-landscape-and-portrait-development)
-     * .
-     *
-     * Before <!--RP1-->OpenHarmony 6.1<!--RP1End-->, this API can be called only by and takes effect for the main
-     * window. If it is called for other window types, it does not take effect.
-     *
-     * Starting from <!--RP1-->OpenHarmony 6.1<!--RP1End-->, this API can be called by the main window and the system
-     * window with **WindowType** set to **TYPE_WALLET_SWIPE_CARD**. If it is called for other window types, it does not
-     * take effect. When the system window calls the **setPreferredOrientation** API, if there is a higher-level window
-     * for which the display orientation has been set, the call will not take effect immediately. In this case, the set
-     * display orientation will be recorded. When there is a no higher-level window with the display orientation set,
-     * the last orientation request will be restored. When the display orientation is set for the system window whose
-     * **WindowType** is **TYPE_WALLET_SWIPE_CARD** and takes effect, the foreground application will transition to the
-     * background.
+     * Sets the preferred orientation for the main window. This API uses an asynchronous callback to return the result.
+     * For details about the development practices of orientation, see
+     * [Display Orientation Switching](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-landscape-and-portrait-development).
+     * Calling this API on a non-main window neither takes effect nor returns an error.
      *
      * @param { Orientation } orientation - Display orientation.
      * @param { AsyncCallback<void> } callback - Callback used to return the result. The callback indicates the API call
@@ -8681,6 +8658,10 @@ declare namespace window {
      * Obtains the avoid area insets of the current window.
      *
      * @returns { AvoidAreaInsets } Avoid area insets.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
@@ -8707,6 +8688,10 @@ declare namespace window {
      * > Changes in the avoid area of the [TYPE_KEYBOARD]{@link window.AvoidAreaType} type do not trigger the callback.
      *
      * @param { Callback<void> } callback - Callback function.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
@@ -8723,6 +8708,10 @@ declare namespace window {
      * @param { Callback<void> } [callback] - Callback function. If a value is passed in, the corresponding listener
      *     is disabled. If no value is passed in, all listeners for
      *     the change event are disabled. The default value is **undefined**.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
      * @throws { BusinessError } 1300002 - This window state is abnormal.
      *     Possible cause: 1. The window is not created or destroyed.
      * @throws { BusinessError } 1300003 - This window manager service works abnormally. Possible cause: The internal
@@ -13645,6 +13634,37 @@ declare namespace window {
     setParentWindow(windowId: int): Promise<void>;
 
     /**
+     * Bind the current child window to the main window of different processes of the same application. After binding,
+     * the child window follows the lifecycle of the main window(show, hide, and destroy). The independent subwindows and
+     * subwindows created by UIExtension do not support this API.
+     *
+     * @param { int } parentWindowId - Parent window ID, which must be the main window created by another process of
+     *     the same application.
+     * @returns { Promise<void> } Promise object. No result is returned.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability.
+     *     <br>2. The chip does not support the capability.
+     *     <br>3. A dependent service feature is not supported.
+     * @throws { BusinessError } 1300002 - This window state is abnormal. Possible cause:
+     *     <br>1. The window is not created or destroyed;
+     *     <br>2. Internal task error.
+     * @throws { BusinessError } 1300003 - This window manager service works abnormally.
+     * @throws { BusinessError } 1300004 - Unauthorized operation. Possible cause:
+     *     The caller is not a subwindow, or the subwindow is an independent subwindow or a
+     *     UIExtension subwindow.
+     * @throws { BusinessError } 1300009 - The parent window is invalid. Possible cause:
+     *     <br>1. The parent window does not exist or has been destroyed;
+     *     <br>2. The parent window is in the same process as the subwindow;
+     *     <br>3. The parent window is not a main window, or does not belong to the same application as the subwindow
+     *     application with the subwindow;
+     *     <br>4. The previous parent window of the subwindow has been destroyed.
+     * @syscap SystemCapability.Window.SessionManager
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    bindWindowCrossProcess(parentWindowId: int): Promise<void>;
+
+    /**
      * Obtains the parent window of this child window.
      *
      * @returns { Window } Parent window.
@@ -13981,7 +14001,7 @@ declare namespace window {
      * > The following figure and table show the relationship between the window orientation, screen orientation, and
      * > screen angle of a bar-type device.
      * >
-     * > ![orientationAndRotation](figures/orientationAndRotation.PNG)
+     * > ![orientationAndRotation](docroot://reference/apis-arkui/figures/orientationAndRotation.PNG)
      * >
      * | Screen Angle| Screen Orientation| Window Orientation|
      * | -------  | ------- | ------- |

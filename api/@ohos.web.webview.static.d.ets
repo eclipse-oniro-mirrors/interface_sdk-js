@@ -683,10 +683,10 @@ declare namespace webview {
          * @param { string } origin - Index of the origin, which is obtained through
          *     [getOrigins]{@link webview.WebStorage.static getOrigins(callback: AsyncCallback<Array<WebStorageOrigin>>)}
          *     .
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -698,10 +698,10 @@ declare namespace webview {
          *
          * @returns { Promise<Array<WebStorageOrigin>> } Promise used to return the information about the
          *     origins.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100012 - Invalid web storage origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -713,10 +713,10 @@ declare namespace webview {
          *
          * @param { AsyncCallback<Array<WebStorageOrigin>> } callback - Callback used to return the information about
          *     the origins.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100012 - Invalid web storage origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -726,8 +726,10 @@ declare namespace webview {
          * Get the web storage quota with the origin.
          * @param { string } origin -  The origin which to be inquired.
          * @returns { Promise<double> } - the promise returned by the function. Unit: byte.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-         * <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @static
          * @syscap SystemCapability.Web.Webview.Core
@@ -742,10 +744,10 @@ declare namespace webview {
          * @param { AsyncCallback<double> } callback - The origin which to be inquired.
          *     - Storage quota of the origin.<br>**number** is a long integer
          *     ranging from -2,147,483,648 to 2,147,483,647.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -757,10 +759,10 @@ declare namespace webview {
          *
          * @param { string } origin - Index of the origin.
          * @returns { Promise<double> } Promise used to return the storage usage of the origin.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -772,10 +774,10 @@ declare namespace webview {
          *
          * @param { string } origin - Index of the origin.
          * @param { AsyncCallback<double> } callback - Storage usage of the origin.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100011 - Invalid origin.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -820,10 +822,10 @@ declare namespace webview {
          * @param { string } realm - Realm to which the HTTP authentication credential is applied.
          * @returns { Array<string> } Array of the matching user names and passwords is returned if the operation is
          *     successful; otherwise, an empty array is returned.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -835,10 +837,10 @@ declare namespace webview {
          * @param { string } realm - Realm to which the HTTP authentication credential is applied.
          * @param { string } username - User name.
          * @param { string } password - Password.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
-         *     3. Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -2587,6 +2589,10 @@ declare namespace webview {
          *     <br>The maximum length is 128.
          *     <br>Must not contain a path separator.
          *     <br>This value cannot be null.
+         * @throws { BusinessError } 17100025 - Engine already initialized.
+         *     The suffix must be set before the web engine is initialized.
+         * @throws { BusinessError } 17100026 - Data directory suffix has already been set.
+         *     Only one suffix can be set per process.
          * @syscap SystemCapability.Web.Webview.Core
          * @stagemodelonly
          * @since 26.1.0 static
@@ -2805,9 +2811,10 @@ declare namespace webview {
          *     The value 1 indicates that the page is not zoomed.
          *     A value smaller than 1 indicates zoom-out, and a value greater than 1 indicates zoom-in.
          *     <br>Value range: (0, 100].
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
          *     <br>1. Mandatory parameters are left unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @throws { BusinessError } 17100004 - Function not enabled.
@@ -3174,9 +3181,10 @@ declare namespace webview {
          * @param { boolean } top - Whether to jump to the top of the page, if set to false,
          *     the page content will scroll up half the size of the view frame,
          *     and when set to true, it will jump to the top of the page.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
          *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3189,9 +3197,10 @@ declare namespace webview {
          * @param { boolean } bottom - Whether to jump to the bottom of the page, if set to false,
          *     the page content will scroll down half the size of the view frame,
          *     and when set to true, it will jump to the bottom of the page.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
          *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3315,9 +3324,10 @@ declare namespace webview {
          *     <br>Unit: millisecond, The value range is all integers, If the value is not passed, or is negative or 0,
          *     there is no
          *     animation.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3335,9 +3345,10 @@ declare namespace webview {
          * @param { int } [duration] - the scroll animation duration.
          *     <br>Unit: millisecond, The value range is all integers,
          *     If the value is not passed, or is negative or 0, there is no animation.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3350,9 +3361,10 @@ declare namespace webview {
          *
          * @param { double } vx - the x speed of the speed. The unit is vp/s.
          * @param { double } vy - the y speed of the speed. The unit is vp/s.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3640,9 +3652,10 @@ declare namespace webview {
          *     When ScrollType is not specified,it indicates that all types of webpage scrolling are prohibited.
          *     When the input parameter enable is true, regardless of whether ScrollType is specified, it indicates that
          *     all types of webpage scrolling are allowed.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
          *     <br>1. Mandatory parameters are left unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -4325,9 +4338,10 @@ declare namespace webview {
          *     In a nested scrolling scenario, calling scrollByWithResult will not trigger nested scrolling of the
          *     parent component.
          *     This interface does not guarantee sliding frame rate performance.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left
-         *     unspecified.
-         *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+         *     <br>1. Mandatory parameters are left unspecified.
+         *     <br>2. Incorrect parameter types.
+         *     <br>3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -4350,7 +4364,10 @@ declare namespace webview {
          * Get the page offset. And the unit is virtual pixel.
          *
          * @returns { ScrollOffset } page offset
-         * @throws { BusinessError } 801 This functionality is not supported.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -4530,7 +4547,10 @@ declare namespace webview {
          *     <br>Unit: vp.
          * @throws { BusinessError } 17100001 - Init error.
          *                           The WebviewController must be associated with a Web component.
-         * @throws { BusinessError } 801 - Capability not supported.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability;
+         *     <br>2. The chip does not support the capability;
+         *     <br>3. A dependent service feature is not supported.
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
          */
@@ -5021,6 +5041,128 @@ declare namespace webview {
          * @since 26.1.0 static
          */
         removeNavigationEntryUserData(key: string): void;
+
+        /**
+         * Sets the WebDevicePermissionDelegate for the current Web component. Repeated calls will replace previously
+         * registered delegates.
+         *
+         * @param { WebDevicePermissionDelegate } delegate - This interface is used to receive device permission events.
+         * @throws { BusinessError } 17100001 - Init error.
+         *     <br>The WebviewController must be associated with a Web component.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void;
+
+        /**
+         * Revoke permissions on all websites and devices of a specified hardware type.
+         *
+         * @param { WebHardwareType } hardwareType - Hardware device type.
+         * @param { boolean } [incognito] - Whether it is in traceless mode. Default value: false.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void;
+
+        /**
+         * This interface is used to revoke all device permissions on a specified website of a specified hardware type.
+         *
+         * @param { WebHardwareType } hardwareType - Hardware device type.
+         * @param { string } origin - Website. The value must comply with RFC 6454 and contains a maximum of 512
+         *     characters.
+         *     <br>Throws 17100011 if the value is invalid or too long.
+         * @param { boolean } [incognito] - Whether it is in traceless mode. Default value: false.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @throws { BusinessError } 17100011 - Invalid origin.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void;
+
+        /**
+         * This interface is used to revoke the permission of a specified device on a specified website of a specified
+         * hardware type.
+         *
+         * @param { WebHardwareType } hardwareType - Hardware device type.
+         * @param { string } origin - Website. The value must comply with RFC 6454 and contains a maximum of 512
+         *     characters.
+         *     <br>Throws 17100011 if the value is invalid or too long.
+         * @param { WebDeviceIdentifier } device - Device ID.
+         * @param { boolean } [incognito] - Whether it is in traceless mode. Default value: false.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @throws { BusinessError } 17100011 - Invalid origin.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void;
+
+        /**
+         * Set a device access protection policy for a specified hardware type.
+         *
+         * @param { WebHardwareType } hardwareType - Hardware device type.
+         * @param { WebDeviceGuardPolicy } policy - Indicates the protection policy. When origin is specified, the
+         *     value can be Ask, Block, or Default.
+         *     <br>If the origin is not specified(the global policy is set), only Ask/BLOCK can be used. If the origin
+         *     is set to Default, Ask is used.
+         * @param { string } [origin] - Web site. RFC 6454 compliant.
+         *     <br>The maximum length is 512 characters.
+         *     <br>If this parameter is not specified, set the global policy. Throw 17100011 if the value is invalid or
+         *     the value is too long.
+         * @param { boolean } [incognito] - Whether it is in traceless mode.
+         *     <br>Default value: false.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @throws { BusinessError } 17100011 - Invalid origin.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void;
+
+        /**
+         * This interface is used to query the current device access protection policies of a specified hardware type
+         * and a specified website.
+         *
+         * @param { WebHardwareType } hardwareType - Hardware device type.
+         * @param { string } [origin] - Web site. RFC 6454 compliant.
+         *     <br>The maximum length is 512 characters.
+         *     <br>If this parameter is not specified, the global policy is queried. Throw 17100011 if the value is
+         *     invalid or the value is too long.
+         * @param { boolean } [incognito] - Whether it is in traceless mode.
+         *     <br>Default value: false.
+         * @returns { WebDeviceGuardPolicy } Indicates the current protection policy. The website level can be Ask,
+         *     Block, or Default. Only Ask/BLOCK is returned globally.
+         * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+         *     <br>1. The hardware does not support the capability.
+         *     <br>2. The chip does not support the capability.
+         *     <br>3. A dependent service feature is not supported.
+         * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
+         * @throws { BusinessError } 17100011 - Invalid origin.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy;
 
         /**
          * Removes visited link records that changed after the specified date.
@@ -6348,6 +6490,7 @@ declare namespace webview {
     /**
      * URL of the navigation request.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6357,6 +6500,7 @@ declare namespace webview {
     /**
      * Whether to navigate the main frame.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6366,6 +6510,7 @@ declare namespace webview {
     /**
      * Whether navigation is triggered by user gestures.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6375,6 +6520,7 @@ declare namespace webview {
     /**
      * Indicates whether redirection is performed on the server. This parameter is valid only in willRedirectRequest.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6387,6 +6533,7 @@ declare namespace webview {
      * The mask constants(`CORE_MASK`, `QUALATOR_MASK`, and `IS_REDIRECT_MASK`) can be used for disassembly. The value
      * must be an integer.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6398,6 +6545,7 @@ declare namespace webview {
      * Valid for the first time in the willStartRequest phase; It may be updated in the willRedirectRequest phase(for
      * example, redirection may change the method). The subsequent phases remain the same.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6410,6 +6558,7 @@ declare namespace webview {
      * `false` indicates that the request is initiated by a browser process (for example, through an API).
      * Valid for the first time in the willStartRequest phase; The subsequent phases remain the same.
      *
+     * @group Navigation Request Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6421,6 +6570,7 @@ declare namespace webview {
      * willProcessResponse.
      * The value must be an integer.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6431,6 +6581,7 @@ declare namespace webview {
      * MIME(Multipurpose Internet Mail Extensions) type of the response. This parameter is valid only in
      * willProcessResponse.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6440,6 +6591,7 @@ declare namespace webview {
     /**
      * Content-Disposition header of the response. This parameter is valid only in willProcessResponse.
      *
+     * @group Navigation Response Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6449,6 +6601,7 @@ declare namespace webview {
     /**
      * Network error code. This parameter is valid only in willFailRequest. For details, see {@link WebNetErrorList}.
      *
+     * @group Navigation Failure Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -6458,6 +6611,7 @@ declare namespace webview {
     /**
      * Error description. This parameter is valid only in willFailRequest.
      *
+     * @group Navigation Failure Information
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 static
@@ -8206,6 +8360,115 @@ declare namespace webview {
     type OneParamFn<T,V=void> = (param: T) => V;
 
     /**
+     * Hardware device type supported by the device permission. A specific device is identified by WebDeviceIdentifier.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    enum WebHardwareType {
+        /**
+         * USB device type.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        USB = 0,
+
+        /**
+         * Serial port device type.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        SERIAL = 1,
+
+        /**
+         * Human Interface Device type.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        HID = 2,
+
+        /**
+         * Bluetooth device type.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        BLUETOOTH = 3
+    }
+
+    /**
+     * Device access protection policy.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    enum WebDeviceGuardPolicy {
+        /**
+         * Ask the user for comments on each device access request.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        ASK = 0,
+
+        /**
+         * Block device access without asking the user for advice.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        BLOCK = 1,
+
+        /**
+         * When configuring a website policy, follow the global policy in real time. Configuring a global policy is
+         * equivalent to configuring an Ask policy.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        DEFAULT = 2
+    }
+
+    /**
+     * Update the device list authorized by the device.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    enum WebDeviceListUpdateAction {
+        /**
+         * Add the new device to the device authorization list.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        ADD = 0,
+
+        /**
+         * Deletes a device from the device authorization list.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        REMOVE = 1
+    }
+
+    /**
      * Enumerates the sources that trigger the website configuration query.
      *
      * @syscap SystemCapability.Web.Webview.Core
@@ -8584,6 +8847,490 @@ declare namespace webview {
      */
     type OnQueryWebSiteConfigCallback =
         (params: WebSiteConfigParams) => WebSiteConfigResult;
+
+    /**
+     * Basic information about device authorization.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionRequestInfo {
+        /**
+         * Hardware device type authorized by the device.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        hardwareType: WebHardwareType;
+
+        /**
+         * Top-level website that triggers device authorization. Complies with RFC 6454. The maximum length is 512
+         * characters.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        origin: string;
+
+        /**
+         * Indicates whether the device authorization is from traceless mode.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        incognito: boolean;
+    }
+
+    /**
+     * Indicates a specific hardware device. Its type is one of WebHardwareType. Forged app identifiers cannot match
+     * real devices, and related operations will be ignored.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDeviceIdentifier {
+        /**
+         * Indicates the vendor ID of a device. It should be copied from the identity provided by ArkWeb and should not
+         * be forged. The value must be an integer ranging from 0 to 65535.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        vendorId: int;
+
+        /**
+         * Device product ID. It should be copied from the identity provided by ArkWeb and should not be forged. The
+         * value must be an integer ranging from 0 to 65535.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        productId: int;
+
+        /**
+         * Anonymized identifier of a device. It should be copied from the identity provided by ArkWeb and should not be
+         * forged. The value contains a maximum of 256 characters.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        deviceKey: string;
+
+        /**
+         * Indicates the device name, which is reported by the device. It should be copied from the identity provided by
+         * ArkWeb and should not be forged. The value contains a maximum of 256 characters.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        deviceName: string;
+    }
+
+    /**
+     * Indicates the event data when the device permission is revoked.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionRevokeEvent {
+        /**
+         * Hardware device type.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        hardwareType: WebHardwareType;
+
+        /**
+         * Website whose permission is revoked. The maximum length is 512 characters.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        origin: string;
+
+        /**
+         * ID of the device whose permission is revoked.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        device: WebDeviceIdentifier;
+
+        /**
+         * Whether it is in traceless mode.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        incognito: boolean;
+    }
+
+    /**
+     * Data for the device list update event during the device authorization display.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDeviceListUpdateEvent {
+        /**
+         * Unique request ID that matches the device authorization. The value contains a maximum of 64 characters.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        requestId: string;
+
+        /**
+         * Update Type.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        action: WebDeviceListUpdateAction;
+
+        /**
+         * Incremental device list. The maximum length of the array is 256.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        devices: Array<WebDeviceIdentifier>;
+    }
+
+    /**
+     * Query object used to obtain the complete device permission configuration.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionQuery {
+        /**
+         * Provides complete device permission configuration, which overwrites the existing configuration. If the
+         * hardware type is not displayed, it is regarded as unauthorized and the protection policy uses the default
+         * value ASK. The same hardware type can be used only once. If the hardware type is repeated, only the first
+         * hardware type is used. If config is an empty array, all permissions are cleared. This parameter is mutually
+         * exclusive with cancel. The first invoking is the final decision. After the invoking, the query ends and the
+         * next invoking is ignored.
+         *
+         * @param { Array<WebDevicePermissionConfig> } config - Complete device permission configuration.
+         *     <br>The maximum length of the array is the enumerated number of WebHardwareTypes.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        reply(config: Array<WebDevicePermissionConfig>): void;
+
+        /**
+         * Cancel the configuration query. ArkWeb retains the current configuration. In the first query, the value is no
+         * authorization. The default value of the defense policy is ASK. The first invoking is the final decision,
+         * which is mutually exclusive with reply. After the invoking, the query ends and the next invoking is ignored.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        cancel(): void;
+    }
+
+    /**
+     * Complete device permission configuration for a single hardware type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionConfig {
+        /**
+         * Hardware device type. The same hardware type can be used only once. If the enumerated value is invalid, this
+         * configuration item is ignored.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        hardwareType: WebHardwareType;
+
+        /**
+         * List of authorization records of the hardware type. The maximum length is 1024 characters. Constructed by the
+         * application in reply(); The device field should be copied from the identity provided by ArkWeb and should not
+         * be falsified. Each record indicates the authorization relationship between a website and a device. There is a
+         * many-to-many relationship between a website and a device.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        permissionList: Array<WebDevicePermissionItem>;
+
+        /**
+         * Protection policy configuration of the hardware type.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        guard: WebDeviceGuardConfig;
+    }
+
+    /**
+     * A device authorization record indicates the authorization relationship between a website and a device.
+     * Constructed by the application in reply(); The device field should be copied from the identity provided by ArkWeb
+     * and should not be falsified. Many-to-many relationship between websites and devices: A device can be authorized
+     * to multiple websites, and a website can access multiple devices.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionItem {
+        /**
+         * Indicates the vendor ID of a device. It should be copied from the identity provided by ArkWeb and should not
+         * be forged. The record is ignored when it is out of range. The value must be an integer ranging from 0 to
+         * 65535.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        vendorId: int;
+
+        /**
+         * Device product ID. It should be copied from the identity provided by ArkWeb and should not be forged. The
+         * record is ignored when it is out of range. The value must be an integer ranging from 0 to 65535.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        productId: int;
+
+        /**
+         * Anonymized identifier of a device. It should be copied from the identity provided by ArkWeb and should not be
+         * forged. The value contains a maximum of 256 characters. If the record is too long, the record is ignored.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        deviceKey: string;
+
+        /**
+         * Authorized website. The value must comply with RFC 6454 and contains a maximum of 512 characters. If the
+         * record is invalid or too long, the record is ignored.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        origin: string;
+
+        /**
+         * Whether it is in traceless mode. Default value: false.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        incognito?: boolean;
+    }
+
+    /**
+     * Protection policy configuration for a single hardware type.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDeviceGuardConfig {
+        /**
+         * Indicates the global protection policy. Only Ask or Block can be selected. When the default value is
+         * obtained, the value of this parameter is as follows:
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        globalPolicy: WebDeviceGuardPolicy;
+
+        /**
+         * List of website-level coverage policies. The value contains a maximum of 256 characters. The same origin can
+         * appear only once. Only the first one is used when repeating.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        sitePolicies: Array<WebDeviceSiteGuardPolicy>;
+    }
+
+    /**
+     * Website-level protection policy.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDeviceSiteGuardPolicy {
+        /**
+         * Website. The value must comply with RFC 6454 and contains a maximum of 512 characters. If the policy is
+         * invalid or the length exceeds the upper limit, the policy is ignored.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        origin: string;
+
+        /**
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        policy: WebDeviceGuardPolicy;
+
+        /**
+         * Whether it is in traceless mode. Default value: false.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        incognito?: boolean;
+    }
+
+    /**
+     * Represents device authorization from ArkWeb. The application can invoke the method on this object to submit the
+     * user selection result.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    interface WebDevicePermissionRequest {
+        /**
+         * This interface is used to obtain basic information about device authorization.
+         *
+         * @returns { WebDevicePermissionRequestInfo } Basic information about device authorization.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        getRequestInfo(): WebDevicePermissionRequestInfo;
+
+        /**
+         * Gets the unique request ID, used to match subsequent device list updates.
+         *
+         * @returns { string } Unique request identifier.
+         *     <br>The maximum length is 64 characters.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        getRequestId(): string;
+
+        /**
+         * This interface is used to obtain the list of available devices.
+         *
+         * @returns { Array<WebDeviceIdentifier> } List of devices that can be authorized.
+         *     <br>The maximum length of the array is 256. An empty array is returned when there is no device.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        getDeviceList(): Array<WebDeviceIdentifier>;
+
+        /**
+         * Select a device for authorization. This interface and cancel are mutually exclusive and can be invoked only
+         * once.
+         *
+         * @param { WebDeviceIdentifier } device - The device selected by the user.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        select(device: WebDeviceIdentifier): void;
+
+        /**
+         * Cancel device authorization. This interface is mutually exclusive with select and can be invoked only once.
+         *
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        cancel(): void;
+    }
+
+    /**
+     * Web device permission delegation class, which is used to process device permission interaction between ArkWeb and
+     * applications. The delegation method is executed synchronously in the UI thread. The application must respond in
+     * time. Do not perform time-consuming operations.
+     *
+     * @syscap SystemCapability.Web.Webview.Core
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    class WebDevicePermissionDelegate {
+        /**
+         * This interface is invoked when the ArkWeb needs to obtain the complete device permission configuration.
+         *
+         * @param { Callback<WebDevicePermissionQuery> } query - Indicates the device permission configuration to be
+         *     queried.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        onQueryDevicePermission(query: Callback<WebDevicePermissionQuery>): void;
+
+        /**
+         * This interface is invoked by the ArkWeb when the device permission needs to be revoked.
+         *
+         * @param { Callback<WebDevicePermissionRevokeEvent> } event - Permission revocation event.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        onDevicePermissionRevoke(event: Callback<WebDevicePermissionRevokeEvent>): void;
+
+        /**
+         * This API is invoked when the ArkWeb requests the user to authorize the device.
+         *
+         * @param { Callback<WebDevicePermissionRequest> } request - This time, the device is authorized.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        onDeviceSelect(request: Callback<WebDevicePermissionRequest>): void;
+
+        /**
+         * This interface is invoked by the ArkWeb when the device list needs to be updated.
+         *
+         * @param { Callback<WebDeviceListUpdateEvent> } event - Indicates the device list update event.
+         * @syscap SystemCapability.Web.Webview.Core
+         * @stagemodelonly
+         * @since 26.1.0 static
+         */
+        onDeviceListUpdate(event: Callback<WebDeviceListUpdateEvent>): void;
+    }
 
 }
 

@@ -14,7 +14,7 @@
  */
 
 /**
- * @file showAbility的参数
+ * @file 用于指定目标UIAbility的显示参数
  * @kit AbilityKit
  */
 

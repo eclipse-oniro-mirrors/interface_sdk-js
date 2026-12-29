@@ -380,14 +380,23 @@ export function readPermissions(projectConfig: ProjectConfig): void {
     monitor.end(PERF.READ_PERM);
     return;
   }
-  const permissions: ConfigPermission = projectConfig.permissions;
-  const requestPermissions: string[] = permissions.requestPermissions
-    ? getPermissionFromConfig(permissions.requestPermissions)
-    : [];
-
-  const definePermissions: string[] = permissions.definePermissions
-    ? getPermissionFromConfig(permissions.definePermissions)
-    : [];
+  // LSP场景：宿主直接传入权限名字符串数组（如 ['ohos.permission.CAMERA']），
+  // 因为编辑态没有完整的 module.json5，无法解析出 {requestPermissions, definePermissions} 结构。
+  // 编译态：permissions 始终是 ConfigPermission 对象，不会进入此分支。
+  // 此处用 Array.isArray 判断而非 isLspMode，是因为 readPermissions 在 checkLspMode() 之前执行，isLspMode 尚未设置。
+  const permissions: ConfigPermission | string[] | undefined = projectConfig.permissions;
+  let requestPermissions: string[] = [];
+  let definePermissions: string[] = [];
+  if (Array.isArray(permissions)) {
+    requestPermissions = permissions.filter((item): item is string => typeof item === 'string');
+  } else if (permissions) {
+    requestPermissions = permissions.requestPermissions
+      ? getPermissionFromConfig(permissions.requestPermissions)
+      : [];
+    definePermissions = permissions.definePermissions
+      ? getPermissionFromConfig(permissions.definePermissions)
+      : [];
+  }
 
   const permissionsArray: string[] = [
     ...requestPermissions,
@@ -483,7 +492,7 @@ function readCardResource(resource: string, projectConfig: ProjectConfig): void 
 
 /**
  * 扫描系统模块目录（api、arkts、kits），收集模块路径信息
- * 将直接子模块名称添加到 systemModules，处理文件路径（过滤、替换、格式化）后添加到 allModulesPaths。
+ * 将直接子模块名称添加到 systemModules，将文件路径添加到 allModulesPaths。
  *
  * @param { ProjectConfig } projectConfig 配置信息
  */
@@ -503,17 +512,6 @@ export function readSystemModules(projectConfig: ProjectConfig): void {
       const modulePaths: string[] = [];
       readFile(systemModulesPath, modulePaths);
       projectConfig.systemModules.push(...fs.readdirSync(systemModulesPath));
-      modulePaths.filter(filePath => {
-        const dirName = path.dirname(filePath);
-        return !(dirName === apiDirPath || dirName === arktsDirPath || dirName === kitsDirPath);
-      }).map((filePath: string) => {
-        return filePath
-          .replace(apiDirPath, '')
-          .replace(arktsDirPath, '')
-          .replace(kitsDirPath, '')
-          .replace(/(^\\)|(.d.e?ts$)/g, '')
-          .replace(/\\/g, '/');
-      });
       projectConfig.allModulesPaths.push(...modulePaths);
     }
   });
@@ -530,21 +528,27 @@ export function readSystemModules(projectConfig: ProjectConfig): void {
     }
   ];
   // TODO:projectConfig.sdkConfigPaths没找到，改用projectConfig.externalApiPaths
-  // projectConfig.externalApiPaths是带有static\\api的，路径多了一层api需要处理
+  // projectConfig.externalApiPaths是带有ats\\api的，路径多了一层api需要处理
   const externalApiPathArr = projectConfig.externalApiPaths || [''];
   const externalApiStaticStr = Array.from(externalApiPathArr).find((item) => {
-    return /hms[\\\/]ets[\\\/]static/.test(item);
+    return /hms[\\\/]ats/.test(item);
   })
+  let externalSdkPaths: string[] = [];
   if (externalApiStaticStr) {
     const lastSlashIndex = Math.max(
       externalApiStaticStr.lastIndexOf('\\'),
       externalApiStaticStr.lastIndexOf('/')
     );
     const resultPath = lastSlashIndex >= 0 ? externalApiStaticStr?.substring(0, lastSlashIndex) : '';
-    const externalApiPaths = resultPath?.split(path.delimiter);
-    projectConfig.externalSdkPaths = [...externalApiPaths];
+    externalSdkPaths = resultPath.split(path.delimiter);
+  } else if (projectConfig.lspExternalApiPath &&
+    fs.existsSync(path.join(projectConfig.lspExternalApiPath, 'sdkConfig.json'))) {
+    externalSdkPaths = [projectConfig.lspExternalApiPath];
+  }
+  if (externalSdkPaths.length > 0) {
+    projectConfig.externalSdkPaths = externalSdkPaths;
     const extendSdkConfigs: SdkConfig[] = [];
-    collectExternalModules(externalApiPaths, extendSdkConfigs, projectConfig);
+    collectExternalModules(externalSdkPaths, extendSdkConfigs, projectConfig);
     projectConfig.sdkConfigs = [...defaultSdkConfigs, ...extendSdkConfigs];
   }
   monitor.end(PERF.READ_MODULE);
@@ -1261,8 +1265,23 @@ export function pushLog(apiName: string, currentFilePath: string, currentAddress
   const fileFullPath: string = `${currentFilePath}:${currentAddress.line}:${currentAddress.column}.`;
   // 替换api名称
   logMessage = logMessage.replace('{0}', apiName);
-  // 打印日志信息
-  printMessage(fileFullPath, logMessage, logLevel);
+  if (globalObject.isLspMode) {
+    logDiagnostic(currentAddress, logLevel, logMessage);
+  } else {
+    printMessage(fileFullPath, logMessage, logLevel);
+  }
+}
+
+function logDiagnostic(currentAddress: CurrentAddress, logLevel: DiagnosticCategory, logMessage: string): void {
+  const position = currentAddress.position;
+  if (position === undefined || position === null) {
+    return;
+  }
+  const diagnosticType: arkts.Es2pandaPluginDiagnosticType = logLevel === DiagnosticCategory.ERROR
+    ? arkts.Es2pandaPluginDiagnosticType.ES2PANDA_PLUGIN_ERROR
+    : arkts.Es2pandaPluginDiagnosticType.ES2PANDA_PLUGIN_WARNING;
+  const diagnosticKind = arkts.createDiagnosticKind(logMessage, diagnosticType);
+  arkts.logDiagnostic(diagnosticKind, position);
 }
 
 /**

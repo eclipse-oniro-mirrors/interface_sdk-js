@@ -104,10 +104,11 @@ export declare enum DisplayMode {
 /**
  * DatePickerComponentResult定义日期时间选择器的选择结果。
  *
- * 说明：
- * 当hideYear为true时，若用户选择"----"，不返回year；若选择具体年份，year为所选具体年份。
- * 农历模式下，返回的年、月、日为农历值；公历模式下，返回的值为公历值。
- * 当hideYear为false时，年、月、日固定返回公历值。
+ * > **说明：**
+ * >
+ * > 从API版本26.1.0开始，当hideYear为true时，若用户选择“----”，year返回undefined；
+ * > 此时农历模式返回农历月、日，公历模式返回公历月、日。若选择具体年份，则返回对应年、月、日的公历值。
+ * > 当hideYear为false时，年、月、日固定返回公历值。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

@@ -670,7 +670,6 @@ declare namespace companionDeviceAuth {
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Not system application.
    * @throws { BusinessError } 32600001 - The system service is not working properly. Please try again later.
-   * @throws { BusinessError } 32600002 - The local user is not found.
    * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
    * @systemapi Hide this for inner system use.
    * @stagemodelonly

@@ -152,11 +152,10 @@ interface ShapeInterface {
   new (value?: PixelMap): ShapeAttribute;
 
   /**
-   * 用于绘制Shape组件的构造函数。 
-     * 
-     * 从API version 9开始，该接口支持在ArkTS卡片中使用，卡片中不支持使用PixelMap对象。
+   * 用于绘制Shape组件的构造函数。调用后创建一个Shape对象，可设置视口、填充、边框等属性。
    *
-   * @param { PixelMap } value - 绘制目标，可将图形绘制在指定的PixelMap对象中，若未设置，则默认在当前绘制目标中进行绘制。<br/>异常值undefined和null按照无效值处理，本次设置不生效。
+   * @param { PixelMap } value - 绘制目标，可将图形绘制在指定的PixelMap对象中。<br/>
+   *     说明：此参数为必填参数，应传入有效的PixelMap对象，传入undefined或null时不生效。
    * @returns { ShapeAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -245,7 +244,7 @@ declare class ShapeAttribute extends CommonMethod<ShapeAttribute> {
   fill(value: ResourceColor): ShapeAttribute;
 
   /**
-   * 设置边框绘制起点的偏移量，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。异常值按照默认值处理。
+   * 设置边框绘制起点的偏移量，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。异常值按照默认值处理，NaN和Infinity会导致strokeDashArray失效。
    *
    * @param { number | string } value - 边框绘制起点的偏移量。<br/>默认值：0<br/>默认单位：vp <br/>异常值undefined和null按照默认值处理，NaN和Infinity会导致
      *     strokeDashArray失效。 [since 7 - 10]
@@ -425,8 +424,7 @@ declare class ShapeAttribute extends CommonMethod<ShapeAttribute> {
 /**
  * 绘制组件的父组件，描述所有绘制组件均支持的通用属性。
  * 
- * Shape组件通过定义视口、填充、边框等属性，支持矢量图形的绘制和组合。Shape作为容器组件，可包含Rect、Circle、Path等绘制子组件，实现类似SVG（Scalable Vector Graphics，可缩放矢量图形）的矢
- * 量图形绘制能力。
+ * Shape组件通过定义视口、填充、边框等属性，支持矢量图形的绘制和组合。Shape作为容器组件，可包含Rect、Circle、Path等绘制子组件，实现类似SVG（Scalable Vector Graphics，可缩放矢量图形）的矢量图形绘制能力。
  * 
  * Shape组件的两种使用方式：
  * 

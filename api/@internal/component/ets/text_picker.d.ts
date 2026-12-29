@@ -29,8 +29,8 @@
  */
 declare interface TextPickerRangeContent {
   /**
-   * Image resource. When **icon** is of the string type, it indicates the path of the image, for example, "/common/
-   * hello.png"; when **icon** is of the Resource type, it indicates a resource reference.
+   * Image resource. When **icon** is of the string type, it indicates the path of the image, for example,
+   * "/common/hello.png"; when **icon** is of the Resource type, it indicates a resource reference.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1190,13 +1190,17 @@ declare class TextPickerAttribute extends CommonMethod<TextPickerAttribute> {
   /**
    * Sets whether to enable haptic feedback.
    *
+   * To enable haptic feedback, you must declare the following permission under **requestPermissions** in **module** in
+   * **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   *
    * @param { Optional<boolean> } enable - Whether to enable haptic feedback.
-   *     <br>- true: Enables haptic feedback.
-   *     <br>- false: Disables haptic feedback.
-   *     <br>Default value: true
-   *     <br>After it is set to true, whether it takes effect depends on whether the system hardware supports it. If the
-   *     hardware does not support haptic feedback, enabling this feature does not produce a haptic feedback effect, nor
-   *     does it throw an exception.
+   *     <br>- **true**: Enable haptic feedback.
+   *     <br>- **false**: Disable haptic feedback.
+   *     <br>Default value: **true**
+   *     <br>Whether this parameter takes effect after being set to **true** depends on hardware support. If the
+   *     hardware does not support haptic feedback, enabling this feature will not produce any haptic feedback effect
+   *     or throw an exception.
    * @returns { TextPickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2498,11 +2502,13 @@ declare interface TextPickerDialogOptionsExt extends TextPickerOptions {
    * **System API:** This is a system API.
    *
    * **Note:** When the value is **DISTORTION_AUTO**, the
-   * {@link ImmersiveMaterial} material type must be set
-   * for the effect to take effect, and the distortion effect is automatically enabled based on the device computing
-   * power level (enabled on high- and mid-range devices, disabled on low-end devices). Distortion animation increases
-   * rendering overhead, so it is recommended to use it with caution on low-end devices. For the meaning of each enum
-   * value, see {@link DistortionMode}.
+   * [ImmersiveMaterial]{@link ImmersiveMaterial} material type must be set
+   * for the effect to take effect, and the distortion effect is automatically applied based on the device performance
+   * tier and the immersive light sensation configuration in system settings. It takes effect on high-tier devices
+   * when the immersive light sensation configuration is Strong or Balanced, and does not take effect when it is Weak;
+   * it does not take effect on mid- and low-tier devices. Distortion animation increases rendering overhead, so use
+   * it with caution on low-end devices. For the meaning of each enum value, see
+   * {@link DistortionMode}.
    *
    * @default DistortionMode.DISTORTION_AUTO
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2520,11 +2526,13 @@ declare interface TextPickerDialogOptionsExt extends TextPickerOptions {
    * **System API:** This is a system API.
    *
    * **Note:** When the value is **EDGELIGHT_AUTO**, the
-   * {@link ImmersiveMaterial} material type must be set
-   * for the effect to take effect, and the edge light effect is automatically enabled based on the device computing
-   * power level (enabled on high-end devices, disabled on mid-range and low-end devices). Edge light animation
-   * increases rendering overhead, so it is recommended to use it with caution on low-end devices. For the meaning of
-   * each enum value, see
+   * [ImmersiveMaterial]{@link ImmersiveMaterial} material type must be set
+   * for the effect to take effect, and the edge light effect is automatically applied based on the device performance
+   * tier and the immersive light sensation configuration in system settings. It takes effect on high-tier devices
+   * when the immersive light sensation configuration is Strong or Balanced, and does not take effect when it is Weak;
+   * it takes effect on mid-tier devices when the configuration is Strong, and does not take effect when it is
+   * Balanced or Weak; it does not take effect on low-tier devices. Edge light animation increases rendering overhead,
+   * so use it with caution on low-end devices. For the meaning of each enum value, see
    * {@link EdgeLightMode}.
    *
    * @default EdgeLightMode.EDGELIGHT_AUTO

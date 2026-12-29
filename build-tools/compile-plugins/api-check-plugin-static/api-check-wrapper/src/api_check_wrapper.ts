@@ -64,7 +64,10 @@ export class ApiCheckWrapper {
  * @param { ApiCheckWrapperServiceHost } apiCheckHost host对象，提供检查配置和工具方法
  * @param { number | undefined } peer 上下文标识
  */
-export function checkApiExpression(apiCheckHost: ApiCheckWrapperServiceHost, peer: arkts.KNativePointer | undefined): void {
+export function checkApiExpression(
+  apiCheckHost: ApiCheckWrapperServiceHost,
+  peer: arkts.KNativePointer | undefined
+): void {
   const monitor = getGlobalMonitor();
   monitor.start(PERF.CHECK_EXPR + '.total');
 
@@ -99,17 +102,16 @@ export function checkApiExpression(apiCheckHost: ApiCheckWrapperServiceHost, pee
     if (visited.has(currProgram.peer)) {
       continue;
     }
-    if (currProgram.peer !== program.peer) {
-      const name: string = fileNames.get(currProgram.peer)!;
-      if (currProgram.isBuiltSimultaneously && globalObject.projectConfig.compileFiles.includes(path.normalize(currProgram.sourceFilePath))) {
-        fileCheckCount++;
-        curApiCheckWrapper.fileName = currProgram.sourceFilePath;
-        curFileCheckModuleInfo.currentFileName = currProgram.fileName;
-        // 清空map对象
-        checkedNode = new Map();
-        // 获取根节点，开始apiCheck
-        traverseProgram(currProgram.ast as arkts.ETSModule);
-      }
+    const isMainProgram = currProgram.peer === program.peer;
+    const shouldCheckCur = (isMainProgram && globalObject.isLspMode) ||
+      (!isMainProgram && currProgram.isBuiltSimultaneously);
+    if (shouldCheckCur && globalObject.projectConfig.compileFiles.includes(path.normalize(currProgram.sourceFilePath))) {
+      fileCheckCount++;
+      curApiCheckWrapper.fileName = currProgram.sourceFilePath;
+      curFileCheckModuleInfo.currentFileName = currProgram.fileName;
+      globalObject.currentProgram = currProgram;
+      checkedNode = new Map();
+      traverseProgram(currProgram.ast as arkts.ETSModule);
     }
     visited.add(currProgram.peer);
     for (const externalSource of currProgram.getExternalSources()) {
@@ -354,6 +356,7 @@ export function getCurrentAddressByNode(node: arkts.AstNode): CurrentAddress {
   let startPosition = node.startPosition;
   address.column = startPosition.getCol();
   address.line = startPosition.getLine() + 1;
+  address.position = startPosition;
   return address;
 }
 

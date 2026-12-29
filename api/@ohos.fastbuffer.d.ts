@@ -191,9 +191,9 @@ declare namespace fastbuffer {
      *
      * @param { FastBuffer | Uint8Array } buf1 - First buffer for comparison
      * @param { FastBuffer | Uint8Array } buf2 - Second buffer for comparison
-     * @returns { -1 | 0 | 1 } 0 is returned if target is the same as buf
-     *         1 is returned if target should come before buf when sorted.
-     *        -1 is returned if target should come after buf when sorted.
+     * @returns { -1 | 0 | 1 } 0 is returned if buf1 is the same as buf2.
+     *         1 is returned if buf1 comes after buf2 when sorted.
+     *        -1 is returned if buf1 comes before buf2 when sorted.
      * @throws { BusinessError } 10200068 - The underlying ArrayBuffer is null or detach.
      * @syscap SystemCapability.Utils.Lang
      * @crossplatform
@@ -382,12 +382,15 @@ declare namespace fastbuffer {
             number
         ]>;
         /**
-         * The index of the last occurrence of value in buf
+         * Returns the index of the last occurrence of value in this object, or -1 if the object does not contain value.
+         *
+         * If byteOffset is a positive number, the offset is calculated from 0; if it is a negative number, the offset is calculated from the end.
+         *
+         * When byteOffset is greater than or equal to this.length, the index of the last occurrence of value in the entire FastBuffer is returned. When byteOffset is less than or equal to -this.length, -1 is returned.
          *
          * @param { string | number | FastBuffer | Uint8Array } value - The value to find the last index for in the buffer
-         * @param { number } [byteOffset] - byteOffset [byteOffset = 0] Where to begin searching in buf
-         * @param { BufferEncoding } [encoding] - encoding [encoding='utf8'] If value is a string,
-         * this is the encoding used to determine the binary representation of the string that will be searched for in buf
+         * @param { number } [byteOffset] - Byte offset. If byteOffset is a positive number, the offset is calculated from 0; if it is a negative number, the offset is calculated from the end. The default value is this.length - 1.
+         * @param { BufferEncoding } [encoding] - Encoding format (valid only when value is a string). The default value is 'utf8'. Passing an unrecognized encoding throws TypeError.
          * @returns { number } The index of the last occurrence of value in buf, or -1 if buf does not contain value
          * @syscap SystemCapability.Utils.Lang
          * @crossplatform

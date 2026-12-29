@@ -201,8 +201,8 @@ declare namespace autoFillManager {
    *
    * @param { UIContext } context - UI context in which the auto-save operation will be performed.
    * @param { AutoSaveCallback } [callback] - Implements callbacks triggered when auto-save is complete.
-   * @throws { BusinessError } 401 - The parameter check failed. Possible causes: 1. Get instance id failed;
-   *     <br>2. Parse instance id failed; 3. The second parameter is not of type callback.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 16000050 - Internal error.
    * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
    * @stagemodelonly

@@ -676,52 +676,42 @@ declare namespace statistics {
   function updateIfacesStats(iface: string, start: int, end: int, stats: NetStatsInfo): Promise<void>;
 
   /**
-   * 按网络类型获取指定应用从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用Promise异步回调。
+   * 按网络类型获取本应用从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用Promise异步回调。
    *
    * > **说明：**
    * >
-   * > - 仅当参数uid数值与接口调用方uid不同时需要申请权限，即查询非自身应用流量数据时需要申请。
    * > - 当前仅支持获取蜂窝网络和Wi-Fi网络两种网络类型的下行流量。返回对象中始终包含蜂窝网络和Wi-Fi网络对应的键，对应网络类型未产生流量时其值为0。
-   * > - 双多卡设备的蜂窝流量会合并计入蜂窝网络对应的键。
+   * > - 多卡设备的蜂窝流量会合并计入蜂窝网络对应的键。
    * > - 各网络类型流量之和可能与[getUidRxBytes()]{@link @ohos.net.statistics:statistics.getUidRxBytes(uid: int)}的返回值不同，因为后者统计所有网络类型（如以太网）的流量；
    * >   同时受内核统计口径差异影响，两者可能存在少量偏差。
    *
-   * @permission ohos.permission.GET_NETWORK_STATS
-   * @param { int } uid - 指定查询的应用uid。查询其他应用的流量需要ohos.permission.GET_NETWORK_STATS权限。
    * @returns { Promise<NetBytesByBearType> } Promise对象，返回以网络类型为键的下行流量集合（单位：字节）。
-   * @throws { BusinessError } 201 - Permission verification failed.
-   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @syscap SystemCapability.Communication.NetManager.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function getUidRxBytesByBearType(uid: int): Promise<NetBytesByBearType>;
+  function getSelfRxBytesByBearType(): Promise<NetBytesByBearType>;
 
   /**
-   * 按网络类型获取指定应用自最近一次开机起的上行流量总和（单位：字节）。使用Promise异步回调。
+   * 按网络类型获取本应用自最近一次开机起的上行流量总和（单位：字节）。使用Promise异步回调。
    *
    * > **说明：**
    * >
-   * > - 仅当参数uid数值与接口调用方uid不同时需要申请权限，即查询非自身应用流量数据时需要申请。
    * > - 当前仅支持获取蜂窝网络和Wi-Fi网络两种网络类型的上行流量。返回对象中始终包含蜂窝网络和Wi-Fi网络对应的键，对应网络类型未产生流量时其值为0。
    * > - 多卡设备的蜂窝流量会合并计入蜂窝网络对应的键。
    * > - 各网络类型流量之和可能与[getUidTxBytes()]{@link @ohos.net.statistics:statistics.getUidTxBytes(uid: int)}的返回值不同，因为后者统计所有网络类型（如以太网）的流量；
    * >   同时受内核统计口径差异影响，两者可能存在少量偏差。
    *
-   * @permission ohos.permission.GET_NETWORK_STATS
-   * @param { int } uid - 指定查询的应用uid。查询其他应用的流量需要ohos.permission.GET_NETWORK_STATS权限。
    * @returns { Promise<NetBytesByBearType> } Promise对象，返回以网络类型为键的上行流量集合（单位：字节）。
-   * @throws { BusinessError } 201 - Permission verification failed.
-   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 2100002 - Failed to connect to the service.
    * @throws { BusinessError } 2100003 - System internal error.
    * @syscap SystemCapability.Communication.NetManager.Core
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function getUidTxBytesByBearType(uid: int): Promise<NetBytesByBearType>;
+  function getSelfTxBytesByBearType(): Promise<NetBytesByBearType>;
 
   /**
    * 以网络类型为键的流量集合。

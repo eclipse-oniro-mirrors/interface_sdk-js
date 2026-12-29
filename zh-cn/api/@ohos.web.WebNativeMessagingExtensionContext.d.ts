@@ -49,7 +49,8 @@ export default class WebNativeMessagingExtensionContext extends ExtensionContext
    * @param { StartOptions } [options] - 启动选项，用于指定目标UIAbility启动时的选项，包括但不局限于窗口模式、目标UIAbility启动时所在的屏幕等。当需要自定义启动配置时传入，不传入时使
    *     用系统默认启动配置。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - The application does not have permission to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the
+   *     permission required to call the API.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
@@ -92,7 +93,8 @@ export default class WebNativeMessagingExtensionContext extends ExtensionContext
    * @param { StartOptions } [options] - 启动选项，用于配置UIAbility的窗口模式等。当需要自定义启动配置时传入，不传入时使用系统默认启动配置。各字段默认值参考
    *     [StartOptions]{@link @ohos.app.ability.StartOptions:StartOptions}说明。
    * @returns { Promise<AbilityResult> } Promise对象，返回被启动方退出时的结果码和数据。
-   * @throws { BusinessError } 201 - The application does not have permission to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the
+   *     permission required to call the API.
    * @throws { BusinessError } 16000001 - The specified ability does not exist.
    * @throws { BusinessError } 16000002 - Incorrect ability type.
    * @throws { BusinessError } 16000004 - Cannot start an invisible component.
@@ -143,7 +145,8 @@ export default class WebNativeMessagingExtensionContext extends ExtensionContext
    *
    * @param { number } connectionId - 要停止的连接ID。取值范围为正整数，必须是有效的连接ID。当connectionId值无效时，会对应返回错误码。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - The application does not have permission to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the
+   *     permission required to call the API.
    * @throws { BusinessError } 16000011 - The context does not exist.
    * @throws { BusinessError } 16000050 - Internal error. Possible causes: 1. Failed to connect to the system service;
    *     2. The system service failed to communicate with dependency module.

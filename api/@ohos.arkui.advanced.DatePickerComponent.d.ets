@@ -121,13 +121,12 @@ export declare enum DisplayMode {
  * selected by the user. It is used to pass the specific date and time values in the **onChange** and **onScrollStop**
  * callbacks.
  *
- * **NOTE**
- * When [hideYear]{@link DateOptions} is **true**, if the user selects "----",
- * [year]{@link DatePickerComponentResult} is not returned; if a specific year is selected, the
- * [year]{@link DatePickerComponentResult} is the selected year. In lunar calendar mode, the returned year, month,
- * and day are lunar calendar values; in Gregorian calendar mode, the returned values are Gregorian calendar values.
- * When [hideYear]{@link DateOptions} is **false**, the year, month, and day are fixed to return Gregorian
- * calendar values.
+ * > **NOTE**
+ * >
+ * > Since API version 26.1.0, when hideYear is true and the user selects "----", year is undefined.
+ * > In this case, month and day are lunar values in lunar mode and Gregorian values in Gregorian mode.
+ * > If a specific year is selected, the returned year, month, and day are Gregorian values.
+ * > When hideYear is false, the year, month, and day are always Gregorian values.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

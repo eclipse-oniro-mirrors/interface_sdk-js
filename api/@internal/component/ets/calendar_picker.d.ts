@@ -472,8 +472,8 @@ declare class CalendarPickerAttribute extends CommonMethod<CalendarPickerAttribu
   /**
    * Sets the first day of the week for the CalendarPicker.
    *
-   * @param { CalendarFirstDayOfWeek } value - First day of the week.<br>
-   *     Default value: **CalendarFirstDayOfWeek.LOCAL** (follows the system region).
+   * @param { CalendarFirstDayOfWeek } value - First day of the week.
+   *     <br>Default value: **CalendarFirstDayOfWeek.LOCAL** (follows the system region).
    * @returns { CalendarPickerAttribute } the attribute of the calendar picker.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -850,11 +850,13 @@ declare interface CalendarDialogOptions extends CalendarOptions {
    *
    * **System API:** This is a system API.
    *
-   * Note: When the value is **DISTORTION_AUTO**, the
-   * {@link ImmersiveMaterial} material type must be set
+   * **Note:** When the value is **DISTORTION_AUTO**, the
+   * [ImmersiveMaterial]{@link ImmersiveMaterial} material type must be set
    * for the effect to take effect, and the distortion effect is automatically applied based on the device performance
-   * tier (effective on high- and mid-tier devices, not effective on low-tier devices). Distortion animation increases
-   * rendering overhead, so use it with caution on low-end devices. For the meaning of each enum value, see
+   * tier and the immersive light sensation configuration in system settings. It takes effect on high-tier devices
+   * when the immersive light sensation configuration is Strong or Balanced, and does not take effect when it is Weak;
+   * it does not take effect on mid- and low-tier devices. Distortion animation increases rendering overhead, so use
+   * it with caution on low-end devices. For the meaning of each enum value, see
    * {@link DistortionMode}.
    *
    * @default DistortionMode.DISTORTION_AUTO
@@ -872,11 +874,14 @@ declare interface CalendarDialogOptions extends CalendarOptions {
    *
    * **System API:** This is a system API.
    *
-   * Note: When the value is **EDGELIGHT_AUTO**, the
-   * {@link ImmersiveMaterial} material type must be set
+   * **Note:** When the value is **EDGELIGHT_AUTO**, the
+   * [ImmersiveMaterial]{@link ImmersiveMaterial} material type must be set
    * for the effect to take effect, and the edge light effect is automatically applied based on the device performance
-   * tier (effective on high-tier devices, not effective on mid- and low-tier devices). Edge light animation increases
-   * rendering overhead, so use it with caution on low-end devices. For the meaning of each enum value, see
+   * tier and the immersive light sensation configuration in system settings. It takes effect on high-tier devices
+   * when the immersive light sensation configuration is Strong or Balanced, and does not take effect when it is Weak;
+   * it takes effect on mid-tier devices when the configuration is Strong, and does not take effect when it is
+   * Balanced or Weak; it does not take effect on low-tier devices. Edge light animation increases rendering overhead,
+   * so use it with caution on low-end devices. For the meaning of each enum value, see
    * {@link EdgeLightMode}.
    *
    * @default EdgeLightMode.EDGELIGHT_AUTO
@@ -890,6 +895,7 @@ declare interface CalendarDialogOptions extends CalendarOptions {
    * Sets the first day of the week for the calendar picker dialog.
    *
    * Default value: **CalendarFirstDayOfWeek.LOCAL** (follows the system region).
+   *
    * @default CalendarFirstDayOfWeek.LOCAL
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

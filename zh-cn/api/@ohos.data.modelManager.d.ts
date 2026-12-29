@@ -21,8 +21,8 @@
 import { Callback }from './@ohos.base';
 
 /**
- * 为系统应用提供模型管理能力，如管理系统AI模型。模型接入模型管理后可实现更新检查、下载、暂停、恢复、取消、
- * 状态信息查询、下载授权结果通知与模型状态订阅。
+ * 为系统应用提供模型管理能力，如管理系统AI模型。模型接入模型管理后可实现更新检查、下载、暂停、恢复、取消、清理、
+ * 信息查询、下载授权结果通知与模型状态订阅。
  *
  * @syscap SystemCapability.DistributedDataManager.ModelManager
  * @systemapi
@@ -85,6 +85,17 @@ declare namespace modelManager {
     modelSize?: int;
 
     /**
+     * 模型ID。仅用于查询结果返回，作为接口入参时服务端不解析其含义。
+     * 最大长度为256字节。默认值：""。
+     *
+     * @syscap SystemCapability.DistributedDataManager.ModelManager
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    modelId?: string;
+
+    /**
      * 模型扩展参数，内容由开发者自定义，无固定格式要求，服务端不解析其含义，
      * 并在状态回调中原样回传。最大长度为4096字节。默认值：""。
      *
@@ -140,7 +151,8 @@ declare namespace modelManager {
     /**
      * 随状态下发的错误码，仅在事件回调中有效。
      * 等待用户授权时为37004001，用户拒绝下载授权时为37004002，用户同意下载授权时为37004003；
-     * 模型文件解压过程中设备磁盘空间不足时为37003005；模型下载、拷贝或安装因其他原因失败时为37001002。
+     * 模型文件解压过程中设备磁盘空间不足时为37003005；因网络原因导致下载暂停时为37003004；
+     * 模型下载、拷贝或安装因其他原因失败时为37001002；模型下载过程中内部服务出错时为37001001。
      * 取值限定为整数。默认值：undefined。
      *
      * @syscap SystemCapability.DistributedDataManager.ModelManager
@@ -278,7 +290,27 @@ declare namespace modelManager {
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    WAITING_AUTH = 11
+    WAITING_AUTH = 11,
+
+    /**
+     * 模型正在删除。
+     *
+     * @syscap SystemCapability.DistributedDataManager.ModelManager
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DELETING = 12,
+
+    /**
+     * 模型删除失败。
+     *
+     * @syscap SystemCapability.DistributedDataManager.ModelManager
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    DELETE_FAILED = 13
   }
 
   /**
@@ -301,20 +333,30 @@ declare namespace modelManager {
     DENIED = 0,
 
     /**
-     * 用户同意下载授权。
+     * 用户同意流量下载授权。
      *
      * @syscap SystemCapability.DistributedDataManager.ModelManager
      * @systemapi
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
      */
-    AUTHORIZED = 1
+    AUTHORIZED = 1,
+
+    /**
+     * 用户同意WLAN下载授权。
+     *
+     * @syscap SystemCapability.DistributedDataManager.ModelManager
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    AUTHORIZED_WLAN = 2
   }
 
   /**
    * 检查指定模型是否有可用更新的版本。本接口仅检查更新，不触发下载。使用Promise异步回调。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - 表示模型信息。
    *     若不传{@link @ohos.data.modelManager:modelManager.ModelInfo.modelVersion}，则基于已安装版本进行检查。
    * @returns { Promise<boolean> } Promise对象。返回true表示存在可用更新的版本；返回false表示无可用更新的版本。
@@ -341,7 +383,7 @@ declare namespace modelManager {
   /**
    * 查询指定模型的状态信息。使用Promise异步回调。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { string } modelName - 表示模型名称，取值见
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelName}。
    *     <br>最大长度为256字节且不能为空。
@@ -365,6 +407,27 @@ declare namespace modelManager {
   export function getInstallModelInfo(modelName: string): Promise<ModelStatusInfo>;
 
   /**
+   * 查询全量模型状态信息。使用Promise异步回调。
+   *
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
+   * @returns { Promise<ModelStatusInfo[]> } Promise对象，返回模型状态信息数组。
+   *     无符合条件的模型时返回空数组。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 37001001 - Internal service error.
+   * @syscap SystemCapability.DistributedDataManager.ModelManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export function getModelList(): Promise<ModelStatusInfo[]>;
+
+  /**
    * 下载指定模型。使用Promise异步回调。
    *
    * > **说明：**
@@ -377,7 +440,7 @@ declare namespace modelManager {
    * >
    * > - 若未通过{@link @ohos.data.modelManager:modelManager.onModelStatusChange}注册回调，状态变化及下载进度不会送达。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - 表示模型信息。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -407,7 +470,7 @@ declare namespace modelManager {
   /**
    * 暂停指定模型的下载。使用Promise异步回调。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - 表示模型信息。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -432,7 +495,7 @@ declare namespace modelManager {
   /**
    * 恢复指定模型的下载。使用Promise异步回调。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - 表示模型信息。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -447,6 +510,8 @@ declare namespace modelManager {
    * @throws { BusinessError } 37002003 - Model not supported.
    * @throws { BusinessError } 37003001 - Operation not allowed in current state.
    * @throws { BusinessError } 37003002 - Download task not found.
+   * @throws { BusinessError } 37003004 - Network unavailable.
+   * @throws { BusinessError } 37003006 - WLAN unavailable.
    * @syscap SystemCapability.DistributedDataManager.ModelManager
    * @systemapi
    * @stagemodelonly
@@ -465,7 +530,7 @@ declare namespace modelManager {
    * >
    * > - 已取消的任务不能恢复，如需重新下载请调用{@link @ohos.data.modelManager:modelManager.downloadModel}。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { ModelInfo } modelInfo - 表示模型信息。
    * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 201 - Permission verification failed.
@@ -490,7 +555,7 @@ declare namespace modelManager {
   /**
    * 订阅指定模型的状态变化的监听事件。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { string } modelName - 表示模型名称，取值见
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelName}。
    *     <br>最大长度为256字节且不能为空。
@@ -514,7 +579,7 @@ declare namespace modelManager {
   /**
    * 取消订阅指定模型的状态变化事件。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { string } [modelName] - 表示模型名称，取值见
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelName}。
    *     <br>最大长度为256字节且不能为空。默认值：退订当前应用的全部模型订阅。
@@ -528,6 +593,7 @@ declare namespace modelManager {
    *     <br>2. The chip does not support the capability.
    *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 37001001 - Internal service error.
+   * @throws { BusinessError } 37002001 - Model not found.
    * @syscap SystemCapability.DistributedDataManager.ModelManager
    * @systemapi
    * @stagemodelonly
@@ -550,6 +616,10 @@ declare namespace modelManager {
    *     <br>2. The chip does not support the capability.
    *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 37001001 - Internal service error.
+   * @throws { BusinessError } 37002003 - Model not supported.
+   * @throws { BusinessError } 37003004 - Network unavailable.
+   * @throws { BusinessError } 37003005 - Insufficient disk space.
+   * @throws { BusinessError } 37003006 - WLAN unavailable.
    * @syscap SystemCapability.DistributedDataManager.ModelManager
    * @systemapi
    * @stagemodelonly
@@ -560,7 +630,7 @@ declare namespace modelManager {
   /**
    * 上报指定模型的使用行为。服务端校验模型名称合法后，持久化记录该模型最近使用时间戳。使用Promise异步回调。
    *
-   * @permission ohos.permission.DCAS_OTA_PERMISSION
+   * @permission ohos.permission.AUTH_MODEL_DOWNLOAD
    * @param { string } modelName - 表示模型名称，取值见
    *     {@link @ohos.data.modelManager:modelManager.ModelInfo.modelName}。
    *     <br>最大长度为256字节且不能为空。
@@ -581,6 +651,36 @@ declare namespace modelManager {
    * @since 26.1.0 dynamic&static
    */
   export function reportModelUsage(modelName: string): Promise<void>;
+
+  /**
+   * 清理指定模型。使用Promise异步回调。
+   *
+   * > **说明：**
+   * >
+   * > - 删除指定模型文件，同时会更新模型的状态信息。
+   * >
+   * > - 模型正在被使用时，调用该接口将返回错误码37003007。
+   *
+   * @permission ohos.permission.DELETE_MODEL_FILE
+   * @param { ModelInfo } modelInfo - 表示模型信息。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
+   * @throws { BusinessError } 37001001 - Internal service error.
+   * @throws { BusinessError } 37002001 - Model not found.
+   * @throws { BusinessError } 37003001 - Operation not allowed in current state.
+   * @throws { BusinessError } 37003007 - The model is in use.
+   * @syscap SystemCapability.DistributedDataManager.ModelManager
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  export function cleanModel(modelInfo: ModelInfo): Promise<void>;
 }
 
 export default modelManager;

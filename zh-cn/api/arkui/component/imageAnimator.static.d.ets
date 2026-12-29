@@ -24,6 +24,7 @@ import { Resource } from "../../global/resource";
 import { CommonMethod, PixelMap, AttributeModifier } from './common';
 import { AnimationStatus, FillMode } from "./enums";
 import { ComponentBuilder, CustomBuilderT, Builder } from './builder';
+import { ImageInterpolation } from "./image";
 
 /**
  * 图片帧信息集合。
@@ -263,11 +264,23 @@ export declare interface ImageAnimatorAttribute extends CommonMethod {
      *     的不可见回调暂停，则在属性由true改为false后，组件会从上次暂停的位置重新开始播放。<br/>
      *     由该属性导致的不可见暂停和可见暂停操作不会改变用户设置的[state]{@link ImageAnimatorAttribute.state}值。
    * @returns { ImageAnimatorAttribute }
+   * @default false
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static
    */
   default monitorInvisibleArea(monitorInvisibleArea: boolean | undefined): this;
+
+  /**
+   * 设置帧图片的插值效果。该属性可以缓解图片缩放时的锯齿问题。该属性不适用于SVG图片。
+   *
+   * @param { ImageInterpolation | undefined } value - 帧图片的插值效果。设置为undefined时按ImageInterpolation.Low处理。<br/>默认值：ImageInterpolation.Low
+   * @returns { ImageAnimatorAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.0.1 static
+   */
+  default interpolation(value: ImageInterpolation | undefined): this;
 
   /**
      * 状态回调，动画开始播放时触发。

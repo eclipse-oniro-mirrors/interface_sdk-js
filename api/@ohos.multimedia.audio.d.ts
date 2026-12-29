@@ -176,15 +176,19 @@ declare namespace audio {
   function getAudioManager(): AudioManager;
 
   /**
-   * Creates an AudioCapturer instance. This API uses an asynchronous callback to return the result.
+   * Creates an audio capturer. This API uses an asynchronous callback to return the result.
    *
-   * @param { AudioCapturerOptions } options - Capturer configurations.
-   * @param { AsyncCallback<AudioCapturer> } callback - Callback used to return the result. If the operation is
-   *     successful, **err** is **undefined** and **data** is the AudioCapturer instance obtained; otherwise, **err** is
-   *     an error object. If the operation fails, an error object with one of the following error codes is returned:<br>
+   * If {@link audio.SourceType} in the **options** parameter is set to the audio source for microphone recording, the
+   * **ohos.permission.MICROPHONE** permission is required.
+   *
+   * @param { AudioCapturerOptions } options - Audio capturer configurations.
+   * @param { AsyncCallback<AudioCapturer> } callback - Callback used to return the result. If the operation
+   *     successfully, **err** is **undefined**, and
+   *     **data** is the audio capturer object obtained; otherwise, **err** is an error object. If the operation fails,
+   *     an error object with either of the following error codes is returned:
+   *     Error code 6800101: indicates that a mandatory parameter is null or the parameter type is incorrect.
    *     Error code 6800301: indicates a parameter verification exception, permission verification exception, or system
-   *     processing exception. For details, see system logs.<br>Error code 6800101: indicates that a mandatory parameter
-   *     is null or the parameter type is incorrect.
+   *     processing exception. For details, see system logs.
    * @syscap SystemCapability.Multimedia.Audio.Capturer
    * @crossplatform [since 12]
    * @atomicservice [since 26.1.0]
@@ -212,15 +216,18 @@ declare namespace audio {
   function createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCallback<AudioCapturer | null>): void;
 
   /**
-   * Creates an AudioCapturer instance. This API uses a promise to return the result.
+   * Creates an audio capturer. This API uses a promise to return the result.
    *
-   * @param { AudioCapturerOptions } options - Capturer configurations.
+   * If {@link audio.SourceType} in the **options** parameter is set to the audio source for microphone recording, the
+   * **ohos.permission.MICROPHONE** permission is required.
+   *
+   * @param { AudioCapturerOptions } options - Audio capturer configurations.
    * @returns { Promise<AudioCapturer> } Promise used to return the result. If the operation is successful, an
-   *     AudioCapturer instance is returned; otherwise, an error object with either of the following error codes is
+   *     **AudioCapturer** instance is returned; otherwise, an error object with either of the following error codes is
    *     returned:
-   *     <br>Error code 6800301: indicates a parameter verification exception, permission verification exception, or system
+   *     Error code 6800101: indicates that a mandatory parameter is null or the parameter type is incorrect.
+   *     Error code 6800301: indicates a parameter verification exception, permission verification exception, or system
    *     processing exception. For details, see system logs.
-   *     <br>Error code 6800101: indicates that a mandatory parameter is null or the parameter type is incorrect.
    * @syscap SystemCapability.Multimedia.Audio.Capturer
    * @crossplatform [since 12]
    * @atomicservice [since 26.1.0]
@@ -2312,6 +2319,21 @@ declare namespace audio {
      * @since 26.0.1 dynamic&static
      */
     blockFirstOverrode?: boolean;
+
+    /**
+     * Indicates whether to enable the audio stream distribution mode.
+     * After this mode is enabled, the system determines the stream distribution type(media stream distribution or call
+     * stream distribution) based on {@link @ohos.multimedia.audio:audio.AudioRendererFilter.rendererInfo} in the filter
+     * condition.
+     * When enabling the mode, you **must specify {@link @ohos.multimedia.audio:audio.AudioRendererFilter.uid}** to
+     * inform the system which application requires audio stream distribution.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Renderer
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isSplitCastMode?: boolean;
   }
 
   /**
@@ -3753,6 +3775,49 @@ declare namespace audio {
   }
 
   /**
+   * Information about the preferred audio device. Contains the preferred device descriptor and the audio distribution
+   * status information of the device.
+   *
+   * @syscap SystemCapability.Multimedia.Audio.Device
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  interface AudioPreferredDeviceInfo {
+    /**
+     * Preferred Device Descriptor.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    device: AudioDeviceDescriptor;
+
+    /**
+     * Indicates whether the the device is in split playback mode. The value true indicates that device is in split
+     * playback mode. The value false indicates that the device is not in split playback mode. The default value is
+     * false.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    isInSplitCastMode?: boolean;
+
+    /**
+     * UID of the traffic distribution application.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    splitCastUid?: int;
+  }
+
+  /**
    * This interface implements audio routing management.
    *
    * Before calling any API in AudioRoutingManager, you must use
@@ -4188,6 +4253,24 @@ declare namespace audio {
     getPreferredOutputDeviceByFilter(filter: AudioRendererFilter): AudioDeviceDescriptors;
 
     /**
+     * Obtains the information about the preferred output device. This interface is used to query the preferred output
+     * device according to the filter criteria of the audio renderer, and return the device descriptor and audio
+     * distribution status information of the device.
+     *
+     * @param { AudioRendererFilter } filter - Renderer filter criteria.
+     * @returns { Array<AudioPreferredDeviceInfo> } Information about the output device with the highest priority and
+     *     the audio distribution status of the device is returned.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800302 - System service process terminated.
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    getPreferredOutputDeviceExtByFilter(filter: AudioRendererFilter): Array<AudioPreferredDeviceInfo>;
+
+    /**
      * Subscribes to the change event of the output device with the highest priority, which is triggered when the output
      * device with the highest priority is changed. This API uses an asynchronous callback to return the result.
      *
@@ -4309,6 +4392,39 @@ declare namespace audio {
      * @since 24 static
      */
     offPreferredOutputDeviceChangeByFilter(callback?: Callback<AudioDeviceDescriptors>): void;
+
+    /**
+     * Subscribes to the change event of the preferred output device. Use the callback asynchronous callback. When the
+     * preferred device corresponding to the filter criteria of the target audio renderer changes, the registered client
+     * receives a callback.
+     *
+     * @param { AudioRendererFilter } filter - Renderer filter criteria.
+     * @param { Callback<Array<AudioPreferredDeviceInfo>> } callback - Callback for receiving the change information
+     *     of the preferred.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800102 - Memory allocation failed.
+     * @throws { BusinessError } 6800302 - System service process terminated.
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    onPreferredOutputDeviceChangeExtByFilter(filter: AudioRendererFilter,
+      callback: Callback<Array<AudioPreferredDeviceInfo>>): void;
+
+    /**
+     * Unsubscribes from the preferred output device change event.
+     *
+     * @param { Callback<Array<AudioPreferredDeviceInfo>> } [callback] - Callback function transferred during
+     *     subscription.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 6800302 - System service process terminated.
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    offPreferredOutputDeviceChangeExtByFilter(callback?: Callback<Array<AudioPreferredDeviceInfo>>): void;
 
     /**
      * Obtains the input device with the highest priority based on the audio capturer information. This API uses an
@@ -10750,6 +10866,18 @@ declare namespace audio {
      * @since 23 dynamic&static
      */
     readonly dmDeviceInfo?: string;
+
+    /**
+     * Indicates whether the device supports the split playback mode. The value true indicates that this distributed
+     * playback mode is supported. The value false indicates that this distributed playback mode is not supported. The
+     * default value is false.
+     *
+     * @syscap SystemCapability.Multimedia.Audio.Device
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    readonly isSupportSplitCastMode?: boolean;
   }
 
   /**

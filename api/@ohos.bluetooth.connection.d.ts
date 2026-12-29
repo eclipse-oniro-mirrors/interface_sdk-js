@@ -1280,6 +1280,29 @@ declare namespace connection {
   function getRemoteProductId(deviceId: string): string;
 
   /**
+   * Obtains the icon name of the peer Bluetooth device.
+   *
+   * @permission ohos.permission.ACCESS_BLUETOOTH
+   * @param { string } deviceId - Indicates the MAC address of the peer device. It consists of 12 hexadecimal
+   *     characters and five colons(:), for example, 11:22:33:AA:BB:FF.
+   * @returns { string }Returns the symbol name of the peer device icon. If the peer device does not have the icon
+   *     name, an empty character string is returned.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 2900003 - Bluetooth disabled.
+   * @throws { BusinessError } 2900015 - The parameter format is incorrect or the value is out of range.
+   * @throws { BusinessError } 2900099 - Operation failed. Possible causes:
+   *     <br>1. The remote device is not found;
+   *     <br>2. Internal system error, for example, IPC error.
+   * @syscap SystemCapability.Communication.Bluetooth.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getRemoteDeviceSymbolName(deviceId: string): string;
+
+  /**
    * Disconnects the profiles supported by the peer device. This API uses a promise to return the result.
    *
    * <br>- For non-system apps, this API must be used together with

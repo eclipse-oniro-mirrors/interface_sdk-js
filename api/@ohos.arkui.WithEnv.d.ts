@@ -73,7 +73,7 @@ export declare class WithEnvAttribute {
    * @atomicservice
    * @since 26.0.0 dynamic
    */
-  customEnv<T>(key: CustomEnvKey<T>,  value: T): WithEnvAttribute;
+  customEnv<T>(key: CustomEnvKey<T>, value: T): WithEnvAttribute;
 }
 
 /**

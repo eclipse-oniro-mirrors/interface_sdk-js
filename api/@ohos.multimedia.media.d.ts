@@ -9169,7 +9169,7 @@ declare namespace media {
      * @syscap SystemCapability.Multimedia.Media.VideoPlayer
      * @since 8 dynamiconly
      * @deprecated since 9
-     * @useinstead null
+     * @useinstead @ohos.multimedia.media:media.AVPlayer.surfaceId
      */
     setDisplaySurface(surfaceId: string, callback: AsyncCallback<void>): void;
     /**
@@ -9186,7 +9186,7 @@ declare namespace media {
      * @syscap SystemCapability.Multimedia.Media.VideoPlayer
      * @since 8 dynamiconly
      * @deprecated since 9
-     * @useinstead null
+     * @useinstead @ohos.multimedia.media:media.AVPlayer.surfaceId
      */
     setDisplaySurface(surfaceId: string): Promise<void>;
     /**
@@ -10649,8 +10649,8 @@ declare namespace media {
     videoCodec?: CodecMimeType;
 
     /**
-     * Width of the output video frame, in pixels. The minimum value is 240p, and the maximum value depends on the
-     * encoder capability of the device. The default value is the width of the source video frame.
+     * Width of the video frame. This parameter is mandatory for video recording.
+     * The value range is [176, 4096], in pixels (px).
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @crossplatform [since 12]
@@ -10661,8 +10661,8 @@ declare namespace media {
     videoFrameWidth?: int;
 
     /**
-     * Height of the output video frame, in pixels. The minimum value is 240p, and the maximum value depends on the
-     * encoder capability of the device. The default value is the height of the source video frame.
+     * Height of the video frame. This parameter is mandatory for video recording.
+     * The value range is [144, 4096], in pixels (px).
      *
      * @syscap SystemCapability.Multimedia.Media.AVRecorder
      * @crossplatform [since 12]
@@ -11606,6 +11606,18 @@ declare namespace media {
      * @since 23 static
      */
     fillMode?: AVScreenCaptureFillMode;
+    /**
+     * Initial orientation angle of the screen recording image.
+     * Valid values are 0, 90, 180, and 270. The unit is degree.<br>
+     * If this parameter is set to another value, a parameter error is returned.
+     *
+     *
+     * @syscap SystemCapability.Multimedia.Media.AVScreenCapture
+     * @systemapi
+     * @stagemodelonly
+     * @since 26.1.0 dynamic&static
+     */
+    frameOrientation?: int;
     /**
      * Screen Capture Policy Configuration Fields
      *
@@ -12596,8 +12608,8 @@ declare namespace media {
      */
     left: int;
     /**
-     * target width of the watermark in pixel
-     * The value range is all integers.
+     * Width of the watermark image.
+     * The value must be a positive integer in the range [1, 4096]. The unit is pixels (px).
      *
      * @syscap SystemCapability.Multimedia.Media.Core
      * @stagemodelonly
@@ -12605,8 +12617,8 @@ declare namespace media {
      */
     width?: int;
     /**
-     * target height of the watermark in pixel
-     * The value range is all integers.
+     * Height of the watermark image.
+     * The value must be a positive integer in the range [1, 4096]. The unit is pixels (px).
      *
      * @syscap SystemCapability.Multimedia.Media.Core
      * @stagemodelonly

@@ -115,7 +115,8 @@ declare class PrintExtensionAbility {
    *
    * @param { print.PrintJob } jobInfo - Information about the print job, including detailed configuration and status
    *     such as the job ID, printer ID, and document information, used to specify the print job to start.
-   * @throws { BusinessError } 202 - not system application [since 10 - 23]
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 23]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 23]
    * @publicapi [since 24]
@@ -132,7 +133,8 @@ declare class PrintExtensionAbility {
    * @param { print.PrintJob } jobInfo - Information about the print job, including detailed configuration and status
    *     such as the job ID, printer ID, and document information. The print job has been started by calling
    *     **onStartPrintJob**, and this parameter can be used to locate the target print job to be cancelled.
-   * @throws { BusinessError } 202 - not system application [since 10 - 23]
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 23]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 23]
    * @publicapi [since 24]
@@ -151,7 +153,8 @@ declare class PrintExtensionAbility {
    * @param { int } printerId - Printer ID, which is a valid printer ID reported during the printer discovery process.
    * @returns { print.PrinterCapability } Capability supported by the printer, such as the color mode, duplex mode, and
    *     paper size.
-   * @throws { BusinessError } 202 - not system application [since 10 - 23]
+   * @throws { BusinessError } 202 - Permission verification failed.
+   *     A non-system application calls a system API. [since 10 - 23]
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use. [since 10 - 23]
    * @publicapi [since 24]
@@ -167,7 +170,7 @@ declare class PrintExtensionAbility {
    *
    * @param {  print.PrintJob } jobInfo - Information about the print job.
    * @returns { string } Preview result.
-   * @throws { BusinessError } 202 - not system application
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Print.PrintFramework
    * @systemapi Hide this for inner system use.
    * @stagemodelonly

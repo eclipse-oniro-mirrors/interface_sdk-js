@@ -144,7 +144,7 @@ declare namespace insightIntentProvider {
   }
 
   /**
-   * 注册意图执行的监听器。
+   * 注册意图执行的监听器，在意图执行前触发回调。
    *
    * @param { InsightIntentExecutionCallBack } callback - 意图执行回调。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core

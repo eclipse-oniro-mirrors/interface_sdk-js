@@ -200,7 +200,7 @@ declare namespace componentSnapshot {
   }
 
   /**
-   * 表示组件截图区域。
+   * 表示组件截图区域，取值类型为下表中的任一类型。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

@@ -1928,8 +1928,7 @@ declare namespace collections {
     /**
      * 返回指定下标的元素，如果不存在，则返回undefined。
      *
-     * @param { number } index - 要返回的Array元素的索引（从零开始），取值为整数。
-     *     如果为负数，则从最后一个元素开始倒数。
+     * @param { number } index - 要返回的ArkTS Int8Array元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Int8Array.length`位置的元素。
      * @returns { number | undefined } 指定下标的元素；如果不存在，则返回undefined。
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -2509,8 +2508,7 @@ declare namespace collections {
     /**
      * 返回指定下标的元素，如果不存在，则返回undefined。
      *
-     * @param { number } index - 要返回的Array元素的索引（从零开始），取值为整数。<br/>
-     *     如果为负数，则从最后一个元素开始倒数。
+     * @param { number } index - 要返回的ArkTS Uint8ClampedArray元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Uint8ClampedArray.length`位置的元素。
      * @returns { number | undefined } 指定下标的元素；如果不存在，则返回undefined。
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3110,8 +3108,7 @@ declare namespace collections {
     /**
      * 返回指定下标的元素，如果不存在，则返回**undefined**。
      *
-     * @param { number } index - 要返回的元素的索引（从零开始）。<br/>
-     *     如果传入负数，则从最后一个元素开始倒数。
+     * @param { number } index - 要返回的ArkTS Uint8Array元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Uint8Array.length`位置的元素。
      * @returns { number | undefined } 获取到的元素；如果未找到，则返回**undefined**。
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3709,8 +3706,7 @@ declare namespace collections {
     /**
      * 返回指定下标的元素，如果不存在，则返回**undefined**。
      *
-     * @param { number } index - 要返回的元素的索引（从零开始），取值为整数。
-     *     如果`index < 0`，则会访问`index + Int16Array.length`位置的元素。
+     * @param { number } index - 要返回的ArkTS Int16Array元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Int16Array.length`位置的元素。
      * @returns { number | undefined } 指定下标的元素；如果不存在，则返回**undefined**。
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -3796,12 +3792,12 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * 返回ArkTS Int16Array中最后一次出现指定值的索引。
+     * 返回ArkTS Int16Array实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
      *
      * @param { number } searchElement - 待索引的值。
-     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Int16Array长度减1（即从末尾开始）。如果索引大于等于ArkTS
-     *     Int16Array的长度，则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
-     * @returns { number } 元素最后一次出现的索引；如果不存在，则返回**-1**。
+     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Int16Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Int16Array的长度，
+     * 则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
+     * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回-1。
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
      * @syscap SystemCapability.Utils.Lang
@@ -4304,7 +4300,7 @@ declare namespace collections {
     /**
      * 返回指定下标的元素，如果不存在，则返回**undefined**。
      *
-     * @param { number } index - 要返回的Array元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Uint16Array.length`位置的元素。
+     * @param { number } index - 要返回的ArkTS Uint16Array元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Uint16Array.length`位置的元素。
      * @returns { number | undefined } 指定下标的元素；如果不存在，则返回**undefined**。
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -4389,12 +4385,12 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * 返回ArkTS Uint16Array实例中最后一次出现searchElement的索引，如果不包含该元素，则返回-1。
+     * 返回ArkTS Uint16Array实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
      *
      * @param { number } searchElement - 待索引的值。
-     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Uint16Array长度减1（即从末尾开始）。如果索引大于等于ArkTS
-     *     Uint16Array的长度，则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
-     * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回**-1**。
+     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Uint16Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Uint16Array的长度，
+     * 则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
+     * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回-1。
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
      * @syscap SystemCapability.Utils.Lang
@@ -4892,7 +4888,7 @@ declare namespace collections {
     /**
      * 返回指定下标的元素，如果不存在，则返回**undefined**。
      *
-     * @param { number } index - 要返回的元素的索引（从零开始）。<br/>如果传入负数，则从末尾倒数访问。
+     * @param { number } index - 要返回的ArkTS Int32Array元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Int32Array.length`位置的元素。
      * @returns { number | undefined } 指定下标的元素；如果不存在，则返回**undefined**。
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -4977,12 +4973,12 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * 返回ArkTS Int32Array实例中最后一次出现searchElement的索引，如果对象不包含，则为**-1**。
+     * 返回ArkTS Int32Array实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
      *
      * @param { number } searchElement - 待索引的值。
-     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Int32Array长度减1（即从末尾开始）。如果索引大于等于ArkTS
-     *     Int32Array的长度，则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
-     * @returns { number } 数组中给定元素的最后一个索引；如果未找到，则返回**-1**。
+     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Int32Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Int32Array的长度，
+     * 则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
+     * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回-1。
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
      * @syscap SystemCapability.Utils.Lang
@@ -5482,7 +5478,7 @@ declare namespace collections {
     /**
      * 返回指定下标的元素，如果不存在，则返回**undefined**。
      *
-     * @param { number } index - 所需代码单元的从零开始的索引。<br/>如果传入负数，则从最后一个元素开始反向计数。
+     * @param { number } index - 要返回的ArkTS Uint32Array元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Uint32Array.length`位置的元素。
      * @returns { number | undefined } 指定下标的元素；如果不存在，则返回**undefined**。
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -6050,8 +6046,7 @@ declare namespace collections {
     /**
      * 返回指定下标的元素，如果不存在，则返回**undefined**。
      *
-     * @param { number } index - 要返回的Array元素的索引（从零开始），取值为整数。<br/>
-     *     如果`index < 0`，则会访问`index + Float32Array.length`位置的元素。
+     * @param { number } index - 要返回的ArkTS Float32Array元素的索引（从零开始），取值为整数。<br/>如果`index < 0`，则会访问`index + Float32Array.length`位置的元素。
      * @returns { number | undefined } 指定下标的元素；如果不存在，则返回**undefined**。
      * @throws { BusinessError } 10200011 - The at method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
@@ -6136,12 +6131,12 @@ declare namespace collections {
      */
     [index: number]: number;
     /**
-     * 返回ArkTS Float32Array实例中最后一次出现searchElement的索引，如果对象不包含，则为**-1**。
+     * 返回ArkTS Float32Array实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
      *
      * @param { number } searchElement - 待索引的值。
-     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Float32Array长度减1（即从末尾开始）。如果索引大于等于ArkTS
-     *     Float32Array的长度，则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
-     * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回**-1**。
+     * @param { number } [fromIndex] - 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Float32Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Float32Array的长度，
+     * 则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。
+     * @returns { number } 数组中给定元素的最后一个索引；没有找到，则返回-1。
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
      * @syscap SystemCapability.Utils.Lang

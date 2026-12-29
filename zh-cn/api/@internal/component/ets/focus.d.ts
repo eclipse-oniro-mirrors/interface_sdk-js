@@ -68,8 +68,8 @@ declare interface FocusBoxStyle {
 }
 
 /**
-* 设置组件焦点的优先级。
-*
+ * 设置组件获焦优先级。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -113,8 +113,8 @@ declare enum FocusPriority {
 }
 
 /**
-* 设置按键事件处理的优先级。
-*
+ * 设置按键事件处理的模式。
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

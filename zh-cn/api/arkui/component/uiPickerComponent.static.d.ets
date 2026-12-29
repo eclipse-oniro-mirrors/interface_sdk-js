@@ -1,4 +1,3 @@
-
 'use static';
 /*
  * Copyright (c) 2025 Huawei Device Co., Ltd.
@@ -16,19 +15,14 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
-
-import { ResourceColor, BorderRadiuses, LocalizedBorderRadiuses } from "./units";
-
+import { ResourceColor, BorderRadiuses, LocalizedBorderRadiuses } from './units';
 import { CommonMethod, PickerComponentTextStyle } from './common';
-
 import { LengthMetrics } from './../Graphics';
-
-import { AttributeModifier } from "./common";
-
-import { ComponentBuilder, CustomBuilder } from './builder';
+import { AttributeModifier } from './common';
+import { ComponentBuilder, CustomBuilder, CustomBuilderT, Builder } from './builder';
 
 /**
  * UIPickerComponent容器的参数说明。
@@ -42,9 +36,9 @@ export declare interface UIPickerComponentOptions {
   /**
    * 选中项的索引值。</br>取值范围：[0, 子组件的个数-1]内的整数。不在取值范围内时，使用默认值；设置小数时，使用向下取整后的整数。
    * </br>默认值：0
-   * 
+   *
    * **说明：**
-   * 
+   *
    * 统计子组件的个数时，不包含Row容器内的子组件，Row容器及其子组件共同视为1个子组件。
    *
    * @type { ?int }
@@ -104,9 +98,9 @@ export declare enum PickerIndicatorType {
 export declare interface PickerIndicatorStyle {
   /**
    * 选中项指示器的类型。
-   * 
+   *
    * 默认值：PickerIndicatorType.BACKGROUND
-   * 
+   *
    * 当type的值为小数时，使用向下取整后的整数；当type的值不在PickerIndicatorType枚举范围内时，使用默认值。
    *
    * @type { PickerIndicatorType } type
@@ -118,15 +112,15 @@ export declare interface PickerIndicatorStyle {
 
   /**
    * 分割线的线宽。
-   * 
+   *
    * 默认值：2.0px
-   * 
+   *
    * 单位：与LengthMetrics一致。
-   * 
+   *
    * 取值范围：[0, 选中项高度的一半（即20vp）]。strokeWidth小于0或大于选中项高度的一半时使用默认值。不支持“百分比”类型。
-   * 
+   *
    * **说明：**
-   * 
+   *
    * 1. 当type为PickerIndicatorType.DIVIDER时生效。
    * 2. 通过LengthMetrics.resource方式设置时，使用非长度属性的值会按照0vp处理。
    *
@@ -139,11 +133,11 @@ export declare interface PickerIndicatorStyle {
 
   /**
    * 分割线的颜色。
-   * 
+   *
    * 默认值：'sys.color.comp_divider'
-   * 
+   *
    * **说明：**
-   * 
+   *
    * 当type为PickerIndicatorType.DIVIDER时生效。
    *
    * @type { ?ResourceColor } dividerColor
@@ -155,16 +149,16 @@ export declare interface PickerIndicatorStyle {
 
   /**
    * 分割线与UIPickerComponent容器侧边起始端的距离。
-   * 
+   *
    * 默认值：0
-   * 
+   *
    * 单位：与LengthMetrics一致。
-   * 
+   *
    * 取值范围：startMargin与endMargin之和不得超过UIPickerComponent容器的宽度。设置小于0或startMargin与endMargin之和超过
    * UIPickerComponent容器的宽度时，使用默认值。不支持“百分比”类型。
-   * 
+   *
    * **说明：**
-   * 
+   *
    * 当type为PickerIndicatorType.DIVIDER时生效。
    *
    * @type { ?LengthMetrics } startMargin
@@ -176,16 +170,16 @@ export declare interface PickerIndicatorStyle {
 
   /**
    * 分割线与UIPickerComponent容器侧边结束端的距离。
-   * 
+   *
    * 默认值：0
-   * 
+   *
    * 单位：与LengthMetrics一致。
-   * 
+   *
    * 取值范围：startMargin与endMargin之和不得超过UIPickerComponent容器的宽度。设置小于0或startMargin与endMargin之和超过
    * UIPickerComponent容器的宽度时，使用默认值。不支持“百分比”类型。
-   * 
+   *
    * **说明：**
-   * 
+   *
    * 当type为PickerIndicatorType.DIVIDER时生效。
    *
    * @type { ?LengthMetrics } endMargin
@@ -197,11 +191,11 @@ export declare interface PickerIndicatorStyle {
 
   /**
    * 选中项背景的颜色。
-   * 
+   *
    * 默认值：'sys.color.comp_background_tertiary'
-   * 
+   *
    * **说明：**
-   * 
+   *
    * 当type为PickerIndicatorType.BACKGROUND时生效。
    *
    * @type { ?ResourceColor } backgroundColor
@@ -213,13 +207,13 @@ export declare interface PickerIndicatorStyle {
 
   /**
    * 选中项背景的边框圆角半径。
-   * 
+   *
    * 默认值：{ value:12, unit:LengthUnit.vp }，即四个圆角半径均为12vp。
-   * 
+   *
    * 取值范围：取选中项的宽和高之中较小的边长为x，最大不超过x的一半。当取值小于0时，使用默认值；当取值大于最大值时，使用最大值。
-   * 
+   *
    * **说明：**
-   * 
+   *
    * 1. 当type为PickerIndicatorType.BACKGROUND时生效。
    * 2. [LengthMetrics]{@link ../../../arkui/Graphics:LengthMetrics}：统一设置四个圆角半径的大小和单位。
    * 3. [BorderRadiuses]{@link BorderRadiuses}：单独设置四个圆角半径的大小（单位为vp）。
@@ -235,7 +229,7 @@ export declare interface PickerIndicatorStyle {
 
 /**
  * 除支持[通用属性]{@link ./common}外，还支持以下属性：
- * 
+ *
  * 除支持[通用事件]{@link ./common}外，还支持以下事件：
  *
  * @extends CommonMethod
@@ -258,7 +252,7 @@ export declare interface UIPickerComponentAttribute extends CommonMethod {
   default setUIPickerComponentOptions(options?: UIPickerComponentOptions): this;
   /**
    * 滑动选择器选项时，若选中项发生变化，触发该事件。
-   * 
+   *
    * > **说明：**
    * >
    * > 如果某个选项有一半以上的区域进入选中项区域内，则该选项成为选中项。
@@ -301,11 +295,16 @@ export declare interface UIPickerComponentAttribute extends CommonMethod {
 
   /**
    * 设置是否开启触控反馈。
-   * 
-   * 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限。
    *
-   * @param { boolean | undefined } enable - 设置是否开启触控反馈。<br/>- true：开启触控反馈。<br/>- false：不开启触控反馈。
-   *     <br/>默认值：true<br/>当enable的值为undefined时，使用默认值。<br/>开启后，是否存在触控反馈取决于系统硬件支持情况。
+   * 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限，配置如下：
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   *
+   * @param { boolean | undefined } enable - 设置是否开启触控反馈。
+   * <br/>- true：开启触控反馈。
+   * <br/>- false：不开启触控反馈。
+   * <br/>默认值：true
+   * <br/>当enable的值为undefined时，使用默认值。
+   * <br/>开启后，是否存在触控反馈取决于系统硬件支持情况。
    * @returns { UIPickerComponentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -394,7 +393,7 @@ export declare interface UIPickerComponentAttribute extends CommonMethod {
  */
 @ComponentBuilder
 export declare function UIPickerComponent(
-    options?: UIPickerComponentOptions, 
+    options?: UIPickerComponentOptions,
     content_?: CustomBuilder
 ): UIPickerComponentAttribute;
 /**

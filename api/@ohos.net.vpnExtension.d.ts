@@ -109,6 +109,11 @@ declare namespace vpnExtension {
    * Enables the VPN extension ability, with the option to enable system proxy keepalive. This API uses a promise
    * to return the result.
    *
+   * > **Note**
+   * >
+   * > When system proxy keep-alive is enabled and a VPN connection is active, VPN extension ability do not stop when the main app process exits.<br>
+   * > If you use the system proxy keep-alive feature, make sure the app provides a way for users to manually disconnect the VPN; otherwise, users may be unable to turn off the VPN connection, negatively affecting their browsing experience.
+   *
    * @param { Want } want - Information identifying the VPN extension ability to start.
    * @param { boolean } [systemProxyKeepalive] - Whether to enable system proxy keepalive. `true` means to enable
    *     it, `false` means not to enable it, and the default value is `false`.

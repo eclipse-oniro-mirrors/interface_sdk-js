@@ -39,6 +39,10 @@ export declare class XComponentNode extends FrameNode {
   /**
    * XComponentNode的构造函数。
    *
+   * > **说明：**
+   * >
+   * > 从API version 11开始支持，从API version 12开始废弃，建议使用[createNode]{@link @ohos.arkui.node:FrameNode.createNode}替代。
+   *
    * @param { UIContext } uiContext - UI上下文，获取方式可参考UIContext获取方法。
    * @param { RenderOptions } options - XComponentNode的渲染配置选项，用于设置节点渲染相关参数，如理想尺寸（selfIdealSize）等。
    * @param { string } id - XComponent的唯一标识，最大支持字符串长度128，超出长度时无效。详见XComponent组件。
@@ -56,6 +60,10 @@ export declare class XComponentNode extends FrameNode {
   /**
    * XComponentNode加载完成时触发该回调。
    *
+   * > **说明：**
+   * >
+   * > 从API version 11开始支持，从API version 12开始废弃，建议使用[onLoad()]{@link XComponentAttribute#onLoad}替代。
+   *
    * @param { Object } event - XComponent实例对象的事件参数，用于获取XComponent实例的context。
    *         context上挂载的方法由开发者在Native层定义，开发者可通过该context调用Native层注册的方法。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -69,6 +77,10 @@ export declare class XComponentNode extends FrameNode {
   /**
    * XComponentNode销毁时触发该回调。
    *
+   * > **说明：**
+   * >
+   * > 从API version 11开始支持，从API version 12开始废弃，建议使用[onDestroy()]{@link XComponentAttribute#onDestroy}替代。
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 11 dynamiconly
@@ -78,8 +90,11 @@ export declare class XComponentNode extends FrameNode {
   onDestroy(): void;
 
   /**
-   * 动态修改XComponentNode的渲染类型。可在运行时动态切换渲染策略，适用于根据内容渲染需求选择不同渲染类型的场景。
-   * 例如，当需要在组件上进行EGL/OpenGL ES直接绘制时可使用RENDER_TYPE_DISPLAY类型；当需要将渲染内容作为纹理参与合成（如实现半透明叠加效果或离屏渲染）时可切换为RENDER_TYPE_TEXTURE类型。
+   * 动态修改XComponentNode的渲染类型。可在运行时动态切换渲染策略，适用于根据内容渲染需求选择不同渲染类型的场景。例如，当需要在组件上进行EGL/OpenGL ES直接绘制时可使用RENDER_TYPE_DISPLAY类型；当需要将渲染内容作为纹理参与合成（如实现半透明叠加效果或离屏渲染）时可切换为RENDER_TYPE_TEXTURE类型。
+   *
+   * > **说明：**
+   * >
+   * > 从API version 11开始支持，从API version 12开始废弃，建议使用[appendChild]{@link FrameNode#appendChild}替代。
    *
    * @param { NodeRenderType } type - 需要修改的目标渲染类型，取值为NodeRenderType枚举定义的值。
    * @returns { boolean } 修改渲染类型是否成功。<br>true：修改渲染类型成功；false：修改渲染类型失败。

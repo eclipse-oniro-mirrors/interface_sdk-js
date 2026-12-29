@@ -519,7 +519,9 @@ export interface ToolBarMinimizeOptions {
    */
   text?: ResourceStr;
   /**
-   * Icon. Default value: undefined, indicating that there is no icon content.
+   * Floating ball icon. It takes effect when **builder** is not configured; when not configured, the icon of the first
+   * active child item is preferred, and when there is no active child, the icon of the first inactive child item is
+   * used.<br/>Default value: **undefined**.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -569,7 +571,8 @@ export interface ToolBarMinimizeOptions {
    */
   iconSize?: LengthMetrics;
   /**
-   * Diameter of the minimized floating ball.
+   * Diameter of the minimized floating ball.<br/>Unit: vp.<br/>Default value: **undefined**, which means the cross-axis
+   * length of the toolbar is used.<br/>If an invalid value is set, the default value is used.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -605,7 +608,9 @@ export class ToolBarMinimizeConfigs {
   @Trace
   text?: ResourceStr;
   /**
-   * Icon. Default value: undefined, indicating that there is no icon content.
+   * Floating ball icon. It takes effect when builder is not configured; when not configured, the icon of the first
+   * active child item is preferred, and when there is no active child, the icon of the first inactive child item is
+   * used.<br/>Default value: **undefined**.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -660,8 +665,8 @@ export class ToolBarMinimizeConfigs {
   @Trace
   iconSize?: LengthMetrics;
   /**
-   * Diameter of the minimized floating ball.
-   * Default value: toolbar cross-axis length (clamped to a minimum of 36vp).
+   * Diameter of the minimized floating ball.<br/>Unit: vp.<br/>Default value: **undefined**, which means the cross-axis
+   * length of the toolbar is used.<br/>If an invalid value is set, the default value is used.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -942,8 +947,8 @@ export interface ToolBarInitialParams {
    */
   dockArea: DockArea;
   /**
-   * Initial docking direction of the toolbar. By default, the direction is aligned with the edge to which the toolbar
-   * is snapped.
+   * Initial layout direction. It is **Axis.Horizontal** when docked to **TOP** or **BOTTOM**, and **Axis.Vertical**
+   * when docked to **LEFT** or **RIGHT**.<br/>Default value: **Axis.Horizontal**.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1324,7 +1329,8 @@ export interface ToolBarSafeAreaOptions {
  */
 export interface ToolBarContainerOptions {
   /**
-   * Docking offsets of the floating toolbar.
+   * Dock offset between the toolbar and each edge of the container.<br/>Unit: vp.<br/>Default value: **undefined**,
+   * which means default offsets are used for each edge.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1379,7 +1385,9 @@ export interface ToolBarContainerOptions {
 @ObservedV2
 export class ToolBarContainerConfigs {
   /**
-   * Docking offsets, in vp. Default value: 16 vp for each edge.
+   * Dock offset between the toolbar and each edge of the container. When edge docking is used, the offset of the
+   * corresponding edge is used; when corner docking is used, the offsets of the two adjacent edges are used
+   * respectively.<br/>Unit: vp.<br/>Default value: **undefined**, which means default offsets are used for each edge.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

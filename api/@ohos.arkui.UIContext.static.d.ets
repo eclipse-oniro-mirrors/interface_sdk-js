@@ -2395,6 +2395,7 @@ export declare class UIObserver {
    * @param { NodeSensitiveInputCallback } callback - The callback function executed before an input event is
    *     delivered to the component node.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
@@ -2407,6 +2408,7 @@ export declare class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - The callback function to remove. If not provided,
    *     all callbacks of the specified node will be removed.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
@@ -5085,6 +5087,18 @@ export declare class UIContext {
    * @since 26.0.0 static
    */
   static setResourceManagerCacheMaxCountForHSP(count: int): void;
+
+  /**
+   * Sets whether raw touchpad events are reported for the application.
+   *
+   * @param { boolean } enabled - Whether to enable application-level raw touchpad event reporting. true enables
+   *     reporting, and false disables reporting.
+   *     <br>Default value: false.
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  static enableTouchPadEvent(enabled: boolean): void;
 
   /**
    * Thread-safe UI state variables updates interface.

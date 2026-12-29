@@ -1040,6 +1040,7 @@ declare namespace cloudSyncManager {
    * 取消订阅云盘校验完成事件。
    *
    * @permission ohos.permission.CLOUDFILE_SYNC_MANAGER
+   * @param { Callback<CheckTriggerInfo> } [callback] - 回调函数。传入时取消订阅该回调；不传入时取消订阅所有已注册回调。
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -1050,7 +1051,7 @@ declare namespace cloudSyncManager {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function offCheckTrigger(): void;
+  function offCheckTrigger(callback?: Callback<CheckTriggerInfo>): void;
 
   /**
    * 触发指定应用的云文件校验。使用Promise异步回调。

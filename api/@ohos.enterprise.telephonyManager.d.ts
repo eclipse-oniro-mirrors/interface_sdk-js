@@ -59,8 +59,8 @@ declare namespace telephonyManager {
   /**
    * Query call records based on the specified time range and phone number. Enterprise MDM applications can use this
    * interface to read device call records for audit.
-   * Supports filtering and query by time range and number. The query time range cannot exceed 31 days. The full match
-   * mode is used.
+   * Supports filtering and query by time range and number. The query time range cannot exceed 31 days,
+   * and suffix matching is currently supported.
    * A maximum of 5000 call records can be stored. When the number of call records exceeds 5000, the earliest call
    * records are automatically deleted.
    * This interface returns the result asynchronously in Promise mode.
@@ -74,8 +74,8 @@ declare namespace telephonyManager {
    *     required to call the API.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
-   * @throws { BusinessError } 9200016 - Service timeout.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
+   * @throws { BusinessError } 9200016 - Service timeout.
    * @syscap SystemCapability.Customization.EnterpriseDeviceManager
    * @stagemodelonly
    * @since 26.1.0
@@ -817,7 +817,7 @@ declare namespace telephonyManager {
    */
   interface SmsMessageInfo {
     /**
-     * SMS receive/send time (millisecond timestamp).
+     * Time when the SMS is received or sent (timestamp, in seconds).
      *
      * @syscap SystemCapability.Customization.EnterpriseDeviceManager
      * @stagemodelonly
@@ -833,6 +833,15 @@ declare namespace telephonyManager {
      * @since 26.1.0
      */
     isSender: boolean;
+
+    /**
+     * SIM card slot ID.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    slotId: number;
  
     /**
      * Telephone number of the other party.
