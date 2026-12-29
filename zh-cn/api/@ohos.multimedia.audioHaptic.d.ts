@@ -249,7 +249,6 @@ declare namespace audioHaptic {
      * @param { number } id - 通过[registerSource]{@link audioHaptic.AudioHapticManager.registerSource}或[registerSourceFromFd]{@link audioHaptic.AudioHapticManager.registerSourceFromFd}方法注册后返回的资源标识符，用于标识具体的音振资源。从API版本20开始支持registerSourceFromFd。
      * @param { AudioHapticPlayerOptions } options - 音振播放器选项，用于配置播放时的音频和振动行为（如是否静音音频、是否禁止振动）。当需要自定义播放行为时传入此参数，不传入时使用默认播放配置（正常播放声音和振动）。
      * @returns { Promise<AudioHapticPlayer> } Promise对象，返回创建的音振播放器。
-     * @throws { BusinessError } 201 - Permission denied.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *                                 1.Mandatory parameters are left unspecified;
      *                                 2.Incorrect parameter types.
@@ -271,7 +270,6 @@ declare namespace audioHaptic {
      * @param { int } id - 通过[registerSource]{@link audioHaptic.AudioHapticManager.registerSource}或[registerSourceFromFd]{@link audioHaptic.AudioHapticManager.registerSourceFromFd}方法注册后返回的资源标识符，用于标识具体的音振资源。从API版本20开始支持registerSourceFromFd。
      * @param { AudioHapticPlayerOptions } [options] - 音振播放器选项，用于配置播放时的音频和振动行为（如是否静音音频、是否禁止振动）。当需要自定义播放行为时传入此参数，不传入时使用默认播放配置（正常播放声音和振动）。
      * @returns { Promise<AudioHapticPlayer | null> } Promise对象，返回创建的音振播放器。
-     * @throws { BusinessError } 201 - Permission denied.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
      * @throws { BusinessError } 5400106 - Unsupport format.
