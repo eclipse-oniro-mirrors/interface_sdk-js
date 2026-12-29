@@ -14,7 +14,7 @@
  */
 
 /**
- * @file Device status awareness
+ * @file Device Status Awareness
  * @kit MultimodalAwarenessKit
  */
 
