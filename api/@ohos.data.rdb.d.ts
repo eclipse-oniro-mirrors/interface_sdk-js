@@ -74,6 +74,7 @@ declare namespace rdb {
    * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
    * @since 7 dynamiconly
    * @deprecated since 9
+   * @useinstead @ohos.data.relationalStore:relationalStore.getRdbStore(context: Context, config: StoreConfig)
    */
   function getRdbStore(context: Context, config: StoreConfig, version: number): Promise<RdbStore>;
 
