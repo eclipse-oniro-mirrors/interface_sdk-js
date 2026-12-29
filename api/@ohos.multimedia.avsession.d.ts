@@ -4158,8 +4158,9 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws {BusinessError} 6600101 - Session service exception.
-     * @throws {BusinessError} 6600109 - The remote connection is not established.
+     * @throws { BusinessError } 6600101 - Session service exception.
+     * @throws { BusinessError } 6600103 - The session controller does not exist.
+     * @throws { BusinessError } 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @stagemodelonly
      * @since 26.1.0 dynamic&static

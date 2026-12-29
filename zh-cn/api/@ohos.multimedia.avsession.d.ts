@@ -4169,6 +4169,7 @@ declare namespace avSession {
      * @param { AVQueueItem } item - 播放列表中单项的相关属性。
      * @returns { Promise<void> } 通过promise回调成功。
      * @throws { BusinessError } 6600101 - Session service exception
+     * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @throws { BusinessError } 6600109 - The remote connection is not established
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @stagemodelonly
