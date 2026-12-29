@@ -621,7 +621,7 @@ export declare class ToolBarV2Modifier {
    * 设置工具栏的高度。
    * 调用该方法可自定义绘制，此高度不包含分割线高度。
    *
-   * @param { LengthMetrics } height - 工具栏高度。<br/>默认单位：vp。<br/>工具栏高度默认为56vp（不包含分割线）。
+   * @param { LengthMetrics } height - ToolBarV2的高度。
    * @returns { ToolBarV2Modifier } 设置高度后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -634,7 +634,7 @@ export declare class ToolBarV2Modifier {
    * 设置工具栏的背景色。
    * 调用该方法可自定义绘制。
    *
-   * @param { ColorMetrics } backgroundColor - 工具栏背景色。<br/>默认背景色为$r('sys.color.ohos_id_color_toolbar_bg')。
+   * @param { ColorMetrics } backgroundColor - ToolBarV2的背景色。
    * @returns { ToolBarV2Modifier } 设置背景色后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -647,7 +647,7 @@ export declare class ToolBarV2Modifier {
    * 设置工具栏的左右内边距。
    * 调用该方法可自定义绘制。
    *
-   * @param { LengthMetrics } padding - 工具栏左右内边距，仅在子项数量小于5个时生效，超过则设置值无效。<br/>默认单位：vp。<br/>当子项数量少于5个时，工具栏默认左右内边距为24vp；当子项数量达到或超过5个时，工具栏默认左右内边距为0vp。
+   * @param { LengthMetrics } padding - 左右内边距。
    * @returns { ToolBarV2Modifier } 设置内边距后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -659,7 +659,7 @@ export declare class ToolBarV2Modifier {
   /**
    * 设置是否显示按压态效果。
    *
-   * @param { boolean } stateEffect - 工具栏是否显示按压态效果。<br/>true为显示按压态效果，false为移除按压态效果。默认为true。
+   * @param { boolean } stateEffect - 按压态效果。
    * @returns { ToolBarV2Modifier } 设置按压态效果后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1085,7 +1085,7 @@ export interface ToolBarV2PaddingOptions {
 }
 
 /**
- * 定义高级工具栏溢出菜单的样式。溢出菜单用于收纳工具栏空间不足时被折叠的子项，菜单项按displayPriority从大到小排列。
+ * 溢出菜单弹出窗口的样式配置。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1199,7 +1199,7 @@ export interface ToolBarV2TitleStyleOptions {
 }
 
 /**
- * 定义高级工具栏标题的样式。该样式类同时用于主标题（style）和副标题（subTitleStyle）。
+ * 标题文本样式配置。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1346,17 +1346,11 @@ export interface ToolBarV2TitleOptions {
 }
 
 /**
- * 定义高级工具栏的标题配置。设置后，承载该配置的子项仅作为标题的配置载体，不再作为普通子项渲染。
+ * 标题配置。如果不提供，则不会渲染标题。
  *
- * 标题参与布局，与工具栏子项处于同一级别。标题复用ToolBarV2ItemPlacement来确定渲染区域，并与具有相同位置的项目排列在同一区域。
- *
- * > **说明：**
- * >
- * > - 工具栏空间不足时，优先压缩标题宽度，仍不足时按displayPriority从低到高折叠子项至溢出菜单。标题仅在水平布局（direction为Axis.Horizontal）时生效。未配置副标题时标题单行显示；配置副标题（subTitleContent）时，主标题在上、副标题在下分两行显示，副标题跟随标题的placement和visible。主标题与副标题均为单行显示，超出可用宽度时以省略号显示。
- * > - 普通子项指在工具栏中按自身content、icon或builder渲染为按钮、可点击并参与折叠与溢出菜单收纳的子项。作为标题载体时，该子项不显示content文本和icon图标，不响应action点击事件，不参与折叠与溢出菜单收纳；state、builder、itemSize、isShowSeparator、isShowText、activatedBackgroundColor、displayPriority、isShowOverflowMenu及accessibilityText、accessibilityDescription、accessibilityLevel等子项级字段均不生效。
- * > - 标题区域由titleConfigs.placement决定，默认值为ToolBarV2ItemPlacement.LEADING；承载子项自身的placement不生效。
- * > - content为ToolBarV2ItemOptions的必填字段，作为标题载体时仍需传入，但传入内容不渲染为子项文本，标题文本由titleConfigs.content决定。
- * > - 标题与溢出菜单按钮默认不作为可收纳项，不会被折叠隐藏；极端空间不足时二者可能发生重叠，可通过减小titleConfigs.style.minLength或设置titleConfigs.visible为false隐藏标题来保障显示效果。
+ * 标题参与布局，与工具栏项处于同一级别。
+ * 标题重用ToolBarV2ItemPlacement
+ * 来确定渲染区域，并与具有相同位置的项目排列在同一区域。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2214,8 +2208,8 @@ export declare class AdvancedToolBarV2Modifier {
    *
    * 默认值：undefined。值为undefined或未设置时，水平排列。
    *
-   * @param { Axis } value - 布局方向。水平布局（Axis.Horizontal）时子项按行排列，垂直布局（Axis.Vertical）时子项按列排列。
-   * @returns { AdvancedToolBarV2Modifier } 返回该modifier对象，可用于链式调用其他方法。
+   * @param { Axis } value - 方向值。
+   * @returns { AdvancedToolBarV2Modifier } 返回用于链接的此修饰符。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -2238,10 +2232,10 @@ export declare class AdvancedToolBarV2Modifier {
    */
   style(styleConfigs: ToolBarV2StyleConfigs): AdvancedToolBarV2Modifier;
   /**
-   * 设置工具栏溢出菜单的样式。未通过该接口设置时，溢出菜单使用系统默认样式。
+   * 设置溢出菜单弹出窗口的样式配置。
    *
    * @param { ToolBarV2OverflowMenuStyle } menuStyle - 溢出菜单样式配置对象。
-   * @returns { AdvancedToolBarV2Modifier } 返回该modifier对象，可用于链式调用其他方法。
+   * @returns { AdvancedToolBarV2Modifier } 返回用于链接的此修饰符。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
