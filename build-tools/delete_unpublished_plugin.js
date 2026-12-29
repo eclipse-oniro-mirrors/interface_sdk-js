@@ -29,7 +29,7 @@ const deletedExportsByFile = new Map();
 const CONFIG_PATH = path.resolve(__dirname, 'package_tools/src/dependence/arktsconfig.json');
 const ES2PANDA_LIB_PATH = '/build-tools/koala-wrapper/build/lib/es2panda';
 const ETS_PANDA_LIB_PATH = '/build-tools/ets2panda/lib';
-const ES_FILE_EXTENSION = 'ets';
+const ES_FILE_EXTENSION = 'ats';
 
 /**
  * 程序入口：解析命令行参数并启动 @unpublished 处理流程
@@ -77,6 +77,15 @@ function configGlobal() {
   const req = require(sdkPath + ES2PANDA_LIB_PATH);
   arkts = req.arkts;
   arktsGlobal = req.arktsGlobal;
+  // Load libes2panda_public from the SDK build-tools directory explicitly.
+  // Relying on the host dynamic loader is not portable (for example, macOS
+  // dyld ignores LD_LIBRARY_PATH).
+  if (process.platform === 'darwin') {
+    const es2panda = arktsGlobal.es2panda;
+    if (es2panda && typeof es2panda._SetUpSoPath === 'function') {
+      es2panda._SetUpSoPath(path.join(sdkPath, 'build-tools', 'ets2panda'));
+    }
+  }
 }
 
 /**

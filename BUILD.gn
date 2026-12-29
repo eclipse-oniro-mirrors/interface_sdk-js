@@ -850,8 +850,21 @@ action("copy_runtimeapi") {
   deps = [
     ":build_static_sdk_interop",
     ":ohos_ets_static",
+    ohos_ets_libes2panda_public_deps,
   ]
+
+  external_deps = [ ohos_ets_koala_wrapper_deps ]
+
   script = "//interface/sdk-js/copy_runtimeapi.py"
+
+  # The koala-wrapper es2panda.node is built for the host CPU. On Apple Silicon
+  # the default nodejs (current/bin/node) is x86_64 and cannot load the arm64
+  # native addon, so use the arm64 node for this action.
+  if (host_os == "mac" && host_cpu == "arm64") {
+    unpublished_nodejs = "//prebuilts/build-tools/common/nodejs/node-v18.20.1-darwin-arm64/bin/node"
+  } else {
+    unpublished_nodejs = nodejs
+  }
   args = [
     "--static-sdk-path",
     rebase_path(ohos_ets_static_path, root_build_dir),
@@ -860,7 +873,7 @@ action("copy_runtimeapi") {
     "--runtimeapi-path",
     rebase_path(target_out_dir + "/${target_name}_runtimeapi", root_build_dir),
     "--node-js",
-    rebase_path(nodejs, root_build_dir),
+    rebase_path(unpublished_nodejs, root_build_dir),
     "--unpublished-tool",
     rebase_path("//interface/sdk-js/build-tools/delete_unpublished_plugin.js",
                 root_build_dir),
