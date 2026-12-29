@@ -15736,7 +15736,7 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
      * @param { ScrollAlign | undefined } align - Focus scroll alignment, which specifies the position of the focus
      *     reveal target in the content area after scrolling. Passing undefined or an invalid value resets this
      *     attribute. The effect is the same as when this attribute is not set.
-     * @param { FocusScrollOptions | undefined } [options] - Focus scroll options. mode sets the focus scroll mode, which
+     * @param { FocusScrollOptions } [options] - Focus scroll options. mode sets the focus scroll mode, which
      *     determines when to align to the specified position. If this parameter is not set, the when-needed mode is used.
      * @returns { this } Returns the current scrollable component.
      *
@@ -15745,7 +15745,7 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
      * @stagemodelonly
      * @since 26.1.0 static
      */
-    default focusScrollAlign(align: ScrollAlign | undefined, options?: FocusScrollOptions | undefined): this;
+    default focusScrollAlign(align: ScrollAlign | undefined, options?: FocusScrollOptions): this;
 }
 /**
  * The actual offset by which the scrollable scrolls.
