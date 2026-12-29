@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2021-2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -5093,8 +5093,6 @@ declare namespace inputMethodEngine {
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons. 
      * @throws { BusinessError } 12800016 - input method client is not editable.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5110,8 +5108,6 @@ declare namespace inputMethodEngine {
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons. 
      * @throws { BusinessError } 12800016 - input method client is not editable.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5128,8 +5124,6 @@ declare namespace inputMethodEngine {
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800016 - input method client is not editable.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5146,8 +5140,6 @@ declare namespace inputMethodEngine {
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800016 - input method client is not editable.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5161,8 +5153,6 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5178,8 +5168,6 @@ declare namespace inputMethodEngine {
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800016 - input method client is not editable.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5194,8 +5182,6 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5210,8 +5196,6 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5226,8 +5210,6 @@ declare namespace inputMethodEngine {
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800016 - input method client is not editable.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5243,8 +5225,6 @@ declare namespace inputMethodEngine {
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
      * @throws { BusinessError } 12800016 - input method client is not editable.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     *     a system error, such as null pointer, IPC exception.
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
