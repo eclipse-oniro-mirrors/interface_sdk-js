@@ -929,7 +929,7 @@ export declare enum TabBarStyle {
    * @stagemodelonly
    * @since 26.1.0 static
    */
-  TOP = 3,
+  TOP = 3
 }
 
 /**

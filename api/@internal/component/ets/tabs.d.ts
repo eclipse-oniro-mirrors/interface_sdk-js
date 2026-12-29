@@ -1745,7 +1745,7 @@ declare enum TabBarStyle {
    * @atomicservice
    * @since 26.1.0 dynamic
    */
-  TOP = 3,
+  TOP = 3
 }
 
 /**
