@@ -138,7 +138,7 @@ export declare class TreeListenerV2 {
   /**
      * 取消节点删除事件监听。使用callback回调。
      *
-   * @param { OnChangedCallback } [callback]
+   * @param { OnChangedCallback } [callback] - 节点删除回调函数。传入时取消对应的监听，否则取消所有节点删除监听。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
