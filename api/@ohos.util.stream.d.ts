@@ -570,9 +570,9 @@ declare namespace stream {
      * Pushes data into the buffer of the readable stream.
      *
      * @param {  Uint8Array | string | null } chunk - Data to read.<br> There has been a compatibility change since API
-     *     version 22. In API version 21 and earlier versions, the type is `Uint8Array | string | null`. [since 12 - 22]
+     *     version 23. In API version 22 and earlier versions, the type is `Uint8Array | string | null`. [since 12 - 22]
      * @param {  Uint8Array | string | undefined | null } chunk - Data to read.<br> There has been a compatibility
-     *     change since API version 22. In API version 21 and earlier versions, the type is `Uint8Array | string | null`
+     *     change since API version 23. In API version 22 and earlier versions, the type is `Uint8Array | string | null`
      *     . [since 23]
      * @param { string } [encoding] - Encoding format. The default value is **'utf8'**. Currently, **'utf8'**,
      *     **'gb18030'**, **'gbk'**, and **'gb2312'** are supported.
