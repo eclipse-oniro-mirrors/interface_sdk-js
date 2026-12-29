@@ -3759,7 +3759,7 @@ declare namespace image {
      * @syscap SystemCapability.Multimedia.Image.ImagePacker
      * @systemapi
      * @stagemodelonly
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     c2paDataSize?: int;
 
@@ -7922,7 +7922,7 @@ function createUnpremultipliedPixelMap(src: PixelMap, dst: PixelMap): Promise<vo
      * @throws { BusinessError } 7700204 - Parameter error. The pixelmap object is null or has been released.
      * @syscap SystemCapability.Multimedia.Image.Core
      * @stagemodelonly
-     * @since 26.0.1 dynamic&static
+     * @since 26.1.0 dynamic&static
      */
     setMainPixelmap(pixelmap: PixelMap): void;
 
