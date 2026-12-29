@@ -501,7 +501,7 @@ export declare enum SubHeaderV2OperationType {
 export type SubHeaderV2OperationItemAction = () => void;
 
 /**
- * SubHeaderV2OperationItemType
+ * 操作区元素内容的联合类型。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
