@@ -719,8 +719,8 @@ declare namespace rdb {
      *
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @returns { RdbPredicates } 返回配置了值不为null条件的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2
-     *     . Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @since 7 dynamiconly
      * @deprecated since 9

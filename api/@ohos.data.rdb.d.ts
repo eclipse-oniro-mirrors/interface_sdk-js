@@ -772,8 +772,8 @@ declare namespace rdb {
      *
      * @param { string } field - Column name in the database table.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2
-     *     . Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left
+     *     unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @since 7 dynamiconly
      * @deprecated since 9

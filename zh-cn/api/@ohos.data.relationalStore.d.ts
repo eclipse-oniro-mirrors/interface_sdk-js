@@ -2539,7 +2539,7 @@ declare namespace relationalStore {
      * 构造函数。
      *
      * @param { string } name - 数据库表名，不能为空字符串。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2563,7 +2563,7 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } devices - 指定的组网内的远程设备ID。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @since 9 dynamic
@@ -2587,7 +2587,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { ValueType } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2602,7 +2602,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { ValueType } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2661,7 +2661,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { string } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2676,7 +2676,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { string } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2691,7 +2691,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { string } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2705,7 +2705,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2719,7 +2719,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2734,7 +2734,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { string } value - 指定模糊匹配条件，通常配合通配符使用，`%`表示任意长度任意字符，`_`表示单个字符。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2750,7 +2750,7 @@ declare namespace relationalStore {
      * @param { string } value - 指示要与谓词匹配的值，长度不超过1024字节。
      *     <br>支持通配符，*表示0个、1个或多个数字或字符，?表示1个数字或字符。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2766,7 +2766,7 @@ declare namespace relationalStore {
      * @param { ValueType } low - 指示与谓词匹配的最小值。
      * @param { ValueType } high - 指示与谓词匹配的最大值。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2782,7 +2782,7 @@ declare namespace relationalStore {
      * @param { ValueType } low - 指示与谓词匹配的最小值。
      * @param { ValueType } high - 指示与谓词匹配的最大值。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2797,7 +2797,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { ValueType } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2812,7 +2812,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { ValueType } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2827,7 +2827,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { ValueType } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2842,7 +2842,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { ValueType } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2856,7 +2856,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2870,7 +2870,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2895,7 +2895,7 @@ declare namespace relationalStore {
      *
      * @param { int } value - 最大数据记录数，取值应为正整数，传入值小于等于0时，不会限制记录数量。
      * @returns { RdbPredicates } 返回可用于设置最大数据记录数的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2909,7 +2909,7 @@ declare namespace relationalStore {
      *
      * @param { int } rowOffset - 指定查询结果的起始位置，默认初始位置为结果集的最前端。当rowOffset为负数时，起始位置为结果集的最前端。当rowOffset超出结果集最后位置时，查询结果为空。
      * @returns { RdbPredicates } 返回具有指定返回结果起始位置的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2923,7 +2923,7 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } fields - 指定分组依赖的列名。
      * @returns { RdbPredicates } 返回分组查询列的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2937,7 +2937,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - 索引列的名称，不能为空字符串。
      * @returns { RdbPredicates } 返回具有指定索引列的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2956,7 +2956,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { Array<ValueType> } value - 以ValueType型数组形式指定的要匹配的值。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2970,8 +2970,8 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { Array<ValueType> } value - 以ValueType型数组形式指定的要匹配的值。
      * @returns { RdbPredicates } 返回配置了谓词条件的RdbPredicates对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform
      * @since 23 static
@@ -2984,7 +2984,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { Array<ValueType> } value - 以ValueType数组形式指定的要匹配的值。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2998,8 +2998,8 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { Array<ValueType> } value - 以ValueType型数组形式指定的要匹配的值。
      * @returns { RdbPredicates } 返回配置了谓词条件的RdbPredicates对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform
      * @since 23 static
@@ -3012,7 +3012,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { string } value - 指示要与谓词匹配的值，长度不超过1024字节。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 20]
@@ -3027,7 +3027,7 @@ declare namespace relationalStore {
      * @param { string } field - 数据库表中的列名，不能为空字符串。
      * @param { string } value - 指定**不包含**的模糊匹配条件，通常配合通配符使用，`%`表示任意长度任意字符，`_`表示单个字符。
      * @returns { RdbPredicates } 返回与指定字段匹配的谓词。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 20]
@@ -3207,7 +3207,7 @@ declare namespace relationalStore {
      * @param { string } columnName - 表示结果集中指定列的名称。
      * @returns { int } 返回指定列的索引。当结果集中包含重名列时，返回值会不符合预期。
      * @throws { BusinessError } 14800013 - Column index is out of bounds.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error. [since 12]
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -3271,7 +3271,7 @@ declare namespace relationalStore {
      * @param { int | string } columnIdentifier - 表示结果集中指定列的索引或列名。索引必须是非负整数，且必须小于属性columnNames的长度。列名必须是属性columnNames内的名
      *     称。
      * @returns { Promise<ColumnType> } Promise对象。返回指定列的数据类型。当结果集中包含重名列时，通过列名获取的结果会不符合预期，建议使用列索引形式获取。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -3306,7 +3306,7 @@ declare namespace relationalStore {
      * @param { int | string } columnIdentifier - 表示结果集中指定列的索引或名称。索引必须是非负整数，最大不能超过属性columnNames的长度。列名必须是属性columnNames内的名
      *     称。
      * @returns { ColumnType } 返回指定列的数据类型。当结果集中包含重名列时，通过列名获取的结果会不符合预期，建议使用列索引形式获取。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -3815,7 +3815,7 @@ declare namespace relationalStore {
      * @param { int } [position] - 非负整数，指定从结果集中获取数据的起始位置，不填则从结果集的当前行（默认首次获取数据时为当前结果集的第一行）开始获取数据。不为非负整数则参数非法，抛出错误码401。
      * @returns { Promise<Array<ValuesBucket>> } 返回maxCount条数据，剩余数据不足maxCount条则返回剩余数据，返回空数组时代表已经遍历到结果集的末尾。当结果集中包含重名列时，返回
      *     值会不符合预期，建议使用[getRowsData]{@link relationalStore.ResultSet.getRowsData}接口获取。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4407,7 +4407,7 @@ declare namespace relationalStore {
      * 设置和获取数据库版本，值为正整数。读取和设置version属性会占用数据库连接，避免对该属性进行频繁操作。使用临时变量保存读取到的version值，在数据库变更完成后将其赋值给RdbStore实例的version属性。数据库升
      * 级时变更version属性的场景，请参考[开发步骤](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/database/data-persistence-by-rdb-store.md#开发步骤)。
      *
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -4462,7 +4462,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { ValuesBucket } values - 表示要插入到表中的数据行。
      * @param { AsyncCallback<long> } callback - 回调函数。当插入数据成功，err为undefined，data为行ID；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -4514,7 +4514,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - 指定冲突解决模式。
      * @param { AsyncCallback<long> } callback - 回调函数。当插入数据成功，err为undefined，data为行ID；否则为错误对象。
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -4563,7 +4563,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { ValuesBucket } values - 表示要插入到表中的数据行。
      * @returns { Promise<long> } Promise对象。返回插入数据的行ID。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -4614,7 +4614,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - 指定冲突解决模式。
      * @returns { Promise<long> } Promise对象。返回插入数据的行ID。
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -4663,7 +4663,7 @@ declare namespace relationalStore {
      * @param { ValuesBucket } values - 表示要插入到表中的数据行。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。默认值是relationalStore.ConflictResolution.ON_CONFLICT_NONE。
      * @returns { long } 返回插入数据的行ID。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4713,7 +4713,7 @@ declare namespace relationalStore {
      * @param { sendableRelationalStore.ValuesBucket } values - 表示要插入到表中的可跨线程传递数据。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。默认值是relationalStore.ConflictResolution.ON_CONFLICT_NONE。
      * @returns { number } 返回插入数据的行ID。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4767,7 +4767,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @param { AsyncCallback<long> } callback - 回调函数。当批量插入成功，err为undefined，data为插入的数据个数；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -4824,7 +4824,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @returns { Promise<long> } Promise对象。返回批量插入的数据个数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -4878,7 +4878,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @returns { long } 返回批量插入的数据个数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4934,7 +4934,7 @@ declare namespace relationalStore {
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。
      * @returns { Promise<long> } Promise对象。返回批量插入的数据个数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4994,7 +4994,7 @@ declare namespace relationalStore {
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。
      * @returns { long } 返回批量插入的数据个数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -5152,7 +5152,7 @@ declare namespace relationalStore {
      * @param { ValuesBucket } values - values指示数据库中要更新的数据行。键值对与数据库表的列名相关联。
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的更新条件。
      * @param { AsyncCallback<long> } callback - 回调函数。当更新数据成功，err为undefined，data为受影响的行数；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5205,7 +5205,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - 指定冲突解决模式。
      * @param { AsyncCallback<long> } callback - 回调函数。当更新数据成功，err为undefined，data为受影响的行数；否则为错误对象。
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -5259,7 +5259,7 @@ declare namespace relationalStore {
      * @param { ValuesBucket } values - values指示数据库中要更新的数据行。键值对与数据库表的列名相关联。
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的更新条件。
      * @returns { Promise<long> } Promise对象。返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5311,7 +5311,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - 指定冲突解决模式。
      * @returns { Promise<long> } Promise对象。返回受影响的行数。
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -5360,7 +5360,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的更新条件。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。默认值是relationalStore.ConflictResolution.ON_CONFLICT_NONE。
      * @returns { long } 返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -5471,7 +5471,7 @@ declare namespace relationalStore {
      * @param { ValuesBucket } values - values指示数据库中要更新的数据行。键值对与数据库表的列名相关联。
      * @param { dataSharePredicates.DataSharePredicates } predicates - DataSharePredicates的实例对象指定的更新条件。
      * @param { AsyncCallback<long> } callback - 回调函数。返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5520,7 +5520,7 @@ declare namespace relationalStore {
      * @param { ValuesBucket } values - values指示数据库中要更新的数据行。键值对与数据库表的列名相关联。
      * @param { dataSharePredicates.DataSharePredicates } predicates - DataSharePredicates的实例对象指定的更新条件。
      * @returns { Promise<long> } Promise对象。返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5556,7 +5556,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的删除条件。
      * @param { AsyncCallback<long> } callback - 回调函数。当删除数据成功，err为undefined，data为受影响的行数量；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5590,7 +5590,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的删除条件。
      * @returns { Promise<long> } Promise对象。返回受影响的行数量。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5623,7 +5623,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的删除条件。
      * @returns { long } 返回受影响的行数量。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -5709,7 +5709,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { dataSharePredicates.DataSharePredicates } predicates - DataSharePredicates的实例对象指定的删除条件。
      * @param { AsyncCallback<long> } callback - 回调函数。当删除数据成功，err为undefined，data为受影响的行数量；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5745,7 +5745,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { dataSharePredicates.DataSharePredicates } predicates - DataSharePredicates的实例对象指定的删除条件。
      * @returns { Promise<long> } Promise对象。返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5782,7 +5782,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的查询条件。
      * @param { AsyncCallback<ResultSet> } callback - 回调函数。当查询成功，err为undefined，data为ResultSet对象；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -5802,7 +5802,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的查询条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。
      * @param { AsyncCallback<ResultSet> } callback - 回调函数。当查询成功，err为undefined，data为ResultSet对象；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -5822,7 +5822,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的查询条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。
      * @returns { Promise<ResultSet> } Promise对象。返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -5842,7 +5842,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { dataSharePredicates.DataSharePredicates } predicates - DataSharePredicates的实例对象指定的查询条件。
      * @param { AsyncCallback<ResultSet> } callback - 回调函数。返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5865,7 +5865,7 @@ declare namespace relationalStore {
      * @param { dataSharePredicates.DataSharePredicates } predicates - DataSharePredicates的实例对象指定的查询条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。
      * @param { AsyncCallback<ResultSet> } callback - 回调函数。返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5893,7 +5893,7 @@ declare namespace relationalStore {
      * @param { dataSharePredicates.DataSharePredicates } predicates - DataSharePredicates的实例对象指定的查询条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。
      * @returns { Promise<ResultSet> } 返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5918,7 +5918,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的查询条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。默认值为空。
      * @returns { ResultSet } 返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed.
@@ -5942,7 +5942,7 @@ declare namespace relationalStore {
      *
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { AsyncCallback<ResultSet> } callback - 回调函数。当查询成功，err为undefined，data为ResultSet对象；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -5967,7 +5967,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } bindArgs - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空数组。
      * @param { AsyncCallback<ResultSet> } callback - 回调函数。当查询成功，err为undefined，data为ResultSet对象；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -5992,7 +5992,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } bindArgs - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空数组。
      * @returns { Promise<ResultSet> } Promise对象。返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -6011,7 +6011,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } bindArgs - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空数组。
      * @returns { ResultSet } 返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed.
@@ -6131,10 +6131,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 3 - 4  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string. 4. The columnName must be not empty string.
-     *     5. The PRIKey must be number or string.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6171,10 +6169,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 3 - 4  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string. 4. The columnName must be not empty string.
-     *     5. The PRIKey must be number or string.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6213,9 +6209,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string. 4. The cursor must be valid cursor.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6249,9 +6244,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6285,9 +6279,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string. 4. The cursor must be valid cursor.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6345,9 +6338,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The predicates must be an RdbPredicates. 4. The columns must be a string array.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6382,9 +6374,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The predicates must be an RdbPredicates.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6420,9 +6411,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The predicates must be an RdbPredicates. 4. The columns must be a string array.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6462,7 +6452,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { AsyncCallback<void> } callback - 回调函数。当执行SQL成功，err为undefined，否则为错误对象。
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -6509,7 +6499,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } bindArgs - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空数组。
      * @param { AsyncCallback<void> } callback - 回调函数。当执行SQL成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -6557,7 +6547,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } bindArgs - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空数组。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -6611,7 +6601,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } args - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空数组。
      * @returns { Promise<ValueType> } Promise对象，返回SQL执行后的结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -6660,7 +6650,7 @@ declare namespace relationalStore {
      * @param { long } txId - 通过[beginTrans]{@link relationalStore.RdbStore.beginTrans}获取的事务ID，如果传0，该语句默认在单独事务内。
      * @param { Array<ValueType> } args - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空数组。
      * @returns { Promise<ValueType> } Promise对象，返回SQL执行后的结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -6712,7 +6702,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } args - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。该参数不填，或者填null或undefined，都认为是sql参数语句完整，默认值为空数组。
      * @returns { ValueType } 返回SQL执行后的结果
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -6746,7 +6736,8 @@ declare namespace relationalStore {
      * 
      * 此接口不允许嵌套事务，且不支持在多进程或多线程中使用。
      *
-     * @throws { BusinessError } 401 - Parameter error.  Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -6784,7 +6775,8 @@ declare namespace relationalStore {
      * 该接口仅支持向量数据库（在[StoreConfig]{@link relationalStore.StoreConfig}中配置vector为true）使用。
      *
      * @returns { Promise<long> } Promise对象，返回事务ID。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -6820,7 +6812,8 @@ declare namespace relationalStore {
      * 
      * 此接口不允许嵌套事务，且不支持在多进程或多线程中使用。
      *
-     * @throws { BusinessError } 401 - Parameter error.  Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error. [since 12]
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -6854,7 +6847,7 @@ declare namespace relationalStore {
      *
      * @param { long } txId - 通过[beginTrans]{@link relationalStore.RdbStore.beginTrans}获取的事务ID。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800000 - Inner error.
@@ -6886,7 +6879,8 @@ declare namespace relationalStore {
      * 
      * 此接口不允许嵌套事务，且不支持在多进程或多线程中使用。
      *
-     * @throws { BusinessError } 401 - Parameter error.  Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error. [since 12]
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -6920,7 +6914,7 @@ declare namespace relationalStore {
      *
      * @param { long } txId - 通过[beginTrans]{@link relationalStore.RdbStore.beginTrans}获取的事务ID。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800000 - Inner error.
@@ -6954,7 +6948,7 @@ declare namespace relationalStore {
      *
      * @param { string } destName - 指定数据库的备份文件名，不能为空字符串。
      * @param { AsyncCallback<void> } callback - 回调函数。当备份成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path. [since 12]
@@ -6989,7 +6983,7 @@ declare namespace relationalStore {
      *
      * @param { string } destName - 指定数据库的备份文件名，不能为空字符串。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -7023,7 +7017,7 @@ declare namespace relationalStore {
      *
      * @param { string } srcName - 指定数据库的备份文件名，不能为空字符串。
      * @param { AsyncCallback<void> } callback - 回调函数。当恢复成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -7057,7 +7051,7 @@ declare namespace relationalStore {
      *
      * @param { string } srcName - 指定数据库的备份文件名，不能为空字符串。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -7120,7 +7114,7 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } tables - 要设置的分布式数据库的表名。
      * @param { AsyncCallback<void> } callback - 回调函数。当设置分布式列表成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7138,7 +7132,7 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } tables - 要设置的分布式数据库的表名。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7157,7 +7151,7 @@ declare namespace relationalStore {
      * @param { Array<string> } tables - 要设置的分布式数据库的表名。
      * @param { DistributedType } type - 表的分布式类型。
      * @param { AsyncCallback<void> } callback - 回调函数。当设置分布式列表成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800051 - The type of the distributed table does not match.
@@ -7178,7 +7172,7 @@ declare namespace relationalStore {
      * @param { DistributedType } type - 表的分布式类型。
      * @param { DistributedConfig } config - 表的分布式配置信息。
      * @param { AsyncCallback<void> } callback - 回调函数。当设置分布式列表成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800051 - The type of the distributed table does not match.
@@ -7206,7 +7200,7 @@ declare namespace relationalStore {
      *     [cloudSync]{@link relationalStore.RdbStore.cloudSync(mode: SyncMode, tables: string[], progress: Callback<ProgressDetails>)}
      *     接口触发端云同步。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800051 - The type of the distributed table does not match.
@@ -7304,7 +7298,7 @@ declare namespace relationalStore {
      * @param { string } device - 远程设备ID，不能为空字符串。
      * @param { string } table - 远程设备的本地表名。
      * @param { AsyncCallback<string> } callback - 回调函数。当获取分布式表名成功，err为undefined，data为远程设备的分布式表名；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7329,7 +7323,7 @@ declare namespace relationalStore {
      * @param { string } device - 远程设备ID，不能为空字符串。
      * @param { string } table - 远程设备的本地表名。
      * @returns { Promise<string> } Promise对象。返回远程设备的分布式表名。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7351,7 +7345,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - 约束同步数据和设备。
      * @param { AsyncCallback<Array<[string, int]>> } callback - 回调函数，用于向调用者发送同步结果。string：设备ID；number：每个设备同步状态，0表示成功，1表示
      *     失败。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7373,7 +7367,7 @@ declare namespace relationalStore {
      *     relationalStore.SyncMode.SYNC_MODE_PULL。
      * @param { RdbPredicates } predicates - 约束同步数据和设备。
      * @returns { Promise<Array<[string, int]>> } Promise对象。返回同步结果。string：设备ID；number：每个设备同步状态，0表示成功，1表示失败。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7410,10 +7404,8 @@ declare namespace relationalStore {
      * @param { SyncMode } mode - 表示数据库的同步模式。
      * @param { Callback<ProgressDetails> } progress - 用来处理数据库同步详细信息的回调函数。
      * @param { AsyncCallback<void> } callback - 回调函数。当同步成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The progress must be a callback type.
-     *     5. The callback must be a function.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7430,9 +7422,8 @@ declare namespace relationalStore {
      * @param { SyncMode } mode - 表示数据库的同步模式。
      * @param { Callback<ProgressDetails> } progress - 用来处理数据库同步详细信息的回调函数。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The progress must be a callback type.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7450,10 +7441,8 @@ declare namespace relationalStore {
      * @param { string[] } tables - 指定同步的表名。
      * @param { Callback<ProgressDetails> } progress - 用来处理数据库同步详细信息的回调函数。
      * @param { AsyncCallback<void> } callback - 回调函数。当同步成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     <br> 1. Mandatory parameters are left unspecified.
-     *     <br> 2. Incorrect parameter types.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7476,10 +7465,8 @@ declare namespace relationalStore {
      * @param { string[] } tables - 指定同步的表名。
      * @param { Callback<ProgressDetails> } progress - 用来处理数据库同步详细信息的回调函数。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The tablesNames must be not empty.
-     *     5. The progress must be a callback type.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7504,10 +7491,8 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - 表示同步数据的谓词条件。
      * @param { Callback<ProgressDetails> } progress - 用来处理数据库同步详细信息的回调函数。
      * @param { AsyncCallback<void> } callback - 回调函数。当同步成功，err为undefined；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The tablesNames must be not empty.
-     *     5. The progress must be a callback type. 6. The callback must be a function.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7539,10 +7524,8 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - 表示同步数据的谓词条件。
      * @param { Callback<ProgressDetails> } progress - 用来处理数据库同步详细信息的回调函数。
      * @returns { Promise<void> } Promise对象。返回同步结果。
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The tablesNames must be not empty.
-     *     5. The progress must be a callback type.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7632,7 +7615,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象，指定查询的条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。
      * @param { AsyncCallback<ResultSet> } callback - 回调函数。当查询成功，err为undefined，data为ResultSet对象；否则为错误对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7665,7 +7648,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象，指定查询的条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。
      * @returns { Promise<ResultSet> } Promise对象。返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7684,7 +7667,7 @@ declare namespace relationalStore {
      * @param { 'dataChange' } event - 取值为'dataChange'，表示数据更改。
      * @param { SubscribeType } type - 订阅类型。
      * @param { Callback<Array<string>> } observer - 指分布式数据库中数据更改事件的观察者。Array<string>为数据库中的数据发生改变的对端设备ID。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7707,7 +7690,7 @@ declare namespace relationalStore {
      *     详情。
      *     <br>当type为SUBSCRIBE_TYPE_LOCAL_DETAILS，observer类型需为Callback<Array<ChangeInfo>>，其中Array<ChangeInfo>为本地数据库中的数据更
      *     改的详情。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7725,7 +7708,7 @@ declare namespace relationalStore {
      * @param { SubscribeType } type - 订阅类型。
      * @param { Callback<Array<string>> | Callback<Array<ChangeInfo>> } observer - 回调函数。Array<string>为数据库中的数据发生改变的对端设备
      *     ID；Array<ChangeInfo>为数据变更的详细信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7745,7 +7728,7 @@ declare namespace relationalStore {
      * @param { string } event - 订阅事件名称，与emit接口触发事件时的名称一致。
      * @param { boolean } interProcess - 指定是进程间还是本进程订阅。<br/> true：进程间。<br/> false：本进程。
      * @param { Callback<void> } observer - 回调函数。当进程间或本进程数据变更时触发回调。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7767,7 +7750,7 @@ declare namespace relationalStore {
      * @param { 'autoSyncProgress' } event - 取值为'autoSyncProgress'，表示自动同步进度通知。
      * @param { Callback<ProgressDetails> } progress - 用于返回[ProgressDetails]{@link relationalStore.ProgressDetails}结果的回调
      *     函数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed;
      *     <br>4. The event must be a not empty string; 5. The progress must be function.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7799,7 +7782,7 @@ declare namespace relationalStore {
      *
      * @param { 'statistics' } event - 订阅事件名称，取值为'statistics'，表示sql执行时间的统计。
      * @param { Callback<SqlExecutionInfo> } observer - 回调函数。用于返回数据库中SQL执行时间的统计信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7816,7 +7799,7 @@ declare namespace relationalStore {
      * 订阅SQL执行统计信息。当SQL执行统计信息发生变化时，将调用回调。
      *
      * @param { Callback<SqlExecutionInfo> } observer - 回调函数，返回SQL执行统计信息。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7895,7 +7878,7 @@ declare namespace relationalStore {
      * @param { 'dataChange' } event - 取值为'dataChange'，表示数据更改。
      * @param { SubscribeType } type - 订阅类型。
      * @param { Callback<Array<string>> } observer - 指已注册的数据更改观察者。Array<string>为数据库中的数据发生改变的对端设备ID。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7918,7 +7901,7 @@ declare namespace relationalStore {
      *     <br>当type为SUBSCRIBE_TYPE_LOCAL_DETAILS，observer类型需为Callback<Array<ChangeInfo>>，其中Array<ChangeInfo>为本地数据库中的数据更
      *     改的详情。
      *     <br>当observer没有传入时，表示取消当前type类型下所有数据变更的事件监听。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7939,7 +7922,7 @@ declare namespace relationalStore {
      *
      * @param { SubscribeType } type - 订阅类型。
      * @param { Callback<Array<string>> | Callback<Array<ChangeInfo>> } [observer] - 已注册的数据变更回调。若不传入，则取消所有该类型订阅。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7957,7 +7940,7 @@ declare namespace relationalStore {
      * @param { boolean } interProcess - 指定是进程间还是本进程取消订阅。<br/> true：进程间。<br/> false：本进程。
      * @param { Callback<void> } observer - 该参数存在，则取消指定Callback监听回调，否则取消该event事件的所有监听回调。 [since 10 - 11]
      * @param { Callback<void> } [observer] - 该参数存在，则取消指定Callback监听回调，否则取消该event事件的所有监听回调。 [since 12]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7976,9 +7959,8 @@ declare namespace relationalStore {
      *
      * @param { 'autoSyncProgress' } event - 取值为'autoSyncProgress'，表示自动同步进度通知。
      * @param { Callback<ProgressDetails> } progress - 指已注册的自动同步进度观察者。该参数存在，则取消订阅指定回调，该参数为null或undefined或不存在，则取消订阅所有回调。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be valid.
-     *     3. The event must be a not empty string. 4. The progress must be function.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -8006,7 +7988,7 @@ declare namespace relationalStore {
      *
      * @param { 'statistics' } event - 取消订阅事件名称。取值为'statistics'，表示sql执行时间的统计。
      * @param { Callback<SqlExecutionInfo> } observer - 回调函数。该参数存在，则取消指定Callback监听回调，否则取消该event事件的所有监听回调。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -8099,7 +8081,7 @@ declare namespace relationalStore {
      *     [autoSyncProgress](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkdata/arkts-apis-data-relationalStore-RdbStore.md#onautosyncprogress11)，
      *     [statistics](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkdata/arkts-apis-data-relationalStore-RdbStore.md#onstatistics12)名称重
      *     复。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -8117,7 +8099,8 @@ declare namespace relationalStore {
      * 关闭数据库，使用Promise异步回调。
      *
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 20]
@@ -8139,7 +8122,7 @@ declare namespace relationalStore {
      * @param { string } attachName - 表示附加后的数据库的别名，不能为空字符串。
      * @param { int } [waitTime] - 表示附加数据库文件的等待时长，单位：s。默认值2s，最小值1s，最大值300s。
      * @returns { Promise<int> } Promise对象。返回附加数据库的数量。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -8187,7 +8170,7 @@ declare namespace relationalStore {
      * @param { string } attachName - 表示附加后的数据库的别名，不能为空字符串。
      * @param { int } [waitTime] - 表示附加数据库文件的等待时长，单位：s。默认值2s，最小值1s，最大值300s。
      * @returns { Promise<int> } Promise对象。返回附加数据库的数量。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -8231,7 +8214,7 @@ declare namespace relationalStore {
      * @param { string } attachName - 表示附加后的数据库的别名，不能为空字符串。
      * @param { int } [waitTime] - 表示分离数据库的等待时长，单位：s。默认值2s，最小值1s，最大值300s。
      * @returns { Promise<int> } Promise对象。返回分离后剩余附加的数据库的数量。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8269,7 +8252,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的锁定条件。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8308,7 +8291,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的锁定条件。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8342,7 +8325,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的查询条件。
      * @param { Array<string> } [columns] - 表示要查询的列。如果值为空，则查询应用于所有列。
      * @returns { Promise<ResultSet> } Promise对象。返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8631,7 +8614,7 @@ declare namespace relationalStore {
      * @param { ValuesBucket } values - 表示要插入到表中的数据行。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。默认值是relationalStore.ConflictResolution.ON_CONFLICT_NONE。
      * @returns { Promise<long> } Promise对象。返回插入数据的行ID。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8676,7 +8659,7 @@ declare namespace relationalStore {
      * @param { ValuesBucket | sendableRelationalStore.ValuesBucket } values - 表示要插入到表中的数据行。
      * @param { ConflictResolution } [conflict] - 指定冲突解决模式。默认值是relationalStore.ConflictResolution.ON_CONFLICT_NONE。
      * @returns { number } 返回插入数据的行ID。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8711,8 +8694,8 @@ declare namespace relationalStore {
      * @param { ConflictResolution } [conflict] -
      *     Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { long } The row ID if the operation is successful. return -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800014 - The target instance is already closed.
@@ -8757,7 +8740,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @returns { Promise<long> } Promise对象。返回批量插入的数据个数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8804,7 +8787,7 @@ declare namespace relationalStore {
      * @param { string } table - 指定的目标表名，不能为空字符串。
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @returns { long } 返回批量插入的数据个数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8855,7 +8838,7 @@ declare namespace relationalStore {
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。如果是ON_CONFLICT_ROLLBACK模式，当发生冲突时会回滚整个事务。
      * @returns { long } 返回批量插入的数据个数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8910,7 +8893,7 @@ declare namespace relationalStore {
      * @param { Array<ValuesBucket> } values - 表示要插入到表中的一组数据。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。如果是ON_CONFLICT_ROLLBACK模式，当发生冲突时会回滚整个事务。
      * @returns { Promise<long> } Promise对象。返回批量插入的数据个数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9064,7 +9047,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的更新条件。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。默认值是relationalStore.ConflictResolution.ON_CONFLICT_NONE。
      * @returns { Promise<long> } Promise对象。返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9109,7 +9092,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的更新条件。
      * @param { ConflictResolution } conflict - 指定冲突解决模式。默认值是relationalStore.ConflictResolution.ON_CONFLICT_NONE。
      * @returns { long } 返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9229,7 +9212,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的删除条件。
      * @returns { Promise<long> } Promise对象。返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9257,7 +9240,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的删除条件。
      * @returns { long } 返回受影响的行数。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9336,7 +9319,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的查询条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。
      * @returns { Promise<ResultSet> } Promise对象。返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9361,7 +9344,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates - RdbPredicates的实例对象指定的查询条件。
      * @param { Array<string> } columns - 表示要查询的列。如果值为空，则查询应用于所有列。默认值为空。
      * @returns { ResultSet } 返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9386,7 +9369,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } args - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空。
      * @returns { Promise<ResultSet> } Promise对象。返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9412,7 +9395,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } [args] - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。默认值为空。
      * @returns { ResultSet } 返回ResultSet对象。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9509,7 +9492,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } args - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。 [since 14 - 19]
      * @param { Array<ValueType> } [args] - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。当sql参数语句完整时，该参数不填。 [since 20]
      * @returns { Promise<ValueType> } Promise对象，返回sql执行后的结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -9553,7 +9536,7 @@ declare namespace relationalStore {
      * @param { string } sql - 指定要执行的SQL语句，不能为空字符串。
      * @param { Array<ValueType> } [args] - SQL语句中参数的值。该值与sql参数语句中的占位符相对应。该参数不填，或者填null或undefined，都认为是sql参数语句完整。默认值为空数组。
      * @returns { ValueType } 返回sql执行后的结果。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -9601,7 +9584,7 @@ declare namespace relationalStore {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { StoreConfig } config - 与此RDB存储相关的数据库配置。
    * @param { AsyncCallback<RdbStore> } callback - 回调函数。当获取RdbStore成功，err为undefined，data为RdbStore对象；否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9643,7 +9626,7 @@ declare namespace relationalStore {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { StoreConfig } config - 与此RDB存储相关的数据库配置。
    * @returns { Promise<RdbStore> } Promise对象。返回RdbStore对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9717,7 +9700,7 @@ declare namespace relationalStore {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - 数据库名称，不能为空字符串且不能包含路径分隔符/。
    * @param { AsyncCallback<void> } callback - 回调函数。当删除数据库成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9741,7 +9724,7 @@ declare namespace relationalStore {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { StoreConfig } config - 与此RDB存储相关的数据库配置。
    * @param { AsyncCallback<void> } callback - 回调函数。当删除数据库成功，err为undefined，否则为错误对象。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9767,7 +9750,7 @@ declare namespace relationalStore {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { string } name - 数据库名称，不能为空字符串且不能包含路径分隔符/。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9791,7 +9774,7 @@ declare namespace relationalStore {
    *     <br>Stage模型的应用Context定义见[Context]{@link ./application/Context:Context}。
    * @param { StoreConfig } config - 与此RDB存储相关的数据库配置。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9824,7 +9807,7 @@ declare namespace relationalStore {
    *
    * @param { Tokenizer } tokenizer - 需要被判断是否支持的分词器。
    * @returns { boolean } true表示当前平台支持当前传入的分词器，false表示当前平台不支持当前传入的分词器。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
    * @since 18 dynamic

@@ -2704,7 +2704,7 @@ declare namespace relationalStore {
      * Defines a constructor used to create an **RdbPredicates** object.
      *
      * @param { string } name - Database table name.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2726,7 +2726,7 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } devices - IDs of the remote devices to connect.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @since 9 dynamic
@@ -2752,7 +2752,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { ValueType } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2768,7 +2768,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { ValueType } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2828,7 +2828,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { string } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2844,7 +2844,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { string } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2860,7 +2860,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { string } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2874,7 +2874,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - Column name in the database table.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2888,7 +2888,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - Column name in the database table.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2906,7 +2906,7 @@ declare namespace relationalStore {
      *     A percent sign (%) represents any character of any length, and an underscore (_) represents a single
      *     character.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2923,7 +2923,7 @@ declare namespace relationalStore {
      * @param { string } value - Value to match.<br>Wildcards are supported. An asterisk (*) indicates zero, one, or
      *     multiple digits or characters, and a question mark (?) indicates a single digit or character.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2940,7 +2940,7 @@ declare namespace relationalStore {
      * @param { ValueType } low - Minimum value of the range to set.
      * @param { ValueType } high - Maximum value of the range to set.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2957,7 +2957,7 @@ declare namespace relationalStore {
      * @param { ValueType } low - Minimum value of the range to set.
      * @param { ValueType } high - Maximum value of the range to set.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2973,7 +2973,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { ValueType } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -2989,7 +2989,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { ValueType } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3005,7 +3005,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { ValueType } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3021,7 +3021,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { ValueType } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3035,7 +3035,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - Column name in the database table.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3049,7 +3049,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - Column name in the database table.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3075,7 +3075,7 @@ declare namespace relationalStore {
      * @param { int } value - Maximum number of data records. The value should be a positive integer. If a value less
      *     than or equal to **0** is specified, the number of records is not limited.
      * @returns { RdbPredicates } Predicates that specify the maximum number of records.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3093,7 +3093,7 @@ declare namespace relationalStore {
      *     the result set. If **rowOffset** is a negative number, the start position is the beginning of the result set.
      *     If **rowOffset** exceeds the end of the result set, the query result is empty.
      * @returns { RdbPredicates } Predicates that specify the start position of the returned result.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3107,7 +3107,7 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } fields - Names of columns to group.
      * @returns { RdbPredicates } Predicates that group rows with the same value.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3121,7 +3121,7 @@ declare namespace relationalStore {
      *
      * @param { string } field - Name of the index column.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3143,7 +3143,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { Array<ValueType> } value - Array of **ValueType**s to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3158,8 +3158,8 @@ declare namespace relationalStore {
      * @param { string } field - Indicates the column name in the database table.
      * @param { Array<ValueType> } value - Indicates the values to match with {@link RdbPredicates}.
      * @returns { RdbPredicates } - The SQL statement with the specified {@link RdbPredicates}.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform
      * @since 23 static
@@ -3173,7 +3173,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { Array<ValueType> } value - Array of **ValueType**s to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 10]
@@ -3188,8 +3188,8 @@ declare namespace relationalStore {
      * @param { string } field - Indicates the column name in the database table.
      * @param { Array<ValueType> } value - Indicates the values to match with {@link RdbPredicates}.
      * @returns { RdbPredicates } - The SQL statement with the specified {@link RdbPredicates}.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform
      * @since 23 static
@@ -3203,7 +3203,7 @@ declare namespace relationalStore {
      * @param { string } field - Column name in the database table.
      * @param { string } value - Value to match.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 20]
@@ -3221,7 +3221,7 @@ declare namespace relationalStore {
      *     A percent sign (%) represents any character of any length, and an underscore (_) represents a single
      *     character.
      * @returns { RdbPredicates } **RdbPredicates** object created.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 20]
@@ -3396,7 +3396,7 @@ declare namespace relationalStore {
      * @returns { int } Column index obtained. If the result set contains duplicate column names, the return value is
      *     not as expected.
      * @throws { BusinessError } 14800013 - Column index is out of bounds.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error. [since 12]
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -3464,7 +3464,7 @@ declare namespace relationalStore {
      *     **columnNames**.
      * @returns { Promise<ColumnType> } Promise used to return the column type obtained. If the result set contains
      *     duplicate column names, the return value is not as expected.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -3502,7 +3502,7 @@ declare namespace relationalStore {
      *     **columnNames**.
      * @returns { ColumnType } Column type obtained. If the result set contains duplicate column names, the return value
      *     is not as expected.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4049,7 +4049,7 @@ declare namespace relationalStore {
      *     array indicates that the end of the result set is reached. If the result set contains duplicate column names,
      *     the return values are not as expected. You are advised to use the
      *     [getRowsData]{@link relationalStore.ResultSet.getRowsData} API.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4695,7 +4695,7 @@ declare namespace relationalStore {
      * Set RdbStore version. The version number must be an integer greater than 0.
      * Obtains the RdbStore version.
      *
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -4734,7 +4734,7 @@ declare namespace relationalStore {
      * @param { string } table - Indicates the target table.
      * @param { ValuesBucket } values - Indicates the row of data {@link ValuesBucket} to be inserted into the table.
      * @param { AsyncCallback<long> } callback - The row ID if the operation is successful. returns -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -4772,7 +4772,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @param { AsyncCallback<long> } callback - The row ID if the operation is successful. returns -1 otherwise.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -4807,7 +4807,7 @@ declare namespace relationalStore {
      * @param { string } table - Indicates the target table.
      * @param { ValuesBucket } values - Indicates the row of data {@link ValuesBucket} to be inserted into the table.
      * @returns { Promise<long> } The row ID if the operation is successful. return -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -4844,7 +4844,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { Promise<long> } The row ID if the operation is successful. return -1 otherwise.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -4879,7 +4879,7 @@ declare namespace relationalStore {
      * @param { ValuesBucket } values - Indicates the row of data {@link ValuesBucket} to be inserted into the table.
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { long } The row ID if the operation is successful. return -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4916,7 +4916,7 @@ declare namespace relationalStore {
      *     {@link sendableRelationalStore.ValuesBucket} to be inserted into the table.
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { number } The row ID if the operation is successful. return -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -4957,7 +4957,7 @@ declare namespace relationalStore {
      *     to be inserted into the table.
      * @param { AsyncCallback<long> } callback -
      *     The number of values that were inserted if the operation is successful. returns -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5001,7 +5001,7 @@ declare namespace relationalStore {
      *     Indicates the rows of data {@link ValuesBucket} to be inserted into the table.
      * @returns { Promise<long> } The number of values that were inserted if the operation is successful.
      *     Returns -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5043,7 +5043,7 @@ declare namespace relationalStore {
      * @param { Array<ValuesBucket> } values -
      *     Indicates the rows of data {@link ValuesBucket} to be inserted into the table.
      * @returns { long } The number of values that were inserted if the operation is successful. returns -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -5087,7 +5087,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { Promise<long> } The number of values that were inserted if the operation is successful.
      *     Returns -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -5134,7 +5134,7 @@ declare namespace relationalStore {
      *     Indicates the rows of data {@link ValuesBucket} to be inserted into the table.
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { long } The number of values that were inserted if the operation is successful. returns -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -5254,7 +5254,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates -
      *     Indicates the specified update condition by the instance object of  {@link RdbPredicates}.
      * @param { AsyncCallback<long> } callback - The number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5294,7 +5294,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @param { AsyncCallback<long> } callback - The number of affected rows.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -5336,7 +5336,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates -
      *     Indicates the specified update condition by the instance object of  {@link RdbPredicates}.
      * @returns { Promise<long> } The number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5375,7 +5375,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { Promise<long> } The number of affected rows.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -5412,7 +5412,7 @@ declare namespace relationalStore {
      *     Indicates the specified update condition by the instance object of  {@link RdbPredicates}.
      * @param { ConflictResolution } conflict - Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { long } The number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -5518,7 +5518,7 @@ declare namespace relationalStore {
      * @param { dataSharePredicates.DataSharePredicates } predicates - Indicates the specified update condition by
      *     the instance object of {@link dataSharePredicates.DataSharePredicates}.
      * @param { AsyncCallback<long> } callback - The number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5563,7 +5563,7 @@ declare namespace relationalStore {
      * @param { dataSharePredicates.DataSharePredicates } predicates - Indicates the specified update condition by
      *     the instance object of {@link dataSharePredicates.DataSharePredicates}.
      * @returns { Promise<long> } The number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5600,7 +5600,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates -
      *     The specified delete condition by the instance object of {@link RdbPredicates}.
      * @param { AsyncCallback<long> } callback - The number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5635,7 +5635,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates -
      *     The specified delete condition by the instance object of {@link RdbPredicates}.
      * @returns { Promise<long> } return the number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -5669,7 +5669,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates -
      *     The specified delete condition by the instance object of {@link RdbPredicates}.
      * @returns { long } return the number of rows deleted.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -5762,7 +5762,7 @@ declare namespace relationalStore {
      * @param { dataSharePredicates.DataSharePredicates } predicates -
      *     The specified delete condition by the instance object of {@link dataSharePredicates.DataSharePredicates}.
      * @param { AsyncCallback<long> } callback - The number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5799,7 +5799,7 @@ declare namespace relationalStore {
      * @param { dataSharePredicates.DataSharePredicates } predicates -
      *     The specified delete condition by the instance object of {@link dataSharePredicates.DataSharePredicates}.
      * @returns { Promise<long> } The number of affected rows.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5835,7 +5835,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates -
      *     The specified query condition by the instance object of {@link RdbPredicates}.
      * @param { AsyncCallback<ResultSet> } callback - The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -5855,7 +5855,7 @@ declare namespace relationalStore {
      * @param { Array<string> } columns -
      *     The columns to query. If the value is empty array, the query applies to all columns.
      * @param { AsyncCallback<ResultSet> } callback - The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -5874,7 +5874,7 @@ declare namespace relationalStore {
      *     The specified query condition by the instance object of {@link RdbPredicates}.
      * @param { Array<string> } columns - The columns to query. If the value is null, the query applies to all columns.
      * @returns { Promise<ResultSet> } The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -5893,7 +5893,7 @@ declare namespace relationalStore {
      * @param { dataSharePredicates.DataSharePredicates } predicates -
      *     The specified query condition by the instance object of {@link dataSharePredicates.DataSharePredicates}.
      * @param { AsyncCallback<ResultSet> } callback - The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5916,7 +5916,7 @@ declare namespace relationalStore {
      * @param { Array<string> } columns -
      *     The columns to query. If the value is empty array, the query applies to all columns.
      * @param { AsyncCallback<ResultSet> } callback - The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5943,7 +5943,7 @@ declare namespace relationalStore {
      *     The specified query condition by the instance object of {@link dataSharePredicates.DataSharePredicates}.
      * @param { Array<string> } columns - The columns to query. If the value is null, the query applies to all columns.
      * @returns { Promise<ResultSet> } The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -5969,7 +5969,7 @@ declare namespace relationalStore {
      * @param { Array<string> } columns -
      *     The columns to query. If the value is empty array, the query applies to all columns.
      * @returns { ResultSet } The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed.
@@ -5986,7 +5986,7 @@ declare namespace relationalStore {
      *
      * @param { string } sql - Indicates the SQL statement to execute.
      * @param { AsyncCallback<ResultSet> } callback - The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -6005,7 +6005,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } bindArgs -
      *     Indicates the {@link ValueType} values of the parameters in the SQL statement. The values are strings.
      * @param { AsyncCallback<ResultSet> } callback - The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -6024,7 +6024,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } bindArgs -
      *     Indicates the {@link ValueType} values of the parameters in the SQL statement. The values are strings.
      * @returns { Promise<ResultSet> } The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -6043,7 +6043,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } bindArgs -
      *     Indicates the {@link ValueType} values of the parameters in the SQL statement. The values are strings.
      * @returns { ResultSet } The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800014 - The target instance is already closed.
@@ -6179,10 +6179,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 3 - 4  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string. 4. The columnName must be not empty string.
-     *     5. The PRIKey must be number or string.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6219,10 +6217,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 3 - 4  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string. 4. The columnName must be not empty string.
-     *     5. The PRIKey must be number or string.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6263,9 +6259,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string. 4. The cursor must be valid cursor.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6299,9 +6294,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6338,9 +6332,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The tablesNames must be not empty string. 4. The cursor must be valid cursor.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6405,9 +6398,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The predicates must be an RdbPredicates. 4. The columns must be a string array.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6444,9 +6436,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The predicates must be an RdbPredicates.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6484,9 +6475,8 @@ declare namespace relationalStore {
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
      * @throws { BusinessError } 14800000 - Inner error.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr.
-     *     3. The predicates must be an RdbPredicates. 4. The columns must be a string array.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
      * @throws { BusinessError } 14800015 - The database does not respond. [since 12]
@@ -6517,7 +6507,7 @@ declare namespace relationalStore {
      * @param { string } sql - Indicates the SQL statement to execute.
      * @param { AsyncCallback<void> } callback - The callback of executeSql.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -6556,7 +6546,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } bindArgs -
      *     Indicates the {@link ValueType} values of the parameters in the SQL statement. The values are strings.
      * @param { AsyncCallback<void> } callback - The callback of executeSql.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -6596,7 +6586,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } bindArgs -
      *     Indicates the {@link ValueType} values of the parameters in the SQL statement. The values are strings.
      * @returns { Promise<void> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
@@ -6636,7 +6626,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } args - Indicates the {@link ValueType} values of the parameters in the SQL statement.
      *     The values are strings.
      * @returns { Promise<ValueType> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -6676,7 +6666,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } args - Indicates the {@link ValueType} values of the parameters in the SQL statement.
      *     The values are strings.
      * @returns { Promise<ValueType> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -6716,7 +6706,7 @@ declare namespace relationalStore {
      * @param { Array<ValueType> } args - Indicates the {@link ValueType} values of the parameters in the SQL statement.
      *     The values are strings.
      * @returns { ValueType } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -6748,7 +6738,8 @@ declare namespace relationalStore {
     /**
      * BeginTransaction before execute your sql.
      *
-     * @throws { BusinessError } 401 - Parameter error.  Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800047 - The WAL file size exceeds the default limit. [since 10]
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -6780,7 +6771,8 @@ declare namespace relationalStore {
      * Begins a transaction before executing the SQL statement.
      *
      * @returns { Promise<long> } Returns the transaction ID.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -6814,7 +6806,8 @@ declare namespace relationalStore {
     /**
      * Commit the the sql you have executed.
      *
-     * @throws { BusinessError } 401 - Parameter error.  Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error. [since 12]
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -6846,7 +6839,7 @@ declare namespace relationalStore {
      *
      * @param { long } txId - Indicates the transaction ID which is obtained by beginTrans.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800000 - Inner error.
@@ -6876,7 +6869,8 @@ declare namespace relationalStore {
     /**
      * Roll back the sql you have already executed.
      *
-     * @throws { BusinessError } 401 - Parameter error.  Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error. [since 12]
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
      * @throws { BusinessError } 14800014 - The target instance is already closed. [since 12]
@@ -6908,7 +6902,7 @@ declare namespace relationalStore {
      *
      * @param { long } txId - Indicates the transaction ID which is obtained by beginTrans.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800000 - Inner error.
@@ -6940,7 +6934,7 @@ declare namespace relationalStore {
      *
      * @param { string } destName - Indicates the name that saves the database backup.
      * @param { AsyncCallback<void> } callback - The callback of backup.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -6974,7 +6968,7 @@ declare namespace relationalStore {
      *
      * @param { string } destName - Indicates the name that saves the database backup.
      * @returns { Promise<void> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -7006,7 +7000,7 @@ declare namespace relationalStore {
      *
      * @param { string } srcName - Indicates the name that saves the database file.
      * @param { AsyncCallback<void> } callback - The callback of restore.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -7038,7 +7032,7 @@ declare namespace relationalStore {
      *
      * @param { string } srcName - Indicates the name that saves the database file.
      * @returns { Promise<void> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted. [since 12]
@@ -7101,7 +7095,7 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } tables - Indicates the table names you want to set.
      * @param { AsyncCallback<void> } callback - The callback of setDistributedTables.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7119,7 +7113,7 @@ declare namespace relationalStore {
      *
      * @param { Array<string> } tables - Indicates the table names you want to set.
      * @returns { Promise<void> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7139,7 +7133,7 @@ declare namespace relationalStore {
      * @param { DistributedType } type - Indicates the distributed type {@link DistributedType}.
      *     ohos.permission.DISTRIBUTED_DATASYNC is required only when type is DISTRIBUTED_DEVICE.
      * @param { AsyncCallback<void> } callback - The callback of setDistributedTables.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800051 - The type of the distributed table does not match.
@@ -7162,7 +7156,7 @@ declare namespace relationalStore {
      * @param { DistributedConfig } config -
      *     Indicates the distributed config of the tables. For details, see {@link DistributedConfig}.
      * @param { AsyncCallback<void> } callback - The callback of setDistributedTables.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800051 - The type of the distributed table does not match.
@@ -7190,7 +7184,7 @@ declare namespace relationalStore {
      * @param { DistributedConfig } config -
      *     Indicates the distributed config of the tables. For details, see {@link DistributedConfig}.
      * @returns { Promise<void> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800051 - The type of the distributed table does not match.
@@ -7260,7 +7254,7 @@ declare namespace relationalStore {
      * @param { string } device - Indicates the remote device.
      * @param { string } table - {string}: the distributed table name.
      * @param { AsyncCallback<string> } callback
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7280,7 +7274,7 @@ declare namespace relationalStore {
      * @param { string } device - Indicates the remote device.
      * @param { string } table
      * @returns { Promise<string> } {string}: the distributed table name.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7304,7 +7298,7 @@ declare namespace relationalStore {
      *     {Array<[string, int]>}: devices sync status array,
      *     {string}: device id,
      *     {int}: device sync status.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7327,7 +7321,7 @@ declare namespace relationalStore {
      *     The specified sync condition by the instance object of {@link RdbPredicates}.
      * @returns { Promise<Array<[string, int]>> }
      *     {Array<[string, int]>}: devices sync status array, {string}: device id, {int}: device sync status.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7370,10 +7364,8 @@ declare namespace relationalStore {
      * @param { Callback<ProgressDetails> } progress -
      *     Callback used to return the {@link ProgressDetails} result.
      * @param { AsyncCallback<void> } callback - The callback of cloudSync.
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The progress must be a callback type.
-     *     5. The callback must be a function.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7391,9 +7383,8 @@ declare namespace relationalStore {
      * @param { Callback<ProgressDetails> } progress -
      *     Callback used to return the {@link ProgressDetails} result.
      * @returns { Promise<void> } : The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The progress must be a callback type.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7412,10 +7403,8 @@ declare namespace relationalStore {
      * @param { Callback<ProgressDetails> } progress -
      *     Callback used to return the {@link ProgressDetails} result.
      * @param { AsyncCallback<void> } callback - The callback of cloudSync.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 
-     *     <br> 1. Mandatory parameters are left unspecified.
-     *     <br> 2. Incorrect parameter types.
-     *     <br> 3. Parameter verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7439,10 +7428,8 @@ declare namespace relationalStore {
      * @param { Callback<ProgressDetails> } progress -
      *     Callback used to return the {@link ProgressDetails} result.
      * @returns { Promise<void> } : The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The tablesNames must be not empty.
-     *     5. The progress must be a callback type.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7462,10 +7449,8 @@ declare namespace relationalStore {
      * @param { Callback<ProgressDetails> } progress -
      *     Callback used to return the {@link ProgressDetails} result.
      * @param { AsyncCallback<void> } callback - The callback of cloudSync.
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The tablesNames must be not empty.
-     *     5. The progress must be a callback type. 6. The callback must be a function.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7492,10 +7477,8 @@ declare namespace relationalStore {
      * @param { Callback<ProgressDetails> } progress -
      *     Callback used to return the {@link ProgressDetails} result.
      * @returns { Promise<void> } : The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error.
-     *     Possible causes: 1. Need 2 - 4  parameter(s). 2. The RdbStore must be not nullptr.
-     *     3. The mode must be a SyncMode of cloud. 4. The tablesNames must be not empty.
-     *     5. The progress must be a callback type.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7546,7 +7529,7 @@ declare namespace relationalStore {
      * @param { Array<string> } columns - The columns to remote query.
      *     If the value is empty array, the remote query applies to all columns.
      * @param { AsyncCallback<ResultSet> } callback - The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7575,7 +7558,7 @@ declare namespace relationalStore {
      * @param { Array<string> } columns - The columns to remote query.
      *     If the value is empty array, the remote query applies to all columns.
      * @returns { Promise<ResultSet> } The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7598,7 +7581,7 @@ declare namespace relationalStore {
      *     If its value is SUBSCRIBE_TYPE_REMOTE, ohos.permission.DISTRIBUTED_DATASYNC is required.
      * @param { Callback<Array<string>> } observer -
      *     {Array<string>}: the observer of data change events in the distributed database.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7619,7 +7602,7 @@ declare namespace relationalStore {
      * @param { Callback<Array<string>> | Callback<Array<ChangeInfo>> } observer
      *     {Array<string>}: the observer of data change events in the distributed database.
      *     {Array<ChangeInfo>}: The change info of data change events in the distributed database.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7640,7 +7623,7 @@ declare namespace relationalStore {
      * @param { Callback<Array<string>> | Callback<Array<ChangeInfo>> } observer -
      *     {Array<string>}: The observer of data change events in the distributed database.
      *     {Array<ChangeInfo>}: The change info of data change events in the distributed database.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7661,7 +7644,7 @@ declare namespace relationalStore {
      * @param { boolean } interProcess -
      *     Indicates whether it is an interprocess subscription or an in-process subscription.
      * @param { Callback<void> } observer - The observer of data change events in the database.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7687,7 +7670,7 @@ declare namespace relationalStore {
      * @param { Callback<ProgressDetails> } progress -
      *     Callback used to return the {@link ProgressDetails} result. It is invoked when the automatic sync progress
      *     changes.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed;
      *     <br>4. The event must be a not empty string; 5. The progress must be function.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -7723,7 +7706,7 @@ declare namespace relationalStore {
      * @param { 'statistics' } event - Indicates the event type, which must be 'statistics'.
      * @param { Callback<SqlExecutionInfo> } observer -
      *     Indicates the callback used to return the SQL execution statistics {@link SqlExeInfo} in the database.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7741,7 +7724,7 @@ declare namespace relationalStore {
      *
      * @param { Callback<SqlExecutionInfo> } observer -
      *     Indicates the callback used to return the SQL execution statistics {@link SqlExeInfo} in the database.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7824,7 +7807,7 @@ declare namespace relationalStore {
      * @param { SubscribeType } type - Indicates the subscription type, which is defined in {@link SubscribeType}.
      *     If its value is SUBSCRIBE_TYPE_REMOTE, ohos.permission.DISTRIBUTED_DATASYNC is required.
      * @param { Callback<Array<string>> } observer - {Array<string>}: the data change observer already registered.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7844,7 +7827,7 @@ declare namespace relationalStore {
      * @param { Callback<Array<string>> | Callback<Array<ChangeInfo>> } observer -
      *     {Array<string>}: the data change observer already registered.
      *     {Array<ChangeInfo>}: the change info already registered.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7868,7 +7851,7 @@ declare namespace relationalStore {
      * @param { Callback<Array<string>> | Callback<Array<ChangeInfo>> } [observer] -
      *     {Array<string>}: the data change observer already registered.
      *     {Array<ChangeInfo>}: the change info already registered.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7887,7 +7870,7 @@ declare namespace relationalStore {
      *     Indicates whether it is an interprocess subscription or an in-process subscription.
      * @param { Callback<void> } observer - The data change observer already registered. [since 10 - 11]
      * @param { Callback<void> } [observer] - The data change observer already registered. [since 12]
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -7907,9 +7890,8 @@ declare namespace relationalStore {
      * @param { 'autoSyncProgress' } event - indicates the event must be string 'autoSyncProgress'.
      * @param { Callback<ProgressDetails> } progress -
      *     Callback used to return the {@link ProgressDetails} result.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1. Need 1 - 3  parameter(s)! 2. The RdbStore must be valid.
-     *     3. The event must be a not empty string. 4. The progress must be function.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -7938,7 +7920,7 @@ declare namespace relationalStore {
      *
      * @param { 'statistics' } event - Indicates the event type, which must be 'statistics'.
      * @param { Callback<SqlExecutionInfo> } observer - Indicates the callback to unregister.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -8028,7 +8010,7 @@ declare namespace relationalStore {
      * Notifies the registered observers of a change to the data resource specified by Uri.
      *
      * @param { string } event - Indicates the subscription event.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -8046,7 +8028,8 @@ declare namespace relationalStore {
      * Close the RdbStore and all resultSets.
      *
      * @returns { Promise<void> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: The RdbStore verification failed.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
      * @crossplatform [since 20]
@@ -8062,7 +8045,7 @@ declare namespace relationalStore {
      * @param { string } attachName - Indicates the alias of the database.
      * @param { int } [waitTime] - Indicates the maximum time allowed for attaching the database file, in seconds.
      * @returns { Promise<int> } Promise used to return the number of attached databases.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -8103,7 +8086,7 @@ declare namespace relationalStore {
      * @param { string } attachName - Indicates the alias of the database.
      * @param { int } [waitTime] - Indicates the maximum time allowed for attaching the database file, in seconds.
      * @returns { Promise<int> } Promise used to return the number of attached databases.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -8143,7 +8126,7 @@ declare namespace relationalStore {
      * @param { string } attachName - Indicates the alias of the database.
      * @param { int } [waitTime] - Indicates the maximum time allowed for detaching the database, in seconds.
      * @returns { Promise<int> } Return the current number of attached databases.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8176,7 +8159,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates -
      *     The specified lock condition by the instance object of {@link RdbPredicates}.
      * @returns { Promise<void> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8210,7 +8193,7 @@ declare namespace relationalStore {
      * @param { RdbPredicates } predicates -
      *     The specified Unlock condition by the instance object of {@link RdbPredicates}.
      * @returns { Promise<void> } The promise returned by the function.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8246,7 +8229,7 @@ declare namespace relationalStore {
      * @param { Array<string> } [columns] - The columns to query. If the value is null, the query applies to all
      *     columns.
      * @returns { Promise<ResultSet> } The {@link ResultSet} object if the operation is successful.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8514,7 +8497,7 @@ declare namespace relationalStore {
      *     **relationalStore.ConflictResolution.ON_CONFLICT_NONE**.
      * @returns { Promise<long> } Promise used to return the result. If the operation is successful, the row ID will be
      *     returned. Otherwise, **-1** will be returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8556,7 +8539,7 @@ declare namespace relationalStore {
      *     **relationalStore.ConflictResolution.ON_CONFLICT_NONE**.
      * @returns { number } If the operation is successful, the row ID will be returned. Otherwise, **-1** will be
      *     returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8588,8 +8571,8 @@ declare namespace relationalStore {
      * @param { ConflictResolution } [conflict] -
      *     Indicates the {@link ConflictResolution} to insert data into the table.
      * @returns { long } The row ID if the operation is successful. return -1 otherwise.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
      * @throws { BusinessError } 14800014 - The target instance is already closed.
@@ -8626,7 +8609,7 @@ declare namespace relationalStore {
      * @param { Array<ValuesBucket> } values - An array of data to insert.
      * @returns { Promise<long> } Promise used to return the result. If the operation is successful, the number of
      *     inserted data records is returned. Otherwise, **-1** is returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8665,7 +8648,7 @@ declare namespace relationalStore {
      * @param { Array<ValuesBucket> } values - An array of data to insert.
      * @returns { long } If the operation is successful, the number of inserted data records is returned. Otherwise,
      *     **-1** is returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8712,7 +8695,7 @@ declare namespace relationalStore {
      *     used, the transaction will be rolled back when a conflict occurs.
      * @returns { long } If the operation is successful, the number of inserted data records is returned. Otherwise,
      *     **-1** is returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8761,7 +8744,7 @@ declare namespace relationalStore {
      *     used, the transaction will be rolled back when a conflict occurs.
      * @returns { Promise<long> } Promise used to return the result. If the operation is successful, the number of
      *     inserted data records is returned. Otherwise, **-1** is returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8910,7 +8893,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - Resolution used to resolve the conflict. <br>Default value:
      *     **relationalStore.ConflictResolution.ON_CONFLICT_NONE**.
      * @returns { Promise<long> } Promise used to return the number of rows updated.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -8950,7 +8933,7 @@ declare namespace relationalStore {
      * @param { ConflictResolution } conflict - Resolution used to resolve the conflict. <br>Default value:
      *     **relationalStore.ConflictResolution.ON_CONFLICT_NONE**.
      * @returns { long } Number of rows updated.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9054,7 +9037,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - Deletion conditions specified by the **RdbPredicates** object.
      * @returns { Promise<long> } Promise used to return the number of rows deleted.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9083,7 +9066,7 @@ declare namespace relationalStore {
      *
      * @param { RdbPredicates } predicates - Deletion conditions specified by the **RdbPredicates** object.
      * @returns { long } Number of rows deleted.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9166,7 +9149,7 @@ declare namespace relationalStore {
      * @param { Array<string> } columns - Columns to query. If null is passed in, all columns are queried.
      * @returns { Promise<ResultSet> } Promise used to return the result. If the operation is successful, a
      *     **ResultSet** object will be returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9194,7 +9177,7 @@ declare namespace relationalStore {
      * @param { Array<string> } columns - Columns to query. If null is passed in, all columns are queried. The default
      *     value is null.
      * @returns { ResultSet } If the operation is successful, a **ResultSet** object will be returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9222,7 +9205,7 @@ declare namespace relationalStore {
      *     the SQL parameter statement. If the SQL parameter statement is complete, leave this parameter blank.
      * @returns { Promise<ResultSet> } Promise used to return the result. If the operation is successful, a
      *     **ResultSet** object will be returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9252,7 +9235,7 @@ declare namespace relationalStore {
      *     the SQL parameter statement. If the SQL parameter statement is complete, leave this parameter blank. The
      *     default value is null.
      * @returns { ResultSet } If the operation is successful, a **ResultSet** object will be returned.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 14800000 - Inner error.
      * @throws { BusinessError } 14800011 - The current operation failed because the database is corrupted.
@@ -9371,7 +9354,7 @@ declare namespace relationalStore {
      *     the SQL parameter statement. If the SQL parameter statement is complete, leave this parameter
      *     blank. [since 20]
      * @returns { Promise<ValueType> } Promise used to return the SQL execution result.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -9422,7 +9405,7 @@ declare namespace relationalStore {
      *     the SQL parameter statement. If this parameter is left blank or set to **null** or **undefined**, the SQL
      *     statement is complete. The default value is an empty array.
      * @returns { ValueType } SQL execution result.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
@@ -9475,7 +9458,7 @@ declare namespace relationalStore {
    *     [Context]{@link ./application/Context:Context}.
    * @param { StoreConfig } config - Configuration of the RDB store.
    * @param { AsyncCallback<RdbStore> } callback - Callback invoked to return the RDB store obtained.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9522,7 +9505,7 @@ declare namespace relationalStore {
    *     [Context]{@link ./application/Context:Context}.
    * @param { StoreConfig } config - Configuration of the RDB store.
    * @returns { Promise<RdbStore> } Promise used to return the **RdbStore** object.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9589,7 +9572,7 @@ declare namespace relationalStore {
    *     [Context]{@link ./application/Context:Context}.
    * @param { string } name - Name of the RDB store to delete.
    * @param { AsyncCallback<void> } callback - Callback invoked to return the result.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9617,7 +9600,7 @@ declare namespace relationalStore {
    *     [Context]{@link ./application/Context:Context}.
    * @param { StoreConfig } config - Configuration of the RDB store.
    * @param { AsyncCallback<void> } callback - Callback invoked to return the result.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9646,7 +9629,7 @@ declare namespace relationalStore {
    *     [Context]{@link ./application/Context:Context}.
    * @param { string } name - Name of the RDB store to delete.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9674,7 +9657,7 @@ declare namespace relationalStore {
    *     [Context]{@link ./application/Context:Context}.
    * @param { StoreConfig } config - Configuration of the RDB store.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @throws { BusinessError } 14800000 - Inner error.
    * @throws { BusinessError } 14800010 - Failed to open or delete the database by an invalid database path.
@@ -9707,7 +9690,7 @@ declare namespace relationalStore {
    *
    * @param { Tokenizer } tokenizer - Tokenizer to check.
    * @returns { boolean } Returns **true** if the specified tokenizer is supported; returns **false** otherwise.
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
    * @syscap SystemCapability.DistributedDataManager.RelationalStore.Core
    * @since 18 dynamic
