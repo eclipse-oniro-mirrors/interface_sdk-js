@@ -155,7 +155,7 @@ declare namespace pasteboard {
   const MIMETYPE_PIXELMAP: string;
 
   /**
-   * 支持的虚拟文件类型枚举。
+   * 虚拟文件类型。
    *
    * @syscap SystemCapability.MiscServices.Pasteboard
    * @stagemodelonly
@@ -184,7 +184,9 @@ declare namespace pasteboard {
   }
 
   /**
-   * 虚拟文件和文件夹的基础类型。
+   * 虚拟文件元数据的基类，[VirtualFileItem]{@link @ohos.pasteboard:pasteboard.VirtualFileItem}
+   * 和[VirtualDirItem]{@link @ohos.pasteboard:pasteboard.VirtualDirItem}均继承本类型。
+   * 本类型不支持直接作为[VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo}的itemInfo传入，传入后抛出401错误码。
    *
    * @syscap SystemCapability.MiscServices.Pasteboard
    * @stagemodelonly
@@ -203,8 +205,10 @@ declare namespace pasteboard {
     name: string;
     /**
      * 文件类型。
-     * [VirtualFileItem]{@link pasteboard.VirtualFileItem}的type值为[FILE]{@link pasteboard.VirtualItemType.FILE}；
-     * [VirtualDirItem]{@link pasteboard.VirtualDirItem}的type值为[DIR]{@link pasteboard.VirtualItemType.DIR}。
+     * [VirtualFileItem]{@link @ohos.pasteboard:pasteboard.VirtualFileItem}的type值
+     * 为[FILE]{@link @ohos.pasteboard:pasteboard.VirtualItemType.FILE}；
+     * [VirtualDirItem]{@link @ohos.pasteboard:pasteboard.VirtualDirItem}的type值
+     * 为[DIR]{@link @ohos.pasteboard:pasteboard.VirtualItemType.DIR}。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
@@ -224,7 +228,9 @@ declare namespace pasteboard {
   }
 
   /**
-   * 虚拟文件的元数据。
+   * 虚拟文件元数据，继承自[VirtualBaseItem]{@link @ohos.pasteboard:pasteboard.VirtualBaseItem}，type固定为FILE。
+   * 开发者创建PasteData以及写入剪贴板时只需声明文件元数据（如文件名、大小），无需写入完整文件内容，
+   * 文件内容在粘贴端读取时通过[VirtualFileInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo}的onRead回调按需提供。
    *
    * @syscap SystemCapability.MiscServices.Pasteboard
    * @stagemodelonly
@@ -233,8 +239,9 @@ declare namespace pasteboard {
    */
   class VirtualFileItem extends VirtualBaseItem {
     /**
-     * 文件唯一标识，用于在[onStat]{@link pasteboard.VirtualFileInfo.onStat}、[onRead]{@link pasteboard.VirtualFileInfo.onRead}和
-     * [onCancel]{@link pasteboard.VirtualFileInfo.onCancel}中标识需要处理的虚拟文件。
+     * 文件唯一标识，用于在[onStat]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo#onStat}、
+     * [onRead]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo#onRead}和
+     * [onCancel]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo#onCancel}中标识需要处理的虚拟文件。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
@@ -243,7 +250,8 @@ declare namespace pasteboard {
      */
     id: string;
     /**
-     * 文件类型，值为[FILE]{@link pasteboard.VirtualItemType.FILE}。
+     * 继承自[VirtualBaseItem]{@link @ohos.pasteboard:pasteboard.VirtualBaseItem}。虚拟文件类型，
+     * 固定为[FILE]{@link @ohos.pasteboard:pasteboard.VirtualItemType.FILE}。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
@@ -252,7 +260,7 @@ declare namespace pasteboard {
      */
     readonly type: VirtualItemType = VirtualItemType.FILE;
     /**
-     * 文件大小（单位：字节数），可选参数。未填写时，需要通过[onStat]{@link pasteboard.VirtualFileInfo.onStat}在运行时返回文件大小信息。
+     * 文件大小（单位：字节数），可选参数。未填写时，需要通过[onStat]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo#onStat}在运行时返回文件大小信息。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
@@ -263,7 +271,9 @@ declare namespace pasteboard {
   }
 
   /**
-   * 虚拟文件夹的元数据。
+   * 虚拟文件夹元数据，继承自[VirtualBaseItem]{@link @ohos.pasteboard:pasteboard.VirtualBaseItem}，type固定为DIR。
+   * 文件夹仅用于组织虚拟文件树的层级结构，粘贴端按目录层级访问其中的文件时，仍会触发对应文件的[onRead]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo#onRead}
+   * 回调获取数据。
    *
    * @syscap SystemCapability.MiscServices.Pasteboard
    * @stagemodelonly
@@ -272,7 +282,8 @@ declare namespace pasteboard {
    */
   class VirtualDirItem extends VirtualBaseItem {
     /**
-     * 文件类型，值为[DIR]{@link pasteboard.VirtualItemType.DIR}。
+     * 继承自[VirtualBaseItem]{@link @ohos.pasteboard:pasteboard.VirtualBaseItem}。虚拟文件类型，
+     * 固定为[DIR]{@link @ohos.pasteboard:pasteboard.VirtualItemType.DIR}。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
@@ -292,7 +303,7 @@ declare namespace pasteboard {
   }
 
   /**
-   * 用于查询指定虚拟文件的元数据。
+   * 用于获取指定虚拟文件元数据的回调类型。
    *
    * @param { string } id - 待查询的虚拟文件的文件唯一标识。
    * @returns { Promise<VirtualFileItem> } Promise对象，返回虚拟文件的元数据对象。
@@ -304,7 +315,7 @@ declare namespace pasteboard {
   type VirtualFileOnStat = (id: string) => Promise<VirtualFileItem>;
 
   /**
-   * 用于查询指定虚拟文件的文件内容。
+   * 用于按需读取指定虚拟文件内容的回调类型。
    *
    * @param { string } id - 待查询的虚拟文件的文件唯一标识。
    * @param { long } offset - 查询的虚拟文件内容的起始位置（单位：字节）。
@@ -318,7 +329,7 @@ declare namespace pasteboard {
   type VirtualFileOnRead = (id: string, offset: long, length: int) => Promise<Uint8Array>;
 
   /**
-   * 用于取消指定虚拟文件的操作。
+   * 用于取消指定虚拟文件操作的回调类型。
    *
    * @param { Array<string> } idList - 包含待取消的虚拟文件的文件唯一标识的列表。
    * @returns { Promise<void> } Promise对象，无返回结果。
@@ -330,7 +341,7 @@ declare namespace pasteboard {
   type VirtualFileOnCancel = (idList: Array<string>) => Promise<void>;
 
   /**
-   * 虚拟文件信息。
+   * 表示虚拟文件信息，用于流式文件复制。
    *
    * @syscap SystemCapability.MiscServices.Pasteboard
    * @stagemodelonly
@@ -339,7 +350,7 @@ declare namespace pasteboard {
    */
   class VirtualFileInfo {
     /**
-     * 文件或文件夹的元数据。
+     * 虚拟文件或虚拟文件夹的元数据。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
@@ -349,8 +360,9 @@ declare namespace pasteboard {
     itemInfo: VirtualFileItem | VirtualDirItem;
     /**
      * 查询指定虚拟文件的元数据的回调，可选参数。
-     * 未填写时，若[itemInfo]{@link pasteboard.VirtualFileInfo.itemInfo}中存在[VirtualFileItem]{@link pasteboard.VirtualFileItem}，
-     * 需要通过[size]{@link pasteboard.VirtualFileItem.size}在复制时指定文件大小信息。
+     * 未填写时，若[itemInfo]{@link @ohos.pasteboard:pasteboard.VirtualFileInfo#itemInfo}中
+     * 存在[VirtualFileItem]{@link @ohos.pasteboard:pasteboard.VirtualFileItem}，
+     * 需要通过[size]{@link @ohos.pasteboard:pasteboard.VirtualFileItem#size}在复制时指定文件大小信息。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
@@ -359,7 +371,7 @@ declare namespace pasteboard {
      */
     onStat?: VirtualFileOnStat;
     /**
-     * 查询指定虚拟文件的文件内容的回调。
+     * 按需读取指定虚拟文件内容的回调。
      *
      * @syscap SystemCapability.MiscServices.Pasteboard
      * @stagemodelonly
