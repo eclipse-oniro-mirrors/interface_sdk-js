@@ -30886,7 +30886,7 @@ declare class ScrollableCommonMethod<T> extends CommonMethod<T> {
    * @param { ScrollAlign | undefined } align - Focus scroll alignment, which specifies the position of the focus
    *     reveal target in the content area after scrolling. Passing undefined or an invalid value resets this
    *     attribute. The effect is the same as when this attribute is not set.
-   * @param { FocusScrollOptions } [options] - Focus scroll options. mode sets the focus scroll mode, which determines
+   * @param { FocusScrollOptions } [options] - Focus scroll options. The mode parameter of FocusScrollOptions sets the focus scroll mode, which determines
    *     when to align to the specified position. If this parameter is not set, the when-needed mode is used.
    * @returns { T } Returns the current scrollable component.
    *
