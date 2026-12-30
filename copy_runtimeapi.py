@@ -77,16 +77,21 @@ def run_unpublished_tool(nodejs, unpublished_tool, input_dir, output_dir, mode, 
         print(f"[copy_runtimeapi] WARNING: ets2panda lib dir not found: {ets2panda_lib}")
     print(f"[copy_runtimeapi] running delete_unpublished_plugin.js --mode {mode} on {input_dir}")
     try:
-        p = subprocess.Popen([nodejs, tool, "--input", input_dir, "--output", output_dir, "--mode", mode, "--sdk-path", sdk_path, "--subdirs", "api,kits,arkts"], stdout=subprocess.PIPE, env=env)
-        p.wait()
-        if p.returncode != 0:
-            print(f"[copy_runtimeapi] ERROR: delete_unpublished_plugin.js exited with code {p.returncode}")
-    except subprocess.SubprocessError as e:
-        print(f"[copy_runtimeapi] ERROR: failed to run delete_unpublished_plugin.js: {e}")
-    except FileNotFoundError as e:
-        print(f"[copy_runtimeapi] ERROR: executable not found: {e}")
+        completed = subprocess.run(
+            [nodejs, tool, "--input", input_dir, "--output", output_dir, "--mode", mode,
+             "--sdk-path", sdk_path, "--subdirs", "api,kits,arkts"],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, text=True, check=False)
     except OSError as e:
-        print(f"[copy_runtimeapi] ERROR: error running delete_unpublished_plugin.js: {e}")
+        raise RuntimeError(f"failed to run delete_unpublished_plugin.js: {e}") from e
+    if completed.stdout:
+        print(completed.stdout, end="" if completed.stdout.endswith("\n") else "\n")
+    if completed.returncode != 0:
+        detail = (completed.stdout or "").strip()
+        if len(detail) > 8000:
+            detail = detail[:8000] + "\n... (output truncated)"
+        raise RuntimeError(
+            f"delete_unpublished_plugin.js exited with code {completed.returncode}"
+            + (f":\n{detail}" if detail else " (no output captured)"))
 
 
 def main():
