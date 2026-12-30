@@ -746,6 +746,7 @@ declare class ApplicationContext extends Context {
    * @param { boolean } enableAnimation - Whether using animation during this setting,
    *     using animation if true or not using animation if false.
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @mainthread
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */

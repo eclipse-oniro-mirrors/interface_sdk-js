@@ -658,6 +658,7 @@ declare class ApplicationContext extends Context {
    *     [UIContext.registerFont]{@link ./../@ohos.arkui.UIContext:Font.registerfont}方法进行注册使用。
    * @param { boolean } enableAnimation - 设置字体类型时是否使用动画，true表示使用动画，false表示不使用动画。
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
+   * @mainthread
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
