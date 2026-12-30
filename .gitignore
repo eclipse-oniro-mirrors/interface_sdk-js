@@ -1,6 +1,8 @@
 # 忽略node依赖包及相关安装
 node_modules
 package-lock.json
+# 例外：API metadata 校验脚本的依赖锁需要入库，保证 CI 可复现
+!docs/api-metadata/package-lock.json
 
 # 忽略编译sdk输出api
 build-tools/api

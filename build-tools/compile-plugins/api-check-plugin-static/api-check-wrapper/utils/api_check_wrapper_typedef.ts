@@ -121,6 +121,7 @@ export interface JSDocTag {
 export interface CurrentAddress {
   line: number;
   column: number;
+  position?: arkts.SourcePosition;
 }
 
 export interface FileCheckModuleInfo {

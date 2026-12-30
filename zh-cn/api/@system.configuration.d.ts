@@ -24,6 +24,8 @@
  * @since 3
  */
 /**
+ * 表示应用当前Locale的属性。
+ *
  * @interface LocaleResponse
  * @syscap SystemCapability.ArkUI.ArkUI.Lite
  * @atomicservice

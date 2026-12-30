@@ -14,7 +14,7 @@
  */
 
 /**
- * @file Parameter for showAbility
+ * @file Display parameters for specifying the target UIAbility
  * @kit AbilityKit
  */
 

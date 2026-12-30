@@ -120,9 +120,14 @@ declare namespace mechanicManager {
   function getCameraTrackingEnabled(): boolean;
 
   /**
-   * Subscribes to tracking events.
-   * @param { 'trackingStateChange' } type Event type.
-   * @param { Callback<TrackingEventInfo> } callback Callback used to return the tracking event information.
+   * Registers the callback listener of the camera tracing status change event. When the camera tracking status changes(
+   * For example, if the user enables camera tracing, the value is TrackingEvent.CAMERA_TRACKING_USER_ENABLED. If the
+   * user disables camera tracing, the value is TrackingEvent.CAMERA_TRACKING_USER_DISABLED. If the image composition is
+   * changed, the value is TrackingEvent.CAMERA_TRACKING_LAYOUT_CHANGED.) After the status change is complete, the
+   * callback function is executed to return the tracing event information. Use the callback asynchronous callback.
+   * @param { 'trackingStateChange' }  type Register the type of the listening event. The value is'trackingStateChange'.
+   * @param { Callback<TrackingEventInfo> } callback Callback function, which is invoked after the camera tracing
+   *     status changes to return tracing event information.
    * @throws { BusinessError } 33300001 - Service exception.
    * @syscap SystemCapability.Mechanic.Core
    * @since 20 dynamic
@@ -130,8 +135,14 @@ declare namespace mechanicManager {
   function on(type: 'trackingStateChange', callback: Callback<TrackingEventInfo>): void;
 
   /**
-   * Subscribes to tracking events.
-   * @param { Callback<TrackingEventInfo> } callback Callback used to return the tracking event information.
+   * Registers the callback listener of the camera tracing status change event. When the camera tracking status changes(
+   * For example, if the user enables camera tracing, the value is TrackingEvent.CAMERA_TRACKING_USER_ENABLED. If the
+   * user disables camera tracing, the value is TrackingEvent.CAMERA_TRACKING_USER_DISABLED. If the image composition is
+   * changed, the value is TrackingEvent.CAMERA_TRACKING_LAYOUT_CHANGED.) After the status change is complete, the
+   * callback function is executed to return the information about the current tracing event. Use the callback
+   * asynchronous callback.
+   * @param { Callback<TrackingEventInfo> } [callback] Callback function, which is invoked after the camera tracing
+   *     status changes to return tracing event information.
    * @throws { BusinessError } 33300001 - Service exception.
    * @syscap SystemCapability.Mechanic.Core
    * @since 23 static
@@ -139,9 +150,11 @@ declare namespace mechanicManager {
   function onTrackingStateChange(callback: Callback<TrackingEventInfo>): void;
 
   /**
-   * Unsubscribes from tracking events.
-   * @param { 'trackingStateChange' } type Event type.
-   * @param { Callback<TrackingEventInfo> } [callback] Callback used to return the tracking event information.
+   * This interface is used to unregister the callback listener for camera tracing status change events. Use the
+   * callback asynchronous callback.
+   * @param { 'trackingStateChange' } type Type of the unregistered listening event. The value is'trackingStateChange'.
+   * @param { Callback<TrackingEventInfo> } [callback] Callback function to be unregistered. If this parameter is
+   *     not transferred, all registered camera tracing status change events are unregistered.
    * @throws { BusinessError } 33300001 - Service exception.
    * @syscap SystemCapability.Mechanic.Core
    * @since 20 dynamic
@@ -149,8 +162,9 @@ declare namespace mechanicManager {
   function off(type: 'trackingStateChange', callback?: Callback<TrackingEventInfo>): void;
 
   /**
-   * Unsubscribes from tracking events.
-   * @param { Callback<TrackingEventInfo> } [callback] Callback used to return the tracking event information.
+   * Callback listener for unregistering the camera tracing status change event. Use the callback asynchronous callback.
+   * @param { Callback<TrackingEventInfo> } callback Callback function to be unregistered. If this parameter is not
+   *     transferred, all registered camera tracing status change events are unregistered.
    * @throws { BusinessError } 33300001 - Service exception.
    * @syscap SystemCapability.Mechanic.Core
    * @since 23 static
@@ -317,7 +331,6 @@ declare namespace mechanicManager {
    */
   function getRotationAxesStatus(mechId: int): RotationAxesStatus;
 
-
   /**
    * Register a listener for axis state changes.
    * The status of the rotation axis changes dynamically, which needs to be monitored.
@@ -477,10 +490,18 @@ declare namespace mechanicManager {
   function doAction(mechId: int, actionType: ActionType): Promise<Result>;
 
   /**
-   * Subscribe to the specified events.
+   * Subscribes to the specified device event. The callback is triggered when any of the subscribed events occurs.
+   * Typical triggering scenarios include: mechanical equipment is attached to the base(
+   * {@link @ohos.distributedHardware.mechanicManager:MechEventType.DEVICE_ADSORBED}), mechanical equipment is detached
+   * from the base({@link @ohos.distributedHardware.mechanicManager:MechEventType.DEVICE_UNADSORBED}), mechanical
+   * equipment encounters a cliff during movement(
+   * {@link @ohos.distributedHardware.mechanicManager:MechEventType.REACH_CLIFF}), and mechanical equipment encounters
+   * an obstacle during movement({@link @ohos.distributedHardware.mechanicManager:MechEventType.REACH_OBSTACLE})., and
+   * the mechanical device power is too low({@link @ohos.distributedHardware.mechanicManager:MechEventType.LOW_POWER}).
    *
    * @param { MechEventType[] } events - Events to subscribe to.
-   * @param { Callback<MechEvent> } callback - Callback of event.
+   * @param { Callback<MechEvent> } callback - Callback function triggered when any subscribed event occurs. The
+   *     event type and corresponding device ID are returned.
    * @throws { BusinessError } 202 - Not system application.
    * @throws { BusinessError } 33300001 - Service exception.
    * @throws { BusinessError } 33300002 - Device not connected.
@@ -618,7 +639,6 @@ declare namespace mechanicManager {
      */
     mechId: int;
 
-
     /**
      * Type of the mechanical device.
      * @type { MechDeviceType }
@@ -637,7 +657,6 @@ declare namespace mechanicManager {
      */
     mechName: string;
   }
-
 
   /**
    * The rotion angles, relative to the current position.
@@ -760,7 +779,6 @@ declare namespace mechanicManager {
      */
     pitchSpeed?: double;
   }
-
 
   /**
    * Rotation angle limits relative to the reference point.
@@ -2002,7 +2020,6 @@ declare namespace mechanicManager {
      */
     UNADSORBED = 1
   }
-
 
   /**
    * Definition of battery level information.

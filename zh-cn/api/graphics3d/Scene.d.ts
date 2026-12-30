@@ -205,7 +205,7 @@ export interface RenderResourceFactory {
    * 根据指定场景资源参数创建一个着色器，使用Promise异步回调。
    *
    * @param { SceneResourceParameters } params - 创建着色器的参数。
-   *     详细.shader文件格式请参考[].shader资源文件格式要求](docroot://graphics3d/arkgraphics3D-shader-resource.md)。
+   *     详细.shader文件格式请参考[.shader资源文件格式要求](docroot://graphics3d/arkgraphics3D-shader-resource.md)。
    * @returns { Promise<Shader> } Promise对象，返回创建的着色器对象。
    * @syscap SystemCapability.ArkUi.Graphics3D
    * @since 20 dynamic
@@ -871,15 +871,17 @@ export declare class Scene {
    * 对当前场景进行离屏渲染。根据传入的相机列表和渲染目标参数列表，使用离屏渲染方式生成各相机视角的渲染结果，使用Promise异步回调。
    *
    * 每个相机与对应位置的渲染目标参数一一对应，渲染完成后可通过返回的[RenderTarget]{@link RenderTarget}对象获取[PixelMap]{@link @ohos.multimedia.image:image.PixelMap}。
-   * @param { Camera[] } cameras - 用于离屏渲染的相机列表。列表中的相机不能重复，且在屏渲染模式下不能包含场景的主相机（详见[Camera]{@link Camera}）。离屏渲染相机会占用相机槽位，槽位规则及上限说明请参见[Camera]{@link Camera}。
-   *     <br>出现以下任一情况时，系统抛出错误码25603001：
-   *     <br>- 相机数组为空；
-   *     <br>- 相机数组中存在重复相机；
-   *     <br>- 相机数组包含场景主相机；
-   *     <br>- 离屏渲染后，场景总占用的相机槽位数超过上限。
+   * @param { Camera[] } cameras - 用于离屏渲染的相机列表。列表中的相机不能重复，且必须属于当前场景。
+   * 离屏渲染相机会占用相机槽位，槽位规则及上限说明请参见[Camera]{@link Camera}。出现以下任一情况时，系统抛出错误码25603001：
+   * <ul>
+   * <li>相机数组为空；</li>
+   * <li>相机数组中存在重复相机；</li>
+   * <li>相机数组中存在不属于当前场景的相机；</li>
+   * <li>离屏渲染后，场景总占用的相机槽位数超过上限。</li>
+   * </ul>
    * @param { RenderTargetParameters[] } params - 渲染目标参数列表与相机列表一一对应，用于指定每个渲染目标的尺寸等信息。
-   *     <br>数组长度与相机数组长度不一致时抛出错误码25603002，渲染目标的宽度或高度小于或等于0时抛出错误码25603001。
-   *     <br>系统先校验25603002（相机数组与渲染目标参数数组长度是否一致），再校验25603001（数组元素合法性）。
+   * 数组长度与相机数组长度不一致时抛出错误码25603002，渲染目标的宽度或高度小于或等于0时抛出错误码25603001。
+   * 系统先校验25603002（相机数组与渲染目标参数数组长度是否一致），再校验25603001（数组元素合法性）。
    * @returns { Promise<RenderTarget[]> } Promise对象，返回渲染目标对象列表，与传入的相机列表一一对应。
    * @throws { BusinessError } 25601002 - Scene used after destruction.
    * @throws { BusinessError } 25601005 - Memory allocation failed.

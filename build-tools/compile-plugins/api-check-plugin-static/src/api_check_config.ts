@@ -84,6 +84,10 @@ import { initComparisonFunctions } from '../utils/api_check_base_utils';
 const jsDocNodeCheckConfigCache: Map<string, Map<string, JsDocNodeCheckConfig>> =
   new Map<string, Map<string, JsDocNodeCheckConfig>>();
 
+export function clearJsDocNodeCheckConfigCache(): void {
+  jsDocNodeCheckConfigCache.clear();
+}
+
 function getAvailableCheckConfig(checkConfigArray: JsDocNodeCheckConfigItem[]): void {
   const availableConfig: JsDocNodeCheckConfigItemInterface = {
     tagName: [SINCE_TAG_NAME],
@@ -295,13 +299,6 @@ function getJsDocNodeCheckConfig(fileName: string, sourceFileName: string): JsDo
         globalObject.projectConfig.ignoreCrossplatformCheck !== true ? DiagnosticCategory.ERROR :
           DiagnosticCategory.WARNING;
       getCrossplatformCheckConfig(checkConfigArray, logType);
-    }
-    if (globalObject.projectConfig.compileMode === STAGE_COMPILE_MODE) {
-      needCheckResult = true;
-      getFAModuleCheckConfig(checkConfigArray);
-    } else if (globalObject.projectConfig.compileMode !== '') {
-      needCheckResult = true;
-      getStageModuleCheckConfig(checkConfigArray);
     }
     if (globalObject.projectConfig.bundleType === ATOMICSERVICE_BUNDLE_TYPE &&
       globalObject.projectConfig.compileSdkVersion >= ATOMICSERVICE_TAG_CHECK_VERSION) {

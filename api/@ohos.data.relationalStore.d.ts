@@ -84,7 +84,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_NORMAL = 1,
+    ASSET_NORMAL,
 
     /**
      * The asset is to be inserted to the cloud.
@@ -94,7 +94,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_INSERT = 2,
+    ASSET_INSERT,
 
     /**
      * The asset is to be updated to the cloud.
@@ -104,7 +104,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_UPDATE = 3,
+    ASSET_UPDATE,
 
     /**
      * The asset is to be deleted from the cloud.
@@ -114,7 +114,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_DELETE = 4,
+    ASSET_DELETE,
 
     /**
      * The asset is in abnormal status.
@@ -124,7 +124,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_ABNORMAL = 5,
+    ASSET_ABNORMAL,
 
     /**
      * The asset is being downloaded to a local device.
@@ -134,7 +134,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_DOWNLOADING = 6,
+    ASSET_DOWNLOADING,
 
     /**
      * ASSET_TO_DOWNLOAD: means the asset will be downloaded.
@@ -143,7 +143,7 @@ declare namespace relationalStore {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    ASSET_TO_DOWNLOAD = 7
+    ASSET_TO_DOWNLOAD
   }
 
   /**
@@ -1469,7 +1469,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_TIME_FIRST = 4,
+    SYNC_MODE_TIME_FIRST,
 
     /**
      * Synchronize data from a local device to the cloud.
@@ -1479,7 +1479,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_NATIVE_FIRST = 5,
+    SYNC_MODE_NATIVE_FIRST,
 
     /**
      * Synchronize data from the cloud to a local device.
@@ -1489,7 +1489,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_CLOUD_FIRST = 6
+    SYNC_MODE_CLOUD_FIRST
   }
 
   /**
@@ -7676,11 +7676,17 @@ declare namespace relationalStore {
     on(event: string, interProcess: boolean, observer: Callback<void>): void;
 
     /**
-     * Register an automatic synchronization callback to the database.
+     * Registers a callback for automatic sync progress.
+     *
+     * <br>The callback is invoked during automatic sync when device-cloud sync is enabled and the network is available.
+     * The callback may be invoked multiple times during one sync. The
+     * {@link @ohos.data.relationalStore:relationalStore.ProgressDetails.schedule} field indicates whether the sync is
+     * beginning, in progress, or finished.
      *
      * @param { 'autoSyncProgress' } event - Indicates the event must be string 'autoSyncProgress'.
      * @param { Callback<ProgressDetails> } progress -
-     *     Callback used to return the {@link ProgressDetails} result.
+     *     Callback used to return the {@link ProgressDetails} result. It is invoked when the automatic sync progress
+     *     changes.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types; 3. Parameter verification failed;
      *     <br>4. The event must be a not empty string; 5. The progress must be function.
@@ -7694,9 +7700,14 @@ declare namespace relationalStore {
     on(event: 'autoSyncProgress', progress: Callback<ProgressDetails>): void;
 
     /**
-     * Register an automatic synchronization callback to the database.
+     * Registers a callback for automatic sync progress of the database.
      *
-     * @param { Callback<ProgressDetails> } progress - Callback used to return the {@link ProgressDetails} result.
+     * <br>The callback is invoked when the automatic sync progress changes, and may be invoked multiple times during
+     * one sync. The {@link @ohos.data.relationalStore:relationalStore.ProgressDetails.schedule} field indicates
+     * whether the sync is beginning, in progress, or finished.
+     *
+     * @param { Callback<ProgressDetails> } progress - Callback used to return the {@link ProgressDetails} result. It is
+     *     invoked when the automatic sync progress changes.
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
      *     1. The hardware does not support the capability; 2. The chip does not support the capability;
      *     3. A dependent service feature is not supported.
@@ -8288,6 +8299,11 @@ declare namespace relationalStore {
 
     /**
      * create a transaction instance and begin.
+     *
+     * <br>A maximum of four concurrent transaction connections (each transaction object occupies one connection) can
+     * exist simultaneously in one RdbStore. If the limit is exceeded, error 14800015 is returned. In this case, check
+     * whether transaction objects are held for too long or too many concurrent transactions exist. If the problem
+     * persists, wait for existing transactions to be released and try again.
      *
      * @param { TransactionOptions } options - The option for creating transactions.
      * @returns { Promise<Transaction> } The {@link Transaction} object if the operation is successful.

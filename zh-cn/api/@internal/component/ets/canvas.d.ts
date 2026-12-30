@@ -72,10 +72,10 @@ declare type CanvasLineCap = "butt" | "round" | "square";
 /**
  * 定义长度不为0的两个连接部分（线段、圆弧和曲线）的类型。取值类型为下表类型中的并集。
  *
- * @unionmember { "bevel" } 在线段相连处使用三角形为底填充，每个部分矩形拐角独立。
+ * @unionmember { "bevel" } 在线段相连处使用三角形为底填充， 每个部分矩形拐角独立。
  * @unionmember { "miter" } 在相连部分的外边缘处进行延伸，使其相交于一点，形成一个菱形区域，
  *     该属性可以通过设置miterLimit属性展现效果。
- * @unionmember { "round" } 在线段相连处绘制一个扇形，扇形的圆角半径是线段的宽度。
+ * @unionmember { "round" } 在线段相连处绘制一个扇形，扇形的圆角半径是线段宽度的一半。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
  * @form [since 9]
@@ -88,7 +88,7 @@ declare type CanvasLineJoin = "bevel" | "miter" | "round";
 /**
  * 定义当前文本方向的类型。取值类型为下表类型中的并集。
  *
- * @unionmember { "inherit" } 继承canvas组件通用属性已设定的文本方向，若canvas组件未设置direction属性，则跟随系统文字方向。
+ * @unionmember { "inherit" } 继承canvas组件通用属性已设定的文本方向，若canvas组件未设置direction属性，则跟随系统文本方向。
  * @unionmember { "ltr" } 从左往右。
  * @unionmember { "rtl" } 从右往左。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -121,10 +121,9 @@ declare type CanvasTextAlign = "center" | "end" | "left" | "right" | "start";
  * 定义文本基线类型。取值类型为下表类型中的并集。
  *
  * @unionmember { "alphabetic" } 文本基线是标准的字母基线。
- * @unionmember { "bottom" } 文本基线在文本块的底部。与ideographic基线的区别在于ideographic基线不需要考虑下行字母。
+ * @unionmember { "bottom" } 文本基线在文本块的底部。 与ideographic基线的区别在于ideographic基线不需要考虑下行字母。
  * @unionmember { "hanging" } 文本基线是悬挂基线。
- * @unionmember { "ideographic" } 文字基线是表意字基线；如果字符本身超出了alphabetic基线，
- *     那么ideographic基线位置在字符本身的底部。
+ * @unionmember { "ideographic" } 文本基线是表意字基线；如果字符本身超出了alphabetic基线，那么ideographic基线位置在字符本身的底部。
  * @unionmember { "middle" } 文本基线在文本块的中间。
  * @unionmember { "top" } 文本基线在文本块的顶部。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -137,11 +136,11 @@ declare type CanvasTextAlign = "center" | "end" | "left" | "right" | "start";
 declare type CanvasTextBaseline = "alphabetic" | "bottom" | "hanging" | "ideographic" | "middle" | "top";
 
 /**
- * 定义图片平滑度类型。取值类型为下表类型中的并集。
+ * 定义图像平滑度类型。取值类型为下表类型中的并集。
  *
- * @unionmember { "high" } 高画质
- * @unionmember { "low" } 低画质
- * @unionmember { "medium" } 中画质
+ * @unionmember { "high" } 高画质。
+ * @unionmember { "low" } 低画质。
+ * @unionmember { "medium" } 中画质。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
  * @form [since 9]
@@ -198,16 +197,14 @@ declare class CanvasGradient {
    * > **说明：**
    * >
    * > 仅[CanvasRenderingContext2D]{@link CanvasRenderingContext2D}对象的[fillStyle]{@link CanvasRenderer.fillStyle}和[strokeStyle]{@link CanvasRenderer.strokeStyle}属性支持设置广色域的CanvasGradient对象。
-   * > 使用HDR颜色时，需将Canvas组件所在窗口的色域模式通过[setWindowColorSpace]{@link @ohos.window:window.Window.setWindowColorSpace}方法设置为广色域模式WIDE_GAMUT。不满足上述条件时，广色域颜色设置将无法正常生效。<br>
+   * > 使用HDR颜色时，需将Canvas组件所在窗口的色域模式通过[setWindowColorSpace()]{@link @ohos.window:window.Window.setWindowColorSpace}方法设置为广色域模式WIDE_GAMUT。不满足上述条件时，广色域颜色设置将无法正常生效。<br>
    *
-   * @param { number } offset - 设置渐变断点距离起点的位置占总体长度的比例，范围为[0, 1]。
-   *     <br>设置offset<0或offset>1无渐变效果。
-   *     <br>异常值undefined和null按无效值处理，不添加该断点。NaN会导致CanvasGradient对象异常，无法正常生成渐变效果；Infinity会导致整个CanvasGradient不生效。
-   * @param { string | ColorMetrics } color - 设置渐变的颜色。string类型支持'rgb(255, 255, 255)'、'rgba(255, 255, 255, 1.0)'、'#RGB'、'#ARGB'、'#RRGGBB'、'#AARRGGBB'格式。
-   *     <br>可以使用[colorWithSpace]{@link ../../../arkui/Graphics:ColorMetrics#colorWithSpace}方法构造指定色域属性的颜色。ColorMetrics类型
-   *     可以构造指定色域属性[ColorSpace]{@link ColorSpace}为sRGB或DISPLAY_P3的颜色。从API版本26.0.0开始，新增支持构造BT2020色域的颜色，并支持HDR提亮。同一
-   *     CanvasGradient对象中的所有渐变断点必须使用相同的色域属性，设置不同色域时将抛出异常，错误码：103701，此时不会添加该断点，CanvasGradient对象保持之前的状态。
-   *     <br>未按格式设置颜色无渐变效果。设置null和undefined时按无效值处理，不添加该断点。
+   * @param { number } offset - 设置渐变断点距离起点的位置占总体长度的比例，范围为[0, 1]。<br/>
+   *     设置offset<0或offset>1无渐变效果。<br/>
+   *     异常值undefined和null按无效值处理，不添加该断点。NaN会导致CanvasGradient对象异常，无法正常生成渐变效果；Infinity会导致整个CanvasGradient不生效。
+   * @param { string | ColorMetrics } color - 设置渐变的颜色。string类型支持'rgb(255, 255, 255)'、'rgba(255, 255, 255, 1.0)'、'#RGB'、'#ARGB'、'#RRGGBB'、'#AARRGGBB'格式。<br/>
+   *     可以使用[colorWithSpace()]{@link ../../../arkui/Graphics:ColorMetrics#colorWithSpace}方法构造指定色域属性的颜色。ColorMetrics类型可以构造指定色域属性[ColorSpace]{@link ColorSpace}为sRGB或DISPLAY_P3的颜色。从API版本26.0.0开始，新增支持构造BT2020色域的颜色，并支持HDR提亮。同一CanvasGradient对象中的所有渐变断点必须使用相同的色域属性，设置不同色域时将抛出异常，错误码：103701，此时不会添加该断点，CanvasGradient对象保持之前的状态。<br/>
+   *     未按格式设置颜色无渐变效果。设置null和undefined时按无效值处理，不添加该断点。
    * @throws { BusinessError } 103701 - The color's ColorSpace is not the same as the last color's.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -234,24 +231,19 @@ declare class CanvasPath {
    * 绘制弧线路径。
    *
    * @param { number } x - 弧线圆心的x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y - 弧线圆心的y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } radius - 弧线的圆半径。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } startAngle - 弧线的起始弧度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：弧度
    * @param { number } endAngle - 弧线的终止弧度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：弧度
    * @param { boolean } [counterclockwise] - 是否逆时针绘制弧线。<br/>
    *     true：逆时针绘制弧线；false：顺时针绘制弧线。<br/>
@@ -269,24 +261,19 @@ declare class CanvasPath {
    * 依据给定的控制点和圆弧半径创建圆弧路径。
    *
    * @param { number } x1 - 第一个控制点的x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y1 - 第一个控制点的y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } x2 - 第二个控制点的x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y2 - 第二个控制点的y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } radius - 圆弧的圆半径值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -301,28 +288,22 @@ declare class CanvasPath {
    * 创建三次贝塞尔曲线的路径。
    *
    * @param { number } cp1x - 第一个贝塞尔参数的x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } cp1y - 第一个贝塞尔参数的y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } cp2x - 第二个贝塞尔参数的x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } cp2y - 第二个贝塞尔参数的y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } x - 路径结束时的x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y - 路径结束时的y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -349,32 +330,25 @@ declare class CanvasPath {
    * 在规定的矩形区域绘制一个椭圆。
    *
    * @param { number } x - 椭圆圆心的x轴坐标。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y - 椭圆圆心的y轴坐标。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } radiusX - 椭圆x轴的半径长度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } radiusY - 椭圆y轴的半径长度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } rotation - 椭圆的旋转角度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     单位为弧度。
    * @param { number } startAngle - 椭圆绘制的起始点角度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     单位为弧度。
    * @param { number } endAngle - 椭圆绘制的结束点角度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     单位为弧度。
    * @param { boolean } [counterclockwise] - 是否以逆时针方向绘制椭圆。<br/>
    *     true：逆时针方向绘制椭圆。<br/>
@@ -402,12 +376,10 @@ declare class CanvasPath {
    * 从当前点到指定点进行路径连接。
    *
    * @param { number } x - 指定位置的x坐标。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y - 指定位置的y坐标。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -425,16 +397,13 @@ declare class CanvasPath {
    * >
    * > API版本18之前，若未执行moveTo接口或moveTo接口传入无效参数，路径以(0,0)为起点。
    * >
-   * > API版本18及以后，若未执行moveTo接口或moveTo接口传入无效参数，路径以初次调用的lineTo、arcTo、
-   * > bezierCurveTo或quadraticCurveTo接口中的起始点为起点。
+   * > API版本18及以后，若未执行moveTo接口或moveTo接口传入无效参数，路径以初次调用的lineTo、arcTo、bezierCurveTo或quadraticCurveTo接口中的起始点为起点。
    *
    * @param { number } x - 指定位置的x坐标。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y - 指定位置的y坐标。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -450,20 +419,16 @@ declare class CanvasPath {
    * 创建二次贝塞尔曲线的路径。
    *
    * @param { number } cpx - 贝塞尔参数的x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } cpy - 贝塞尔参数的y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } x - 路径结束时的x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y - 路径结束时的y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -478,20 +443,16 @@ declare class CanvasPath {
    * 创建矩形路径。
    *
    * @param { number } x - 指定矩形的左上角x坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } y - 指定矩形的左上角y坐标值。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } w - 指定矩形的宽度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @param { number } h - 指定矩形的高度。<br/>
-   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，
-   *     设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
+   *     API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br/>
    *     默认单位：vp
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -677,9 +638,8 @@ declare class Path2D extends CanvasPath {
 }
 
 /**
- * 一个Object对象，使用
- * [createPattern]{@link createPattern}
- * 方法创建，通过指定图像和重复方式创建图片填充的模板。
+ * CanvasPattern对象，使用[createPattern]{@link createPattern}方法创建，通过指定图像和重复方式生成图片填充的模板，
+ * 适用于需要在Canvas中实现图案填充或背景纹理的场景，可简化图案填充的实现并提高绘制效率。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
@@ -690,11 +650,12 @@ declare class Path2D extends CanvasPath {
  */
 declare interface CanvasPattern {
   /**
-   * 使用Matrix2D对象作为参数，对当前CanvasPattern进行矩阵变换。
+   * 使用Matrix2D对象作为参数，对当前CanvasPattern进行矩阵变换。适用于需要对图案填充进行平移、缩放、
+   * 旋转等几何变换的场景。不传参时，不对CanvasPattern做矩阵变换处理。
    *
-   * @param { Matrix2D } transform - 转换矩阵。
-   *    <br>异常值undefined和null按无效值不做矩阵变换处理。
-   *    <br>默认值：不做矩阵变换。
+   * @param { Matrix2D } transform - 转换矩阵，用于对CanvasPattern进行平移、缩放、旋转等几何变换。<br/>
+   *     说明：参数为undefined或null时不做矩阵变换处理。<br/>
+   *     默认值：null
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @crossplatform [since 10]
@@ -716,7 +677,8 @@ declare interface CanvasPattern {
 declare interface TextMetrics {
   /**
    * 只读属性，
-   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到渲染文本的矩形边界顶部的距离。
+   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到渲染文本的矩形边界顶部的距离，
+   * 单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -729,7 +691,8 @@ declare interface TextMetrics {
 
   /**
    * 只读属性，
-   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到渲染文本的矩形边界底部的距离。
+   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到渲染文本的矩形边界底部的距离，
+   * 单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -742,7 +705,7 @@ declare interface TextMetrics {
 
   /**
    * 只读属性，平行于基线，
-   * 从[textAlign]{@link CanvasRenderingContext2D.textAlign}属性确定的对齐点到文本矩形边界左侧的距离。
+   * 从[textAlign]{@link CanvasRenderingContext2D.textAlign}属性确定的对齐点到文本矩形边界左侧的距离，单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -755,7 +718,7 @@ declare interface TextMetrics {
 
   /**
    * 只读属性，平行于基线，
-   * 从[textAlign]{@link CanvasRenderingContext2D.textAlign}属性确定的对齐点到文本矩形边界右侧的距离。
+   * 从[textAlign]{@link CanvasRenderingContext2D.textAlign}属性确定的对齐点到文本矩形边界右侧的距离，单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -768,7 +731,8 @@ declare interface TextMetrics {
 
   /**
    * 只读属性，
-   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框的 alphabetic 基线的距离。
+   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框的 alphabetic 基线的距离，
+   * 单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -780,7 +744,8 @@ declare interface TextMetrics {
   readonly alphabeticBaseline: number;
 
   /**
-   * 只读属性，从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框中 em 方块顶部的距离。
+   * 只读属性，从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框中 em 方块顶部的距离，
+   * 单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -792,7 +757,8 @@ declare interface TextMetrics {
   readonly emHeightAscent: number;
 
   /**
-   * 只读属性，从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框中 em 方块底部的距离。
+   * 只读属性，从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框中 em 方块底部的距离，
+   * 单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -806,7 +772,7 @@ declare interface TextMetrics {
   /**
    * 只读属性，
    * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到渲染文本的所有字体的矩形最高边界顶部
-   * 的距离。
+   * 的距离，单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -820,7 +786,7 @@ declare interface TextMetrics {
   /**
    * 只读属性，
    * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到渲染文本的所有字体的矩形边界最底部的
-   * 距离。
+   * 距离，单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -833,7 +799,8 @@ declare interface TextMetrics {
 
   /**
    * 只读属性，
-   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框的 hanging 基线的距离。
+   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框的 hanging 基线的距离，
+   * 单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -846,7 +813,8 @@ declare interface TextMetrics {
 
   /**
    * 只读属性，
-   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框的 ideographic 基线的距离。
+   * 从[textBaseline]{@link CanvasRenderingContext2D.textBaseline}属性标明的水平线到线框的 ideographic 基线的距离，
+   * 单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -858,7 +826,7 @@ declare interface TextMetrics {
   readonly ideographicBaseline: number;
 
   /**
-   * 只读属性，文本方块的宽度。
+   * 只读属性，文本方块的宽度，单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -870,7 +838,7 @@ declare interface TextMetrics {
   readonly width: number;
 
   /**
-   * 只读属性，文本方块的高度。
+   * 只读属性，文本方块的高度，单位为vp。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -1335,7 +1303,7 @@ declare class CanvasRenderer extends CanvasPath {
   globalAlpha: number;
 
   /**
-   * 设置合成操作的类型，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+   * 设置合成操作的方式，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
    *
    * 类型字段可选值有'source-over'，'source-atop'，'source-in'，'source-out'，
    * 'destination-over'，'destination-atop'，'destination-in'，'destination-out'，
@@ -1372,9 +1340,7 @@ declare class CanvasRenderer extends CanvasPath {
    *
    * > **说明：**
    * >
-   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，
-   * > 默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption >
-   * > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
+   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
    *
    * @param { ImageBitmap | PixelMap } image - 图片资源，请参考ImageBitmap或PixelMap。<br/>
    *     异常值undefined或null按无效值处理，不进行绘制。
@@ -1398,9 +1364,7 @@ declare class CanvasRenderer extends CanvasPath {
    *
    * > **说明：**
    * >
-   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，
-   * > 默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption >
-   * > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
+   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
    *
    * @param { ImageBitmap | PixelMap } image - 图片资源，请参考ImageBitmap或PixelMap。<br/>
    *     异常值undefined或null按无效值处理，不进行绘制。
@@ -1430,9 +1394,7 @@ declare class CanvasRenderer extends CanvasPath {
    *
    * > **说明：**
    * >
-   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，
-   * > 默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption >
-   * > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
+   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
    *
    * @param { ImageBitmap | PixelMap } image - 图片资源，请参考ImageBitmap或PixelMap。<br/>
    *     异常值undefined或null按无效值处理，不进行绘制。
@@ -1660,14 +1622,21 @@ declare class CanvasRenderer extends CanvasPath {
 
   /**
    * 通过指定图像和重复方式创建图片填充的模板。
+   *
    * > **说明：**
    * >
-   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会
-   * > 对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable
-   * > 设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
+   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
    *
-   * @param { ImageBitmap } image - 图源对象，具体参考ImageBitmap对象。<br>异常值undefined或null按无效值处理。
-   * @param { string | null } repetition - 设置图像重复的方式：<br>'repeat'：沿x轴和y轴重复绘制图像；<br>'repeat-x'：沿x轴重复绘制图像；<br>'repeat-y'：沿y轴重复绘制图像；<br>'no-repeat'：不重复绘制图像；<br>'clamp'：在原始边界外绘制时，超出部分使用边缘的颜色绘制；<br>'mirror'：沿x轴和y轴重复翻转绘制图像。<br>异常值undefined或null按无效值处理。
+   * @param { ImageBitmap } image - 图源对象，具体参考ImageBitmap对象。<br/>
+   *     异常值undefined或null按无效值处理。
+   * @param { string | null } repetition - 设置图像重复的方式：<br/>
+   *     'repeat'：沿x轴和y轴重复绘制图像；<br/>
+   *     'repeat-x'：沿x轴重复绘制图像；<br/>
+   *     'repeat-y'：沿y轴重复绘制图像；<br/>
+   *     'no-repeat'：不重复绘制图像；<br/>
+   *     'clamp'：在原始边界外绘制时，超出部分使用边缘的颜色绘制；<br/>
+   *     'mirror'：沿x轴和y轴重复翻转绘制图像。<br/>
+   *     异常值undefined或null按无效值处理。
    * @returns { CanvasPattern | null } 通过指定图像和重复方式创建图片填充的模板对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -1735,7 +1704,7 @@ declare class CanvasRenderer extends CanvasPath {
   ): CanvasGradient;
 
   /**
-   * 设置图像的滤镜，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+   * 用于设置图像的滤镜，可以组合任意数量的滤镜，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中copyCodeResource相关介绍。
    *
    * 支持的滤镜效果如下：
    *
@@ -1801,9 +1770,7 @@ declare class CanvasRenderer extends CanvasPath {
    *
    * > **说明：**
    * >
-   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，
-   * > 默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption >
-   * > resOptions > copyCodeResource > enable设置为true，详见resOptions中copyCodeResource相关介绍。
+   * > 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
    *
    * @param { number } sx - 需要输出的区域的左上角x坐标。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
@@ -1834,9 +1801,7 @@ declare class CanvasRenderer extends CanvasPath {
    * >
    * > - DevEco Studio的预览器不支持显示使用setPixelMap绘制的内容。
    * >
-   * > - 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，
-   * > 默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption >
-   * > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
+   * > - 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource]{https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348}相关介绍。
    *
    * @param { number } sx - 需要输出的区域的左上角x坐标。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
@@ -1866,10 +1831,10 @@ declare class CanvasRenderer extends CanvasPath {
    *     异常值undefined或null按无效值处理，不进行绘制。
    * @param { number | string } dx - 填充区域在x轴方向的偏移量。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
-   *     默认单位：vp
+   *     number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。
    * @param { number | string } dy - 填充区域在y轴方向的偏移量。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
-   *     默认单位：vp
+   *     number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @crossplatform [since 10]
@@ -1886,22 +1851,22 @@ declare class CanvasRenderer extends CanvasPath {
    *     异常值undefined或null按无效值处理，不进行绘制。
    * @param { number | string } dx - 填充区域在x轴方向的偏移量。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
-   *     默认单位：vp
+   *     number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。
    * @param { number | string } dy - 填充区域在y轴方向的偏移量。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
-   *     默认单位：vp
+   *     number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。
    * @param { number | string } dirtyX - 源图像数据矩形裁切范围左上角距离源图像左上角的x轴偏移量。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
-   *     默认单位：vp
+   *     number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。
    * @param { number | string } dirtyY - 源图像数据矩形裁切范围左上角距离源图像左上角的y轴偏移量。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
-   *     默认单位：vp
+   *     number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。
    * @param { number | string } dirtyWidth - 源图像数据矩形裁切范围的宽度。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
-   *     默认单位：vp
+   *     number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。
    * @param { number | string } dirtyHeight - 源图像数据矩形裁切范围的高度。<br/>
    *     异常值undefined、null、NaN和Infinity按0处理。<br/>
-   *     默认单位：vp
+   *     number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @crossplatform [since 10]
@@ -1935,8 +1900,7 @@ declare class CanvasRenderer extends CanvasPath {
   imageSmoothingEnabled: boolean;
 
   /**
-   * imageSmoothingEnabled为true时，用于设置图像平滑度，此属性为只写属性，
-   * 可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+   * imageSmoothingEnabled为true时，用于设置图像平滑度，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
    *
    * 默认值：**"low"**
    * @default low
@@ -1950,7 +1914,7 @@ declare class CanvasRenderer extends CanvasPath {
   imageSmoothingQuality: ImageSmoothingQuality;
 
   /**
-   * 指定线端点的样式，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+   * 指定线段端点的样式，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
    * @default butt
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -2023,8 +1987,7 @@ declare class CanvasRenderer extends CanvasPath {
   lineWidth: number;
 
   /**
-   * 设置斜接面限制值，该值指定了线条相交处内角和外角的距离，仅当设置了lineJoin为miter才生效，
-   * 此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+   * 设置斜接面限制值，该值指定了线条相交处内角和外角的距离，仅当设置了lineJoin为miter才生效，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
    *
    * 默认值：**10px**
    *
@@ -2277,8 +2240,7 @@ declare class CanvasRenderer extends CanvasPath {
   strokeText(text: string, x: number, y: number, maxWidth?: number): void;
 
   /**
-   * 用于设置绘制文字时使用的文字方向，此属性为只写属性，可通过赋值语句设置其值，
-   * 但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+   * 用于设置绘制文本时使用的文本方向，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
    *
    * 默认值：**"inherit"**
    * @default inherit
@@ -2292,28 +2254,12 @@ declare class CanvasRenderer extends CanvasPath {
   direction: CanvasDirection;
 
   /**
-   * 设置文本绘制中的字体样式，此属性为只写属性，可通过赋值语句设置其值，
-   * 但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+   * 设置文本绘制中的字体样式，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
    *
-   * 语法：ctx.font&nbsp;=&nbsp;'font-style&nbsp;font-weight&nbsp;font-size&nbsp;font-family'
-   * <br>-&nbsp;font-style(可选)，用于指定字体样式，支持如下几种样式：'normal','italic'。
-   * <br>-&nbsp;font-weight(可选)，用于指定字体的粗细，支持如下几种类型：'normal',&nbsp;'bold',
-   * &nbsp;'bolder',&nbsp;'lighter',&nbsp;100,&nbsp;200,&nbsp;300,&nbsp;400,&nbsp;500,&nbsp;600,
-   * &nbsp;700,&nbsp;800,&nbsp;900。
-   * <br>-&nbsp;font-size(可选)，指定字号和行高，单位支持px、vp。使用时需要添加单位。
-   * <br>-&nbsp;font-family(可选)，指定字体系列，支持如下几种类型：'sans-serif',&nbsp;'serif',
-   * &nbsp;'monospace'。
+   * 语法：ctx.font&nbsp;=&nbsp;'font-style&nbsp;font-weight&nbsp;font-size&nbsp;font-family'<br/>-&nbsp;font-style(可选)，用于指定字体样式，支持如下几种样式：'normal','italic'。<br/>-&nbsp;font-weight(可选)，用于指定字体的粗细，支持如下几种类型：'normal',&nbsp;'bold',&nbsp;'bolder',&nbsp;'lighter',&nbsp;100,&nbsp;200,&nbsp;300,&nbsp;400,&nbsp;500,&nbsp;600,&nbsp;700,&nbsp;800,&nbsp;900。<br/>-&nbsp;font-size(可选)，指定字号和行高，单位支持px、vp。使用时需要添加单位。<br/>-&nbsp;font-family(可选)，指定字体系列，支持如下几种类型：'sans-serif',&nbsp;'serif',&nbsp;'monospace'。
    *
-   * 从API version 20开始，支持通过该接口设置注册过的自定义字体（DevEco Studio的预览器不支持显示自定义字体）。
-   * 自定义字体注册有以下两种方式。
-   * 一种是通过ArkUI的异步接口
-   * this.uiContext.getFont().[registerFont]{@link Font#registerFont}
-   * 注册，调用后立即绘制可能会导致自定义字体不生效。
-   * 另一种是直接调用字体引擎的
-   * fontCollection.[loadFontSync](docroot://reference/apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)
-   * 接口来注册自定义字体到字体引擎。在直接调用字体引擎接口注册自定义字体时，fontCollection的实例需要是
-   * text.FontCollection.getGlobalInstance()，因为组件默认会从该实例加载字体。
-   * 如果使用其他实例，可能会导致自定义字体不生效。
+   * 从API版本20开始，支持通过该接口设置注册过的自定义字体（只能在主线程使用，不支持在worker线程中使用；DevEco Studio的预览器不支持显示自定义字体）。自定义字体注册有以下两种方式。一种是通过ArkUI的异步接口this.uiContext.getFont().[registerFont()](../arkts-apis-uicontext-font.md#registerfont)注册，调用后立即绘制可能会导致自定义字体不生效。另一种是直接调用字体引擎的fontCollection.[loadFontSync()](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)接口来注册自定义字体到字体引擎。在直接调用字体引擎接口注册自定义字体时，fontCollection的实例需要是text.FontCollection.getGlobalInstance()，因为组件默认会从该实例加载字体。如果使用其他实例，可能会导致自定义字体不生效。
+   *
    *
    * @default normal normal 14px sans-serif
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2344,7 +2290,7 @@ declare class CanvasRenderer extends CanvasPath {
   textAlign: CanvasTextAlign;
 
   /**
-   * 设置文本绘制中的水平对齐方式，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+   * 设置文本绘制中的基线对齐方式，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
    *
    * 默认值：**'alphabetic'**
    *
@@ -2921,13 +2867,13 @@ declare class CanvasRenderingContext2D extends CanvasRenderer {
  * 离屏绘制是指将需要绘制的内容先绘制在缓冲区，然后将其转换成图片，一次性绘制到Canvas上。离屏绘制使用CPU进行绘制，
  * 绘制速度较慢，对绘制速度有要求的场景应避免使用离屏绘制。
  *
- * >  **说明：**
+ * > **说明：**
  * >
- * >  * OffscreenCanvasRenderingContext2D使用时依赖UI上下文，无法在没有加载UI上下文时使用（如ServiceExtensionAbility，
+ * > * OffscreenCanvasRenderingContext2D使用时依赖UI上下文，无法在没有加载UI上下文时使用（如ServiceExtensionAbility，
  * > MDM企业设备管理服务等可能无UI页面的场景下使用需注意此约束），此类无UI上下文的场景建议使用绘制模块进行离屏绘制。
  * >
- * >  * beginPath、moveTo、lineTo、closePath、bezierCurveTo、quadraticCurveTo、arc、arcTo、ellipse、
- * > rect和roundRect接口只能对OffscreenCanvasRenderingContext2D中的路径生效，无法对
+ * > * beginPath()、moveTo()、lineTo()、closePath()、bezierCurveTo()、quadraticCurveTo()、arc()、arcTo()、ellipse()、
+ * > rect()和roundRect()接口只能对OffscreenCanvasRenderingContext2D中的路径生效，无法对
  * > [CanvasRenderingContext2D]{@link CanvasRenderingContext2D}和[Path2D]{@link Path2D}对象中设置的路径生效。
  * >
  * > * 支持使用画布绘制通用方法和设置画布绘制通用属性。
@@ -2947,8 +2893,7 @@ declare class OffscreenCanvasRenderingContext2D extends CanvasRenderer {
    *     <br>可选参数为："image/png"（无损压缩，适合需要精确像素的场景）、"image/jpeg"（有损压缩，适合照片类图像）、"image/webp"（高效压缩，适合网络传输场景）。
    *     <br>异常值undefined或null按默认值处理。
    *     <br>默认值：image/png
-   * @param { any } quality - 在指定图片格式为image/jpeg或image/webp的情况下，可以从0到1的区间内选择图片的质量，0-0.5适合快速传输或低带宽场景，0.6-0.8适合普通场景，0.9-1.
-   *     0适合高质量需求。如果超出取值范围，将会使用默认值0.92。
+   * @param { any } quality - 在指定图片格式为image/jpeg或image/webp的情况下，可以从0到1的区间内选择图片的质量，0-0.5适合快速传输或低带宽场景，0.6-0.8适合普通场景，0.9-1.0适合高质量需求。如果超出取值范围，将会使用默认值0.92。
    *     <br>异常值undefined、null、NaN和Infinity按默认值处理。
    *     <br>默认值：0.92
    * @returns { string } 图像的URL地址。
@@ -3324,7 +3269,7 @@ interface CanvasInterface {
   /**
    * 创建Canvas组件时，最大面积不超过10000px*10000px，超过最大面积则无法正常创建。
    * 
-   * 使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility]{@link CommonMethod#visibility}属性为隐藏等，不包
+   * 使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility()]{@link CommonMethod#visibility}属性为隐藏等，不包
    * 括组件被其他组件或是其他窗口遮挡导致不可见的场景。
    *
    * @param { CanvasRenderingContext2D | DrawingRenderingContext } context - CanvasRenderingContext2D: 不支持多个Canvas共用一个
@@ -3345,7 +3290,7 @@ interface CanvasInterface {
    * 创建Canvas组件时，最大面积不超过10000px*10000px，超过最大面积则无法正常创建。支持设置CanvasRenderingContext2D对象或DrawingRenderingContext对象，支持设置AI分析选
    * 项。
    * 
-   * 使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility]{@link CommonMethod#visibility}属性为隐藏等，不包
+   * 使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility()]{@link CommonMethod#visibility}属性为隐藏等，不包
    * 括组件被其他组件或是其他窗口遮挡导致不可见的场景。
    *
    * @param { CanvasRenderingContext2D | DrawingRenderingContext } context - CanvasRenderingContext2D: 不支持多个Canvas共用一个
@@ -3353,8 +3298,7 @@ interface CanvasInterface {
    *     Canvas共用一个DrawingRenderingContext对象，具体描述见[DrawingRenderingContext]{@link Canvas}对象。
    *     <br>异常值null和undefined按未设置context处理。
    * @param { ImageAIOptions } imageAIOptions - 给组件设置一个AI分析选项，通过此项可配置分析类型或绑定一个分析控制器。
-   *     <br>异常值null和undefined按[ImageAIOptions]{@link ImageAIOptions}的默认值处理，默认取值为{ type:
-   *     [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT], aiController: new ImageAnalyzerController() }，即开启主体识别和文字识别
+   *     <br>异常值null和undefined按[ImageAIOptions]{@link ImageAIOptions}的默认值处理，默认取值为{ type: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT], aiController: new ImageAnalyzerController() }，即开启主体识别和文字识别
    *     功能。
    * @returns { CanvasAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -3375,7 +3319,7 @@ interface CanvasInterface {
    * >
    * > - 使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。
    * >
-   * > - 不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility]{@link CommonMethod#visibility}属性为隐藏等，不包括组件被其他组件或是其他窗口遮挡导致不可见的场景。
+   * > - 不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility()]{@link CommonMethod#visibility}属性为隐藏等，不包括组件被其他组件或是其他窗口遮挡导致不可见的场景。
    *
    * @param { CanvasParams } params - Canvas组件的构造参数，用于创建不缓存指令的Canvas组件。配置参数详见[CanvasParams]{@link CanvasParams}。
    * @returns { CanvasAttribute }
@@ -3389,19 +3333,9 @@ interface CanvasInterface {
 }
 
 /**
- * 支持[通用属性]{@link CommonMethod}。
- * 
- * 设置组件支持AI分析，当前支持主体识别、文字识别和对象查找等功能，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
- * 
- * 需要搭配[CanvasRenderingContext2D]{@link Canvas}中的
- * [startImageAnalyzer]{@link CanvasRenderingContext2D.startImageAnalyzer}和
- * [stopImageAnalyzer]{@link CanvasRenderingContext2D.stopImageAnalyzer}一起使用。
- * 
- * 不能和[overlay]{@link CommonMethod#overlay}属性同时使用，两者同时设置时overlay中CustomBuilder属性将失效。该特性依赖设备能力，可通过
- * [ImageAnalyzerController.getImageAnalyzerSupportTypes]{@link ImageAnalyzerController#getImageAnalyzerSupportTypes}接口查
- * 询设备支持的分析类型。
- * 
- * 支持[通用事件]{@link CommonMethod}。
+ * 除支持[通用属性]{@link CommonMethod}外，还支持以下属性：
+ *
+ * 除支持[通用事件]{@link CommonMethod}外，还支持如下事件：
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
@@ -3455,11 +3389,11 @@ declare class CanvasAttribute extends CommonMethod<CanvasAttribute> {
    * 设置组件支持AI分析，当前支持主体识别、文字识别和对象查找等功能，支持
    * [attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
    * 需要搭配[CanvasRenderingContext2D]{@link CanvasRenderingContext2D}
-   * 中的startImageAnalyzer和stopImageAnalyzer一起使用。
-   * 不能和[overlay]{@link CommonMethod#overlay}属性同时使用，两者同时设置时[overlay]{@link CommonMethod#overlay}
+   * 中的[startImageAnalyzer()]{@link CanvasRenderingContext2D.startImageAnalyzer}和[stopImageAnalyzer()]{@link CanvasRenderingContext2D.stopImageAnalyzer}一起使用。
+   * 不能和[overlay()]{@link CommonMethod#overlay}属性同时使用，两者同时设置时[overlay()]{@link CommonMethod#overlay}
    * 中CustomBuilder属性将失效。该特性依赖设备能力，
-   * 可通过ImageAnalyzerController.getImageAnalyzerSupportTypes接口查询设备支持的分析类型。
-   * >**说明：**
+   * 可通过ImageAnalyzerController.getImageAnalyzerSupportTypes()接口查询设备支持的分析类型。
+   * > **说明：**
    * >
    * > 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *

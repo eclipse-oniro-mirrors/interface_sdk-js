@@ -598,7 +598,7 @@ declare class TabBarSymbol {
 }
 
 /**
- * Types for TabBar badge.
+ * Defines the union type of the content displayed by the badge.
  *
  * @unionmember { number }
  * @unionmember { ResourceStr }
@@ -611,7 +611,7 @@ declare class TabBarSymbol {
 declare type TabBarBadgeType = number | ResourceStr;
 
 /**
- * Represents a tab bar badge style object.
+ * Defines the style object for the tab badge.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1108,7 +1108,7 @@ declare enum SidebarSectionTitleStyle {
   STANDARD = 0,
  
   /**
-   * Heading style for accent fonts.
+   * Title style of the emphasized font. The font is larger and bolder.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1120,7 +1120,7 @@ declare enum SidebarSectionTitleStyle {
 }
  
 /**
- * Defines a partial grouping of sidebars with headings.
+ * Defines a sidebar section object, which is used to classify and display tabs by title.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

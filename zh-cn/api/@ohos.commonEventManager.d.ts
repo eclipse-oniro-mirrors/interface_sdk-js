@@ -2519,7 +2519,7 @@ declare namespace commonEventManager {
      *
      * 在设备接收服务信息短信完成时，将会触发事件通知服务发布该系统公共事件。
      *
-     * 要订阅此事件，您的应用必须具备ohos.permission.RECEIVE_SMS权限（该权限仅系统应用可申请）
+     * 要订阅此事件，您的应用必须具备ohos.permission.RECEIVE_MMS权限（该权限仅系统应用可申请）
      *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi

@@ -78,8 +78,7 @@ declare class PlainArray<T> {
   /**
    * Adds an element to this PlainArray.
    *
-   * @param { int } key - Key of the target element. The value must be less than or equal to int32_max, that is, 2147483
-   *     647.
+   * @param { int } key - Key of the target element. Value range: [-2147483648, 2147483647], that is, the int32 range.
    * @param { T } value - Value of the target element.
    * @throws { BusinessError } 10200011 - The add method cannot be bound.
    * @syscap SystemCapability.Utils.Lang
@@ -115,7 +114,7 @@ declare class PlainArray<T> {
   /**
    * Checks whether PlainArray has the specified key.
    *
-   * @param { int } key - Target key. The value must be less than or equal to int32_max, that is, 2147483647.
+   * @param { int } key - Target key. Value range: [-2147483648, 2147483647], that is, the int32 range.
    * @returns { boolean } Check result. The value **true** is returned if the specified key is contained; otherwise,
    *     **false** is returned.
    * @throws { BusinessError } 10200011 - The has method cannot be bound.
@@ -129,7 +128,7 @@ declare class PlainArray<T> {
   /**
    * Obtains the value of the specified key in this PlainArray.
    *
-   * @param { number } key - Target key. The value must be less than or equal to int32_max, that is, 2147483647.
+   * @param { number } key - Target key. Value range: [-2147483648, 2147483647], that is, the int32 range.
    * @returns { T } Value of the key.
    * @throws { BusinessError } 10200011 - The get method cannot be bound.
    * @syscap SystemCapability.Utils.Lang
@@ -264,10 +263,10 @@ declare class PlainArray<T> {
   /**
    * Removes elements within the specified range.
    *
-   * @param { int } index - Start position of the elements to remove. The value must be less than or equal to int32_max,
-   *     that is, 2147483647.
-   * @param { int } size - Number of elements to remove. The value must be less than or equal to int32_max, that is, 214
-   *     7483647.
+   * @param { int } index - Start position of the elements to remove. Value range: [0, PlainArray.length-1].
+   *     The value must be less than or equal to int32_max, that is, 2147483647.
+   * @param { int } size - Number of elements to remove. The value must be greater than 0 and less than or equal to
+   *     int32_max, that is, 2147483647.
    * @returns { int } Number of elements removed.
    * @throws { BusinessError } 10200011 - The removeRangeFrom method cannot be bound.
    * @throws { BusinessError } 10200001 - The value of index is out of range.
@@ -281,8 +280,8 @@ declare class PlainArray<T> {
   /**
    * Sets a value for an element at the specified position in this PlainArray.
    *
-   * @param { int } index - Position index of the target element. The value must be less than or equal to int32_max,
-   *     that is, 2147483647.
+   * @param { int } index - Position index of the target element. Value range: [0, PlainArray.length-1].
+   *     The value must be less than or equal to int32_max, that is, 2147483647.
    * @param { T } value - Value of the target element.
    * @throws { BusinessError } 10200011 - The setValueAt method cannot be bound.
    * @throws { BusinessError } 10200001 - The value of index is out of range.

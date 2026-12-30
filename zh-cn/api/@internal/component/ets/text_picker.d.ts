@@ -14,8 +14,8 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
 
 /**
@@ -471,7 +471,7 @@ declare type TextPickerEnterSelectedAreaCallback = (value: string | string[], in
 
 /**
  * 除支持[通用属性]{@link CommonMethod}外，还支持以下属性：
- * 
+ *
  * 除支持[通用事件]{@link CommonMethod}外，还支持以下事件：
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -986,8 +986,9 @@ declare class TextPickerAttribute extends CommonMethod<TextPickerAttribute> {
 
   /**
    * 设置选中项在数据选择列表中的索引值，优先级高于[TextPickerOptions]{@link TextPickerOptions}中的"value"属性。单列数据选择器使用
-   * number类型，多列数据选择器使用number[]类型。与[selectedIndex<sup>10+</sup>]
-   * {@link TextPickerAttribute#selectedIndex(value: number | number[])}相比，index参数新增了对undefined类型的支持。
+   * number类型，多列数据选择器使用number[]类型。
+   * 与[selectedIndex<sup>10+</sup>]{@link TextPickerAttribute#selectedIndex(value: number | number[])}相比，
+   * index参数新增了对undefined类型的支持。
    *
    * @param { Optional<number | number[]> } index - 选中项在数据选择列表中的索引值，索引从0开始。
    *     <br>默认值：0
@@ -1005,7 +1006,7 @@ declare class TextPickerAttribute extends CommonMethod<TextPickerAttribute> {
 
   /**
    * 设置分割线样式，不设置该属性则按“默认值”展示分割线。
-   * 
+   *
    * [DividerOptions]{@link DividerOptions}中startMargin + endMargin 超过组件宽度后，startMargin和endMargin会被置0。
    *
    * @param { DividerOptions | null } value - 分割线样式。当需要自定义分割线的线宽、边距、颜色时传入
@@ -1075,6 +1076,9 @@ declare class TextPickerAttribute extends CommonMethod<TextPickerAttribute> {
 
   /**
    * 设置是否开启触控反馈。
+   *
+   * 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限，配置如下：
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @param { Optional<boolean> } enable - 设置是否开启触控反馈。
    *     <br>- true：开启触控反馈。

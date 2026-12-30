@@ -113,7 +113,7 @@ export enum HandednessAdaptationMode {
  */
 export enum ToolBarState {
   /**
-   * 工具栏固定在当前位置，不响应拖拽和跟手，可通过setDock调整停靠位置。
+   * 工具栏固定在当前位置，不响应拖拽和跟手，可通过setDock()调整停靠位置。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -361,7 +361,7 @@ export enum ToolBarSafeAreaMode {
    */
   PADDING = 1,
   /**
-   * 通过安全区内边距使可交互内容避开工具栏区域，业务内容背景可通过对背景节点设置宽高LayoutPolicy.matchParent及ignoreLayoutSafeArea延伸至工具栏下方。
+   * 通过安全区内边距使可交互内容避开工具栏区域，业务内容背景可通过对背景节点设置宽高LayoutPolicy.matchParent及ignoreLayoutSafeArea()延伸至工具栏下方。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1050,7 +1050,7 @@ export class ToolBarCallbacks {
    */
   onDrag?: ToolBarDragOffsetCallback;
   /**
-   * 拖拽会话结束时触发一次。该回调不提供释放坐标，最终停靠结果通过getDockArea和getDirection查询。<br/>
+   * 拖拽会话结束时触发一次。该回调不提供释放坐标，最终停靠结果通过getDockArea()和getDirection()查询。<br/>
    * 默认值：undefined，即不注册该回调。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full

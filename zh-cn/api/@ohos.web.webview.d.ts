@@ -1134,8 +1134,10 @@ declare namespace webview {
    *
    * @param {string} type - Web事件的类型，目前仅支持："webInited"（Web引擎初始化完成）。
    * @param {Callback<void>} callback - Web引擎初始化完成时触发的回调函数。
-   * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-   *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
+   * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+   *     1. Mandatory parameters are left unspecified.
+   *     2. Incorrect parameter types.
+   *     3. Parameter verification failed.
    * @syscap SystemCapability.Web.Webview.Core
    * @atomicservice [since 11]
    * @since 9 dynamic
@@ -3633,7 +3635,7 @@ declare namespace webview {
      */
     disableServiceWorker?: boolean;
     /**
-     * 是否禁用WebRTC非代理UDP。true表示禁用，false表示不禁用。默认值：false。
+     * 是否禁用WebRTC（Web Real-Time Communications，网页实时通信）非代理UDP。true表示禁用，false表示不禁用。默认值：false。
      * 
      * WebRTC开启时可能导致恶意流量绕过代理通道，暴露用户的真实物理IP地址，造成隐私泄露。禁用后强制所有流量走TCP代理会增加延迟，视频通话、实时对讲等功能可能无法建立连接。匿名社交、出海业务、强制代理等场景建议禁用。
      *
@@ -3725,6 +3727,10 @@ declare namespace webview {
      *     <br>最大长度为128。
      *     <br>不能包含路径分隔符。
      *     <br>该值不能为空。
+     * @throws { BusinessError } 17100025 - Engine already initialized.
+     *     The suffix must be set before the web engine is initialized.
+     * @throws { BusinessError } 17100026 - Data directory suffix has already been set.
+     *     Only one suffix can be set per process.
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -4378,6 +4384,32 @@ declare namespace webview {
      *     <br>1. scheme（协议）和host（域名）参数不可为空，且host不支持通配符，只能填写完整的host。
      *     <br>2. 可以仅配置object级别的白名单，该白名单对所有JSBridge方法生效。
      *     <br>3. 若JSBridge方法A设置了method级别的白名单，那么方法A最终的白名单是object级别白名单与method级别白名单的交集。
+     *     <br>4. JSON字符串格式如下：
+     *     <br>{
+     *     <br>  "javascriptProxyPermission": {
+     *     <br>    "urlPermissionList": [ // Object级权限，URL匹配时所有方法均授权。
+     *     <br>      {
+     *     <br>        "scheme": "https", // 精确匹配，不能为空，必填。支持resource、http、https协议，不支持file协议。
+     *     <br>        "host": "xxx.com", // 精确匹配，不能为空，必填。
+     *     <br>        "port": "8080", // 精确匹配，为空不检查，必填。
+     *     <br>        "path": "a/b/c" // 前缀匹配，为空不检查，必填。
+     *     <br>      }
+     *     <br>    ],
+     *     <br>    "methodList": [
+     *     <br>      {
+     *     <br>        "methodName": "test", // JSBridge方法名。
+     *     <br>        "urlPermissionList": [ // Method级权限。
+     *     <br>          {
+     *     <br>            "scheme": "https",
+     *     <br>            "host": "xxx.com",
+     *     <br>            "port": "",
+     *     <br>            "path": ""
+     *     <br>          }
+     *     <br>        ]
+     *     <br>      }
+     *     <br>    ]
+     *     <br>  }
+     *     <br>}
      *     <br>传入undefined或null会抛出异常错误码401。 [since 12]
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
@@ -4950,8 +4982,8 @@ declare namespace webview {
      *
      * @param { boolean } mute - 表示是否将网页设置为静音状态。
      *     <br>true表示将网页设置为静音状态，false表示将网页取消静音状态。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5376,8 +5408,9 @@ declare namespace webview {
     getLastJavascriptProxyCallingFrameUrl(): string;
 
     /**
-     * 开启当前网页摄像头捕获。使用摄像头功能前请在module.json5中添加权限: ohos.permission.CAMERA，具体权限的添加方法请参考
-     * [在配置文件中声明权限](docroot://security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+     * 开启当前网页摄像头捕获。
+     *
+     * 需要权限： ohos.permission.CAMERA
      *
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
@@ -5410,8 +5443,9 @@ declare namespace webview {
     closeCamera(): void;
 
     /**
-     * 恢复当前网页麦克风捕获。使用麦克风功能前请在module.json5中添加权限: ohos.permission.MICROPHONE，具体权限的添加方法请参考
-     * [在配置文件中声明权限](docroot://security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+     * 恢复当前网页麦克风捕获。
+     *
+     * 需要权限： ohos.permission.MICROPHONE
      *
      * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5744,8 +5778,10 @@ declare namespace webview {
      *     举值0为单子进程模式，枚举值1为多子进程模式。
      *     <br>手机默认为单渲染子进程模式，平板和PC/2in1默认为多渲染子进程模式。
      *     <br>如果传入RenderProcessMode枚举值之外的非法数字，则默认识别为多渲染子进程模式。
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes:
+     *     1. Mandatory parameters are left unspecified.
+     *     2. Incorrect parameter types.
+     *     3. Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
      * @since 12 dynamic
@@ -6349,7 +6385,10 @@ declare namespace webview {
      *     <br>合法取值范围：0~Web组件高度
      *     <br>非法值设置行为：小于0取值为0，大于Web组件高度取值为Web组件高度。
      * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
-     * @throws { BusinessError } 801 - This functionality is not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1. The hardware does not support the capability;
+     *     <br>2. The chip does not support the capability;
+     *     <br>3. A dependent service feature is not supported.
      * @syscap SystemCapability.Web.Webview.Core
      * @since 20 dynamic
      */
@@ -8675,7 +8714,7 @@ declare namespace webview {
    */
   enum SuspendType {
     /**
-     * 页面进入BFCache。
+     * 页面进入BFCache（Back/Forward Cache，前进/后退缓存）。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 12 dynamic
@@ -9049,7 +9088,7 @@ declare namespace webview {
   }
 
   /**
-   * [CreateNativeMediaPlayerCallback]{@link webview.CreateNativeMediaPlayerCallback}回调函数的一个参数。包含了网页中媒体的信息。应用可以根据这些信息来创建
+   * [CreateNativeMediaPlayerCallback]{@link webview.CreateNativeMediaPlayerCallback}回调函数的一个参数，包含了网页中媒体的信息。应用可以根据这些信息来创建
    * 接管网页媒体播放的播放器。
    *
    * @syscap SystemCapability.Web.Webview.Core
@@ -9781,6 +9820,7 @@ declare namespace webview {
     /**
      * 导航请求的URL。在willRedirectRequest阶段为重定向目标URL；在willFailRequest阶段为失败导航的URL。
      *
+     * @group Navigation Request Information[导航请求信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9790,6 +9830,7 @@ declare namespace webview {
     /**
      * 导航是否发生在主框架。为false时表示子框架（iframe）导航，主框架文档不变。
      *
+     * @group Navigation Request Information[导航请求信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9800,6 +9841,7 @@ declare namespace webview {
      * 导航是否由用户手势（触摸、点击等真实手势）触发。通过JavaScript修改`location.href`等程序化跳转时为`false`。
      * 在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
+     * @group Navigation Request Information[导航请求信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9809,6 +9851,7 @@ declare namespace webview {
     /**
      * 导航是否处于服务端重定向链中。在`willRedirectRequest`阶段首次有效，后续阶段保持不变。
      *
+     * @group Navigation Request Information[导航请求信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9819,6 +9862,7 @@ declare namespace webview {
      * 页面跳转值，由[PageTransition]{@link webview.PageTransition}中定义的核心类型与修饰标志按位或得到。
      * 可使用掩码常量（`CORE_MASK`、`QUALIFIER_MASK`）进行拆解。在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
+     * @group Navigation Request Information[导航请求信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9828,6 +9872,7 @@ declare namespace webview {
     /**
      * 导航请求的HTTP方法，如`GET`、`POST`。在`willStartRequest`阶段首次有效，后续阶段保持不变。
      *
+     * @group Navigation Request Information[导航请求信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9839,6 +9884,7 @@ declare namespace webview {
      * `false`表示由浏览器进程发起（如通过 API 调用）。
      * 在 willStartRequest 阶段首次有效；后续阶段保持不变。
      *
+     * @group Navigation Request Information[导航请求信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9849,6 +9895,7 @@ declare namespace webview {
      * 响应的HTTP状态码，取值范围[100, 599]。在`willRedirectRequest`阶段为3xx重定向状态码（301/302/307/308），
      * 在`willProcessResponse`阶段为最终响应状态码。其余阶段保持之前阶段的取值，此前未赋值时为`0`。
      *
+     * @group Navigation Response Information[导航响应信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9859,6 +9906,7 @@ declare namespace webview {
      * 响应的MIME类型（多用途互联网邮件扩展类型），如`text/html`、`application/json`。
      * 仅在`willProcessResponse`阶段有效，可用于下载类响应的判断。
      *
+     * @group Navigation Response Information[导航响应信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9868,6 +9916,7 @@ declare namespace webview {
     /**
      * 响应的Content-Disposition头，如attachment。仅在willProcessResponse阶段有效，可用于下载类响应的判断。
      *
+     * @group Navigation Response Information[导航响应信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9877,6 +9926,7 @@ declare namespace webview {
     /**
      * 网络错误码。仅在willFailRequest阶段有效，其余阶段为NET_OK。详情参见[WebNetErrorList]{@link @ohos.web.netErrorList:WebNetErrorList}。
      *
+     * @group Navigation Failure Information[导航失败信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic
@@ -9886,6 +9936,7 @@ declare namespace webview {
     /**
      * 错误描述。仅在willFailRequest阶段有效且非空，如net::ERR_INTERNET_DISCONNECTED，其余阶段为''。
      *
+     * @group Navigation Failure Information[导航失败信息]
      * @syscap SystemCapability.Web.Webview.Core
      * @stagemodelonly
      * @since 26.1.0 dynamic

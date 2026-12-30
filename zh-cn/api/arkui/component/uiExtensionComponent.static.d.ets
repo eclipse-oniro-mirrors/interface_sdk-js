@@ -53,7 +53,17 @@ export declare enum DpiFollowStrategy {
    * @stagemodelonly
    * @since 23 static
    */
-  FOLLOW_UI_EXTENSION_ABILITY_DPI = 1
+  FOLLOW_UI_EXTENSION_ABILITY_DPI = 1,
+
+  /**
+   * 表示UIExtensionAbility的UI和子窗DPI均跟随宿主。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  FOLLOW_HOST_DPI_ALL = 2
 }
 /**
  * 窗口Mode跟随策略，用于设置窗口Mode，使其能够跟随宿主或UIExtensionAbility。

@@ -1,42 +1,27 @@
-# ArkTS 静态类型 API 设计规范
+# ArkTS-Sta API declaration and SDK packaging rules
 
-> 本文档整合自 [ArkTS 语言规范 (spec_700)](https://gitcode.com/openharmony/arkcompiler_runtime_core/tree/master/static_core/plugins/ets/doc/spec_700) 和《鸿蒙 API 设计规范》§5.1.2，供 AI 在 spec / implement 阶段设计 ArkTS 静态类型 API 声明文件时学习参考。
-
----
-
-## 0. Mandatory pre-study
-
-Before reading this repository-specific guide, load the external `arkts-static-spec` skill.
-
-Order:
-
-1. `arkts-static-spec`
-2. this document
-
-If the skill is not installed, install it with:
-
-```bash
-npx @openharmonyinsight/skills@latest add \
-  https://gitcode.com/openharmonyinsight/openharmony-skills \
-  --skill arkts-static-spec \
-  --agent codex \
-  --global
-```
-
-Replace `codex` with the current agent name, such as `claude-code`, `opencode`,
-`cursor`, or `cline`. If the agent only discovers newly installed skills in a new
-session, restart it after installation and rerun the original task. Do not start
-ArkTS static-type API design until this prerequisite is loaded.
+> 本文档承载 interface_sdk-js 的 ArkTS-Sta API 知识：`interface_sdk-js` 的 ArkTS-Sta API 声明、metadata/JSDoc 与 SDK 打包规则，供 AI 在 spec / implement 阶段参考。ArkTS 语言语法和类型系统语义属于 ArkTS 语言知识，不属于本文档。
 
 ---
 
-## 1. 什么是 ArkTS 静态类型
+## 0. Language-knowledge routing
 
-ArkTS 使用**强静态类型**原则：
+Before reading this guide, load ArkTS language knowledge through the ODK ArkTS
+routing index: `ts-to-arkts` first, then `syntax-spec` for ArkTS-Sta, and
+feature-specific keys such as `taihe`, `ani`, or `napi` when applicable. Load the API common contract skill before these routes; load this ArkTS-Sta API provider guide
+after all hit ArkTS language routes are closed. This
+guide owns only repository-specific API declaration and SDK packaging rules; it
+does not redefine ArkTS syntax or type-system semantics and does not require the
+legacy `arkts-static-spec` skill. Shared API version, availability, and
+multi-device support and behavior-difference semantics are resolved by the API common contract skill; this
+guide describes only their ArkTS declaration and SDK packaging representation.
 
-- 每个变量和表达式的类型在**编译时**就完全确定
-- 类型由声明决定，**不允许运行时动态改变**
-- 语义正确性在编译阶段检查，而非运行时
+---
+
+## 1. 识别 ArkTS-Sta API 声明
+
+ArkTS-Sta API declarations are identified by repository declaration markers and
+SDK packaging rules:
 
 ### 动态 API 与静态 API 的识别
 
@@ -48,8 +33,8 @@ ArkTS 使用**强静态类型**原则：
 | `@since` 标记 | 含义 |
 |---------------|------|
 | `@since N dynamic&static` | 动静态**共用一套 API 声明**——该声明既是动态 API 也是静态 API，打包时同时进入两套 SDK |
-| `@since N static` | 仅静态 API（该声明只进入静态类型 SDK） |
-| `@since N dynamic` | 仅动态 API（该声明只进入动态类型 SDK） |
+| `@since N static` | 该声明只进入 ArkTS-Sta SDK；同一能力可能另有 `@since N dynamic` 的配对声明，详见 §8.4 |
+| `@since N dynamic` | 该声明只进入动态类型 SDK；同一能力可能另有 `@since N static` 的配对声明，详见 §8.4 |
 | `@since N` | 仅动态 API（仅针对存量接口，新增接口禁止使用此声明方式） |
 
 > **关键理解**：`@since N dynamic&static` 不是"动态一套声明 + 静态一套声明"，而是**一套声明同时服务动态和静态两个 SDK**。只有当动静态接口定义无法直接复用时，才拆分为各自独立的声明。
@@ -79,9 +64,10 @@ import lang from './@arkts.lang.static'
 |------|------|------|
 | `.d.ts` | `api/` | TypeScript 声明文件 |
 | `.d.ets` | `api/` 或 `arkts/` | ArkTS 声明文件（通过 `@since` 标记和条件编译块区分动静态 API） |
-| `.static.d.ets` | `arkts/` 或 `arkts/builtin/static/` | ArkTS 静态类型声明文件 |
+| `.static.d.ets` | `arkts/` 或 `arkts/builtin/static/` | ArkTS-Sta API 声明文件 |
 
-静态类型声明文件的两种主要位置：
+ArkTS-Sta 声明文件的两种主要位置：
+
 - `arkts/@arkts.{module}.static.d.ets` — 模块级静态 API
 - `arkts/builtin/static/{Type}.static.d.ets` — 内建类型静态 API
 
@@ -136,6 +122,7 @@ import lang from './@arkts.lang.static'
 提供动态接口的同时，**应该同时提供对应的静态接口**。如需废弃，原则上也应当同时废弃。
 
 以下情况可以**仅提供动态接口**：
+
 - 仅支持 FA 模型接口（标记 `@famodelonly`）
 - 专为 ArkTS 动态类型本身设计的接口（如 `@Sendable` 相关接口、动态 import、worker）
 - 废弃且有替代接口（标记 `@useinstead` 标签）
@@ -146,19 +133,21 @@ import lang from './@arkts.lang.static'
   4. LiteWearable 保留接口（通过 `@reserved ["liteWearable"]` 标记）
 
 以下情况可以**仅提供静态接口**：
-- 专为 ArkTS 静态类型本身设计的接口（如基于静态类型多线程能力的 ParallelizeUI）
-- 静态类型高级组件的 build 方法
+
+- 专为 ArkTS-Sta 本身设计的接口（如基于 ArkTS-Sta 多线程能力的 ParallelizeUI）
+- ArkTS-Sta 高级组件的 build 方法
 
 ### 4.2 静态接口定义和行为原则上和动态接口一致
 
-为最小化 ArkTS 静态类型和动态类型的差异，降低开发者学习成本：
+为最小化 ArkTS-Sta 和 ArkTS-Dyn 的差异，降低开发者学习成本：
+
 - 静态接口定义和行为**原则上和对应的动态接口一致**
 - 无法保持一致的，尽可能做到**按映射规则映射**
 - 无法完全按规则映射的，尽可能**减少静态接口和动态接口之间的定义和行为差异**
 
 ### 4.3 设计态使用一套 SDK
 
-ArkTS 动态类型和静态类型 SDK 独立发布。但**在设计态**（接口设计和提交代码仓库时），整体上不做动静态类型定义拆分，而是在一套 SDK 中使用 `@since` 标签标记，SDK 打包发布时通过工具拆分。详见 §8。
+ArkTS-Dyn 和 ArkTS-Sta SDK 独立发布。但**在设计态**（接口设计和提交代码仓库时），整体上不做 ArkTS-Dyn / ArkTS-Sta 定义拆分，而是在一套 SDK 中使用 `@since` 标签标记，SDK 打包发布时通过工具拆分。详见 §8。
 
 ### 4.4 动静态接口优先使用一致的声明
 
@@ -216,7 +205,7 @@ function onAccessibilityStateChange(callback: Callback<boolean>): void;
 
 经评审允许动静态接口行为存在少许差异的，如果使用 `@since N dynamic&static` 动静态复用接口声明，可以在 JSDoc 块标签末尾添加 `[staticonly]` / `[dynamiconly]` 进行差异化标记：
 
-- `[staticonly]`：该行内容仅在静态类型 SDK 中保留
+- `[staticonly]`：该行内容仅在 ArkTS-Sta SDK 中保留
 - `[dynamiconly]`：该行内容仅在动态类型 SDK 中保留
 - 中括号和描述之间应保留一个空格
 - 非动静态复用的接口声明**不允许**标注 `[staticonly]` / `[dynamiconly]`
@@ -242,7 +231,9 @@ function onAccessibilityStateChange(callback: Callback<boolean>): void;
 
 ---
 
-## 5. 类型系统
+## 5. API-facing type constraints
+
+本节只约束 API 对外暴露的类型选择，不定义 ArkTS 语法或类型系统语义；语言语义由 ODK 路由键 `syntax-spec` 提供。
 
 ### 5.1 预定义类型
 
@@ -280,14 +271,13 @@ function onAccessibilityStateChange(callback: Callback<boolean>): void;
 
 ### 5.4 泛型
 
-- 类型参数可有**约束**（`<T extends SomeType>`）
-- 类型参数可指定**协变/逆变**（`<out T>`, `<in T>`）
-- 类型参数可有**默认类型**（`<T = string>`）
-- **注意**：编译后会擦除泛型，见 §6.6
+公开 API 可以使用类型参数；类型参数的语法、约束、型变、默认类型和擦除语义由 `syntax-spec` 解释。本文只约束 API 表面选择：如果类型参数会使公开签名在 ArkTS-Sta 下不可唯一区分，按 §6.6 改用命名 API。
 
 ---
 
-## 6. 静态类型 API 设计规则
+## 6. ArkTS-Sta API declaration rules
+
+本节只约束 API 声明设计；不得把本节当作 ArkTS 语法或类型系统规范使用。
 
 ### 6.1 使用具体数值类型而不是 number
 
@@ -303,7 +293,7 @@ function setTimeout(func: Function, delayMs: number): number;
 
 ### 6.2 显式声明所有 null/undefined
 
-API 中的 `null` / `undefined` 在静态类型中需要**显式声明**，包括入参、返回值、属性：
+API 中的 `null` / `undefined` 在 ArkTS-Sta 声明中需要**显式声明**，包括入参、返回值、属性：
 
 ```typescript
 // 入参：可选参数或显式 undefined 联合类型
@@ -319,7 +309,7 @@ readonly bundleName?: string | null;
 
 ### 6.3 禁止使用 any 类型
 
-ArkTS 中**禁止定义 `any` 类型**。替代方案：
+公开 ArkTS-Sta API 声明**禁止暴露 `any` 类型**；`any` 的语言语义由 `syntax-spec` 解释。替代方案：
 
 | 场景 | 替代方案 |
 |------|---------|
@@ -336,7 +326,7 @@ function error(domain: int, tag: string, format: string, ...args: RecordData[]):
 
 ### 6.4 接口命名避开 ArkTS 关键字
 
-ArkTS 静态类型新增了若干关键字。定义接口时应避开语言关键字。设计动态接口时如果要提供对应静态接口，也**不应使用静态类型新增的关键字**（否则在提供静态接口时需要重命名）。
+公开 API 命名必须能在 ArkTS-Sta 声明中合法表达。设计动态接口时如果要提供对应 ArkTS-Sta API，也应预先检查命名兼容性；具体关键字清单和语言语义由 `syntax-spec` 提供，本文不复制。
 
 ### 6.5 命名和异常设计的正确性高于一致性
 
@@ -345,7 +335,7 @@ ArkTS 静态类型新增了若干关键字。定义接口时应避开语言关�
 
 ### 6.6 唯一区分重载的参数是泛型/常量的函数需重命名
 
-编译后会擦除泛型，且不同的常量无法区分。如果函数唯一区分重载的参数是泛型/常量，需要以**多个函数名**提供 API：
+当动态函数唯一区分重载的参数是泛型/常量时，ArkTS-Sta API 不得照搬同名重载，需要以**多个函数名**提供 API。泛型擦除和常量签名区分等语言机制由 `syntax-spec` 解释：
 
 ```typescript
 // 泛型参数——动态接口
@@ -361,7 +351,7 @@ onImageArrival(callback: AsyncCallback<void>): void;             // @since 23 st
 
 ### 6.7 事件方法使用 onXX/offXX/onceXX 形式
 
-静态类型不支持字符串字面量重载，事件 API 需使用 `onXX` / `offXX` / `onceXX` 形式：
+事件 API 不得依赖字符串字面量重载，ArkTS-Sta 侧需使用 `onXX` / `offXX` / `onceXX` 形式；字符串字面量签名语义由 `syntax-spec` 解释：
 
 ```typescript
 // 动态接口
@@ -415,7 +405,7 @@ interface SelectionMenuOptions {
 
 ### 6.11 显式类型标注
 
-静态类型 API 中所有导出实体的类型必须**显式标注**，不依赖类型推断。
+ArkTS-Sta API 中所有导出实体的类型必须**显式标注**，不依赖类型推断。
 
 ### 6.12 导入规范
 
@@ -541,6 +531,8 @@ export @interface Retention {
 
 ## 8. `@since` 版本与动静态标记
 
+本节只定义 `@since` 动静态标记和 SDK 拆分表示。版本格式、系统版本映射、兼容规则和跨语言可用性闭包语义由 API common contract skill 提供。
+
 ### 8.1 设计态 @since 标记规则
 
 设计态（一套 SDK 中，即代码仓库中的声明文件）使用以下 `@since` 标记：
@@ -548,8 +540,8 @@ export @interface Retention {
 | 标记 | 含义 |
 |------|------|
 | `@since N dynamic&static` | **一套声明同时服务动态和静态 SDK**，打包时该声明同时进入两套 SDK（优先使用） |
-| `@since N static` | 仅静态 API，该声明只进入静态类型 SDK |
-| `@since N dynamic` | 仅动态 API，该声明只进入动态类型 SDK |
+| `@since N static` | 该声明只进入 ArkTS-Sta SDK；同一能力可能另有 `@since N dynamic` 的配对声明，详见 §8.4 |
+| `@since N dynamic` | 该声明只进入动态类型 SDK；同一能力可能另有 `@since N static` 的配对声明，详见 §8.4 |
 | `@since N` | 仅动态 API（**仅针对存量接口，新增接口禁止使用**） |
 
 > **关键区别**：`dynamic&static` 是一套声明复用，不是动态和静态各自一套声明。`dynamic` 和 `static` 各自标记的声明是独立的，只进入各自的 SDK。
@@ -576,11 +568,66 @@ SDK 打包发布后，工具会根据设计态标记拆分：
 recoverAssets(assets: Array<PhotoAsset>): void;
 ```
 
+### 8.4 `ArkTSDynStaType` 取值语义
+
+API metadata 用 `ArkTSDynStaType` 表达每个 API 的动静态归属。五个取值的含义：
+
+| `ArkTSDynStaType` | 含义 | 配对字段 |
+|---|---|---|
+| `dynamic-and-static` | ArkTS-Dyn API 与 ArkTS-Sta API **复用同一套声明**，打包时该声明同时进入两套 SDK | 两个配对字段都必须缺省 |
+| `dynamic` | 本条声明是 ArkTS-Dyn API；同一能力**必须**另有一条 ArkTS-Sta 声明与之配对。两种语法存在差异，这两条声明无法复用同一套定义 | `pairedArkTSStaAPIs` 必填且非空 |
+| `static` | 本条声明是 ArkTS-Sta API；同一能力**必须**另有一条 ArkTS-Dyn 声明与之配对 | `pairedArkTSDynAPIs` 必填且非空 |
+| `dynamic-only` | 该能力**只**提供 ArkTS-Dyn API，不提供 ArkTS-Sta API | 两个配对字段都必须缺省 |
+| `static-only` | 该能力**只**提供 ArkTS-Sta API，不提供 ArkTS-Dyn API | 两个配对字段都必须缺省 |
+
+配对字段的名字本身表达了方向，因此不能混用：
+
+| 字段 | 出现在 | 指向 |
+|---|---|---|
+| `pairedArkTSStaAPIs` | `ArkTSDynStaType: dynamic` 的声明 | 配对的 ArkTS-Sta 声明 |
+| `pairedArkTSDynAPIs` | `ArkTSDynStaType: static` 的声明 | 配对的 ArkTS-Dyn 声明 |
+
+`ArkTSDynStaType` 与设计态 `@since` 标记的对应关系：
+
+| `ArkTSDynStaType` | 设计态 `@since` 标记 |
+|---|---|
+| `dynamic-and-static` | `@since N dynamic&static` |
+| `dynamic` | `@since N dynamic`，且存在配对的 `@since N static` 声明 |
+| `static` | `@since N static`，且存在配对的 `@since N dynamic` 声明 |
+| `dynamic-only` | `@since N dynamic`，且不存在配对声明 |
+| `static-only` | `@since N static`，且不存在配对声明 |
+
+> **省略该字段等于 `dynamic-only`**。存量声明可能只写 `@since N`（无动静态后缀），这类声明
+> 本来只进入动态 SDK，因此省略 `ArkTSDynStaType` 时按 `dynamic-only` 解释，与 `@since N` 的
+> 既有语义一致。显式写 `dynamic-only` 与省略等价。
+
+> **子成员不从父级继承类型**。`parentId` 只定位父容器，校验器不会用父 API 的 `ArkTSDynStaType` 推断子成员。
+> 例如父方法为 `static-only` 时，其 `parentId` 指向该方法的子成员若省略该字段，仍按 `dynamic-only` 解释；
+> 需要与父级一致时必须显式写出 `ArkTSDynStaType: static-only`。
+
+> **注意**：`@since N dynamic` / `@since N static` 只说明**该条声明进入哪套 SDK**，不说明该能力是否另有配对声明。因此区分 `dynamic` 与 `dynamic-only`（以及 `static` 与 `static-only`）时，必须结合配对声明是否存在来判断，不能只看单条声明的 `@since` 标记。
+
+### 8.5 动静态配对闭包规则
+
+配对是 **N:M** 关系，不是一对一：一条 ArkTS-Dyn 声明可能对应多条 ArkTS-Sta 声明（例如动态侧用 `on(type)` 表达多个事件，静态侧拆成多个 `onXxx`），反之亦然。因此闭包只校验**关系结构**，不校验签名或命名是否等价——后者属于 §4.2 的人工评审范围。
+
+| 规则 | 内容 | 由谁校验 |
+|---|---|---|
+| R1 存在性 | 配对字段里的每个 API ID 必须存在于同一 metadata 文件 | 可执行校验 |
+| R2 方向 | 字段名必须与 `ArkTSDynStaType` 方向一致；两个字段不得同时出现 | JSON Schema |
+| R3 非空 | `dynamic` / `static` 的配对字段必须非空 | JSON Schema |
+| R4 缺省 | `dynamic-only` / `static-only` / `dynamic-and-static` 不得出现配对字段 | JSON Schema |
+| R5 互指 | A 列出 B，B 必须也列出 A | 可执行校验 |
+
+R1 与 R5 是跨条目规则，JSON Schema 表达不了，由接口仓校验脚本和 ODK 校验器实现。
+
+**不做的校验**：不要求两侧数量相等（N:M 合法），不要求签名一致（语法本身不同），不要求命名一致（静态侧常需改名为 `onXX`）。
+
 ---
 
 ## 9. 二进制兼容性规则
 
-修改已有静态类型 API 时必须遵守二进制兼容性规则：
+修改已有 ArkTS-Sta API 时必须遵守二进制兼容性规则：
 
 ### 兼容的变更
 
@@ -610,14 +657,16 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 
 ## 10. 设计检查清单
 
-新增或修改静态类型 API 声明文件时，逐项检查：
+新增或修改 ArkTS-Sta API 声明文件时，逐项检查：
 
 ### 文件结构
+
 - [ ] `.static.d.ets` 文件首行为 `'use static';`
 - [ ] 包含 Apache 2.0 版权声明头
 - [ ] 文件级 `@file` 和 `@kit` 标签
 
 ### 动静态一致性
+
 - [ ] 动态接口和静态接口同时新增/废弃（或满足仅单端的例外条件）
 - [ ] 静态接口定义和行为原则上与动态接口一致
 - [ ] 优先复用动态接口声明（`@since N dynamic&static`）
@@ -625,6 +674,7 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 - [ ] 动静态行为差异用 `[staticonly]` / `[dynamiconly]` 标注
 
 ### 类型规范
+
 - [ ] 所有导出实体有显式类型标注
 - [ ] 使用具体数值类型（`int`/`long`/`double`）而非 `number`
 - [ ] **禁止使用 `any`**——使用 `Record` 或 `RecordData` 替代
@@ -632,6 +682,7 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 - [ ] 变长参数使用 `FixedArray<RecordData>` 而非 `...args: any[]`
 
 ### 命名与签名
+
 - [ ] 接口命名避开 ArkTS 关键字
 - [ ] 命名正确性高于与动态接口的一致性
 - [ ] 唯一区分重载的参数是泛型/常量的函数已重命名
@@ -639,15 +690,18 @@ recoverAssets(assets: Array<PhotoAsset>): void;
 - [ ] get/set 分开实现的方法已定义为 accessor
 
 ### Interface 设计
+
 - [ ] 回调方法定义为属性（`fn: () => void`）
 - [ ] 系统提供的方法定义为成员函数（`fn(): void`）
 
 ### JSDoc 与版本
+
 - [ ] 每个 API 有完整 JSDoc（按 [AGENTS-jsdoc-rules.md](./AGENTS-jsdoc-rules.md) 规范）
 - [ ] `@since` 标记正确（设计态用 `dynamic&static` / `static` / `dynamic`）
 - [ ] `@syscap` 标签已填写
 
 ### 兼容性
+
 - [ ] 修改已有 API 时检查二进制兼容性
 - [ ] 异常设计正确性高于与动态接口的一致性
 - [ ] 静态接口数据类型按预期设计定义

@@ -165,8 +165,8 @@ declare class TreeSet<T> {
    */
   getLastValue(): T;
   /**
-   * Returns the greatest element smaller than or equal to the specified key
-   * if the key does not exist, undefined is returned
+   * Returns the greatest element smaller than the specified key
+   * if no such element exists, undefined is returned
    *
    * @param { T } key - the key to compare against
    * @returns { T } key or undefined
@@ -178,8 +178,8 @@ declare class TreeSet<T> {
    */
   getLowerValue(key: T): T;
   /**
-   * Returns the least element greater than or equal to the specified key
-   * if the key does not exist, undefined is returned
+   * Returns the least element greater than the specified key
+   * if no such element exists, undefined is returned
    *
    * @param { T } key - the key to compare against
    * @returns { T } key or undefined

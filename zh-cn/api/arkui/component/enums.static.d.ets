@@ -5235,6 +5235,7 @@ export declare enum RawInputEventType {
  * 注入的事件。管控仅适用于此类Agent生成的输入事件。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
  * @stagemodelonly
  * @since 26.1.0 static
  */
@@ -5481,20 +5482,126 @@ export declare enum ImmersiveStrategy {
    * @since 26.1.0 static
    */
   AVOID_FLOAT_NAV = 1,
+
+  /**
+   * 将Grid组件的裁剪内容扩展至安全区域，若在Grid组件上显式设置了clipContent，则显式设置优先于该配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  GRID_EXPAND_SAFE_AREA = 2,
+
+  /**
+   * 将List组件的裁剪内容扩展至安全区域，若在List组件上显式设置了clipContent，则显式设置优先于该配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  LIST_EXPAND_SAFE_AREA = 3,
+
+  /**
+   * 将Scroll组件的裁剪内容扩展至安全区域，若在Scroll组件上显式设置了clipContent，则显式设置优先于该配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  SCROLL_EXPAND_SAFE_AREA = 4,
+
+  /**
+   * 将WaterFlow组件的裁剪内容扩展至安全区域，若在WaterFlow组件上显式设置了clipContent，则显式设置优先于该配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  WATER_FLOW_EXPAND_SAFE_AREA = 5,
+
+  /**
+   * 在自由窗口状态下，通过setWindowDecorVisible接口隐藏窗口标题栏时，设置此策略避让窗口三键，即窗口右上角的窗口最大化/还原、窗口最小化和关闭窗口三个按钮。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  AVOID_WINDOW_CONTROLS = 6,
   /**
    * 扩展bindSheet的标题区作为内容区的安全区。
    *
-   * > **NOTE**
-   * >
-   * > 通过UIContext.applyDefaultImmersiveStrategy应用此策略后，
-   * > bindSheet的SheetOptions.titleBarHoverMode默认为
-   * > SheetTitleBarHoverMode.SAFE_AREA_PADDING。
+   * 通过[applyDefaultImmersiveStrategy]{@link @ohos.arkui.UIContext:UIContext#applyDefaultImmersiveStrategy}应用此策略后，
+   * bindSheet的{@link SheetOptions.titleBarHoverMode}默认为
+   * {@link SheetTitleBarHoverMode.SAFE_AREA_PADDING}。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
    */
   BIND_SHEET_EXPAND_SAFE_AREA = 7,
+
+  /**
+   * 将Navigation/NavDestination组件的标题栏和工具栏扩展为内容区的安全区域，若在Navigation/NavDestination组件上显式设置了标题栏或工具栏样式，则显式设置优先于该配置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  NAVIGATION_EXPAND_SAFE_AREA = 8,
+
+  /**
+   * 将Tabs组件的TabBar扩展为内容区的安全区域。通过[applyDefaultImmersiveStrategy]{@link @ohos.arkui.UIContext:UIContext#applyDefaultImmersiveStrategy}应用此策略后，未显式设置barOverlap的Tabs默认使用BarOverlapMode.SAFE_AREA_PADDING模式。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  TABS_EXPAND_SAFE_AREA = 9
+}
+
+/**
+ * 定义触控板事件的阶段。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare enum TouchPadEventPhase {
+  /**
+   * 触点开始接触。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  BEGIN = 0,
+ 
+  /**
+   * 触点移动。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  MOVE = 1,
+ 
+  /**
+   * 触点结束接触。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  END = 2,
+ 
+  /**
+   * 触点事件取消。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  CANCEL = 3
 }
 
 /**

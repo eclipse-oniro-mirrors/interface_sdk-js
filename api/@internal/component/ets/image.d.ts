@@ -791,28 +791,26 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * This attribute does not take effect when the parameter type of the component is
    * [AnimatedDrawableDescriptor]{@link @ohos.arkui.drawableDescriptor:AnimatedDrawableDescriptor}.
    *
-   * @param { string | Resource } value - Placeholder image displayed during loading. Local images (in PNG, JPG, BMP,
-   *     SVG, GIF, or HEIF format) and [PixelMap]{@link @ohos.multimedia.image:image.PixelMap} objects are supported,
+   * @param { string | Resource } value - Placeholder image displayed during loading. SVG images and other local image formats listed in
+   *     [ImageSource.supportedFormats]{@link @ohos.multimedia.image:image.ImageSource#supportedFormats} and [PixelMap]{@link @ohos.multimedia.image:image.PixelMap} objects are supported,
    *     but online images are not.<br>- Base64 strings are supported.<br>- Strings prefixed with the **file://** path
-   *     are supported (application sandbox URI: **file://<bundleName>/<sandboxPath>**). For details about how to
+   *     are supported (application sandbox URI: **file://&lt;bundleName&gt;/&lt;sandboxPath&gt;**). For details about how to
    *     construct the application sandbox path URI, see
    *     [constructor]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}. The sandbox path must be converted to an
    *     application sandbox URI using the
    *     [fileUri.getUriFromPath(path)]{@link @ohos.file.fileuri:fileUri.getUriFromPath} API before being passed in for
-   *     display. In addition, ensure that the application has the read permission to the files in the specified path.<
-   *     br>Default value: **null**<br>When the value is switched from a valid one (an image resource that can be parsed
+   *     display. In addition, ensure that the application has the read permission to the files in the specified path.<br>Default value: **null**<br>When the value is switched from a valid one (an image resource that can be parsed
    *     and loaded correctly) to an invalid one (an image path that cannot be parsed or loaded), the component retains
    *     the previously successfully loaded image content without clearing or resetting it. [since 7 - 11]
-   * @param { string | Resource | PixelMap } value - Placeholder image displayed during loading. Local images (in PNG,
-   *     JPG, BMP, SVG, GIF, or HEIF format) and [PixelMap]{@link @ohos.multimedia.image:image.PixelMap} objects are
+   * @param { string | Resource | PixelMap } value - Placeholder image displayed during loading. SVG images and other local image formats listed in
+   *     [ImageSource.supportedFormats]{@link @ohos.multimedia.image:image.ImageSource#supportedFormats} and [PixelMap]{@link @ohos.multimedia.image:image.PixelMap} objects are
    *     supported, but online images are not.<br>- Base64 strings are supported.<br>- Strings prefixed with the
-   *     **file://** path are supported (application sandbox URI: **file://<bundleName>/<sandboxPath>**). For details
+   *     **file://** path are supported (application sandbox URI: **file://&lt;bundleName&gt;/&lt;sandboxPath&gt;**). For details
    *     about how to construct the application sandbox path URI, see
    *     [constructor]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}. The sandbox path must be converted to an
    *     application sandbox URI using the
    *     [fileUri.getUriFromPath(path)]{@link @ohos.file.fileuri:fileUri.getUriFromPath} API before being passed in for
-   *     display. In addition, ensure that the application has the read permission to the files in the specified path.<
-   *     br>Default value: **null**<br>When the value is switched from a valid one (an image resource that can be parsed
+   *     display. In addition, ensure that the application has the read permission to the files in the specified path.<br>Default value: **null**<br>When the value is switched from a valid one (an image resource that can be parsed
    *     and loaded correctly) to an invalid one (an image path that cannot be parsed or loaded), the component retains
    *     the previously successfully loaded image content without clearing or resetting it. [since 12]
    * @returns { ImageAttribute }
@@ -841,10 +839,11 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * [AnimatedDrawableDescriptor]{@link @ohos.arkui.drawableDescriptor:AnimatedDrawableDescriptor}.
    *
    * @param { ResourceStr | PixelMap | ImageAlt } src - Placeholder image displayed during loading or in case of loading
-   *     failure. Local images (in PNG, JPG, BMP, SVG, GIF, or HEIF format) and
+   *     failure. SVG images and other local image formats listed in
+   *     [ImageSource.supportedFormats]{@link @ohos.multimedia.image:image.ImageSource#supportedFormats} and
    *     [PixelMap]{@link @ohos.multimedia.image:image.PixelMap} objects are supported, but online images are not.<br>-
    *     Base64 strings are supported.<br>- Strings prefixed with the **file://** path are supported (application
-   *     sandbox URI: **file://<bundleName>/<sandboxPath>**). For details about how to construct the application sandbox
+   *     sandbox URI: **file://&lt;bundleName&gt;/&lt;sandboxPath&gt;**). For details about how to construct the application sandbox
    *     path URI, see [constructor]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}. The sandbox path must be
    *     converted to an application sandbox URI using the
    *     [fileUri.getUriFromPath(path)]{@link @ohos.file.fileuri:fileUri.getUriFromPath} API before being passed in for
@@ -955,8 +954,8 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * will replace the fill colors of all drawable elements within the SVG image. To set the fill color for a PNG image,
    * use [colorFilter]{@link ImageAttribute#colorFilter(value: ColorFilter | DrawingColorFilter)}. To reset the fill
    * color, pass a value of the [ColorContent]{@link ColorContent} type. You can set P3 color gamut values by passing in
-   * the [ColorMetrics]{@link @ohos.arkui.node:ColorMetrics} type. <!--Del-->Since API version 24, BT.2020 color gamut
-   * values are also supported. <!--DelEnd-->This allows for richer color reproduction on devices that support wide
+   * the [ColorMetrics]{@link @ohos.arkui.node:ColorMetrics} type. Since API version 24, BT.2020 color gamut
+   * values are also supported. This allows for richer color reproduction on devices that support wide
    * color gamut.
    *
    * This attribute does not take effect when the parameter type of the component is
@@ -1036,7 +1035,8 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * Specifies whether to resize the image source based on the size of the display area during image decoding. As
    * downsampling images results in some loss of information, it may reduce the image quality, causing issues such as
    * aliasing. To retain the original image quality, set **autoResize** to **false**, but this may increase the memory
-   * usage.
+   * usage. For large images, setting this attribute to **false** may consume excessive memory and cause the system
+   * to terminate the process.
    *
    * If the original image size does not match the display size, the image may be distorted or blurred. Recommended
    * configuration for the optimal definition:
@@ -1055,6 +1055,9 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    *     actual result may vary depending on the scaling and fill type configurations used in the calculation), greatly
    *     reducing the memory occupied by the image.<br>Default value: **false**<br>**true**: Enable resizing.<br>
    *     **false**: Disable resizing.
+   *     <br>Since API version 26.0.1, if this attribute is not explicitly set and the original image contains more than
+   *     50 million pixels (width multiplied by height), downsampling is automatically enabled. The image is scaled
+   *     down proportionally to at most 50 million decoded pixels. This check does not depend on the file size or format.
    * @returns { ImageAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -1173,6 +1176,8 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
    * This attribute does not take effect when the parameter type of the component is
    * [AnimatedDrawableDescriptor]{@link @ohos.arkui.drawableDescriptor:AnimatedDrawableDescriptor}.
    *
+   * The **alt** placeholder is always loaded asynchronously and is not affected by **syncLoad**.
+   *
    * If image flickering occurs during loading, set **syncLoad** to **true**. For details, see
    * [Optimizing Concurrent Tasks]
    * (https://developer.huawei.com/consumer/en/doc/best-practices/bpta-click-to-click-response-
@@ -1261,6 +1266,10 @@ declare class ImageAttribute extends CommonMethod<ImageAttribute> {
 
   /**
    * Specifies whether the image is draggable.
+   *
+   * If the image source is a PixelMap in RGBA_1010102 format and onDragStart does not supply valid drag data,
+   * the system uses the default PixelMap data, which the drop target may fail to decode. Convert the pixel format
+   * and supply the drag data in onDragStart.
    *
    * @param { boolean } value - Whether the image is draggable. The value **true** means that the image is draggable, in
    *     which case the bound long press gesture will not take effect.<br>Default value:<br>API version 9 and earlier:

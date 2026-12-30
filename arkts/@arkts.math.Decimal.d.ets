@@ -196,7 +196,7 @@ export interface DecimalConfig {
  */
 declare class Decimal {
   /**
-   * The numbers of decimal digits.
+   * digits: Indicates an array of the integer and fractional parts of the Decimal number.
    *
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform [since 18]
@@ -206,7 +206,7 @@ declare class Decimal {
   readonly d: number[];
 
   /**
-   * The numbers of decimal digits.
+   * digits: Indicates an array of the integer and fractional parts of the Decimal number.
    *
    * @syscap SystemCapability.Utils.Lang
    * @crossplatform
@@ -949,7 +949,8 @@ declare class Decimal {
    * Return a new Decimal whose value is the value of this Decimal rounded to a maximum of `decimalPlaces`
    * decimal places.
    *
-   * @param { double } decimalPlaces Significant digits. Integer, 1 to MAX_DIGITS inclusive.
+   * @param { double } decimalPlaces Number of decimal places retained during the conversion. The value is an integer
+   *     in the range [0, 1e9].
    * @returns { Decimal } the Decimal type
    * @throws { BusinessError } 10200001 - The value of `decimalPlaces` is out of range.
    * @syscap SystemCapability.Utils.Lang
@@ -964,7 +965,8 @@ declare class Decimal {
    * Return a new Decimal whose value is the value of this Decimal rounded to a maximum of `decimalPlaces`
    * decimal places using rounding mode `rounding`.
    *
-   * @param { double } decimalPlaces Significant digits. Integer, 1 to MAX_DIGITS inclusive.
+   * @param { double } decimalPlaces Number of decimal places retained during the conversion. The value is an integer
+   *     in the range [0, 1e9].
    * @param { Rounding } rounding Rounding mode. Integer, 0 to 8 inclusive.
    * @returns { Decimal } the Decimal type
    * @throws { BusinessError } 10200001 - The value of `decimalPlaces | rounding` is out of range.

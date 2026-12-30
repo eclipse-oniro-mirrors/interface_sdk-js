@@ -110,7 +110,6 @@ declare enum TimePickerFormat {
  *
  * Property modifications made to **TimePickerOptions** during the **TimePicker** scrolling process may not take effect.
  *
- *
  * The **Date** object is used to handle dates and time. It can be used in the following ways:
  *
  * **Method 1**: new Date()
@@ -552,7 +551,7 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
    *     the actual value is less than 10, a leading zero is added and displayed, that is, "0X".
    *     <br>second: The default value is "2-digit", which sets whether the second is displayed as a 2-digit number. If
    *     the actual value is less than 10, a leading zero is added and displayed, that is, "0X".
-   *     <br> When the values of hour, minute, and second are set to undefined, the display effect follows the same
+   *     <br>When the values of hour, minute, and second are set to undefined, the display effect follows the same
    *     rules as their default values.
    * @returns { TimePickerAttribute } the attribute of the time picker
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -578,7 +577,7 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
    *     actual value is less than 10, a leading zero is added and displayed, that is, "0X".
    *     <br>second: The default value is "2-digit". Sets whether the second is displayed as a 2-digit number. If the
    *     actual value is less than 10, a leading zero is added and displayed, that is, "0X".
-   *     <br> When the values of hour, minute, and second are set to undefined, the display effect follows the same
+   *     <br>When the values of hour, minute, and second are set to undefined, the display effect follows the same
    *     rules as their default values.
    * @returns { TimePickerAttribute } the attribute of the time picker
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -667,21 +666,22 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
   onEnterSelectedArea(callback: Callback<TimePickerResult>): TimePickerAttribute;
 
   /**
-   * Sets whether to enable haptic feedback.
+   * Whether to enable haptic feedback.
    *
    * To enable haptic feedback, you must declare the following permission under **requestPermissions** in **module** in
    * **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * > **NOTE**
    * >
    * > This API can be called within [attributeModifier]{@link CommonMethod#attributeModifier} since API version 18.
    *
    * @param { boolean } enable - Whether to enable haptic feedback.
-   *     <br>- true: Enable haptic feedback.
-   *     <br>- false: Disable haptic feedback.
-   *     <br>Default value: true
-   *     <br>If this parameter is set to true but the system hardware does not support the vibration function, no
-   *     vibration feedback is generated.
+   *     <br>- **true**: Enable haptic feedback.
+   *     <br>- **false**: Disable haptic feedback.
+   *     <br>Default value: **true**.
+   *     <br>If this parameter is set to **true** and the system hardware does not support vibration, no haptic
+   *     vibration will be generated.
    * @returns { TimePickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -692,20 +692,21 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
   enableHapticFeedback(enable: boolean): TimePickerAttribute;
 
   /**
-   * Sets whether to enable haptic feedback. Compared with
-   * [enableHapticFeedback<sup>12+</sup>]{@link TimePickerAttribute#enableHapticFeedback(enable: boolean)}, the enable
-   * parameter additionally supports the undefined type.
+   * Whether to enable haptic feedback. Compared with
+   * [enableHapticFeedback<sup>12+</sup>]{@link TimePickerAttribute#enableHapticFeedback(enable: boolean)}, this API
+   * supports the **undefined** type for the **enable** parameter.
    *
    * To enable haptic feedback, you must declare the following permission under **requestPermissions** in **module** in
    * **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @param { Optional<boolean> } enable - Whether to enable haptic feedback.
-   *     <br>- true: haptic feedback is enabled.
-   *     <br>- false: haptic feedback is disabled.
-   *     <br>Default value: true
-   *     <br>When the value of enable is undefined, the default value is used.
-   *     <br>If the value is set to true but the system hardware does not support vibration, no vibration feedback is
-   *     generated.
+   *     <br>- **true**: Enable haptic feedback.
+   *     <br>- **false**: Disable haptic feedback.
+   *     <br>Default value: **true**.
+   *     <br>If the value of **enable** is **undefined**, the default value is used.
+   *     <br>If this parameter is set to **true** and the system hardware does not support vibration, no haptic
+   *     vibration will be generated.
    * @returns { TimePickerAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -736,6 +737,9 @@ declare class TimePickerAttribute extends CommonMethod<TimePickerAttribute> {
    * applies to daily consumer scenarios such as alarms and schedules that emphasize operation efficiency and a smooth
    * experience, while manual switching applies to scenarios such as healthcare and legal affairs that demand strict
    * time precision and tolerate no ambiguity.
+   *
+   * This feature requires loop mode. The default value of loop is true, so an explicit loop(true) call is not
+   * required. Automatic switching does not take effect when start or end is set to a non-default value.
    *
    * @param { boolean } enabled - Whether the AM/PM indicator automatically switches based on the hour. This parameter
    *     takes effect only when useMilitaryTime is set to false.

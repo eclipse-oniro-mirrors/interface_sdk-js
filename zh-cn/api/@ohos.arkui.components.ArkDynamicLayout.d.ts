@@ -57,17 +57,13 @@ export interface DynamicLayoutInterface {
  *
  * > **说明：**
  * >
- * > - 当布局算法为[RowLayoutAlgorithm]{@link LayoutAlgorithm:RowLayoutAlgorithm}或[ColumnLayoutAlgorithm]{@link LayoutAlgorithm:ColumnLayoutAlgorithm}时，子组件设置Flex布局属性生效，
- * >   设置[layoutGravity]{@link CommonMethod#layoutGravity}属性不生效。
+ * > - 当布局算法为[RowLayoutAlgorithm]{@link LayoutAlgorithm:RowLayoutAlgorithm}或[ColumnLayoutAlgorithm]{@link LayoutAlgorithm:ColumnLayoutAlgorithm}时，子组件设置Flex布局属性生效，设置[layoutGravity]{@link CommonMethod#layoutGravity}()属性不生效。
  * >
- * > - 当布局算法为[StackLayoutAlgorithm]{@link LayoutAlgorithm:StackLayoutAlgorithm}时，子组件设置[layoutGravity]{@link CommonMethod#layoutGravity}属性生效，设置Flex布局属性不生效。
+ * > - 当布局算法为[StackLayoutAlgorithm]{@link LayoutAlgorithm:StackLayoutAlgorithm}时，子组件设置[layoutGravity]{@link CommonMethod#layoutGravity}()属性生效，设置Flex布局属性不生效。
  * >
- * > - 当布局算法为[CustomLayoutAlgorithm]{@link LayoutAlgorithm:CustomLayoutAlgorithm}时，
- * >   DynamicLayout组件FrameNode的setMeasuredSize方法优先级高于尺寸设置和边框属性，
- * >   子组件FrameNode的measure和layout方法优先级高于[ignoreLayoutSafeArea]{@link CommonMethod#ignoreLayoutSafeArea}属性。
+ * > - 当布局算法为[CustomLayoutAlgorithm]{@link LayoutAlgorithm:CustomLayoutAlgorithm}时，DynamicLayout组件FrameNode的setMeasuredSize()方法优先级高于尺寸设置和边框属性，子组件FrameNode的measure()和layout()方法优先级高于[ignoreLayoutSafeArea]{@link CommonMethod#ignoreLayoutSafeArea}()属性。
  * >
- * > - 当布局算法为[GridLayoutAlgorithm]{@link LayoutAlgorithm:GridLayoutAlgorithm}时，子组件设置Flex布局属性不生效，设置layoutGravity属性不生效，
- * >   子组件通过GridLayoutAlgorithm参数控制位置。
+ * > - 当布局算法为[GridLayoutAlgorithm]{@link LayoutAlgorithm:GridLayoutAlgorithm}时，子组件设置Flex布局属性不生效，设置[layoutGravity]{@link CommonMethod#layoutGravity}()属性不生效，子组件通过[GridLayoutAlgorithm]{@link LayoutAlgorithm:GridLayoutAlgorithm}参数控制位置。
  *
  * 支持[通用事件]{@link CommonMethod}。
  *

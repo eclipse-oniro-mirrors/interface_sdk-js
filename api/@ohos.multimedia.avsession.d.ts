@@ -140,8 +140,8 @@ declare namespace avSession {
    * @param { int } userId - Specifies the user id that belongs to an audio zone.
    *     <br>The value should be an integer.
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise for an array of AVSessionDescriptors
-   * @throws { BusinessError } 201 - permission denied
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6700101 - Session service is not running.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -1724,8 +1724,8 @@ declare namespace avSession {
   /**
    * The general process funcation with an event and arguments.
    *
-   * @param { string } event - request event
-   * @param { Record<string, Object> } args - arguments associated with event
+   * @param { string } event - request event.
+   * @param { Record<string, Object> } args - arguments associated with event.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @since 23 static
    * @since 26.0.1 dynamic
@@ -2437,8 +2437,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'play' } type - Command to register 'play'.
      * @param { function } callback - Used to handle ('play') command
@@ -2470,8 +2470,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'pause' } type - Command to register 'pause'.
      * @param { function } callback - Used to handle ('pause') command
@@ -2506,8 +2506,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'stop' } type - Command to register 'stop'.
      * @param { function } callback - Used to handle ('stop') command
@@ -2542,8 +2542,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'playNext' } type - Command to register 'playNext'.
      * @param { function } callback - Used to handle ('playNext') command
@@ -2575,8 +2575,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'playPrevious' } type - Command to register 'playPrevious'.
      * @param { function } callback - Used to handle ('playPrevious') command
@@ -2609,11 +2609,11 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'fastForward' } type - Command to register 'fastForward'.
-     * @param { function } callback - Used to handle ('fastForward') command, described by milliseconds.
+     * @param { function } callback - Callback used to return the result. The **time** parameter in the callback indicates the time to seek to, in seconds.
      * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
      *     2.Incorrect parameter types.
      * @throws { BusinessError } 6600101 - Session service exception.
@@ -2643,8 +2643,8 @@ declare namespace avSession {
      * As long as it is registered, it means that the ability supports this command.
      * If you cancel the callback, you need to call off {@link off}
      * When canceling the callback, need to update the supported commands list.
-     * Each playback command only supports registering one callback,
-     * and the new callback will replace the previous one.
+     * Multiple callbacks can be registered for this event. To ensure only the latest callback executes,
+     * unregister previous callbacks first. Otherwise, all registered callbacks will fire on state changes.
      *
      * @param { 'rewind' } type - Command to register 'rewind'.
      * @param { function } callback - Used to handle ('rewind') command, described by milliseconds.
@@ -4158,8 +4158,9 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws {BusinessError} 6600101 - Session service exception.
-     * @throws {BusinessError} 6600109 - The remote connection is not established.
+     * @throws { BusinessError } 6600101 - Session service exception.
+     * @throws { BusinessError } 6600103 - The session controller does not exist.
+     * @throws { BusinessError } 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5866,7 +5867,7 @@ declare namespace avSession {
     RESOLUTION_2K = 3,
 
     /**
-     * Defination of 4K which typically resolution is 4096*3840.
+     * Defination of 4K which typically resolution is 3840*2160.
      *
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice

@@ -7369,9 +7369,9 @@ declare namespace camera {
     on(type: 'error', callback: ErrorCallback): void;
 
     /**
-     * Subscribes to error events.
+     * Register a listener for error events of the normal photo session.
      *
-     * @param { ErrorCallback } callback - Callback used to get the capture session errors.
+     * @param { ErrorCallback } callback - Callback function. Returns the error event information of the normal photo session.
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */
@@ -7468,9 +7468,11 @@ declare namespace camera {
     on(type: 'smoothZoomInfoAvailable', callback: AsyncCallback<SmoothZoomInfo>): void;
 
     /**
-     * Subscribes zoom info event callback.
+     * Register a listener for changes in the camera smooth zoom state.
      *
-     * @param { AsyncCallback<SmoothZoomInfo> } callback - Callback used to get the zoom info.
+     * @param { AsyncCallback<SmoothZoomInfo> } callback - Callback function. When the smooth zoom state changes and
+     *     is returned successfully, err is undefined and SmoothZoomInfo is the obtained smooth zoom change information;
+     *     otherwise, it is an error object.
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */
@@ -7517,11 +7519,11 @@ declare namespace camera {
     on(type: 'macroStatusChanged', callback: AsyncCallback<boolean>): void;
 
     /**
-     * Subscribes camera macro status event callback.
+     * Register a listener for changes in the camera macro state.
      *
-     * @param { AsyncCallback<boolean> } callback - Callback used to return macro detection result,
-     *     true indicating macro scene is detected and can be enabled, false indicating no macro scene is detected,
-     *     and macro should be disabled.
+     * @param { AsyncCallback<boolean> } callback - Callback function. When the camera macro state changes and is returned,
+     *     err is undefined; "true" indicates that a macro scene is detected and macro can be enabled;
+     *     "false" indicates that no macro scene is detected; otherwise, it is an error object.
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */
@@ -7682,9 +7684,11 @@ declare namespace camera {
     on(type: 'autoDeviceSwitchStatusChange', callback: AsyncCallback<AutoDeviceSwitchStatus>): void;
 
     /**
-     * Subscribes to auto device switch status event callback.
+     * Register a listener for changes in the camera's automatic lens switching state.
      *
-     * @param { AsyncCallback<AutoDeviceSwitchStatus> } callback - Callback used to return the result.
+     * @param { AsyncCallback<AutoDeviceSwitchStatus> } callback - Callback function. When the camera's automatic lens
+     *     switching state changes and is returned successfully, err is undefined and AutoDeviceSwitchStatus is the
+     *     obtained information about the automatic lens switching state; otherwise, it is an error object.
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */
@@ -7782,9 +7786,11 @@ declare namespace camera {
     on(type: 'systemPressureLevelChange', callback: AsyncCallback<SystemPressureLevel>): void;
 
     /**
-     * Subscribes to system pressure level event callback.
+     * Register a listener for changes in the camera system pressure state.
      *
-     * @param { AsyncCallback<SystemPressureLevel> } callback - Callback used to return the result.
+     * @param { AsyncCallback<SystemPressureLevel> } callback - Callback function. When the camera system pressure
+     *     level changes and is returned successfully, err is undefined and SystemPressureLevel is the obtained pressure
+     *     level change information; otherwise, it is an error object.
      * @syscap SystemCapability.Multimedia.Camera.Core
      * @since 23 static
      */

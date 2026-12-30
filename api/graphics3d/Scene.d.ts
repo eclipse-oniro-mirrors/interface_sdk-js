@@ -903,7 +903,7 @@ export declare class Scene {
    *     -- The number of elements in the camera array exceeds the limit
    *     -- The number of elements in the camera array or RenderTargetParameters array is 0
    *     -- Duplicate camera objects exist in the Camera array
-   *     -- The main camera is passed into the Camera array
+   *     -- Camera objects that do not belong to the current scene exist in the Camera array
    *     -- The width or height of render target given in RenderTargetParameters is less than or equal to 0
    * @throws { BusinessError } 25603002 -- Possible Cause:
    *     -- The number of elements in the camera array and the RenderTargetParameters array is not the same

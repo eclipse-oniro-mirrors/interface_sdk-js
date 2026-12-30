@@ -209,7 +209,7 @@ declare namespace deviceInfo {
    *
    * @syscap SystemCapability.Startup.SystemInfo
    * @crossplatform [since 10]
-   * @since 6 dynamic
+   * @since 6 dynamiconly
    */
   const hardwareModel: string;
 

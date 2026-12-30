@@ -5099,7 +5099,7 @@ declare interface TranslateOptions {
 
   /**
    * Distance to translate along the z-axis. The value is a floating
-   * point number, the default value is 0.0, and the unit is px.
+   * point number, the default value is 0.0, and the unit is vp.
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -8387,6 +8387,7 @@ declare interface PickerTextStyle {
 /**
  * Provide an interface for the button style of picker
  *
+ * @interface PickerDialogButtonStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -8397,6 +8398,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button type.
    *
+   * @type { ?ButtonType }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8408,6 +8410,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button style.
    *
+   * @type { ?ButtonStyleMode }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8419,6 +8422,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button role.
    *
+   * @type { ?ButtonRole }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8430,6 +8434,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button text size.
    *
+   * @type { ?Length }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8441,6 +8446,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button text color.
    *
+   * @type { ?ResourceColor }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8452,6 +8458,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button font weight.
    *
+   * @type { ?(FontWeight | number | string) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8463,6 +8470,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button font style.
    *
+   * @type { ?FontStyle }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8474,6 +8482,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button font family.
    *
+   * @type { ?(Resource | string) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8485,6 +8494,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button background color.
    *
+   * @type { ?ResourceColor }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8496,6 +8506,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Describes the button border radius.
    *
+   * @type { ?(Length | BorderRadiuses) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -8507,6 +8518,7 @@ declare interface PickerDialogButtonStyle {
   /**
    * Define whether the button default to responding to the Enter key
    *
+   * @type { ?boolean }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -21127,6 +21139,7 @@ declare class CommonMethod<T> {
    * @param { AgentControlMode | undefined } value - Input control level for System Agent-generated events.
    * @returns { T } Current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @crossplatform
    * @atomicservice
@@ -21953,7 +21966,7 @@ declare class CommonMethod<T> {
    * Sets the border image of the component.
    *
    * @param { BorderImageOption } value - Border image or border gradient.
-   * @returns { T }
+   * @returns { T } Returns the current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform
    * @form
@@ -25858,24 +25871,9 @@ declare class CommonMethod<T> {
    * @returns { T } Current component, used for chained calls.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
+   * @crossplatform [since 23]
    * @atomicservice
    * @since 12 dynamic
-   * @test
-   */
-  /**
-   * Sets a unique identifier for this component, with uniqueness guaranteed by the user.<br>This API is used only
-   * for test purposes. When this attribute is used with **id**, the last assigned value takes effect. You are advised
-   * to set only **id**.
-   *
-   * @param { string } value - Unique identifier of the component. The uniqueness is guaranteed by the user. In
-   *     concurrent use with id, the attribute assigned later overrides the attribute assigned earlier. It is
-   *     recommended that only id be set.<br>Default value: ''
-   * @returns { T } Current component, used for chained calls.
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @stagemodelonly
-   * @crossplatform
-   * @atomicservice
-   * @since 23 dynamic
    * @test
    */
   key(value: string): T;
@@ -32644,6 +32642,7 @@ declare enum HoverModeAreaType {
 /**
  * Defines a range of dates.
  *
+ * @interface DateRange
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -32654,6 +32653,7 @@ declare interface DateRange {
   /**
    * Defines the start date of the date range.
    *
+   * @type { ?Date }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -32665,6 +32665,7 @@ declare interface DateRange {
   /**
    * Defines the end date of the date range.
    *
+   * @type { ?Date }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

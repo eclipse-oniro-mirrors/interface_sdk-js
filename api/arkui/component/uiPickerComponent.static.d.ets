@@ -18,10 +18,10 @@
  * @file
  * @kit ArkUI
  */
-import { ResourceColor, BorderRadiuses, LocalizedBorderRadiuses } from "./units";
+import { ResourceColor, BorderRadiuses, LocalizedBorderRadiuses } from './units';
 import { CommonMethod, PickerComponentTextStyle } from './common';
 import { LengthMetrics } from './../Graphics';
-import { AttributeModifier } from "./common";
+import { AttributeModifier } from './common';
 import { ComponentBuilder, CustomBuilder, CustomBuilderT, Builder } from './builder';
 /**
  * Defines the options of Picker.
@@ -216,10 +216,18 @@ export declare interface UIPickerComponentAttribute extends CommonMethod {
   default canLoop(isLoop: boolean | undefined): UIPickerComponentAttribute;
 
   /**
-   * Enable or disable haptic feedback.
+   * Sets whether to enable haptic feedback.
    *
-   * @param { boolean | undefined } enable - Default value is true, set false to disable haptic feedback.
-   *     Default value is true, set false to disable haptic feedback.
+   * To enable haptic feedback, you must declare the following permission under **requestPermissions** in
+   * **module** in **src/main/module.json5** of the project.
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   *
+   * @param { boolean | undefined } enable - Whether to enable haptic feedback.
+   * <br/>- **true**: Enable haptic feedback.
+   * <br/>- **false**: Disable haptic feedback.
+   * <br/>Default value: **true**
+   * <br/>If the value of **enable** is **undefined**, the default value is used.
+   * <br/>After this function is enabled, whether haptic feedback is available depends on the hardware support of the system.
    * @returns { UIPickerComponentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -304,7 +312,7 @@ export declare interface UIPickerComponentAttribute extends CommonMethod {
  */
 @ComponentBuilder
 export declare function UIPickerComponent(
-    options?: UIPickerComponentOptions, 
+    options?: UIPickerComponentOptions,
     content_?: CustomBuilder
 ): UIPickerComponentAttribute;
 /**

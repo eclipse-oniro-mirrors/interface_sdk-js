@@ -2359,8 +2359,9 @@ declare namespace distributedKVStore {
      *
      * @param { BackupConfig } backupConfig - 备份数据库的信息（名称和路径）。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 15100000 - Input parameters do not meet the API requirements, such as invalid value
-     *     ranges, length limits, or incorrect formats.
+     * @throws { BusinessError } 15100000 - Parameter error.Possible causes:1.Mandatory parameters are left unspecified;
+     *     <br>2.Incorrect parameter types;
+     *     <br>3.Parameter verification failed.
      * @throws { BusinessError } 15100005 - Database or result set already closed.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly [staticonly]
@@ -2407,8 +2408,9 @@ declare namespace distributedKVStore {
      *
      * @param { BackupConfig } backupConfig - 备份数据库的信息（名称和路径）。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 15100000 - Input parameters do not meet the API requirements, such as invalid value
-     *     ranges, length limits, or incorrect formats.
+     * @throws { BusinessError } 15100000 - Parameter error.Possible causes:1.Mandatory parameters are left unspecified;
+     *     <br>2.Incorrect parameter types;
+     *     <br>3.Parameter verification failed.
      * @throws { BusinessError } 15100005 - Database or result set already closed.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly [staticonly]
@@ -2455,8 +2457,9 @@ declare namespace distributedKVStore {
      *
      * @param { BackupConfig } backupConfig - 备份数据库的信息（名称和路径）。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 15100000 - Input parameters do not meet the API requirements, such as invalid value
-     *     ranges, length limits, or incorrect formats.
+     * @throws { BusinessError } 15100000 - Parameter error.Possible causes:1.Mandatory parameters are left unspecified;
+     *     <br>2.Incorrect parameter types;
+     *     <br>3.Parameter verification failed.
      * @syscap SystemCapability.DistributedDataManager.KVStore.Core
      * @stagemodelonly [staticonly]
      * @since 24 dynamic&static

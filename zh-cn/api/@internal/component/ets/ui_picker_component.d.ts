@@ -14,8 +14,8 @@
  */
 
 /**
-  * @file
-  * @kit ArkUI
+ * @file
+ * @kit ArkUI
  */
 
 /**
@@ -30,11 +30,11 @@
 declare interface UIPickerComponentOptions {
   /**
    * 选中项的索引值，用于指定初始选中的选项。
-   * 
+   *
    * > 取值范围：[0, 子组件的个数-1]内的整数。不在取值范围内时，使用默认值；设置小数时，使用向下取整后的整数。
-   * 
+   *
    * > 默认值：0。当需要组件初始显示特定选项时传入此参数。
-   * 
+   *
    * > **说明：**
    * >
    * > 统计子组件的个数时，不包含Row容器内的子组件，Row容器及其子组件共同视为1个子组件。
@@ -53,7 +53,7 @@ declare interface UIPickerComponentOptions {
  * UIPickerComponent容器是用于实现用户选择操作的组件。它支持从一组有限的选项中让用户进行单选，采用立体滚轮样式提供直观的视觉反馈和流畅的滑动
  * 体验。该组件支持选项按需定制，包括文本类型、图片类型和图文组合类型，可根据业务需求提供更丰富的信息展示，可广泛应用于时间选择、日期选择、地区选
  * 择、状态选择等多种场景。
- * 
+ *
  * > **说明：**
  * >
  * > - UIPickerComponent容器默认选项行高为40vp，默认显示7个选项。可通过[itemHeight]{@link UIPickerComponentAttribute#itemHeight}
@@ -155,9 +155,9 @@ declare enum PickerIndicatorType {
 declare interface PickerIndicatorStyle {
   /**
    * 选中项指示器的类型。
-   * 
+   *
    * > 默认值：PickerIndicatorType.BACKGROUND
-   * 
+   *
    * > type的值为小数时，使用向下取整后的整数；当type的值不在PickerIndicatorType枚举范围内时，使用默认值。
    *
    * @default PickerIndicatorType.BACKGROUND
@@ -171,14 +171,14 @@ declare interface PickerIndicatorStyle {
 
   /**
    * 分割线的线宽。
-   * 
+   *
    * > 默认值：{ value: 2.0, unit: LengthUnit.px }
-   * 
+   *
    * > 单位：与LengthMetrics一致。
-   * 
+   *
    * > 取值范围：[0, 选中项高度的一半]。strokeWidth小于0或大于选中项高度的一半时使用默认值。注：选中项高度可通过itemHeight属性设置，默认为
    * > 40vp，此时取值范围上限为20vp；当itemHeight设置为其他值时，上限相应变化。不支持“百分比”类型。
-   * 
+   *
    * > **说明：**
    * >
    * > 1. 当type为PickerIndicatorType.DIVIDER时生效。
@@ -195,9 +195,9 @@ declare interface PickerIndicatorStyle {
 
   /**
    * 分割线的颜色。
-   * 
+   *
    * > 默认值：'sys.color.comp_divider'
-   * 
+   *
    * > **说明：**
    * >
    * > 当type为PickerIndicatorType.DIVIDER时生效。
@@ -213,14 +213,14 @@ declare interface PickerIndicatorStyle {
 
   /**
    * 分割线与UIPickerComponent容器侧边起始端的距离。
-   * 
+   *
    * > 默认值：0
-   * 
+   *
    * > 单位：与LengthMetrics一致。
-   * 
+   *
    * > 取值范围：startMargin与endMargin之和不得超过UIPickerComponent容器的宽度。设置小于0或startMargin与endMargin之和超过
    * UIPickerComponent容器的宽度时，使用默认值。不支持“百分比”类型。
-   * 
+   *
    * > **说明：**
    * >
    * > 当type为PickerIndicatorType.DIVIDER时生效。
@@ -236,14 +236,14 @@ declare interface PickerIndicatorStyle {
 
   /**
    * 分割线与UIPickerComponent容器侧边结束端的距离。
-   * 
+   *
    * > 默认值：0
-   * 
+   *
    * > 单位：与LengthMetrics一致。
-   * 
+   *
    * > 取值范围：startMargin与endMargin之和不得超过UIPickerComponent容器的宽度。设置小于0或startMargin与endMargin之和超过
    * UIPickerComponent容器的宽度时，使用默认值。不支持“百分比”类型。
-   * 
+   *
    * > **说明：**
    * >
    * > 当type为PickerIndicatorType.DIVIDER时生效。
@@ -259,9 +259,9 @@ declare interface PickerIndicatorStyle {
 
   /**
    * 选中项背景的颜色。
-   * 
+   *
    * > 默认值：'sys.color.comp_background_tertiary'
-   * 
+   *
    * > **说明：**
    * >
    * > 当type为PickerIndicatorType.BACKGROUND时生效。
@@ -277,11 +277,11 @@ declare interface PickerIndicatorStyle {
 
   /**
    * 选中项背景的边框圆角半径。
-   * 
+   *
    * > 默认值：{ value:12, unit:LengthUnit.vp }，即四个圆角半径均为12vp。
-   * 
+   *
    * > 取值范围：取选中项的宽和高之中较小的边长为x，最大不超过x的一半。当取值小于0时，使用默认值；当取值大于最大值时，使用最大值。
-   * 
+   *
    * > **说明：**
    * >
    * > 1. 当type为PickerIndicatorType.BACKGROUND时生效。
@@ -301,7 +301,7 @@ declare interface PickerIndicatorStyle {
 
 /**
  * 除支持[通用属性]{@link CommonMethod}外，还支持以下属性：
- * 
+ *
  * 除支持[通用事件]{@link CommonMethod}外，还支持以下事件：
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -313,7 +313,7 @@ declare interface PickerIndicatorStyle {
 declare class UIPickerComponentAttribute extends CommonMethod<UIPickerComponentAttribute> {
   /**
    * 滑动选择器选项时，若选中项发生变化，触发该事件。适用于需要在选中项变化时实时更新界面、加载对应数据或执行相关逻辑的场景。
-   * 
+   *
    * > **说明：**
    * >
    * > - 如果某个选项有一半以上的区域进入选中项区域内，则该选项成为选中项。
@@ -335,7 +335,7 @@ declare class UIPickerComponentAttribute extends CommonMethod<UIPickerComponentA
   /**
    * 选择器滑动停止时，触发该事件。选择器滑动停止指某次行为触发的滑动动画完全结束。如果某次滑动动画还未结束时又触发了新的滑动动画，
    * 则不属于滑动停止。适用于需要在滑动结束后提交最终选择结果、停止加载动画或执行一次性回调的场景。
-   * 
+   *
    * > **说明：**
    * >
    * > **onChange与onScrollStop的差异：**
@@ -382,10 +382,9 @@ declare class UIPickerComponentAttribute extends CommonMethod<UIPickerComponentA
 
   /**
    * 设置是否开启触控反馈。在需要增强用户交互体验的场景可开启触控反馈。
-   * 
+   *
    * 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限，配置如下：
-   * >
-   * > "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @param { Optional<boolean> } enable - 设置是否开启触控反馈。
    *     <br>- true：开启触控反馈。
@@ -493,7 +492,7 @@ declare class UIPickerComponentAttribute extends CommonMethod<UIPickerComponentA
  * UIPickerComponent容器是用于实现用户选择操作的组件。它支持从一组有限的选项中让用户进行单选，采用立体滚轮样式提供直观的视觉反馈和流畅的滑动
  * 体验。该组件支持选项按需定制，包括文本类型、图片类型和图文组合类型，可根据业务需求提供更丰富的信息展示，可广泛应用于时间选择、日期选择、地区选
  * 择、状态选择等多种场景。
- * 
+ *
  * > **说明：**
  * >
  * > - UIPickerComponent容器默认选项行高为40vp，默认显示7个选项。可通过[itemHeight]{@link UIPickerComponentAttribute#itemHeight}
@@ -514,14 +513,14 @@ declare class UIPickerComponentAttribute extends CommonMethod<UIPickerComponentA
  * > - UIPickerComponent容器当前不支持智能手表设备。开发者可通过deviceInfo.deviceType获取设备类型，判断是否为智能手表设备。
  * >
  * > - 该组件从API版本26.0.0开始支持[WithTheme]{@link @global:WithTheme}。
- * 
+ *
  * > ###### 子组件
  * >
  * > - 支持多个子组件。
  * > - 支持子组件类型：[Text]{@link @global:Text}、[Image]{@link @global:Image}、[Row]{@link @global:Row}和[SymbolGlyph]{@link @global:SymbolGlyph}。
  * > - 支持渲染控制类型：[if/else](docroot://ui/rendering-control/arkts-rendering-control-ifelse.md)和
  * > [ForEach](docroot://ui/rendering-control/arkts-rendering-control-foreach.md)。
- * 
+ *
  * > **说明：**
  * >
  * > - 开发者在使用Row容器作为子组件时，Row容器中仅支持包含Text、Image、SymbolGlyph基础组件，

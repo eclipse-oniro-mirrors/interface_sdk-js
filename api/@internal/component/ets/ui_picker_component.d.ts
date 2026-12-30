@@ -425,8 +425,9 @@ declare class UIPickerComponentAttribute extends CommonMethod<UIPickerComponentA
    * Sets whether to enable haptic feedback. Haptic feedback can be enabled in scenarios where the user interaction
    * experience needs to be enhanced.
    *
-   * To enable haptic feedback, configure the requestPermissions field in the "module" section of the src/main/
-   * module.json5 file of the project to request the vibration permission, as follows:
+   * To enable haptic feedback, configure the requestPermissions field in the "module" section of the
+   * src/main/module.json5 file of the project to request the vibration permission, as follows:
+   * "requestPermissions": [{"name": "ohos.permission.VIBRATE"}]
    *
    * @param { Optional<boolean> } enable - Whether to enable haptic feedback.
    *     <br>- **true**: enables haptic feedback.

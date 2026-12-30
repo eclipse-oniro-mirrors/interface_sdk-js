@@ -228,6 +228,50 @@ declare enum LayoutStyle {
 }
 
 /**
+ * TabBar与TabContent的重叠模式枚举。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare enum BarOverlapMode {
+
+  /**
+   * TabBar不与TabContent重叠，TabContent高度等于Tabs高度减去TabBar高度。等价于[barOverlap]{@link TabsAttribute#barOverlap}(false)。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  STANDARD = 0,
+
+  /**
+   * TabBar叠加在TabContent之上，TabContent占满全部空间。等价于barOverlap(true)。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  STACK = 1,
+
+  /**
+   * TabBar区域成为TabContent的安全区内边距（[safeAreaPadding]{@link CommonMethod#safeAreaPadding}），TabContent可延伸到TabBar区域，同时TabBar背后变模糊。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  SAFE_AREA_PADDING = 2
+}
+/**
 * 子组件的缓存模式。
 *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -261,6 +305,38 @@ declare enum TabsCacheMode {
   CACHE_LATEST_SWITCHED = 1
 }
 
+/**
+ * 侧边栏展示模式枚举。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.0.1 dynamic
+ */
+declare enum TabsSidebarDisplayStyle {
+  /**
+   * 嵌入模式。侧边栏嵌入到容器内，与内容区并列显示。显示侧边栏时内容区宽度相应减少，侧边栏与内容区共同占满容器宽度。适用于需要同时展示侧边栏和内容区的场景。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  EMBED = 0,
+
+  /**
+   * 推挤模式。内容区宽度保持不变，显示侧边栏时将内容区部分区域挤出容器外。适用于需要保持内容区宽度不变的场景。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  DISPLACE = 1
+}
 /**
 * Tabs组件和父组件的嵌套滚动模式枚举。
 *
@@ -919,6 +995,28 @@ interface FloatingTabBarStyle {
   systemMaterial?: UIMaterial.ImmersiveMaterial;
 
   /**
+   * 页签栏的最大宽度。不能以百分比形式设置。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  maxWidth?: Length;
+
+  /**
+   * 条形的偏移量。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  offset?: Position | Edges | LocalizedEdges;
+
+  /**
    * 页签栏中选中页签内的文本和图标的提亮压暗模式。
    *
    * 默认值：**VibrancyMode.DISABLED**
@@ -929,6 +1027,99 @@ interface FloatingTabBarStyle {
    * @since 26.1.0 dynamic
    */
   vibrancyMode?: VibrancyMode;
+  /**
+   * 页签图标与文本的布局是否随断点变化自适应切换。设置为true时，会跟随断点变化在上下布局和水平布局间切换。设置为false时，不跟随切换。
+   *
+   * 默认值：false。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  adaptiveTabItemLayout?: boolean;
+}
+/**
+ * TabBar顶部悬浮样式的配置选项。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+interface TopFloatingTabBarStyle {
+  /**
+   * TabBar的宽度。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  barWidth?: Length;
+  /**
+   * TabBar左右边距。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  barSideMargin?: Length;
+  /**
+   * TabBar距离Tabs顶部的距离。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  barTopMargin?: Length;
+  /**
+   * 蒙层的颜色。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  maskColor?: ResourceColor;
+  /**
+   * 蒙层的高度。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  maskHeight?: Length;
+  /**
+   * TabBar的最大宽度。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  maxWidth?: Length;
+  /**
+   * TabBar的偏移量。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  offset?: Position | Edges | LocalizedEdges;
 }
 
 /**
@@ -1208,6 +1399,49 @@ declare enum TabBarDisplayMode {
 }
 
 /**
+ * 侧边页签栏显示状态枚举。该枚举用于[onSidebarStatusChange]{@link TabsAttribute#onSidebarStatusChange}回调，通知开发者侧边页签栏在隐藏、折叠、展开状态之间切换。仅在页签栏以侧边栏样式显示时有效。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare enum TabsSidebarStatus {
+  /**
+   * 隐藏状态。侧边页签栏完全隐藏，不可见。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  HIDDEN = 0,
+
+  /**
+   * 折叠状态。侧边页签栏以固定96vp宽度显示。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  COLLAPSED = 1,
+
+  /**
+   * 展开状态。侧边页签栏以大于96vp的宽度显示。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  EXPANDED = 2
+}
+/**
  * 定义不同Tabs容器大小的值类型。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1251,6 +1485,82 @@ declare interface TabsBreakpointType<T> {
   lg?: T;
 }
 
+/**
+ * 侧边页签栏标题栏的配置选项。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+declare interface TabsSidebarTitleBarOptions<T> {
+  /**
+   * 标题栏的图标。未设置时不显示图标。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  icon?: ResourceStr;
+
+  /**
+   * 标题栏的文本。未设置时不显示文本。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  text?: ResourceStr;
+}
+
+/**
+ * Tabs侧边页签栏的自定义配置。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @crossplatform
+ * @atomicservice
+ * @since 26.1.0 dynamic
+ */
+interface TabViewCustomization {
+  /**
+   * 页签可见性配置，仅作用于侧边页签栏。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  visibilityMap?: Map<number, TabVisibility>;
+
+  /**
+   * 页签的分组配置，仅作用于侧边页签栏。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  sectionMap?: Map<number, SidebarSection>;
+
+  /**
+   * 页签的排序配置，仅作用于侧边页签栏。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  orderMap?: Map<number, number>;
+}
 /**
 * 除支持[通用属性]{@link CommonMethod}外，还支持以下属性：
 *
@@ -1674,6 +1984,19 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * @since 10 dynamic
    */
   barOverlap(value: boolean): TabsAttribute;
+  /**
+   * 设置TabBar与TabContent的重叠模式。未通过该接口设置时，默认为false。
+   *
+   * @param { BarOverlapMode | boolean } value - TabBar与TabContent的重叠模式。
+   * @returns { TabsAttribute } Tabs的属性
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  barOverlap(value: BarOverlapMode | boolean): TabsAttribute;
+
 
   /**
    * 设置TabBar的背景颜色。
@@ -1876,6 +2199,18 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   barFloatingStyle(style: Optional<FloatingTabBarStyle>): TabsAttribute;
 
   /**
+   * 设置TabBar的顶部悬浮样式。仅当[barStyle]{@link TabsAttribute#barStyle}设置为TabBarStyle.TOP时生效。
+   *
+   * @param { Optional<TopFloatingTabBarStyle> } style - TabBar的顶部悬浮样式配置。设置undefined时，取消顶部悬浮样式，恢复默认样式。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  topBarFloatingStyle(style: Optional<TopFloatingTabBarStyle>): TabsAttribute;
+  /**
    * 设置tab bar的显示样式。
    *
    * @param { Optional<TabBarStyle> } style - 标签栏显示样式.BOTTOM**。
@@ -2027,6 +2362,83 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarSelectedBoardColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
+   * 设置Tabs侧边页签栏的宽度。
+   *
+   * @param { Optional<Length> } value - Tabs侧边页签栏的宽度。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  sidebarWidth(value: Optional<Length>): TabsAttribute;
+
+  /**
+   * 设置Tabs侧边页签栏在分割线拖拽场景中的最小宽度。未开启无级拖拽功能且不使用该接口设置时，不限制最小宽度，最小宽度默认为0。从API版本26.1.0开始，设置[sidebarResizable()]{@link TabsAttribute#sidebarResizable}属性开启无级拖拽功能时，最小宽度默认为96vp。分割线拖拽规格详见[sidebarDivider()]{@link TabsAttribute#sidebarDivider}属性说明。
+   *
+   * @param { Optional<Length> } value - Tabs侧边页签栏的最小宽度。未开启无级拖拽功能时，若设置undefined或者异常值，则不限制最小宽度，最小宽度为0。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  minSidebarWidth(value: Optional<Length>): TabsAttribute;
+
+  /**
+   * 设置Tabs侧边页签栏在分割线拖拽场景中的最大宽度，不使用该接口设置时不限制最大宽度，此时最大可达到Tabs容器的宽度。分割线拖拽规格详见[sidebarDivider]{@link TabsAttribute#sidebarDivider}属性说明。
+   *
+   * @param { Optional<Length> } value - Tabs侧边页签栏的最大宽度。设置undefined或者异常值时，不限制最大宽度，最大可达到Tabs容器的宽度。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  maxSidebarWidth(value: Optional<Length>): TabsAttribute;
+
+  /**
+   * 设置Tabs显示侧边页签栏模式时，在分割线拖拽场景中内容区的最小宽度。不使用该接口设置属性时不限制最小宽度，此时最小宽度默认为0。分割线拖拽规格详见[sidebarDivider]{@link TabsAttribute#sidebarDivider}属性说明。
+   *
+   * @param { Optional<Length> } value - 设置Tabs显示侧边页签栏模式时，内容区的最小宽度。设置undefined或者异常值时，不限制最小宽度，最小宽度为0。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  minContentWidth(value: Optional<Length>): TabsAttribute;
+
+  /**
+   * 设置Tabs侧边页签栏背景颜色。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏背景颜色。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  sidebarBackgroundColor(value: Optional<ResourceColor>): TabsAttribute;
+
+  /**
+   * 设置Tabs侧边页签栏背景模糊样式。
+   *
+   * @param { Optional<BlurStyle> } value - Tabs侧边页签栏背景模糊样式。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  sidebarBackgroundBlurStyle(value: Optional<BlurStyle>): TabsAttribute;
+  /**
    * 设置侧边栏是否启用沉浸式材质。
    *
    * @param { Optional<boolean> } value - 侧边栏是否启用沉浸式材质。
@@ -2041,6 +2453,96 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   enableSidebarImmersiveMaterial(value: Optional<boolean>): TabsAttribute;
 
   /**
+   * 设置Tabs侧边页签栏与内容区之间的分割线样式。
+   *
+   * @param { Optional<DividerStyle> } value - Tabs侧边页签栏与内容区之间的分割线样式。设置undefined时，不显示分割线。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  sidebarDivider(value: Optional<DividerStyle>): TabsAttribute;
+
+  /**
+   * 设置Tabs的侧边栏展示模式。未通过该接口设置时，展示模式默认为TabsSidebarDisplayStyle.EMBED。
+   *
+   * @param { Optional<TabsSidebarDisplayStyle> } style - 侧边栏展示模式。设置undefined时，恢复默认展示模式。
+   * @returns { TabsAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.0.1 dynamic
+   */
+  sidebarDisplayStyle(style: Optional<TabsSidebarDisplayStyle>): TabsAttribute;
+
+  /**
+   * 设置侧边页签栏的尾部内容，该区域随页签列表滚动，未通过该接口设置时，侧边页签栏不显示自定义尾部区域。
+   *
+   * @param { Optional<ComponentContent> } footer - 侧边页签栏的尾部内容，该区域随页签列表滚动。设置undefined时，侧边页签栏不显示自定义尾部区域。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  sidebarFooter(footer: Optional<ComponentContent>): TabsAttribute;
+
+  /**
+   * 设置侧边页签栏的固定底部内容，未通过该接口设置时，侧边页签栏不显示自定义固定底部区域。
+   *
+   * @param { Optional<ComponentContent> } bottomBar - 侧边页签栏的固定底部内容。设置undefined时，侧边页签栏不显示自定义固定底部区域。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  sidebarBottomBar(bottomBar: Optional<ComponentContent>): TabsAttribute;
+
+  /**
+   * 设置是否显示控制侧边页签栏展开或收起的按钮。点击该按钮可以控制侧边页签栏展开或收起。未通过该接口设置时，默认不显示按钮。
+   *
+   * @param { Optional<boolean> } value - 侧边页签栏是否显示控制按钮。true表示显示按钮；false表示不显示按钮。设置undefined时，取默认值false。
+   * @returns { TabsAttribute } -选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  showSidebarControlButton(value: Optional<boolean>): TabsAttribute;
+
+  /**
+   * 设置侧边页签栏的标题栏，标题栏显示在[sidebarHeader]{@link TabsAttribute#sidebarHeader}设置的头部区域上方。设置标题栏后，[showSidebarControlButton]{@link TabsAttribute#showSidebarControlButton}控制的展开或收起按钮会从其显示时的默认左侧位置移动到标题栏的右侧。未通过该接口设置时，侧边页签栏不显示标题栏。
+   *
+   * @param { Optional<TabsSidebarTitleBarOptions> } value - 侧边页签栏的标题栏配置。设置undefined时，侧边页签栏不显示标题栏。
+   * @returns { TabsAttribute } -tabs的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  sidebarTitleBar(value: Optional<TabsSidebarTitleBarOptions>): TabsAttribute;
+
+  /**
+   * 设置Tabs侧边页签栏自定义配置，主要用于控制页签可见性、分组、排序。
+   *
+   * @param { Optional<TabViewCustomization> } value - 侧边页签栏自定义配置项，设置为undefined时清空自定义配置。
+   * @returns { TabsAttribute } -Tabs的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  tabViewCustomization(value: Optional<TabViewCustomization>): TabsAttribute;
+  /**
    * 提供一个回调来设置**Tabs**组件的内置手势与
    * 响应链中其他组件的手势。
    *
@@ -2054,6 +2556,44 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * @since 26.1.0 dynamic
    */
   onShouldBuiltInRecognizerParallelWith(callback: Optional<ShouldBuiltInRecognizerParallelWithCallback>): TabsAttribute;
+  /**
+   * 当用户通过侧边页签栏控制按钮收起侧边页签栏时，设置是否同步显示底部页签栏。未通过该接口设置时，不同步显示底部页签栏。
+   *
+   * @param { Optional<boolean> } value - 收起侧边页签栏时是否同步显示底部页签栏。true表示会显示底部页签栏；false表示不会显示底部页签栏。设置undefined时，取默认值false。
+   * @returns { TabsAttribute } - 选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  showBottomBarOnSidebarCollapse(value: Optional<boolean>): TabsAttribute;
+
+  /**
+   * 设置是否开启侧边页签栏的无级拖拽功能。开启后，侧边页签栏支持通过无级拖拽调整宽度，并在折叠、展开状态之间切换；若同时设置了显示侧边页签栏的展开或收起按钮，还可切换至隐藏状态。未通过该接口设置时，不开启无级拖拽功能。
+   *
+   * @param { Optional<boolean> } value - 是否开启侧边页签栏的无级拖拽功能。true表示开启无级拖拽功能；false表示关闭无级拖拽功能。设置undefined时，取默认值false。
+   * @returns { TabsAttribute } - 选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  sidebarResizable(value: Optional<boolean>): TabsAttribute;
+
+  /**
+   * 侧边页签栏显示状态变化时触发该回调。仅在开启侧边页签栏的无级拖拽功能（即[sidebarResizable]{@link TabsAttribute#sidebarResizable}设置为true）时才会触发该回调。
+   *
+   * @param { Optional<Callback<TabsSidebarStatus>> } callback - 当侧边页签栏显示状态变化时，触发该回调。回调返回当前的侧边页签栏显示状态。
+   * @returns { TabsAttribute } - 选项卡的属性。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  onSidebarStatusChange(callback: Optional<Callback<TabsSidebarStatus>>): TabsAttribute;
 }
 
 /**

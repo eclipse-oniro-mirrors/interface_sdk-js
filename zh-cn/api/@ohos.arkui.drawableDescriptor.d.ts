@@ -30,6 +30,16 @@ import drawing from './@ohos.graphics.drawing';
 /**
  * 传入的图片资源或地址的加载结果。
  *
+ * @example
+ * ```ts
+ * import { DrawableDescriptor, DrawableDescriptorLoadedResult } from '@kit.ArkUI';
+ *
+ * async function getImageSize(drawable: DrawableDescriptor): Promise<string> {
+ *   const result: DrawableDescriptorLoadedResult = await drawable.load();
+ *   return `width: ${result.imageWidth}, height: ${result.imageHeight}`;
+ * }
+ * ```
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -170,9 +180,9 @@ export class DrawableDescriptor {
    */
   invalidate(): void;
   /**
-   * 设置svg资源限制级别。
+   * 设置SVG解码的资源限制等级。未通过该接口设置时，默认值为image.SVGResourceLimitLevel.NONE。
    *
-   * @param { image.SVGResourceLimitLevel } limit - svg resource limit level.
+   * @param { image.SVGResourceLimitLevel } limit - SVG解码的资源限制等级。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi Hide this for inner system use.
    * @stagemodelonly
@@ -557,8 +567,7 @@ export class AnimatedDrawableDescriptor extends DrawableDescriptor {
    *     件共享，但各组件动画独立运行，AnimationController与组件严格1比1持有关系
    *     （一个组件一个AnimationController对象）。
    *     <br/>另外，[AnimatedDrawableDescriptor]{@link AnimatedDrawableDescriptor}支持不可见时自动暂停播放功能，详见
-   *     [onVisibleAreaChange]
-   *     {@link CommonMethod#onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback)}
+   *     [onVisibleAreaChange]{@link CommonMethod#onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback)}
    *     。
    * @returns { AnimationController | undefined } 动画控制器对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full

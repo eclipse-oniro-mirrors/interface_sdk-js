@@ -44,16 +44,16 @@ declare namespace ethernet {
    * @permission ohos.permission.GET_NETWORK_INFO
    * @param { string } iface - 以太网网卡名称，如"eth0"，可通过[getMacAddress]{@link @ohos.net.ethernet:getMacAddress}获取。非以太网网卡或名称不存在时返回2201005。
    * @param { AsyncCallback<InterfaceConfiguration> } callback - 回调函数。返回指定网络接口的配置信息。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 2200001 - Invalid parameter value.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
    * @throws { BusinessError } 2200003 - System internal error.
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi [since 9 - 26.0.1]
-   * @publicapi [since 26.1.0]
+   * @systemapi Hide this for inner system use.
    * @stagemodelonly
    * @since 9 dynamic
    * @since 26.0.1 static
@@ -66,16 +66,16 @@ declare namespace ethernet {
    * @permission ohos.permission.GET_NETWORK_INFO
    * @param { string } iface - 以太网网卡名称，如"eth0"，可通过[getMacAddress]{@link @ohos.net.ethernet:getMacAddress}获取。非以太网网卡或名称不存在时返回2201005。
    * @returns { Promise<InterfaceConfiguration> } Promise对象，返回指定网络接口的配置信息。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Non-system applications use system APIs.[since 9 - 26.0.1]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error.
    * @throws { BusinessError } 2200001 - Invalid parameter value.
    * @throws { BusinessError } 2200002 - Failed to connect to the service.
    * @throws { BusinessError } 2200003 - System internal error.
    * @throws { BusinessError } 2201005 - Device information does not exist.
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi [since 9 - 26.0.1]
-   * @publicapi [since 26.1.0]
+   * @systemapi Hide this for inner system use.
    * @stagemodelonly
    * @since 9 dynamic
    * @since 26.0.1 static
@@ -358,8 +358,7 @@ declare namespace ethernet {
    * 以太网连接配置网络信息。
    *
    * @syscap SystemCapability.Communication.NetManager.Ethernet
-   * @systemapi [since 9 - 26.0.1]
-   * @publicapi [since 26.1.0]
+   * @systemapi Hide this for inner system use.
    * @since 9 dynamic
    * @since 26.0.1 static
    */
@@ -368,8 +367,7 @@ declare namespace ethernet {
      * 以太网连接配置模式。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -378,8 +376,7 @@ declare namespace ethernet {
      * 静态IP地址。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -389,8 +386,7 @@ declare namespace ethernet {
      * 静态路由。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -400,8 +396,7 @@ declare namespace ethernet {
      * 网关。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -411,8 +406,7 @@ declare namespace ethernet {
      * 子网掩码（点分十进制）。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -422,8 +416,7 @@ declare namespace ethernet {
      * DNS服务器地址。多个地址以英文逗号分隔。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 9 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 9]
      * @since 9 dynamic
      * @since 26.0.1 static
      */
@@ -433,12 +426,20 @@ declare namespace ethernet {
      * HTTP代理配置。未配置代理时不返回该字段。
      *
      * @syscap SystemCapability.Communication.NetManager.Ethernet
-     * @systemapi [since 10 - 26.0.1]
-     * @publicapi [since 26.1.0]
+     * @systemapi [since 10]
      * @since 10 dynamic
      * @since 26.0.1 static
      */
     httpProxy?: HttpProxy;
+
+    /**
+     * IPv6连接配置模式。未设置时继承mode字段的配置模式。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @systemapi Hide this for inner system use.
+     * @since 26.1.0 dynamic&static
+     */
+    modeIpv6?: IPSetMode;
   }
 
   /**
@@ -677,6 +678,127 @@ declare namespace ethernet {
      */
     EXTERNAL = 1
   }
+  /**
+   * 网络地址信息。
+   *
+   * @syscap SystemCapability.Communication.NetManager.Ethernet
+   * @since 26.1.0 dynamic&static
+   */
+  export type NetAddress = connection.NetAddress;
+
+  /**
+   * IP配置信息。
+   *
+   * @syscap SystemCapability.Communication.NetManager.Ethernet
+   * @since 26.1.0 dynamic&static
+   */
+  export interface IpInfo {
+    /**
+     * 连接配置模式。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    mode: IPSetMode;
+
+    /**
+     * IP地址列表。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    ipAddresses: Array<NetAddress>;
+
+    /**
+     * 网关地址列表。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    gateway: Array<NetAddress>;
+
+    /**
+     * 子网掩码列表
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    netMask: Array<NetAddress>;
+
+    /**
+     * DNS服务器地址列表。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    dnsServers: Array<NetAddress>;
+
+    /**
+     * DHCP服务器地址。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    dhcpServerIP: NetAddress;
+
+    /**
+     * DHCP租期，单位为秒。0表示静态模式或未获取到租期；-1表示无限租期。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    leaseDuration: int;
+  }
+
+  /**
+   * 以太网接口配置信息。
+   *
+   * @syscap SystemCapability.Communication.NetManager.Ethernet
+   * @since 26.1.0 dynamic&static
+   */
+  export interface EthernetIfaceConfig {
+    /**
+     * 以太网网卡名称，如“eth0”。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    iface: string;
+
+    /**
+     * IPv4配置信息。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    ipv4Info: IpInfo;
+
+    /**
+     * IPv6配置信息。
+     *
+     * @syscap SystemCapability.Communication.NetManager.Ethernet
+     * @since 26.1.0 dynamic&static
+     */
+    ipv6Info: IpInfo;
+  }
+
+  /**
+   * 获取指定以太网网卡的IP配置信息。使用Promise异步回调。
+   *
+   * @permission ohos.permission.GET_NETWORK_INFO
+   * @param { string } iface - 以太网网卡名称，如“eth0”。非以太网网卡或名称不存在时返回2201005。
+   * @returns { Promise<EthernetIfaceConfig> } Promise对象，返回指定接口配置信息。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 2200001 - Invalid parameter value.
+   * @throws { BusinessError } 2200002 - Failed to connect to the service.
+   * @throws { BusinessError } 2200003 - System internal error.
+   * @throws { BusinessError } 2201005 - Device information does not exist.
+   * @syscap SystemCapability.Communication.NetManager.Ethernet
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function getEthernetIfaceConfig(iface: string): Promise<EthernetIfaceConfig>;
 }
 
 export default ethernet;

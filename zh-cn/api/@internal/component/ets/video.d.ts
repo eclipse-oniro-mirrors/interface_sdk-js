@@ -290,12 +290,8 @@ interface PlaybackInfo {
  */
 declare interface PosterOptions {
   /**
-   * 当前视频是否配置首帧送显，当开启首帧送显时，
-   * [VideoOptions]{@link VideoOptions}中的previewUri
-   * 字段不生效。
-   * 
-   * true：开启首帧送显；false：关闭首帧送显。
-   * 
+   * 当前视频是否配置首帧送显，当开启首帧送显时，[VideoOptions]{@link VideoOptions}对象中的previewUri字段不生效。<br/>
+   * true：开启首帧送显；false：关闭首帧送显。<br/>
    * 默认值：false
    *
    * @default false
@@ -308,12 +304,8 @@ declare interface PosterOptions {
   showFirstFrame?: boolean;
 
   /**
-   * 当前视频的预览图内容变化时的转场动效。配置showFirstFrame为true（即配置开启首帧送显时），或未配置有效的
-   * [VideoOptions]{@link VideoOptions}的previewUri
-   * 时，该字段不生效。
-   * 
-   * 默认值：ContentTransitionEffect.IDENTITY
-   * 
+   * 当前视频的预览图内容变化时的转场动效。配置showFirstFrame为true（即配置开启首帧送显时），或未配置有效的[VideoOptions]{@link VideoOptions}对象的previewUri时，该字段不生效。<br/>
+   * 默认值：ContentTransitionEffect.IDENTITY<br/>
    * 设置为undefined或null时，取值为ContentTransitionEffect.IDENTITY。
    *
    * @default ContentTransitionEffect.IDENTITY
@@ -337,23 +329,15 @@ declare interface PosterOptions {
  */
 declare interface VideoOptions {
   /**
-   * 视频的数据源，支持本地视频和网络视频。
-   * 
-   * Resource格式可以跨包/跨模块访问资源文件，常用于访问本地视频。
-   * 
-   * - 仅支持rawfile文件下的资源，即通过$rawfile引用视频文件。
-   * 
-   * string格式可用于加载网络视频和本地视频，常用于加载网络视频。
-   * 
-   * - 支持网络视频地址，网络视频地址支持的格式见[流媒体支持的格式](docroot://media/media/streaming-media-playback-development-guide.md#流媒体支持的格式)。
-   * - 支持file://路径前缀的字符串，即应用沙箱URI（见[uriOrPath]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}）：file://<bundleName>/<sandboxPath>。用于读取应用沙箱路径内的资源。需要保证目录包路径下的文件有可读权限。
-   * 
-   * 默认值：空字符串
-   * 
-   * 异常值：按默认值处理。
-   * 
-   * **说明：**
-   * 
+   * 视频的数据源，支持本地视频和网络视频。<br/>
+   * Resource格式可以跨包/跨模块访问资源文件，常用于访问本地视频。<br/>
+   * - 仅支持rawfile文件下的资源，即通过\$rawfile引用视频文件。<br/>
+   * string格式可用于加载网络视频和本地视频，常用于加载网络视频。<br/>
+   * - 支持网络视频地址，网络视频地址支持的格式见流媒体支持的格式。<br/>
+   * - 支持file://路径前缀的字符串，即应用沙箱URI（见[uriOrPath]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}）：file://\<bundleName>/\<sandboxPath>。用于读取应用沙箱路径内的资源。需要保证目录包路径下的文件有可读权限。<br/>
+   * 默认值：空字符串<br/>
+   * 异常值：按默认值处理。<br/>
+   * **说明：**<br/>
    * 视频支持的格式是：mp4、mkv、TS。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -365,19 +349,12 @@ declare interface VideoOptions {
   src?: string | Resource;
 
   /**
-   * 视频播放倍速。
-   * 
-   * **说明：**
-   * 
-   * number格式取值仅支持：0.75、1.0、1.25、1.75、2.0。从API version 22开始，新增支持取值0.5，1.5，3，0.25和0.125。从API version 26.0.0开始，支持取值范围：
-   * [0.125, 8]。
-   * 
-   * string格式支持number格式取值的字符串形式："0.75"，"1.0"，"1.25"，"1.75"，"2.0"。从API version 22开始，新增支持取值"0.5"，"1.5"，"3"，"0.25"和"0.125"。
-   * 
-   * 除此之外的取值，例如"abc"或"1.5+1.5"会按照异常值处理。
-   * 
-   * 默认值：1.0 | PlaybackSpeed.Speed_Forward_1_00_X
-   * 
+   * 视频播放倍速。<br/>
+   * **说明：**<br/>
+   * number格式取值仅支持：0.75、1.0、1.25、1.75、2.0。从API version 22开始，新增支持取值0.5，1.5，3，0.25和0.125。从API version 26.0.0开始，支持取值范围：[0.125, 8]。<br/>
+   * string格式支持number格式取值的字符串形式："0.75"，"1.0"，"1.25"，"1.75"，"2.0"。从API version 22开始，新增支持取值"0.5"，"1.5"，"3"，"0.25"和"0.125"。<br/>
+   * 除此之外的取值，例如"abc"或"1.5+1.5"会按照异常值处理。<br/>
+   * 默认值：1.0 | PlaybackSpeed.Speed_Forward_1_00_X<br/>
    * 异常值：按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -389,22 +366,15 @@ declare interface VideoOptions {
   currentProgressRate?: number | string | PlaybackSpeed;
 
   /**
-   * 视频未播放时的预览图片路径。
-   * 
-   * string格式可用于加载本地图片和网络图片，
-   * 
-   * - 支持网络图片地址。
-   * - 支持相对路径引用本地图片，例如：previewUri: “common/test.jpg”。当使用相对路径引用本地图片时，不支持跨包/跨模块调用。
-   * - 支持file://路径前缀的字符串，即应用沙箱URI（见[uriOrPath]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}）：file://<bundleName
-   * >/<sandboxPath>。用于读取应用沙箱路径内的资源。需要保证目录包路径下的文件有可读权限。
-   * 
-   * Resource格式可以跨包/跨模块访问资源文件。
-   * 
-   * - 支持rawfile文件下的资源，即通过$rawfile引用图片。
-   * - 支持通过$r引用系统资源或者应用资源中的图片。
-   * 
-   * 默认值：空字符串
-   * 
+   * 视频未播放时的预览图片路径。<br/>
+   * string格式可用于加载本地图片和网络图片，<br/>
+   * - 支持网络图片地址。<br/>
+   * - 支持相对路径引用本地图片，例如：previewUri: “common/test.jpg”。当使用相对路径引用本地图片时，不支持跨包/跨模块调用。<br/>
+   * - 支持file://路径前缀的字符串，即应用沙箱URI（见[uriOrPath]{@link @ohos.file.fileuri:fileUri.FileUri#constructor}）：file://\<bundleName>/\<sandboxPath>。用于读取应用沙箱路径内的资源。需要保证目录包路径下的文件有可读权限。<br/>
+   * Resource格式可以跨包/跨模块访问资源文件。<br/>
+   * - 支持rawfile文件下的资源，即通过\$rawfile引用图片。<br/>
+   * - 支持通过\$r引用系统资源或者应用资源中的图片。<br/>
+   * 默认值：空字符串<br/>
    * 异常值：按默认值处理。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -416,8 +386,7 @@ declare interface VideoOptions {
   previewUri?: string | PixelMap | Resource;
 
   /**
-   * 设置视频控制器，可以控制视频的播放状态。当设置了controllerAsync时，controller参数设置不生效。
-   * 
+   * 设置视频控制器，可以控制视频的播放状态。当设置了controllerAsync时，controller参数设置不生效。<br/>
    * 默认值：不设置视频控制器。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -429,8 +398,7 @@ declare interface VideoOptions {
   controller?: VideoController;
   
   /**
-   * 设置异步版本的视频控制器，可以控制视频的播放状态并通过Promise获取返回结果，当设置了controllerAsync时，controller会被忽略。
-   * 
+   * 设置异步版本的视频控制器，可以控制视频的播放状态并通过Promise获取返回结果，当设置了controllerAsync时，controller会被忽略。<br/>
    * 默认值：空
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -472,12 +440,6 @@ declare interface VideoOptions {
  */
 /**
  * 一个VideoController对象可以控制一个或多个Video。
- * 
- * ###### 导入对象
- * 
- * ```ts
- * let controller: VideoController = new VideoController();
- * ```
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @FaAndStageModel
@@ -553,13 +515,14 @@ declare class VideoController {
 
   /**
    * 请求全屏播放。
+   *
    * > **说明：**
    * >
    * > Video组件自带的全屏功能仅将视频内容设为全屏，显示默认控制器，无法显示自定义标题或控制器。如需其他功能，用户需自行实现全屏功能。
    *
-   * @param { boolean } value - 是否全屏（填充满应用窗口）播放。
-   *     <br>true：请求全屏播放；false：不请求全屏播放。
-   *     <br>默认值：false
+   * @param { boolean } value - 是否全屏（填充满应用窗口）播放。<br/>
+   *     true：请求全屏播放；false：不请求全屏播放。<br/>
+   *     默认值：false
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
    * @crossplatform [since 10]
@@ -614,18 +577,10 @@ declare class VideoController {
 
 /**
  * VideoControllerAsync是VideoController的异步版本，可以通过Promise获取部分播控命令的结果。不支持同时控制多个Video。
- * 
+ *
  * > **说明：**
  * >
- * > VideoControllerAsync提供命令执行结果。与VideoController相比，[start]{@link VideoController#start}、
- * > [pause]{@link VideoController#pause}、[stop]{@link VideoController#stop}、[reset]{@link VideoControllerAsync#reset}等播
- * > 放控制命令为异步执行，请求后立即返回不阻塞当前线程，可通过Promise的then和catch方法处理命令执行结果。
- * 
- * ###### 导入对象
- * 
- * ```ts
- * let controllerAsync: VideoControllerAsync = new VideoControllerAsync();
- * ```
+ * >  VideoControllerAsync提供命令执行结果。与VideoController相比，[start]{@link VideoController#start}()、[pause]{@link VideoController#pause}()、[stop]{@link VideoController#stop}()、[reset]{@link VideoControllerAsync#reset}()等播放控制命令为异步执行，请求后立即返回不阻塞当前线程，可通过Promise的then和catch方法处理命令执行结果。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -683,13 +638,13 @@ declare class VideoControllerAsync {
   stop(): Promise<void>;
   /**
    * 请求全屏播放。未通过该接口设置时，默认不请求全屏播放。
-   * 
+   *
    * > **说明：**
    * >
    * > Video组件自带的全屏功能仅将视频内容设为全屏，显示默认控制器，无法显示自定义标题或控制器。如需其他功能，用户需自行实现全屏功能。
    *
-   * @param { boolean } value - 是否全屏（填充满应用窗口）播放。
-   *     <br>true：请求全屏播放；false：不请求全屏播放。
+   * @param { boolean } value - 是否全屏（填充满应用窗口）播放。<br/>
+   *     true：请求全屏播放；false：不请求全屏播放。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -822,16 +777,16 @@ declare class VideoAttribute extends CommonMethod<VideoAttribute> {
 
   /**
    * 设置控制视频播放的控制栏是否显示，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
+   *
    * > **说明：**
    * >
-   * > Video组件自带的控制栏样式无法自定义。如需自定义控制栏，可将controls属性设置为false并自行实现控制栏的样式或功能。
-   * > 参考<!--RP1-->[视频播放](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/VideoPlay)<!--RP1End-->。
+   * > Video组件自带的控制栏样式无法自定义。如需自定义控制栏，可将controls属性设置为false并自行实现控制栏的样式或功能。参考<!--RP1-->视频播放<!--RP1End-->。
    *
    * @param { boolean } value - 控制视频播放的控制栏是否显示。<br/>
    *     true：控制栏显示；false：控制栏不显示。<br/>
    *     默认值：true<br/>
    *     **说明：**<br/>
-   *     如需使用[enableAnalyzer]{@link VideoAttribute#enableAnalyzer}功能进行AI分析，需设置为false使用自定义控制栏。
+   *     如需使用[enableAnalyzer]{@link VideoAttribute#enableAnalyzer}()功能进行AI分析，需设置为false使用自定义控制栏。
    * @returns { VideoAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @FaAndStageModel
@@ -1022,24 +977,25 @@ declare class VideoAttribute extends CommonMethod<VideoAttribute> {
 
   /**
    * 设置组件支持AI分析，当前支持主体识别、文字识别和对象查找等功能，支持[attributeModifier]{@link CommonMethod#attributeModifier}动态设置属性方法。
-   * 
+   *
    * 启用后，视频播放暂停时自动进入分析状态，开始分析当前画面帧，视频继续播放后自动退出分析状态。
-   * 
-   * 不支持与[overlay]{@link CommonMethod#overlay}属性同时使用，两者同时设置时[overlay]{@link CommonMethod#overlay}中
-   * [CustomBuilder]{@link CustomBuilder}属性会失效。
-   * 
+   *
+   * 不支持与[overlay]{@link CommonMethod#overlay}()属性同时使用，两者同时设置时[overlay]{@link CommonMethod#overlay}()中[CustomBuilder]{@link CustomBuilder}属性会失效。
+   *
+   * >**说明：**
+   * >
+   * > 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
+   *
    * > **说明：**
    * >
-   * > - 从API version 20开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
-   * > - 当前仅在使用自定义控制栏([controls]{@link VideoAttribute#controls}属性设置为false)时支持该功能。
-   * > - 该特性依赖设备能力。
+   * > 当前仅在使用自定义控制栏([controls]{@link VideoAttribute#controls}()属性设置为false)时支持该功能。
+   * > 该特性依赖设备能力。
    *
-   * @param { boolean } enable - 是否启用AI分析功能。
-   *     <br>true：开启AI分析功能；false：关闭AI分析功能。
-   *     <br>默认值：false
-   *     <br>**说明：**
-   *     <br>不支持与[overlay]{@link CommonMethod#overlay}属性同时使用，两者同时设置时[overlay]{@link CommonMethod#overlay}中
-   *     [CustomBuilder]{@link CustomBuilder}属性会失效。
+   * @param { boolean } enable - 是否启用AI分析功能。<br/>
+   *     true：开启AI分析功能；false：关闭AI分析功能。<br/>
+   *     默认值：false<br/>
+   *     **说明：**<br/>
+   *     不支持与[overlay]{@link CommonMethod#overlay}()属性同时使用，两者同时设置时[overlay]{@link CommonMethod#overlay}()中[CustomBuilder]{@link CustomBuilder}属性会失效。
    * @returns { VideoAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

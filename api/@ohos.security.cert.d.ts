@@ -3553,7 +3553,7 @@ declare namespace cert {
     matchAllSubjectAltNames?: boolean;
 
     /**
-     * Key of the certificate authority (CA).
+     * Key identifier of the certificate authority (CA).
      *
      * @syscap SystemCapability.Security.Cert
      * @crossplatform
@@ -5808,7 +5808,7 @@ declare namespace cert {
     doFinal(data: Uint8Array, options?: CmsGeneratorOptions): Promise<Uint8Array | string>;
 
     /**
-     * Obtains the CMS message, for example, the CMS signature data or CMS encapsulated data. This API returns the result
+     * Obtains the CMS data, for example, the CMS signature data or CMS encapsulated data. This API returns the result
      * synchronously.
      *
      * @param { Uint8Array } data - CMS data to be operated.

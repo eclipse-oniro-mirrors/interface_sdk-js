@@ -2140,6 +2140,7 @@ export declare class UIObserver {
    * @param { NodeIdentity } nodeIdentity - 目标节点的标识。
    * @param { NodeSensitiveInputCallback } callback - 输入事件分发到组件节点前执行的回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
@@ -2152,6 +2153,7 @@ export declare class UIObserver {
    * @param { NodeSensitiveInputCallback } [callback] - 待移除的回调函数。未传入此参数时，移除指定节点的
    *     全部回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
    * @stagemodelonly
    * @since 26.1.0 static
    */
@@ -4918,6 +4920,17 @@ export declare class UIContext {
    * @since 26.0.0 static
    */
   static setResourceManagerCacheMaxCountForHSP(count: int): void;
+
+  /**
+   * 设置应用级是否上报原始触控板事件。
+   *
+   * @param { boolean } enabled - 是否使能应用级原始触控板事件上报。true表示使能，false表示禁用。
+   *     <br>默认值：false。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  static enableTouchPadEvent(enabled: boolean): void;
 
   /**
    * 线程安全的UI状态变量更新接口。

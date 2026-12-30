@@ -1583,6 +1583,8 @@ export declare enum ProtectedResourceType {
     /**
      * The video capture resource, such as camera.
      *
+     * 需要权限： ohos.permission.CAMERA。
+     *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 static
      */
@@ -1590,12 +1592,16 @@ export declare enum ProtectedResourceType {
     /**
      * The audio capture resource, such as microphone.
      *
+     * 需要权限： ohos.permission.MICROPHONE。
+     *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 static
      */
     AUDIO_CAPTURE = 'TYPE_AUDIO_CAPTURE',
     /**
      * 传感器资源，例如加速度传感器。
+     *
+     * 需要权限： ohos.permission.ACCELEROMETER、ohos.permission.GYROSCOPE。
      *
      * 23
      *
@@ -5715,7 +5721,9 @@ export declare interface WebAttribute extends CommonMethod {
      */
     default onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceResponse | null> | undefined): this;
     /**
-     * 通知收到获取权限请求，需配置"ohos.permission.CAMERA"、"ohos.permission.MICROPHONE"权限。
+     * 通知收到获取权限请求。
+     *
+     * 需要权限： ohos.permission.CAMERA 和 ohos.permission.MICROPHONE
      *
      * @param { Callback<OnPermissionRequestEvent> | undefined } callback 通知收到获取权限请求触发。
      * @returns { WebAttribute }
@@ -6626,6 +6634,10 @@ export declare interface WebAttribute extends CommonMethod {
     /**
      * 设置是否支持应用对接到播控中心。当属性没有显式设置时，默认支持应用对接到播控中心。
      *
+     * > **说明：**
+     * >
+     * > - 当enabled为false时，Web音视频不接入播控中心。若应用退至后台后，网页音频继续播放，Web组件代理申请AUDIO_PLAYBACK类型长时任务。API版本26.0.0及以上，系统会在通知栏显示对应的[长时任务](docroot://task-management/continuous-task.md)通知；删除该通知会停止对应的长时任务。
+     *
      * @param { boolean | undefined } enabled 是
      * @returns { WebAttribute }
      * @syscap SystemCapability.Web.Webview.Core
@@ -6888,7 +6900,7 @@ export declare interface WebAttribute extends CommonMethod {
     /**
      * 通知用户当前网页的摄像头状态，摄像头有三个状态，无状态（None），捕获中（Active），暂停中（Paused）。使用callback异步回调。
      *
-     * 可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启，暂停，停止摄像头功能。示例使用场景详见
+     * 可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启、暂停、停止摄像头功能。示例使用场景详见
      * [startCamera](docroot://reference/apis-arkweb/arkts-apis-webview-WebviewController.md#startcamera12)。
      *
      * > **说明：**

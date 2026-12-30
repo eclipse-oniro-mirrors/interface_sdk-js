@@ -48,7 +48,7 @@ import { StyledString } from "./styledString";
 import { CustomBuilder, WrappedBuilder, CustomBuilderT } from './builder';
 import { RecordData } from '../../@ohos.base';
 import curves from '../../@ohos.curves';
-import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, VibrancyMode } from './enums';
+import { TipsAnchorType, EdgeLightPosition, ShadowClipMode, TouchPadEventPhase, VibrancyMode } from './enums';
 import matrix4 from '../../@ohos.matrix4';
 import { AvoidanceMode } from './select';
 import uiMaterial from '../../@ohos.arkui.uiMaterial';
@@ -3413,7 +3413,16 @@ export declare enum SourceType {
      * @stagemodelonly
      * @since 23 static
      */
-    JOYSTICK = 5
+    JOYSTICK = 5,
+
+    /**
+     * 触控板的原始触点输入。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    TOUCHPAD_TOUCH = 6
 }
 /**
  * 定义输入源对应的工具类型。
@@ -4014,6 +4023,7 @@ export declare interface ForegroundEffectOptions {
 /**
  * 选择器组件的文本样式，用于配置选择器中显示文本的外观属性。
  *
+ * @interface PickerTextStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -4022,6 +4032,7 @@ export declare interface PickerTextStyle {
     /**
      * 文本颜色，用于自定义选择器中文字的颜色。当需要使用特定颜色时传入，不传入时使用系统默认文本颜色。
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4030,6 +4041,7 @@ export declare interface PickerTextStyle {
     /**
      * 文本样式，包括字体大小、字体粗细、字体族等属性。当需要自定义选择器中文字的字体样式时传入，不传入时使用系统默认文本样式。
      *
+     * @type { ?Font }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4039,6 +4051,7 @@ export declare interface PickerTextStyle {
 /**
  * 选择器弹窗的按钮样式，用于配置日期选择器、时间选择器等弹窗中确认和取消按钮的显示样式、角色和行为。
  *
+ * @interface PickerDialogButtonStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -4047,6 +4060,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 按钮显示样式，用于设置按钮的显示类型。当需要自定义按钮显示样式时传入，不传入时使用默认按钮显示样式。
      *
+     * @type { ?ButtonType }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4055,6 +4069,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 按钮的样式和重要程度，用于设置按钮的视觉样式和交互重要级别。当需要自定义按钮样式时传入，不传入时使用默认按钮样式。
      *
+     * @type { ?ButtonStyleMode }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4062,8 +4077,9 @@ export declare interface PickerDialogButtonStyle {
     style?: ButtonStyleMode;
     /**
      * 按钮角色，用于定义按钮在对话框中的语义角色。可选值包括Normal（正常按钮）、Error（警示按钮），详见ButtonRole枚举说明。
-     *默认值：ButtonRole.NORMAL。
+     * 默认值：ButtonRole.NORMAL。
      *
+     * @type { ?ButtonRole }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4072,6 +4088,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 文本显示字号，用于自定义按钮文字的大小。单位：fp。
      *
+     * @type { ?Length }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4080,6 +4097,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 文本显示颜色，用于自定义按钮文字的颜色。
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4090,6 +4108,7 @@ export declare interface PickerDialogButtonStyle {
      * string类型仅支持number类型取值的字符串形式，例如"200"，以及"bold"、"bolder"、
      * "lighter"、"regular"、"medium"，分别对应FontWeight中相应的枚举值。默认值：FontWeight.Normal。
      *
+     * @type { ?(FontWeight | int | string) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4099,6 +4118,7 @@ export declare interface PickerDialogButtonStyle {
      * 文本的字体样式，用于指定文本是否使用斜体显示。可选值包括Normal（正常样式）、
      * Italic（斜体样式），详见FontStyle枚举说明。默认值：FontStyle.Normal。
      *
+     * @type { ?FontStyle }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4109,6 +4129,7 @@ export declare interface PickerDialogButtonStyle {
      * 多个字体名称（优先级从左到右，例如'Arial,HarmonyOS Sans'）。默认字体为'HarmonyOS Sans'，
      * 支持注册自定义字体。不传入时使用默认字体。
      *
+     * @type { ?(Resource | string) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4117,6 +4138,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 按钮背景色。
      *
+     * @type { ?ResourceColor }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4125,6 +4147,7 @@ export declare interface PickerDialogButtonStyle {
     /**
      * 圆角半径，用于设置按钮的圆角大小。单位：vp。当需要自定义按钮圆角样式时传入，不传入时使用默认圆角半径。
      *
+     * @type { ?(Length | BorderRadiuses) }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -4137,6 +4160,7 @@ export declare interface PickerDialogButtonStyle {
      * false：弹出弹窗后，未使用Tab键切换焦点时，按下Enter键不会触发该按钮绑定的事件。
      * 默认值：false
      *
+     * @type { ?boolean }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -5807,6 +5831,234 @@ export declare interface TouchEvent extends BaseEvent {
      */
     eventHandleId?: int;
 }
+
+/**
+ * 描述原始触控板事件中的单个触点。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare interface TouchPadEventContact {
+    /**
+     * 触点的唯一标识。该标识在触点开始接触至结束接触或取消期间保持不变。
+     * 取值限定为整数。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    id: int;
+    /**
+     * 触点阶段。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    phase: TouchPadEventPhase;
+    /**
+     * 触点在触控板逻辑坐标范围内归一化后的X轴位置。
+     * 取值范围：[0,1]。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    positionX: double;
+    /**
+     * 触点在触控板逻辑坐标范围内归一化后的Y轴位置。
+     * 取值范围：[0,1]。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    positionY: double;
+}
+
+/**
+ * 描述原始触摸板事件。该事件独立于触摸、鼠标、轴和系统手势事件。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @stagemodelonly
+ * @since 26.1.0 static
+ */
+export declare abstract class TouchPadEvent {
+    /**
+     * 事件时间戳，表示事件发生时距离系统启动的时间间隔。
+     * 单位为：纳秒。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    timestamp: long;
+    /**
+     * 事件的输入源。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    source: SourceType;
+    /**
+     * 事件的输入工具。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    sourceTool: SourceTool;
+    /**
+     * 触发事件的触控板设备ID。
+     * 取值应≥0。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceId: int;
+    /**
+     * 光标在当前应用屏幕坐标系中的X坐标。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    displayX: double;
+    /**
+     * 光标在当前应用屏幕坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    displayY: double;
+    /**
+     * 光标在当前应用窗口坐标系中的X坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    windowX: double;
+    /**
+     * 光标在当前应用窗口坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    windowY: double;
+    /**
+     * 光标在事件响应组件坐标系中的X坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    x: double;
+    /**
+     * 光标在事件响应组件坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    y: double;
+    /**
+     * 光标在事件响应组件坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    globalDisplayX: double;
+    /**
+     * 光标在全局坐标系中的Y坐标。
+     * 单位为：vp。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    globalDisplayY: double;
+    /**
+     * 触摸板的宽度。
+     * 单位为：mm。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceWidth: double;
+    /**
+     * 触摸板的高度。
+     * 单位为：mm。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    deviceHeight: double;
+    /**
+     * 当前事件上报的全部触点。触点数量取决于硬件能力，对外接口不设置固定上限。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    contacts: TouchPadEventContact[];
+    /**
+     * 本次发生变化并触发事件的触点信息。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    changedContact: TouchPadEventContact;
+    /**
+     * 触发事件的元素对象的显示区域。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    target: EventTarget;
+    /**
+     * 事件发生的屏幕ID。
+     * 取值限定为整数。默认值：0。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    targetDisplayId?: int;
+    /**
+     * 获取功能键按压状态。支持Ctrl、Alt和Shift功能键。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    getModifierKeyState: ModifierKeyStateGetter;
+    /**
+     * 停止当前触控板事件在ArkUI节点事件链中的传播。该操作不影响触摸、鼠标、轴事件或系统手势事件。
+     *
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    stopPropagation(): void;
+}
+
 /**
  * 轴事件的对象说明，继承于[BaseEvent]{@link BaseEvent}。
  *
@@ -12399,6 +12651,7 @@ export declare interface CommonMethod {
      * @param { AgentControlMode | undefined } value - 系统Agent生成事件的输入管控级别。
      * @returns { this } 返回当前组件。
      * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @systemapi
      * @stagemodelonly
      * @since 26.1.0 static
      */
@@ -12979,6 +13232,28 @@ export declare interface CommonMethod {
      * @since 23 static
      */
     default onTouch(event: ((event: TouchEvent) => void) | undefined): this;
+    /**
+     * 上报原始触控板事件时触发。
+     *
+     * @param { Callback<TouchPadEvent> | undefined } event - 接收[TouchPadEvent]{@link TouchPadEvent}对象的回调。
+     *     传入**undefined**表示取消注册回调。
+     * @returns { this } - 返回当前组件。
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default onTouchPadEvent(event: Callback<TouchPadEvent> | undefined): this;
+    /**
+     * 绑定触控板事件命中测试的拦截回调。返回的HitTestMode决定组件在当前触控板事件链中的命中测试行为，不影响触摸、鼠标、轴事件或系统手势事件链。
+     *
+     * @param { Callback<TouchPadEvent, HitTestMode> | undefined } callback - 触控板事件命中测试期间触发的回调。
+     *     传入undefined表示取消注册回调。
+     * @returns { this } - 当前组件。
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.1.0 static
+     */
+    default onTouchPadEventIntercept(callback: Callback<TouchPadEvent, HitTestMode> | undefined): this;
     /**
      * 绑定该方法的组件获焦后，按键动作触发该回调。
      *
@@ -14087,26 +14362,13 @@ export declare interface CommonMethod {
      * >
      * > - 多次调用overlay接口时，如果同时传入string类型和[CustomBuilder]{@link CustomBuilder}类型，或者同时传入string类型和[ComponentContent]{@link ComponentContent}类型，浮层内容会叠加显示。
      *
-     * @param { string | CustomBuilder | ComponentContent<T> | undefined } value - 遮罩文本内容或自定义组件构造函数。<br/>**说明：**<br/>自定义组件作为浮层时，不支持键盘走焦到自定义组件中。通过CustomBuilder设置浮层时，浮层中的内容会在页面刷新时销毁并重新创建，存在一定的性能损耗，页面频繁刷新的场景推荐使用ComponentContent方式设置浮层。<br/>取值为undefined时，与不设置表现一致。
+     * @param { string | CustomBuilder | ComponentContent<T> | undefined } value - 遮罩文本内容或自定义组件构造函数。<br/>**说明：**<br/>自定义组件作为浮层时，不支持键盘走焦到自定义组件中。通过CustomBuilder设置浮层时，浮层中的内容会在页面刷新时销毁并重新创建，存在一定的性能损耗，页面频繁刷新的场景推荐使用ComponentContent方式设置浮层。<br/>取值为undefined时，与不设置表现一致。[since 23 - 24]
+     * @param { string | CustomBuilder | ComponentContent<Object> | undefined } value - 遮罩文本内容或自定义组件构造函数。<br/>**说明：**<br/>自定义组件作为浮层时，不支持键盘走焦到自定义组件中。通过CustomBuilder设置浮层时，浮层中的内容会在页面刷新时销毁并重新创建，存在一定的性能损耗，页面频繁刷新的场景推荐使用ComponentContent方式设置浮层。<br/>取值为undefined时，与不设置表现一致。[since 26.0.0]
      * @param { OverlayOptions } [options] - 浮层的定位。<br/>**说明：**<br/>API version 12之前，options: <br/>{<br/>align?:&nbsp;[Alignment]{@link Alignment},&nbsp;<br/>offset?:&nbsp;{x?:&nbsp;number, y?:&nbsp;number}<br/>}
      * @returns { this } 返回当前组件。
-     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @syscap SystemCapability.ArkUI.ArkUI.Full [since 23]
+     * @stagemodelonly [since 26.0.0]
      * @since 23 static
-     */
-    /**
-     * 在当前组件上，增加遮罩文本或者叠加自定义组件以及[ComponentContent]{@link ComponentContent}作为该组件的浮层。浮层的定位同样基于当前组件进行计算。浮层不通过组件树进行渲染，部分接口（例如[getRectangleById]{@link getRectangleById}）不支持获取浮层中的组件。
-     * >**说明：**
-     * >
-     * > - overlay会将浮层组件覆盖在所绑定的组件上方，阻塞用户对浮层下方组件的所有交互操作。若需用户可操作下方组件，应参照示例2（通过builder设置浮层）中的实现，在浮层builder的最外层组件上配置`.hitTestBehavior(HitTestMode.Transparent)`。此配置在通过浮层实现水印时尤其重要，因为水印显示不应妨碍用户对下层组件的操作。
-     * >
-     * > - 多次调用overlay接口时，如果同时传入string类型和[CustomBuilder]{@link CustomBuilder}类型，或者同时传入string类型和[ComponentContent]{@link ComponentContent}类型，浮层内容会叠加显示。
-     *
-     * @param { string | CustomBuilder | ComponentContent<Object> | undefined } value - 遮罩文本内容或自定义组件构造函数。<br/>**说明：**<br/>自定义组件作为浮层时，不支持键盘走焦到自定义组件中。通过CustomBuilder设置浮层时，浮层中的内容会在页面刷新时销毁并重新创建，存在一定的性能损耗，页面频繁刷新的场景推荐使用ComponentContent方式设置浮层。<br/>取值为undefined时，与不设置表现一致。
-     * @param { OverlayOptions } [options] - 浮层的定位。<br/>**说明：**<br/>API version 12之前，options: <br/>{<br/>align?:&nbsp;[Alignment]{@link Alignment},&nbsp;<br/>offset?:&nbsp;{x?:&nbsp;number, y?:&nbsp;number}<br/>}
-     * @returns { this } 返回当前组件。
-     * @syscap SystemCapability.ArkUI.ArkUI.Full
-     * @stagemodelonly
-     * @since 26.0.0 static
      */
     default overlay(value: string | CustomBuilder | ComponentContent<Object> | undefined, options?: OverlayOptions): this;
     /**
@@ -17741,6 +18003,7 @@ export declare enum HoverModeAreaType {
 /**
  * 日期区间，用于描述起止日期区间。
  *
+ * @interface DateRange
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static
@@ -17749,6 +18012,7 @@ export declare interface DateRange {
     /**
      * 设置日期区间的开始日期，应不晚于结束日期。不传入、日期格式错误、日期超出系统支持范围或start晚于end时，该日期区间无效。
      *
+     * @type { ?Date }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -17757,6 +18021,7 @@ export declare interface DateRange {
     /**
      * 设置日期区间的结束日期。不传入、日期格式错误、日期超出系统支持范围或end早于start时，该日期区间无效。
      *
+     * @type { ?Date }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
@@ -18246,6 +18511,7 @@ export declare interface GravityCenterOptions {
 /**
  * 定义DatePickerComponent与UIPickerComponent共用的文本样式。
  *
+ * @interface PickerComponentTextStyle
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 26.1.0 static
@@ -18254,6 +18520,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * 字体颜色。
    *
+   * @type { ?ResourceColor }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -18263,6 +18530,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * 文本样式。仅支持size与weight。
    *
+   * @type { ?Font }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -18273,6 +18541,7 @@ export declare interface PickerComponentTextStyle {
    * 文本最小字号，与maxFontSize配合使用以启用字号缩放。当minFontSize与maxFontSize同时设置时，font中的size不生效。
    * 详见TextAttribute的minFontSize。
    *
+   * @type { ?(double | ResourceStr) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -18282,6 +18551,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * 文本最大字号，与minFontSize配合使用以启用字号缩放。当minFontSize与maxFontSize同时设置时，font中的size不生效。详见TextAttribute的maxFontSize。
    *
+   * @type { ?(double | ResourceStr) }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 26.1.0 static
@@ -18291,6 +18561,7 @@ export declare interface PickerComponentTextStyle {
   /**
    * 文本溢出处理。默认值：TextOverflow.Clip。设置overflow后每个选项仅显示一行，详见TextAttribute的textOverflow。
    *
+   * @type { ?TextOverflow }
    * @default TextOverflow.Clip
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

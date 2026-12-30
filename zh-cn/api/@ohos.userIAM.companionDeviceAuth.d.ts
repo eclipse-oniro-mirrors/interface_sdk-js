@@ -78,8 +78,8 @@ declare namespace companionDeviceAuth {
   }
 
   /**
-     * 设备ID类型枚举。用于定义设备业务标识的类型，支持系统预设类型和厂商自定义扩展类型。
-     *
+   * 设备ID类型枚举。用于定义设备业务标识的类型，支持系统预设类型和厂商自定义扩展类型。
+   *
    * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
    * @systemapi Hide this for inner system use.
    * @stagemodelonly
@@ -168,8 +168,8 @@ declare namespace companionDeviceAuth {
     deviceIdType: int;
 
     /**
-         * 设备ID。设备的唯一标识字符串，具体格式由deviceIdType决定。
-         *
+     * 设备ID。设备的唯一标识字符串，具体格式由deviceIdType决定。
+     *
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
      * @stagemodelonly
@@ -219,8 +219,8 @@ declare namespace companionDeviceAuth {
     deviceKey: DeviceKey;
 
     /**
-         * 设备用户名。设备上当前用户的显示名称，用于在设备选择界面展示。
-         *
+     * 设备用户名。设备上当前用户的显示名称，用于在设备选择界面展示。
+     *
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
      * @stagemodelonly
@@ -229,8 +229,8 @@ declare namespace companionDeviceAuth {
     deviceUserName: string;
 
     /**
-         * 设备模型信息。设备的型号标识，如产品型号、设备类型等信息。
-         *
+     * 设备模型信息。设备的型号标识，如产品型号、设备类型等信息。
+     *
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
      * @stagemodelonly
@@ -239,8 +239,8 @@ declare namespace companionDeviceAuth {
     deviceModelInfo: string;
 
     /**
-         * 设备名。设备的名称或别名，用于在设备列表中展示给用户。
-         *
+     * 设备名。设备的名称或别名，用于在设备列表中展示给用户。
+     *
      * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
      * @systemapi Hide this for inner system use.
      * @stagemodelonly
@@ -574,7 +574,6 @@ declare namespace companionDeviceAuth {
    * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Not system application.
    * @throws { BusinessError } 32600001 - The system service is not working properly. Please try again later.
-   * @throws { BusinessError } 32600002 - The local user is not found.
    * @syscap SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
    * @systemapi Hide this for inner system use.
    * @stagemodelonly

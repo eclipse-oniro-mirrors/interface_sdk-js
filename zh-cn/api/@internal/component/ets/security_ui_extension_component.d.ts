@@ -45,7 +45,17 @@ declare enum SecurityDpiFollowStrategy {
    * @stagemodelonly
    * @since 26.0.0 dynamic
    */
-  FOLLOW_UI_EXTENSION_ABILITY_DPI = 1
+  FOLLOW_UI_EXTENSION_ABILITY_DPI = 1,
+
+  /**
+   * 表示UIExtensionAbility的UI和子窗分辨率均跟随宿主。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  FOLLOW_HOST_DPI_ALL = 2
 }
 
 /**
@@ -148,11 +158,10 @@ declare interface SecurityUIExtensionProxy {
 
   /**
    * 用于在双方建立连接成功后，向被拉起的Ability同步发送数据，数据将被拉起的Ability通过setReceiveDataForResultCallback处理并返回结果。
-   * 以下错误码的详细介绍请参见UIExtension错误码。
    *
    * @param { Record<string, Object> } data - 同步发送给被拉起的Ability的数据。
    * @returns { Record<string, Object> } 被拉起的Ability对同步发送请求处理后返回的响应数据。
-   * @throws { BusinessError } 100011 - No callback has been registered to response this request.
+   * @throws { BusinessError } 100011 - No callback has been registered to respond to this request.
    * @throws { BusinessError } 100012 - Transferring data failed.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -162,9 +171,9 @@ declare interface SecurityUIExtensionProxy {
   sendSync(data: Record<string, Object>): Record<string, Object>;
 
   /**
-   * 在双方建立连接成功后，订阅被拉起的Ability异步注册时触发的回调。使用callback异步回调。
+   * 在双方建立连接成功后，订阅被拉起的Ability同步注册时触发的回调。使用callback异步回调。
    *
-   * @param { 'asyncReceiverRegister' } type - 固定填'asyncReceiverRegister'，代表订阅被拉起的Ability异步注册时触发的回调。
+   * @param { string } type - 固定填'asyncReceiverRegister'，代表订阅被拉起的Ability异步注册时触发的回调。
    * @param { Callback<UIExtensionProxy> } callback - 回调函数。被拉起的Ability注册setReceiveDataCallback后触发的回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -176,8 +185,8 @@ declare interface SecurityUIExtensionProxy {
   /**
    * 在双方建立连接成功后，订阅被拉起的Ability异步注册时触发的回调。使用callback异步回调。
    *
-   * @param { 'syncReceiverRegister' } type - 固定填'asyncReceiverRegister'，代表订阅被拉起的Ability异步注册时触发的回调。
-   * @param { Callback<UIExtensionProxy> } callback - 回调函数。被拉起的Ability注册setReceiveDataCallback后触发的回调。
+   * @param { string } type - 固定填'syncReceiverRegister'，代表订阅被拉起的Ability同步注册时触发的回调。
+   * @param { Callback<UIExtensionProxy> } callback - 回调函数。被拉起的Ability注册[setReceiveDataForResultCallback]{@link @ohos.app.ability.UIExtensionContentSession:UIExtensionContentSession#setReceiveDataForResultCallback}后触发的回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
    * @stagemodelonly
@@ -186,9 +195,9 @@ declare interface SecurityUIExtensionProxy {
   on(type: 'syncReceiverRegister', callback: Callback<UIExtensionProxy>): void;
 
   /**
-   * 取消订阅被拉起的Ability异步注册时触发的回调。
+   * 取消订阅被拉起的Ability同步注册时触发的回调。
    *
-   * @param { 'asyncReceiverRegister' } type - 固定填'asyncReceiverRegister'，取消订阅被拉起的Ability异步注册时触发的回调。
+   * @param { string } type - 固定填'asyncReceiverRegister'，取消订阅被拉起的Ability异步注册时触发的回调。
    * @param { Callback<UIExtensionProxy> } [callback] - 回调函数。为空时取消订阅所有异步注册的回调。非空时取消订阅指定的异步注册回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -200,7 +209,7 @@ declare interface SecurityUIExtensionProxy {
   /**
    * 取消订阅被拉起的Ability异步注册时触发的回调。
    *
-   * @param { 'syncReceiverRegister' } type - 固定填'asyncReceiverRegister'，取消订阅被拉起的Ability异步注册时触发的回调。
+   * @param { string } type - 固定填'syncReceiverRegister'，取消订阅被拉起的Ability同步注册时触发的回调。
    * @param { Callback<UIExtensionProxy> } [callback] - 回调函数。为空时取消订阅所有同步注册的回调。非空时取消订阅指定的同步注册回调。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi

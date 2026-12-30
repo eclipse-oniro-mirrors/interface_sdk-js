@@ -724,7 +724,16 @@ declare namespace restrictions {
      * @stagemodelonly
      * @since 26.1.0
      */
-    SAFE_MODE = 63
+    SAFE_MODE = 63,
+
+    /**
+     * Pad mode.
+     *
+     * @syscap SystemCapability.Customization.EnterpriseDeviceManager
+     * @stagemodelonly
+     * @since 26.1.0
+     */
+    PAD_MODE = 64
   }
 
   /**

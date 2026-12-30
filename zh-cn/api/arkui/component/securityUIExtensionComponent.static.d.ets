@@ -50,7 +50,17 @@ export declare enum SecurityDpiFollowStrategy {
    * @stagemodelonly
    * @since 26.0.0 static
    */
-  FOLLOW_UI_EXTENSION_ABILITY_DPI = 1
+  FOLLOW_UI_EXTENSION_ABILITY_DPI = 1,
+
+  /**
+   * 表示UIExtensionAbility的UI和子窗分辨率均跟随宿主。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  FOLLOW_HOST_DPI_ALL = 2
 }
 /**
  * 用于构造SecurityUIExtensionComponent时传递参数。

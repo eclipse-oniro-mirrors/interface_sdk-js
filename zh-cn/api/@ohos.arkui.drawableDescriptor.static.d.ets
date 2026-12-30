@@ -22,7 +22,7 @@
 
 import image from './@ohos.multimedia.image';
 import drawing from './@ohos.graphics.drawing';
-import { AnimationStatus, ResourceStr, ScaleOptions, Rectangle } from '@ohos.arkui.component';
+import { AnimationStatus, ResourceStr, Rectangle } from '@ohos.arkui.component';
 
 /**
 * 传入的图片资源或地址的加载结果。
@@ -266,17 +266,6 @@ export declare class LayeredDrawableDescriptor extends DrawableDescriptor {
    * @since 23 static
    */
   setBlendMode(mode: drawing.BlendMode | undefined): void;
-
-  /**
-   * LayeredDrawableDescriptor的构造函数。
-   *
-   * @param { DrawableDescriptor } [foreground] - 分层图标的前景图片选项。
-   * @param { DrawableDescriptor } [background] - 分层图标的背景图片选项。
-   * @param { DrawableDescriptor } [mask] - 分层图标的蒙版选项。
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @since 23 static
-   */
-  constructor(;
 }
 
 /**

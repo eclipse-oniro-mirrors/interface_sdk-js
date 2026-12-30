@@ -23,18 +23,7 @@ import { VoidCallback } from './units';
 import { CommonMethod } from './common';
 
 /**
- * 描述XComponent所持有的surface的矩形。
- *
-   * > **说明：**
-   *
-   * > 如果未调用[setXComponentSurfaceRect]{@link XComponentController#setXComponentSurfaceRect}接口，且未设置
- * > [border]{@link CommonMethod#border}和
- * > [padding]{@link CommonMethod#padding}，则**surfaceWidth**和**surfaceHeight**属性默认为**XComponent**的尺寸。
- * >
- * > 请确保**surfaceWidth**和**surfaceHeight**的值不超过8192 px。超过此限制可能导致渲染问题。
- * >
- * > 在沉浸式场景中，**SurfaceRect**的默认布局不包含安全区域。要实现沉浸式效果，必须使用
- * > [setXComponentSurfaceRect]{@link XComponentController#setXComponentSurfaceRect}接口设置surface显示区域。
+ * 用于描述XComponent持有Surface的显示区域。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -101,7 +90,7 @@ import { XComponentType } from './enums';
 import { DrawingCanvas } from './canvas';
 
 /**
- * 定义屏幕旋转时是否锁定当前XComponent所持有的surface的方向。
+ * 用于描述XComponent持有Surface在屏幕旋转时是否锁定方向的设置。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -128,7 +117,7 @@ declare interface SurfaceRotationOptions {
 }
 
 /**
- * Surface配置。
+ * 用于描述XComponent持有的Surface在渲染时是否需要被视为不透明。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -296,9 +285,12 @@ declare class XComponentController {
   onSurfaceDestroyed(surfaceId: string): void;
 
   /**
-   * 配置AI分析并启动AI分析功能，使用前需先启用图像AI分析能力enableAnalyzer，仅XComponent类型为SURFACE或TEXTURE时有效。使用Promise异步回调。
-   * <br>该方法调用时，将截取调用时刻的画面帧进行分析，使用时需注意启动分析的时机，避免出现画面和分析内容不一致的情况。<br>若该方法尚未执行完毕，此时重复调用，则会触发错误回调。
-   * 以下错误码的详细介绍请参见图像AI分析错误码。
+   * 配置AI分析并启动AI分析功能，使用前需先启用图像AI分析能力[enableAnalyzer](#enableanalyzer12)，仅XComponent类型为SURFACE或TEXTURE时有效。使用Promise异步回调。<br>该方法调用时，将截取调用时刻的画面帧进行分析，使用时需注意启动分析的时机，避免出现画面和分析内容不一致的情况。<br>若该方法尚未执行完毕，此时重复调用，则会触发错误回调。
+   *
+   * > **说明：**
+   * >
+   * > 分析类型不支持动态修改。
+   * > AI分析功能依赖设备能力，不支持该能力的情况下，将返回错误码。
    *
    * @param { ImageAnalyzerConfig } config - 执行AI分析所需要的入参，用于配置AI分析功能。
    * @returns { Promise<void> } Promise对象，无返回结果。用于获取AI分析是否成功执行。
@@ -313,7 +305,12 @@ declare class XComponentController {
   startImageAnalyzer(config: ImageAnalyzerConfig): Promise<void>;
 
   /**
-   * 停止AI分析功能，仅XComponent类型为SURFACE或TEXTURE时有效，须先调用enableAnalyzer和startImageAnalyzer启用AI分析能力。调用后AI分析展示的内容将被销毁。
+   * 停止AI分析功能，仅XComponent类型为SURFACE或TEXTURE时有效，须先调用[enableAnalyzer](#enableanalyzer12)和[startImageAnalyzer](#startimageanalyzer12)启用AI分析能力。调用后AI分析展示的内容将被销毁。
+   *
+   * > **说明：**
+   * >
+   * > 在startImageAnalyzer方法未返回结果时调用本方法，会触发其错误回调。
+   * > 该特性依赖设备能力。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -345,8 +342,11 @@ declare class XComponentController {
   unlockCanvasAndPost(canvas: DrawingCanvas):void;
 
   /**
-   * 设置XComponent创建的Surface的选项，用于设置XComponent持有的Surface在渲染时是否需要被视为不透明。当Surface绘制内容完全不透明时，可设置为不透明以提升渲染性能；
-   * 当绘制内容包含透明区域时，需保持非不透明以保证透明效果正确显示。
+   * 设置XComponent创建的Surface的选项，用于设置XComponent持有的Surface在渲染时是否需要被视为不透明。当Surface绘制内容完全不透明时，可设置为不透明以提升渲染性能；当绘制内容包含透明区域时，需保持非不透明以保证透明效果正确显示。
+   *
+   * > **说明：**
+   * >
+   * > 仅当XComponent组件类型为TEXTURE或SURFACE时，本接口生效。
    *
    * @param { SurfaceConfig } config - Surface配置选项，用于设置XComponent持有的Surface在渲染时是否需要被视为不透明。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -442,7 +442,28 @@ declare interface NativeXComponentParameters {
 }
 
 /**
- * 设置XComponent的HDR类型。
+ * XComponent额外标志的枚举定义。
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 dynamic
+ */
+declare enum XComponentExtraFlag {
+  /**
+   * 纯色图层标志。开启该标志后，系统侧会为XComponent创建纯色图层。
+   * 纯色图层的尺寸与XComponent尺寸一致，颜色由backgroundColor属性决定，默认为黑色。
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  ENABLE_SOLID_COLOR = 0x01
+}
+
+/**
+ * HDR内容的高动态范围渲染类型。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -539,8 +560,7 @@ interface XComponentInterface {
  * XComponent的Native加载完成后回调事件，用于向开发者传递XComponent实例对象的context。与onSurfaceCreated的区别：onLoad回调参数为context对象，
  * 适用于设置libraryname参数的场景；onSurfaceCreated回调参数为surfaceId，适用于未设置libraryname参数的场景。onLoad触发时机早于onSurfaceCreated。
  *
- * @param { object } [event] - 获取XComponent实例对象的context，context上挂载的方法由开发者在Native层定义。不传该参数时无法获取context。
- *                             当需要在回调中使用Native层定义的方法时传入此参数；不传入时，回调中无法获取context对象。
+ * @param { object } [event] - 获取XComponent实例对象的context，context上挂载的方法由开发者在Native层定义。当需要在回调中使用Native层定义的方法时传入此参数；不传入时，回调中无法获取context对象。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -681,9 +701,59 @@ declare class XComponentAttribute extends CommonMethod<XComponentAttribute> {
   enableTransparentLayer(enabled: boolean): XComponentAttribute;
 
   /**
-   * 为XComponent启用surface可见性生命周期。
+   * 设置XComponent的额外标志，支持的能力参见[XComponentExtraFlag]{@link XComponentExtraFlag}枚举值说明。
    *
-   * @param { Optional<boolean> } isVisibilityLifecycle - 是否启用surface可见性生命周期。
+   * > **说明：**
+   * >
+   * > 仅type为SURFACE时有效。
+   * >
+   * > 不支持ArkUI NDK接口创建的XComponent组件。
+   *
+   * @param { number } flag - XComponent的额外标志，具体取值见[XComponentExtraFlag]{@link XComponentExtraFlag}枚举值。
+   * @returns { XComponentAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  setExtraFlag(flag: number): XComponentAttribute;
+
+  /**
+   * 设置XComponent的buffer队列大小。未通过该接口设置时，默认大小为5。
+   *
+   * XComponent持有的Surface通过buffer队列进行渲染上屏：生产侧（应用、相机、播放器等）将渲染内容提交到buffer队列，
+   * 系统渲染侧从队列中获取buffer并显示到屏幕。buffer队列大小决定了渲染链路中可同时流转的buffer数量：
+   *
+   * - 队列越小，画面从生产到上屏的时延越低，占用的内存越少，适用于相机预览、投屏等对显示时延敏感的场景；
+   * - 队列越大，渲染缓冲越充裕，可更好地吸收生产侧的帧率波动，适用于视频播放等对流畅性要求较高、对时延不敏感的场景。
+   *
+   * 该属性支持运行时动态修改：组件创建后，可根据使用场景动态切换buffer队列大小。例如，从视频播放切换到相机预览时，
+   * 可将队列调小以降低显示时延；从相机预览切换到视频播放时，可将队列调大以获得更充裕的渲染缓冲。
+   *
+   * > **说明：**
+   * >
+   * > 在buffer轮转过程中修改buffer队列大小，可能引起丢帧。建议在切换前后短暂停止生产侧的渲染提交，以减少丢帧。
+   *
+   * @param { number } count - buffer队列大小。<br>取值范围：[2, 5]。大于5的值按5处理，小于2的值按2处理，传入非整数值时按默认值5处理。
+   * @returns { XComponentAttribute }
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @crossplatform
+   * @atomicservice
+   * @since 26.1.0 dynamic
+   */
+  bufferQueueCount(count: number): XComponentAttribute;
+
+  /**
+   * 为XComponent启用Surface可见性生命周期。未通过该接口设置时，默认禁用Surface可见性生命周期。
+   *
+   * 默认情况下，XComponent持有的Surface生命周期回调跟随组件的挂载与卸载触发。启用后，Surface生命周期回调跟随组件的可见性变化触发：组件不可见时触发[onSurfaceDestroyed](#onsurfacedestroyed12)回调，组件重新可见时触发[onSurfaceCreated](#onsurfacecreated12)回调。开发者可在组件不显示时释放Surface资源，降低内存占用。
+   *
+   * > **说明：**
+   * >
+   * > 可见性变化涵盖visibility属性修改、组件上下树、组件移出/进入屏幕可视区域、应用窗口前后台切换，以及PC应用窗口被完全不透明上层窗口完全遮挡的场景。
+   *
+   * @param { Optional<boolean> } isVisibilityLifecycle - 是否启用Surface可见性生命周期。<br>true：启用，Surface生命周期回调跟随组件可见性变化；false：关闭，Surface生命周期回调跟随组件挂载与卸载。传入undefined时按false处理。
    * @returns { XComponentAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

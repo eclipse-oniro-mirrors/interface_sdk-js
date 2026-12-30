@@ -72,7 +72,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_NORMAL = 1,
+    ASSET_NORMAL,
 
     /**
      * 表示资产需要插入到云端。
@@ -82,7 +82,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_INSERT = 2,
+    ASSET_INSERT,
 
     /**
      * 表示资产需要更新到云端。
@@ -92,7 +92,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_UPDATE = 3,
+    ASSET_UPDATE,
 
     /**
      * 表示资产需要在云端删除。
@@ -102,7 +102,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_DELETE = 4,
+    ASSET_DELETE,
 
     /**
      * 表示资产状态异常。
@@ -112,7 +112,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_ABNORMAL = 5,
+    ASSET_ABNORMAL,
 
     /**
      * 表示资产正在下载到本地设备。
@@ -122,7 +122,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    ASSET_DOWNLOADING = 6,
+    ASSET_DOWNLOADING,
 
     /**
      * 表示资产待下载。
@@ -131,7 +131,7 @@ declare namespace relationalStore {
      * @stagemodelonly
      * @since 26.0.0 dynamic&static
      */
-    ASSET_TO_DOWNLOAD = 7
+    ASSET_TO_DOWNLOAD
   }
 
   /**
@@ -1358,7 +1358,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_TIME_FIRST = 4,
+    SYNC_MODE_TIME_FIRST,
 
     /**
      * 表示数据从本地设备同步到云端。
@@ -1367,7 +1367,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_NATIVE_FIRST = 5,
+    SYNC_MODE_NATIVE_FIRST,
 
     /**
      * 表示数据从云端同步到本地设备。
@@ -1376,7 +1376,7 @@ declare namespace relationalStore {
      * @since 10 dynamic
      * @since 23 static
      */
-    SYNC_MODE_CLOUD_FIRST = 6
+    SYNC_MODE_CLOUD_FIRST
   }
 
   /**
@@ -7761,6 +7761,8 @@ declare namespace relationalStore {
 
     /**
      * 在已打开端云同步，并且网络状态正常的条件下，注册自动同步进度通知，自动同步进行时调用回调。
+     * 一次同步过程中可能多次回调，{@link @ohos.data.relationalStore:relationalStore.ProgressDetails.schedule}字段
+     * 表示同步处于开始、进行中还是结束阶段。
      *
      * @param { 'autoSyncProgress' } event - 取值为'autoSyncProgress'，表示自动同步进度通知。
      * @param { Callback<ProgressDetails> } progress - 用于返回[ProgressDetails]{@link relationalStore.ProgressDetails}结果的回调
@@ -7779,6 +7781,8 @@ declare namespace relationalStore {
 
     /**
      * 注册数据库的自动同步回调。当数据库自动同步进度发生变化时，将调用回调。
+     * 一次同步过程中可能多次回调，{@link @ohos.data.relationalStore:relationalStore.ProgressDetails.schedule}字段
+     * 表示同步处于开始、进行中还是结束阶段。
      *
      * @param { Callback<ProgressDetails> } progress - 回调函数，返回同步过程的详细信息。
      * @throws { BusinessError } 801 - Capability not supported. Possible causes:
@@ -8399,7 +8403,8 @@ declare namespace relationalStore {
      * 与[beginTransaction]{@link relationalStore.RdbStore.beginTransaction}的区别在于：createTransaction接口会返回一个事务对象，不同事务对象之间是隔
      * 离的。使用事务对象进行插入、删除或更新数据等操作，无法被注册数据变更通知[on('dataChange')]{@link relationalStore.RdbStore.onDataChange}监听到。
      * 
-     * 一个store最多支持同时存在四个事务对象，超过后会返回14800015错误码，此时需要检查是否持有事务对象时间过长或并发事务过多，若确认无法通过上述优化解决问题，建议等待现有事务释放后，再尝试新建事务对象。
+     * 一个store最多支持同时存在四个并发事务连接（每个事务对象占用一个连接），超过后会返回14800015错误码，此时需要检查是否
+     * 持有事务对象时间过长或并发事务过多，若确认无法通过上述优化解决问题，建议等待现有事务释放后，再尝试新建事务对象。
      * 
      * 优先使用createTransaction，不再推荐使用beginTransaction。
      *

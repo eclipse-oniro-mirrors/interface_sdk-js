@@ -42,12 +42,12 @@ interface ColumnSplitInterface {
 
 /**
  * 设置子组件与上下分割线的距离。
- * 
- * > **说明：**
+ *
+ * >  **说明：**
  * >
  * > 与[RowSplit]{@link @global:RowSplit}相同，ColumnSplit的分割线可调整上下两侧子组件的高度，子组件的高度调整范围受其最大最小高度限制。
  * >
- * > 支持[clip]{@link CommonMethod#clip(value: boolean)}、[margin]{@link CommonMethod#margin}等通用属性，未设置clip属性时，其默认值为true。
+ * > 支持[clip]{@link CommonMethod#clip(value: boolean)}()、[margin]{@link CommonMethod#margin}()等通用属性，未设置[clip]{@link CommonMethod#clip(value: boolean)}属性时，其默认值为true。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -57,15 +57,10 @@ interface ColumnSplitInterface {
  */
 interface ColumnSplitDividerStyle {
   /**
-   * 子组件与其上方分割线的距离。可调整间距（如避免内容与分割线重叠、美化布局等场景）。
-   * 
-   * 默认值：0vp
-   * 
-   * 取值范围：不支持负值。
-   * 
-   * 非法值：按默认值处理，此时
-   * [getInspectorByKey()]{@link getInspectorByKey}
-   * 接口获取到的属性值为undefined。
+   * 子组件与其上方分割线的距离。可调整间距（如避免内容与分割线重叠、美化布局等场景）。<br/>
+   * 默认值：0vp<br/>
+   * 取值范围：不支持负值。<br/>
+   * 非法值：按默认值处理，此时[getInspectorByKey()]{@link getInspectorByKey}接口获取到的属性值为undefined。
    *
    * @default 0
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -77,15 +72,10 @@ interface ColumnSplitDividerStyle {
   startMargin?: Dimension;
 
   /**
-   * 子组件与其下方分割线的距离。可调整间距（如避免内容与分割线重叠、美化布局等场景）。
-   * 
-   * 默认值：0vp
-   * 
-   * 取值范围：不支持负值。
-   * 
-   * 非法值：按默认值处理，此时
-   * [getInspectorByKey()]{@link getInspectorByKey}
-   * 接口获取到的属性值为undefined。
+   * 子组件与其下方分割线的距离。可调整间距（如避免内容与分割线重叠、美化布局等场景）。<br/>
+   * 默认值：0vp<br/>
+   * 取值范围：不支持负值。<br/>
+   * 非法值：按默认值处理，此时[getInspectorByKey()]{@link getInspectorByKey}接口获取到的属性值为undefined。
    *
    * @default 0
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -111,16 +101,14 @@ interface ColumnSplitDividerStyle {
 declare class ColumnSplitAttribute extends CommonMethod<ColumnSplitAttribute> {
   /**
    * 设置分割线是否可拖拽。设置为true时，用户可拖动分割线调整相邻子组件高度；设置为false时，分割线不可拖动，子组件高度固定。
-   * 
-   * > **说明：**
-   * >
-   * > 初始化后，当动态修改[margin]{@link CommonMethod#margin}、[border]{@link CommonMethod#border}、
-   * > [padding]{@link CommonMethod#padding}通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。
    *
-   * @param { boolean } value - 分割线是否可拖动。设置为true时表示分割线可拖动，设置为false时表示分割线不可拖动。子组件的高度调整范围受其最大最小高度限制；当子组件尺寸大于相邻分割线间距时，不支持拖动
-   *     分割线。初始化后，当动态修改margin、border、padding通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。
-   *     <br>默认值：false 
-   *     <br>非法值：按默认值处理。
+   * >  **说明：**
+   * >
+   * > 初始化后，当动态修改[margin]{@link CommonMethod#margin}()、[border]{@link CommonMethod#border}()、[padding]{@link CommonMethod#padding}()通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。
+   *
+   * @param { boolean } value - 分割线是否可拖动。设置为true时表示分割线可拖动，设置为false时表示分割线不可拖动。子组件的高度调整范围受其最大最小高度限制；当子组件尺寸大于相邻分割线间距时，不支持拖动分割线。初始化后，当动态修改margin、border、padding通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。<br/>
+   *     默认值：false <br/>
+   *     非法值：按默认值处理。
    * @returns { ColumnSplitAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -136,7 +124,7 @@ declare class ColumnSplitAttribute extends CommonMethod<ColumnSplitAttribute> {
    *     endMargin（子组件与下方分割线的距离）。
    *     <br>默认值：null。当设置为null时，分割线与子组件的距离为0vp。
    *     <br>非法值：按默认值处理。
-   * @returns { ColumnSplitAttribute } the attribute of the ColumnSplit
+   * @returns { ColumnSplitAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
