@@ -113,7 +113,7 @@ declare enum FocusScrollMode {
 }
 
 /**
- * [focusScrollAlign]{@link ScrollableCommonMethod#focusScrollAlign(align: ScrollAlign | undefined, options?: FocusScrollOptions)}属性的参数对象，用于设置走焦滚动模式。
+ * [focusScrollAlign]{@link ScrollableCommonMethod#focusScrollAlign}属性的参数对象，用于设置走焦滚动模式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @systemapi
