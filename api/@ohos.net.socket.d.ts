@@ -116,6 +116,7 @@ declare namespace socket {
    * @throws { BusinessError } 2300002 - System internal error.
    * @throws { BusinessError } 2303601 - Invalid socket FD.
    * @throws { BusinessError } 2303602 - Socket is not connected.
+   * @throws { BusinessError } 2303603 - SSL server hostname verification failed. [since 26.1.0]
    * @syscap SystemCapability.Communication.NetStack
    * @crossplatform [since 24]
    * @since 12 dynamic
