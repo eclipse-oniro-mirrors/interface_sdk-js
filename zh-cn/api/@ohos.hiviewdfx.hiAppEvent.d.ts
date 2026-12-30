@@ -1892,7 +1892,7 @@ declare namespace hiAppEvent {
   }
 
   /**
-   * 滑动卡顿事件配置策略。
+   * 滑动丢帧事件配置策略。
    *
    * @syscap SystemCapability.HiviewDFX.HiAppEvent
    * @FaAndStageModel
@@ -1901,7 +1901,7 @@ declare namespace hiAppEvent {
    */
   interface ScrollJankPolicy {
     /**
-      * 滑动卡顿检测上报阈值。
+      * 滑动丢帧检测上报阈值。
       * 单位为：毫秒。取值范围：[33,500]。默认值：50。超过取值范围无法生效，会继承上一次设置的值。若无上一次，则为默认值50。
       *
       * @syscap SystemCapability.HiviewDFX.HiAppEvent
@@ -1982,7 +1982,7 @@ declare namespace hiAppEvent {
     addressSanitizerPolicy?: AddressSanitizerPolicy;
 
     /**
-     * 滑动卡顿事件配置策略。
+     * 滑动丢帧事件配置策略。
      *
      * @syscap SystemCapability.HiviewDFX.HiAppEvent
      * @FaAndStageModel
