@@ -91,3 +91,67 @@ declare interface ScrollSnapOffsetProvider {
    */
   calculateSnapOffset(velocity: number): number;
 }
+
+/**
+ * Defines whether to align to the specified position when focus moves.
+ * In the when-needed mode, the scrollable component checks whether the focus reveal target is within the effective
+ * visible area. For example, when a button is close to the list edge, the button itself can be fully displayed, but
+ * the focus frame may not be fully displayed. Therefore, the scrollable component determines the effective visible
+ * area as follows:
+ * - Reserve 5 vp at the start and end of the content area to fully display the focus frame. If contentStartOffset or
+ *   contentEndOffset is set, each end uses the larger of the offset that takes effect at that end and 5 vp. The two
+ *   values are not added together.
+ * - For a list item in a ListItemGroup, also exclude the area currently covered by a sticky header or sticky footer.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 dynamic
+ */
+declare enum FocusScrollMode {
+  /**
+   * When-needed mode. If the focus reveal target is completely within the effective visible area, no scrolling is
+   * performed. If the length of the focus reveal target along the scrolling direction is greater than the effective
+   * visible area and the target already covers the entire area, no scrolling is performed either. In other cases, the
+   * target is aligned according to the specified focus scroll alignment.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  WHEN_NEEDED = 0,
+
+  /**
+   * Always mode. On each focus move, the target is aligned according to the specified focus scroll alignment even if
+   * the focus reveal target is completely visible. If the target is already at the specified alignment position, no
+   * scrolling is performed.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  ALWAYS = 1
+}
+
+/**
+ * Parameter object of the [focusScrollAlign]{@link ScrollableCommonMethod#focusScrollAlign} attribute, used to set the focus scroll mode.
+ *
+ * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @systemapi
+ * @stagemodelonly
+ * @since 26.1.0 dynamic
+ */
+declare interface FocusScrollOptions {
+  /**
+   * Focus scroll mode. If this parameter is not set, or undefined or an invalid value is passed, the default value
+   * FocusScrollMode.WHEN_NEEDED is used.
+   *
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic
+   */
+  mode?: FocusScrollMode;
+}
