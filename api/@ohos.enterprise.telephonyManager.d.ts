@@ -176,8 +176,7 @@ declare namespace telephonyManager {
    *     and **TRUST_LIST** indicates a trustlist.
    * @param { Array<string> } numbers - Call number list. Currently, only full number matching is supported. In versions
    *     earlier than API 26.1.0, the total length of the array cannot exceed 1000. For example, if there are 100 numbers in
-   *     the allowed list, a maximum of 900 numbers can be added through this API.In API 26.1.0 and later versions, 
-   *     there is no upper limit on the total length of the array.
+   *     the allowed list, a maximum of 900 numbers can be added through this API. In API 26.1.0 and later versions, the number of call numbers added in a single call cannot exceed 5000, and the total number of call numbers in the policy cannot exceed 50000.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200010 - A conflict policy has been configured.
@@ -210,7 +209,7 @@ declare namespace telephonyManager {
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
    * @param { Array<string> } numbers - List of call numbers to remove. In versions earlier than API 26.1.0, the total
-   *     length of the array must not exceed 1000. In API 26.1.0 and later versions, there is no upper limit on the total length of the array.
+   *     length of the array must not exceed 1000. In API 26.1.0 and later versions,the number of call numbers removed in a single call cannot exceed 5000, and the total number of call numbers in the policy cannot exceed 50000.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
@@ -292,8 +291,7 @@ declare namespace telephonyManager {
    *     and **TRUST_LIST** indicates a trustlist.
    * @param { Array<string> } numbers - Call number list. Currently, only full number matching is supported. In versions
    *     earlier than API 26.1.0, the total array length cannot exceed 1000. For example, if 100 numbers exist in the
-   *     allowed list, a maximum of 900 numbers can be added through this API. For API 26.1.0 and later versions, 
-   *     there is no upper limit on the total length of the array.
+   *     allowed list, a maximum of 900 numbers can be added through this API. For API 26.1.0 and later versions, the number of call numbers added in a single call cannot exceed 5000, and the total number of call numbers in the policy cannot exceed 50000.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200010 - A conflict policy has been configured.
@@ -326,7 +324,7 @@ declare namespace telephonyManager {
    * @param { adminManager.Policy } policy - Policy for trustlist or blocklist. **BLOCK_LIST** indicates a blocklist,
    *     and **TRUST_LIST** indicates a trustlist.
    * @param { Array<string> } numbers - List of call numbers to remove. In versions earlier than API 26.1.0, the total
-   *     length of the array must not exceed 1000. In API 26.1.0 and later versions, there is no upper limit on the total length of the array.
+   *     length of the array must not exceed 1000. In API 26.1.0 and later versions, the number of call numbers removed in a single call cannot exceed 5000, and the total number of call numbers in the policy cannot exceed 50000.
    * @throws { BusinessError } 9200001 - The application is not an administrator application of the device.
    * @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device.
    * @throws { BusinessError } 9200012 - Parameter verification failed.
