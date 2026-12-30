@@ -35,8 +35,10 @@ declare namespace avMusicTemplate {
    *
    * @param { AVMusicTemplateType } accessType - type of access, default is 'smartCar'
    * @returns { AVMusicTemplate } an AVMusicTemplate instance
-   * @throws { BusinessError } 801 - Capability not supported.function createAVMusicTemplate
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @throws { BusinessError } 35000001 - Failed to create the AVMusicTemplate.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @stagemodelonly
@@ -50,10 +52,13 @@ declare namespace avMusicTemplate {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId - sessionId of the AVMusicTemplate instance
    * @returns { AVMusicTemplateController } a controller instance
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function createAVMusicTemplateController
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @throws { BusinessError } 35000002 - Failed to create the AVMusicTemplate controller.
    * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -69,10 +74,13 @@ declare namespace avMusicTemplate {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { int } [userId] - user id
    * @returns { AVMusicTemplateDescriptor[] } an AVMusicTemplate descriptor array
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function getAllAVMusicTemplateDescriptors
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -85,10 +93,13 @@ declare namespace avMusicTemplate {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<AVMusicTemplateDescriptor> } callback - Used to handle 'sessionCreate' command
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function onAVMusicTemplateCreate
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -101,10 +112,13 @@ declare namespace avMusicTemplate {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<AVMusicTemplateDescriptor> } [callback] - Used to handle 'sessionCreate' command
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function offAVMusicTemplateCreate
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -117,10 +131,13 @@ declare namespace avMusicTemplate {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<AVMusicTemplateDescriptor> } callback - Used to handle 'sessionDestroy' command
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function onAVMusicTemplateDestroy
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -133,10 +150,13 @@ declare namespace avMusicTemplate {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<AVMusicTemplateDescriptor> } [callback] - Used to handle 'sessionDestroy' command
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function offAVMusicTemplateDestroy
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -537,7 +557,10 @@ declare namespace avMusicTemplate {
      * Start media center template interface.
      *
      * @returns { Promise<OperResult> } (OperResult) returned through promise
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
      * @stagemodelonly
      * @since 23 dynamic&static
@@ -548,8 +571,10 @@ declare namespace avMusicTemplate {
      * Register query main tabs callback.
      *
      * @param { QueryMainTabsEvent } callback - The callback used to handle ('queryMainTabs') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMainTabs
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -562,8 +587,10 @@ declare namespace avMusicTemplate {
      * Unregister query main tabs callback.
      *
      * @param { QueryMainTabsEvent } [callback] - The callback used to handle ('queryMainTabs') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMainTabs
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -576,8 +603,10 @@ declare namespace avMusicTemplate {
      * Register query media tab content callback.
      *
      * @param { QueryMediaTabContentEvent } callback - The callback used to handle ('queryMediaTabContent') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMediaTabContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -590,8 +619,10 @@ declare namespace avMusicTemplate {
      * Unregister query media tab content callback.
      *
      * @param { QueryMediaTabContentEvent } [callback] - The callback used to handle ('queryMediaTabContent') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMediaTabContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -604,8 +635,10 @@ declare namespace avMusicTemplate {
      * Register query media entity callback.
      *
      * @param { QueryMediaEntityEvent } callback - The callback used to handle ('queryMediaEntity') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -618,8 +651,10 @@ declare namespace avMusicTemplate {
      * Unregister query media entity callback.
      *
      * @param { QueryMediaEntityEvent } [callback] - The callback used to handle ('queryMediaEntity') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -632,8 +667,10 @@ declare namespace avMusicTemplate {
      * Register query compilation callback.
      *
      * @param { QueryCompilationEvent } callback - The callback used to handle ('queryCompilation') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryCompilation
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -646,8 +683,10 @@ declare namespace avMusicTemplate {
      * Unregister query compilation callback.
      *
      * @param { QueryCompilationEvent } [callback] - The callback used to handle ('queryCompilation') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryCompilation
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -660,8 +699,10 @@ declare namespace avMusicTemplate {
      * Register query playlist callback.
      *
      * @param { QueryPlaylistEvent } callback - The callback used to handle ('queryPlaylist') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryPlaylist
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -674,8 +715,10 @@ declare namespace avMusicTemplate {
      * Unregister query playlist callback.
      *
      * @param { QueryPlaylistEvent } [callback] - The callback used to handle ('queryPlaylist') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryPlaylist
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -688,8 +731,10 @@ declare namespace avMusicTemplate {
      * Register query current single callback.
      *
      * @param { QueryCurrentSingleEvent } callback - The callback used to handle ('queryCurrentSingle') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryCurrentSingle
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -702,8 +747,10 @@ declare namespace avMusicTemplate {
      * Unregister query current single callback.
      *
      * @param { QueryCurrentSingleEvent } [callback] - The callback used to handle ('queryCurrentSingle') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryCurrentSingle
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -716,8 +763,10 @@ declare namespace avMusicTemplate {
      * Register query compilation by keyword callback.
      *
      * @param { QueryCompilationByKeywordEvent } callback - The callback used to handle ('queryCompilationByKeyword') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryCompilationByKeyword
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -731,8 +780,10 @@ declare namespace avMusicTemplate {
      *
      * @param { QueryCompilationByKeywordEvent } [callback] - The callback used to
      *     handle ('queryCompilationByKeyword') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryCompilationByKeyword
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -745,8 +796,10 @@ declare namespace avMusicTemplate {
      * Register query media entity by keyword callback.
      *
      * @param { QueryMediaEntityByKeywordEvent } callback - The callback used to handle ('queryMediaEntityByKeyword') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMediaEntityByKeyword
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -760,8 +813,10 @@ declare namespace avMusicTemplate {
      *
      * @param { QueryMediaEntityByKeywordEvent } [callback] - The callback used to
      *     handle ('queryMediaEntityByKeyword') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMediaEntityByKeyword
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -775,8 +830,10 @@ declare namespace avMusicTemplate {
      *
      * @param { QueryRecommendMediaEntityListEvent } callback - The callback used to
      *     handle ('queryRecommendMediaEntityList') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryRecommendMediaEntityList
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -790,8 +847,10 @@ declare namespace avMusicTemplate {
      *
      * @param { QueryRecommendMediaEntityListEvent } [callback]
      *     - The callback used to handle ('queryRecommendMediaEntityList') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryRecommendMediaEntityList
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -804,8 +863,10 @@ declare namespace avMusicTemplate {
      * Register query hot words callback.
      *
      * @param { QueryHotWordsEvent } callback - The callback used to handle ('queryHotWords') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryHotWords
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -818,8 +879,10 @@ declare namespace avMusicTemplate {
      * Unregister query hot words callback.
      *
      * @param { QueryHotWordsEvent } [callback] - The callback used to handle ('queryHotWords') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryHotWords
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -832,8 +895,10 @@ declare namespace avMusicTemplate {
      * Register query search history callback.
      *
      * @param { QuerySearchHistoryEvent } callback - The callback used to handle ('querySearchHistory') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQuerySearchHistory
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -846,8 +911,10 @@ declare namespace avMusicTemplate {
      * Unregister query search history callback.
      *
      * @param { QuerySearchHistoryEvent } [callback] - The callback used to handle ('querySearchHistory') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQuerySearchHistory
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -860,8 +927,10 @@ declare namespace avMusicTemplate {
      * Register clear search history callback.
      *
      * @param { ClearSearchHistoryEvent } callback - The callback used to handle ('clearSearchHistory') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onClearSearchHistory
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -874,8 +943,10 @@ declare namespace avMusicTemplate {
      * Unregister clear search history callback.
      *
      * @param { ClearSearchHistoryEvent } [callback] - The callback used to handle ('clearSearchHistory') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offClearSearchHistory
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -888,8 +959,10 @@ declare namespace avMusicTemplate {
      * Register login callback.
      *
      * @param { LoginEvent } callback - The callback used to handle ('login') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onLogin
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -902,8 +975,10 @@ declare namespace avMusicTemplate {
      * Unregister login callback.
      *
      * @param { LoginEvent } [callback] - The callback used to handle ('login') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offLogin
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -916,8 +991,10 @@ declare namespace avMusicTemplate {
      * Register request dialog info callback.
      *
      * @param { RequestDialogInfoEvent } callback - The callback used to handle ('requestDialogInfo') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onRequestDialogInfo
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -930,8 +1007,10 @@ declare namespace avMusicTemplate {
      * Unregister request dialog info callback.
      *
      * @param { RequestDialogInfoEvent } [callback] - The callback used to handle ('requestDialogInfo') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offRequestDialogInfo
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -944,8 +1023,10 @@ declare namespace avMusicTemplate {
      * Register handle member purchase callback.
      *
      * @param { HandleMemberPurchaseEvent } callback - The callback used to handle ('handleMemberPurchase') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onHandleMemberPurchase
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -958,8 +1039,10 @@ declare namespace avMusicTemplate {
      * Unregister handle member purchase callback.
      *
      * @param { HandleMemberPurchaseEvent } [callback] - The callback used to handle ('handleMemberPurchase') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offHandleMemberPurchase
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -972,8 +1055,10 @@ declare namespace avMusicTemplate {
      * Register query member purchase callback.
      *
      * @param { QueryMemberPurchaseEvent } callback - The callback used to handle ('queryMemberPurchase') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMemberPurchase
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -986,8 +1071,10 @@ declare namespace avMusicTemplate {
      * Unregister query member purchase callback.
      *
      * @param { QueryMemberPurchaseEvent } [callback] - The callback used to handle ('queryMemberPurchase') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMemberPurchase
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1000,8 +1087,10 @@ declare namespace avMusicTemplate {
      * Register query custom content callback.
      *
      * @param { QueryCustomContentEvent } callback - The callback used to handle ('queryCustomContent') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryCustomContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1014,8 +1103,10 @@ declare namespace avMusicTemplate {
      * Unregister query custom content callback.
      *
      * @param { QueryCustomContentEvent } [callback] - The callback used to handle ('queryCustomContent') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryCustomContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1028,8 +1119,10 @@ declare namespace avMusicTemplate {
      * Register download media entity callback.
      *
      * @param { DownloadMediaEntityEvent } callback - The callback used to handle ('downloadMediaEntity') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onDownloadMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1042,8 +1135,10 @@ declare namespace avMusicTemplate {
      * Unregister download media entity callback.
      *
      * @param { DownloadMediaEntityEvent } [callback] - The callback used to handle ('downloadMediaEntity') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offDownloadMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1056,8 +1151,10 @@ declare namespace avMusicTemplate {
      * Register settings change callback.
      *
      * @param { SettingsChangeEvent } callback - The callback used to handle ('settingsChange') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onSettingsChange
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1070,8 +1167,10 @@ declare namespace avMusicTemplate {
      * Unregister settings change callback.
      *
      * @param { SettingsChangeEvent } [callback] - The callback used to handle ('settingsChange') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offSettingsChange
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1084,8 +1183,10 @@ declare namespace avMusicTemplate {
      * Register problem and advice callback.
      *
      * @param { ProblemAndAdviceEvent } callback - The callback used to handle ('problemAndAdvice') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onProblemAndAdvice
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1098,8 +1199,10 @@ declare namespace avMusicTemplate {
      * Unregister problem and advice callback.
      *
      * @param { ProblemAndAdviceEvent } [callback] - The callback used to handle ('problemAndAdvice') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offProblemAndAdvice
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1112,8 +1215,10 @@ declare namespace avMusicTemplate {
      * Register play for search callback.
      *
      * @param { PlayForSearchEvent } callback - The callback used to handle ('playForSearch') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onPlayForSearch
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1126,8 +1231,10 @@ declare namespace avMusicTemplate {
      * Unregister play for search callback.
      *
      * @param { PlayForSearchEvent } [callback] - The callback used to handle ('playForSearch') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offPlayForSearch
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1140,8 +1247,10 @@ declare namespace avMusicTemplate {
      * Register execute action callback.
      *
      * @param { ExecuteActionEvent } callback - The callback used to handle ('executeAction') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onExecuteAction
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1154,8 +1263,10 @@ declare namespace avMusicTemplate {
      * Unregister execute action callback.
      *
      * @param { ExecuteActionEvent } [callback] - The callback used to handle ('executeAction') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offExecuteAction
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1168,8 +1279,10 @@ declare namespace avMusicTemplate {
      * Register play media entity callback.
      *
      * @param { PlayMediaEntityEvent } callback - The callback used to handle ('playMediaEntity') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onPlayMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1182,8 +1295,10 @@ declare namespace avMusicTemplate {
      * Unregister play media entity callback.
      *
      * @param { PlayMediaEntityEvent } [callback] - The callback used to handle ('playMediaEntity') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offPlayMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1196,8 +1311,10 @@ declare namespace avMusicTemplate {
      * Register favorite media entity callback.
      *
      * @param { FavoriteMediaEntityEvent } callback - The callback used to handle ('favoriteMediaEntity') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onFavoriteMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1210,8 +1327,10 @@ declare namespace avMusicTemplate {
      * Unregister favorite media entity callback.
      *
      * @param { FavoriteMediaEntityEvent } [callback] - The callback used to handle ('favoriteMediaEntity') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offFavoriteMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1224,8 +1343,10 @@ declare namespace avMusicTemplate {
      * Register custom command callback.
      *
      * @param { CustomCommandEvent } callback - The callback used to handle ('sendCustomCommand') event.
-     * @throws { BusinessError } 801 - Capability not supported.function onCustomCommand
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1238,8 +1359,10 @@ declare namespace avMusicTemplate {
      * Unregister custom command callback.
      *
      * @param { CustomCommandEvent } [callback] - The callback used to handle ('sendCustomCommand') event.
-     * @throws { BusinessError } 801 - Capability not supported.function offCustomCommand
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1253,8 +1376,10 @@ declare namespace avMusicTemplate {
      *
      * @param { UserInfo } userInfo - user information
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setUserInfo
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1269,8 +1394,10 @@ declare namespace avMusicTemplate {
      * @param { DialogControlType } type - dialog control type
      * @param { DialogInfo } dialogInfo - dialog information
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setDialogCommand
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1284,8 +1411,10 @@ declare namespace avMusicTemplate {
      *
      * @param { Single } single - single information
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setCurrentSingle
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1299,8 +1428,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MediaEntity[] } entities - media resource information
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setMediaEntities
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1315,8 +1446,10 @@ declare namespace avMusicTemplate {
      * @param { string } tabId - tab page id
      * @param { MediaTabContent } tabContent - tab page content
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setTabContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1330,8 +1463,10 @@ declare namespace avMusicTemplate {
      *
      * @param { PageMediaEntity } playlist - play list information
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setPlaylist
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1345,8 +1480,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MediaEntity } single - single information
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setDownloadMediaEntityStatus
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1362,8 +1499,10 @@ declare namespace avMusicTemplate {
      * @param { CustomType } customType - custom type
      * @param { CustomElement } customElement - custom element
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setCustomElements
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1378,8 +1517,10 @@ declare namespace avMusicTemplate {
      *
      * @param { SettingItem[] } settingItems - setting items
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function setSettings
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1394,8 +1535,10 @@ declare namespace avMusicTemplate {
      * @param { string } actionType - action type
      * @param { string } params - params value
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function reportExecuteAction
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1409,7 +1552,10 @@ declare namespace avMusicTemplate {
      *
      * @param { WantAgent } want - ability info
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1422,8 +1568,10 @@ declare namespace avMusicTemplate {
      * Destroy the AVMusicTemplate instance.
      *
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - Capability not supported.function destroy
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
      * @stagemodelonly
      * @since 23 dynamic&static
@@ -1464,7 +1612,10 @@ declare namespace avMusicTemplate {
      * Query main tabs.
      *
      * @returns { Promise<MediaTab[]> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1479,7 +1630,10 @@ declare namespace avMusicTemplate {
      *
      * @param { string } tabId - tab id
      * @returns { Promise<MediaTabContent> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1494,7 +1648,10 @@ declare namespace avMusicTemplate {
      *
      * @param { QueryMediaEntityParam } params - query params
      * @returns { Promise<PageMediaEntity> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1510,7 +1667,10 @@ declare namespace avMusicTemplate {
      * @param { string } compilationId - compilation id
      * @param { int } pageIndex - page index
      * @returns { Promise<PageMediaEntity> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1526,7 +1686,10 @@ declare namespace avMusicTemplate {
      * @param { int } pageIndex - page index
      * @param { Sort } sort - sort type
      * @returns { Promise<PageMediaEntity> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1540,7 +1703,10 @@ declare namespace avMusicTemplate {
      * Query current single.
      *
      * @returns { Promise<Single> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1555,7 +1721,10 @@ declare namespace avMusicTemplate {
      *
      * @param { string } keyword - keyword
      * @returns { Promise<Compilation[]> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1572,7 +1741,10 @@ declare namespace avMusicTemplate {
      * @param { EntityType } searchType - search type
      * @param { int } pageIndex - page index
      * @returns { Promise<PageMediaEntity> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1586,7 +1758,10 @@ declare namespace avMusicTemplate {
      * Query recommend media entity list.
      *
      * @returns { Promise<MediaEntity[]> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1600,7 +1775,10 @@ declare namespace avMusicTemplate {
      * Query hot words.
      *
      * @returns { Promise<string[]> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1614,7 +1792,10 @@ declare namespace avMusicTemplate {
      * Query search history.
      *
      * @returns { Promise<string[]> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1628,7 +1809,10 @@ declare namespace avMusicTemplate {
      * Clear search history.
      *
      * @returns { Promise<OperResult> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1643,7 +1827,10 @@ declare namespace avMusicTemplate {
      *
      * @param { SettingItem } settingItem - setting item
      * @returns { Promise<SettingItem> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1658,7 +1845,10 @@ declare namespace avMusicTemplate {
      *
      * @param { string } advice - advice
      * @returns { Promise<OperResult> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1674,7 +1864,10 @@ declare namespace avMusicTemplate {
      * @param { LoginType } controlType - control type
      * @param { string } [id] - id
      * @returns { Promise<QrCodeInfo[]> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1690,7 +1883,10 @@ declare namespace avMusicTemplate {
      * @param { DialogActionType } actionType - action type
      * @param { DialogActionInfo } [actionInfo] - action info
      * @returns { Promise<DialogInfo> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1705,7 +1901,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MemberPurchaseInfo } info - info
      * @returns { Promise<DialogInfo> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1720,7 +1919,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MemberPurchaseType } memberPurchaseType - memberPurchase type
      * @returns { Promise<MemberPurchaseInfo[]> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1735,7 +1937,10 @@ declare namespace avMusicTemplate {
      *
      * @param { CustomType[] } queryType - query type
      * @returns { Promise<CustomElement> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1751,7 +1956,10 @@ declare namespace avMusicTemplate {
      * @param { DownloadControlType } controlType - control type
      * @param { MediaEntity } mediaEntity - media entity
      * @returns { Promise<OperResult> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1767,7 +1975,10 @@ declare namespace avMusicTemplate {
      * @param { SearchPlayInfoType } command - command
      * @param { SearchPlayInfo } args - args
      * @returns { Promise<OperResult> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1783,7 +1994,10 @@ declare namespace avMusicTemplate {
      * @param { string } actionType - action type
      * @param { string } params - params
      * @returns { Promise<string> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1798,7 +2012,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MediaEntity } mediaEntity - media entity
      * @returns { Promise<void> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1814,7 +2031,10 @@ declare namespace avMusicTemplate {
      * @param { MediaFavoriteType } actionType - action type
      * @param { MediaEntity } mediaEntity - media entity
      * @returns { Promise<OperResult> } Promise for the result
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1843,7 +2063,10 @@ declare namespace avMusicTemplate {
      * Register report user info callback.
      *
      * @param { Callback<UserInfo> } callback - The callback used to handle ('reportUserInfo') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1856,7 +2079,10 @@ declare namespace avMusicTemplate {
      * Unregister report user info callback.
      *
      * @param { Callback<UserInfo> } [callback] - The callback used to handle ('reportUserInfo') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1869,7 +2095,10 @@ declare namespace avMusicTemplate {
      * Register report dialog command callback.
      *
      * @param { ReportDialogCommandEvent } callback - The callback used to handle ('reportDialogCommand') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1882,7 +2111,10 @@ declare namespace avMusicTemplate {
      * Unregister report dialog command callback.
      *
      * @param { ReportDialogCommandEvent } [callback] - The callback used to handle ('reportDialogCommand') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1895,7 +2127,10 @@ declare namespace avMusicTemplate {
      * Register report current single callback.
      *
      * @param { Callback<Single> } callback - The callback used to handle ('reportCurrentSingle') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1908,7 +2143,10 @@ declare namespace avMusicTemplate {
      * Unregister report current single callback.
      *
      * @param { Callback<Single> } [callback] - The callback used to handle ('reportCurrentSingle') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1921,7 +2159,10 @@ declare namespace avMusicTemplate {
      * Register report media entities change callback.
      *
      * @param { Callback<MediaEntity[]> } callback - The callback used to handle ('reportMediaEntitiesChange') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1934,7 +2175,10 @@ declare namespace avMusicTemplate {
      * Unregister report media entities change callback.
      *
      * @param { Callback<MediaEntity[]> } [callback] - The callback used to handle ('reportMediaEntitiesChange') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1947,7 +2191,10 @@ declare namespace avMusicTemplate {
      * Register report tab content callback.
      *
      * @param { ReportTabContentEvent } callback - The callback used to handle ('reportTabContent') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1960,7 +2207,10 @@ declare namespace avMusicTemplate {
      * Unregister report tab content callback.
      *
      * @param { ReportTabContentEvent } [callback] - The callback used to handle ('reportTabContent') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1973,7 +2223,10 @@ declare namespace avMusicTemplate {
      * Register report playlist callback.
      *
      * @param { Callback<PageMediaEntity> } callback - The callback used to handle ('reportPlaylist') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1986,7 +2239,10 @@ declare namespace avMusicTemplate {
      * Unregister report playlist callback.
      *
      * @param { Callback<PageMediaEntity> } [callback] - The callback used to handle ('reportPlaylist') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2000,7 +2256,10 @@ declare namespace avMusicTemplate {
      *
      * @param { Callback<MediaEntity> } callback - The callback
      *     used to handle ('reportDownloadMediaEntityStatus') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2014,7 +2273,10 @@ declare namespace avMusicTemplate {
      *
      * @param { Callback<MediaEntity> } [callback] - The callback
      *     used to handle ('reportDownloadMediaEntityStatus') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2028,7 +2290,10 @@ declare namespace avMusicTemplate {
      *
      * @param { ReportCustomElementsChangeEvent } callback - The callback
      *     used to handle ('reportCustomElementsChange') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2042,7 +2307,10 @@ declare namespace avMusicTemplate {
      *
      * @param { ReportCustomElementsChangeEvent } [callback] - The callback
      *     used to handle ('reportCustomElementsChange') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2055,7 +2323,10 @@ declare namespace avMusicTemplate {
      * Register report settings callback.
      *
      * @param { Callback<SettingItem[]> } callback - The callback used to handle ('reportSettings') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2068,7 +2339,10 @@ declare namespace avMusicTemplate {
      * Unregister report settings callback.
      *
      * @param { Callback<SettingItem[]> } [callback] - The callback used to handle ('reportSettings') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2081,7 +2355,10 @@ declare namespace avMusicTemplate {
      * Register report execute action callback.
      *
      * @param { ReportExecuteActionEvent } callback - The callback used to handle ('reportExecuteAction') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2094,7 +2371,10 @@ declare namespace avMusicTemplate {
      * Unregister report execute action callback.
      *
      * @param { ReportExecuteActionEvent } [callback] - The callback used to handle ('reportExecuteAction') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2107,7 +2387,10 @@ declare namespace avMusicTemplate {
      * Register report extension ability callback.
      *
      * @param { ReportExecuteAbilityEvent } callback - The callback used to handle ('setExtensionAbility') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2120,7 +2403,10 @@ declare namespace avMusicTemplate {
      * Unregister report extension ability callback.
      *
      * @param { ReportExecuteAbilityEvent } [callback] - The callback used to handle ('setExtensionAbility') event.
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2133,7 +2419,10 @@ declare namespace avMusicTemplate {
      * Destroy the controller.
      *
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
      * @stagemodelonly
      * @since 23 dynamic&static
