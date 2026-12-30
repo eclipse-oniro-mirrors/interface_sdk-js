@@ -136,7 +136,7 @@ declare enum FocusScrollMode {
 }
 
 /**
- * Parameter object of the [focusScrollAlign]{@link ScrollableCommonMethod#focusScrollAlign} attribute, used to set the focus scroll mode.
+ * Parameter object of the [focusScrollAlign]{@link ScrollableCommonMethod#focusScrollAlign(align: ScrollAlign | undefined, options?: FocusScrollOptions)} attribute, used to set the focus scroll mode.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @systemapi
