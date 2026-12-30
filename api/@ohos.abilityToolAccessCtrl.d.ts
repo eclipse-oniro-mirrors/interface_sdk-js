@@ -12,9 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /**
- * @file Tool Access Control Management
+ * @file Tool Access Control
  * @kit AbilityKit
  */
 
@@ -1224,6 +1223,10 @@ declare namespace abilityToolAccessCtrl {
    *     permission status information and ticket character string.
    * @throws { BusinessError } 201 - Permission verification failed.
    *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   * <br>1. The hardware does not support the capability.
+   * <br>2. The chip does not support the capability.
+   * <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 24010000 - Invalid parameter. TicketExpireTime exceeds 60s, etc.
    * @throws { BusinessError } 24010001 - Service is abnormal. Possible cause: IPC failed.
    * @throws { BusinessError } 24010002 - Common internal error. Possible cause: dependent service unavailable,
