@@ -449,9 +449,9 @@ declare namespace avSession {
    *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
-   *     <br>1.The hardware does not support the capability;
-   *     <br>2.The chip does not support the capability;
-   *     <br>3.A dependent service feature is not supported.
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 6700101 - Session service is not running.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -4381,8 +4381,9 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws {BusinessError} 6600101 - Session service exception.
-     * @throws {BusinessError} 6600109 - The remote connection is not established.
+     * @throws { BusinessError } 6600101 - Session service exception.
+     * @throws { BusinessError } 6600103 - The session controller does not exist.
+     * @throws { BusinessError } 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
