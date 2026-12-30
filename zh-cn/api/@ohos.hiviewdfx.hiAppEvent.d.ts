@@ -1902,7 +1902,7 @@ declare namespace hiAppEvent {
   interface ScrollJankPolicy {
     /**
       * 滑动丢帧检测上报阈值。
-      * 单位为：毫秒。取值范围：[33,500]。默认值：50。超过取值范围无法生效，会继承上一次设置的值。若无上一次，则为默认值50。
+      * 单位：ms。取值范围：[33, 500]。默认值：50。超出取值范围无法生效，会继承上一次设置的值。若无上一次，则为默认值50。
       *
       * @syscap SystemCapability.HiviewDFX.HiAppEvent
       * @FaAndStageModel
