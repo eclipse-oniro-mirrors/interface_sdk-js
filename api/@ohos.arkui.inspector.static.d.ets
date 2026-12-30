@@ -157,10 +157,17 @@ declare namespace inspector {
   }
 
   /**
-   * Obtains all attributes of the component with the specified ID.
+   * Obtains all attributes of the component with the specified ID, excluding the information about child
+   * components.
+   *
+   * This API is intended for application testing purposes only. It is recommended that you call this API after
+   * application startup and layout completion. The API requires significant processing time. Avoid using it.
    *
    * @param { string } id - ID of the component whose attributes are to be obtained.
-   * @returns { string }
+   * @returns { string } JSON string of the component attribute list.<br>**Note:**<br>The string information contains
+   *     the tag and ID of the component, the position information (coordinates relative to the upper left corner of
+   *     the window), and the attribute information contained in the component (for test inspection). For the meaning
+   *     of each field in the component, see the return value description of getInspectorInfo.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static
@@ -169,9 +176,13 @@ declare namespace inspector {
   function getInspectorByKey(id: string): string;
 
   /**
-   * Get components tree.
+   * Obtains the component tree and component attributes.
    *
-   * @returns { RecordData }
+   * This API is intended for application testing purposes only. It is recommended that you call this API after
+   * application startup and layout completion. The API requires significant processing time. Avoid using it.
+   *
+   * @returns { RecordData } JSON object of the component tree and component attribute list. For details about each
+   *     field in the component, see the return value description of getInspectorInfo.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @since 23 static

@@ -378,62 +378,28 @@ export declare function clearTimeout(timeoutID?: number): void;
 export declare function canIUse(syscap: string): boolean;
 
 /**
- * 根据id获取组件的所有属性。
+ * 根据id获取组件的所有属性，不包括子组件信息。
+ * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
  *
- * @param { string } id - ID为声明组件时通过id或者key方法传入的参数。
- * @returns { string }
+ * @param { string } id - 要获取属性的组件的id。
+ * @returns { string } 组件属性列表的JSON字符串。<br>**说明：**<br>字符串信息包含组件的tag、id、位置信息（相对于窗口左上角的坐标）以及用于测试检查的组件所包含的相关属性信息。组件中每个字段的含义请参考getInspectorInfo的返回值说明。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @since 9
- * @test
- */
-/**
- * 根据id获取组件的所有属性。
- *
- * @param { string } id - ID为声明组件时通过id或者key方法传入的参数。
- * @returns { string }
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @since 10
- * @test
- */
-/**
- * 根据id获取组件的所有属性。
- *
- * @param { string } id - ID为声明组件时通过id或者key方法传入的参数。
- * @returns { string }
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @atomicservice
- * @since 11 dynamic
+ * @crossplatform [since 10]
+ * @atomicservice [since 11]
+ * @since 9 dynamic
  * @test
  */
 export declare function getInspectorByKey(id: string): string;
 
 /**
- * 获取当前组件树。
+ * 获取组件树及组件属性。
+ * 此接口仅用于对应用的测试，使用时建议等应用启动且布局完成后再调用此接口。由于耗时长，不建议使用。
  *
- * @returns { Object }
+ * @returns { Object } 组件树及组件属性列表的JSON对象。组件中每个字段的含义请参考getInspectorInfo的返回值说明。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @since 9
- * @test
- */
-/**
- * 获取当前组件树。
- *
- * @returns { Object }
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @since 10
- * @test
- */
-/**
- * 获取当前组件树。
- *
- * @returns { Object }
- * @syscap SystemCapability.ArkUI.ArkUI.Full
- * @crossplatform
- * @atomicservice
- * @since 11 dynamic
+ * @crossplatform [since 10]
+ * @atomicservice [since 11]
+ * @since 9 dynamic
  * @test
  */
 export declare function getInspectorTree(): Object;

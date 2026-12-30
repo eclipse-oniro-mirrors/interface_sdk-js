@@ -13985,15 +13985,23 @@ export declare interface CommonMethod {
     /**
      * Sets an accessibility virtual child node. For custom drawing components, a **CustomBuilder** is passed, which is
      * <br>used to provide accessibility information. The components within the **CustomBuilder** are only used for layout
-     * <br>and not for display.
+     * <br>and not for display. For example, when using the canvas component **Canvas**, you can set placeholder
+     * <br>components with matching positions and sizes through virtual nodes, so that the accessibility service can
+     * <br>identify the self-drawn information of the corresponding area.
      *
-     * @param { CustomBuilder | undefined } builder - set virtual node of accessibility
+     * <p><strong>NOTE</strong>
+     * <br>This API cannot be called within **attributeModifier**.</p>
+     *
+     * @param { CustomBuilder | undefined } builder - Accessibility virtual child node. It allows developers to pass a
+     *     <br>CustomBuilder for a custom drawing component. The components in the CustomBuilder are only laid out,
+     *     <br>not displayed, on the backend. When an assistive application obtains accessibility node information,
+     *     <br>the node information in the CustomBuilder is returned.
      * @returns { this }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 23 static
      */
-   default accessibilityVirtualNode(builder: CustomBuilder | undefined): this;
+    default accessibilityVirtualNode(builder: CustomBuilder | undefined): this;
     /**
      * Sets the checked state for the accessibility node. This API is used in multi-select scenarios and only affects
      * <br>component state announcements in screen reading scenarios.
@@ -14320,13 +14328,17 @@ export declare interface CommonMethod {
      */
     default smartGestureShortcut(options?: SmartGestureShortcutOptions): this;
     /**
-      * Set the component's inspector label which only display on DevEco Studio.
-      * @param { string | undefined } label - the inspector label.
-      * @returns { this }
-      * @syscap SystemCapability.ArkUI.ArkUI.Full
-      * @stagemodelonly
-      * @since 26.0.0 static
-      */
+     * Sets the inspector label of a component. If not set, the component inspector label defaults to an empty string.
+     * If this API is called multiple times for the same component, the later label overwrites the previous one.
+     * @param { string | undefined } label - Inspector label of the component. It must be unique within the entire
+     *     application so that nodes can be accurately located and distinguished during debugging. When this API is
+     *     called multiple times on the same component, the label set later overwrites the previous one. Passing
+     *     undefined clears the inspector label. The inspector label is an empty string by default.
+     * @returns { this }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @since 26.0.0 static
+     */
     default inspectorLabel(label: string | undefined): this;
     /**
      * Sets the next component to receive focus during screen reader navigation, with optional detailed parameters.
