@@ -156,8 +156,13 @@ declare namespace backgroundLoader {
    *
    * @permission ohos.permission.KEEP_BACKGROUND_RUNNING
    * @param { Taskinfo } taskinfo - The info of background load task.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9710001 - Memory operation failed.
    * @throws { BusinessError } 9710002 - Parcel operation failed.
    * @throws { BusinessError } 9710003 - Background loader service operation failed.
@@ -168,15 +173,20 @@ declare namespace backgroundLoader {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function registerTask(taskInfo: TaskInfo): void;
+  function registerTask(taskInfo: TaskInfo): Promise<void>;
 
   /**
    * Unregister background load task.
    *
    * @permission ohos.permission.KEEP_BACKGROUND_RUNNING
    * @param { Taskinfo } taskinfo - The info of background load task.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9710001 - Memory operation failed.
    * @throws { BusinessError } 9710002 - Parcel operation failed.
    * @throws { BusinessError } 9710003 - Background loader service operation failed.
@@ -187,15 +197,20 @@ declare namespace backgroundLoader {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function unregisterTask(taskInfo: TaskInfo): void;
+  function unregisterTask(taskInfo: TaskInfo): Promise<void>;
 
   /**
    * Finish background load task.
    *
    * @permission ohos.permission.KEEP_BACKGROUND_RUNNING
    * @param { Taskinfo } taskinfo - The info of background load task.
+   * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9710001 - Memory operation failed.
    * @throws { BusinessError } 9710002 - Parcel operation failed.
    * @throws { BusinessError } 9710003 - Background loader service operation failed.
@@ -205,7 +220,7 @@ declare namespace backgroundLoader {
    * @stagemodelonly
    * @since 26.1.0 dynamic&static
    */
-  function finishTask(taskInfo: TaskInfo): void;
+  function finishTask(taskInfo: TaskInfo): Promise<void>;
 
   /**
    * Obtains the information of a background load task. This API returns the result via a promise.
@@ -216,6 +231,10 @@ declare namespace backgroundLoader {
    * @returns { Promise<TaskInfo> } Promise used to return the TaskInfo.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 9710001 - Memory operation failed.
    * @throws { BusinessError } 9710002 - Parcel operation failed.
    * @throws { BusinessError } 9710003 - Background loader service operation failed.
