@@ -16920,7 +16920,7 @@ export declare interface ScrollableCommonMethod extends CommonMethod {
      * 选择居中对齐和按需模式时，如果走焦露出对象未完全位于有效可见区域内，例如部分被吸顶header或吸底footer遮挡，或未完整落入两端预留后的区域，则需要滚动。需要滚动时，将走焦露出对象的中心与整个内容区的中心对齐，计算中心时不扣除header和footer占用的空间。如果走焦露出对象完全位于有效可见区域内，则保持原位。
      *
      * @param { ScrollAlign | undefined } align - 走焦对齐方式，指定滚动后走焦露出对象在内容区中的位置。传入undefined或无效值时，重置该属性，效果与未设置该属性相同。
-     * @param { FocusScrollOptions } [options] - 走焦滚动选项。通过mode设置走焦滚动模式，决定何时按指定位置对齐。未设置时，采用按需模式。
+     * @param { FocusScrollOptions } [options] - 走焦滚动选项。通过FocusScrollOptions的mode参数设置走焦滚动模式，决定何时按指定位置对齐。未设置时，采用按需模式。
      * @returns { this } 返回当前滚动组件。
      *
      * @syscap SystemCapability.ArkUI.ArkUI.Full
