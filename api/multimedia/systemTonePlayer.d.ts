@@ -147,17 +147,18 @@ export declare interface SystemTonePlayer {
   prepare(): Promise<void>;
 
   /**
-   * Start playing the system tone. By default, the audio and haptic will not be muted. Using tone options to mute audio
-   * or haptics. If haptics is needed, caller should have the permission of ohos.permission.VIBRATE.
+   * Starts playing a system tone. This API uses a promise to return the result.
+   * 
+   * > **NOTE**
+   * >
+   * > To trigger vibration, the **ohos.permission.VIBRATE** permission must be requested. If this permission is not requested, only the sound is played and no vibration is triggered.
    *
-   * @permission ohos.permission.VIBRATE
    * @param { SystemToneOptions } toneOptions - Options of the system tone.
    * @returns { Promise<int> } Promise used to return the stream ID.
-   * @throws { BusinessError } 201 - Permission denied.
    * @throws { BusinessError } 202 - Caller is not a system application.
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
-   *     1.Mandatory parameters are left unspecified;
-   *     2.Incorrect parameter types.
+   *                                 1.Mandatory parameters are left unspecified;
+   *                                 2.Incorrect parameter types.
    * @throws { BusinessError } 5400102 - Operation not allowed.
    * @syscap SystemCapability.Multimedia.SystemSound.Core
    * @systemapi

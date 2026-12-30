@@ -193,17 +193,21 @@ declare namespace audioHaptic {
     setStreamUsage(id: int, usage: audio.StreamUsage): void;
 
     /**
-     * Create an audio haptic player. This method uses a promise to return the result. If haptics is needed, caller
-     * should have the permission of ohos.permission.VIBRATE.
+     * Creates an audio-haptic player. This API uses a promise to return the result.
+     * 
+     * > **NOTE**
+     * >
+     * > To trigger vibration, the **ohos.permission.VIBRATE** permission must be requested. If this permission is not requested, only the sound is played and no vibration is triggered.
      *
-     * @permission ohos.permission.VIBRATE
-     * @param { number } id - Source ID.
-     * @param { AudioHapticPlayerOptions } options - Options of the audio-haptic player.
+     * @param { number } id - ID of the resource registered using [registerSource]{@link @ohos.multimedia.audioHaptic:audioHaptic.AudioHapticManager.registerSource} or
+     *      [registerSourceFromFd]{@link @ohos.multimedia.audioHaptic:audioHaptic.AudioHapticManager.registerSourceFromFd}.
+     *      This parameter identifies a specific audio-haptic file. **registerSourceFromFd** is supported since API version 20.
+     * @param { AudioHapticPlayerOptions } options - Audio-haptic player options, which are used to configure the audio and vibration behavior during playback (for example, whether to mute the audio
+     *      or disable vibration). Pass this parameter when custom playback behavior is required. If this parameter is not passed, the default playback configuration (normal audio and vibration playback) is used.
      * @returns { Promise<AudioHapticPlayer> } Promise used to return the audio-haptic player.
-     * @throws { BusinessError } 201 - Permission denied.
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
-     *     1.Mandatory parameters are left unspecified;
-     *     2.Incorrect parameter types.
+     *                                 1.Mandatory parameters are left unspecified;
+     *                                 2.Incorrect parameter types.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
      * @throws { BusinessError } 5400106 - Unsupport format.
@@ -213,14 +217,18 @@ declare namespace audioHaptic {
     createPlayer(id: number, options?: AudioHapticPlayerOptions): Promise<AudioHapticPlayer>;
 
     /**
-     * Create an audio haptic player. This method uses a promise to return the result. If haptics is needed, caller
-     * should have the permission of ohos.permission.VIBRATE.
+     * Creates an audio-haptic player. This API uses a promise to return the result.
+     * 
+     * > **NOTE**
+     * >
+     * > To trigger vibration, the **ohos.permission.VIBRATE** permission must be requested. If this permission is not requested, only the sound is played and no vibration is triggered.
      *
-     * @permission ohos.permission.VIBRATE
-     * @param { int } id - Source id.
-     * @param { AudioHapticPlayerOptions } [options] - Options when creating audio haptic player.
-     * @returns { Promise<AudioHapticPlayer | null> } Promise used to return the result.
-     * @throws { BusinessError } 201 - Permission denied.
+     * @param { int } id - ID of the resource registered using [registerSource]{@link @ohos.multimedia.audioHaptic:audioHaptic.AudioHapticManager.registerSource} or
+     *      [registerSourceFromFd]{@link @ohos.multimedia.audioHaptic:audioHaptic.AudioHapticManager.registerSourceFromFd}.
+     *      This parameter identifies a specific audio-haptic file. **registerSourceFromFd** is supported since API version 20.
+     * @param { AudioHapticPlayerOptions } [options] - Audio-haptic player options, which are used to configure the audio and vibration behavior during playback (for example, whether to mute the audio
+     *      or disable vibration). Pass this parameter when custom playback behavior is required. If this parameter is not passed, the default playback configuration (normal audio and vibration playback) is used.
+     * @returns { Promise<AudioHapticPlayer | null> } Promise used to return the audio-haptic player.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
      * @throws { BusinessError } 5400106 - Unsupport format.
