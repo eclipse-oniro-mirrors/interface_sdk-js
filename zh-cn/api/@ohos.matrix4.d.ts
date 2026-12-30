@@ -525,6 +525,10 @@ declare namespace matrix4 {
 
     /**
      * 将一个多边形的顶点坐标映射到另外一个多边形的顶点坐标。适用于需要进行自定义形变的场景，如图片透视校正、实现3D视觉效果、卡片翻转效果等。
+   *
+   * > **说明：**
+   *
+   * > 需要配合组件的scale({centerX:0,centerY:0,x:1})接口使用，将变换中心点设置为组件左上角。默认情况下变换中心点为组件中心点，不配合使用时setPolyToPoly的映射效果将以组件中心点为基准，可能导致变换结果不符合预期。此处scale()应在组件上调用（如Image.scale()），与transform()配合使用，而非矩阵对象的变换方法。
      *
      * @param { PolyToPolyOptions } options - 多边形映射参数，用于指定源多边形顶点坐标和目标多边形顶点坐标的映射关系。
      * @returns { Matrix4Transit } 当前矩阵变换后的对象。

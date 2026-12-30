@@ -21,7 +21,7 @@
 /**
  * 节点事件回调函数类型。
  *
- * @param { CallbackParamV2 } callbackParam - The result of event.
+ * @param { CallbackParamV2 } callbackParam - 节点回调参数，用于传递节点事件回调的参数信息。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -30,7 +30,7 @@
  */
 declare type OnChangedCallback = (callbackParam: CallbackParamV2) => void;
 /**
- * 树视图组件的监听器，可以将此对象绑定至树视图组件，然后通过它监听树视图的节点的变化，同一个树视图监听器不可以控制多个树视图组件。
+ * 树视图组件的监听器，用于监听树视图节点的变化。将此对象绑定至树视图组件后使用，同一个树视图监听器不可以控制多个树视图组件。该监听器提供on和once两种事件注册方式：on方法持续监听事件直至取消，once方法监听一次后自动销毁。使用完毕后，需在组件销毁时调用offNodeClick、offNodeAdd等方法取消监听，避免内存泄漏。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -42,7 +42,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点点击事件监听，持续监听节点点击事件。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点点击回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -54,7 +54,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点点击事件监听，监听一次后自动销毁。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点点击回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -66,7 +66,7 @@ export declare class TreeListenerV2 {
   /**
      * 取消节点点击事件监听。使用callback回调。
      *
-   * @param { OnChangedCallback } [callback]
+   * @param { OnChangedCallback } [callback] - 节点点击回调函数。传入时取消对应的监听，否则取消所有节点点击监听。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -78,7 +78,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点添加事件监听，持续监听节点添加事件。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点添加回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -90,7 +90,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点添加事件监听，监听一次后自动销毁。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点添加回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -102,7 +102,7 @@ export declare class TreeListenerV2 {
   /**
      * 取消节点添加事件监听。使用callback回调。
      *
-   * @param { OnChangedCallback } [callback]
+   * @param { OnChangedCallback } [callback] - 节点添加回调函数。传入时取消对应的监听，否则取消所有节点添加监听。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -114,7 +114,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点删除事件监听，持续监听节点删除事件。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点删除回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -126,7 +126,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点删除事件监听，监听一次后自动销毁。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点删除回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -138,7 +138,7 @@ export declare class TreeListenerV2 {
   /**
      * 取消节点删除事件监听。使用callback回调。
      *
-   * @param { OnChangedCallback } [callback]
+   * @param { OnChangedCallback } [callback] - 节点删除回调函数。传入时取消对应的监听，否则取消所有节点删除监听。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -150,7 +150,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点修改事件监听，持续监听节点修改事件。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点修改回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -162,7 +162,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点修改事件监听，监听一次后自动销毁。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点修改回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -174,7 +174,7 @@ export declare class TreeListenerV2 {
   /**
      * 取消节点修改事件监听。使用callback回调。
      *
-   * @param { OnChangedCallback } [callback]
+   * @param { OnChangedCallback } [callback] - 节点修改回调函数。传入时取消对应的监听，否则取消所有节点修改监听。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -186,7 +186,7 @@ export declare class TreeListenerV2 {
   /**
      * 注册节点移动事件监听，持续监听节点移动事件。节点移动通过拖拽操作触发。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点移动回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -196,9 +196,9 @@ export declare class TreeListenerV2 {
   onNodeMove(callback: OnChangedCallback): void;
 
   /**
-     * 注册节点移动事件监听，监听一次后自动销毁。使用callback回调。
+     * 注册节点移动事件监听，监听一次后自动销毁。节点移动通过拖拽操作触发。使用callback回调。
      *
-   * @param { OnChangedCallback } callback
+   * @param { OnChangedCallback } callback - 节点移动回调函数。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -210,7 +210,7 @@ export declare class TreeListenerV2 {
   /**
      * 取消节点移动事件监听。使用callback回调。
      *
-   * @param { OnChangedCallback } [callback]
+   * @param { OnChangedCallback } [callback] - 节点移动回调函数。传入时取消对应的监听，否则取消所有节点移动监听。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -221,7 +221,7 @@ export declare class TreeListenerV2 {
 }
 
 /**
- * 树视图组件的监听管理器，可以将此对象绑定至树视图组件，然后通过它管理树视图监听器的变化，同一个监听管理器不可以控制多个树视图组件。
+ * 树视图组件的监听管理器，用于管理树视图监听器的变化。将此对象绑定至树视图组件后使用，同一个监听管理器不可以控制多个树视图组件。该管理器采用单例模式设计，通过getInstance获取全局唯一实例，再通过getTreeListener获取监听器实例。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -244,7 +244,7 @@ export declare class TreeListenerManagerV2 {
   /**
      * 获取树视图监听器实例。
      *
-   * @returns { TreeListenerV2 } - 返回获取到的树视图监听器实例。
+   * @returns { TreeListenerV2 } - 树视图监听器实例，用于注册或取消树视图节点的点击、添加、删除、修改、移动等事件监听。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -565,10 +565,10 @@ export declare class TreeControllerV2 {
   modifyNode(): void;
 
   /**
-     * 点击某个节点后，调用该方法可以触发新增子节点。
+     * 点击某个节点后，调用该方法可以触发新增子节点。添加节点完成后，必须调用buildDone()方法触发树信息的保存，否则添加的节点不会显示在树视图上。支持链式调用，如addNode().addNode().buildDone()。
      *
    * @param { NodeParamV2 } [nodeParam] - 节点信息，用于指定新增节点的属性。如果不传该参数，在当前选中的节点下添加一个标题为"新建文件夹"的节点。
-   * @returns { TreeControllerV2 } - 树视图组件的控制器。
+   * @returns { TreeControllerV2 } - 树视图组件的控制器，用于链式调用其他树视图控制方法。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

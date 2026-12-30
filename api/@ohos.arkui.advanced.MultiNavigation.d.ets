@@ -606,7 +606,7 @@ export declare class MultiNavPathStack extends NavPathStack {
    * Obtains the indexes of all the navigation destination pages that match **name**.
    *
    * @param { string } name - Name of the navigation destination page.
-   * @returns { Array<number> } Indexes of all the matching navigation destination pages.
+   * @returns { Array<number> } Nonnegative indexes of all matching navigation destination pages.
    *     <br>Value range of the number type: [0, +∞).
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

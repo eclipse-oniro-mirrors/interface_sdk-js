@@ -1441,7 +1441,11 @@ declare const Extend: MethodDecorator
   & ((value: any) => MethodDecorator) & ExtendVersionDecorator;
 
 /**
- * @AnimatableExtend装饰器用于自定义可动画的属性方法，该装饰器内定义的函数在动画过程中会被逐帧调用，直到动画结束。
+ * @AnimatableExtend装饰器用于自定义可动画的属性方法，该装饰器内定义的函数需要配合animation属性使用，且必须在animation属性前调用，改变该属性值时才能使animation属性的动画效果生效。在动画过程中该函数会被逐帧调用，直到动画结束。该装饰器的常见用途有： 1. 使不可动画属性变为可动画属性，自定义数据运算规则使得属性能进行插值运算（即在动画起始值与终止值之间，按一定规则计算每一帧的中间值），再由动画驱动属性从起点值逐渐过渡到终点值。 2. 使属性逐帧变化，实现逐帧布局的效果。 - 可动画属性：属性方法在animation属性前调用时，改变该属性的值可使animation属性的动画效果生效，产生动画过渡效果。例如height、width、backgroundColor、translate属性，以及Text组件的fontSize属性等。 - 不可动画属性：属性方法在animation属性前调用时，改变该属性的值不能使animation属性的动画效果生效，属性突变无动画过渡效果。例如Polyline组件的points属性等。
+ *
+ * > **说明：**
+ * >
+ * > - 使用@AnimatableExtend装饰的属性方法时，该方法需在同一组件的animation属性之前调用，动画过渡效果才能生效。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -4272,7 +4276,7 @@ declare interface AnimateParam {
  */
 interface ICurve {
   /**
-   * 插值曲线的插值计算函数，可以通过传入的归一化时间参数返回当前的插值。
+   * 插值曲线的插值计算函数，可以通过传入的归一化时间参数返回当前的插值。对于springMotion、responsiveSpringMotion、interpolatingSpring等物理曲线，时间不能归一化，调用interpolate函数无法获得有效插值。
    *
    * @param { number } fraction - 当前的归一化时间参数。
    *     <br>取值范围：[0,1]
@@ -6164,6 +6168,13 @@ declare class TransitionEffect<
 
   /**
    * 对TransitionEffect进行链式组合，以形成包含多种转场效果的TransitionEffect。
+   *
+   * > **说明：**
+   *
+   * > 1. 可以通过combine实现多个转场效果的组合，可以为每个效果分别指定animation参数，且前一效果的animation参数也可适用于后一效果。
+   * > 2. 动画参数的生效顺序为：本TransitionEffect指定的animation参数 > 前面的TransitionEffect指定的animation参数 > 触发该组件出现消失的animateTo中的动画参数。
+   * > 3. 如果未使用animateTo触发转场动画且TransitionEffect中也无animation参数，则该组件直接出现或者消失。
+   * > 4. TransitionEffect中指定的属性值如与默认值相同，则该属性不会产生转场动画。
    *
    * @param { TransitionEffect } transitionEffect - 被组合的过渡效果。
    * @returns { TransitionEffect } 组合过渡效果。
@@ -11654,6 +11665,11 @@ declare type ShouldRecognizerParallelWithCallback = (current: GestureRecognizer,
 
 /**
  * 定义组件转场动画结束回调的类型。
+ *
+ * > **说明：**
+ *
+ * > 1. 当通过触发一棵子树的上下树，进而递归地触发出现消失转场时，只能保证根组件的消失动画结束回调能被调用。如果子组件的消失动画结束回调时间晚于根组件的消失动画结束回调，由于整棵子树已被销毁，子组件的结束回调不会被调用。
+ * > 2. 当同一组件的最后一个同类型（即出现或者消失）的动画结束后，才会调用结束回调。
  *
  * @param { boolean } transitionIn - 转场动画的结束回调类型。
  *     <br>true表示出现动画结束回调，false表示消失动画结束回调。
@@ -18596,6 +18612,10 @@ declare class ProgressMask {
   /**
    * 更新进度遮罩的进度值。
    *
+   * 使用说明：
+   * - 需先通过mask()方法将ProgressMask对象应用到组件上，调用此方法后遮罩的进度值会动态更新。
+   * - 若ProgressMask尚未通过mask()方法应用到组件，调用此方法仅更新ProgressMask对象的内部状态，不会产生可见的遮罩效果变化。
+   *
    * @param { number } value - 进度遮罩的当前值。
    *     <br>取值范围：[0.0, +∞)。传入负数时自动修正为0。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -18608,6 +18628,10 @@ declare class ProgressMask {
 
   /**
    * 更新进度遮罩的颜色。
+   *
+   * 使用说明：
+   * - 需先通过mask()方法将ProgressMask对象应用到组件上，调用此方法后遮罩颜色会动态更新。
+   * - 若ProgressMask尚未通过mask()方法应用到组件，调用此方法仅更新ProgressMask对象的内部状态，不会产生可见的遮罩效果变化。
    *
    * @param { ResourceColor } value - 进度遮罩的颜色。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -20249,7 +20273,7 @@ declare interface InvertOptions {
 }
 
 /**
- * 导入CircleShape类型对象。
+ * 用于clipShape和maskShape接口的圆形形状。 继承自BaseShape。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20261,7 +20285,7 @@ declare interface InvertOptions {
 declare type CircleShape = import('../api/@ohos.arkui.shape').CircleShape;
 
 /**
- * 导入EllipseShape类型对象。
+ * 用于clipShape和maskShape接口的椭圆形状。 继承自BaseShape。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20273,7 +20297,7 @@ declare type CircleShape = import('../api/@ohos.arkui.shape').CircleShape;
 declare type EllipseShape = import('../api/@ohos.arkui.shape').EllipseShape;
 
 /**
- * 导入PathShape类型对象。
+ * 用于clipShape和maskShape接口的路径形状，继承自CommonShapeMethod。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20285,7 +20309,7 @@ declare type EllipseShape = import('../api/@ohos.arkui.shape').EllipseShape;
 declare type PathShape = import('../api/@ohos.arkui.shape').PathShape;
 
 /**
- * 导入RectShape类型对象。
+ * 用于clipShape和maskShape接口的矩形形状。 继承自BaseShape。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20335,7 +20359,7 @@ declare type Optional<T> = T | undefined;
 declare type TipsMessageType = ResourceStr | StyledString;
 
 /**
- * 为普通方法导入Matrix4Transit类型对象。
+ * 矩阵对象。支持通过链式调用translate、scale、rotate、skew等方法组合多种变换效果。
  * @typedef { import('../api/@ohos.matrix4').default.Matrix4Transit } Matrix4Transit
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20408,6 +20432,10 @@ interface BackgroundImageOptions {
 
 /**
  * background配置选项。
+ *
+ * > **说明：**
+ *
+ * > Shape、RowSplit、ColumnSplit、SideBarContainer、Stepper、List、Grid、WaterFlow、Scroll、Refresh、Swiper、Tabs组件的clip属性默认值为true，子组件的背景扩展会被裁剪。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -21226,6 +21254,8 @@ declare class CommonMethod<T> {
    * > [backgroundEffect]{@link CommonMethod#backgroundEffect(options: BackgroundEffectOptions)}均为背景模糊接口，提供不同级别的模糊自定义能力：
    * > backgroundBlurStyle通过枚举值快速设置预定义模糊样式；backdropBlur支持自定义模糊半径和灰阶参数；backgroundEffect支持自定义模糊半径、亮度、饱和度和颜色等更多参数。同一组件上同时设置
    * > 多个背景模糊接口时，仅最后一个设置的接口生效，之前的模糊效果会被覆盖。
+   * >
+   * > - 当通过backgroundBlurStyle中的inactiveColor指定背景色时，不建议再通过backgroundColor设置背景色。
    *
    * @param { BlurStyle } value - 背景模糊样式。模糊样式中封装了模糊半径、蒙版颜色、蒙版透明度、饱和度、亮度五个参数。
    * @param { BackgroundBlurStyleOptions } options - 背景模糊选项，用于配置模糊激活策略和不生效时的背景色。不传入时使用默认激活策略
@@ -22618,7 +22648,7 @@ declare class CommonMethod<T> {
    * >
    * > - 该属性需要在开始状态将motionBlur的参数radius设置为0，否则冷启动时会有非预期效果。
    * >
-   * > - 该属性需要与动画的[AnimateParam]{@link AnimateParam}对象说明)的
+   * > - 该属性需要与动画的[AnimateParam]{@link AnimateParam}的
    * > onFinish参数配合使用，需要在运动模糊动画结束后将motionBlur的参数radius置为0，否则会产生非预期效果。
    * >
    * > - 使用该属性时，不要频繁更改同一个组件的模糊半径，否则会产生非预期效果。比如示例中的动画，频繁点击会出现模糊效果偶尔失效的情况。
@@ -23053,6 +23083,10 @@ declare class CommonMethod<T> {
    * 
    * 未设置时，默认不使用祖先组件UnionEffectContainer的融合效果。
    *
+   * > **说明：**
+   * >
+   * > - 多次调用该接口传入GravityCenterOptions参数时，仅最后一次设置的引力中心参数生效。
+   *
    * @param { boolean | undefined } value - 表示是否使用祖先组件UnionEffectContainer的融合效果。
    *     <br>取值为true时，当前组件使用祖先组件UnionEffectContainer的融合效果，在祖先组件UnionEffectContainer计算形状时会作为UnionEffectContainer的一部分；若当前组件不存在祖先
    *     UnionEffectContainer，则设置useUnionEffect为true不产生融合效果。
@@ -23092,6 +23126,12 @@ declare class CommonMethod<T> {
 
   /**
    * 为组件添加背景模糊效果，对组件背后的视觉内容进行采样和模糊处理，支持自定义设置模糊半径和灰阶参数。
+   *
+   * > **说明：**
+   * >
+   * > - backgroundBlurStyle、blur和backdropBlur为实时模糊接口，会每帧进行实时渲染，性能负载较高。当模糊内容和模糊半径都不需要变化时，建议使用静态模糊接口blur。
+   * >
+   * > - backgroundBlurStyle、blur和backdropBlur为实时接口，每帧执行实时渲染，性能负载较大。当模糊内容与模糊半径均无需变动时，推荐采用静态模糊接口blur。最佳实践请参考对比动态模糊与静态模糊中的使用场景。
    *
    * @param { number } value - 为当前组件添加背景模糊效果，入参为模糊半径，模糊半径越大越模糊，为0时不模糊。传入负数时，自动修正为0。
    *     <br>取值范围：[0, +∞)
@@ -23787,7 +23827,7 @@ declare class CommonMethod<T> {
    * 
    * > **说明：**
    * >
-   * > - sharedTransition需与[PageTransitionEnter][PageTransitionEnter]{@link PageTransitionEnter}和
+   * > - sharedTransition需与[PageTransitionEnter]{@link PageTransitionEnter}和
    * > [PageTransitionExit]{@link PageTransitionExit}配合使用，共同控制页面转场动画效果。
    * >
    * > - 当PageTransitionEnter/PageTransitionExit设置type为RouteType.None、duration为0时，页面整体无转场动画，仅显示共享元素转场动效。
@@ -24540,14 +24580,16 @@ declare class CommonMethod<T> {
   shadow(options: Optional<ShadowOptions | ShadowStyle>): T;
 
   /**
-   * 设置组件的阴影形状。阴影按指定形状渲染。
+   * 设置组件阴影的渲染形状，阴影按指定形状渲染。该接口需与[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}属性配合使用：当组件设置了阴影后，阴影默认按组件自身形状（即组件大小、位置和圆角形成的形状）渲染，使用本接口后阴影将按指定的形状渲染。指定的形状对象的属性参数支持百分比尺寸。
    *
-   * 此接口与 [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)} 属性配合使用。组件大小变化时阴影形状会重新计算。
+   * > **说明：**
+   * >
+   * > - 该接口对[ShadowOptions]{@link ShadowOptions}中type取值为[ShadowType]{@link ShadowType}.BLUR的阴影不生效。
    *
    * @param { CircleShape | EllipseShape | PathShape | RectShape | undefined } shape - 阴影形状。
    *     当值类型为 {@link CircleShape}、{@link EllipseShape}、
    *     {@link PathShape} 或 {@link RectShape} 时，阴影渲染为对应形状。
-   *     当值为 **undefined** 时，清除阴影形状。
+   *     当shape的值为 **undefined** 时，清除阴影形状属性，阴影恢复为按组件自身形状渲染。
    * @returns { T } 当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -24558,10 +24600,13 @@ declare class CommonMethod<T> {
   shadowShape(shape: CircleShape | EllipseShape | PathShape | RectShape | undefined): T;
 
   /**
-   * 设置[阴影]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}不填充时的裁切方式。
-   * 仅在 [ShadowOptions#fill]{@link ShadowOptions#fill} 设为 **false** 时生效。
+   * 设置[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}在不填充时的裁剪方式：按指定形状对绘制的阴影进行裁切，阴影与该形状相交的部分被裁去，不予绘制。仅在[ShadowOptions]{@link ShadowOptions}的fill字段设为false（即阴影不内部填充）时生效。
    *
-   * @param { ShadowClipMode | undefined } mode - 阴影裁切方式。
+   * > **说明：**
+   * >
+   * > - 该接口对[ShadowOptions]{@link ShadowOptions}中type取值为[ShadowType]{@link ShadowType}.BLUR的阴影不生效。
+   *
+   * @param { ShadowClipMode | undefined } mode - 阴影裁切方式。<br>当mode的值为undefined时，恢复为默认裁切方式DEFAULT_SHAPE。
    * @returns { T } 当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -25900,6 +25945,10 @@ declare class CommonMethod<T> {
   /**
    * 设置宽高动画过程中的组件内容填充方式。在宽高动画过程中，renderFit决定动画终态内容与动画中间尺寸组件的对齐和缩放方式。未设置时，保持动画终态的内容大小，并且内容始终与组件保持左上角对齐。
    *
+   * > **说明：**
+   * >
+   * > - 对于TEXTURE和SURFACE类型的XComponent组件，当不设置renderFit属性时，取默认值为RenderFit.RESIZE_FILL。 对于SURFACE类型的XComponent组件，背景色设置为不透明的纯黑色，在API version 18之前，其renderFit通用属性仅支持设置为RenderFit.RESIZE_FILL，设置其他RenderFit枚举值时不生效，仍按RenderFit.RESIZE_FILL方式渲染；在API version 18及之后，支持所有的RenderFit枚举值。 对于使用ArkUI NDK接口创建的XComponent组件，不支持使用属性获取函数getAttribute获取其renderFit属性值。 以上说明同样适用于renderFit接口。
+   *
    * @param { RenderFit } fitMode - 设置宽高动画过程中的组件内容填充方式。详见[RenderFit]{@link RenderFit}。对于背景色设置为不透明的纯黑色的SURFACE类型
    *     XComponent组件，在API version 18之前仅支持设置为RenderFit.RESIZE_FILL。不设置时默认保持动画终态内容大小且与组件左上角对齐（RenderFit.TOP_LEFT）。
    * @returns { T } 返回当前组件，用于链式调用。
@@ -26175,7 +26224,13 @@ declare class CommonMethod<T> {
   /**
    * 设置组件是否使用反色能力。
    * 该接口需要设置为组件的第一个属性。
-   * @param { boolean } value - value表示组件是否使用反色能力。
+   *
+   * > **说明：**
+   *
+   * > 1. 当组件主动设置不使用反色能力时，该组件及其所有子组件均不启用反色能力，不受父组件、祖先组件以及自身子组件的反色配置影响。
+   * > 2. 该接口仅在开启反色能力时生效，未开启反色能力时调用该接口设置将不产生任何效果。
+   *
+   * @param { boolean } value - 组件是否允许使用反色能力。true：组件允许使用反色能力；false：组件不允许使用反色能力。
    * @returns { T }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -26200,8 +26255,7 @@ declare class CommonMethod<T> {
    * > 可设置但无效果，可通过[isImmersiveMaterialSupported]{@link @ohos.arkui.uiMaterial:uiMaterial.isImmersiveMaterialSupported}判断
    * > 设备是否支持沉浸式材质。在不支持沉浸式材质的设备上，设置ImmersiveMaterial后，组件的样式仍由已设置的通用属性决定，ImmersiveMaterial不会覆盖任何通用属性。
    * >
-   * > - 在同时设置了材质影响的通用属性发生冲突时，除阴影外，总体原则为后设置的生效，对于阴影属性取决于
-   * > [ImmersiveMaterial]{@link @ohos.arkui.uiMaterial:uiMaterial.ImmersiveMaterial}的applyShadow参数。
+   * > - 当[systemMaterial]{@link CommonMethod#systemMaterial}与其影响的通用属性（背景色[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}、边框颜色[borderColor]{@link CommonMethod#borderColor}、边框宽度[borderWidth]{@link CommonMethod#borderWidth}、阴影[shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)}、材质层滤镜[materialFilter]{@link CommonMethod#materialFilter}）同时设置时，二者会发生冲突。除阴影外，总体原则为后设置的生效；对于阴影属性，哪个生效取决于[ImmersiveMaterial]{@link @ohos.arkui.uiMaterial:uiMaterial.ImmersiveMaterial}的applyShadow参数。
    * >
    * > - 先设置[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}属性后设置
    * > [systemMaterial]{@link CommonMethod#systemMaterial}属性：backgroundColor属性被覆盖。在支持沉浸式材质的高算力和中算力设备上，背景色属性被清空为透明色；在支持沉浸
@@ -26214,6 +26268,8 @@ declare class CommonMethod<T> {
    * >
    * > - 对于所有设备算力档位均需要材质颜色的场景，可以通过[ImmersiveMaterial]{@link @ohos.arkui.uiMaterial:uiMaterial.ImmersiveMaterial}的
    * > materialColor参数承载，不再设置[backgroundColor]{@link CommonMethod#backgroundColor(value: ResourceColor)}属性。
+   * >
+   * > - 该样式仅限当前组件使用，不会影响或继承至子组件。
    *
    * @param { SystemUiMaterial | undefined } material - 组件的系统材质对象。仅在支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过
    *     [isImmersiveMaterialSupported]{@link @ohos.arkui.uiMaterial:uiMaterial.isImmersiveMaterialSupported}判断设备是否支持沉浸式

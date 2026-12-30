@@ -160,6 +160,8 @@ declare class ArcAlphabetIndexerAttribute extends CommonMethod<ArcAlphabetIndexe
   /**
    * Sets the background color of the pop-up window.
    *
+   * If you set a background color here, avoid also setting **popupBackgroundBlurStyle**.
+   *
    * @param { Optional<ColorMetrics> } color - Background color of the pop-up window.
    *     <br>Default value: **0xD8404040**, displayed as dark gray with slight transparency
    * @returns { ArcAlphabetIndexerAttribute }

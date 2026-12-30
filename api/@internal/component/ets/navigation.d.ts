@@ -1364,6 +1364,9 @@ declare class NavPathStack {
    * The preload page will not be displayed immediately, but will be cached.
    * When **pushPath** is called later with matching parameters, preloaded instance
    * will be used for fast display.
+   *
+   * Preloading immediately creates the **NavDestination** node and triggers **aboutToAppear** and **onDidBuild** on
+   * its custom component. The cached page is reused when both the page name and parameters match.
    * 
    * @param { NavPathInfo } info - Indicates NavDestination to be preloaded.
    * @param { PreloadOptions } [options] - Indicates options for preloading.
@@ -2710,7 +2713,7 @@ declare class NavigationAttribute extends CommonMethod<NavigationAttribute> {
    *     background color, background blur style, blur options, background properties, layout style, scroll blur effect,
    *     padding at the start and end of the title bar, main title attribute modifier, subtitle attribute modifier, and
    *     whether to respond when the device is in semi-folded mode.
-   *     <br> [since 11]
+   *     <br>These options are available only in the stage model. [since 11]
    * @returns { NavigationAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]

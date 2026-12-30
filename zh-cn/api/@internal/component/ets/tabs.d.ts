@@ -19,7 +19,7 @@
  */
 
 /**
-* 材质
+* 系统材质模块。在设置tabBar悬浮样式系统材质属性时使用其中的ImmersiveMaterial类型。
 *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -393,6 +393,10 @@ declare class TabsController {
 
   /**
    * 控制Tabs切换到指定页签。在需要通过按钮、下拉菜单或其他控件实现页签跳转功能时使用，例如点击“上一页”/“下一页”按钮切换页签。
+   *
+   * > **说明：**
+   * >
+   * > - 当animationMode设置为AnimationMode.NO_ANIMATION时，调用此接口切换TabContent时默认动画不生效，可通过设置animationDuration为0实现不带动画切换。
    *
    * @param { number } value - 页签在Tabs里的索引值，索引值从0开始。取值范围：[0, 页签总数-1]。设置范围外的值时按0处理。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -863,6 +867,12 @@ interface ScrollableBarModeOptions {
 /**
 * 提供了一个接口，用于设置不同断点处的tab宽度的浮动栏宽度。
 *
+* > **说明：**
+*
+* > - barWidth生效优先级高于该接口，barWidth和该接口都没有生效时，TabBar宽度使用默认计算规则。
+*
+* > - TabBar宽度默认计算规则如下：子节点数量等于4个时，TabBar最大宽度为328vp；子节点数量大于等于5个时，TabBar最大宽度为360vp；Tabs宽度大于等于1140vp时，TabBar的宽高会放大到1.15倍。
+*
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1126,7 +1136,7 @@ interface TopFloatingTabBarStyle {
 * 切换动画开始时触发的回调。
 *
  * @param { number } index - 当前显示元素的索引，索引从0开始。
- * @param { number } targetIndex - 当前显示元素的索引，索引从0开始。
+ * @param { number } targetIndex - 切换动画目标元素的索引，索引从0开始。
  * @param { TabsAnimationEvent } extraInfo - 动画相关信息，包括主轴方向上当前显示元素和目标元素相对Tabs起始位置的位移，以及离手速度。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1167,7 +1177,7 @@ declare type OnTabsGestureSwipeCallback = (index: number, extraInfo: TabsAnimati
 *
  * @param { number } from - 动画开始时，当前页面的index值，索引从0开始。<br/>取值范围：[0, 页签总数-1]，当设置的值超过索引值或小于0时无转场动画。
  * @param { number } to - 动画开始时，目标页面的index值，索引从0开始。<br/>取值范围：[0, 页签总数-1]，当设置的值超过索引值或小于0时无转场动画。
- * @returns { TabContentAnimatedTransition | undefined } Information about the custom tab switching animation.
+ * @returns { TabContentAnimatedTransition | undefined } 自定义切换动画相关信息。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1180,7 +1190,7 @@ declare type TabsCustomContentTransitionCallback = (from: number, to: number) =>
 * 自定义Tabs页面切换拦截事件能力，新页面即将显示时触发的回调。
 *
  * @param { number } currentIndex - 当前显示页面的index索引，索引从0开始计算。
- * @param { number } comingIndex - 将要显示的新页面的index索引。
+ * @param { number } comingIndex - 将要显示的新页面的index索引，索引从0开始计算。
  * @returns { boolean } 当回调函数handler的返回值为true时，Tabs可以切换到新页面。<br/>当回调函数handler的返回值为false时，Tabs无法切换到新页面，仍然显示原来页面内容。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1201,8 +1211,8 @@ declare type OnTabsContentWillChangeCallback = (currentIndex: number, comingInde
 *
  * @param { number } selectedIndex - 当前选中页面的索引。例如，当前选中的页签索引为0，从第0页切换到第1页的动画过程中，每一次回调的selectedIndex都为0。
  * @param { number } index - 视窗内页面的索引。例如，页面滑动过程中，视窗内有第0页和第1页两页时，每帧会触发两次回调。其中，第一次回调的index为0，第二次回调的index为1。
- * @param { number } position - 视窗内页面的索引。例如，页面滑动过程中，视窗内有第0页和第1页两页时，每帧会触发两次回调。其中，第一次回调的index为0，第二次回调的index为1。
- * @param { number } mainAxisLength - 视窗内页面的索引。例如，页面滑动过程中，视窗内有第0页和第1页两页时，每帧会触发两次回调。其中，第一次回调的index为0，第二次回调的index为1。
+ * @param { number } position - index页面相对于Tabs主轴起始位置（selectedIndex对应页面的起始位置）的移动比例。例如，一个横向Tabs中，当前选中的页签索引为0，从第0页往左切换到第1页的动画过程中，若刚好有一帧第0页和第1页分别占用视窗的30%和70%时，当前帧会触发两次回调。其中，第一次回调的position为-0.7，表示当前帧第0页在Tabs主轴起始位置的左侧，且第0页左侧位置距离Tabs主轴起始位置为视窗的70%，即第0页往左移动了视窗70%的距离。第二次回调的position为0.3，表示当前帧第1页在Tabs主轴起始位置的右侧，且第1页左侧位置距离Tabs主轴起始位置为视窗的30%，实际上第1页也是往左移动了视窗70%的距离。
+ * @param { number } mainAxisLength - index对应页面在主轴方向上的长度，单位：vp。例如，某一次回调的index为0，这一次回调的mainAxisLength为360，则表示当前帧第0页在主轴方向上的长度为360vp。横向Tabs代表的是页面宽度，竖向Tabs代表的是页面高度。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1282,9 +1292,9 @@ declare enum TabBarStyle {
 }
 
 /**
- * 定义可搜索侧边栏标签栏的选项。
+ * Tabs侧边页签栏搜索框的搜索过滤函数。
  *
- * @param { number } tabIndex - 要筛选的选项卡的索引。
+ * @param { number } tabIndex - 待判断是否进行过滤的页签索引。<br/>取值范围：[0, 页签总数-1]，页签包含被搜索过滤隐藏的页签和通过tabBarVisibility属性隐藏的页签。
  * @param { string } text - 当前搜索文本。
  * @returns { boolean } 如果选项卡与搜索条件匹配，则返回**true**，否则返回**false**。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -1297,6 +1307,10 @@ declare type TabsSidebarSearchFilterCallback = (tabIndex: number, text: string) 
 
 /**
  * 定义可搜索侧边栏标签栏的选项。
+ *
+ * > **说明：**
+ * >
+ * > - 页签默认搜索规则：在页签对应的文本信息中查找搜索输入框的内容（忽略大小写），如果能够找到，则认为页签匹配搜索条件，页签会显示；如果找不到则认为不匹配，页签不显示。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1352,10 +1366,7 @@ declare interface TabsSidebarSearchableOptions {
 }
 
 /**
- * 枚举不同Tabs容器大小下标签栏的实际显示方式。
- * 此枚举用于[barDisplayModeBreakpoint]{@link TabsAttribute#barDisplayModeBreakpoint}中指定
- * 不同断点大小的显示模式。只有当**TabBarStyle**设置为
- * **侧栏自适应表**或**侧栏**。
+ * 不同Tabs容器断点下页签栏的实际显示模式枚举。该枚举用于[barDisplayModeBreakpoint]{@link TabsAttribute#barDisplayModeBreakpoint}接口指定不同断点下的显示模式。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -1785,7 +1796,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   animationMode(mode: Optional<AnimationMode>): TabsAttribute;
 
   /**
-   * 设置边缘滑动效果。
+   * 设置边缘滑动效果。当滑动到边缘时，根据设置的边缘效果类型执行相应的回弹动作：Spring模式使用弹簧曲线实现弹性回弹效果，Fade模式使用渐变透明度实现视觉反馈，None模式不执行任何边缘效果。边缘效果的触发条件为滑动内容超出容器边界。
    *
    * > **说明：**
    *
@@ -1932,6 +1943,10 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * 在页面跟手滑动过程中，逐帧触发该回调，用于监听当前显示页面的实时滑动状态。
    *
+   * > **说明：**
+   * >
+   * > - 当使用customContentTransition自定义切换动画时，此事件不触发。
+   *
    * @param { function } handler - Triggered on a frame-by-frame basis during swipe gestures for tab
    *     switching. [since 11 - 17]
    * @param { OnTabsGestureSwipeCallback } handler - 在页面跟手滑动过程中，逐帧触发，用于监听当前显示页面的实时滑动状态。 [since 18]
@@ -1948,7 +1963,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * 设置页签超过容器宽度时是否渐隐消失。建议配合[barBackgroundColor](#barbackgroundcolor10)属性一起使用，
    * 未定义barBackgroundColor属性时，默认显示页签末端为白色的渐隐效果。
    *
-   * @param { boolean } value - 页签超过容器宽度时是否渐隐消失。<br />默认值：true，页签超过容器宽度时会渐隐消失。设置为false时，页签超过容器宽度直接截断显示，不产生任何渐变效果?。
+   * @param { boolean } value - 页签超过容器宽度时是否渐隐消失。<br />默认值：true，页签超过容器宽度时会渐隐消失。设置为false时，页签超过容器宽度直接截断显示。若未设置[barBackgroundColor](#barbackgroundcolor10)属性，页签末端仍会显示默认的白色渐隐效果。
    * @returns { TabsAttribute } the attribute of the tabs
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1999,7 +2014,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
 
 
   /**
-   * 设置TabBar的背景颜色。
+   * 设置TabBar的背景颜色。该接口也可以设置Tabs侧边页签栏的背景颜色，具体情况请参考sidebarBackgroundColor接口的说明。
    *
    * @param { ResourceColor } value - TabBar的背景颜色。<br />**说明：**<br/>建议配合[fadingEdge](#fadingedge10)属性一起使用，
    *      以避免页签末端显示白色渐隐效果。<br/>默认值：Color.Transparent，透明
@@ -2188,7 +2203,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   /**
    * 为页签栏启用浮动样式。
    *
-   * @param { Optional<FloatingTabBarStyle> } style - 页签栏的浮动样式
+   * 底部悬浮栏生效需同时满足以下条件：barOverlap设置为true、vertical设置为false、barPosition设置为End。
+   *
+   * @param { Optional<FloatingTabBarStyle> } style - TabBar的悬浮样式配置。<br/>设置undefined时，取消悬浮样式，恢复默认样式。
    * @returns { TabsAttribute } - 选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2228,7 +2245,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
    * 侧边栏标签栏的位置不受**垂直***属性的影响。
    * 它始终位于Tabs容器的开始或结束一侧，无论**垂直**设置如何。
    *
-   * @param { Optional<BarPosition> } position - 侧边栏标签栏的位置。开始**。
+   * @param { Optional<BarPosition> } position - 侧边页签栏的显示位置。<br/>设置undefined时，恢复默认显示位置。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2239,9 +2256,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarPosition(position: Optional<BarPosition>): TabsAttribute;
 
   /**
-   * 设置侧边栏标签栏的标题内容。
+   * 设置侧边页签栏的头部内容，未通过该接口设置时，侧边页签栏不显示自定义头部区域。
    *
-   * @param { Optional<ComponentContent> } header - Header content of the sidebar tab bar.
+   * @param { Optional<ComponentContent> } header - 侧边页签栏的头部内容。<br/>设置undefined时，侧边页签栏不显示自定义头部区域。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2252,9 +2269,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarHeader(header: Optional<ComponentContent>): TabsAttribute;
 
   /**
-   * 设置侧边栏标签栏的搜索选项。
+   * 设置侧边页签栏的搜索选项。
    *
-   * @param { TabsSidebarSearchableOptions } [searchOptions] - 侧边栏标签栏的搜索选项。
+   * @param { TabsSidebarSearchableOptions } [searchOptions] - 侧边页签栏的搜索选项。不设置时不显示搜索框。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2265,10 +2282,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarSearchable(searchOptions?: TabsSidebarSearchableOptions): TabsAttribute;
 
   /**
-   * 为不同的Tabs容器大小设置tab栏的显示方式。
+   * 设置不同Tabs容器断点下页签栏的显示模式，仅当barStyle属性设置为TabBarStyle.SIDEBAR_ADAPTABLE时生效。未通过该接口设置时，显示模式默认值为：{ sm: TabBarDisplayMode.BOTTOM_TABBAR, md: TabBarDisplayMode.BOTTOM_TABBAR, lg: TabBarDisplayMode.SIDEBAR }。
    *
-   * @param { Optional<TabsBreakpointType<TabBarDisplayMode>> } style - Display mode of the tab bar for different Tabs
-   *     container sizes.
+   * @param { Optional<TabsBreakpointType<TabBarDisplayMode>> } style - 不同Tabs容器断点下页签栏的显示模式。<br/>设置undefined时，恢复默认显示模式。
    * @returns { TabsAttribute } -选项卡的属性。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2279,7 +2295,7 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   barDisplayModeBreakpoint(style: Optional<TabsBreakpointType<TabBarDisplayMode>>): TabsAttribute;
 
   /**
-   * TabBar显示方式改变后触发。
+   * 页签栏显示模式切换事件。使用callback异步回调。
    *
    * @param { Optional<Callback<TabBarDisplayMode>> } callback - 显示模式变更回调。
    * @returns { TabsAttribute } -选项卡的属性。
@@ -2292,10 +2308,14 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   onBarDisplayModeChange(callback: Optional<Callback<TabBarDisplayMode>>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下选项卡图标的选定颜色。
+   * 设置Tabs侧边页签栏中页签图标的选中态颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下tab图标的选中颜色。
-   *     <br>默认值：**#ff182431**。
+   * > **说明：**
+   * >
+   * > - 该属性只适用于Symbol、SVG类型图片。
+   * > - 当页签样式为BottomTabBarStyle时，其iconStyle属性中TabBarIconStyle的selectedColor优先级高于sidebarSelectedIconColor。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签图标的选中态颜色，只适用于Symbol、SVG类型图片。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#ff182431**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2306,10 +2326,13 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarSelectedIconColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下选项卡文本的选定颜色。
+   * 设置Tabs侧边页签栏中页签文本的选中态颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下选项卡文本的选定颜色。
-   *     <br>默认值：**#ff182431**。
+   * > **说明：**
+   * >
+   * > - 当页签样式为SubTabBarStyle或BottomTabBarStyle时（二者作为tabBar参数互斥使用），其labelStyle属性中LabelStyle的selectedColor优先级高于sidebarSelectedTextColor。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签文本的选中态颜色。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#ff182431**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2320,10 +2343,14 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarSelectedTextColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下选项卡图标的未选中颜色。
+   * 设置Tabs侧边页签栏中页签图标的非选中态颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下选项卡图标的未选中颜色。
-   *     <br>默认值：**#99182431**。
+   * > **说明：**
+   * >
+   * > - 该属性只适用于Symbol、SVG类型图片。
+   * > - 当页签样式为BottomTabBarStyle时，其iconStyle属性中TabBarIconStyle的unselectedColor优先级高于sidebarUnselectedIconColor。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签图标的非选中态颜色，只适用于Symbol、SVG类型图片。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#99182431**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2334,10 +2361,13 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarUnselectedIconColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下选项卡文本的未选中颜色。
+   * 设置Tabs侧边页签栏中页签文本的非选中态颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下选项卡文本的未选中颜色。
-   *     <br>默认值：**#99182431**。
+   * > **说明：**
+   * >
+   * > - 当页签样式为SubTabBarStyle或BottomTabBarStyle时（二者作为tabBar参数互斥使用），其labelStyle属性中LabelStyle的unselectedColor优先级高于sidebarUnselectedTextColor。
+   *
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签文本的非选中态颜色。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#99182431**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -2348,10 +2378,9 @@ declare class TabsAttribute extends CommonMethod<TabsAttribute> {
   sidebarUnselectedTextColor(value: Optional<ResourceColor>): TabsAttribute;
 
   /**
-   * 设置侧边栏模式下tab板的选择颜色。
+   * 设置Tabs侧边页签栏中页签的背板颜色。
    *
-   * @param { Optional<ResourceColor> } value - 侧边栏模式下tab板选择的颜色。
-   *     <br>默认值：**#19007DFF**。
+   * @param { Optional<ResourceColor> } value - Tabs侧边页签栏中页签的背板颜色。<br/>设置undefined时，恢复系统默认颜色。<br>默认值：**#19007DFF**。
    * @returns { TabsAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

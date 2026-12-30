@@ -42,7 +42,7 @@
  */
 declare namespace uiMaterial {
   /**
-   * 系统材质类型枚举。
+   * 系统材质类型枚举，当前页面仅包含本模块的系统接口，其他公开类型参见MaterialType。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi [since 23 - 24]

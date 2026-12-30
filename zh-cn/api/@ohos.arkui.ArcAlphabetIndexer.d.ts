@@ -153,6 +153,10 @@ declare class ArcAlphabetIndexerAttribute extends CommonMethod<ArcAlphabetIndexe
   /**
    * 设置提示弹窗背景色。
    *
+   * > **说明：**
+   * >
+   * > - 当通过popupBackground设置弹窗气泡的背景颜色后，不建议再通过popupBackgroundBlurStyle设置背景模糊效果。
+   *
    * @param { Optional<ColorMetrics> } color - 提示弹窗背景色。<br/>默认值：0xD8404040，显示为微透明的深灰色。
    * @returns { ArcAlphabetIndexerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Circle
@@ -177,8 +181,7 @@ declare class ArcAlphabetIndexerAttribute extends CommonMethod<ArcAlphabetIndexe
   /**
    * 设置选中项文字尺寸、粗细、字体族、倾斜等样式。
    *
-   * @param { Optional<Font> } font - 选中项文字样式。<br/>默认值：{<br/>size:'13.0fp',<br/> style:FontStyle.Normal,<br/> weight:500
-   *     ,<br/> family:'HarmonyOS Sans'<br/>}
+   * @param { Optional<Font> } font - 选中项文字样式，用于设置索引条中被选中字母的显示效果，包括文字大小、粗细、倾斜角度和字体族等。<br/>默认值：{<br/>size:'13.0fp',<br/> style:FontStyle.Normal,<br/> weight:500,<br/> family:'HarmonyOS Sans'<br/>}
    * @returns { ArcAlphabetIndexerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Circle
    * @crossplatform
@@ -190,8 +193,7 @@ declare class ArcAlphabetIndexerAttribute extends CommonMethod<ArcAlphabetIndexe
   /**
    * 设置提示弹窗字体样式，用于设置提示弹窗中显示的当前选中字母的显示效果，包括文字大小、粗细、倾斜角度和字体族等。
    *
-   * @param { Optional<Font> } font - 提示弹窗字体样式。<br/>默认值：<br/>{<br/>size:'19.0fp',<br/> style:FontStyle.Normal,<br/>
-   *     weight:500,<br/> family:'HarmonyOS Sans'<br/>}
+   * @param { Optional<Font> } font - 提示弹窗字体样式，用于设置提示弹窗中显示的当前选中字母的显示效果，包括文字大小、粗细、倾斜角度和字体族等。<br/>默认值：<br/>{<br/>size:'19.0fp',<br/> style:FontStyle.Normal,<br/> weight:500,<br/> family:'HarmonyOS Sans'<br/>}
    * @returns { ArcAlphabetIndexerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Circle
    * @crossplatform

@@ -1660,6 +1660,10 @@ declare const Extend: MethodDecorator
  * Functions defined within this decorator are called on a frame-by-frame basis during the animation process
  * until the animation ends.
  *
+ * Call the decorated method before **animation** on the same component. This lets the animation interpolate changes
+ * to the property. You can define how to interpolate values that do not normally animate, such as the points of a
+ * **Polyline**, or update the layout on each frame.
+ *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -4445,6 +4449,9 @@ interface ICurve {
   /**
    * Calculates the interpolated value along the curve at the specified normalized time point.
    *
+   * Physical curves such as **springMotion**, **responsiveSpringMotion**, and **interpolatingSpring** do not use
+   * normalized time. This method cannot return a valid interpolated value for these curves.
+   *
    * @param { number } fraction - Current normalized time.
    *     <br>Value range: [0, 1].
    *     <br>**NOTE**
@@ -6433,6 +6440,11 @@ declare class TransitionEffect<
 
   /**
    * Combination of transition effects.
+   *
+   * Each effect can specify its own **animation** settings. If omitted, the effect inherits the settings of the
+   * preceding effect or, if none are available, those of the **animateTo** call that triggered the transition.
+   * Without any of these settings, the component appears or disappears immediately. A property does not animate if
+   * its transition value equals its default value.
    *
    * @param { TransitionEffect } transitionEffect - Combined transition effect.
    * @returns { TransitionEffect } Combined transition effect.
@@ -11813,6 +11825,10 @@ declare type ShouldRecognizerParallelWithCallback = (current: GestureRecognizer,
 
 /**
  * Represents the type of callback for the end of a component's transition animation.
+ *
+ * When a subtree is removed, only the root component is guaranteed to receive the disappearance callback. If a child
+ * transition ends after the root transition, the child has already been destroyed and its callback is skipped. For a
+ * given component, the callback runs after the last transition of the same type (appearance or disappearance) ends.
  *
  * @param { boolean } transitionIn - Type of callback for the end of the transition animation.
  *     <br>The value **true**
@@ -18861,6 +18877,9 @@ declare class ProgressMask {
   /**
    * Updates the progress value of the progress mask.
    *
+   * Apply the **ProgressMask** to a component with **mask()** to see updates immediately. Before the mask is
+   * applied, this method updates only its internal state.
+   *
    * @param { number } value - Current value of the progress mask.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -18872,6 +18891,9 @@ declare class ProgressMask {
 
   /**
    * Updates the color of the progress mask.
+   *
+   * Apply the **ProgressMask** to a component with **mask()** to see updates immediately. Before the mask is
+   * applied, this method updates only its internal state.
    *
    * @param { ResourceColor } value - Color of the progress mask.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -20501,7 +20523,7 @@ declare interface InvertOptions {
 }
 
 /**
- * Defines the CircleShape type.
+ * Defines the **CircleShape** type for **clipShape** and **maskShape**. It extends **BaseShape**.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20513,7 +20535,7 @@ declare interface InvertOptions {
 declare type CircleShape = import('../api/@ohos.arkui.shape').CircleShape;
 
 /**
- * Defines the EllipseShape type.
+ * Defines the **EllipseShape** type for **clipShape** and **maskShape**. It extends **BaseShape**.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20525,7 +20547,7 @@ declare type CircleShape = import('../api/@ohos.arkui.shape').CircleShape;
 declare type EllipseShape = import('../api/@ohos.arkui.shape').EllipseShape;
 
 /**
- * Defines the PathShape type.
+ * Defines the **PathShape** type for **clipShape** and **maskShape**. It extends **CommonShapeMethod**.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20537,7 +20559,7 @@ declare type EllipseShape = import('../api/@ohos.arkui.shape').EllipseShape;
 declare type PathShape = import('../api/@ohos.arkui.shape').PathShape;
 
 /**
- * Defines the RectShape type.
+ * Defines the **RectShape** type for **clipShape** and **maskShape**. It extends **BaseShape**.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20588,7 +20610,7 @@ declare type Optional<T> = T | undefined;
 declare type TipsMessageType = ResourceStr | StyledString;
 
 /**
- * Import the Matrix4Transit type object for common method.
+ * Defines a matrix that supports chaining **translate**, **scale**, **rotate**, and **skew** transformations.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -20653,6 +20675,10 @@ interface BackgroundImageOptions {
 
 /**
  * Defines background options.
+ *
+ * **Shape**, **RowSplit**, **ColumnSplit**, **SideBarContainer**, **Stepper**, **List**, **Grid**, **WaterFlow**,
+ * **Scroll**, **Refresh**, **Swiper**, and **Tabs** set **clip** to **true** by default, clipping any child
+ * background that extends beyond their bounds.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -21512,6 +21538,8 @@ declare class CommonMethod<T> {
   /**
    * Defines the background material blur style. It encapsulates various blur radius, mask color, mask opacity, 
    * saturation, and brightness values through enum values.
+   *
+   * If you specify a background color using **inactiveColor**, avoid setting **backgroundColor** as well.
    *
    * @param { BlurStyle } value - Settings of the background blur style, including the blur radius, mask color, mask
    *     opacity, saturation, and brightness.
@@ -23588,6 +23616,7 @@ declare class CommonMethod<T> {
    *     component **UnionEffectContainer**. The value **true** means that the component participatesin the fusion
    *     effect of the ancestor component **UnionEffectContainer**, and **false** means the opposite.
    * @param { GravityCenterOptions } [options] - Gravitational center parameter. GRAVITY_UNION.
+   *     <br>If called multiple times with **GravityCenterOptions**, only the last gravity center takes effect.
    * @returns { T } return the component attribute.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @systemapi
@@ -23598,6 +23627,9 @@ declare class CommonMethod<T> {
 
   /**
    * Applies a background blur effect to the component. You can customize the blur radius and grayscale parameters.
+   *
+   * Real-time blur effects such as **backgroundBlurStyle**, **blur**, and **backdropBlur** render every frame. To
+   * reduce rendering overhead, use static blur when both the content and the blur radius remain constant.
    *
    * @param { number } value - Background blur effect to apply to the component. The input parameter is the blur radius.
    *     The larger the radius is, the more blurred the background is. If the value is **0**, the background is not
@@ -25465,6 +25497,10 @@ declare class CommonMethod<T> {
    * This API works with the [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)} attribute.
    * The shadow shape is recalculated when the component size changes.
    *
+   * Shape dimensions can be percentages. Setting **shape** to **undefined** restores the default shadow outline,
+   * which follows the size, position, and corner radii of the component. This attribute has no effect on shadows of
+   * type **ShadowType.BLUR**.
+   *
    * @param { CircleShape | EllipseShape | PathShape | RectShape | undefined } shape - Shadow shape.
    *     When the value type is {@link CircleShape}, {@link EllipseShape},
    *     {@link PathShape}, or {@link RectShape}, the shadow is rendered as the
@@ -25482,7 +25518,11 @@ declare class CommonMethod<T> {
    * Sets the clip mode for the [shadow]{@link CommonMethod#shadow(value: ShadowOptions | ShadowStyle)} when it is
    * not filled. This API takes effect only when [ShadowOptions#fill]{@link ShadowOptions#fill} is set to **false**.
    *
+   * The portion of the shadow inside the clipping shape is removed. This attribute has no effect on shadows of type
+   * **ShadowType.BLUR**.
+   *
    * @param { ShadowClipMode | undefined } mode - Clip mode of the shadow.
+   *     <br>Set **mode** to **undefined** to restore **DEFAULT_SHAPE**.
    * @returns { T } Current component.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -27136,6 +27176,11 @@ declare class CommonMethod<T> {
    * it is not set via this API, the content size at the end of the animation is maintained, and the content always 
    * remains top-left aligned with the component.
    *
+   * For **XComponent** of type **TEXTURE** or **SURFACE**, the default is **RenderFit.RESIZE_FILL**. A **SURFACE**
+   * component has an opaque black background. Before API version 18, it always uses **RenderFit.RESIZE_FILL**. Since
+   * API version 18, it supports all **RenderFit** values. For an **XComponent** created with the ArkUI NDK,
+   * **getAttribute** cannot retrieve **renderFit**.
+   *
    * @param { RenderFit } fitMode - Sets how the final state of the component's content is rendered during its width and
    *     height animation process.
    * @returns { T } Current component.
@@ -27496,6 +27541,9 @@ declare class CommonMethod<T> {
   /**
    * Set whether the component enables the ability to invert colors.
    * This interface needs to be set as the first attribute of the component.
+   *
+   * This setting takes effect only when color inversion is enabled. Setting it to **false** disables inversion for
+   * the component and its entire subtree, regardless of settings on ancestors or descendants.
    *
    * @param { boolean } value - value indicates whether the component enables the ability to invert colors.
    * @returns { T }

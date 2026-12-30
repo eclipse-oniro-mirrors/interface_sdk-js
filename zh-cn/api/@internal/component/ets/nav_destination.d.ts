@@ -516,8 +516,7 @@ declare interface NavDestinationContext {
   /**
    * 获取当前NavDestination的路由配置信息。
    *
-   * @returns {RouteMapConfig | undefined} Routing configuration of the current page.
-   *     <br> **undefined** is returned when the page is not configured through the route table.
+   * @returns {RouteMapConfig | undefined} 当前页面路由配置信息。<br/> 当该页面不是通过路由表配置时返回undefined。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -770,7 +769,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    *
    * > 从API version 22开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param {Optional<Callback<ESObject>>} callback - Indicates callback when pop to the navDestination with result.
+   * @param {Optional<Callback<ESObject>>} callback - 页面返回回调，入参为pop、popToName、popToIndex接口传入的result参数。如果不传该参数，入参为undefined。
    * @returns {NavDestinationAttribute}
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1079,8 +1078,8 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    *
    * > 该接口需要配合Navigation的[recoverable]{@link NavigationAttribute#recoverable}接口使用。
    *
-   * @param { boolean } recoverable - NavDestination是否可恢复，默认为不可恢复。<br/>默认值：false<br/>true：
-   *      路由栈可恢复，需配合Navigation的recoverable属性使用。<br/>false：路由栈不可恢复。
+   * @param { boolean } recoverable - NavDestination是否可恢复，默认为可恢复。<br/>默认值：true<br/>true：
+   *      NavDestination可恢复，需配合Navigation的recoverable属性使用。<br/>false：NavDestination不可恢复。
    * @returns { NavDestinationAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1160,7 +1159,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    *
    * > 从API version 22开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { Optional<Callback<NavDestinationActiveReason>> } callback - Indicates callback when destination is active.
+   * @param { Optional<Callback<NavDestinationActiveReason>> } callback - NavDestination由非激活态变为激活态的原因。
    * @returns { NavDestinationAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1179,8 +1178,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    *
    * > 从API version 22开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { Optional<Callback<NavDestinationActiveReason>> } callback - Indicates callback when destination is
-   *     inactive.
+   * @param { Optional<Callback<NavDestinationActiveReason>> } callback - NavDestination由激活态变为非激活态的原因。
    * @returns { NavDestinationAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1220,8 +1218,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    * >
    * > - 从API version 22开始，该接口支持在[attributeModifier]{@link CommonMethod#attributeModifier}中调用。
    *
-   * @param { Optional<Callback<ESObject>> } callback - Indicates callback when destination be pushed with singleton
-   *     mode.
+   * @param { Optional<Callback<ESObject>> } callback - onNewParam触发时的回调函数，入参为路由跳转时传递到目标页面的数据。
    * @returns { NavDestinationAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -1289,8 +1286,15 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    * > **说明：**
    *
    * > 该属性满足如下全部条件时才生效：
-   *
-   *
+   * >
+   * > - 应用主窗口全屏显示。
+   * >
+   * > - Navigation占满页面。
+   * >
+   * > - NavDestination占满Navigation。
+   * >
+   * > - 页面跳转模式为STANDARD。
+   * >
    * > 设置系统导航条的实际效果依赖于具体的设备支持情况，具体参考窗口的
    * > [setSpecificSystemBarEnabled]{@link setSpecificSystemBarEnabled}
    * > 接口。
@@ -1310,7 +1314,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
    * 设置NavDestination是否以全屏覆盖模式显示。
    *
    * 当参数设置为true时，在Navigation分栏模式下，当前页面会覆盖整个Navigation容器，包括NavBar和内容区。该配置作用于当前NavDestination的所有实例；当路由栈中已有页面以全屏覆盖模式显示时，其后入
-   * 栈的[DIALOG]{@link NavDestinationMode}页面与未将fullScreenOverlay为false的[STANDARD]{@link NavDestinationMode}页面也会继承为全屏覆盖显
+   * 栈的[DIALOG]{@link NavDestinationMode}页面与未将fullScreenOverlay设置为false的[STANDARD]{@link NavDestinationMode}页面也会继承为全屏覆盖显
    * 示。未通过该接口设置时，NavDestination默认是普通显示模式，遵循Navigation分栏显示规则。
    *
    * @param { Optional<boolean> } fullScreenOverlay - 是否以全屏覆盖模式显示。<br/>true：全屏覆盖模式，覆盖整个Navigation容器。<br/>false：普通显示模式，遵循
@@ -1325,11 +1329,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
   fullScreenOverlay(fullScreenOverlay: Optional<boolean>): NavDestinationAttribute;
 
   /**
-   * 设置自定义页面状态保存回调。
-   *
-   * 当页面被隐藏时触发。保存自定义页面状态以备恢复。
-   * 用于创建页面的初始参数由导航单独保留。
-   * 状态对象必须是可序列化的。
+   * 设置自定义页面状态保存回调。在NavDestination页面的onHidden生命周期后触发该回调，用于保存当前页面的自定义状态，以便页面后续重建时恢复。 该回调配合Navigation的configuration接口使用。页面创建时传入的初始参数由Navigation单独保留，开发者只需在该回调中返回自定义页面状态。返回的状态对象必须可序列化；页面重建时，保存的状态会通过onRestoreState回调传入。
    *
    * @param { Optional<SaveStateCallback> } callback - 自定义状态保存回调
    * @returns { NavDestinationAttribute } 返回NavDestinationAttribute的实例。
@@ -1342,10 +1342,7 @@ declare class NavDestinationAttribute extends CommonMethod<NavDestinationAttribu
   onSaveState(callback: Optional<SaveStateCallback>): NavDestinationAttribute;
 
   /**
-   * 设置自定义页面状态恢复回调。
-   *
-   * 当页面重构时触发。由onSaveState保存的自定义状态将传递给此回调。
-   * 如果没有保存自定义状态，则传递Null。
+   * 设置自定义页面状态恢复回调。当NavDestination页面被重建时触发该回调，用于恢复页面自定义状态。 该回调配合Navigation的configuration接口使用。页面重建时，系统会将onSaveState返回并保存的状态作为入参传入该回调；如果没有保存自定义状态，则入参为null。
    *
    * @param { Optional<RestoreStateCallback> } callback - 自定义状态恢复回调
    * @returns { NavDestinationAttribute } 返回NavDestinationAttribute的实例。
@@ -1410,8 +1407,7 @@ declare const NavDestinationInstance: NavDestinationAttribute;
 *
  * @param { NavigationOperation } operation - 当前页面转场的操作类型。
  * @param { boolean } isEnter - 当前页面是否为入场页面。<br/>true：当前页面是入场页面；false：当前页面不是入场页面。
- * @returns { Array<NavDestinationTransition> | undefined } Array of custom animations for the **NavDestination** page.
- *     If **undefined** is returned, the default system animation is used.
+ * @returns { Array<NavDestinationTransition> | undefined } NavDestination页面的自定义动画集合。如果返回undefined则做系统默认动画。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1424,7 +1420,7 @@ declare type NavDestinationTransitionDelegate =
 /**
  * 自定义页面状态保存回调。
  *
- * @returns { Record<string, Object> | null } Custom page state.
+ * @returns { Record<string, Object> | null } 自定义页面状态。状态对象必须可序列化，否则不会被保存；返回null表示不保存页面状态。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -1436,7 +1432,7 @@ declare type SaveStateCallback = () => Record<string, Object> | null;
 /**
  * 自定义页面状态恢复回调。
  *
- * @param { Record<string, Object> | null } savedState - onSaveState保存的自定义页面状态。
+ * @param { Record<string, Object> | null } savedState - onSaveState保存的自定义页面状态。没有保存自定义状态时为null。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform

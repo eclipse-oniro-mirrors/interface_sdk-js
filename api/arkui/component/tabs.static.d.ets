@@ -1119,7 +1119,7 @@ export type TabsCustomContentTransitionCallback = (from: int, to: int) => (TabCo
  * @param { int } currentIndex - The index value of the current tab.
  *     The value range is all integers
  *     The value should be an integer.
- * @param { int } comingIndex - The index value of the tab that will change.
+ * @param { int } comingIndex - Zero-based index of the page about to be displayed.
  *     The value range is all integers
  *     The value should be an integer.
  * @returns { boolean }
@@ -1140,8 +1140,12 @@ export type OnTabsContentWillChangeCallback = (currentIndex: int, comingIndex: i
  * @param { int } index - the index value of the Tabs content.
  *     The value range is all integers
  *     The value should be an integer.
- * @param { double } position - the moving ratio of the Tabs content from the start position of the Tabs main axis.
- * @param { double } mainAxisLength - the Tabs main axis length for calculating position.
+ * @param { double } position - Offset of the page at **index** relative to the starting edge of the page at
+ *     **selectedIndex**, expressed as a fraction of the viewport length along the main axis. For example, when
+ *     swiping left from page 0 to page 1, if 30% of page 0 and 70% of page 1 are visible, the callbacks report
+ *     **-0.7** for page 0 and **0.3** for page 1.
+ * @param { double } mainAxisLength - Length of the page at **index** along the main axis, in vp.
+ *     This is the page width for horizontal **Tabs** and the page height for vertical **Tabs**.
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static

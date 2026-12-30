@@ -1290,6 +1290,8 @@ declare interface IndicatorIconInfo {
   /**
    * Icon that needs to be set.
    *
+   * For a **SymbolGlyphModifier** icon, change the color only through its **fontColor** attribute.
+   *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1919,6 +1921,15 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
    * | No (while the total number of child elements is greater than 0)                      | —— | —— | 1                                           | Not effective when **displayCount** is set to **'auto'**.|
    * | No (while the total number of child elements is 0)| —— | —— | 0| —— |
    *
+   * For a numeric **displayCount**, the total number of visible slots is **displayCount** plus one for each active
+   * margin (**prevMargin** and **nextMargin**). If the child count does not exceed this total, **Swiper** normally
+   * uses a non-looping layout. Margin slots remain empty but still take up space and count toward sizing. With
+   * **loop** set to **true**, two exceptions apply:
+   * - If both margins are active and the child count equals the total number of slots, looping is supported.
+   * - If at least one margin is active, the child count is **displayCount** plus one, and group swiping is off,
+   * **Swiper** uses a snapshot as a placeholder to enable looping. Avoid looping in this case if content loads
+   * slowly, as the snapshot may be incomplete.
+   *
    * @param { number | string } value - Number of elements to display per page.
    *     <br> Default value: **1**
    *     <br>Value range: (0, +∞). If this parameter is set to a value less than or equal to 0, the default value is
@@ -2191,6 +2202,9 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
   /**
    * Triggered when the selected element changes. The index of the element that is about to be hidden is returned.
    *
+   * In **onUnselected**, do not change the **index** of **Swiper** or call **changeIndex()**, **showNext()**, or
+   * **showPrevious()** on **SwiperController**.
+   *
    * @param { Callback<number> } event - Index of the element that is about to be hidden.
    * @returns { SwiperAttribute }
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -2248,6 +2262,9 @@ declare class SwiperAttribute extends CommonMethod<SwiperAttribute> {
    *
    * This event is triggered when the switching animation of the **Swiper** component ends, whether it is caused by
    * gesture interruption or by calling **finishAnimation** through **SwiperController**.
+   *
+   * When the animation duration is **0**, this callback fires only for swipes, autoplay, taps on an indicator, and
+   * calls to **SwiperController.showNext()** or **SwiperController.showPrevious()**.
    *
    * @param { function } event - Callback triggered when the page transition animation ends. [since 9 - 17]
    * @param { OnSwiperAnimationEndCallback } event - Callback triggered when the page transition animation
@@ -2661,7 +2678,7 @@ declare interface SwiperContentWillScrollResult {
  *
  * @param { number } selectedIndex - Index of the currently selected page.
  * @param { number } index - Index of a page in the viewport.
- * @param { number } position - Position of the page specified by **index** relative to the start position of the
+ * @param { number } position - Offset ratio of the page at **index** relative to the start of the
  *     **Swiper** main axis (start position of the page corresponding to **selectedIndex**).
  * @param { number } mainAxisLength - Length of the page specified by **index** along the main axis, in vp.
  * @syscap SystemCapability.ArkUI.ArkUI.Full

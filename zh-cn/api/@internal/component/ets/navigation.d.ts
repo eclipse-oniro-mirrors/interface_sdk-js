@@ -19,7 +19,7 @@
  */
 
 /**
- * 导入用于Navigation组件的材质类型。
+ * 系统材质对象基类。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -769,7 +769,7 @@ declare class NavPathStack {
    * @param { string } name - NavDestination页面名称。
    * @param { Object } param - 开发者设置的NavDestination页面详细参数。
    * @param { boolean } [animated] - 是否支持转场动画。<br/>true：支持转场动画；false：不支持转场动画。<br/>默认值：true
-   * @returns { Promise<void> } 异常返回结果。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameters types.
@@ -795,7 +795,7 @@ declare class NavPathStack {
    *     [popToName]{@link NavPathStack#popToName(name: string, result: Object, animated?: boolean)}、
    *     [popToIndex]{@link NavPathStack#popToIndex(index: number, result: Object, animated?: boolean)}中设置result参数后触发。
    * @param { boolean } [animated] - 是否支持转场动画。<br/>true：支持转场动画；false：不支持转场动画。<br/>默认值：true
-   * @returns { Promise<void> } 异常返回结果。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameters types.
@@ -842,7 +842,7 @@ declare class NavPathStack {
    *
    * @param { NavPathInfo } info - NavDestination页面的信息。
    * @param { NavigationOptions } [options] - 路由栈操作选项。
-   * @returns { Promise<void> } 异常返回结果。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 401 - Parameter error. Possible causes:
    *     1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameters types.
@@ -1095,9 +1095,7 @@ declare class NavPathStack {
    * 获取index指定的NavDestination页面的参数信息。
    *
    * @param { number } index - NavDestination页面的位置索引。 索引值从0开始。
-   * @returns { unknown | undefined } **unknown**: parameter information of the corresponding navigation destination
-   *     page. **unknown** can represent a user-defined type.
-   *     <br>**undefined**: an invalid index is provided.
+   * @returns { unknown | undefined } **unknown：返回对应NavDestination页面的参数信息，unknown可以是用户自定义的类型。<br/>undefined: 传入index无效时返回undefined。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1137,8 +1135,7 @@ declare class NavPathStack {
    *
    * 当出现Navigation嵌套Navigation的情况时（可以是直接嵌套，也可以是间接嵌套），内部Navigation的NavPathStack能够获取到外层Navigation的NavPathStack。
    *
-   * @returns { NavPathStack | null } Navigation path stack of the outer **Navigation** component in which the current
-   *     **Navigation** component is nested. If there is no outer **Navigation** component., **null** is returned.
+   * @returns { NavPathStack | null } 如果当前NavPathStack所属Navigation的外层有另外的一层Navigation，则能够获取到外层Navigation的NavPathStack。否则获取不到NavPathStack，返回null。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform
@@ -1220,14 +1217,13 @@ declare class NavPathStack {
   setPathStack(pathStack: Array<NavPathInfo>, animated?: boolean): void;
 
   /**
-   * 预加载**info**指定的导航目标页面。
-   * 预加载的页面不会立即显示，而是会被缓存。
-   * 稍后使用匹配的参数调用**pushPath**时，预加载的实例
-   * 将用于快速显示。
+   * 预加载info指定的NavDestination页面。预加载页面不会立即显示，而是被缓存。当未加载页面的页面参数和页面名称，与预加载info相同时，将使用预加载的页面实例进行快速显示。
+   *
+   * 使用该接口会立刻创建目标NavDestination节点，并触发其所在自定义节点的aboutToAppear与onDidBuild生命周期。
    *
    * @param { NavPathInfo } info - 表示要预加载的NavDestination。
    * @param { PreloadOptions } [options] - 表示预加载的选项。
-   * @returns { Promise<void> } 函数返回的promise。
+   * @returns { Promise<void> } Promise对象，无返回结果。
    * @throws { BusinessError } 100001 - Internal error.
    * @throws { BusinessError } 100005 - Builder function not registered.
    * @throws { BusinessError } 100006 - NavDestination not found.
@@ -1742,6 +1738,8 @@ declare enum ScrollEffectType {
 
 /**
 * 定义标题栏的滑动模糊效果选项。
+*
+* 如果同时设置了NavigationTitleOptions中的backgroundColor，则滚动模糊效果会被标题栏背景色覆盖。
 *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -2386,7 +2384,7 @@ declare class NavigationAttribute extends CommonMethod<NavigationAttribute> {
   minContentWidth(value: Dimension): NavigationAttribute;
 
   /**
-   * 设置导航页的显示模式，支持单栏（Stack）、分栏（Split）和自适应（Auto）。
+   * 设置导航页的显示模式，支持单栏（Stack）、分栏（Split）、自适应（Auto）和自适应宽高比(AUTO_WITH_ASPECT_RATIO)。
    *
    * @param { NavigationMode } value - 导航页的显示模式。<br/>默认值：NavigationMode.Auto<br/>自适应：基于组件宽度自适应单栏和双栏。
    * @returns { NavigationAttribute }
@@ -2496,8 +2494,7 @@ declare class NavigationAttribute extends CommonMethod<NavigationAttribute> {
    * @param { ResourceStr | CustomBuilder | NavigationCommonTitle | NavigationCustomTitle } value - 页面标题，使用
    *     NavigationCustomTitle类型设置height高度时，[titleMode]{@link NavigationAttribute#titleMode}属性不会生效。<br/>字符串超长时，如果不设置副标题，
    *     先缩小再换行（2行）最后截断。如果设置副标题，先缩小最后截断。 [since 10]
-   * @param { NavigationTitleOptions } [options] - 标题栏选项。 包含标题栏背景颜色、标题栏背景模糊样式及模糊选项、标题栏背景属性、标题栏布局方式、标题栏起始端内间距、标题栏结束端内间距、主
-   *     标题属性修改器、子标题属性修改器、是否响应悬停态。 [since 11]
+   * @param { NavigationTitleOptions } [options] - 标题栏选项。包含标题栏背景颜色、标题栏背景模糊样式及模糊选项、标题栏背景属性、标题栏布局方式、标题栏滚动模糊效果选项、标题栏起始端内间距、标题栏结束端内间距、主标题属性修改器、子标题属性修改器、是否响应悬停态。<br/>**模型约束：** 此接口仅可在Stage模型下使用。 [since 11]
    * @returns { NavigationAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -2939,7 +2936,7 @@ declare class NavigationAttribute extends CommonMethod<NavigationAttribute> {
   enableVisibilityLifecycleWithContentCover(isEnabled: Optional<boolean>): NavigationAttribute;
 
   /**
-   * 设置导航配置。
+   * 设置Navigation配置项，包括路由栈大小限制。
    *
    * @param { NavigationConfiguration } config - 导航配置选项。
    * @returns { NavigationAttribute } Returns instance of NavigationAttribute.

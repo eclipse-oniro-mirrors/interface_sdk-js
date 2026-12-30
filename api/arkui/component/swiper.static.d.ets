@@ -1439,7 +1439,7 @@ export declare interface SwiperContentWillScrollResult {
  *     The value range is all integers
  *     The value should be an integer.
  * @param { double } position - the moving ratio of the swiper content from the start position of the swiper main axis.
- * @param { double } mainAxisLength - the swiper main axis length for calculating position.
+ * @param { double } mainAxisLength - Length of the page at **index** along the main axis, in vp.
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @since 23 static

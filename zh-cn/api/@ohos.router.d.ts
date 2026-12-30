@@ -209,7 +209,7 @@ declare namespace router {
   }
 
   /**
-   * 页面状态信息。
+   * 页面返回询问对话框选项。
    *
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]

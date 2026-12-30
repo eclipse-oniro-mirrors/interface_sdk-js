@@ -20,7 +20,7 @@
 import { TextModifier as TextModifier } from '@ohos.arkui.modifier';
 
 /**
- * SubHeaderV2IconType
+ * 图标内容的联合类型。
  *
  * @typedef { ResourceStr | SymbolGlyphModifier } SubHeaderV2IconType
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -501,7 +501,7 @@ export declare enum SubHeaderV2OperationType {
 export type SubHeaderV2OperationItemAction = () => void;
 
 /**
- * SubHeaderV2OperationItemType
+ * 操作区元素内容的联合类型。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly

@@ -67,7 +67,7 @@ declare class IndicatorComponentController {
   showPrevious():void;
 
    /**
-   * 翻至指定导航点。适用于需要跳转到指定导航点的场景。
+   * 翻至指定导航点。使用该方法前须确保该控制器已绑定至Indicator组件。适用于需要跳转到指定导航点的场景。
    *
    * @param { number } index - 指定导航点在Swiper中的索引值。<br/>**说明：** <br/>设置的值小于0或大于最大导航点索引时，取0。
    * @param { boolean } [useAnimation] - 设置翻至指定导航点时是否有动效，true表示有动效，false表示没有动效。<br/>默认值：false。
@@ -126,7 +126,7 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
    * 
    * 单独导航点组件和Swiper绑定的时候，该属性不生效。
    *
-   * @param { number } index
+   * @param { number } index - 首次显示的导航点索引。<br/>默认值：0。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -138,11 +138,11 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
   initialIndex(index: number): IndicatorComponentAttribute;
 
   /**
-   * 设置导航点总数量。
+   * 设置导航点总数量。未与Swiper绑定时，可通过该接口自定义导航点数量。 Indicator组件与Swiper绑定时，以Swiper的页面数量为准。
    * 
    * 单独导航点组件和Swiper绑定的时候，以Swiper的页面数量为准。
    *
-   * @param { number } totalCount
+   * @param { number } totalCount - 导航点总数量。<br/>未与Swiper绑定时，总数至少为2。<br/>默认值：2，传入0、1或负数时按2处理。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -156,8 +156,8 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
   /**
    * 设置可选导航点指示器样式。
    *
-   * @param { DotIndicator | DigitIndicator } indicatorStyle - 可选导航点指示器样式。<br/> - DotIndicator：圆点指示器样式。<br/> -
-   *     DigitIndicator：数字指示器样式。<br/>  默认类型：DotIndicator。
+   * @param { DotIndicator | DigitIndicator } indicatorStyle - 可选导航点指示器样式。<br/> - DotIndicator：圆点指示器样式，适用于展示简洁的位置提示。<br/> -
+   *     DigitIndicator：数字指示器样式，适用于需要明确显示当前位置的场景。<br/>  默认类型：DotIndicator。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -173,7 +173,7 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
    * 
    * 单独导航点组件和Swiper绑定的时候，该属性不生效。
    *
-   * @param { boolean } isLoop
+   * @param { boolean } isLoop - 是否开启循环。true为开启循环，false为不开启循环。<br/>默认值：true。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -185,11 +185,9 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
   loop(isLoop: boolean): IndicatorComponentAttribute;
 
   /**
-   * 设置是否为纵向滑动。
-   * 
-   * 单独导航点组件和Swiper绑定的时候，该属性不生效。
+   * 设置导航点是否为纵向排列。 Indicator组件与Swiper绑定时，该属性不生效。
    *
-   * @param { boolean } isVertical
+   * @param { boolean } isVertical - 是否为纵向排列。true为纵向排列，false为横向排列。<br/>默认值：false。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -201,9 +199,15 @@ declare class IndicatorComponentAttribute extends CommonMethod<IndicatorComponen
   vertical(isVertical: boolean): IndicatorComponentAttribute;
 
   /**
-   * 当索引值变化时调用。
+   * 当前显示元素索引变化时触发该事件，返回值为当前显示元素的索引值。 Swiper组件结合LazyForEach使用时，不能在onChange事件里触发子页面UI的刷新。
    *
-   * @param { Callback<number> } event
+   * > **说明：**
+   * >
+   * > - 如果是动画引起的索引变化，回调在动画结束时触发。
+   * >
+   * > - 与onSelected的区别：onSelected在选中状态改变时立即触发，onChange在动画结束后触发。
+   *
+   * @param { Callback<number> } event - 当前显示元素的索引。
    * @returns { IndicatorComponentAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly

@@ -139,7 +139,7 @@ interface AlphabetIndexerInterface {
 /**
 * 索引项被选中时触发的事件。
 *
- * @param { number } index - selected index
+ * @param { number } index - 当前选中索引项的索引。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -151,7 +151,7 @@ declare type OnAlphabetIndexerSelectCallback  = (index: number) => void;
 /**
 * 提示弹窗二级索引项被选中时触发的事件。
 *
- * @param { number } index - selected index
+ * @param { number } index - 当前选中的提示弹窗二级索引项的索引。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -163,8 +163,8 @@ declare type OnAlphabetIndexerPopupSelectCallback = (index: number) => void;
 /**
 * [usingPopup]{@link AlphabetIndexerAttribute#usingPopup}设置值为true，索引项被选中时触发的事件。
 *
- * @param { number } index - selected index
- * @returns { Array<string> } string array corresponding to the index
+ * @param { number } index - 当前选中索引项的索引。
+ * @returns { Array<string> } 索引项对应的提示弹窗二级索引字符串数组，此字符串数组在弹窗中竖排显示，字符串列表最多显示5个，超出部分可以滑动显示。
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
  * @crossplatform
@@ -235,7 +235,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
   /**
    * 设置提示弹窗一级索引项文本颜色。
    *
-   * @param { ResourceColor } value - 提示弹窗一级索引项文本颜色。<br/>默认值：0xFF007DFF，显示为蓝色。
+   * @param { ResourceColor } value - 提示弹窗一级索引项文本颜色。<br/>默认值：0xFF007DFF，显示为不透明的蓝色。
    * @returns { AlphabetIndexerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
@@ -268,7 +268,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
    * 从API版本26.0.0开始，如果[popupBackground]{@link AlphabetIndexerAttribute#popupBackground}
    * [popupBackgroundBlurStyle]{@link AlphabetIndexerAttribute#popupBackgroundBlurStyle}均未被主动调用或
    * 参数value传入undefined，高档、中档算力设备默认显示为沉浸式材质
-   * [ImmersiveStyle]{@link @ohos.arkui.uiMaterial.ImmersiveStyle}的THIN样式，低档算力设备默认显示为白色背景。
+   * [ImmersiveStyle]{@link @ohos.arkui.uiMaterial.ImmersiveStyle}的THICK样式，低档算力设备默认显示为白色背景。
    *
    * @param { ResourceColor } value - 提示弹窗背景颜色。<br/>弹窗的背景模糊材质效果会对背景色产生影响，可通过设置
    *     [popupBackgroundBlurStyle]{@link AlphabetIndexerAttribute#popupBackgroundBlurStyle}属性值为NONE关闭背景模糊材质效果。<br/>
@@ -532,8 +532,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
   /**
    * 设置索引项背板圆角半径。
    *
-   * @param { number } value - 设置索引项背板圆角半径。<br/>。
-   *     <br>单位为：vp。
+   * @param { number } value - 设置索引项背板圆角半径。<br/>默认值：8vp<br/>不支持百分比，小于0时按照0设置。<br/>索引条背板圆角自适应变化（索引项圆角半径+4vp）。
    * @returns { AlphabetIndexerAttribute }
       * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -546,7 +545,7 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
   /**
    * 设置提示弹窗的背景模糊材质。API版本26.0.0之前版本，未通过该接口设置时，默认为组件普通材质模糊，对应取值为BlurStyle中的COMPONENT_REGULAR。从API版本26.0.0开始，
    * [popupBackground]{@link AlphabetIndexerAttribute#popupBackground}和popupBackgroundBlurStyle均未被主动调用或者传入undefined时，在高档
-   * 、中档算力设备默认显示为沉浸式材质[ImmersiveStyle]{@link @ohos.arkui.uiMaterial.ImmersiveStyle}的THIN样式，低档
+   * 、中档算力设备默认显示为沉浸式材质[ImmersiveStyle]{@link @ohos.arkui.uiMaterial.ImmersiveStyle}的THICK样式，低档
    * 算力设备默认显示为白色背景。
    *
    * @param { BlurStyle } value - 设置提示弹窗的背景模糊材质。<br/>弹窗的背景模糊材质效果会对背景色
@@ -595,6 +594,10 @@ declare class AlphabetIndexerAttribute extends CommonMethod<AlphabetIndexerAttri
 * > **说明：**
 * >
 * > >  从API version 12开始，触控反馈默认开启；使用前请按[enableHapticFeedback]{@link AlphabetIndexerAttribute#enableHapticFeedback}的说明配置振动权限。
+* >
+* > - 一级索引项：索引条上的字母索引，如'#'、'A'、'B'、'C'等。
+* >
+* > - 二级索引项：提示弹窗中显示的具体内容列表项，通过onRequestPopupData回调返回。
 *
 * ###### 子组件
 *

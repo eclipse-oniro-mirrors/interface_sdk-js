@@ -384,7 +384,7 @@ interface PageTransitionExitInterface extends CommonTransition<PageTransitionExi
    *
    * @param { function } event - 退场动画的逐帧回调，直到动画结束，progress从0变化到1。该回调仅在配置的type与实际路由类型匹配时触发。 [since 7 - 17]
    * @param { PageTransitionCallback } event - 退场动画的逐帧回调，直到动画结束，progress从0变化到1。该回调仅在配置的type与实际路由类型匹配时触发。 [since 18]
-   * @returns { PageTransitionExitInterface }
+   * @returns { PageTransitionExitInterface } 返回当前退场转场对象，用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @crossplatform [since 10]
    * @atomicservice [since 11]

@@ -577,6 +577,10 @@ declare namespace matrix4 {
      * Maps the vertex coordinates of a polygon to those of another polygon. This API is applicable to scenarios 
      * requiring custom deformation, such as image perspective correction, 3D visual effects, and card flip effects.
      *
+     * Use **scale({ centerX: 0, centerY: 0, x: 1 })** on the component (for example, **Image**) together with
+     * **transform()** to set the mapping origin to the top-left corner. Otherwise, mapping uses the component center
+     * and may produce unexpected results. The matrix method does not set the component origin.
+     *
      * @param { PolyToPolyOptions } options - Options for polygon mapping, which specify the mapping relationship
      *     between the source polygon vertex coordinates and the target polygon vertex coordinates.
      * @returns { Matrix4Transit } Matrix object after the mapping.
