@@ -194,8 +194,8 @@ declare namespace webview {
      */
     OFF = 0,
     /**
-     * HTTPDNS is used in automatic mode. If the specified HTTPDNS server is unavailable for resolution, the component
-     * falls back to the system DNS server.
+     * Prefers the specified HTTPDNS server for DNS resolution. If that server is unavailable, automatically falls back
+     * to the system DNS server.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice [since 11]
@@ -203,7 +203,8 @@ declare namespace webview {
      */
     AUTO = 1,
     /**
-     * The specified HTTPDNS server is forcibly used for DNS resolution.
+     * Uses only the specified HTTPDNS server for DNS resolution. If that server is unavailable, resolution fails
+     * without falling back to the system DNS server.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice [since 11]
@@ -343,7 +344,8 @@ declare namespace webview {
    */
   enum WebHttpCookieSameSitePolicy {
     /**
-     * Cookies can be carried in cross-site requests, but the **secure** attribute must be set.
+     * Cookies can be carried in cross-site requests, but the **secure** attribute must be set; otherwise, the cookie
+     * is rejected when set and is not sent in requests.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 dynamic
@@ -351,7 +353,7 @@ declare namespace webview {
     NONE = 0,
 
     /**
-     * Cookies can be carried in specific cross-site requests, such as navigation scenarios of some GET requests.
+     * Cookies can be carried in top-level navigation cross-site requests that use safe HTTP methods (such as GET).
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 dynamic
@@ -842,7 +844,10 @@ declare namespace webview {
      * **true** indicates that the scheme with this option set is processed as a standard scheme, and **false**
      * indicates that it is not processed as a standard scheme.
      *
-     * Default value: true.
+     * Default value: false.
+     *
+     * When **isStandard** is set to **true**, **isCspBypassing** should not be set to **true**; otherwise, CSP bypass
+     * may not work as expected.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -856,7 +861,7 @@ declare namespace webview {
      * The value **true** indicates that the scheme is treated with the same security rules as those applied to file
      * URLs, and the value **false** indicates the opposite.
      *
-     * Default value: **true**.
+     * Default value: **false**.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -872,7 +877,7 @@ declare namespace webview {
      * other content of the same scheme, and **false** indicates that the content of the scheme with this option set can
      * be displayed or accessed from content of other schemes.
      *
-     * Default value: true.
+     * Default value: false.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -881,11 +886,10 @@ declare namespace webview {
     isDisplayIsolated?: boolean;
 
     /**
-     * Whether the scheme is treated with the same security rules as those applied to HTTPS URLs. The value **true**
-     * indicates that the scheme is treated with the same security rules as those applied to HTTPS URLs, and **false**
-     * indicates the opposite.
+     * Whether to apply the same security rules as HTTPS to this custom scheme. The value **true** indicates that the
+     * rules are applied, and **false** indicates the opposite.
      *
-     * Default value: **true**.
+     * Default value: **false**.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -894,15 +898,14 @@ declare namespace webview {
     isSecure?: boolean;
 
     /**
-     * Whether the scheme with this option set can bypass Content Security Policy (CSP) checks.
+     * Whether to allow this custom scheme to bypass Content Security Policy (CSP) checks.
      *
-     * **true** indicates that the scheme with this option set can bypass CSP checks, and **false** indicates that it
-     * cannot bypass CSP checks.
+     * **true** indicates that bypassing is allowed, and **false** indicates that it is not allowed.
      *
-     * Default value: true.
+     * Default value: false.
      *
-     * When **isStandard** is set to **true**, this value should not be set. If **isCspBypassing** is still set to
-     * **true** in this case, the CSP bypass behavior may not meet expectations.
+     * When **isStandard** is set to **true**, this item should not be set. If **isCspBypassing** is still set to
+     * **true**, CSP bypass may not work as expected.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -1153,7 +1156,8 @@ declare namespace webview {
     method: string;
 
     /**
-     * Form data in the request body.
+     * Form data for a POST request in `application/x-www-form-urlencoded` format, for example,
+     * `key1=value1&key2=value2`.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -2809,7 +2813,9 @@ declare namespace webview {
     historyUrl: string;
 
     /**
-     * Original URL of the historical page.
+     * Original URL of the historical page, that is, the initially requested URL for navigation (falls back to the
+     * display URL if empty). When a redirect occurs, **historyRawUrl** is the pre-redirect URL and **historyUrl** is
+     * the post-redirect URL.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 11]
@@ -4171,8 +4177,8 @@ declare namespace webview {
     /**
      * Checks whether a specific number of steps forward or backward can be performed on the current page.
      *
-     * @param { number } step - Number of the steps to take. A positive number means to move forward, and a negative
-     *     number means to move backward.
+     * @param { number } step - Number of steps to move forward or backward. A positive number means to move forward,
+     * and a negative number means to move backward.
      * @returns { boolean } Whether a specific number of steps forward or backward can be performed on the current page.
      *     <br>**true** is returned if a specific number of steps forward or backward can be performed on the current
      *     page; otherwise, **false** is returned.
@@ -4316,14 +4322,25 @@ declare namespace webview {
      * > `<meta name="viewport" content="width=device-width, initial-scale=1.0" charset="utf-8">` to avoid inconsistent
      * > font sizes.
      *
-     * @param { string } data - String obtained after being base64 or URL encoded.
+     * @param { string } data - Data to load. When both **baseUrl** and **historyUrl** are empty, raw HTML or a Base64-
+     *     or URL-encoded string can be passed. When **baseUrl** or **historyUrl** is not empty, raw HTML can be passed
+     *     directly.
      * @param { string } mimeType - Media type (MIME).
-     * @param { string } encoding - Encoding type, which can be base64 or URL.
-     * @param { string } [baseUrl] - URL (HTTP/HTTPS/data compliant), which is assigned by the **Web** component to
-     *     **window.origin**. If a large number of HTML files need to be loaded, set this parameter to **data**.
+     * @param { string } encoding - Encoding method of the data. When both **baseUrl** and **historyUrl** are empty,
+     *     passing **base64** processes the data as Base64-encoded, and other values do not take effect as the charset
+     *     (**data** is concatenated as-is into a data URL). When **baseUrl** or **historyUrl** is not empty,
+     *     **encoding** is used as the charset value (such as **UTF-8**), and raw HTML can be passed in **data** to be
+     *     converted into a Base64 data URL by the **Web** component.
+     * @param { string } [baseUrl] - Base URL used to resolve relative paths, supporting **http**, **https**, **data**,
+     *     and **file** protocols. When **baseUrl** does not start with **data:**, the **Web** component uses it to
+     *     determine **window.origin** (when a **data:** URL is passed, **window.origin** is **null**). To load a large
+     *     number of HTML files, set this parameter to **data**. To load images from the application sandbox, set
+     *     **baseUrl** to the **file** protocol URL of the directory containing the images and enable **fileAccess**.
      *     <br>If **undefined** or **null** is passed, error code **401** will be thrown.
-     * @param { string } [historyUrl] - URL used for historical records. If this parameter is not empty, historical
-     *     records are managed based on this URL. This parameter is invalid when **baseUrl** is left empty.
+     * @param { string } [historyUrl] - URL used for displaying or navigating history. When **baseUrl** does not start
+     *     with **data:** (including when **baseUrl** is empty and **historyUrl** is not empty), **getUrl()** returns
+     *     this URL; however, **historyUrl** and **historyRawUrl** in history items returned by
+     *     **getBackForwardEntries()** remain data URLs.
      *     <br>If **undefined** or **null** is passed, error code **401** will be thrown.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
@@ -4538,7 +4555,8 @@ declare namespace webview {
      *
      * Because the previously loaded web pages are used for the operation, no page reloading is involved.
      *
-     * @param { number } step - Number of the steps to take.
+     * @param { number } step - Number of steps to move forward or backward. A positive value moves forward, and a
+     *     negative value moves backward.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
@@ -4585,7 +4603,9 @@ declare namespace webview {
      *
      * @param { string } name - Name of the message to send.
      * @param { Array<WebMessagePort> } ports - Message ports for sending the message.
-     * @param { string } uri - URI for receiving the message.
+     * @param { string } uri - Target web page origin for receiving the message, for example,
+     *     **https://www.example.com**. Passing **\*** does not restrict the origin. To avoid sending messages to
+     *     unintended pages, specify the target origin.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
@@ -4610,8 +4630,8 @@ declare namespace webview {
     stop(): void;
 
     /**
-     * Registers a proxy for interaction between the application and web pages loaded by the **Web** component.
-     * Registers a JavaScript object with the window. APIs of this object can then be invoked in the window.
+     * Registers an application-side JavaScript object on the web page's **window** object. The web page can invoke
+     * methods provided by the application through the registered object name.
      *
      * For the example, see
      * [Invoking Application Functions on the Frontend Page](docroot://web/web-in-page-app-function-invoking.md).
@@ -4634,12 +4654,9 @@ declare namespace webview {
      * > - You should register **registerJavaScriptProxy** either in synchronous list or in asynchronous list.
      * > Otherwise, this API fails to be registered.
      * >
-     * > - After the HTML5 thread submits an asynchronous JavaScript task to the ETS main thread, the HTML5 thread can
-     * > continue to execute subsequent tasks without waiting for the task execution to complete and return a result. In
-     * > this way, scenarios where the HTML5 thread is blocked due to long-running JavaScript tasks or a congested ETS
-     * > thread can be effectively reduced. However, an asynchronous JavaScript task cannot return a value, and a task
-     * > execution sequence cannot be ensured. Therefore, you should determine whether to use a synchronous or
-     * > asynchronous function based on a specific scenario.
+     * > - When an asynchronous method is called, the web thread submits the task to the application main thread and
+     * > continues executing without waiting for the result. Asynchronous methods cannot return values and do not
+     * > guarantee execution order. Use synchronous methods when a return value or execution order is required.
      * >
      * > - The injected object does not appear in JavaScript until the page is reloaded.
      *
@@ -4658,8 +4675,8 @@ declare namespace webview {
      *     After registration, the window can use this name to access the JavaScript object at the application side.
      * @param { Array<string> } methodList - Synchronous methods of the JavaScript object to be registered at the
      *     application side.
-     * @param { Array<string> } [asyncMethodList] - Asynchronous methods of the JavaScript object to be registered at
-     *     the application side. The default value is null. Asynchronous methods cannot obtain return values.
+     * @param { Array<string> } [asyncMethodList] - List of asynchronous method names. The default value is empty. The
+     *     web page cannot obtain return values from asynchronous methods.
      *     <br>If **undefined** or **null** is passed, error code **401** will be thrown. [since 12]
      * @param { string } [permission] - JSON string, which is empty by default. This string is used to configure
      *     JSBridge permission control and define the URL trustlist at the object and method levels.
@@ -4770,7 +4787,8 @@ declare namespace webview {
     searchNext(forward: boolean): void;
 
     /**
-     * Clears the user operation corresponding to the SSL certificate error event recorded by the **Web** component.
+     * Clears the SSL certificate error handling decision recorded by the **Web** component. After clearing, the
+     * application can choose again whether to continue loading the next time the same certificate error occurs.
      *
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
@@ -4781,8 +4799,8 @@ declare namespace webview {
     clearSslCache(): void;
 
     /**
-     * Clears the user operation corresponding to the client certificate request event recorded by the **Web**
-     * component.
+     * Clears the client certificate selection recorded by the **Web** component. For example, call this API after
+     * switching accounts so that the certificate can be selected again on the next client certificate request.
      *
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
@@ -4882,7 +4900,8 @@ declare namespace webview {
      * > call order.
      *
      * @param { string } script - JavaScript script. [since 10 - 11]
-     * @param { string | ArrayBuffer } script - JavaScript script. [since 12]
+     * @param { string | ArrayBuffer } script - JavaScript script to execute. When an **ArrayBuffer** is passed, it
+     *     contains the byte data of the script text (for example, UTF-8 encoded text). [since 12]
      * @returns { Promise<JsMessageExt> } Promise used to return the script execution result.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
@@ -4910,7 +4929,8 @@ declare namespace webview {
      * > call order.
      *
      * @param { string } script - JavaScript script. [since 10 - 11]
-     * @param { string | ArrayBuffer } script - JavaScript script. [since 12]
+     * @param { string | ArrayBuffer } script - JavaScript script to execute. When an **ArrayBuffer** is passed, it
+     *     contains the byte data of the script text (for example, UTF-8 encoded text). [since 12]
      * @param { AsyncCallback<JsMessageExt> } callback - Callback used to return the result.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
@@ -5004,7 +5024,8 @@ declare namespace webview {
     pageDown(bottom: boolean): void;
 
     /**
-     * Obtains the original URL of the current page.
+     * Obtains the initially requested URL of the current page. When a redirect occurs, this API returns the URL before
+     * the redirect, whereas **getUrl** returns the current page URL.
      *
      * Risk warning: If you want to obtain the URL for JavaScriptProxy communication API authentication, use
      * [getLastJavascriptProxyCallingFrameUrl<sup>12+</sup>]{@link webview.WebviewController#getLastJavascriptProxyCallingFrameUrl}.
@@ -5032,7 +5053,8 @@ declare namespace webview {
     getFavicon(): image.PixelMap;
 
     /**
-     * Sets the **window.navigator.onLine** attribute in JavaScript.
+     * Sets the online status read by the web page through **window.navigator.onLine**. Applications can notify the
+     * web page of the detected network status. This API does not change the actual network connection of the device.
      *
      * @param { boolean } enable - Whether to enable the **window.navigator.onLine** attribute.
      *     <br>The value **true** indicates that the **window.navigator.onLine** attribute is enabled, and the value
@@ -6273,7 +6295,9 @@ declare namespace webview {
      *     used when the service web page requests the server version of the file. The network address supports only the
      *     HTTP and HTTPS protocols and contains a maximum of 2048 characters. If the cache corresponding to the network
      *     address is invalid, the service web page requests the corresponding resource through the network.
-     * @param { string | Uint8Array } script - Text content of the local JavaScript. The content cannot be empty.
+     * @param { string | Uint8Array } script - JavaScript script content to precompile. When a **Uint8Array** is passed,
+     *     it cannot be empty and contains the byte data of the script text (for example, UTF-8 encoded text). When a
+     *     **string** is passed, emptiness is not checked.
      * @param { CacheOptions } cacheOptions - Whether to update the bytecode cache.
      * @returns { Promise<number> } Promise used to return the error code for generating the bytecode cache. The value
      *     **0** indicates no error, and the value **-1** indicates an internal error.
@@ -6292,7 +6316,8 @@ declare namespace webview {
      *
      * @param { string } hostName - Domain name of the host whose DNS records are to be added.
      * @param { string } address - Host domain name resolution address (IPv4 and IPv6).
-     * @param { number } aliveTime - Cache validity period, in seconds.
+     * @param { number } aliveTime - Validity period of the DNS cache, in seconds. The value must be a positive
+     *     integer.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
@@ -6440,7 +6465,7 @@ declare namespace webview {
      * | scheme | string | No | Optional parameter. The supported protocols are HTTP and HTTPS. |
      * | host | string | Yes | Mandatory parameter. Exact match: the request is allowed only when the host field
      * of the URL exactly matches the rule field. Multiple rules can take effect simultaneously for the same host. |
-     * | port | number | No | Optional parameter. If not set, this item is not matched. |
+     * | port | number | No | Port number, ranging from 0 to 65535. If not set, the port number is not verified. |
      * | path | string | No | Optional parameter. If not set, this item is not matched. This field uses prefix matching.
      * For example, in **pathA/pathB/pathC**, all level-3 directories such as **pathC** can be accessed, which must be
      *  a complete directory name or file name. Partial matching is not allowed. |
@@ -6496,7 +6521,7 @@ declare namespace webview {
      * not supported, for example, `**.example.com` or `*ww.example.com`.<br/>5. Wildcards cannot be used for IP
      * address matching. For example, `127.0.0.*` cannot match `127.0.0.1`.<br/>6. For non-ASCII hosts (such as
      * Chinese domain names), IDN conversion must be performed in advance. |
-     * | port | number | No | Optional field. If not set, this item is not matched. |
+     * | port | number | No | Port number, ranging from 0 to 65535. If not set, the port number is not verified. |
      * | path | string | No | Optional field. If not set, this item is not matched.<br/>When **supportWildcard** is
      * **false**, prefix matching is used. Taking `pathA/pathB/pathC` as an example: all content under the
      * three-level directory `pathA/pathB/pathC` is allowed, where pathC must be a complete directory name or file
@@ -7658,7 +7683,7 @@ declare namespace webview {
    */
   enum WebDownloadErrorCode {
     /**
-     * Unknown error.
+     * Unknown download error. Check the download task status and failure logs.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7667,7 +7692,8 @@ declare namespace webview {
     ERROR_UNKNOWN = 0,
 
     /**
-     * Failed to operate the file.
+     * File operation failed. Check whether the download path is valid and whether the target file can be created or
+     * written.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7676,7 +7702,8 @@ declare namespace webview {
     FILE_FAILED = 1,
 
     /**
-     * No permission to access the file.
+     * No permission to access the file (due to security restrictions). Check the access permissions and security
+     * restrictions on the target file or directory.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7739,7 +7766,8 @@ declare namespace webview {
     FILE_TOO_SHORT = 13,
 
     /**
-     * Hash mismatch.
+     * During resumable download, the hash of the partially downloaded file does not match the expected value. Delete
+     * the partial file and download again.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7757,7 +7785,7 @@ declare namespace webview {
     FILE_SAME_AS_SOURCE = 15,
 
     /**
-     * Common network error.
+     * Generic network error. Check the network connection status and retry the download.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7802,7 +7830,8 @@ declare namespace webview {
     NETWORK_INVALID_REQUEST = 24,
 
     /**
-     * The server returns a general error.
+     * The server returned a general error indicating that the download operation failed. Check the HTTP response
+     * status code and error information returned by the server.
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -11166,7 +11195,8 @@ declare namespace webview {
   /**
    * Enumerates the page transition types. The `PageTransition` value consists of two parts:
    *
-   * **Core type** (low byte, values 0–10): Represents the primary navigation cause, such as
+   * **Core type** (low byte, defined values 0, 1, 3, 4, 6, 7, and 8 in this enum; underlying range 0–10): Represents
+   * the primary navigation cause, such as
    * {@link LINK}, {@link TYPED}, {@link FORM_SUBMIT}, {@link RELOAD}, {@link AUTO_SUBFRAME}, etc.
    * Each navigation has exactly one core type.
    *
