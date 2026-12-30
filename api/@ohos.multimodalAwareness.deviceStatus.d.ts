@@ -14,7 +14,7 @@
  */
 
 /**
- * @file Device status awareness
+ * @file Device Status Awareness
  * @kit MultimodalAwarenessKit
  */
 
@@ -82,7 +82,7 @@ declare namespace deviceStatus {
   }
 
   /**
-   * Interface for device rotation radian
+   * Three-dimensional rotation status information of the device
    *
    * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
    * @systemapi
@@ -91,7 +91,7 @@ declare namespace deviceStatus {
    */
   export interface DeviceRotationRadian {
     /**
-     * indicates X-RotationRadian
+     * Rotation radians of the device in the X-axis direction
      *
      * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
      * @systemapi
@@ -100,7 +100,7 @@ declare namespace deviceStatus {
      */
     x: double;
     /**
-     * indicates Y-RotationRadian
+     * Rotation radians of the device in the Y-axis direction
      *
      * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
      * @systemapi
@@ -109,7 +109,7 @@ declare namespace deviceStatus {
      */
     y: double;
     /**
-     * indicates Z-RotationRadian
+     * Rotation radians of the device in the Z-axis direction
      *
      * @syscap SystemCapability.MultimodalAwareness.DeviceStatus
      * @systemapi
@@ -196,7 +196,7 @@ declare namespace deviceStatus {
    * system is used. Posture rotation angles are calculated under the z-x-y intrinsic rotation order, and derived by 
    * converting quaternions obtained via sensor fusion.
    *
-   * @returns { Promise<DeviceRotationRadian> } The result of device rotation radian.
+   * @returns { Promise<DeviceRotationRadian> } Three-dimensional rotation status information of the device.
    * @throws { BusinessError } 202 - Permission check failed. A non-system application uses the system API.
    * @throws { BusinessError } 801 - Capability not supported. Function can not work correctly due to limited
    *     <br> device capabilities.
