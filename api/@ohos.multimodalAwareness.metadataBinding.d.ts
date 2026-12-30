@@ -57,7 +57,8 @@ declare namespace metadataBinding {
   function encodeImage(srcImage: image.PixelMap, metadata: string): Promise<image.PixelMap>;
 
   /**
-   * Decodes the information carried in the image. This API uses a promise to return the result.
+   * Parses the information carried in an image. This API extracts the embedded metadata from the image using the
+   * corresponding decoding algorithm. This API uses a promise to return the result asynchronously.
    *
    * @param { image.PixelMap } encodedImage - Image carrying information, which must be an encoded
    *     image processed by the encodeImage API.

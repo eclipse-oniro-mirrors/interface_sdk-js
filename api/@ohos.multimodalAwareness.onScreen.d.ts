@@ -28,10 +28,8 @@ import { BusinessError, Callback } from './@ohos.base';
  * 
  * > **NOTE**
  * >
- * > 1.This module provides the capability of apperceiving on-screen content, including obtaining page
- * content, links, screenshots, and other information, identifying application scenarios such as reading
- * and short video, providing entity information such as article titles and body text, as well as
- * interaction information such as clicks and scrolling.
+ * > 1.The initial APIs of this module are supported since API version 20. Newly added APIs will be marked
+ * with a superscript to indicate their earliest API version.
  *
  * @syscap SystemCapability.MultimodalAwareness.OnScreenAwareness
  * @since 20 dynamic
@@ -324,8 +322,8 @@ declare namespace onScreen {
    * Obtains the onscreen content when a window is displayed on the screen.
    *
    * @permission ohos.permission.GET_SCREEN_CONTENT
-   * @param { ContentOptions } [options] - Options for obtaining the onscreen screen content. By default, the window ID
-   *     is not specified, and other options are **False**.
+   * @param { ContentOptions } [options] - Options for obtaining the onscreen content. By default, the window ID
+   *     is not specified, and other options are **false**.
    * @returns { Promise<PageContent> } Indicates the promise which carries retrieved page content
    * @throws { BusinessError } 201 - Permission denied. An attempt was made to get page content forbidden by
    *     <br> permission: ohos.permission.GET_SCREEN_CONTENT.
@@ -1011,8 +1009,9 @@ declare namespace onScreen {
    * @permission ohos.permission.GET_SCREEN_CONTENT [since 23 - 24]
    * @permission ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS [since 26.0.0]
    * @param { OnscreenAwarenessCap } capability - Onscreen awareness capability list.
-   * @param { Callback<OnscreenAwarenessInfo[]> } [callback] - Callback to unregister. The returned onscreen
-   *     <br> awareness information list **OnscreenAwarenessInfo[]** contains a maximum of two awareness
+   * @param { Callback<OnscreenAwarenessInfo[]> } [callback] - Callback to be unsubscribed. If omitted,
+   *     <br> all callbacks of this awareness capability are removed. The returned onscreen awareness
+   *     <br> information list **OnscreenAwarenessInfo[]** contains a maximum of two awareness
    *     <br> information items.
    * @throws { BusinessError } 201 - Permission denied. An attempt was made to get page content forbidden by
    *     <br> permission: ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS.
@@ -1206,8 +1205,9 @@ declare namespace onScreen {
    * Disables the screen content access permission monitoring.
    *
    * @permission ohos.permission.GET_SCREEN_CONTENT
-   * @param { Callback<ReadingScreenPermissionStatus> } [callback] - Callback to unregister. If this parameter
-   *     <br> is not passed, all callbacks of the event are unregistered.
+   * @param { Callback<ReadingScreenPermissionStatus> } [callback] - Callback for the screen content access permission
+   *     <br> event. The callback to be unsubscribed from must be the same as the one passed in during subscription. If
+   *     <br> this parameter is not specified, all callbacks currently listening for this event are unsubscribed from.
    * @throws { BusinessError } 201 - Permission denied. An attempt was made to get page content forbidden by
    *     <br> permission: ohos.permission.GET_SCREEN_CONTENT.
    * @throws { BusinessError } 202 - Permission check failed. A nonsystem application uses the system API.

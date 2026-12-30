@@ -101,9 +101,7 @@ declare namespace userStatus {
    *
    * @param { 'userAgeGroupDetected' } type - Event type. The value **userAgeGroupDetected** indicates the event of
    *     enabling age group detection.
-   * @param { Callback<UserClassification> } callback - Callback used to return the detection result. The callback
-   *     to be unsubscribed must be the same as the one passed in during subscription. If not specified, all
-   *     callbacks currently listening for this event will be unsubscribed.
+   * @param { Callback<UserClassification> } callback - Callback used to return the detection result.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -132,7 +130,9 @@ declare namespace userStatus {
    *
    * @param { 'userAgeGroupDetected' } type - Event type. The value **userAgeGroupDetected** indicates the event of
    *     enabling age group detection.
-   * @param { Callback<UserClassification> } [callback] - Callback used to return the detection result.
+   * @param { Callback<UserClassification> } [callback] - Callback used to return the detection result. The callback
+   *     to be unsubscribed must be the same as the one passed in during subscription. If not specified, all
+   *     callbacks currently listening for this event will be unsubscribed.
    * @throws { BusinessError } 801 - Capability not supported. Possible causes:
    *     <br>1. The hardware does not support the capability;
    *     <br>2. The chip does not support the capability;
@@ -1016,7 +1016,8 @@ declare namespace userStatus {
     directionAngle?: double[];
 
     /**
-     * Gesture speed, in frames per second (fps).
+     * Gesture speed. The array length is 2. The first element indicates the speed value, and
+     * the second element is a reserved bit (fixed at 0). Unit: frames per second.
      *
      * @syscap SystemCapability.MultimodalAwareness.UserStatus
      * @systemapi
