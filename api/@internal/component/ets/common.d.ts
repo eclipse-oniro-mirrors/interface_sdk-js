@@ -15021,42 +15021,6 @@ declare interface SheetTitleBarBackgroundBlurOptions {
    * @since 26.0.1 dynamiconly
    */
   blurStyle?: SheetTitleBarBackgroundBlur;
-
-  /**
-   * Extra height of the gradient mask.
-   * Additional mask coverage height beyond the title bar height.
-   * Default value: **32vp**.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamiconly
-   */
-  maskExtraHeight?: LengthMetrics;
-
-  /**
-   * Base color of the gradient mask.
-   * This color serves as the maximum color at the top of the mask.
-   * The system applies a built-in transparency curve to gradually fade it from top to bottom.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamiconly
-   */
-  maskColor?: ResourceColor;
-
-  /**
-   * Sliding distance required for the blur effect to transition from fully hidden to fully visible.
-   * Value range: greater than or equal to 0; values less than 0 are treated as 0.
-   * Default value: **8vp**.
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamiconly
-   */
-  effectiveDistance?: LengthMetrics;
 }
 
 /**

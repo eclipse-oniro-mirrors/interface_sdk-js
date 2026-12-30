@@ -14700,46 +14700,6 @@ declare interface SheetTitleBarBackgroundBlurOptions {
    * @since 26.0.1 dynamiconly
    */
   blurStyle?: SheetTitleBarBackgroundBlur;
-
-  /**
-   * 模糊效果层的额外高度，以标题栏高度为基础的额外效果高度。
-   *
-   * 默认值：32vp
-   *
-   * 当取值为0vp时，模糊效果层下边沿与标题栏等高。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamiconly
-   */
-  maskExtraHeight?: LengthMetrics;
-
-  /**
-   * 模糊效果层的渐变基色，作为渐变顶部的最大颜色值，系统应用内置透明度曲线从顶部到底部逐渐将其淡化。
-   *
-   * 未设置时：浅色模式使用半透明白色效果，深色模式使用半透明黑色效果。
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamiconly
-   */
-  maskColor?: ResourceColor;
-
-  /**
-   * 模糊效果从完全隐藏到完全可见所需的滑动距离。
-   *
-   * 取值范围：大于等于0，小于0的值按0处理
-   *
-   * 默认值：8vp
-   *
-   * @syscap SystemCapability.ArkUI.ArkUI.Full
-   * @systemapi
-   * @stagemodelonly
-   * @since 26.1.0 dynamiconly
-   */
-  effectiveDistance?: LengthMetrics;
 }
 
 /**
