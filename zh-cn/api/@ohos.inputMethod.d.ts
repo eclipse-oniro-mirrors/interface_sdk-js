@@ -553,6 +553,10 @@ declare namespace inputMethod {
 
   /**
    * 切换输入法，使用promise异步回调。
+   * <br>
+   * <br> > **注意**
+   * <br>
+   * <br> > 该接口在[评估管理](../apis-assessment-kit/js-apis-customization-assessment.md)开启时无法切换到其他输入法应用。
    *
    * @permission ohos.permission.CONNECT_IME_ABILITY
    * @param { string } bundleName - 目标输入法包名。
@@ -574,6 +578,10 @@ declare namespace inputMethod {
 
   /**
    * 切换输入法，使用promise异步回调。
+   * <br>
+   * <br> > **注意**
+   * <br>
+   * <br> > 该接口在[评估管理](../apis-assessment-kit/js-apis-customization-assessment.md)开启时无法切换到其他输入法应用。
    *
    * @permission ohos.permission.CONNECT_IME_ABILITY
    * @param { string } bundleName - 目标输入法的包名。
@@ -1145,8 +1153,8 @@ declare namespace inputMethod {
     /**
      * 查询输入法的启用状态。使用promise异步回调。
      *
-     * @returns { Promise<EnabledState> } Promise对象，返回EnabledState.DISABLED表示未启用； 返回EnabledState.BASIC_MODE表示基础模式；
-     *     返回EnabledState.FULL_EXPERIENCE_MODE表示完整体验模式
+     * @returns { Promise<EnabledState> } Promise对象，返回EnabledState.DISABLED表示未启用； 返回EnabledState.BASIC_MODE表示基础访问模式；
+     *     返回EnabledState.FULL_EXPERIENCE_MODE表示完整访问模式
      * @throws { BusinessError } 12800004 - not an input method application.
      * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
      *     a system error, such as null pointer, IPC exception.
@@ -1162,7 +1170,7 @@ declare namespace inputMethod {
      * @permission ohos.permission.CONNECT_IME_ABILITY
      * @param { string } bundleName - 输入法包名。
      * @param { string } extensionName - 输入法扩展名。
-     * @param { EnabledState } enabledState - 输入法启用状态。设置为BASIC_MODE表示启用基础模式，设置为FULL_EXPERIENCE_MODE表示启用完整体验模式。
+     * @param { EnabledState } enabledState - 输入法启用状态。设置为BASIC_MODE表示启用基础访问模式，设置为FULL_EXPERIENCE_MODE表示启用完整访问模式。
      * @returns { Promise<void> } Promise对象，无返回结果。
      * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
      * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
@@ -2219,7 +2227,7 @@ declare namespace inputMethod {
      * <br>
      * <br> > **说明：**
      * <br> >
-     * <br> > 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整体验模式时才能调用。
+     * <br> > 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整访问模式时才能调用。
      * <br> >
      * <br> > msgId最大限制256B，msgParam最大限制128KB。
      *
@@ -2556,7 +2564,11 @@ declare namespace inputMethod {
     off(type: 'getTextIndexAtCursor', callback?: () => number): void;
 
     /**
-     * 订阅输入法应用操作文本预览内容的事件。使用callback异步回调。
+     * 订阅输入法应用操作文本预览内容的事件。使用callback异步回调。当输入法应用调用
+     * [setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText(text: string, range: Range): Promise<void>}
+     * 或
+     * [setPreviewTextSync]{@link inputMethodEngine.InputClient.setPreviewTextSync(text: string, range: Range): void}
+     * 设置预上屏文本时触发回调。回调接收预上屏文本内容和范围，应用需在编辑框中显示该预上屏文本。
      * <br>
      * <br> > **说明：**
      * <br> >
@@ -2843,13 +2855,17 @@ declare namespace inputMethod {
     offGetTextIndexAtCursor(callback?:GetTextIndexAtCursorCallback): void;
 
    /**
-     * 订阅输入法应用操作文本预览内容的事件。使用callback异步回调。
+     * 订阅输入法应用操作文本预览内容的事件。使用callback异步回调。当输入法应用调用
+     * [setPreviewText]{@link inputMethodEngine.InputClient.setPreviewText(text: string, range: Range): Promise<void>}
+     * 或
+     * [setPreviewTextSync]{@link inputMethodEngine.InputClient.setPreviewTextSync(text: string, range: Range): void}
+     * 设置预上屏文本时触发回调。回调接收预上屏文本内容和范围，应用需在编辑框中显示该预上屏文本。
      * <br>
      * <br> > **说明：**
      * <br> >
      * <br> > 使用预览文本功能，需在调用
-     * [attach]{@link inputMethod.InputMethodController.attach(showKeyboard: boolean, textConfig: TextConfig, callback: AsyncCallback<void>)}
-     * 前订阅此事件，并和
+     * <br> > [attach]{@link inputMethod.InputMethodController.attach(showKeyboard: boolean, textConfig: TextConfig, callback: AsyncCallback<void>)}
+     * <br> > 前订阅此事件，并和
      * [on('finishTextPreview')]{@link inputMethod.InputMethodController.on(type: 'finishTextPreview', callback: Callback<void>)}
      * 一起订阅。
      *
@@ -3076,7 +3092,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    CURSOR_DOWN,
+    CURSOR_DOWN = 2,
 
     /**
      * 向左。
@@ -3087,7 +3103,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    CURSOR_LEFT,
+    CURSOR_LEFT = 3,
 
     /**
      * 向右。
@@ -3098,7 +3114,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    CURSOR_RIGHT
+    CURSOR_RIGHT = 4
   }
 
   /**
@@ -3185,7 +3201,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    MULTILINE,
+    MULTILINE = 1,
 
     /**
      * 数字类型。
@@ -3196,7 +3212,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    NUMBER,
+    NUMBER = 2,
 
     /**
      * 电话号码类型。
@@ -3207,7 +3223,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    PHONE,
+    PHONE = 3,
 
     /**
      * 日期类型。
@@ -3218,7 +3234,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    DATETIME,
+    DATETIME = 4,
 
     /**
      * 邮箱地址类型。
@@ -3229,7 +3245,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    EMAIL_ADDRESS,
+    EMAIL_ADDRESS = 5,
 
     /**
      * 链接类型。
@@ -3240,7 +3256,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    URL,
+    URL = 6,
 
     /**
      * 密码类型。
@@ -3251,7 +3267,7 @@ declare namespace inputMethod {
      * @since 10 dynamic
      * @since 23 static
      */
-    VISIBLE_PASSWORD,
+    VISIBLE_PASSWORD = 7,
 
     /**
      * 数字密码类型。
@@ -3262,7 +3278,7 @@ declare namespace inputMethod {
      * @since 11 dynamic
      * @since 23 static
      */
-    NUMBER_PASSWORD,
+    NUMBER_PASSWORD = 8,
 
     /**
      * 锁屏密码类型。
@@ -3273,7 +3289,7 @@ declare namespace inputMethod {
      * @since 20 dynamic
      * @since 23 static
      */
-    SCREEN_LOCK_PASSWORD,
+    SCREEN_LOCK_PASSWORD = 9,
 
     /**
      * 用户名类型。
@@ -3284,7 +3300,7 @@ declare namespace inputMethod {
      * @since 20 dynamic
      * @since 23 static
      */
-    USER_NAME,
+    USER_NAME = 10,
 
     /**
      * 新密码类型。
@@ -3295,7 +3311,7 @@ declare namespace inputMethod {
      * @since 20 dynamic
      * @since 23 static
      */
-    NEW_PASSWORD,
+    NEW_PASSWORD = 11,
 
     /**
      * 带小数点的数字类型。
@@ -3306,7 +3322,7 @@ declare namespace inputMethod {
      * @since 20 dynamic
      * @since 23 static
      */
-    NUMBER_DECIMAL,
+    NUMBER_DECIMAL = 12,
 
     /**
      * 验证码类型。
@@ -3317,7 +3333,7 @@ declare namespace inputMethod {
      * @since 20 dynamic
      * @since 23 static
      */
-    ONE_TIME_CODE
+    ONE_TIME_CODE = 13
   }
 
   /**
@@ -3916,26 +3932,26 @@ declare namespace inputMethod {
     DISABLED = 0,
 
     /**
-     * 基础模式。
+     * 基础访问模式。
      * <br>
-     * <br>使用场景：输入法已启用但处于基础模式，仅具备基础输入能力，不支持高级功能（如自定义通信）。
+     * <br>使用场景：输入法已启用但处于基础访问模式，仅具备基础输入能力，不支持高级功能（如自定义通信）。
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
      * @since 23 static
      */
-    BASIC_MODE,
+    BASIC_MODE = 1,
 
     /**
-     * 完整体验模式。
+     * 完整访问模式。
      * <br>
-     * <br>使用场景：输入法已启用且处于完整体验模式，支持所有功能（包括自定义通信、预上屏等）。
+     * <br>使用场景：输入法已启用且处于完整访问模式，支持所有功能（包括自定义通信、预上屏等）。
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 15 dynamic
      * @since 23 static
      */
-    FULL_EXPERIENCE_MODE
+    FULL_EXPERIENCE_MODE = 2
   }
 
   /**
@@ -4070,8 +4086,7 @@ declare namespace inputMethod {
      */
     underlineStyle: UnderlineStyle;
     /**
-     * 下划线颜色，格式为0xRRGGBB。可选参数，不传时下划线颜色应遵循应用主题颜色。若携带透明度，透明度无效，将被编辑器忽略。
-     * 取值限定为整数。默认值：缺省行为：不传递颜色给编辑框，由编辑框处理，默认跟随光标色。
+     * 下划线颜色，格式为0xRRGGBB。透明度通道无效，由编辑框忽略。未设置时默认跟随光标颜色，显式设置0时为黑色。
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
@@ -4166,7 +4181,7 @@ declare namespace inputMethod {
      * @since 22 dynamic
      * @since 23 static
      */
-    IME_ABNORMAL,
+    IME_ABNORMAL = 1,
 
     /**
      * 表示输入法框架服务异常导致的失败。
@@ -4177,7 +4192,7 @@ declare namespace inputMethod {
      * @since 22 dynamic
      * @since 23 static
      */
-    SERVICE_ABNORMAL
+    SERVICE_ABNORMAL = 2
   }
   /**
    * 绑定输入法的附加选项。

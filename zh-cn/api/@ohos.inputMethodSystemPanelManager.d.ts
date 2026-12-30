@@ -83,7 +83,7 @@ import { PanelFlag } from '@ohos.inputMethod.Panel';
  * <br>// 4. 向输入法应用发送私有命令
  * <br>inputMethodSystemPanelManager.sendPrivateCommand({ 'key1': 1, 'key2': 'value' });
  * <br>
- * <br>// 5. 不再需要时取消订阅CommandDataType
+ * <br>// 5. 不再需要时取消订阅
  * <br>inputMethodSystemPanelManager.offSystemPanelStatusChange();
  * <br>inputMethodSystemPanelManager.offSystemPrivateCommand();
  * <br>```

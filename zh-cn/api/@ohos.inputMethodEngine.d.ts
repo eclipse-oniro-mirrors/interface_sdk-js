@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2021-2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,15 +28,26 @@ import { LocalStorage } from '@ohos.arkui.stateManagement';
 
 import { InputMethodExtraConfig } from './@ohos.inputMethod.ExtraConfig';
 /**
- * @ohos.inputMethodEngine模块是面向输入法应用（包括系统输入法和第三方输入法）的服务端API模块，提供了输入法应用与系统输入法框架之间的交互能力。
+ * @ohos.inputMethodEngine模块是同时面向输入法应用（系统输入法和第三方输入法）和普通应用（应用内代理输入法）的输入法服务端API模块，提供与系统输入法框架交互、操作编辑框、监听物理键盘按键与编辑框变化等能力。
  * <br>
  * <br>本模块是输入法应用的服务端接口，定义了输入法应用在运行期间所需的全部开放能力，包括输入法生命周期管理、软键盘面板的创建与控制、文本编辑操作（插入、删除、选中文本）、光标控制、物理键盘事件监听、安全模式管理、私有数据通信等。
  * <br>
  * <br>输入法应用通过本模块可以：1）订阅输入法绑定/解绑事件，感知编辑框的连接与断开；2）创建和管理软键盘面板（固定态、悬浮态、候选态）及状态栏面板，控制面板的显示、隐藏、大小调整、位置移动、沉浸模式等；3）通过InputClient对编辑
- * 框进行文本插入、删除、选中文本、移动光标、发送功能键和扩展编辑动作等操作；4）通过KeyboardDelegate监听物理键盘按键事件、光标位置变化、文本选择变化、文本内容变化、编辑框属性变化等；5）管理安全模式（基础模式/完全访问模
+ * 框进行文本插入、删除、选中文本、移动光标、发送功能键和扩展编辑动作等操作；4）通过KeyboardDelegate监听物理键盘按键事件、光标位置变化、文本选择变化、文本内容变化、编辑框属性变化等；5）管理安全模式（基础访问模式/完整访问模
  * 式），支持隐私面板设置；6）与编辑框应用进行私有数据通信和自定义消息通信。
  * <br>
  * <br>当开发输入法应用时使用本模块。本模块需在InputMethodExtensionAbility中使用，适用于系统输入法开发、第三方输入法开发、自定义键盘布局等场景。
+ * <br>
+ * <br>从API版本26.1.0开始，普通应用可通过应用内代理输入法接口注册代理，自行绘制键盘组件并操作同进程内类型匹配的编辑框。代理侧以ProxyInputMethodAbility为核心入口，提供代理事件订阅，并通过ProxyTextInputClient进行文本编辑、ProxyKeyboardDelegate监听物理键盘按键与编辑框变化、ProxyKeyboardController通知框架自定义键盘已隐藏。开发步骤见[实现应用内自定义键盘]{@link inputmethod/in-app-custom-keyboard-guide.md}。
+ * <br>
+ * <br>以下接口供普通Stage模型应用使用，输入法Extension不能使用。
+ * <br>
+ * <br>| Interface/Class | 说明 |
+ * <br>|---|---|
+ * <br>| [ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility} | 应用内代理输入法能力对象，是代理输入法的核心入口。提供绑定、键盘显示、键盘隐藏和被动注销等事件的订阅能力。通过[getProxyInputMethodAbility()]{@link inputMethodEngine.getProxyInputMethodAbility}获取实例。 |
+ * <br>| [ProxyTextInputClient]{@link inputMethodEngine.ProxyTextInputClient} | 代理文本客户端对象，提供插入文本、删除文本、获取光标前后文本、移动光标、选中文本、发送功能键等能力。通过[onInputStart()]{@link inputMethodEngine.ProxyInputMethodAbility.onInputStart}订阅绑定事件，在回调中获取实例。 |
+ * <br>| [ProxyKeyboardController]{@link inputMethodEngine.ProxyKeyboardController} | 应用内代理输入法的键盘控制器对象，提供在应用隐藏自定义键盘后通知框架和编辑框的能力。通过[onInputStart()]{@link inputMethodEngine.ProxyInputMethodAbility.onInputStart}订阅绑定事件，在回调中获取实例。 |
+ * <br>| [ProxyKeyboardDelegate]{@link inputMethodEngine.ProxyKeyboardDelegate} | 应用内代理输入法的事件监听对象，提供物理键盘按键、光标位置、文本选区、文本内容及编辑框属性变化事件的监听能力。通过[getProxyKeyboardDelegate()]{@link inputMethodEngine.getProxyKeyboardDelegate}获取实例。 |
  * <br>
  * <br>本模块的核心开放能力由以下关键Interface承载：
  * <br>
@@ -2626,7 +2637,7 @@ declare namespace inputMethodEngine {
      * <br>
      * <br> > **说明：**
      * <br> >
-     * <br> > 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整体验模式时才能调用。
+     * <br> > 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整访问模式时才能调用。
      * <br> >
      * <br> > msgId最大限制256B，msgParam最大限制128KB。
      *
@@ -2643,8 +2654,6 @@ declare namespace inputMethodEngine {
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to current input method application.
      *     3.ipc failed due to the large amount of data transferred or other reasons.
-     * @throws { BusinessError } 12800008 - input method manager service error. Possible cause:
-     * a system error, such as null pointer, IPC exception.
      * @throws { BusinessError } 12800009 - input method client detached.
      * @throws { BusinessError } 12800014 - the input method is in basic mode.
      * @throws { BusinessError } 12800015 - the other side does not accept the request.
@@ -2679,6 +2688,10 @@ declare namespace inputMethodEngine {
     recvMessage(msgHandler?: MessageHandler): void;
     /**
      * 获取绑定输入法时的附加选项。
+     * <br>
+     * <br> > **注意：**
+     * <br> >
+     * <br> > 从API version 20开始，错误码`801 Capability not supported.`被移除。
      *
      * @returns { AttachOptions } 返回绑定输入法时的附加选项内容。
      * @throws { BusinessError } 801 - Capability not supported. Possible causes: 1. The hardware does not support the capability;
@@ -2699,6 +2712,10 @@ declare namespace inputMethodEngine {
 
     /**
      * 订阅绑定输入法时的附加选项变更事件。使用callback异步回调。
+     * <br>
+     * <br> > **注意：**
+     * <br> >
+     * <br> > 从API version 20开始，错误码`801 Capability not supported.`被移除。
      *
      * @param { 'attachOptionsDidChange' } type - 绑定输入法时的附加选项变更事件，固定取值为'attachOptionsDidChange'。
      * @param { Callback<AttachOptions> } callback - 回调函数，返回绑定输入法时的附加选项。
@@ -3715,10 +3732,10 @@ declare namespace inputMethodEngine {
      * <br>
      * <br> > **注意**
      * <br> >
-     * <br> > 当目标flag为26.1.0版本新增的FLAG_DETACHED时，仅限SOFT_KEYBOARD类型面板调用，其他类型面板调用时将返回错误码12800027。
+     * <br> > 当目标flag为26.1.0版本新增的FLAG_DETACHED时，仅限SOFT_KEYBOARD类型面板调用，其他类型面板调用时将返回错误码12800017。
      *
      * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
+     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
      * @param { PanelFlag } flag - 目标面板状态类型。
      * @throws { BusinessError } 401 - Parameter error. Possible causes:
      *     1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed.
@@ -4135,9 +4152,9 @@ declare namespace inputMethodEngine {
      * 获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
      *
      * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     *     请等待先前操作完成后再重试。 @staticonly
+     *     请等待先前操作完成后再重试。
      * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
+     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
      * @param { number } displayId - 输入法键盘所在屏幕的displayId，可通过[getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}获取
      * @returns { Promise<SystemPanelInsets> } Promise对象。输入法键盘与系统面板的偏移区域。
      * @throws { BusinessError } 12800013 - window manager service error.
@@ -4154,9 +4171,9 @@ declare namespace inputMethodEngine {
      * 获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
      *
      * @description 在ArkTS静态调用中，面板任务队列已满或等待按序执行超时时，将中止操作并返回BusinessError 12800013。
-     *     请等待先前操作完成后再重试。 @staticonly
+     *     请等待先前操作完成后再重试。
      * @description 在ArkTS动态调用中，无法获得面板操作的执行顺序时，将中止操作并返回BusinessError 12800013。
-     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。 @dynamiconly
+     *     同步调用时，若先前排队的操作尚未完成，则立即失败，不会阻塞JS线程等待；请等待先前操作完成后再重试。
      * @param { long } displayId - 输入法键盘所在屏幕的displayId，可通过[getDisplayId]{@link inputMethodEngine.Panel.getDisplayId}获取
      * @returns { Promise<SystemPanelInsets | null> } Promise对象。输入法键盘与系统面板的偏移区域。
      * @throws { BusinessError } 12800013 - window manager service error.
@@ -4332,7 +4349,7 @@ declare namespace inputMethodEngine {
    */
   interface EditorAttribute {
     /**
-     * 编辑框的文本属性。
+     * 编辑框的文本属性，详见[常量中的编辑框定义]{@link inputMethodEngine}。
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
@@ -4341,7 +4358,7 @@ declare namespace inputMethodEngine {
     readonly inputPattern: int;
 
     /**
-     * 编辑框的功能属性。
+     * 编辑框的功能属性，详见[常量中的功能键定义]{@link inputMethodEngine}。
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @since 8 dynamic
@@ -4586,7 +4603,7 @@ declare namespace inputMethodEngine {
      * @since 10 dynamic
      * @since 23 static
      */
-    STATUS_BAR
+    STATUS_BAR = 1
   }
 
   /**
@@ -4685,7 +4702,7 @@ declare namespace inputMethodEngine {
      * @since 11 dynamic
      * @since 23 static
      */
-    FULL
+    FULL = 1
   }
 
   /**
@@ -5141,6 +5158,10 @@ declare namespace inputMethodEngine {
   export interface InputMethodRichText {
     /**
      * 从富文本中提取纯文本。
+     * <br>
+     * <br> > **说明：**
+     * <br> >
+     * <br> > 提取规则因[SpanType]{@link inputMethodEngine.SpanType}类型而异：TEXT按原始文本内容正常提取；IMAGE和CUSTOM各替换为一个占位符；SYMBOL替换为两个占位符。
      *
      * @returns { string } 从富文本中提取的纯文本。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -5183,7 +5204,7 @@ declare namespace inputMethodEngine {
      * <br>
      * <br> > **注意**
      * <br>
-     * <br> >如果span类型为图片，则内容为图片插入ArkUI富文本组件时携带的标签信息。
+     * <br> >如果span类型为[SpanType.IMAGE]{@link inputMethodEngine.SpanType}，则content为图片插入到ArkUI富文本组件时携带的标签信息，即[RichEditorImageSpanOptions]{@link ../apis-arkui/arkui-ts/ts-basic-components-richeditor.md#richeditorimagespanoptions}中的imageTag属性。
      *
      * @returns { string } span的内容。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
@@ -5204,14 +5225,14 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举，富文本中span的类型。<br>
+   * 枚举，定义富文本中span的类型。<br>
    * <br>
    * |名称|值|描述|
    * | -------- | -- | -------- |
    * | TEXT | 0 |纯文本。|
-   * |图像|1|图像.|
-   * |符号|2|符号.|
-   * |自定义|3|自定义.|
+   * | IMAGE | 1 |图像。|
+   * | SYMBOL | 2 |符号。|
+   * | CUSTOM | 3 |自定义。|
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5307,13 +5328,14 @@ declare namespace inputMethodEngine {
      */
     function unregisterInAppProxyIme(): Promise<void>;
 
-  /**
-   * 获取一个[ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility}实例。
-   * 调用者不能是输入法扩展；
-   * <br>
-   * <br>作为代理输入法的调用者可以使用获得的实例订阅输入开始事件等。
+   /**
+    * 普通应用获取[ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility}实例。输入法Extension不能调用此接口。使用返回对象前须检查是否为null。
+    * <br>
+    * <br>作为代理输入法的调用者可以使用获得的实例订阅输入开始事件等。
    *
-   * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility**实例。
+     * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility**实例。如果未通过
+     * [registerInAppProxyIme]{@link inputMethodEngine.registerInAppProxyIme}注册代理输入法，或已通过
+     * [unregisterInAppProxyIme]{@link inputMethodEngine.unregisterInAppProxyIme}取消注册，则返回**null**。
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5321,13 +5343,14 @@ declare namespace inputMethodEngine {
    */
   function getProxyInputMethodAbility(): ProxyInputMethodAbility | null;
 
-  /**
-   * 获取一个[ProxyKeyboardDelegate]{@link inputMethodEngine.ProxyKeyboardDelegate}实例。
-   * 调用者不能是输入法扩展；
-   * <br>
-   * <br>作为代理输入法的调用者可以使用实例订阅一个物理键盘事件，文本选择改变事件，以及更多。
+   /**
+    * 普通应用获取[ProxyKeyboardDelegate]{@link inputMethodEngine.ProxyKeyboardDelegate}实例。输入法Extension不能调用此接口。使用返回对象前须检查是否为null。
+    * <br>
+    * <br>作为代理输入法的调用者可以使用实例订阅一个物理键盘事件，文本选择改变事件，以及更多。
    *
-   * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate**实例。
+     * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate**实例。如果未通过
+     * [registerInAppProxyIme]{@link inputMethodEngine.registerInAppProxyIme}注册代理输入法，或已通过
+     * [unregisterInAppProxyIme]{@link inputMethodEngine.unregisterInAppProxyIme}取消注册，则返回**null**。
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5358,8 +5381,7 @@ declare namespace inputMethodEngine {
     /**
      * 发送功能键。该接口使用promise返回结果。
      *
-     * @param { int } action - 功能键动作。
-     *     <br>取值限定为整数。
+     * @param { int } action - 功能键键值，取值须为[常量]{@link inputMethodEngine}中的ENTER_KEY_TYPE_*值，如ENTER_KEY_TYPE_UNSPECIFIED或ENTER_KEY_TYPE_DONE。
      * @returns { Promise<void> } 不返回任何值的Promise。
      * @throws { BusinessError } 12800003 - input method client error. Possible causes:
      *     1.the edit box is not focused. 2.no edit box is bound to the proxy input method.
@@ -5582,8 +5604,7 @@ declare namespace inputMethodEngine {
     /**
      * 取消订阅“inputStart”事件。
      *
-     * @param { ProxyInputStartCallback } [callback] - 可选，当编辑框请求
-     *     代理输入法。
+     * @param { ProxyInputStartCallback } [callback] - 需要取消订阅的inputStart事件回调函数。省略时取消该事件的全部回调。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5603,7 +5624,7 @@ declare namespace inputMethodEngine {
     /**
      * 取消订阅'键盘显示'事件。
      *
-     * @param { Callback<void> } [callback] - 可选，当显示代理键盘时调用的回调。
+     * @param { Callback<void> } [callback] - 需要取消订阅的keyboardShow事件回调函数。省略时取消该事件的全部回调。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5623,7 +5644,7 @@ declare namespace inputMethodEngine {
     /**
      * 取消订阅“键盘隐藏”事件。
      *
-     * @param { Callback<void> } [callback] - 可选，当代理键盘隐藏时调用的回调。
+     * @param { Callback<void> } [callback] - 需要取消订阅的keyboardHide事件回调函数。省略时取消该事件的全部回调。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5645,7 +5666,7 @@ declare namespace inputMethodEngine {
     /**
      * 取消订阅“unregister”事件。
      *
-     * @param { Callback<void> } [callback] - 可选，代理输入法被动注销时调用的回调。
+     * @param { Callback<void> } [callback] - 需要取消订阅的unregister事件回调函数。省略时取消该事件的全部回调。
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
@@ -5761,7 +5782,7 @@ declare namespace inputMethodEngine {
   }
 
   /**
-   * 枚举预上屏文本的下划线样式。
+   * 枚举，预上屏文本的下划线样式。
    *
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5819,8 +5840,7 @@ declare namespace inputMethodEngine {
      */
     underlineStyle: UnderlineStyle;
     /**
-     * 下划线颜色，格式为0xRRGGBB。可选参数，不传时下划线颜色应遵循应用主题颜色。若携带透明度，透明度无效，将被编辑器忽略。
-     * 取值限定为整数。默认值：缺省行为：不传递颜色给编辑框，由编辑框处理，默认跟随光标色。
+     * 下划线颜色，格式为0xRRGGBB。透明度通道无效，由编辑框忽略。未设置时默认跟随光标颜色，显式设置0时为黑色。
      *
      * @syscap SystemCapability.MiscServices.InputMethodFramework
      * @stagemodelonly

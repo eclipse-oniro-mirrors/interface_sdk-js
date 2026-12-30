@@ -2586,7 +2586,16 @@ declare namespace inputMethodEngine {
     off(type: 'keyDown' | 'keyUp', callback?: (event: KeyEvent) => boolean): void;
 
     /**
-     * Enables listening for a keyboard event. This API uses an asynchronous callback to return the result.
+     * Subscribe to hard keyboard(physical keyboard) events. Use callback asynchronous callback. Compared with on(
+     * 'keyDown'|'keyUp'), on('keyEvent') provides more complete key event information(including the key combination
+     * Ctrl/Shift/Alt status, unicodeChar) applies to scenarios where composite keys need to be processed or rich key
+     * information needs to be obtained.
+     * <br>
+     * <br>Application scenario: The combination key(such as Ctrl+C and Shift+Enter) or more complete key information(
+     * such as unicodeChar and ctrlKey) needs to be processed.
+     * <br>
+     * <br>Effect after use: When a physical key event is triggered, the callback is invoked. If the key press event is
+     * consumed by the event subscriber, the value of callback is true. Otherwise, the value of callback is false.
      *
      * @param { 'keyEvent' } type - Event type, which is **'keyEvent'**.
      * @param { function } callback - Callback used to return the result. The input parameter is the key event
@@ -4985,13 +4994,17 @@ declare namespace inputMethodEngine {
     function unregisterInAppProxyIme(): Promise<void>;
 
   /**
-   * Obtains a [ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility} instance.
-   * The caller must not be an input method extension;
+   * Common applications obtain [ProxyInputMethodAbility]{@link inputMethodEngine.ProxyInputMethodAbility} instances.
+   * The input method Extension cannot invoke this interface. Check whether the returned object is null before using it.
    * <br>
    * <br>The caller as the proxy input method can use the obtained instance to subscribe to a input start event, and
    * more.
    *
-   * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility** instance.
+   * @returns { ProxyInputMethodAbility | null } **ProxyInputMethodAbility** instance. null is returned if the
+   * proxy input method is not registered through
+   * [registerInAppProxyIme]{@link @ohos.inputMethodEngine:inputMethodEngine.registerInAppProxyIme}, or if it has
+   * been deregistered through
+   * [unregisterInAppProxyIme]{@link @ohos.inputMethodEngine:inputMethodEngine.unregisterInAppProxyIme}.
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
@@ -5000,13 +5013,18 @@ declare namespace inputMethodEngine {
   function getProxyInputMethodAbility(): ProxyInputMethodAbility | null;
 
   /**
-   * Obtains a [ProxyKeyboardDelegate]{@link inputMethodEngine.ProxyKeyboardDelegate} instance.
-   * The caller must not be an input method extension;
+   * Common applications obtain [ProxyKeyboardDelegate]{@link inputMethodEngine.ProxyKeyboardDelegate} instances.
+   * The input method Extension cannot invoke this interface. Check whether the returned object is null before
+   * using it.
    * <br>
    * <br>The caller as the proxy input method can use the instance to subscribe to a physical keyboard event, text
    * selection change event, and more.
    *
-   * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate** instance.
+   * @returns { ProxyKeyboardDelegate | null } **ProxyKeyboardDelegate** instance. null is returned if the
+   * proxy input method is not registered through
+   * [registerInAppProxyIme]{@link @ohos.inputMethodEngine:inputMethodEngine.registerInAppProxyIme}, or if it has
+   * been deregistered through
+   * [unregisterInAppProxyIme]{@link @ohos.inputMethodEngine:inputMethodEngine.unregisterInAppProxyIme}.
    * @throws { BusinessError } 12800028 - The input method extension is not allowed.
    * @syscap SystemCapability.MiscServices.InputMethodFramework
    * @stagemodelonly
