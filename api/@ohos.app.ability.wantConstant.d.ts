@@ -452,8 +452,9 @@ declare namespace wantConstant {
     /**
      * Indicates the priority promotion flag when starting or connecting a service extension ability.
      * When this parameter is set, the system will promote the priority of the target service extension process.
-     * The caller must have the ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY permission, otherwise this
-     * parameter will be ignored.
+     * The caller must have the ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY permission, and the application
+     * that owns the target service extension ability must have the
+     * ohos.permission.SUPPORT_HIGH_PRIORITY_STARTUP permission. Otherwise, this parameter will be ignored.
      *
      * @syscap SystemCapability.Ability.AbilityBase
      * @systemapi

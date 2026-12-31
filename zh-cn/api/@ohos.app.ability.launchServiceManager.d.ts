@@ -219,7 +219,7 @@ declare namespace launchServiceManager {
    * @permission ohos.permission.MANAGE_DAEMON_SERVICE
    * @param { int } [userId] - 指定userId时，查询该userId下已注册的LaunchService；未指定userId时，
    *     查询所有用户下已注册的LaunchService。
-   *     <br>取值限定为整数。
+   *     <br>取值限定为非负整数。
    * @returns { Promise<Array<LaunchServiceInformation>> } Promise对象，返回一个LaunchService的数组信息。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *         required to call the API.
@@ -242,9 +242,9 @@ declare namespace launchServiceManager {
    * @permission ohos.permission.MANAGE_DAEMON_SERVICE
    * @param { string } bundleName - 目标应用包名。
    * @param { int } userId - 目标应用用户ID。
-   *     <br>取值限定为整数。
+   *     <br>取值限定为非负整数。
    * @param { int } appIndex - 目标应用分身索引。
-   *     <br>取值限定为整数。
+   *     <br>取值限定为非负整数。
    * @param { boolean } enabled - 设置的使能状态。true表示使能，false表示禁用。
    * @param { Uint8Array } [token] - 用于批准该操作的身份验证令牌。若传递了该令牌，直接使用该令牌进行鉴权；未传递时将拉起用户
    *     授权界面。
@@ -295,7 +295,7 @@ declare namespace launchServiceManager {
    *
    * @permission ohos.permission.MANAGE_DAEMON_SERVICE
    * @param { int } observerId - 注册的观察者ID。
-   *     <br>取值限定为整数。
+   *     <br>取值限定为正整数。
    * @returns { Promise<void> } 不返回任何值的Promise。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *         required to call the API.
@@ -342,7 +342,7 @@ declare namespace launchServiceManager {
    * @permission ohos.permission.USE_DAEMON_SERVICE
    * @param { int } connectionId - 返回的连接ID
    *     [connectService]{@link launchServiceManager.connectService}。
-   *     <br>取值限定为整数。
+   *     <br>取值限定为正整数。
    * @returns { Promise<void> } 不返回任何值的Promise。
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *         required to call the API.

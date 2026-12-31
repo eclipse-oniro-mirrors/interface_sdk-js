@@ -207,7 +207,7 @@ declare namespace launchServiceManager {
    * @permission ohos.permission.MANAGE_DAEMON_SERVICE
    * @param { int } [userId] - If the userId parameter is specified, the registered LaunchServices under the userId
    *     parameter are queried. If userId is not specified, the registered LaunchServices of all users are queried.
-   *     <br>The value must be an integer.
+   *     <br>The value must be a non-negative integer.
    * @returns { Promise<Array<LaunchServiceInformation>> }Promise object, which returns an array of LaunchService
    *     information.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
@@ -229,8 +229,9 @@ declare namespace launchServiceManager {
    * This method is used to set the enabling status of the LaunchService application.
    * @permission ohos.permission.MANAGE_DAEMON_SERVICE
    * @param { string } bundleName - Name of the target application package.
-   * @param { int } userId - ID of the target application user. <br>The value must be an integer.
-   * @param { int } appIndex - Indicates the twin index of the target application. <br>The value must be an integer.
+   * @param { int } userId - ID of the target application user. <br>The value must be a non-negative integer.
+   * @param { int } appIndex - Indicates the twin index of the target application. <br>The value must be a
+   *     non-negative integer.
    * @param { boolean } enabled - Indicates the enabling status of the. The value true indicates that the function
    *     is enabled, and the value false indicates that the function is disabled.
    * @param { Uint8Array } [token] - The authentication token used to approve the operation. If the token is
@@ -281,6 +282,7 @@ declare namespace launchServiceManager {
    * Log off the watcher used to listen for LaunchService state and process state changes.
    * @permission ohos.permission.MANAGE_DAEMON_SERVICE
    * @param { int } observerId - ID of the observer registered.
+   *     <br>The value must be a positive integer.
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *         required to call the API.
@@ -325,7 +327,7 @@ declare namespace launchServiceManager {
    * Disconnect from the LaunchService process.
    * @permission ohos.permission.USE_DAEMON_SERVICE
    * @param { int } connectionId - Returned connection ID
-   *     [connectService]{@link launchServiceManager.connectService}. <br>The value must be an integer.
+   *     [connectService]{@link launchServiceManager.connectService}. <br>The value must be a positive integer.
    * @returns { Promise<void> } Promise that returns no value.
    * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
    *         required to call the API.

@@ -43,7 +43,7 @@ declare interface LaunchServiceProcessStateData {
 
   /**
    * LaunchService进程的pid。0表示进程未在运行，大于0表示正在运行进程的pid。
-   * 取值限定为整数。
+   * 取值限定为非负整数。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @systemapi

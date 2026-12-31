@@ -55,7 +55,7 @@ declare interface LaunchServiceDescriptor {
 
   /**
    * 用户ID。如果不指定该参数，则默认使用当前用户。
-   * 取值限定为整数。
+   * 取值限定为非负整数。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
@@ -65,7 +65,7 @@ declare interface LaunchServiceDescriptor {
 
   /**
    * 应用分身的索引。取值范围是[0,1000]，默认值0表示主应用。
-   * 取值限定为整数。
+   * 取值限定为非负整数。
    *
    * @syscap SystemCapability.Ability.AbilityRuntime.Core
    * @stagemodelonly
