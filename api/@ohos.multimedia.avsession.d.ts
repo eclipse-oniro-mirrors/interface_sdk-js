@@ -3973,13 +3973,16 @@ declare namespace avSession {
     sendCustomData(data: Record<string, Object>): Promise<void>;
 
     /**
-     * This interface is used to set whether to preempt the current AVSession object. When multiple modules in an
-     * application multiplex a session, this interface is used to preempt the current AVSession object.
+     * Preempts a media session object. Use Promise asynchronous callbacks. If a process has a media session, the
+     * process cannot create a new media session. If other media information needs to be set for a media session created
+     * by the process and the module that creates the media session cannot be notified through intra-process
+     * communication to destroy the media session, this interface can be used to obtain the ownership of the media
+     * session and perform operations such as media information setting.
      *
-     * @param { string } [moduleName] - Name of the module that preempts the session, which is used to notify the
-     *     preempted party of the preemption source. If this parameter is left blank, the moduleName parameter is an
-     *     empty string. moduleName is transferred as an input parameter in the callback function registered by
-     *     {@link @ohos.multimedia.avsession:avSession.AVSession.onOccupiedLost}.
+     * @param { string } [moduleName] - Name of the module that preempts the session, which is used to inform the
+     *     preempted party of the preemption source. The default value is null. The moduleName parameter is transferred
+     *     in the callback function registered by {@link @ohos.multimedia.avsession:avSession.AVSession.onOccupiedLost}
+     *     as an input parameter.
      * @returns { Promise<void> }Promise object. No result is returned.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3990,10 +3993,11 @@ declare namespace avSession {
     occupy(moduleName?: string): Promise<void>;
 
     /**
-     * Sets whether the current AVSession is preempted. When multiple modules in an application share a session, the LI
-     * needs to be registered.
+     * This command is used to set whether the current media session is preempted. When multiple modules in the
+     * application share a media session, the system needs to register the interception. Use the callback asynchronous
+     * callback.
      *
-     * @param { Callback<string> } callback - Callback for processing session preemption events.
+     * @param { Callback<string> } callback - Callback of the session preemption event.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
      * @stagemodelonly
@@ -4003,12 +4007,12 @@ declare namespace avSession {
     onOccupiedLost(callback: Callback<string>): void;
 
     /**
-     * Cancel the listening on whether the current AVSession is preempted. When multiple modules in an application share
-     * a session, the LI needs to be registered.
+     * This command is used to cancel the monitoring on whether the current media session is preempted. When multiple
+     * modules in an application share a session, the LI needs to be registered. Use the callback asynchronous callback.
      *
      * @param { Callback<string> } [callback] - Callback for processing session preemption events. When a valid
-     *     value is transferred, the corresponding preemption event listening is canceled. When the input value is
-     *     empty, all preemption event listening of the current process is canceled.
+     *     value is transferred, the corresponding preemption event listening is canceled. If no parameter is
+     *     transferred, all preemption event listening of the current process is canceled.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
      * @stagemodelonly
