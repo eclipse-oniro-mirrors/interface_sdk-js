@@ -110,7 +110,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DATE_FORMAT: string
+    const DATE_FORMAT: string;
 
     /**
      * Specifies whether the time is displayed in 12-hour or 24-hour format.
@@ -123,7 +123,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const TIME_FORMAT: string
+    const TIME_FORMAT: string;
 
     /**
      * Specifies whether the date, time, and time zone are automatically obtained from the Network
@@ -138,7 +138,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AUTO_GAIN_TIME: string
+    const AUTO_GAIN_TIME: string;
 
     /**
      * Specifies whether the time zone is automatically obtained from NITZ.
@@ -152,7 +152,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AUTO_GAIN_TIME_ZONE: string
+    const AUTO_GAIN_TIME_ZONE: string;
   }
 
   /**
@@ -173,7 +173,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const FONT_SCALE: string
+    const FONT_SCALE: string;
 
     /**
      * Indicates the screen brightness. The value ranges from 0 to 255.
@@ -183,7 +183,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const SCREEN_BRIGHTNESS_STATUS: string
+    const SCREEN_BRIGHTNESS_STATUS: string;
 
     /**
      * Specifies whether automatic screen brightness adjustment is enabled.
@@ -196,7 +196,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const AUTO_SCREEN_BRIGHTNESS: string
+    const AUTO_SCREEN_BRIGHTNESS: string;
 
     /**
      * Indicates the value of {@code AUTO_SCREEN_BRIGHTNESS} when automatic screen brightness adjustment is used.
@@ -206,7 +206,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const AUTO_SCREEN_BRIGHTNESS_MODE: int
+    const AUTO_SCREEN_BRIGHTNESS_MODE: int;
 
     /**
      * Indicates the value of {@code AUTO_SCREEN_BRIGHTNESS} when manual screen brightness adjustment is used.
@@ -216,7 +216,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const MANUAL_SCREEN_BRIGHTNESS_MODE: int
+    const MANUAL_SCREEN_BRIGHTNESS_MODE: int;
 
     /**
      * Indicates the duration that the device waits before going to sleep after a period of inactivity, in
@@ -227,7 +227,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const SCREEN_OFF_TIMEOUT: string
+    const SCREEN_OFF_TIMEOUT: string;
 
     /**
      * Indicates the screen rotation when no other policy is available.
@@ -248,7 +248,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEFAULT_SCREEN_ROTATION: string
+    const DEFAULT_SCREEN_ROTATION: string;
 
     /**
      * Indicates the scaling factor for the animation duration.
@@ -262,7 +262,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const ANIMATOR_DURATION_SCALE: string
+    const ANIMATOR_DURATION_SCALE: string;
 
     /**
      * Indicates the scaling factor for transition animations.
@@ -274,7 +274,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const TRANSITION_ANIMATION_SCALE: string
+    const TRANSITION_ANIMATION_SCALE: string;
 
     /**
      * Indicates the scaling factor for normal window animations.
@@ -286,7 +286,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const WINDOW_ANIMATION_SCALE: string
+    const WINDOW_ANIMATION_SCALE: string;
 
     /**
      * Specifies whether display color inversion is enabled.
@@ -300,7 +300,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DISPLAY_INVERSION_STATUS: string
+    const DISPLAY_INVERSION_STATUS: string;
   }
 
   /**
@@ -325,7 +325,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const SETUP_WIZARD_FINISHED: string
+    const SETUP_WIZARD_FINISHED: string;
 
     /**
      * Specifies what happens after the user presses the call end button if the user is not in a call.
@@ -344,7 +344,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const END_BUTTON_ACTION: string
+    const END_BUTTON_ACTION: string;
 
     /**
      * Specifies whether the accelerometer is used to change screen orientation, that is, whether auto-rotation is
@@ -358,7 +358,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const ACCELEROMETER_ROTATION_STATUS: string
+    const ACCELEROMETER_ROTATION_STATUS: string;
 
     /**
      * Specifies whether airplane mode is enabled.
@@ -371,7 +371,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AIRPLANE_MODE_STATUS: string
+    const AIRPLANE_MODE_STATUS: string;
 
     /**
      * Specifies whether the device is provisioned.
@@ -385,7 +385,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEVICE_PROVISION_STATUS: string
+    const DEVICE_PROVISION_STATUS: string;
 
     /**
      * Specifies whether the hard disk controller (HDC) on USB devices is enabled.
@@ -398,7 +398,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const HDC_STATUS: string
+    const HDC_STATUS: string;
 
     /**
      * Indicates the number of boot operations after the device is powered on.
@@ -409,7 +409,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const BOOT_COUNTING: string
+    const BOOT_COUNTING: string;
 
     /**
      * Specifies whether contact metadata synchronization is enabled.
@@ -423,7 +423,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const CONTACT_METADATA_SYNC_STATUS: string
+    const CONTACT_METADATA_SYNC_STATUS: string;
 
     /**
      * Specifies whether developer options are enabled.
@@ -437,7 +437,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEVELOPMENT_SETTINGS_STATUS: string
+    const DEVELOPMENT_SETTINGS_STATUS: string;
 
     /**
      * Indicates the device name.
@@ -447,7 +447,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const DEVICE_NAME: string
+    const DEVICE_NAME: string;
 
     /**
      * Specifies whether USB mass storage is enabled.
@@ -461,7 +461,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const USB_STORAGE_STATUS: string
+    const USB_STORAGE_STATUS: string;
 
     /**
      * Specifies whether the device waits for the debugger when starting an application to debug.
@@ -475,7 +475,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEBUGGER_WAITING: string
+    const DEBUGGER_WAITING: string;
 
     /**
      * Indicates the bundle name of the application to debug.
@@ -486,7 +486,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEBUG_APP_PACKAGE: string
+    const DEBUG_APP_PACKAGE: string;
 
     /**
      * Specifies whether any accessibility feature is enabled.
@@ -500,7 +500,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const ACCESSIBILITY_STATUS: string
+    const ACCESSIBILITY_STATUS: string;
 
     /**
      * Indicates the list of accessibility features that have been activated.
@@ -511,7 +511,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const ACTIVATED_ACCESSIBILITY_SERVICES: string
+    const ACTIVATED_ACCESSIBILITY_SERVICES: string;
 
     /**
      * Indicates the default geographical location that can be used by the browser. Multiple geographical locations
@@ -523,7 +523,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const GEOLOCATION_ORIGINS_ALLOWED: string
+    const GEOLOCATION_ORIGINS_ALLOWED: string;
 
     /**
      * Specifies whether an application should attempt to skip all introductory hints at the first startup. This is
@@ -538,7 +538,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const SKIP_USE_HINTS: string
+    const SKIP_USE_HINTS: string;
 
     /**
      * Indicates whether touch exploration is enabled.
@@ -552,7 +552,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const TOUCH_EXPLORATION_STATUS: string
+    const TOUCH_EXPLORATION_STATUS: string;
   }
 
   /**
@@ -574,7 +574,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEFAULT_INPUT_METHOD: string
+    const DEFAULT_INPUT_METHOD: string;
 
     /**
      * Indicates the default input method keyboard type and its ID.
@@ -584,7 +584,7 @@ declare namespace settings {
      * @since 7 dynamic
      * @since 23 static
      */
-    const ACTIVATED_INPUT_METHOD_SUB_MODE: string
+    const ACTIVATED_INPUT_METHOD_SUB_MODE: string;
 
     /**
      * Indicates the list of input methods that have been activated.
@@ -600,7 +600,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const ACTIVATED_INPUT_METHODS: string
+    const ACTIVATED_INPUT_METHODS: string;
 
     /**
      * Specifies whether the input method selector is visible.
@@ -614,7 +614,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const SELECTOR_VISIBILITY_FOR_INPUT_METHOD: string
+    const SELECTOR_VISIBILITY_FOR_INPUT_METHOD: string;
 
     /**
      * Specifies whether automatic capitalization is enabled for the text editor.
@@ -628,7 +628,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AUTO_CAPS_TEXT_INPUT: string
+    const AUTO_CAPS_TEXT_INPUT: string;
 
     /**
      * Specifies whether automatic punctuation is enabled for the text editor. Automatic punctuation enables the
@@ -643,7 +643,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AUTO_PUNCTUATE_TEXT_INPUT: string
+    const AUTO_PUNCTUATE_TEXT_INPUT: string;
 
     /**
      * Specifies whether autocorrect is enabled for the text editor. Autocorrect enables the text editor to correct
@@ -657,7 +657,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AUTO_REPLACE_TEXT_INPUT: string
+    const AUTO_REPLACE_TEXT_INPUT: string;
 
     /**
      * Specifies whether password presentation is enabled in the text editor. Password presentation enables the
@@ -672,7 +672,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const SHOW_PASSWORD_TEXT_INPUT: string
+    const SHOW_PASSWORD_TEXT_INPUT: string;
   }
 
   /**
@@ -697,7 +697,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DATA_ROAMING_STATUS: string
+    const DATA_ROAMING_STATUS: string;
 
     /**
      * Indicates the host name and port number of the global HTTP proxy.
@@ -709,7 +709,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const HTTP_PROXY_CFG: string
+    const HTTP_PROXY_CFG: string;
 
     /**
      * Indicates the user preferences of the network to use.
@@ -720,7 +720,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const NETWORK_PREFERENCE_USAGE: string
+    const NETWORK_PREFERENCE_USAGE: string;
   }
 
   /**
@@ -743,7 +743,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const RTT_CALLING_STATUS: string
+    const RTT_CALLING_STATUS: string;
   }
 
   /**
@@ -769,7 +769,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const VIBRATE_WHILE_RINGING: string
+    const VIBRATE_WHILE_RINGING: string;
 
     /**
      * Indicates the storage area of the system default alarm.
@@ -782,7 +782,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEFAULT_ALARM_ALERT: string
+    const DEFAULT_ALARM_ALERT: string;
 
     /**
      * Indicates the type of the dual-tone multifrequency (DTMF) tone played when dialing.
@@ -796,7 +796,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DTMF_TONE_TYPE_WHILE_DIALING: string
+    const DTMF_TONE_TYPE_WHILE_DIALING: string;
 
     /**
      * Specifies whether the DTMF tone is played when dialing.
@@ -810,7 +810,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DTMF_TONE_WHILE_DIALING: string
+    const DTMF_TONE_WHILE_DIALING: string;
 
     /**
      * Specifies which audio streams are affected by changes on the ringing mode and Do Not Disturb (DND) mode.
@@ -824,7 +824,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AFFECTED_MODE_RINGER_STREAMS: string
+    const AFFECTED_MODE_RINGER_STREAMS: string;
 
     /**
      * Specifies which audio streams are affected by the mute mode.
@@ -837,7 +837,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AFFECTED_MUTE_STREAMS: string
+    const AFFECTED_MUTE_STREAMS: string;
 
     /**
      * Indicates the storage area of the system default notification tone.
@@ -850,7 +850,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEFAULT_NOTIFICATION_SOUND: string
+    const DEFAULT_NOTIFICATION_SOUND: string;
 
     /**
      * Indicates the storage area of the system default ringtone.
@@ -863,7 +863,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEFAULT_RINGTONE: string
+    const DEFAULT_RINGTONE: string;
 
     /**
      * Specifies whether the sound effects are enabled.
@@ -877,7 +877,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const SOUND_EFFECTS_STATUS: string
+    const SOUND_EFFECTS_STATUS: string;
 
     /**
      * Specifies whether the device vibrates for an event. This parameter is used inside the system.
@@ -891,7 +891,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const VIBRATE_STATUS: string
+    const VIBRATE_STATUS: string;
 
     /**
      * Indicates whether the device enables haptic feedback.
@@ -904,7 +904,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const HAPTIC_FEEDBACK_STATUS: string
+    const HAPTIC_FEEDBACK_STATUS: string;
   }
 
   /**
@@ -928,7 +928,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEFAULT_TTS_PITCH: string
+    const DEFAULT_TTS_PITCH: string;
 
     /**
      * Indicates the default speech rate of the TTS engine. 100 = 1x.
@@ -939,7 +939,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEFAULT_TTS_RATE: string
+    const DEFAULT_TTS_RATE: string;
 
     /**
      * Indicates the default TTS engine.
@@ -950,7 +950,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const DEFAULT_TTS_SYNTH: string
+    const DEFAULT_TTS_SYNTH: string;
 
     /**
      * Indicates the list of activated plug-in packages used for TTS. Multiple plug-in packages are separated by
@@ -962,7 +962,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const ENABLED_TTS_PLUGINS: string
+    const ENABLED_TTS_PLUGINS: string;
   }
 
   /**
@@ -988,7 +988,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const BLUETOOTH_DISCOVER_ABILITY_STATUS: string
+    const BLUETOOTH_DISCOVER_ABILITY_STATUS: string;
 
     /**
      * Indicates the duration (in seconds) that the device can be discovered through Bluetooth.
@@ -1001,7 +1001,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const BLUETOOTH_DISCOVER_TIMEOUT: string
+    const BLUETOOTH_DISCOVER_TIMEOUT: string;
 
     /**
      * Indicates the list of radio signals to be disabled when airplane mode is enabled. Multiple radio
@@ -1020,7 +1020,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const AIRPLANE_MODE_RADIOS: string
+    const AIRPLANE_MODE_RADIOS: string;
 
     /**
      * Specifies whether Bluetooth is enabled.
@@ -1033,7 +1033,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const BLUETOOTH_STATUS: string
+    const BLUETOOTH_STATUS: string;
 
     /**
      * A constant of {@code AIRPLANE_MODE_RADIOS} to indicate that Bluetooth is disabled in airplane mode.
@@ -1044,7 +1044,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const BLUETOOTH_RADIO: string
+    const BLUETOOTH_RADIO: string;
 
     /**
      * A constant of {@code AIRPLANE_MODE_RADIOS} to indicate that cellular radio is disabled in airplane mode.
@@ -1055,7 +1055,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const CELL_RADIO: string
+    const CELL_RADIO: string;
 
     /**
      * A constant of {@code AIRPLANE_MODE_RADIOS} to indicate that NFC is disabled in airplane mode.
@@ -1066,7 +1066,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const NFC_RADIO: string
+    const NFC_RADIO: string;
 
     /**
      * A constant of {@code AIRPLANE_MODE_RADIOS} to indicate that Wi-Fi is disabled in airplane mode.
@@ -1077,7 +1077,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const WIFI_RADIO: string
+    const WIFI_RADIO: string;
 
     /**
      * Specifies whether the Wi-Fi configuration created by the application of the device owner should be
@@ -1092,7 +1092,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const OWNER_LOCKDOWN_WIFI_CFG: string
+    const OWNER_LOCKDOWN_WIFI_CFG: string;
 
     /**
      * Indicates the maximum number of attempts to obtain an IP address from the DHCP server.
@@ -1103,7 +1103,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const WIFI_DHCP_MAX_RETRY_COUNT: string
+    const WIFI_DHCP_MAX_RETRY_COUNT: string;
 
     /**
      * Indicates the maximum duration to hold a wake lock when waiting for the mobile data connection to
@@ -1115,7 +1115,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const WIFI_TO_MOBILE_DATA_AWAKE_TIMEOUT: string
+    const WIFI_TO_MOBILE_DATA_AWAKE_TIMEOUT: string;
 
     /**
      * Specifies whether Wi-Fi is enabled.
@@ -1128,7 +1128,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const WIFI_STATUS: string
+    const WIFI_STATUS: string;
 
     /**
      * Specifies whether Wi-Fi watchdog is enabled.
@@ -1142,7 +1142,7 @@ declare namespace settings {
      * @since 23 static
      * @deprecated since 21
      */
-    const WIFI_WATCHDOG_STATUS: string
+    const WIFI_WATCHDOG_STATUS: string;
   }
 
   /**
@@ -1317,7 +1317,8 @@ declare namespace settings {
    * @param { string } value - Indicates the value of the character string.
    * @param { string } domainName - Indicates the name of the domain name to set.
    * @returns { Promise<boolean> } Returns {@code true} if the operation is successful; returns {@code false} otherwise.
-   * @throws { BusinessError } 201 - Permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @syscap SystemCapability.Applications.Settings.Core
    * @StageModelOnly
    * @since 11 dynamic
@@ -1473,7 +1474,8 @@ declare namespace settings {
    * @param { string } value - Indicates the value of the character string.
    * @param { string } domainName - Indicates the name of the domain name to set.
    * @returns { boolean } Returns {@code true} if the operation is successful; returns {@code false} otherwise.
-   * @throws { BusinessError } 201 - Permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @syscap SystemCapability.Applications.Settings.Core
    * @StageModelOnly
    * @since 11 dynamic
