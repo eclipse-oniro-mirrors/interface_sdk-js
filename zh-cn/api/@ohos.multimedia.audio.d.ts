@@ -7444,10 +7444,13 @@ declare namespace audio {
     factoryResetVolumeParameters(): Promise<void>;
 
     /**
-     * 获取系统为当前应用设置的音量百分比，取值范围为0到100。
-     * {@link getAppVolumePercentage}返回的是应用自身设置的音量，
-     * 而本方法返回的是系统音量条为应用设置的音量。
-     * @returns { int } 系统为应用设置的音量百分比，取值范围为0到100。
+     * 获取用户在系统提供的应用音量条上设置的音量值。
+     *
+     * 该方法与{@link@ohos.multimedia.audio:audio.AudioVolumeManager.getAppVolumePercentage}的区别在于：后者返回应用
+     * 通过{@link @ohos.multimedia.audio:audio.AudioVolumeManager.setAppVolumePercentage}设置的音量，本方法返回用户在
+     * 系统提供的应用音量条上设置的音量值。
+     *
+     * @returns { int } 用户在系统提供的应用音量条上设置的音量值，取值范围为[0,100]，仅支持整数，单位为百分比（%）。
      * @syscap SystemCapability.Multimedia.Audio.Volume
      * @stagemodelonly
      * @since 26.1.0 dynamic&static

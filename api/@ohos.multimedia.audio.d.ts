@@ -7521,10 +7521,17 @@ declare namespace audio {
     factoryResetVolumeParameters(): Promise<void>;
 
     /**
-     * Obtains the volume percentage set by the system for the current application. The value ranges from 0 to 100.
-     * {@link getAppVolumePercentage} returns the volume set by the application itself,
-     * while this API returns the volume set for the application via the system volume bar.
-     * @returns { int } Volume percentage set by the system for the application. The value ranges from 0 to 100.
+     * Obtains the volume set by the user on the application volume bar provided by the system.
+     *
+     * The difference between this method and
+     * {@link @ohos.multimedia.audio:audio.AudioVolumeManager.getAppVolumePercentage} is that the latter returns the
+     * volume set by the application
+     * using {@link @ohos.multimedia.audio:audio.AudioVolumeManager.setAppVolumePercentage}, while this method returns
+     * the volume set by the user on the
+     * application volume bar provided by the system.
+     *
+     * @returns { int } Volume set by the user on the application volume bar provided by the system. The value must
+     *     be an integer within the range of [0,100], in percentage(%).
      * @syscap SystemCapability.Multimedia.Audio.Volume
      * @stagemodelonly
      * @since 26.1.0 dynamic&static
