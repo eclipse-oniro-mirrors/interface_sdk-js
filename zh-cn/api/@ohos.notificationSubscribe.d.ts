@@ -124,8 +124,9 @@ declare namespace notificationSubscribe {
    * @param { NotificationSubscriber } subscriber -
    *     [通知订阅](docroot://notification/notification-glossary.md#notification-subscription通知订阅)对象。
    * @param { AsyncCallback<void> } callback - 订阅动作回调函数。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -147,7 +148,7 @@ declare namespace notificationSubscribe {
    * @param { NotificationSubscriber } subscriber -
    *     [通知订阅](docroot://notification/notification-glossary.md#notification-subscription通知订阅)对象。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -169,8 +170,9 @@ declare namespace notificationSubscribe {
    *     [通知订阅](docroot://notification/notification-glossary.md#notification-subscription通知订阅)对象。
    * @param { NotificationSubscribeInfo } info - 通知订阅信息。
    * @param { AsyncCallback<void> } callback - 订阅动作回调函数。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -198,8 +200,9 @@ declare namespace notificationSubscribe {
    *     [通知订阅](docroot://notification/notification-glossary.md#notification-subscription通知订阅)对象。
    * @param { NotificationSubscribeInfo } [info] - 通知订阅信息，默认为空。当该参数为空时，表示订阅当前用户下所有应用的通知。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -222,8 +225,9 @@ declare namespace notificationSubscribe {
    * @param { NotificationSubscriber } subscriber -
    *     [通知订阅](docroot://notification/notification-glossary.md#notification-subscription通知订阅)者。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 1600001 - Internal error. Possible cause: 1.IPC communication failed.
    *     2.Memory operation error. 3.The user does not exist.
    * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
@@ -243,8 +247,9 @@ declare namespace notificationSubscribe {
    *     [通知订阅](docroot://notification/notification-glossary.md#notification-subscription通知订阅)者。
    * @param { NotificationSubscribeInfo } info - 通知订阅信息，默认为空。当该参数为空时，表示订阅当前用户下所有应用的通知。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 1600001 - Internal error. Possible cause: 1.IPC communication failed.
    *     2.Memory operation error. 3.The user does not exist.
    * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
@@ -263,8 +268,9 @@ declare namespace notificationSubscribe {
    * @param { NotificationSubscriber } subscriber -
    *     [通知订阅](docroot://notification/notification-glossary.md#notification-subscription通知订阅)对象。
    * @param { AsyncCallback<void> } callback - 取消订阅动作回调函数。
-   * @throws { BusinessError } 201 - Permission denied. [since 9 - 19]
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API. [since 9 - 19]
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -284,8 +290,9 @@ declare namespace notificationSubscribe {
    * @param { NotificationSubscriber } subscriber -
    *     [通知订阅](docroot://notification/notification-glossary.md#notification-subscription通知订阅)对象。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission denied. [since 9 - 19]
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API. [since 9 - 19]
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -306,8 +313,9 @@ declare namespace notificationSubscribe {
    * @param { NotificationKey } notificationKey - 通知键值。
    * @param { RemoveReason } reason - 通知删除原因。
    * @param { AsyncCallback<void> } callback - 删除指定通知回调函数。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -335,8 +343,9 @@ declare namespace notificationSubscribe {
    * @param { NotificationKey } notificationKey - 通知键值。
    * @param { RemoveReason } reason - 通知删除原因。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -361,8 +370,9 @@ declare namespace notificationSubscribe {
    *     [NotificationRequest]{@link ./notification/notificationRequest:NotificationRequest}对象中的hashCode。
    * @param { RemoveReason } reason - 通知删除原因。
    * @param { AsyncCallback<void> } callback - 删除指定通知回调函数。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -386,8 +396,9 @@ declare namespace notificationSubscribe {
    *     [NotificationRequest]{@link ./notification/notificationRequest:NotificationRequest}对象中的hashCode。
    * @param { RemoveReason } reason - 通知删除原因。
    * @param { AsyncCallback<void> } callback - 删除指定通知回调函数。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -410,8 +421,9 @@ declare namespace notificationSubscribe {
    *     [NotificationRequest]{@link ./notification/notificationRequest:NotificationRequest}对象中的hashCode。
    * @param { RemoveReason } reason - 通知删除原因。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -435,8 +447,9 @@ declare namespace notificationSubscribe {
    *     [NotificationRequest]{@link ./notification/notificationRequest:NotificationRequest}对象中的hashCode。
    * @param { RemoveReason } reason - 通知删除原因。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -455,8 +468,9 @@ declare namespace notificationSubscribe {
    * @permission ohos.permission.NOTIFICATION_CONTROLLER
    * @param { BundleOption } bundle - 指定应用的包信息。
    * @param { AsyncCallback<void> } callback - 删除指定应用的所有通知回调函数。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -475,8 +489,9 @@ declare namespace notificationSubscribe {
    *
    * @permission ohos.permission.NOTIFICATION_CONTROLLER
    * @param { AsyncCallback<void> } callback - 删除所有通知回调函数。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -495,8 +510,9 @@ declare namespace notificationSubscribe {
    * @permission ohos.permission.NOTIFICATION_CONTROLLER
    * @param { int } userId - 用户ID。
    * @param { AsyncCallback<void> } callback - 删除指定用户所有通知回调函数。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -516,8 +532,9 @@ declare namespace notificationSubscribe {
    * @permission ohos.permission.NOTIFICATION_CONTROLLER
    * @param { int } userId - 用户ID。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -537,8 +554,9 @@ declare namespace notificationSubscribe {
    * @permission ohos.permission.NOTIFICATION_CONTROLLER
    * @param { BundleOption } [bundle] - 指定应用的包信息。默认为空。当该参数为空时，表示删除所有应用的通知。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600001 - Internal error.
@@ -563,8 +581,9 @@ declare namespace notificationSubscribe {
    *     [NotificationRequest]{@link ./notification/notificationRequest:NotificationRequest}对象中的hashCode。
    * @param { OperationInfo } [operationInfo] - 跨设备协同操作信息，不传递该参数时，使用系统默认协同操作配置。
    * @returns { Promise<void> } 无返回结果的Promise对象。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
    *     2. Incorrect parameter types. 3. Parameter verification failed.
    * @throws { BusinessError } 1600010 - Distributed operation failed.

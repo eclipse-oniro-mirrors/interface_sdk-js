@@ -56,7 +56,8 @@ declare namespace notificationExtensionSubscription {
    * @param { UIAbilityContext } context - Context of the ability bound to the
    *     [notification setting](docroot://notification/notification-glossary.md#notification-setting) page.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permission denied or current device not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600018 - The notification settings window is already displayed.
    * @throws { BusinessError } 1600023 - The application does not implement the NotificationSubscriberExtensionAbility.
@@ -76,7 +77,8 @@ declare namespace notificationExtensionSubscription {
    * @param { UIAbilityContext } context - Context of the ability bound to the
    *     [notification setting](docroot://notification/notification-glossary.md#notification-setting) page.
    * @returns { Promise<UserGrantSetting> } Promise used to return the result of the authorization set by the user.
-   * @throws { BusinessError } 201 - Permission denied or current device not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600018 - The notification settings window is already displayed.
    * @throws { BusinessError } 1600023 - The application does not implement the NotificationSubscriberExtensionAbility.
@@ -95,7 +97,8 @@ declare namespace notificationExtensionSubscription {
    * @permission ohos.permission.SUBSCRIBE_NOTIFICATION
    * @param { NotificationExtensionSubscriptionInfo[] } info - List of subscribed notifications (in array).
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permission denied or current device not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @throws { BusinessError } 1600023 - The application does not implement the NotificationSubscriberExtensionAbility.
@@ -113,7 +116,8 @@ declare namespace notificationExtensionSubscription {
    *
    * @permission ohos.permission.SUBSCRIBE_NOTIFICATION
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permission denied or current device not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @syscap SystemCapability.Notification.Notification
@@ -132,7 +136,8 @@ declare namespace notificationExtensionSubscription {
    * @returns { Promise<NotificationExtensionSubscriptionInfo[]> } Promise used to return the
    *     [NotificationExtensionSubscriptionInfo[]]{@link ./notification/NotificationExtensionSubscriptionInfo:NotificationExtensionSubscriptionInfo}
    *     array.
-   * @throws { BusinessError } 201 - Permission denied or current device not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @syscap SystemCapability.Notification.Notification
@@ -155,8 +160,9 @@ declare namespace notificationExtensionSubscription {
    *     [ohos.permission.SUBSCRIBE_NOTIFICATION](docroot://security/AccessToken/restricted-permissions.md#ohospermissionsubscribe_notification)
    *     permission and have implemented
    *     [NotificationSubscriberExtensionAbility]{@link @ohos.application.NotificationSubscriberExtensionAbility:NotificationSubscriberExtensionAbility}.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @syscap SystemCapability.Notification.Notification
@@ -173,7 +179,8 @@ declare namespace notificationExtensionSubscription {
    * @permission ohos.permission.SUBSCRIBE_NOTIFICATION
    * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that this feature is
    *     enabled, and **false** indicates the opposite.
-   * @throws { BusinessError } 201 - Permission denied or current device not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @syscap SystemCapability.Notification.Notification
@@ -195,8 +202,9 @@ declare namespace notificationExtensionSubscription {
    *     Otherwise, error code 1600022 is returned.
    * @returns { Promise<boolean> } Promise used to return the result. The value **true** indicates that the device
    *     notification access is enabled, and **false** indicates the opposite.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @throws { BusinessError } 1600022 - The specified bundle is invalid.
@@ -221,8 +229,9 @@ declare namespace notificationExtensionSubscription {
    * @param { boolean } enabled - Whether to enable the device notification access. The value **true** indicates that
    *     this functionality is enabled, and **false** indicates the opposite.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @throws { BusinessError } 1600022 - The specified bundle is invalid.
@@ -245,8 +254,9 @@ declare namespace notificationExtensionSubscription {
    *     [NotificationSubscriberExtensionAbility]{@link @ohos.application.NotificationSubscriberExtensionAbility:NotificationSubscriberExtensionAbility}.
    *     Otherwise, error code 1600022 is returned.
    * @returns { Promise<BundleOption[]> } Promise used to return the applications obtained.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @throws { BusinessError } 1600022 - The specified bundle is invalid.
@@ -264,7 +274,8 @@ declare namespace notificationExtensionSubscription {
    * @permission ohos.permission.SUBSCRIBE_NOTIFICATION
    * @returns { Promise<GrantedBundleInfo[]> } Promise used to return the list of applications that are allowed to
    *     access device notifications for the current application.
-   * @throws { BusinessError } 201 - Permission denied or current device not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @syscap SystemCapability.Notification.Notification
@@ -288,8 +299,9 @@ declare namespace notificationExtensionSubscription {
    * @param { boolean } enabled - Whether the device notification access for the specified application is enabled. The
    *     value **true** indicates that this functionality is enabled, and **false** indicates the opposite.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 1600001 - Internal error.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
    * @throws { BusinessError } 1600022 - The specified bundle is invalid.
@@ -315,9 +327,13 @@ declare namespace notificationExtensionSubscription {
    *     no priority strategy is applied, and all notifications published by the application can be received.
    *     <br>The value should be an integer. Default value: 0.
    * @returns { Promise<void> } Promise that returns no value.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not system application to call the interface.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 1600001 - Internal error. Possible cause: 1.IPC communication failed.
    *     2.Memory operation error. 3.The user does not exist.
    * @throws { BusinessError } 1600002 - Marshalling or unmarshalling error.
@@ -338,8 +354,12 @@ declare namespace notificationExtensionSubscription {
    * @permission ohos.permission.SUBSCRIBE_NOTIFICATION
    * @param { string } bundleName - Bundle name.
    * @returns { Promise<image.PixelMap> } Promise used to return the application icon.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 801 - Capability not supported.
+   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission
+   *     required to call the API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1. The hardware does not support the capability.
+   *     <br>2. The chip does not support the capability.
+   *     <br>3. A dependent service feature is not supported.
    * @throws { BusinessError } 1600001 - Internal error. Possible cause: 1.IPC communication failed.
    *     2.Memory operation error. 3.Failed to obtain or decode the application icon.
    * @throws { BusinessError } 1600003 - Failed to connect to the service.
