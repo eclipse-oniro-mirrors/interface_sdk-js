@@ -37,8 +37,10 @@ declare namespace avMusicTemplate {
    *
    * @param { AVMusicTemplateType } accessType - 音频模板类型。
    * @returns { AVMusicTemplate } 音频模板对象，可用于获取会话ID。
-   * @throws { BusinessError } 801 - Capability not supported.function createAVMusicTemplate
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @throws { BusinessError } 35000001 - Failed to create the AVMusicTemplate.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @stagemodelonly
@@ -52,10 +54,13 @@ declare namespace avMusicTemplate {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId - AVSession对象唯一的会话标识。
    * @returns { AVMusicTemplateController } 音频模板控制器实例，用于与接入音频模板的媒体应用进行数据交互。
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function createAVMusicTemplateController
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @throws { BusinessError } 35000002 - Failed to create the AVMusicTemplate controller.
    * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -71,10 +76,13 @@ declare namespace avMusicTemplate {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { int } [userId] - 用户ID。以用户传递为准，可为空。
    * @returns { AVMusicTemplateDescriptor[] } 音频模板描述的集合。
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function getAllAVMusicTemplateDescriptors
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -87,10 +95,13 @@ declare namespace avMusicTemplate {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<AVMusicTemplateDescriptor> } callback - 回调函数，参数为音频模板描述。用于监听音频模板创建事件。
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function onAVMusicTemplateCreate
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -103,10 +114,13 @@ declare namespace avMusicTemplate {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<AVMusicTemplateDescriptor> } [callback] - 回调函数，返回音频模板描述。不填该参数则注销该类型对应的所有回调。
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function offAVMusicTemplateCreate
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -119,10 +133,13 @@ declare namespace avMusicTemplate {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<AVMusicTemplateDescriptor> } callback - 回调函数，参数为音频模板描述。
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function onAVMusicTemplateDestroy
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -135,10 +152,13 @@ declare namespace avMusicTemplate {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<AVMusicTemplateDescriptor> } [callback] - 回调函数，返回音频模板描述。不填该参数则注销该类型对应的所有回调。
-   * @throws { BusinessError } 201 - Permission verify failed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 801 - Capability not supported.function offAVMusicTemplateDestroy
-   *     can not work correctly due to limited device capabilities.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+   *     <br>1.The hardware does not support the capability;
+   *     <br>2.The chip does not support the capability;
+   *     <br>3.A dependent service feature is not supported.
    * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
    * @systemapi
    * @stagemodelonly
@@ -544,7 +564,10 @@ declare namespace avMusicTemplate {
      * 启动音频模板界面。使用Promise异步回调。
      *
      * @returns { Promise<OperResult> } Promise对象，返回启动音频模板界面的操作结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
      * @stagemodelonly
      * @since 23 dynamic&static
@@ -555,8 +578,10 @@ declare namespace avMusicTemplate {
      * 注册查询主标签的事件监听。使用callback异步回调。
      *
      * @param { QueryMainTabsEvent } callback - 回调函数，返回查询主标签事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMainTabs
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -569,8 +594,10 @@ declare namespace avMusicTemplate {
      * 注销查询主标签事件监听。
      *
      * @param { QueryMainTabsEvent } [callback] - 查询主标签事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMainTabs
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -583,8 +610,10 @@ declare namespace avMusicTemplate {
      * 注册查询媒体标签内容事件监听。使用callback异步回调。
      *
      * @param { QueryMediaTabContentEvent } callback - 回调函数，返回查询媒体标签页内容的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMediaTabContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -597,8 +626,10 @@ declare namespace avMusicTemplate {
      * 取消查询媒体标签内容监听。
      *
      * @param { QueryMediaTabContentEvent } [callback] - 查询媒体标签页内容的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMediaTabContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -611,8 +642,10 @@ declare namespace avMusicTemplate {
      * 注册查询媒体实体监听。使用callback异步回调。
      *
      * @param { QueryMediaEntityEvent } callback - 回调函数，返回查询媒体实体的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -625,8 +658,10 @@ declare namespace avMusicTemplate {
      * 注销查询媒体实体监听。
      *
      * @param { QueryMediaEntityEvent } [callback] - 查询媒体实体的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -639,8 +674,10 @@ declare namespace avMusicTemplate {
      * 注册查询合集的监听。使用callback异步回调。
      *
      * @param { QueryCompilationEvent } callback - 回调函数，返回查询合集的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryCompilation
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -653,8 +690,10 @@ declare namespace avMusicTemplate {
      * 注销查询合集的监听。
      *
      * @param { QueryCompilationEvent } [callback] - 查询合集的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryCompilation
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -667,8 +706,10 @@ declare namespace avMusicTemplate {
      * 注册查询播放列表的监听。使用callback异步回调。
      *
      * @param { QueryPlaylistEvent } callback - 回调函数，返回查询播放列表的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryPlaylist
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -681,8 +722,10 @@ declare namespace avMusicTemplate {
      * 注销查询播放列表的监听。
      *
      * @param { QueryPlaylistEvent } [callback] - 查询播放列表的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryPlaylist
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -695,8 +738,10 @@ declare namespace avMusicTemplate {
      * 注册查询当前单曲的监听。使用callback异步回调。
      *
      * @param { QueryCurrentSingleEvent } callback - 回调函数，返回查询当前单曲的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryCurrentSingle
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -709,8 +754,10 @@ declare namespace avMusicTemplate {
      * 注销查询当前单曲的监听。
      *
      * @param { QueryCurrentSingleEvent } [callback] - 查询当前单曲的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryCurrentSingle
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -723,8 +770,10 @@ declare namespace avMusicTemplate {
      * 注册按关键字查询合集的监听。使用callback异步回调。
      *
      * @param { QueryCompilationByKeywordEvent } callback - 回调函数，返回按关键字查询合集的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryCompilationByKeyword
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -737,8 +786,10 @@ declare namespace avMusicTemplate {
      * 注销按关键字查询合集的监听。
      *
      * @param { QueryCompilationByKeywordEvent } [callback] - 按关键字查询合集的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryCompilationByKeyword
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -751,8 +802,10 @@ declare namespace avMusicTemplate {
      * 注册按关键字查询媒体实体的监听。使用callback异步回调。
      *
      * @param { QueryMediaEntityByKeywordEvent } callback - 回调函数，返回按关键字查询媒体实体的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMediaEntityByKeyword
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -765,8 +818,10 @@ declare namespace avMusicTemplate {
      * 注销按关键字查询媒体实体的监听。
      *
      * @param { QueryMediaEntityByKeywordEvent } [callback] - 按关键字查询媒体实体的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMediaEntityByKeyword
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -779,8 +834,10 @@ declare namespace avMusicTemplate {
      * 注册查询推荐媒体列表的监听。使用callback异步回调。
      *
      * @param { QueryRecommendMediaEntityListEvent } callback - 回调函数，返回查询推荐媒体列表的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryRecommendMediaEntityList
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -794,8 +851,10 @@ declare namespace avMusicTemplate {
      *
      * @param { QueryRecommendMediaEntityListEvent } [callback]
      查询推荐媒体列表的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryRecommendMediaEntityList
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -808,8 +867,10 @@ declare namespace avMusicTemplate {
      * 注册查询热词的监听。使用callback异步回调。
      *
      * @param { QueryHotWordsEvent } callback - 回调函数，返回查询热词的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryHotWords
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -822,8 +883,10 @@ declare namespace avMusicTemplate {
      * 注销查询热词的监听。
      *
      * @param { QueryHotWordsEvent } [callback] - 查询热词的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryHotWords
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -836,8 +899,10 @@ declare namespace avMusicTemplate {
      * 注册查询搜索历史的监听。使用callback异步回调。
      *
      * @param { QuerySearchHistoryEvent } callback - 回调函数，返回查询搜索历史的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQuerySearchHistory
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -850,8 +915,10 @@ declare namespace avMusicTemplate {
      * 注销查询搜索历史的监听。
      *
      * @param { QuerySearchHistoryEvent } [callback] - 查询搜索历史的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQuerySearchHistory
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -864,8 +931,10 @@ declare namespace avMusicTemplate {
      * 注册清除搜索历史的监听。使用callback异步回调。
      *
      * @param { ClearSearchHistoryEvent } callback - 回调函数，返回清除搜索历史的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onClearSearchHistory
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -878,8 +947,10 @@ declare namespace avMusicTemplate {
      * 注销清除搜索历史的监听。
      *
      * @param { ClearSearchHistoryEvent } [callback] - 清除搜索历史的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offClearSearchHistory
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -892,8 +963,10 @@ declare namespace avMusicTemplate {
      * 注册登录事件的监听。使用callback异步回调。
      *
      * @param { LoginEvent } callback - 回调函数，返回登录事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onLogin
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -906,8 +979,10 @@ declare namespace avMusicTemplate {
      * 注销登录事件的监听。
      *
      * @param { LoginEvent } [callback] - 登录事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offLogin
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -920,8 +995,10 @@ declare namespace avMusicTemplate {
      * 注册请求对话框信息的监听。使用callback异步回调。
      *
      * @param { RequestDialogInfoEvent } callback - 回调函数，返回请求对话框信息的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onRequestDialogInfo
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -934,8 +1011,10 @@ declare namespace avMusicTemplate {
      * 注销请求对话框信息的监听。
      *
      * @param { RequestDialogInfoEvent } [callback] - 请求对话框信息的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offRequestDialogInfo
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -948,8 +1027,10 @@ declare namespace avMusicTemplate {
      * 注册处理购买会员事件的监听。使用callback异步回调。
      *
      * @param { HandleMemberPurchaseEvent } callback - 回调函数，返回处理购买会员的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onHandleMemberPurchase
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -962,8 +1043,10 @@ declare namespace avMusicTemplate {
      * 注销处理购买会员事件的监听。
      *
      * @param { HandleMemberPurchaseEvent } [callback] - 处理购买会员的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offHandleMemberPurchase
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -976,8 +1059,10 @@ declare namespace avMusicTemplate {
      * 注册查询购买会员事件的监听。使用callback异步回调。
      *
      * @param { QueryMemberPurchaseEvent } callback - 回调函数，返回查询购买会员的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryMemberPurchase
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -990,8 +1075,10 @@ declare namespace avMusicTemplate {
      * 注销查询购买会员事件的监听。
      *
      * @param { QueryMemberPurchaseEvent } [callback] - 查询购买会员的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryMemberPurchase
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1004,8 +1091,10 @@ declare namespace avMusicTemplate {
      * 注册查询自定义内容事件的监听。使用callback异步回调。
      *
      * @param { QueryCustomContentEvent } callback - 回调函数，返回查询自定义内容的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onQueryCustomContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1018,8 +1107,10 @@ declare namespace avMusicTemplate {
      * 注销查询自定义内容事件的监听。
      *
      * @param { QueryCustomContentEvent } [callback] - 查询自定义内容的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offQueryCustomContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1032,8 +1123,10 @@ declare namespace avMusicTemplate {
      * 注册下载媒体实体事件的监听。使用callback异步回调。
      *
      * @param { DownloadMediaEntityEvent } callback - 回调函数，返回下载媒体实体的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onDownloadMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1046,8 +1139,10 @@ declare namespace avMusicTemplate {
      * 注销下载媒体实体事件的监听。
      *
      * @param { DownloadMediaEntityEvent } [callback] - 下载媒体实体的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offDownloadMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1060,8 +1155,10 @@ declare namespace avMusicTemplate {
      * 注册设置改变事件的监听。使用callback异步回调。
      *
      * @param { SettingsChangeEvent } callback - 回调函数，返回设置改变的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onSettingsChange
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1074,8 +1171,10 @@ declare namespace avMusicTemplate {
      * 注销设置改变事件的监听。
      *
      * @param { SettingsChangeEvent } [callback] - 设置改变的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offSettingsChange
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1088,8 +1187,10 @@ declare namespace avMusicTemplate {
      * 注册问题与建议事件的监听。使用callback异步回调。
      *
      * @param { ProblemAndAdviceEvent } callback - 回调函数，返回问题与建议的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onProblemAndAdvice
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1102,8 +1203,10 @@ declare namespace avMusicTemplate {
      * 注销问题与建议事件的监听。
      *
      * @param { ProblemAndAdviceEvent } [callback] - 处理问题与建议的回调。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offProblemAndAdvice
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1116,8 +1219,10 @@ declare namespace avMusicTemplate {
      * 注册搜播事件的监听。使用callback异步回调。
      *
      * @param { PlayForSearchEvent } callback - 回调函数，返回搜播的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onPlayForSearch
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1130,8 +1235,10 @@ declare namespace avMusicTemplate {
      * 注销搜播事件的监听。
      *
      * @param { PlayForSearchEvent } [callback] - 搜播的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offPlayForSearch
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1144,8 +1251,10 @@ declare namespace avMusicTemplate {
      * 注册执行操作事件的监听。使用callback异步回调。
      *
      * @param { ExecuteActionEvent } callback - 回调函数，返回执行操作的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onExecuteAction
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1158,8 +1267,10 @@ declare namespace avMusicTemplate {
      * 注销执行操作事件的监听。
      *
      * @param { ExecuteActionEvent } [callback] - 执行操作的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offExecuteAction
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1172,8 +1283,10 @@ declare namespace avMusicTemplate {
      * 注册播放媒体实体事件的监听。使用callback异步回调。
      *
      * @param { PlayMediaEntityEvent } callback - 回调函数，返回播放媒体实体的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onPlayMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1186,8 +1299,10 @@ declare namespace avMusicTemplate {
      * 注销播放媒体实体事件的监听。
      *
      * @param { PlayMediaEntityEvent } [callback] - 播放媒体实体的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offPlayMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1200,8 +1315,10 @@ declare namespace avMusicTemplate {
      * 注册收藏媒体实体事件的监听。使用callback异步回调。
      *
      * @param { FavoriteMediaEntityEvent } callback - 回调函数，返回收藏媒体实体的事件。
-     * @throws { BusinessError } 801 - Capability not supported.function onFavoriteMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1214,8 +1331,10 @@ declare namespace avMusicTemplate {
      * 注销收藏媒体实体事件的监听。
      *
      * @param { FavoriteMediaEntityEvent } [callback] - 收藏媒体实体的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offFavoriteMediaEntity
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1228,8 +1347,10 @@ declare namespace avMusicTemplate {
      * 注册自定义命令回调。
      *
      * @param { CustomCommandEvent } callback - 用于处理（'sendCustomCommand'）事件的回调。
-     * @throws { BusinessError } 801 - Capability not supported.function onCustomCommand
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1242,8 +1363,10 @@ declare namespace avMusicTemplate {
      * 取消注册自定义命令回调。
      *
      * @param { CustomCommandEvent } [callback] - 用于处理（'sendCustomCommand'）事件的回调。
-     * @throws { BusinessError } 801 - Capability not supported.function offCustomCommand
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1257,8 +1380,10 @@ declare namespace avMusicTemplate {
      *
      * @param { UserInfo } userInfo - 用户信息。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function setUserInfo
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1273,8 +1398,10 @@ declare namespace avMusicTemplate {
      * @param { DialogControlType } type - 对话框控制类型。
      * @param { DialogInfo } dialogInfo - 对话框信息。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function setDialogCommand
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1288,8 +1415,10 @@ declare namespace avMusicTemplate {
      *
      * @param { Single } single - 当前单曲。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function setCurrentSingle
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1303,8 +1432,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MediaEntity[] } entities - 媒体实体的数组。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function setMediaEntities
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1319,8 +1450,10 @@ declare namespace avMusicTemplate {
      * @param { string } tabId - 标签的ID。
      * @param { MediaTabContent } tabContent - 媒体标签页内容。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function setTabContent
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1334,8 +1467,10 @@ declare namespace avMusicTemplate {
      *
      * @param { PageMediaEntity } playlist - 分页媒体实体。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function setPlaylist
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1349,8 +1484,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MediaEntity } single - 单曲。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function setDownloadMediaEntityStatus
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1366,8 +1503,10 @@ declare namespace avMusicTemplate {
      * @param { CustomType } customType - 自定义数据的类型
      * @param { CustomElement } customElement - 自定义数据
      * @returns { Promise<void> } 通过promise'返回上报自定义数据的结果
-     * @throws { BusinessError } 801 - Capability not supported.function setCustomElements
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1382,8 +1521,10 @@ declare namespace avMusicTemplate {
      *
      * @param { SettingItem[] } settingItems - 设置项数组。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function setSettings
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1398,8 +1539,10 @@ declare namespace avMusicTemplate {
      * @param { string } actionType - 行为类型。
      * @param { string } params - 行为信息。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function reportExecuteAction
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1413,7 +1556,10 @@ declare namespace avMusicTemplate {
      *
      * @param { WantAgent } want - 能力信息。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000011 - The data write error, data is invalid.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1426,8 +1572,10 @@ declare namespace avMusicTemplate {
      * 销毁音频模板实例。使用Promise异步回调。
      *
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - Capability not supported.function destroy
-     *     can not work correctly due to limited device capabilities.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
      * @stagemodelonly
      * @since 23 dynamic&static
@@ -1472,7 +1620,10 @@ declare namespace avMusicTemplate {
      * 查询主标签。使用Promise异步回调。
      *
      * @returns { Promise<MediaTab[]> } Promise对象，返回查询的主标签页数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1487,7 +1638,10 @@ declare namespace avMusicTemplate {
      *
      * @param { string } tabId - 标签页ID。
      * @returns { Promise<MediaTabContent> } Promise对象，返回媒体标签页内容。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1502,7 +1656,10 @@ declare namespace avMusicTemplate {
      *
      * @param { QueryMediaEntityParam } params - 查询媒体实体参数。
      * @returns { Promise<PageMediaEntity> } Promise对象，返回查询的媒体实体分页对象。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1518,7 +1675,10 @@ declare namespace avMusicTemplate {
      * @param { string } compilationId - 合集的ID。
      * @param { int } pageIndex - 页索引。
      * @returns { Promise<PageMediaEntity> } Promise对象，返回查询的合集的分页对象。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1534,7 +1694,10 @@ declare namespace avMusicTemplate {
      * @param { int } pageIndex - 页索引。
      * @param { Sort } sort - 查询到的播放列表数据的排序类型。
      * @returns { Promise<PageMediaEntity> } Promise对象，返回查询的播放列表的分页对象。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1548,7 +1711,10 @@ declare namespace avMusicTemplate {
      * 查询当前单曲。使用Promise异步回调。
      *
      * @returns { Promise<Single> } Promise对象，返回当前单曲。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1563,7 +1729,10 @@ declare namespace avMusicTemplate {
      *
      * @param { string } 关键字。 - 关键字。
      * @returns { Promise<Compilation[]> } Promise对象，返回合集数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1580,7 +1749,10 @@ declare namespace avMusicTemplate {
      * @param { EntityType } searchType - 媒体资源类型。
      * @param { int } pageIndex - 页索引。
      * @returns { Promise<PageMediaEntity> } Promise对象，返回与该关键字相关的媒体实体分页对象。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1594,7 +1766,10 @@ declare namespace avMusicTemplate {
      * 查询推荐的媒体实体列表。使用Promise异步回调。
      *
      * @returns { Promise<MediaEntity[]> } Promise对象，返回推荐的媒体实体数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1608,7 +1783,10 @@ declare namespace avMusicTemplate {
      * 查询热词。使用Promise异步回调。
      *
      * @returns { Promise<string[]> } Promise对象，返回热词数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1622,7 +1800,10 @@ declare namespace avMusicTemplate {
      * 查询搜索历史。使用Promise异步回调。
      *
      * @returns { Promise<string[]> } Promise对象，返回历史搜索词数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1636,7 +1817,10 @@ declare namespace avMusicTemplate {
      * 清除搜索历史。使用Promise异步回调。
      *
      * @returns { Promise<OperResult> } Promise对象，返回清除搜索历史的操作结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1651,7 +1835,10 @@ declare namespace avMusicTemplate {
      *
      * @param { SettingItem } settingItem - 待更新的设置项。
      * @returns { Promise<SettingItem> } Promise对象，返回更新后的设置项。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1666,7 +1853,10 @@ declare namespace avMusicTemplate {
      *
      * @param { string } 问题或者建议。 - 问题或者建议。
      * @returns { Promise<OperResult> } Promise对象，返回报告问题和建议的操作结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1682,7 +1872,10 @@ declare namespace avMusicTemplate {
      * @param { LoginType } controlType - 登录类型。
      * @param { string } [二维码ID。] - 二维码ID。
      * @returns { Promise<QrCodeInfo[]> } Promise对象，返回二维码信息的数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1698,7 +1891,10 @@ declare namespace avMusicTemplate {
      * @param { DialogActionType } actionType - 对话框操作类型。
      * @param { DialogActionInfo } [actionInfo] - 对话框操作的信息。
      * @returns { Promise<DialogInfo> } Promise对象，返回对话框信息。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1713,7 +1909,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MemberPurchaseInfo } 购买会员的信息。 - 购买会员的信息。
      * @returns { Promise<DialogInfo> } Promise对象，返回对话框信息。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1728,7 +1927,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MemberPurchaseType } memberPurchaseType - 会员购买类型。
      * @returns { Promise<MemberPurchaseInfo[]> } Promise对象，返回购买会员信息的数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1743,7 +1945,10 @@ declare namespace avMusicTemplate {
      *
      * @param { CustomType[] } queryType - 自定义类型数组。
      * @returns { Promise<CustomElement> } Promise对象，返回查询的自定义元素。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1759,7 +1964,10 @@ declare namespace avMusicTemplate {
      * @param { DownloadControlType } controlType - 下载的控制类型。
      * @param { MediaEntity } mediaEntity - 媒体实体。
      * @returns { Promise<OperResult> } Promise对象，返回下载媒体实体的操作结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1775,7 +1983,10 @@ declare namespace avMusicTemplate {
      * @param { SearchPlayInfoType } 搜播的信息类型。 - 搜播的信息类型。
      * @param { SearchPlayInfo } 搜播信息。 - 搜播信息。
      * @returns { Promise<OperResult> } Promise对象，返回操作结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1791,7 +2002,10 @@ declare namespace avMusicTemplate {
      * @param { string } actionType - 动作类型。
      * @param { string } 动作信息。 - 动作信息。
      * @returns { Promise<string> } Promise对象，返回执行动作的结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1806,7 +2020,10 @@ declare namespace avMusicTemplate {
      *
      * @param { MediaEntity } mediaEntity - 包含标题、作者等元数据的媒体实体对象。
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1822,7 +2039,10 @@ declare namespace avMusicTemplate {
      * @param { MediaFavoriteType } actionType - 媒体收藏的类型。
      * @param { MediaEntity } mediaEntity - 媒体实体。
      * @returns { Promise<OperResult> } Promise对象，返回收藏媒体的操作结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000003 - Template listener not registered.
      * @throws { BusinessError } 35000005 - AVMusicTemplate does not exist.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
@@ -1851,7 +2071,10 @@ declare namespace avMusicTemplate {
      * 注册用户信息改变的回调。使用callback异步回调。
      *
      * @param { Callback<UserInfo> } callback - 回调函数，参数为用户信息。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1864,7 +2087,10 @@ declare namespace avMusicTemplate {
      * 注销用户信息改变的回调。使用callback异步回调。
      *
      * @param { Callback<UserInfo> } [callback] - 回调函数，返回用户信息。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1877,7 +2103,10 @@ declare namespace avMusicTemplate {
      * 注册对话框命令改变的回调。使用callback异步回调。
      *
      * @param { ReportDialogCommandEvent } callback - 回调函数，上报对话框命令事件。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1890,7 +2119,10 @@ declare namespace avMusicTemplate {
      * 注销对话框命令改变的回调。
      *
      * @param { ReportDialogCommandEvent } [callback] - 上报对话框命令事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1903,7 +2135,10 @@ declare namespace avMusicTemplate {
      * 注册当前单曲改变的回调。使用callback异步回调。
      *
      * @param { Callback<Single> } callback - 回调函数，返回当前单曲的信息。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1916,7 +2151,10 @@ declare namespace avMusicTemplate {
      * 注销当前单曲改变的回调。使用callback异步回调。
      *
      * @param { Callback<Single> } [callback] - 回调函数，返回当前单曲的信息。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1929,7 +2167,10 @@ declare namespace avMusicTemplate {
      * 注册媒体实体改变的回调。使用callback异步回调。
      *
      * @param { Callback<MediaEntity[]> } callback - 回调函数，返回媒体实体数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1942,7 +2183,10 @@ declare namespace avMusicTemplate {
      * 注销媒体实体改变的回调。使用callback异步回调。
      *
      * @param { Callback<MediaEntity[]> } [callback] - 回调函数，返回媒体实体数组。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1955,7 +2199,10 @@ declare namespace avMusicTemplate {
      * 注册标签页内容改变的回调。使用callback异步回调。
      *
      * @param { ReportTabContentEvent } callback - 回调函数，上报标签页内容事件。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1968,7 +2215,10 @@ declare namespace avMusicTemplate {
      * 注销标签页内容改变的回调。
      *
      * @param { ReportTabContentEvent } [callback] - 上报标签页内容事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1981,7 +2231,10 @@ declare namespace avMusicTemplate {
      * 注册上报播放列表改变的回调。使用callback异步回调。
      *
      * @param { Callback<PageMediaEntity> } callback - 回调函数，返回标签页媒体实体信息。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -1994,7 +2247,10 @@ declare namespace avMusicTemplate {
      * 注销上报播放列表改变的回调。使用callback异步回调。
      *
      * @param { Callback<PageMediaEntity> } [callback] - 回调函数，返回标签页媒体实体信息。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2007,7 +2263,10 @@ declare namespace avMusicTemplate {
      * 注册上报下载媒体状态改变的回调。使用callback异步回调。
      *
      * @param { Callback<MediaEntity> } callback - 回调函数，返回媒体实体信息。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2020,7 +2279,10 @@ declare namespace avMusicTemplate {
      * 注销上报下载媒体状态改变的回调。使用callback异步回调。
      *
      * @param { Callback<MediaEntity> } [callback] - 回调函数，返回媒体实体信息。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2033,7 +2295,10 @@ declare namespace avMusicTemplate {
      * 注册上报自定义元素改变的回调。使用callback异步回调。
      *
      * @param { ReportCustomElementsChangeEvent } callback - 回调函数，上报自定义元素改变事件。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2046,7 +2311,10 @@ declare namespace avMusicTemplate {
      * 注销上报自定义元素改变的回调。
      *
      * @param { ReportCustomElementsChangeEvent } [callback] - 上报自定义元素改变事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2059,7 +2327,10 @@ declare namespace avMusicTemplate {
      * 注册上报设置改变的回调。使用callback异步回调。
      *
      * @param { Callback<SettingItem[]> } callback - 回调函数，返回设置项数组。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2072,7 +2343,10 @@ declare namespace avMusicTemplate {
      * 注销上报设置改变的回调。使用callback异步回调。
      *
      * @param { Callback<SettingItem[]> } [callback] - 回调函数，用于接收并处理设置项数组。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2085,7 +2359,10 @@ declare namespace avMusicTemplate {
      * 注册上报执行动作的回调。使用callback异步回调。
      *
      * @param { ReportExecuteActionEvent } callback - 回调函数，上报对应按钮动作的事件。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2098,7 +2375,10 @@ declare namespace avMusicTemplate {
      * 注销上报执行动作的回调。
      *
      * @param { ReportExecuteActionEvent } [callback] - 上报执行动作的事件。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2111,7 +2391,10 @@ declare namespace avMusicTemplate {
      * 注册回调，当需要拉起指定媒体应用界面时触发。使用callback异步回调。
      *
      * @param { ReportExecuteAbilityEvent } callback - 回调函数，通知音频模板控制方拉起指定三方应用界面的事件，包含应用包名和界面名称等信息。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2124,7 +2407,10 @@ declare namespace avMusicTemplate {
      * 注销回调，用于停止监听拉起指定媒体应用的请求。
      *
      * @param { ReportExecuteAbilityEvent } [callback] - 通知音频模板控制方拉起指定的媒体应用界面的事件回调。不填该参数则注销该类型对应的所有回调。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @throws { BusinessError } 35000006 - AVMusicTemplateController does not exist.
      * @throws { BusinessError } 35000012 - AVMusicTemplate error.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
@@ -2137,7 +2423,10 @@ declare namespace avMusicTemplate {
      * 销毁音频模板控制器。使用Promise异步回调。
      *
      * @returns { Promise<void> } Promise对象，无返回结果。
-     * @throws { BusinessError } 801 - capability not supported.
+     * @throws { BusinessError } 801 - Capability not supported. Possible causes:
+     *     <br>1.The hardware does not support the capability;
+     *     <br>2.The chip does not support the capability;
+     *     <br>3.A dependent service feature is not supported.
      * @syscap SystemCapability.Multimedia.AVSession.AVMusicTemplate
      * @stagemodelonly
      * @since 23 dynamic&static

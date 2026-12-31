@@ -44,8 +44,10 @@ declare namespace avSession {
    * @param { string } tag - A user-defined name for this session
    * @param { AVSessionType } type - The type of session {@link AVSessionType}
    * @param { AsyncCallback<AVSession> } callback - async callback for AVSession.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @since 10 dynamic
@@ -60,8 +62,10 @@ declare namespace avSession {
    * @param { string } tag - A user-defined name for this session
    * @param { AVSessionType } type - The type of session {@link AVSessionType}
    * @returns { Promise<AVSession> } Promise for AVSession
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @atomicservice [since 12]
@@ -90,8 +94,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { AsyncCallback<Array<Readonly<AVSessionDescriptor>>> } callback - async callback for an array of
    *     AVSessionDescriptors.
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -106,8 +111,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES [since 9 - 22]
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES or ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC [since 23]
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise for an array of AVSessionDescriptors
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App. [since 9 - 22]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 9 - 22]
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi [since 9 - 22]
@@ -123,8 +129,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { SessionCategory } category - Specifies the category of AVSession.
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise for an array of AVSessionDescriptors
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -140,7 +147,8 @@ declare namespace avSession {
    * @param { int } userId - Specifies the user id that belongs to an audio zone.
    *     <br>The value should be an integer.
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise for an array of AVSessionDescriptors
-   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6700101 - Session service is not running.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -158,11 +166,13 @@ declare namespace avSession {
    * @param { AsyncCallback<Array<Readonly<AVSessionDescriptor>>> } callback - async callback for an array of
    *     AVSessionDescriptors.
    *     If provided '0' or not provided, the maximum value is determined by the system.
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App
-   * @throws { BusinessError } 401 - parameter check failed. Possible causes: 1.Mandatory parameters are left
-   *     unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi Hide this for inner system use
@@ -178,10 +188,13 @@ declare namespace avSession {
    * @param { int } maxSize - Specifies the maximum size of the returned value array.
    *     If provided '0' or not provided, the maximum value is determined by the system.
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise for an array of AVSessionDescriptors
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi Hide this for inner system use
@@ -198,10 +211,13 @@ declare namespace avSession {
    * @param { int } maxAppSize - Specifies the maximum app size of the returned value array.
    * @param { AsyncCallback<Array<Readonly<AVQueueInfo>>> } callback - async callback for an array of AVQueueInfo.
    *     If provided '0' or not provided, the maximum value is determined by the system.
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi Hide this for inner system use
@@ -217,8 +233,10 @@ declare namespace avSession {
    * @param { int } maxSize - Specifies the maximum size of the returned value array.
    * @param { int } maxAppSize - Specifies the maximum app size of the returned value array.
    * @returns { Promise<Array<Readonly<AVQueueInfo>>> } Promise for an array of AVQueueInfo
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi Hide this for inner system use
@@ -234,10 +252,13 @@ declare namespace avSession {
    * @param { string } sessionId - Specifies the sessionId to create the controller.
    * @param { AsyncCallback<AVSessionController> } callback - async callback for AVSessionController.
    *     If provided 'default', the system will create a default controller, Used to control the system default session
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -255,8 +276,9 @@ declare namespace avSession {
    * @param { string } sessionId - Specifies the sessionId to create the controller.
    *     If provided 'default', the system will create a default controller, Used to control the system default session
    * @returns { Promise<AVSessionController> } Promise for AVSessionController
-   * @throws { BusinessError } 201 - Permission denied
-   * @throws { BusinessError } 202 - Not System App. [since 9 - 22]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 9 - 22]
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -275,10 +297,13 @@ declare namespace avSession {
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - Specifies the audio devices to cast.
    * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
    *     'all' means cast all the media audio of this device to remote.
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -295,8 +320,9 @@ declare namespace avSession {
    * @param { SessionToken } session - Specifies the sessionId which to send to remote.
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - Specifies the audio devices to cast.
    * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -314,10 +340,13 @@ declare namespace avSession {
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - Specifies the audio devices to cast.
    * @returns { Promise<void> } void promise when executed successfully
    *     'all' means cast all the media audio of this device to remote.
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -334,8 +363,9 @@ declare namespace avSession {
    * @param { SessionToken } session - Specifies the sessionId which to send to remote.
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - Specifies the audio devices to cast.
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -351,8 +381,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - Specifies the audio devices to cast.
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -369,10 +400,13 @@ declare namespace avSession {
    * @param { string } bundleName - Specifies the bundleName which to be started.
    * @param { string } assetId - Specifies the assetId to be started.
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -389,8 +423,9 @@ declare namespace avSession {
    * @param { string } assetId - Specifies the assetId to be started.
    * @param { CommandInfo } info - Specifies the specified command information.
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -432,8 +467,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { DistributedSessionType } distributedSessionType - Specifies the distributed session type.
    * @returns { Promise<Array<AVSessionController>> } Promise for AVSessionController.
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600109 - The remote connection is not established.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -570,9 +606,11 @@ declare namespace avSession {
    *
    * @param { 'sessionCreate' } type - Registration Type, 'sessionCreate'
    * @param { function } callback - Used to handle ('sessionCreate' command)
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -585,7 +623,8 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } callback - Used to handle ('sessionCreate' command)
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -597,9 +636,11 @@ declare namespace avSession {
    *
    * @param { 'sessionDestroy' } type - Registration Type, 'sessionDestroy'
    * @param { function } callback - Used to handle ('sessionDestroy' command)
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -612,7 +653,8 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } callback - Used to handle ('sessionDestroy' command)
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -624,9 +666,11 @@ declare namespace avSession {
    *
    * @param { 'topSessionChange' } type - Registration Type, top priority session change, 'topSessionChange'
    * @param { function } callback - Used to handle ('topSessionChange' command)
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -639,7 +683,8 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } callback - Used to handle ('topSessionChange' command)
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -651,9 +696,11 @@ declare namespace avSession {
    *
    * @param { 'sessionCreate' } type - Registration Type, session creation, 'sessionCreate'
    * @param { function } callback - Used to unregister listener for ('sessionCreate') command
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -666,7 +713,8 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } [callback] - Used to unregister listener for ('sessionCreate') command
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -678,8 +726,9 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<Array<AVSessionDescriptor>> } callback - Used to handle activeSessionChange event
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -692,8 +741,9 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<Array<AVSessionDescriptor>> } [callback] - Used to handle activeSessionChange event
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -706,9 +756,11 @@ declare namespace avSession {
    *
    * @param { 'sessionDestroy' } type - Registration Type, session deletion, 'sessionDestroy'
    * @param { function } callback - Used to unregister listener for ('sessionDestroy') command
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -721,7 +773,8 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } [callback] - Used to unregister listener for ('sessionDestroy') command
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -733,9 +786,11 @@ declare namespace avSession {
    *
    * @param { 'topSessionChange' } type - Registration Type, top priority session change, 'topSessionChange'
    * @param { function } callback - Used to unregister listener for ('topSessionChange') command
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -748,7 +803,8 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } [callback] - Used to unregister listener for ('topSessionChange') command
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -760,9 +816,11 @@ declare namespace avSession {
    *
    * @param { 'sessionServiceDie' } type - Registration Type, 'sessionServiceDie'
    * @param { function } callback - Used to handle ('sessionServiceDie') command.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -774,7 +832,7 @@ declare namespace avSession {
    * Register Session service death callback, notifying the application to clean up resources.
    *
    * @param { NoParamCallback } callback - Used to handle ('sessionServiceDie') command.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -787,9 +845,11 @@ declare namespace avSession {
    *
    * @param { 'sessionServiceDie' } type - Registration Type, 'sessionServiceDie'
    * @param { function } callback -  Used to unregister listener for ('sessionServiceDie') command.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -801,7 +861,7 @@ declare namespace avSession {
    * Unregister Session service death callback, notifying the application to clean up resources.
    *
    * @param { NoParamCallback } [callback] -  Used to unregister listener for ('sessionServiceDie') command.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -816,7 +876,7 @@ declare namespace avSession {
    * @param { DistributedSessionType } distributedSessionType - Indicates the distributed session type
    * @param { Callback<Array<AVSessionController>> } callback - The callback will return remote changed
    *     AVSessionController.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -830,7 +890,7 @@ declare namespace avSession {
    * @param { DistributedSessionType } distributedSessionType - Indicates the distributed session type
    * @param { Callback<Array<AVSessionController>> } callback - The callback will return
    *     remote changed AVSessionController.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -845,7 +905,7 @@ declare namespace avSession {
    * @param { DistributedSessionType } distributedSessionType - Indicates the distributed session type
    * @param { Callback<Array<AVSessionController>> } callback - The callback will return remote changed
    *     AVSessionController.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -859,7 +919,7 @@ declare namespace avSession {
    * @param { DistributedSessionType } distributedSessionType - Indicates the distributed session type
    * @param { Callback<Array<AVSessionController>> } [callback] - The callback will return
    *     remote changed AVSessionController.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -873,10 +933,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { KeyEvent } event - The key event to be sent
    * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -892,10 +955,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { KeyEvent } event - The key event to be sent
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -911,10 +977,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { AVControlCommand } command - The command to be sent. See {@link AVControlCommand}
    * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @throws { BusinessError } 6600107 - Too many commands or events.
@@ -929,7 +998,7 @@ declare namespace avSession {
    * Register system common event callback
    *
    * @param { EventProcess } callback - Used to handle event when the common command is received
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -942,7 +1011,7 @@ declare namespace avSession {
    * Unregister system common event callback
    *
    * @param { EventProcess } [callback] - Used to handle event when the common command is received
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -958,8 +1027,9 @@ declare namespace avSession {
    * @param { string } command - The command name to be sent.
    * @param { ExtraInfo } args - The parameters of command info
    * @returns { Promise<string> } callback info for sync command
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @throws { BusinessError } 6600107 - Too many commands or events.
@@ -976,10 +1046,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { AVControlCommand } command - The command to be sent. See {@link AVControlCommand}
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @throws { BusinessError } 6600107 - Too many commands or events.
@@ -1117,7 +1190,7 @@ declare namespace avSession {
    * Start device discovery.
    *
    * @param { AsyncCallback<void> } callback a callback function
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1130,9 +1203,11 @@ declare namespace avSession {
    *
    * @param { int } filter device filter when discovering, can be an union of {@link ProtocolType}
    * @param { AsyncCallback<void> } callback a callback function
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1148,9 +1223,11 @@ declare namespace avSession {
    * @param { Array<string> } [drmSchemes] - filter drm-enabled devices which are represented by uuid.
    *     It is effective when protocol type is TYPE_CAST_PLUS_STREAM. [since 12]
    * @returns { Promise<void> } Promise for the result
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
-   * @throws { BusinessError } 202 - Not System App. [since 12]
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 12]
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1162,7 +1239,7 @@ declare namespace avSession {
    * Stop device discovery.
    *
    * @param { AsyncCallback<void> } callback a callback function
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1174,7 +1251,7 @@ declare namespace avSession {
    * Stop device discovery.
    *
    * @returns { Promise<void> } Promise for the result
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1187,9 +1264,11 @@ declare namespace avSession {
    *
    * @param { boolean } enable true: can be discoverable, false: cannot be discoverable.
    * @param { AsyncCallback<void> } callback a callback function
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1202,9 +1281,11 @@ declare namespace avSession {
    *
    * @param { boolean } enable true: can be discoverable, false: cannot be discoverable.
    * @returns { Promise<void> } Promise for the result
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1217,9 +1298,11 @@ declare namespace avSession {
    *
    * @param { 'deviceAvailable' } type Registration Type
    * @param { function } callback Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1230,7 +1313,7 @@ declare namespace avSession {
    * Register device discovery callback
    *
    * @param { Callback<OutputDeviceInfo> } callback Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1242,9 +1325,11 @@ declare namespace avSession {
    *
    * @param { 'deviceAvailable' } type Registration Type
    * @param { function } callback Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1255,7 +1340,7 @@ declare namespace avSession {
    * Unregister device discovery callback
    *
    * @param { Callback<OutputDeviceInfo> } [callback] - Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1267,9 +1352,11 @@ declare namespace avSession {
    *
    * @param { 'deviceOffline' } type - Registration Type
    * @param { function } callback - Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 11 dynamic
@@ -1280,7 +1367,7 @@ declare namespace avSession {
    * Register device offline callback
    *
    * @param { Callback<string> } callback - Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1292,9 +1379,11 @@ declare namespace avSession {
    *
    * @param { 'deviceOffline' } type - Registration Type
    * @param { function } callback - Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 11 dynamic
@@ -1305,7 +1394,7 @@ declare namespace avSession {
    * Unregister device offline callback
    *
    * @param { Callback<string> } [callback] - Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1319,10 +1408,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @param { AsyncCallback<AVCastController> } callback - async callback for the AVCastController.
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1338,8 +1430,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @param { AsyncCallback<AVCastController | undefined> } callback - async callback for the AVCastController.
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1355,10 +1448,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @returns { Promise<AVCastController> } Promise for the AVCastController
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1374,8 +1470,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @returns { Promise<AVCastController | undefined> } Promise for the AVCastController
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1391,10 +1488,13 @@ declare namespace avSession {
    * @param { SessionToken } session Specifies the sessionId which is to be casted.
    * @param { OutputDeviceInfo } device Specifies the device to cast.
    * @param { AsyncCallback<void> } callback A callback instance used to return when start casting.
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600108 - Device connecting failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1411,10 +1511,13 @@ declare namespace avSession {
    * @param { SessionToken } session Specifies the sessionId which is to be casted.
    * @param { OutputDeviceInfo } device Specifies the device to cast.
    * @returns { Promise<void> } Promise for the result
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600108 - Device connecting failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1451,9 +1554,11 @@ declare namespace avSession {
    *
    * @param { SessionToken } session Specifies the sessionId which is to be stopped.
    * @param { AsyncCallback<void> } callback A callback instance used to return when cast stopped completed.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600109 - The remote connection is not established.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
@@ -1467,9 +1572,11 @@ declare namespace avSession {
    *
    * @param { SessionToken } session Specifies the sessionId which is to be stopped.
    * @returns { Promise<void> } Promise for the result
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600109 - The remote connection is not established.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
@@ -1486,9 +1593,11 @@ declare namespace avSession {
    * @param { int } maxSize - The max size to be written in kilobyte.
    *     if not set, then written process will exit when there is no space to write.
    * @returns { Promise<void> } Promise for the result
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-   *     2. Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1502,7 +1611,7 @@ declare namespace avSession {
    * Stop the current device written even the discovery is ongoing.
    *
    * @returns { Promise<void> } Promise for the result
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1517,9 +1626,11 @@ declare namespace avSession {
    *
    * @param { 'deviceLogEvent' } type - Command to register 'deviceLogEvent'.
    * @param { Callback<DeviceLogEventCode> } callback - Used to handle ('deviceLogEvent') command
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-   *     2. Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1532,7 +1643,7 @@ declare namespace avSession {
    * Register log event callback.
    *
    * @param { Callback<DeviceLogEventCode> } callback - Used to handle ('deviceLogEvent') command
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1546,9 +1657,11 @@ declare namespace avSession {
    *
    * @param { 'deviceLogEvent' } type - Command to register 'deviceLogEvent'.
    * @param { Callback<DeviceLogEventCode> } callback - Used to handle ('deviceLogEvent') command
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-   *     2. Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1561,7 +1674,7 @@ declare namespace avSession {
    * UnRegister log event callback.
    *
    * @param { Callback<DeviceLogEventCode> } [callback] - Used to handle ('deviceLogEvent') command
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1657,8 +1770,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { 'deviceStateChanged' } type - Event type.
    * @param { Callback<DeviceState> } callback - Callback used to return the device information.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 20 dynamic
@@ -1671,8 +1785,9 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<DeviceState> } callback - Callback used to return the device information.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1685,8 +1800,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { 'deviceStateChanged' } type - Event type.
    * @param { Callback<DeviceState> } [callback] - Callback used to return the device information.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 20 dynamic
@@ -1698,8 +1814,9 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<DeviceState> } [callback] - Callback used to return the device information.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1797,8 +1914,10 @@ declare namespace avSession {
      *
      * @param { AVMetadata } data {@link AVMetadata}
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1813,8 +1932,10 @@ declare namespace avSession {
      *
      * @param { AVMetadata } data {@link AVMetadata}
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1829,8 +1950,10 @@ declare namespace avSession {
      *
      * @param { CallMetadata } data - {@link CallMetadata}
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1844,8 +1967,10 @@ declare namespace avSession {
      *
      * @param { CallMetadata } data - {@link CallMetadata}
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1859,8 +1984,10 @@ declare namespace avSession {
      *
      * @param { AVPlaybackState } state {@link AVPlaybackState}
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1874,8 +2001,10 @@ declare namespace avSession {
      *
      * @param { AVPlaybackState } state {@link AVPlaybackState}
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1890,8 +2019,10 @@ declare namespace avSession {
      *
      * @param { AVCallState } state - {@link AVCallState}
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1905,8 +2036,10 @@ declare namespace avSession {
      *
      * @param { AVCallState } state - {@link AVCallState}
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1920,8 +2053,10 @@ declare namespace avSession {
      *
      * @param { WantAgent } ability - The WantAgent for launch the ability
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1935,8 +2070,10 @@ declare namespace avSession {
      *
      * @param { WantAgent } ability - The WantAgent for launch the ability
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1952,8 +2089,10 @@ declare namespace avSession {
      * @param { string } event - Session event name to dispatch
      * @param { object } args - The parameters of session event
      * @param { AsyncCallback<void>} callback - The asyncCallback triggered when the command is executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1982,8 +2121,10 @@ declare namespace avSession {
      * @param { string } event - Session event name to dispatch
      * @param { object } args - The parameters of session event
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2012,8 +2153,10 @@ declare namespace avSession {
      *
      * @param { Array<AVQueueItem> } items - An array of the AVQueueItem
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2027,8 +2170,10 @@ declare namespace avSession {
      *
      * @param { Array<AVQueueItem> } items - An array of the AVQueueItem
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2043,8 +2188,10 @@ declare namespace avSession {
      *
      * @param { string } title - The name of the playlist
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2058,8 +2205,10 @@ declare namespace avSession {
      *
      * @param { string } title - The name of the playlist
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2074,8 +2223,10 @@ declare namespace avSession {
      *
      * @param { object } extras - The custom media packets
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2102,8 +2253,10 @@ declare namespace avSession {
      *
      * @param { object } extras - The custom media packets
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2442,8 +2595,10 @@ declare namespace avSession {
      *
      * @param { 'play' } type - Command to register 'play'.
      * @param { function } callback - Used to handle ('play') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2475,8 +2630,10 @@ declare namespace avSession {
      *
      * @param { 'pause' } type - Command to register 'pause'.
      * @param { function } callback - Used to handle ('pause') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2511,8 +2668,10 @@ declare namespace avSession {
      *
      * @param { 'stop' } type - Command to register 'stop'.
      * @param { function } callback - Used to handle ('stop') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2547,8 +2706,10 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - Command to register 'playNext'.
      * @param { function } callback - Used to handle ('playNext') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2580,8 +2741,10 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - Command to register 'playPrevious'.
      * @param { function } callback - Used to handle ('playPrevious') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2614,8 +2777,10 @@ declare namespace avSession {
      *
      * @param { 'fastForward' } type - Command to register 'fastForward'.
      * @param { function } callback - Callback used to return the result. The **time** parameter in the callback indicates the time to seek to, in seconds.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2648,8 +2813,10 @@ declare namespace avSession {
      *
      * @param { 'rewind' } type - Command to register 'rewind'.
      * @param { function } callback - Used to handle ('rewind') command, described by milliseconds.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2678,8 +2845,10 @@ declare namespace avSession {
      *
      * @param { 'play' } type - Command to register 'play'.
      * @param { function } callback - Used to handle ('play') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2707,8 +2876,10 @@ declare namespace avSession {
      *
      * @param { 'pause' } type - Command to register 'pause'.
      * @param { function } callback - Used to handle ('pause') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2735,8 +2906,10 @@ declare namespace avSession {
      *
      * @param { 'stop' } type - Command to register 'stop'.
      * @param { function } callback - Used to handle ('stop') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2763,8 +2936,10 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - Command to register 'playNext'.
      * @param { function } callback - Used to handle ('playNext') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2792,8 +2967,10 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - Command to register 'playPrevious'.
      * @param { function } callback - Used to handle ('playPrevious') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2821,8 +2998,10 @@ declare namespace avSession {
      *
      * @param { 'fastForward' } type - Command to register 'fastForward'.
      * @param { function } callback - Used to handle ('fastForward') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2850,8 +3029,10 @@ declare namespace avSession {
      *
      * @param { 'rewind' } type - Command to register 'rewind'.
      * @param { function } callback - Used to handle ('rewind') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2883,8 +3064,10 @@ declare namespace avSession {
      *
      * @param { 'playFromAssetId' } type - Command to register 'playFromAssetId'.
      * @param { function } callback - Used to handle ('playFromAssetId') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2900,8 +3083,10 @@ declare namespace avSession {
      *
      * @param { 'playFromAssetId' } type - Command to register 'playFromAssetId'.
      * @param { function } callback - Used to handle ('playFromAssetId') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2966,8 +3151,10 @@ declare namespace avSession {
      *
      * @param { 'seek' } type - Registration Type 'seek'
      * @param { function } callback - Used to handle seek command.The callback provides the seek time(ms)
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2993,8 +3180,10 @@ declare namespace avSession {
      *
      * @param { 'seek' } type - Registration Type 'seek'
      * @param { function } callback - Used to handle seek command.The callback provides the seek time(ms)
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3019,8 +3208,10 @@ declare namespace avSession {
      *
      * @param { 'setSpeed' } type - Registration Type 'setSpeed'
      * @param { function } callback - Used to handle setSpeed command.The callback provides the speed value
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3045,8 +3236,10 @@ declare namespace avSession {
      *
      * @param { 'setSpeed' } type - Registration Type 'setSpeed'
      * @param { function } callback - Used to handle setSpeed command.The callback provides the speed value
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3071,8 +3264,10 @@ declare namespace avSession {
      *
      * @param { 'setLoopMode' } type - Registration Type 'setLoopMode'
      * @param { function } callback - Used to handle setLoopMode command.The callback provides the {@link LoopMode}
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3098,8 +3293,10 @@ declare namespace avSession {
      *
      * @param { 'setLoopMode' } type - Registration Type 'setLoopMode'
      * @param { function } callback - Used to handle setLoopMode command.The callback provides the {@link LoopMode}
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3180,8 +3377,10 @@ declare namespace avSession {
      * @param { 'toggleFavorite' } type - Registration Type 'toggleFavorite'
      * @param { function } callback - Used to handle toggleFavorite command.The callback provides
      *     the assetId for which the favorite status needs to be switched.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3208,8 +3407,10 @@ declare namespace avSession {
      * @param { 'toggleFavorite' } type - Registration Type 'toggleFavorite'
      * @param { function } callback - Used to handle toggleFavorite command.The callback provides
      *     the assetId for which the favorite status needs to be switched.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3235,8 +3436,10 @@ declare namespace avSession {
      *
      * @param { 'handleKeyEvent' } type - Registration Type 'handleKeyEvent'
      * @param { function } callback - Used to handle key events.The callback provides the KeyEvent
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3261,8 +3464,10 @@ declare namespace avSession {
      *
      * @param { 'handleKeyEvent' } type - Registration Type 'handleKeyEvent'
      * @param { function } callback - Used to handle key events.The callback provides the KeyEvent
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3289,8 +3494,10 @@ declare namespace avSession {
      * @param { function } callback - Used to handle output device changed.
      *     The callback provide the new device info {@link OutputDeviceInfo} and related connection state {@link
      *     ConnectionState}.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3319,8 +3526,10 @@ declare namespace avSession {
      * @param { function } callback - Used to handle output device changed.
      *     The callback provide the new device info {@link OutputDeviceInfo} and related connection state {@link
      *     ConnectionState}.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3348,8 +3557,10 @@ declare namespace avSession {
      * @param { 'commonCommand' } type - Registration Type 'commonCommand'
      * @param { function } callback - Used to handle event when the common command is received
      *     The callback provide the command name and command args
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3377,8 +3588,10 @@ declare namespace avSession {
      * @param { 'commonCommand' } type - Registration Type 'commonCommand'
      * @param { function } callback - Used to cancel a specific listener
      *     The callback provide the command name and command args
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3406,8 +3619,10 @@ declare namespace avSession {
      * @param { 'skipToQueueItem' } type - Registration Type 'skipToQueueItem'
      * @param { function } callback - Used to handle the item to be played.
      *     The callback provide the new device info {@link OutputDeviceInfo}
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3434,8 +3649,10 @@ declare namespace avSession {
      * @param { 'skipToQueueItem' } type - Registration Type 'skipToQueueItem'
      * @param { function } callback - Used to handle the item to be played.
      *     The callback provide the new device info {@link OutputDeviceInfo}
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3463,8 +3680,10 @@ declare namespace avSession {
      *
      * @param { 'answer' } type - Command to register 'answer'.
      * @param { Callback<void> } callback - Used to handle ('answer') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3491,8 +3710,10 @@ declare namespace avSession {
      *
      * @param { 'answer' } type - Command to register 'answer'.
      * @param { Callback<void> } [callback] - Used to handle ('answer') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3519,8 +3740,10 @@ declare namespace avSession {
      *
      * @param { 'hangUp' } type - Command to register 'hangUp'.
      * @param { Callback<void> } callback - Used to handle ('hangUp') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3547,8 +3770,10 @@ declare namespace avSession {
      *
      * @param { 'hangUp' } type - Command to register 'hangUp'.
      * @param { Callback<void> } [callback] - Used to handle ('hangUp') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3575,8 +3800,10 @@ declare namespace avSession {
      *
      * @param { 'toggleCallMute' } type - Command to register 'toggleCallMute'.
      * @param { Callback<void> } callback - Used to handle ('toggleCallMute') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3603,8 +3830,10 @@ declare namespace avSession {
      *
      * @param { 'toggleCallMute' } type - Command to register 'toggleCallMute'.
      * @param { Callback<void> } [callback] - Used to handle ('toggleCallMute') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.2.Incorrect
-     *     parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3629,8 +3858,10 @@ declare namespace avSession {
      *
      * @param { 'castDisplayChange' } type - Type of the 'castDisplayChange' to listen for.
      * @param { Callback<CastDisplayInfo> } callback - Callback used to return cast display information.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.ExtendedDisplayCast
@@ -3655,8 +3886,10 @@ declare namespace avSession {
      *
      * @param { 'castDisplayChange' } type - Type of the 'castDisplayChange' to listen for.
      * @param { Callback<CastDisplayInfo> } [callback] - Callback used to return cast display information.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.ExtendedDisplayCast
@@ -3957,9 +4190,11 @@ declare namespace avSession {
      *
      * @param { string } surfaceId - surface id, video player will use this id get a surface instance.
      * @param { AsyncCallback<void> } callback - A callback instance used to return when set surface completed.
-     * @throws { BusinessError } 202 - Not System App.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @systemapi
@@ -3973,9 +4208,11 @@ declare namespace avSession {
      *
      * @param { string } surfaceId - surface id, video player will use this id get a surface instance.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws { BusinessError } 202 - Not System App.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @systemapi
@@ -4061,8 +4298,10 @@ declare namespace avSession {
      *
      * @param { AVCastControlCommand } command The command to be send.
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600105 - Invalid session command.
      * @throws { BusinessError } 6600109 - The remote connection is not established.
@@ -4077,8 +4316,10 @@ declare namespace avSession {
      *
      * @param { AVCastControlCommand } command The command to be send.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600105 - Invalid session command.
      * @throws { BusinessError } 6600109 - The remote connection is not established.
@@ -4094,8 +4335,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4109,8 +4352,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4125,8 +4370,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4140,8 +4387,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4219,8 +4468,10 @@ declare namespace avSession {
      * @param { string } assetId - The assetId of resource which provides the response.
      * @param { Uint8Array } response - Response corresponding to the request.
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -4274,8 +4525,10 @@ declare namespace avSession {
      *     about
      * @param { function } callback - The callback used to handle playback state changed event.
      *     The callback function provides the {@link AVPlaybackState} parameter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @FaAndStageModel
@@ -4315,8 +4568,10 @@ declare namespace avSession {
      * @param { 'playbackStateChange' } type
      * @param { function } callback - The callback used to handle playback state changed event.
      *     The callback function provides the {@link AVPlaybackState} parameter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4340,8 +4595,10 @@ declare namespace avSession {
      *
      * @param { 'mediaItemChange' } type Type of the playback event to listen for.
      * @param { Callback<AVQueueItem> } callback Callback used to listen for current item changed.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4363,8 +4620,10 @@ declare namespace avSession {
      * Unregister listener for current media item playback events.
      *
      * @param { 'mediaItemChange' } type Type of the playback event to listen for.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4387,8 +4646,10 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - Type of the 'playNext' event to listen for.
      * @param { Callback<void> } callback - Used to handle 'playNext' command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4412,8 +4673,10 @@ declare namespace avSession {
      * When canceling the callback, need to update the supported commands list.
      *
      * @param { 'playNext' } type - Type of the 'playNext' event to listen for.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4437,8 +4700,10 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - Type of the 'playPrevious' to listen for.
      * @param { Callback<void> } callback - Used to handle 'playPrevious' command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4462,8 +4727,10 @@ declare namespace avSession {
      * When canceling the callback, need to update the supported commands list.
      *
      * @param { 'playPrevious' } type - Type of the 'playPrevious' to listen for.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4487,8 +4754,10 @@ declare namespace avSession {
      *
      * @param { 'requestPlay' } type - Type of the 'requestPlay' to listen for.
      * @param { Callback<AVQueueItem> } callback - Used to handle 'requestPlay' command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 11 dynamic
@@ -4511,8 +4780,10 @@ declare namespace avSession {
      *
      * @param { 'requestPlay' } type - Type of the 'requestPlay' to listen for.
      * @param { Callback<AVQueueItem> } [callback] - Used to handle 'requestPlay' command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 11 dynamic
@@ -4535,8 +4806,10 @@ declare namespace avSession {
      *
      * @param { 'endOfStream' } type - Type of the 'endOfStream' to listen for.
      * @param { Callback<void> } callback - Used to handle 'endOfStream' command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 11 dynamic
@@ -4559,8 +4832,10 @@ declare namespace avSession {
      *
      * @param { 'endOfStream' } type - Type of the 'endOfStream' to listen for.
      * @param { Callback<void> } [callback] - Used to handle 'endOfStream' command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 11 dynamic
@@ -4582,8 +4857,10 @@ declare namespace avSession {
      *
      * @param { 'seekDone' } type - Type of the 'seekDone' to listen for.
      * @param { Callback<int> } callback - Callback used to listen for the playback seekDone event.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4605,8 +4882,10 @@ declare namespace avSession {
      * Unregister listens for playback events.
      *
      * @param { 'seekDone' } type - Type of the 'seekDone' to listen for.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4629,8 +4908,10 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { Callback<Array<AVCastControlCommandType>> } callback - The callback used to handle the changes.
      *     The callback function provides an array of AVCastControlCommandType.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4657,8 +4938,10 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { Callback<Array<AVCastControlCommandType>> } [callback] - The callback used to handle the changes.
      *     The callback function provides an array of AVCastControlCommandType.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4684,8 +4967,10 @@ declare namespace avSession {
      *
      * @param { 'videoSizeChange' } type - Type of the 'videoSizeChange' to listen for.
      * @param { function } callback - Callback used to return video size.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 12 dynamic
@@ -4706,8 +4991,10 @@ declare namespace avSession {
      * Unregister listener for video size change event, used at remote side.
      *
      * @param { 'videoSizeChange' } type - Type of the 'videoSizeChange' to listen for.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 12 dynamic
@@ -4728,8 +5015,10 @@ declare namespace avSession {
      *
      * @param { 'error' } type Type of the 'error' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the playback error event.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
@@ -4763,8 +5052,10 @@ declare namespace avSession {
      * Unregister listens for playback error events.
      *
      * @param { 'error' } type Type of the 'error' to listen for.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
@@ -4798,8 +5089,10 @@ declare namespace avSession {
      *
      * @param { 'castControlGenericError' } type Type of the 'castControlGenericError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6611000 - The error code for cast control is unspecified.
      * @throws { BusinessError } 6611001 - An unspecified error occurs in the remote player.
      * @throws { BusinessError } 6611002 - The playback position falls behind the live window.
@@ -4852,8 +5145,10 @@ declare namespace avSession {
      *
      * @param { 'castControlGenericError' } type Type of the 'castControlGenericError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -4874,8 +5169,10 @@ declare namespace avSession {
      *
      * @param { 'castControlIoError' } type Type of the 'castControlIoError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6612000 - An unspecified input/output error occurs.
      * @throws { BusinessError } 6612001 - Network connection failure.
      * @throws { BusinessError } 6612002 - Network timeout.
@@ -4934,8 +5231,10 @@ declare namespace avSession {
      *
      * @param { 'castControlIoError' } type Type of the 'castControlIoError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -4956,8 +5255,10 @@ declare namespace avSession {
      *
      * @param { 'castControlParsingError' } type Type of the 'castControlParsingError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6613000 - Unspecified error related to content parsing.
      * @throws { BusinessError } 6613001 - Parsing error associated with media container format bit streams.
      * @throws { BusinessError } 6613002 - Parsing error associated with the media manifest.
@@ -4992,8 +5293,10 @@ declare namespace avSession {
      *
      * @param { 'castControlParsingError' } type Type of the 'castControlParsingError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -5014,8 +5317,10 @@ declare namespace avSession {
      *
      * @param { 'castControlDecodingError' } type Type of the 'castControlDecodingError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6614000 - Unspecified decoding error.
      * @throws { BusinessError } 6614001 - Decoder initialization failed.
      * @throws { BusinessError } 6614002 - Decoder query failed.
@@ -5048,8 +5353,10 @@ declare namespace avSession {
      *
      * @param { 'castControlDecodingError' } type Type of the 'castControlDecodingError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -5070,8 +5377,10 @@ declare namespace avSession {
      *
      * @param { 'castControlAudioRendererError' } type Type of the 'castControlAudioRendererError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6615000 - Unspecified errors related to the audio renderer.
      * @throws { BusinessError } 6615001 - Initializing the audio renderer failed.
      * @throws { BusinessError } 6615002 - The audio renderer fails to write data.
@@ -5098,8 +5407,10 @@ declare namespace avSession {
      *
      * @param { 'castControlAudioRendererError' } type Type of the 'castControlAudioRendererError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -5120,8 +5431,10 @@ declare namespace avSession {
      *
      * @param { 'castControlDrmError' } type Type of the 'castControlDrmError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6616000 - Unspecified error related to DRM.
      * @throws { BusinessError } 6616001 - The chosen DRM protection scheme is not supported by the device.
      * @throws { BusinessError } 6616002 - Device provisioning failed.
@@ -5162,8 +5475,10 @@ declare namespace avSession {
      *
      * @param { 'castControlDrmError' } type Type of the 'castControlDrmError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -5184,8 +5499,10 @@ declare namespace avSession {
      *
      * @param { 'keyRequest' } type - Type of the 'keyRequest' to listen for.
      * @param { KeyRequestCallback } callback - Callback used to request drm key.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -5208,8 +5525,10 @@ declare namespace avSession {
      *
      * @param { 'keyRequest' } type - Type of the 'keyRequest' to listen for.
      * @param { KeyRequestCallback } callback - Callback used to request drm key.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -5316,8 +5635,10 @@ declare namespace avSession {
      * The constructor used to create a AVCastPickerHelper object.
      *
      * @param { Context } context - represents the context.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -5331,8 +5652,10 @@ declare namespace avSession {
      *
      * @param { AVCastPickerOptions } [options] - represents the options provided to  the picker.
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 14 dynamic
@@ -5372,8 +5695,10 @@ declare namespace avSession {
      *
      * @param { 'pickerStateChange' } type - 'pickerStateChange'
      * @param { Callback<AVCastPickerState> } callback - The callback used to handle picker state changed event.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -5396,8 +5721,10 @@ declare namespace avSession {
      *
      * @param { 'pickerStateChange' } type - 'pickerStateChange'
      * @param { Callback<AVCastPickerState> } [callback] - The callback used to handle picker state changed event.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -7912,8 +8239,10 @@ declare namespace avSession {
      *
      * @param { int } itemId - The serial number of the item to be played
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -7928,8 +8257,10 @@ declare namespace avSession {
      *
      * @param { int } itemId - The serial number of the item to be played
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8009,8 +8340,10 @@ declare namespace avSession {
      *
      * @param { KeyEvent } event - The KeyEvent
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8027,8 +8360,10 @@ declare namespace avSession {
      *
      * @param { KeyEvent } event - The KeyEvent
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8195,8 +8530,10 @@ declare namespace avSession {
      *
      * @param { AVControlCommand } command - The command to be sent. See {@link AVControlCommand}
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8214,8 +8551,10 @@ declare namespace avSession {
      *
      * @param { AVControlCommand } command - The command to be sent. See {@link AVControlCommand}
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8235,8 +8574,10 @@ declare namespace avSession {
      * @param { string } command - The command name to be sent.
      * @param { object } args - The parameters of session event
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8273,8 +8614,10 @@ declare namespace avSession {
      * @param { string } command - The command name to be sent.
      * @param { object } args - The parameters of session event
      * @returns { Promise<void> } void promise when executed successfully
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8326,8 +8669,10 @@ declare namespace avSession {
      * Get custom media packets provided by the corresponding session
      *
      * @param { AsyncCallback<{[key: string]: Object}> } callback - The triggered asyncCallback when (getExtras).
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8357,8 +8702,10 @@ declare namespace avSession {
      * Get custom media packets provided by the corresponding session
      *
      * @returns { Promise<{[key: string]: Object}> } the parameters of extras
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8596,8 +8943,10 @@ declare namespace avSession {
      * @param { function } callback - The callback used to handle metadata changed event.
      *     The callback function provides the {@link AVMetadata} parameter.
      *     It only contains the properties set in the filter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8641,8 +8990,10 @@ declare namespace avSession {
      * @param { function } callback - The callback used to handle metadata changed event.
      *     The callback function provides the {@link AVMetadata} parameter.
      *     It only contains the properties set in the filter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8673,8 +9024,10 @@ declare namespace avSession {
      *     that you cared about
      * @param { function } callback - The callback used to handle playback state changed event.
      *     The callback function provides the {@link AVPlaybackState} parameter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8716,8 +9069,10 @@ declare namespace avSession {
      * @param { 'playbackStateChange' } type
      * @param { function } callback - The callback used to handle playback state changed event.
      *     The callback function provides the {@link AVPlaybackState} parameter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8747,8 +9102,10 @@ declare namespace avSession {
      * @param { Callback<CallMetadata> } callback - The callback used to handle call metadata changed event.
      *     The callback function provides the {@link CallMetadata} parameter.
      *     It only contains the properties set in the filter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8792,8 +9149,10 @@ declare namespace avSession {
      * @param { Callback<CallMetadata> } callback - The callback used to handle call metadata changed event.
      *     The callback function provides the {@link CallMetadata} parameter.
      *     It only contains the properties set in the filter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8822,8 +9181,10 @@ declare namespace avSession {
      * @param { Array<keyof AVCallState> | 'all' } filter - The properties of {@link AVCallState} that you cared about
      * @param { Callback<AVCallState> } callback - The callback used to handle call state changed event.
      *     The callback function provides the {@link AVCallState} parameter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8864,8 +9225,10 @@ declare namespace avSession {
      * @param { 'callStateChange' } type - 'callStateChange'
      * @param { Callback<AVCallState> } callback - The callback used to handle call state changed event.
      *     The callback function provides the {@link AVCallState} parameter.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8891,8 +9254,10 @@ declare namespace avSession {
      *
      * @param { 'sessionDestroy' } type
      * @param { function } callback - The callback used to handle current session destroyed event.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8918,8 +9283,10 @@ declare namespace avSession {
      *
      * @param { 'sessionDestroy' } type - 'sessionDestroy'
      * @param { function } callback - The callback used to handle current session destroyed event.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8946,8 +9313,10 @@ declare namespace avSession {
      * @param { 'activeStateChange' } type - 'activeStateChange'
      * @param { function } callback - The callback used to handle the active state of this session changed event.
      *     The callback function provides the changed session state.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8976,8 +9345,10 @@ declare namespace avSession {
      * @param { 'activeStateChange' } type - 'activeStateChange'
      * @param { function } callback - The callback used to handle the active state of this session changed event.
      *     The callback function provides the changed session state.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9006,8 +9377,10 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { function } callback - The callback used to handle the changes.
      *     The callback function provides an array of AVControlCommandType.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9035,8 +9408,10 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { function } callback - The callback used to handle the changes.
      *     The callback function provides an array of AVControlCommandType.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9065,8 +9440,10 @@ declare namespace avSession {
      * @param { function } callback - Used to handle output device changed.
      *     The callback provide the new device info {@link OutputDeviceInfo} and related connection state {@link
      *     ConnectionState}.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9095,8 +9472,10 @@ declare namespace avSession {
      * @param { function } callback - Used to handle output device changed.
      *     The callback provide the new device info {@link OutputDeviceInfo} and related connection state {@link
      *     ConnectionState}.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9124,8 +9503,10 @@ declare namespace avSession {
      * @param { 'sessionEvent' } type - 'sessionEvent'
      * @param { function } callback - The callback used to handle session event changed event.
      *     The callback function provides the event string and key-value pair parameters.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9153,8 +9534,10 @@ declare namespace avSession {
      * @param { 'sessionEvent' } type - 'sessionEvent'
      * @param { function } callback - Used to cancel a specific listener
      *     The callback function provides the event string and key-value pair parameters.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9182,8 +9565,10 @@ declare namespace avSession {
      * @param { 'queueItemsChange' } type - Registration Type 'queueItemsChange'
      * @param { function } callback - Used to handle playlist changed.
      *     The callback provides the new array of AVQueueItem {@link AVQueueItem}
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9210,8 +9595,10 @@ declare namespace avSession {
      * @param { 'queueItemsChange' } type - Registration Type 'queueItemsChange'
      * @param { function } callback - Used to handle playlist changed.
      *     The callback provides the new array of AVQueueItem {@link AVQueueItem}
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9239,8 +9626,10 @@ declare namespace avSession {
      * @param { 'queueTitleChange' } type - Registration Type 'queueTitleChange'
      * @param { function } callback - Used to handle name of playlist changed.
      *     The callback provides the new name.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9267,8 +9656,10 @@ declare namespace avSession {
      * @param { 'queueTitleChange' } type - Registration Type 'queueTitleChange'
      * @param { function } callback - Used to handle name of playlist changed.
      *     The callback provides the new name.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9295,8 +9686,10 @@ declare namespace avSession {
      * @param { 'extrasChange' } type - Registration Type 'extrasChange'
      * @param { function } callback - Used to handle custom media packets changed.
      *     The callback provides the new media packets.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9324,8 +9717,10 @@ declare namespace avSession {
      * @param { 'extrasChange' } type - Registration Type 'extrasChange'
      * @param { function } callback - Used to handle custom media packets changed.
      *     The callback provides the new media packets.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core

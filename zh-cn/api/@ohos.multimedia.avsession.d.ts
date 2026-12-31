@@ -48,8 +48,10 @@ declare namespace avSession {
    * @param { string } tag - 会话的自定义名称。
    * @param { AVSessionType } type - 会话类型。
    * @param { AsyncCallback<AVSession> } callback - 回调函数。回调返回会话实例对象，可用于获取会话ID，以及设置元数据、播放状态，发送按键事件等操作。
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @since 10 dynamic
@@ -68,8 +70,10 @@ declare namespace avSession {
    * @param { string } tag - 会话的自定义名称。
    * @param { AVSessionType } type - 会话类型。
    * @returns { Promise<AVSession> } Promise对象。回调返回会话实例对象，可用于获取会话ID，以及设置元数据、播放状态，发送按键事件等操作。
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @atomicservice [since 12]
@@ -99,8 +103,9 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { AsyncCallback<Array<Readonly<AVSessionDescriptor>>> } callback - 回调函数。返回所有会话描述的只读对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -115,8 +120,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES [since 9 - 22]
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES or ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC [since 23]
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise对象。返回所有会话描述的只读对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App. [since 9 - 22]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 9 - 22]
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi [since 9 - 22]
@@ -132,8 +138,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { SessionCategory } category - 指定会话的类别。
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise对象。返回对应类别的会话描述的只读对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -149,7 +156,8 @@ declare namespace avSession {
    * @param { int } userId - 用户userid。
    *     <br>取值限定为整数。
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } 返回对应音区的会话列表
-   * @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6700101 - Session service is not running.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -165,11 +173,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { int } maxSize - 指定获取描述符数量的最大值，可选范围是0-10。
    * @param { AsyncCallback<Array<Readonly<AVSessionDescriptor>>> } callback - 回调函数。返回所有会话描述的只读对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App
-   * @throws { BusinessError } 401 - parameter check failed. Possible causes: 1.Mandatory parameters are left
-   *     unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi Hide this for inner system use
@@ -184,10 +194,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { int } maxSize - 指定获取描述符数量的最大值，可选范围是0-10，不填则取默认值，默认值为3。
    * @returns { Promise<Array<Readonly<AVSessionDescriptor>>> } Promise对象。返回所有会话描述的只读对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi Hide this for inner system use
@@ -203,10 +216,13 @@ declare namespace avSession {
    * @param { int } maxSize - 指定获取歌曲列表数量的最大值，暂与获取歌单数量无关。
    * @param { int } maxAppSize - 指定获取歌曲列表所属应用数量的最大值，暂与获取歌单数量无关。
    * @param { AsyncCallback<Array<Readonly<AVQueueInfo>>> } callback - 回调函数。返回所有历史播放歌单的只读对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi Hide this for inner system use
@@ -222,8 +238,10 @@ declare namespace avSession {
    * @param { int } maxSize - 指定获取歌曲列表数量的最大值，暂与获取歌单数量无关。
    * @param { int } maxAppSize - 指定获取歌曲列表所属应用数量的最大值，暂与获取歌单数量无关。
    * @returns { Promise<Array<Readonly<AVQueueInfo>>> } Promise对象。返回所有历史播放歌单的只读对象。
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi Hide this for inner system use
@@ -239,10 +257,13 @@ declare namespace avSession {
    * @param { string } sessionId - 会话ID。
    * @param { AsyncCallback<AVSessionController> } callback - 回调函数。返回会话控制器实例，可查看会话ID，
    *     <br>并完成对会话发送命令及事件，获取元数据、播放状态信息等操作。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -260,8 +281,9 @@ declare namespace avSession {
    * @param { string } sessionId - 会话ID。
    * @returns { Promise<AVSessionController> } Promise对象。返回会话控制器实例，可查看会话ID，
    *     <br>并完成对会话发送命令及事件，获取元数据、播放状态信息等操作。
-   * @throws { BusinessError } 201 - Permission denied
-   * @throws { BusinessError } 202 - Not System App. [since 9 - 22]
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 9 - 22]
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -281,10 +303,13 @@ declare namespace avSession {
    * @param { SessionToken | 'all' } session - 会话令牌。SessionToken表示单个token；字符串`'all'`指所有token。
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - 媒体设备列表。
    * @param { AsyncCallback<void> } callback - 回调函数。当投播成功，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -300,8 +325,9 @@ declare namespace avSession {
    * @param { SessionToken } session - Specifies the sessionId which to send to remote.
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - Specifies the audio devices to cast.
    * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -320,10 +346,13 @@ declare namespace avSession {
    * @param { SessionToken | 'all' } session - 会话令牌。SessionToken表示单个token；字符串`'all'`指所有token。
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - 媒体设备列表。
    * @returns { Promise<void> } Promise对象。当投播成功，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -339,8 +368,9 @@ declare namespace avSession {
    * @param { SessionToken } session - Specifies the sessionId which to send to remote.
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - Specifies the audio devices to cast.
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -355,8 +385,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Array<audio.AudioDeviceDescriptor> } audioDevices - Specifies the audio devices to cast.
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @throws { BusinessError } 6600104 - The remote session connection failed.
@@ -373,10 +404,13 @@ declare namespace avSession {
    * @param { string } bundleName - 指定应用包名。
    * @param { string } assetId - 指定媒体ID。
    * @returns { Promise<void> } Promise对象。当播放成功，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -393,8 +427,9 @@ declare namespace avSession {
    * @param { string } assetId - Specifies the assetId to be started.
    * @param { CommandInfo } info - Specifies the specified command information.
    * @returns { Promise<void> } void promise when executed successfully
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App. Interface caller is not a system app.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -436,8 +471,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { DistributedSessionType } distributedSessionType - 远端会话类型。
    * @returns { Promise<Array<AVSessionController>> } Promise对象。返回对应类型的会话控制器实例列表，可查看会话ID，并完成对会话发送命令及事件，获取元数据、播放状态信息等操作。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600109 - The remote connection is not established.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -574,9 +610,11 @@ declare namespace avSession {
    *
    * @param { 'sessionCreate' } type - 事件回调类型，支持的事件是'sessionCreate'：会话创建事件，检测到会话创建时触发。
    * @param { function } callback - 回调函数。参数为会话相关描述。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -589,7 +627,8 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } callback - Used to handle ('sessionCreate' command)
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -601,9 +640,11 @@ declare namespace avSession {
    *
    * @param { 'sessionDestroy' } type - 事件回调类型，支持的事件是`'sessionDestroy'`：会话销毁事件，检测到会话销毁时触发。
    * @param { function } callback - 回调函数。参数为会话相关描述。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -615,7 +656,8 @@ declare namespace avSession {
    * 会话销毁监听回调
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } callback - 会话销毁回调函数
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -627,9 +669,11 @@ declare namespace avSession {
    *
    * @param { 'topSessionChange' } type - 事件回调类型，支持的事件是 `'topSessionChange'`：最新播放会话的变化事件，检测到最新的会话改变时触发。
    * @param { function } callback - 回调函数。参数为会话相关描述。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -641,7 +685,8 @@ declare namespace avSession {
    * Register top session changed callback
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } callback - Top会话变化回调函数
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -654,9 +699,11 @@ declare namespace avSession {
    * @param { 'sessionCreate' } type - 事件回调类型，支持的事件为：`'sessionCreate'`。
    * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为会话相关描述，为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -668,7 +715,8 @@ declare namespace avSession {
    * Unregister session create callback
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } [callback] - 会话创建回调函数
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -680,8 +728,9 @@ declare namespace avSession {
    *
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<Array<AVSessionDescriptor>> } callback - 回调函数。参数为允许在系统控制入口显示的会话信息列表。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -695,8 +744,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<Array<AVSessionDescriptor>> } [callback] - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为可选参数，若不填写该参数，则认为取消所有允许在系统控制入口显示的会话变更事件监听。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -710,9 +760,11 @@ declare namespace avSession {
    * @param { 'sessionDestroy' } type - 事件回调类型，支持的事件为`'sessionDestroy'`。
    * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为会话相关描述，为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -724,7 +776,8 @@ declare namespace avSession {
    * 取消会话销毁回调监听
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } [callback] - 会话销毁回调函数
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -737,9 +790,11 @@ declare namespace avSession {
    * @param { 'topSessionChange' } type - 事件回调类型，支持的事件为`'topSessionChange'`。
    * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为会话相关描述，为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -751,7 +806,8 @@ declare namespace avSession {
    * Top会话变化回调监听
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
    * @param { Callback<AVSessionDescriptor> } [callback] - Top会话变化回调函数
-   * @throws { BusinessError } 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @since 23 dynamic&static
@@ -763,9 +819,11 @@ declare namespace avSession {
    *
    * @param { 'sessionServiceDie' } type - 事件回调类型，支持事件`'sessionServiceDie'`：会话服务死亡事件，检测到会话的服务死亡时触发。
    * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -776,7 +834,7 @@ declare namespace avSession {
   /**
    * Register Session service death callback, notifying the application to clean up resources.
    * @param { NoParamCallback } callback - Used to handle ('sessionServiceDie') command.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -790,9 +848,11 @@ declare namespace avSession {
    * @param { 'sessionServiceDie' } type - 事件回调类型，支持事件`'sessionServiceDie'`：会话服务死亡事件。
    * @param { function } callback -  回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的服务死亡监听。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -803,7 +863,7 @@ declare namespace avSession {
   /**
    * Unregister Session service death callback, notifying the application to clean up resources.
    * @param { NoParamCallback } [callback] -  Used to unregister listener for ('sessionServiceDie') command.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -819,7 +879,7 @@ declare namespace avSession {
    * @param { DistributedSessionType } distributedSessionType - 远端会话类型。
    * @param { Callback<Array<AVSessionController>> } callback - 回调函数。参数为对应类型的会话控制器实例列表，可查看会话ID，并完成对会话发送命令及事件，获取元数据、播放状态信
    *     息等操作。
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -832,7 +892,7 @@ declare namespace avSession {
    * @param { DistributedSessionType } distributedSessionType - Indicates the distributed session type
    * @param { Callback<Array<AVSessionController>> } callback - The callback will return
    *     remote changed AVSessionController.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -847,7 +907,7 @@ declare namespace avSession {
    * @param { DistributedSessionType } distributedSessionType - 远端会话类型。
    * @param { Callback<Array<AVSessionController>> } callback - 回调函数。参数为对应类型的会话控制器实例列表，可查看会话ID，并完成对会话发送命令及事件，获取元数据、播放状态信
    *     息等操作。
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -860,7 +920,7 @@ declare namespace avSession {
    * @param { DistributedSessionType } distributedSessionType - Indicates the distributed session type
    * @param { Callback<Array<AVSessionController>> } [callback] - The callback will return
    *     remote changed AVSessionController.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
    * @systemapi
@@ -874,10 +934,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { KeyEvent } event - 按键事件。
    * @param { AsyncCallback<void> } callback - 回调函数。当事件发送成功，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -893,10 +956,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { KeyEvent } event - 按键事件。
    * @returns { Promise<void> } Promise对象。当事件发送成功，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @syscap SystemCapability.Multimedia.AVSession.Manager
@@ -912,10 +978,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { AVControlCommand } command - AVSession的相关命令和命令相关参数。
    * @param { AsyncCallback<void> } callback - 回调函数。当命令发送成功，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @throws { BusinessError } 6600107 - Too many commands or events.
@@ -930,7 +999,7 @@ declare namespace avSession {
    * 监听系统通用事件命令回调
    *
    * @param { EventProcess } callback - 监听通用事件命令回调
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -943,7 +1012,7 @@ declare namespace avSession {
    * 取消注册通用事件回调监听
    *
    * @param { EventProcess } [callback] - 处理事件回调
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @syscap SystemCapability.Multimedia.AVSession.Core
    * @systemapi
@@ -959,8 +1028,9 @@ declare namespace avSession {
    * @param { string } command - 通用的控制命令
    * @param { ExtraInfo } args - 事件参数
    * @returns { Promise<string> } callback info for sync command
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @throws { BusinessError } 6600107 - Too many commands or events.
@@ -977,10 +1047,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { AVControlCommand } command - AVSession的相关命令和命令相关参数。
    * @returns { Promise<void> } Promise对象。当命令发送成功，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600105 - Invalid session command.
    * @throws { BusinessError } 6600107 - Too many commands or events.
@@ -1118,7 +1191,7 @@ declare namespace avSession {
    * 开始设备搜索发现。结果通过callback异步回调方式返回。
    *
    * @param { AsyncCallback<void> } callback 回调函数。当命令发送成功并开始搜索，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1131,9 +1204,11 @@ declare namespace avSession {
    *
    * @param { int } filter 进行设备发现的过滤条件，由ProtocolType组合而成。
    * @param { AsyncCallback<void> } callback 回调函数。当命令发送成功并开始搜索，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1149,9 +1224,11 @@ declare namespace avSession {
    * @param { Array<string> } [drmSchemes] - 进行支持DRM资源播放的设备发现的过滤条件，由DRM uuid组合而成。 <br/>从API version 12开始支持该可选参
    *     数。 [since 12]
    * @returns { Promise<void> } Promise对象。当命令发送成功并开始搜索，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
-   * @throws { BusinessError } 202 - Not System App. [since 12]
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. [since 12]
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1163,7 +1240,7 @@ declare namespace avSession {
    * 结束设备搜索发现。结果通过callback异步回调方式返回。
    *
    * @param { AsyncCallback<void> } callback 回调函数。当成功停止搜索，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1175,7 +1252,7 @@ declare namespace avSession {
    * 结束设备搜索发现。结果通过Promise异步回调方式返回。
    *
    * @returns { Promise<void> } Promise对象。当成功停止搜索，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1188,9 +1265,11 @@ declare namespace avSession {
    *
    * @param { boolean } enable 是否允许本设备被发现。true表示允许被发现，false表示不允许被发现。
    * @param { AsyncCallback<void> } callback 回调函数。当设置成功，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1203,9 +1282,11 @@ declare namespace avSession {
    *
    * @param { boolean } enable 是否允许本设备被发现。true表示允许被发现，false表示不允许被发现。
    * @returns { Promise<void> } Promise对象，无返回结果。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1218,9 +1299,11 @@ declare namespace avSession {
    *
    * @param { 'deviceAvailable' } type 事件回调类型，支持事件`'deviceAvailable'`，有设备被发现时触发回调。
    * @param { function } callback 回调函数。当监听事件注册成功，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1230,7 +1313,7 @@ declare namespace avSession {
   /**
    * Register device discovery callback
    * @param { Callback<OutputDeviceInfo> } callback Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1242,9 +1325,11 @@ declare namespace avSession {
    *
    * @param { 'deviceAvailable' } type 事件回调类型，支持事件`'deviceAvailable'`：设备发现回调。
    * @param { function } callback 用于返回设备信息。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1254,7 +1339,7 @@ declare namespace avSession {
   /**
    * Unregister device discovery callback
    * @param { Callback<OutputDeviceInfo> } [callback] - Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1266,9 +1351,11 @@ declare namespace avSession {
    *
    * @param { 'deviceOffline' } type - 事件回调类型，支持事件`'deviceOffline'`，有设备下线时触发回调。
    * @param { function } callback - 回调函数，参数deviceId是设备的ID。当监听事件注册成功，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 11 dynamic
@@ -1278,7 +1365,7 @@ declare namespace avSession {
   /**
    * Register device offline callback
    * @param { Callback<string> } callback - Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1291,9 +1378,11 @@ declare namespace avSession {
    * @param { 'deviceOffline' } type - 事件回调类型，支持事件`'deviceOffline'`：设备下线回调。
    * @param { function } callback - 回调函数，参数deviceId是设备的ID。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的
    *     事件监听。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 11 dynamic
@@ -1303,7 +1392,7 @@ declare namespace avSession {
   /**
    * Unregister device offline callback
    * @param { Callback<string> } [callback] - Used to returns the device info
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1318,10 +1407,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId 用于指定要获取的投播控制器的sessionId。
    * @param { AsyncCallback<AVCastController> } callback - 回调函数，返回投播控制器实例。
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1336,8 +1428,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @param { AsyncCallback<AVCastController | undefined> } callback - async callback for the AVCastController.
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1354,10 +1447,13 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId 用于指定要获取的投播控制器的sessionId。
    * @returns { Promise<AVCastController> } Promise对象。返回投播控制器实例。
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Parameter verification failed.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1372,8 +1468,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @returns { Promise<AVCastController | undefined> } Promise for the AVCastController
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1389,10 +1486,13 @@ declare namespace avSession {
    * @param { SessionToken } session 会话令牌。SessionToken表示单个token。
    * @param { OutputDeviceInfo } device 设备相关信息。
    * @param { AsyncCallback<void> } callback 回调函数。当命令发送成功并启动投播，err为undefined，否则返回错误对象。
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600108 - Device connecting failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1409,10 +1509,13 @@ declare namespace avSession {
    * @param { SessionToken } session 会话令牌。SessionToken表示单个token。
    * @param { OutputDeviceInfo } device 设备相关信息。
    * @returns { Promise<void> } Promise对象。当命令发送成功并启动投播，无返回结果，否则返回错误对象。
-   * @throws {BusinessError} 201 - permission denied.
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600108 - Device connecting failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1431,8 +1534,9 @@ declare namespace avSession {
    * @param { OutputDeviceInfo } device - 设备相关信息。
    * @param { ExtraInfo } [extraInfo] - 投播的扩展信息，传入空值时，不对本次投播事件做额外处理，仅进行基础投播。
    * @returns { Promise } Promise对象。当命令发送成功并启动投播，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 201 - 权限校验失败，应用无权限使用该API，需要申请权限。
-   * @throws { BusinessError } 202 - 权限校验失败，非系统应用使用了系统API。
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - 会话服务端异常。
    * @throws { BusinessError } 6600108 - 设备连接失败。
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1447,9 +1551,11 @@ declare namespace avSession {
    *
    * @param { SessionToken } session 会话令牌。SessionToken表示单个token。
    * @param { AsyncCallback<void> } callback 回调函数。当成功结束投播，err为undefined，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600109 - The remote connection is not established.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
@@ -1463,9 +1569,11 @@ declare namespace avSession {
    *
    * @param { SessionToken } session 会话令牌。SessionToken表示单个token。
    * @returns { Promise<void> } Promise对象。当成功结束投播，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600109 - The remote connection is not established.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
@@ -1480,9 +1588,11 @@ declare namespace avSession {
    * @param { string } url - 目标文件描述符（打开文件的唯一标识）。
    * @param { int } maxSize - 写入最大日志大小（以kB为单位）。
    * @returns { Promise<void> } Promise对象。当设备日志写入文件成功时，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-   *     2. Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1496,7 +1606,7 @@ declare namespace avSession {
    * 停止当前设备日志写入。结果通过Promise异步回调方式返回。
    *
    * @returns { Promise<void> } Promise对象。当停止当前设备日志写入，无返回结果，否则返回错误对象。
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1511,9 +1621,11 @@ declare namespace avSession {
    *
    * @param { 'deviceLogEvent' } type - 事件回调类型，支持事件`'deviceLogEvent'`。
    * @param { Callback<DeviceLogEventCode> } callback - 回调函数，参数DeviceLogEventCode是当前设备日志返回值。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-   *     2. Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1525,7 +1637,7 @@ declare namespace avSession {
   /**
    * Register log event callback.
    * @param { Callback<DeviceLogEventCode> } callback - Used to handle ('deviceLogEvent') command
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1540,9 +1652,11 @@ declare namespace avSession {
    * @param { 'deviceLogEvent' } type - 取消对应的监听事件，支持事件`'deviceLogEvent'`。
    * @param { Callback<DeviceLogEventCode> } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关
    *     会话的事件监听。
-   * @throws { BusinessError } 202 - Not System App.
-   * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-   *     2. Incorrect parameter types.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1554,7 +1668,7 @@ declare namespace avSession {
   /**
    * UnRegister log event callback.
    * @param { Callback<DeviceLogEventCode> } [callback] - Used to handle ('deviceLogEvent') command
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 6600101 - Session service exception.
    * @throws { BusinessError } 6600102 - The session does not exist.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1649,8 +1763,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { 'deviceStateChanged' } type - 事件回调类型，支持事件`'deviceStateChanged'`，投播设备连接状态发生变化时触发回调。
    * @param { Callback<DeviceState> } callback - 回调函数，参数DeviceState包含投播设备ID、连接状态码、连接错误码和系统雷达错误码。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 20 dynamic
@@ -1662,8 +1777,9 @@ declare namespace avSession {
    * The callback includes information such as error codes, connection status, radar errors, and user behavior codes.
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<DeviceState> } callback - Callback used to return the device information.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1676,8 +1792,9 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { 'deviceStateChanged' } type - 取消对应的监听事件，支持事件`'deviceStateChanged'`，投播设备连接状态变化的回调。
    * @param { Callback<DeviceState> } [callback] - 回调函数，当监听事件取消成功时，err为undefined；否则返回错误对象。该参数为可选参数，若未填写，则取消所有相关会话的事件监听。
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 20 dynamic
@@ -1688,8 +1805,9 @@ declare namespace avSession {
    * Unregisters a system callback for the device connection phase.
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { Callback<DeviceState> } [callback] - Callback used to return the device information.
-   * @throws { BusinessError } 201 - Permission denied.
-   * @throws { BusinessError } 202 - Not System App.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 23 static
@@ -1798,8 +1916,10 @@ declare namespace avSession {
      *
      * @param { AVMetadata } data 会话元数据。
      * @param { AsyncCallback<void> } callback - 回调函数。当元数据设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1813,8 +1933,10 @@ declare namespace avSession {
      *
      * @param { AVMetadata } data 会话元数据。
      * @returns { Promise<void> } Promise对象。当元数据设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1829,8 +1951,10 @@ declare namespace avSession {
      *
      * @param { CallMetadata } data - 通话会话元数据。
      * @param { AsyncCallback<void> } callback - 回调函数。当通话元数据设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1844,8 +1968,10 @@ declare namespace avSession {
      *
      * @param { CallMetadata } data - 通话会话元数据。
      * @returns { Promise<void> } Promise对象。当通话元数据设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1859,8 +1985,10 @@ declare namespace avSession {
      *
      * @param { AVPlaybackState } state 会话播放状态，包括状态、倍数、循环模式等信息。
      * @param { AsyncCallback<void> } callback - 回调函数。当播放状态设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1874,8 +2002,10 @@ declare namespace avSession {
      *
      * @param { AVPlaybackState } state 会话播放状态，包括状态、倍数、循环模式等信息。
      * @returns { Promise<void> } Promise对象。当播放状态设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1890,8 +2020,10 @@ declare namespace avSession {
      *
      * @param { AVCallState } state - 通话状态。
      * @param { AsyncCallback<void> } callback - 回调函数。当通话元数据设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1905,8 +2037,10 @@ declare namespace avSession {
      *
      * @param { AVCallState } state - 通话状态。
      * @returns { Promise<void> } Promise对象。当通话元数据设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1922,8 +2056,10 @@ declare namespace avSession {
      *
      * @param { WantAgent } ability - 应用的相关属性信息，如bundleName，abilityName，deviceId等。
      * @param { AsyncCallback<void> } callback - 回调函数。当Ability设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1939,8 +2075,10 @@ declare namespace avSession {
      *
      * @param { WantAgent } ability - 应用的相关属性信息，如bundleName，abilityName，deviceId等。
      * @returns { Promise<void> } Promise对象。当Ability设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1956,8 +2094,10 @@ declare namespace avSession {
      * @param { string } event - 需要设置的会话事件的名称。
      * @param { object } args - 需要传递的会话事件内容。
      * @param { AsyncCallback<void>} callback - 回调函数。当会话事件设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1986,8 +2126,10 @@ declare namespace avSession {
      * @param { string } event - 需要设置的会话事件的名称。
      * @param { object } args - 需要传递的会话事件内容。
      * @returns { Promise<void> } Promise对象。当事件设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2015,8 +2157,10 @@ declare namespace avSession {
      *
      * @param { Array<AVQueueItem> } items - 播放列表单项的队列，用以表示播放列表。
      * @param { AsyncCallback<void> } callback - 回调函数。当播放状态设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2030,8 +2174,10 @@ declare namespace avSession {
      *
      * @param { Array<AVQueueItem> } items - 播放列表单项的队列，用以表示播放列表。
      * @returns { Promise<void> } Promise对象。当播放列表设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2046,8 +2192,10 @@ declare namespace avSession {
      *
      * @param { string } title - 播放列表名称字段。
      * @param { AsyncCallback<void> } callback - 回调函数。当播放状态设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2061,8 +2209,10 @@ declare namespace avSession {
      *
      * @param { string } title - 播放列表的名称。
      * @returns { Promise<void> } Promise对象。当播放列表设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2079,8 +2229,10 @@ declare namespace avSession {
      *     <br> **说明：** 参数extras支持的数据类型有：字符串、数字、布尔值、对象、数组和文件描述符等，详细介绍请参见
      *     [@ohos.app.ability.Want (Want)]{@link @ohos.app.ability.Want:Want}。
      * @param { AsyncCallback<void> } callback - 回调函数。当自定义媒体数据包设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2112,8 +2264,10 @@ declare namespace avSession {
      *     <br> **说明：** 参数extras支持的数据类型有：字符串、数字、布尔值、对象、数组和文件描述符等，详细介绍请参见
      *     [@ohos.app.ability.Want (Want)]{@link @ohos.app.ability.Want:Want}。
      * @returns { Promise<void> } Promise对象。无返回结果。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2445,8 +2599,10 @@ declare namespace avSession {
      *
      * @param { 'play' } type - 事件回调类型，支持的事件为`'play'`，当播放命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2476,8 +2632,10 @@ declare namespace avSession {
      *
      * @param { 'pause' } type - 事件回调类型，支持的事件为`'pause'`，当暂停命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2508,8 +2666,10 @@ declare namespace avSession {
      *
      * @param { 'stop' } type - 事件回调类型，支持的事件是`'stop'`，当停止命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2540,8 +2700,10 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - 事件回调类型，支持的事件是`'playNext'`，当播放下一首命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2571,8 +2733,10 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - 事件回调类型，支持的事件是`'playPrevious'`，当播放上一首命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2603,8 +2767,10 @@ declare namespace avSession {
      *
      * @param { 'fastForward' } type - 事件回调类型，支持的事件是 `'fastForward'`，当快进命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。参数time是时间节点，单位为秒。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2634,8 +2800,10 @@ declare namespace avSession {
      *
      * @param { 'rewind' } type - 事件回调类型，支持的事件是`'rewind'`，当快退命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。参数time是时间节点，单位为秒。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2664,8 +2832,10 @@ declare namespace avSession {
      * @param { 'play' } type - 关闭对应的监听事件，支持的事件是`'play'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2695,8 +2865,10 @@ declare namespace avSession {
      * @param { 'pause' } type - 关闭对应的监听事件，支持的事件是`'pause'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2722,8 +2894,10 @@ declare namespace avSession {
      * @param { 'stop' } type - 关闭对应的监听事件，支持的事件是`'stop'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2749,8 +2923,10 @@ declare namespace avSession {
      * @param { 'playNext' } type - 关闭对应的监听事件，支持的事件是 `'playNext'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2780,8 +2956,10 @@ declare namespace avSession {
      * @param { 'playPrevious' } type - 关闭对应的监听事件，支持的事件是`'playPrevious'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2811,8 +2989,10 @@ declare namespace avSession {
      * @param { 'fastForward' } type - 关闭对应的监听事件，支持的事件是`'fastForward'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2842,8 +3022,10 @@ declare namespace avSession {
      * @param { 'rewind' } type - 关闭对应的监听事件，支持的事件是`'rewind'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2878,8 +3060,10 @@ declare namespace avSession {
      *
      * @param { 'playFromAssetId' } type - 事件回调类型，支持的事件是`'playFromAssetId'`，当媒体ID播放时，触发该事件回调。
      * @param { function } callback - 回调函数。参数assetId是媒体ID。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2902,8 +3086,10 @@ declare namespace avSession {
      * @param { 'playFromAssetId' } type - 关闭对应的监听事件，支持的事件是`'playFromAssetId'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。参数assetId是媒体ID。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2970,8 +3156,10 @@ declare namespace avSession {
      *
      * @param { 'seek' } type - 事件回调类型，支持事件`'seek'`：当跳转节点命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数time是时间节点，单位为毫秒。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2998,8 +3186,10 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数time是时间节点，单位为毫秒。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3025,8 +3215,10 @@ declare namespace avSession {
      *
      * @param { 'setSpeed' } type - 事件回调类型，支持事件`'setSpeed'`：当设置播放速率的命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数speed是播放倍速。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3052,8 +3244,10 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数speed是播放倍速。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3079,8 +3273,10 @@ declare namespace avSession {
      *
      * @param { 'setLoopMode' } type - 事件回调类型，支持事件`'setLoopMode'`：当设置循环模式的命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数mode是循环模式。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3106,8 +3302,10 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数mode是循环模式。
      *     <br>- 当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>- 该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3186,8 +3384,10 @@ declare namespace avSession {
      *
      * @param { 'toggleFavorite' } type - 事件回调类型，支持事件`'toggleFavorite'`：当是否收藏的命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数assetId是媒体ID。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3214,8 +3414,10 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数assetId是媒体ID。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3242,8 +3444,10 @@ declare namespace avSession {
      *
      * @param { 'handleKeyEvent' } type - 事件回调类型，支持事件`'handleKeyEvent'`：当按键事件被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数event是按键事件。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3269,8 +3473,10 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数event是按键事件。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3298,8 +3504,10 @@ declare namespace avSession {
      * @param { 'outputDeviceChange' } type - 事件回调类型，支持事件`'outputDeviceChange'`：当播放设备变化时，触发该事件。
      * @param { function } callback - 回调函数，参数device是设备相关信息。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3327,8 +3535,10 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数device是设备相关信息。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3358,8 +3568,10 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，command为变化的自定义控制命令名，args为自定义控制命令的参数，参数内容与
      *     [sendCommonCommand]{@link avSession.AVSessionController.sendCommonCommand(command: string, args: {[key: string]: Object})}
      *     方法设置的参数内容完全一致。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3386,8 +3598,10 @@ declare namespace avSession {
      * @param { 'commonCommand' } type - 取消对应的监听事件，支持事件`'commonCommand'`。
      * @param { function } callback - 回调函数，参数command是变化的自定义控制命令名，args为自定义控制命令的参数。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有对command事件的监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3415,8 +3629,10 @@ declare namespace avSession {
      *
      * @param { 'skipToQueueItem' } type - 事件回调类型，支持事件`'skipToQueueItem'`：当播放列表选中单项的命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数itemId是选中的播放列表项的ID。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3443,8 +3659,10 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数itemId是播放列表单项ID。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3471,8 +3689,10 @@ declare namespace avSession {
      *
      * @param { 'answer' } type - 事件回调类型，支持事件`'answer'`：当通话接听时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3498,8 +3718,10 @@ declare namespace avSession {
      *
      * @param { 'answer' } type - 关闭对应的监听事件，支持的事件是`'answer'`。
      * @param { Callback<void> } [callback] - Used to handle ('answer') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3525,8 +3747,10 @@ declare namespace avSession {
      *
      * @param { 'hangUp' } type - 事件回调类型，支持事件`'hangUp'`：当通话挂断时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3552,8 +3776,10 @@ declare namespace avSession {
      *
      * @param { 'hangUp' } type - 关闭对应的监听事件，支持的事件是`'hangUp'`。
      * @param { Callback<void> } [callback] - Used to handle ('hangUp') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3579,8 +3805,10 @@ declare namespace avSession {
      *
      * @param { 'toggleCallMute' } type - 事件回调类型，支持事件`'toggleCallMute'`：当通话静音或解除静音时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3606,8 +3834,10 @@ declare namespace avSession {
      *
      * @param { 'toggleCallMute' } type - 关闭对应的监听事件，支持的事件是`'toggleCallMute'`。
      * @param { Callback<void> } [callback] - Used to handle ('toggleCallMute') command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.2.Incorrect
-     *     parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -3633,8 +3863,10 @@ declare namespace avSession {
      *
      * @param { 'castDisplayChange' } type - 事件回调类型，支持事件`'castDisplayChange'`：当扩展屏投播显示设备变化时触发事件。
      * @param { Callback<CastDisplayInfo> } callback - 回调函数。参数是扩展屏投播显示设备信息。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.ExtendedDisplayCast
@@ -3658,8 +3890,10 @@ declare namespace avSession {
      *
      * @param { 'castDisplayChange' } type - 关闭对应的监听事件，支持的事件是`'castDisplayChange'`。
      * @param { Callback<CastDisplayInfo> } [callback] - Callback used to return cast display information.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.ExtendedDisplayCast
@@ -3953,9 +4187,11 @@ declare namespace avSession {
      *
      * @param { string } surfaceId - 设置播放的surfaceId。
      * @param { AsyncCallback<void> } callback - 回调函数，返回当前设置结果。
-     * @throws { BusinessError } 202 - Not System App.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @systemapi
@@ -3969,9 +4205,11 @@ declare namespace avSession {
      *
      * @param { string } surfaceId - 设置播放的surfaceId。
      * @returns { Promise<void> } Promise对象。返回设置结果。
-     * @throws { BusinessError } 202 - Not System App.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @systemapi
@@ -4061,8 +4299,10 @@ declare namespace avSession {
      *
      * @param { AVCastControlCommand } command 会话的相关命令和命令相关参数。
      * @param { AsyncCallback<void> } callback - 回调函数。当命令发送成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600105 - Invalid session command.
      * @throws { BusinessError } 6600109 - The remote connection is not established.
@@ -4077,8 +4317,10 @@ declare namespace avSession {
      *
      * @param { AVCastControlCommand } command 会话的相关命令和命令相关参数。
      * @returns { Promise<void> } Promise对象。当命令发送成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600105 - Invalid session command.
      * @throws { BusinessError } 6600109 - The remote connection is not established.
@@ -4100,8 +4342,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item 播放列表中单项的相关属性。
      * @param { AsyncCallback<void> } callback - 回调函数。当命令发送成功，err为undefined，否则返回错误对象。
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4121,8 +4365,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item 播放列表中单项的相关属性。
      * @returns { Promise<void> } Promise对象。当命令发送成功，无返回结果，否则返回错误对象。
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4137,8 +4383,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item 播放列表中单项的相关属性。
      * @param { AsyncCallback<void> } callback - 回调函数。当命令发送成功，err为undefined，否则返回错误对象。
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4152,8 +4400,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item 播放列表中单项的相关属性。
      * @returns { Promise<void> } Promise对象。当命令发送成功，无返回结果，否则返回错误对象。
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4228,8 +4478,10 @@ declare namespace avSession {
      * @param { string } assetId - 媒体ID。
      * @param { Uint8Array } response - 许可证响应。
      * @returns { Promise<void> } Promise对象，当处理许可证响应成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -4285,8 +4537,10 @@ declare namespace avSession {
      * @param { Array<keyof AVPlaybackState> | 'all' } filter - 'all'表示关注播放状态所有字段变化；Array<keyof AVPlaybackState>表示关注
      *     Array中的字段变化。
      * @param { function } callback - 回调函数，参数state是变化后的播放状态。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @FaAndStageModel
@@ -4324,8 +4578,10 @@ declare namespace avSession {
      * @param { 'playbackStateChange' } type
      * @param { function } callback - 回调函数，参数state是变化后的播放状态。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4350,8 +4606,10 @@ declare namespace avSession {
      *
      * @param { 'mediaItemChange' } type 事件回调类型，支持事件`'mediaItemChange'`：当播放的媒体内容变化时，触发该事件。
      * @param { Callback<AVQueueItem> } callback 回调函数，参数AVQueueItem是当前正在播放的媒体内容。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4372,8 +4630,10 @@ declare namespace avSession {
      * 取消设置投播当前播放媒体内容事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'mediaItemChange' } type 取消对应的监听事件，支持事件`'mediaItemChange'`。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4396,8 +4656,10 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - 事件回调类型，支持事件`'playNext'`：当播放下一首状态变化时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4419,8 +4681,10 @@ declare namespace avSession {
      * 取消设置播放下一首资源事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'playNext' } type - 取消对应的监听事件，支持事件`'playNext'`。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4444,8 +4708,10 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - 事件回调类型，支持事件`'playPrevious'`：当播放上一首状态变化时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4467,8 +4733,10 @@ declare namespace avSession {
      * 取消设置播放上一首资源事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'playPrevious' } type - 取消对应的监听事件，支持事件`'playPrevious'`。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4492,8 +4760,10 @@ declare namespace avSession {
      *
      * @param { 'requestPlay' } type - 事件回调类型，支持事件`'requestPlay'`：当请求播放状态变化时，触发该事件。
      * @param { Callback<AVQueueItem> } callback - 回调函数，参数AVQueueItem是当前正在播放的媒体内容。当监听事件注册成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 11 dynamic
@@ -4515,8 +4785,10 @@ declare namespace avSession {
      *
      * @param { 'requestPlay' } type - 取消对应的监听事件，支持事件`'requestPlay'`。
      * @param { Callback<AVQueueItem> } [callback] - Used to handle 'requestPlay' command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 11 dynamic
@@ -4539,8 +4811,10 @@ declare namespace avSession {
      *
      * @param { 'endOfStream' } type - 事件回调类型，支持事件`'endOfStream'`：当资源播放结束时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。当监听事件注册成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 11 dynamic
@@ -4562,8 +4836,10 @@ declare namespace avSession {
      *
      * @param { 'endOfStream' } type - 取消对应的监听事件，支持事件`'endOfStream'`。
      * @param { Callback<void> } [callback] - Used to handle 'endOfStream' command
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 11 dynamic
@@ -4586,8 +4862,10 @@ declare namespace avSession {
      *
      * @param { 'seekDone' } type - 事件回调类型，支持事件`'seekDone'`：当seek结束时，触发该事件。
      * @param { Callback<int> } callback - 回调函数，返回seek后播放的位置。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4608,8 +4886,10 @@ declare namespace avSession {
      * 取消设置seek结束事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'seekDone' } type - 取消对应的监听事件，支持事件`'seekDone'`。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice [since 12]
@@ -4632,8 +4912,10 @@ declare namespace avSession {
      *
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { Callback<Array<AVCastControlCommandType>> } callback - 回调函数。参数commands是有效命令的集合。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4659,8 +4941,10 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { Callback<Array<AVCastControlCommandType>> } [callback] - The callback used to handle the changes.
      * The callback function provides an array of AVCastControlCommandType.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4687,8 +4971,10 @@ declare namespace avSession {
      *
      * @param { 'videoSizeChange' } type - 事件回调类型，支持事件`'videoSizeChange'`：当检测到会话的合法命令发生改变时，触发该事件。
      * @param { function } callback - 回调函数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 12 dynamic
@@ -4708,8 +4994,10 @@ declare namespace avSession {
      * 取消视频尺寸事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'videoSizeChange' } type - 事件回调类型，支持事件`'videoSizeChange'`：当检测到会话的合法命令发生改变时，触发该事件。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @since 12 dynamic
@@ -4731,8 +5019,10 @@ declare namespace avSession {
      *
      * @param { 'error' } type 错误事件回调类型，支持的事件：'error'，用户操作和系统都会触发此事件。
      * @param { ErrorCallback } callback 错误事件回调方法：远端播放过程中发生的错误，会提供错误码ID和错误信息。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
@@ -4765,8 +5055,10 @@ declare namespace avSession {
      * 取消播放的错误事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'error' } type 错误事件回调类型，取消注册的事件：'error'。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 5400101 - No memory.
      * @throws { BusinessError } 5400102 - Operation not allowed.
      * @throws { BusinessError } 5400103 - I/O error.
@@ -4801,8 +5093,10 @@ declare namespace avSession {
      *
      * @param { 'castControlGenericError' } type 错误事件回调类型，支持的事件：'castControlGenericError'。
      * @param { ErrorCallback } callback 投播通用错误事件回调方法。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6611000 - The error code for cast control is unspecified.
      * @throws { BusinessError } 6611001 - An unspecified error occurs in the remote player.
      * @throws { BusinessError } 6611002 - The playback position falls behind the live window.
@@ -4854,8 +5148,10 @@ declare namespace avSession {
      *
      * @param { 'castControlGenericError' } type 取消对应的监听事件，支持的事件是'castControlGenericError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -4877,8 +5173,10 @@ declare namespace avSession {
      *
      * @param { 'castControlIoError' } type 错误事件回调类型，支持的事件：'castControlIoError'。
      * @param { ErrorCallback } callback 投播输入/输出的错误事件回调方法。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6612000 - An unspecified input/output error occurs.
      * @throws { BusinessError } 6612001 - Network connection failure.
      * @throws { BusinessError } 6612002 - Network timeout.
@@ -4936,8 +5234,10 @@ declare namespace avSession {
      *
      * @param { 'castControlIoError' } type 取消对应的监听事件，支持的事件是'castControlIoError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -4959,8 +5259,10 @@ declare namespace avSession {
      *
      * @param { 'castControlParsingError' } type 错误事件回调类型，支持的事件：'castControlParsingError'。
      * @param { ErrorCallback } callback 投播解析的错误事件回调方法。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6613000 - Unspecified error related to content parsing.
      * @throws { BusinessError } 6613001 - Parsing error associated with media container format bit streams.
      * @throws { BusinessError } 6613002 - Parsing error associated with the media manifest.
@@ -4994,8 +5296,10 @@ declare namespace avSession {
      *
      * @param { 'castControlParsingError' } type 取消对应的监听事件，支持的事件是'castControlParsingError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -5017,8 +5321,10 @@ declare namespace avSession {
      *
      * @param { 'castControlDecodingError' } type 错误事件回调类型，支持的事件：'castControlDecodingError'。
      * @param { ErrorCallback } callback 投播解码的错误事件回调方法。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6614000 - Unspecified decoding error.
      * @throws { BusinessError } 6614001 - Decoder initialization failed.
      * @throws { BusinessError } 6614002 - Decoder query failed.
@@ -5050,8 +5356,10 @@ declare namespace avSession {
      *
      * @param { 'castControlDecodingError' } type 取消对应的监听事件，支持的事件是'castControlDecodingError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -5073,8 +5381,10 @@ declare namespace avSession {
      *
      * @param { 'castControlAudioRendererError' } type 错误事件回调类型，支持的事件：'castControlAudioRendererError'。
      * @param { ErrorCallback } callback 投播音频渲染器的错误事件回调方法。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6615000 - Unspecified errors related to the audio renderer.
      * @throws { BusinessError } 6615001 - Initializing the audio renderer failed.
      * @throws { BusinessError } 6615002 - The audio renderer fails to write data.
@@ -5100,8 +5410,10 @@ declare namespace avSession {
      *
      * @param { 'castControlAudioRendererError' } type 取消对应的监听事件，支持的事件是'castControlAudioRendererError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -5123,8 +5435,10 @@ declare namespace avSession {
      *
      * @param { 'castControlDrmError' } type 错误事件回调类型，支持的事件：'castControlDrmError'。
      * @param { ErrorCallback } callback 投播drm的错误事件回调方法。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6616000 - Unspecified error related to DRM.
      * @throws { BusinessError } 6616001 - The chosen DRM protection scheme is not supported by the device.
      * @throws { BusinessError } 6616002 - Device provisioning failed.
@@ -5164,8 +5478,10 @@ declare namespace avSession {
      *
      * @param { 'castControlDrmError' } type 取消对应的监听事件，支持的事件是'castControlDrmError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - Parameter check failed. 1. Mandatory parameters are left unspecified.
-     *     2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 13 dynamic
@@ -5187,8 +5503,10 @@ declare namespace avSession {
      *
      * @param { 'keyRequest' } type - 事件回调类型，支持事件`'keyRequest'`：当DRM资源播放需要许可证时，触发该事件。
      * @param { KeyRequestCallback } callback - 回调函数，媒体资源及许可证请求数据。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -5210,8 +5528,10 @@ declare namespace avSession {
      *
      * @param { 'keyRequest' } type - 取消对应的监听事件，支持的事件是`'keyRequest'`。
      * @param { KeyRequestCallback } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -5323,8 +5643,10 @@ declare namespace avSession {
      * 创建AVCastPickerHelper对象，获取context请参考[getHostContext]{@link @ohos.arkui.UIContext:UIContext.getHostContext}。
      *
      * @param { Context } context - 应用上下文（仅支持[UIAbilityContext]{@link ./application/UIAbilityContext:UIAbilityContext}）。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -5338,8 +5660,10 @@ declare namespace avSession {
      *
      * @param { AVCastPickerOptions } [options] - AVCastPicker选择选项。无此参数时，以AVCastPickerOptions默认值拉起。
      * @returns { Promise<void> } Promise对象。当命令发送成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
      * @since 14 dynamic
@@ -5378,8 +5702,10 @@ declare namespace avSession {
      *
      * @param { 'pickerStateChange' } type - 'pickerStateChange'
      * @param { Callback<AVCastPickerState> } callback - 回调函数，参数state是变化后的半模态窗口状态。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -5402,8 +5728,10 @@ declare namespace avSession {
      *
      * @param { 'pickerStateChange' } type - 'pickerStateChange'
      * @param { Callback<AVCastPickerState> } [callback] - The callback used to handle picker state changed event.
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
      * @atomicservice
@@ -7987,8 +8315,10 @@ declare namespace avSession {
      *
      * @param { int } itemId - 播放列表单项的ID值，用以表示选中的播放列表单项。
      * @param { AsyncCallback<void> } callback - 回调函数。当播放状态设置成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8003,8 +8333,10 @@ declare namespace avSession {
      *
      * @param { int } itemId - 播放列表单项的ID值，用以表示选中的播放列表单项。
      * @returns { Promise<void> } Promise对象。当播放列表单项ID设置成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8088,8 +8420,10 @@ declare namespace avSession {
      *
      * @param { KeyEvent } event - 按键事件。
      * @param { AsyncCallback<void> } callback - 回调函数。当事件发送成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8106,8 +8440,10 @@ declare namespace avSession {
      *
      * @param { KeyEvent } event - 按键事件。
      * @returns { Promise<void> } Promise对象。当事件发送成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8282,8 +8618,10 @@ declare namespace avSession {
      *
      * @param { AVControlCommand } command - 会话的相关命令和命令相关参数。
      * @param { AsyncCallback<void> } callback - 回调函数。当命令发送成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8307,8 +8645,10 @@ declare namespace avSession {
      *
      * @param { AVControlCommand } command - 会话的相关命令和命令相关参数。
      * @returns { Promise<void> } Promise对象。当命令发送成功，无返回结果，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8328,8 +8668,10 @@ declare namespace avSession {
      * @param { string } command - 需要设置的自定义控制命令的名称。
      * @param { object } args - 需要传递的控制命令键值对。
      * @param { AsyncCallback<void> } callback - 回调函数。当命令发送成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8367,8 +8709,10 @@ declare namespace avSession {
      * @param { string } command - 需要设置的自定义控制命令的名称。
      * @param { object } args - 需要传递的控制命令键值对。
      * @returns { Promise<void> } Promise对象。无返回结果。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8419,8 +8763,10 @@ declare namespace avSession {
      * 获取媒体提供方设置的自定义媒体数据包。使用callback异步回调。
      *
      * @param { AsyncCallback<{[key: string]: Object}> } callback - 回调函数，返回媒体提供方设置的自定义媒体数据包，数据包的内容与setExtras设置的内容完全一致。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8449,8 +8795,10 @@ declare namespace avSession {
      * 获取媒体提供方设置的自定义媒体数据包。使用Promise异步回调。
      *
      * @returns { Promise<{[key: string]: Object}> } Promise对象，返回媒体提供方设置的自定义媒体数据包，数据包的内容与setExtras设置的内容完全一致。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types. 3.Parameter verification failed.
+     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8703,8 +9051,10 @@ declare namespace avSession {
      * @param { 'metadataChange' } type
      * @param { Array<keyof AVMetadata> | 'all' } filter - 'all'表示关注元数据所有字段变化；Array<keyof AVMetadata>表示关注Array中的字段变化。
      * @param { function } callback - 回调函数，参数data是需要更新的元数据。只包含需要更新的元数据属性，不代表当前全量的元数据。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8745,8 +9095,10 @@ declare namespace avSession {
      * @param { 'metadataChange' } type
      * @param { function } callback - 回调函数，参数data是需要更新的元数据。只包含需要更新的元数据属性，并不代表当前全量的元数据。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8777,8 +9129,10 @@ declare namespace avSession {
      * @param { Array<keyof AVPlaybackState> | 'all' } filter - 'all'表示关注播放状态所有字段更新。
      *     <br>Array<keyof AVPlaybackstate> 表示关注Array中的字段更新。
      * @param { function } callback - 回调函数，参数state是需要更新的播放状态。只包含需要更新的播放状态属性，并不代表当前全量的播放状态。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8818,8 +9172,10 @@ declare namespace avSession {
      * @param { 'playbackStateChange' } type
      * @param { function } callback - 回调函数，参数state是需要更新的播放状态。只包含需要更新的播放状态属性，并不代表当前全量的播放状态。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8849,8 +9205,10 @@ declare namespace avSession {
      * @param { Array<keyof CallMetadata> | 'all' } filter - 'all'表示关注通话元数据所有字段变化；Array<keyof CallMetadata> 表示关注Array中的字
      *     段变化。| 'all'。
      * @param { Callback<CallMetadata> } callback - 回调函数，参数callmetadata是变化后的通话元数据。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8891,8 +9249,10 @@ declare namespace avSession {
      * @param { 'callMetadataChange' } type - 'callMetadataChange'
      * @param { Callback<CallMetadata> } callback - 回调函数，参数calldata是变化后的通话原数据。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8922,8 +9282,10 @@ declare namespace avSession {
      * @param { Array<keyof AVCallState> | 'all' } filter - 'all' 表示关注通话状态所有字段变化；Array<keyof AVCallState>表示关注Array中的字段变
      *     化。| 'all'。
      * @param { Callback<AVCallState> } callback - 回调函数，参数callstate是变化后的通话状态。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8962,8 +9324,10 @@ declare namespace avSession {
      * @param { 'callStateChange' } type - 'callStateChange'
      * @param { Callback<AVCallState> } callback - 回调函数，参数callstate是变化后的通话状态。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -8990,8 +9354,10 @@ declare namespace avSession {
      *
      * @param { 'sessionDestroy' } type
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9017,8 +9383,10 @@ declare namespace avSession {
      * @param { 'sessionDestroy' } type - 'sessionDestroy'
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9045,8 +9413,10 @@ declare namespace avSession {
      *
      * @param { 事件回调类型，支持事件`'activeStateChange'`：当检测到会话的激活状态发生改变时，触发该事件。 } type - 事件回调类型，支持事件`'activeStateChange'`：当检测到会话的激活状态发生改变时，触发该事件。
      * @param { function } callback - 回调函数。参数isActive表示会话是否被激活。true表示被激活，false表示禁用。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9073,8 +9443,10 @@ declare namespace avSession {
      * @param { 'activeStateChange' } type - 'activeStateChange'
      * @param { function } callback - 回调函数。参数isActive表示会话是否被激活。true表示被激活，false表示禁用。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9102,8 +9474,10 @@ declare namespace avSession {
      *
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { function } callback - 回调函数。参数commands是有效命令的集合。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9130,8 +9504,10 @@ declare namespace avSession {
      * @param { 取消对应的监听事件，支持事件`'validCommandChange'`。 } type - 取消对应的监听事件，支持事件`'validCommandChange'`。
      * @param { function } callback - 回调函数。参数commands是有效命令的集合。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9159,8 +9535,10 @@ declare namespace avSession {
      *
      * @param { 'outputDeviceChange' } type - 事件回调类型，支持事件为`'outputDeviceChange'`：当播放设备变化时，触发该事件）。
      * @param { function } callback - 回调函数，参数device是设备相关信息。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9187,8 +9565,10 @@ declare namespace avSession {
      * @param { 'outputDeviceChange' } type - 取消对应的监听事件，支持事件`'outputDeviceChange'`。
      * @param { function } callback - 回调函数，参数device是设备相关信息。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9216,8 +9596,10 @@ declare namespace avSession {
      *
      * @param { 'sessionEvent' } type - 'sessionEvent'
      * @param { function } callback - 回调函数，sessionEvent为变化的会话事件名，args为事件的参数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9243,8 +9625,10 @@ declare namespace avSession {
      *
      * @param { 取消对应的监听事件，支持事件`'sessionEvent'`。 } type - 取消对应的监听事件，支持事件`'sessionEvent'`。
      * @param { function } callback - 回调函数，参数sessionEvent是变化的事件名，args为事件的参数。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9272,8 +9656,10 @@ declare namespace avSession {
      *
      * @param { 'queueItemsChange' } type - 事件回调类型，支持事件`'queueItemsChange'`：当session修改播放列表时，触发该事件。
      * @param { function } callback - 回调函数，items为变化的播放列表。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9299,8 +9685,10 @@ declare namespace avSession {
      * @param { 'queueItemsChange' } type - 取消对应的监听事件，支持事件`'queueItemsChange'`。
      * @param { function } callback - 回调函数，参数items是变化的播放列表。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9326,8 +9714,10 @@ declare namespace avSession {
      *
      * @param { 'queueTitleChange' } type - 事件回调类型，支持事件`'queueTitleChange'`：当session修改播放列表名称时，触发该事件。
      * @param { function } callback - 回调函数，title为变化的播放列表名称。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9353,8 +9743,10 @@ declare namespace avSession {
      * @param { 'queueTitleChange' } type - 取消对应的监听事件，支持事件`'queueTitleChange'`。
      * @param { function } callback - 回调函数，参数items是变化的播放列表名称。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9379,8 +9771,10 @@ declare namespace avSession {
      *
      * @param { 'extrasChange' } type - 事件回调类型，支持事件`'extrasChange'`：当媒体提供方设置自定义媒体数据包时，触发该事件。
      * @param { function } callback - 回调函数，extras为媒体提供方新设置的自定义媒体数据包，该自定义媒体数据包与dispatchSessionEvent方法设置的数据包完全一致。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -9407,8 +9801,10 @@ declare namespace avSession {
      * @param { 'extrasChange' } type - 取消对应的监听事件，支持事件`'extrasChange'`。
      * @param { function } callback - 注册监听事件时的回调函数。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消会话所有与此事件相关的监听。
-     * @throws { BusinessError } 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
