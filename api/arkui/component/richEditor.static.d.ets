@@ -14,6 +14,8 @@
  */
 
 /**
+ * Components that support mixed text and graphic editing and interactive text editing.
+ *
  * @file
  * @kit ArkUI
  */
@@ -1922,26 +1924,31 @@ export declare class RichEditorController extends RichEditorBaseController {
      */
     addBuilderSpan(value: CustomBuilder, options?: RichEditorBuilderSpanOptions): int | undefined;
     /**
-     * Add a custom layout (BuilderSpan) in **RichEditor**, providing identity tracking and lifecycle awareness.
+     * Add a customized layout(BuilderSpan) to RichEditor to provide identity identification and lifecycle awareness
+     * capabilities.
      *
-     * > **NOTE**
+     * > **Note: **
      * >
-     * > - The [onAttach]{@link RichEditorBuilderSpan#onAttach} and
-     * > [onDetach]{@link RichEditorBuilderSpan#onDetach} callbacks in the BuilderSpan object receive a
-     * > [BuilderSpanInfo]{@link BuilderSpanInfo} object containing the span's id and offset.
+     * > - [onAttach]{@link RichEditorBuilderSpan#onAttach} in BuilderSpan object and
+     * > [onDetach]{@link RichEditorBuilderSpan#onDetach}Callback to receive a [BuilderSpanInfo]{@link BuilderSpanInfo}
+     * > Object, including the ID and offset of the span.
      * >
-     * > - This API is not supported when the **RichEditor** component is constructed with
-     * > [RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}.
+     * > - When the RichEditor component uses the [RichEditorStyledStringOptions]{@link RichEditorStyledStringOptions}
+     * > construct,
+     * > This interface is not supported.
      * >
-     * > - Undo/redo does not restore BuilderSpan objects. When restored via undo, a removed BuilderSpan
-     * > is downgraded to a space text Span.
+     * > - Undo/Redo does not restore BuilderSpan objects. When you restore by undo, the removed BuilderSpan is demoted
+     * > to a space text Span.
+     *
      *
      * @param { RichEditorBuilderSpan } value - BuilderSpan object containing builder, lifecycle callbacks,
      *     and accessibility configuration.
-     * @param { BuilderSpanInfo } [info] - BuilderSpan identity and position information. **info.id** is used to
-     *     identify the BuilderSpan, and **info.offset** is used to specify the insertion position.
-     *     When omitted, the BuilderSpan is appended to the end with id as undefined.
-     * @returns { int | undefined } Index of the added builderSpan among all Spans.
+     * @param { BuilderSpanInfo } [info] - Identity and location information for BuilderSpan. info.id identifies
+     *     BuilderSpan and info.offset specifies where to insert. When omitted, BuilderSpan is appended to the end and
+     *     the id is undefined.
+     * @returns { int | undefined }Add the index position of the builderSpan in all spans. Undefined is returned
+     *     when BuilderSpan cannot be added. For example, value.builder is not a function, or no custom node is
+     *     generated after builder execution.
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @stagemodelonly
      * @since 26.1.0 static
