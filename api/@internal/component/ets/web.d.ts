@@ -209,7 +209,7 @@ declare interface MicrophoneCaptureStateChangeInfo {
 }
 
 /**
- * This callback is triggered when the camera device state of the page changes.
+ * This callback is triggered when the camera state of the web page changes.
  *
  * @param { CameraCaptureStateChangeInfo } event - Original and new camera state.
  * @syscap SystemCapability.Web.Webview.Core
@@ -218,7 +218,7 @@ declare interface MicrophoneCaptureStateChangeInfo {
 type OnCameraCaptureStateChangeCallback = (event: CameraCaptureStateChangeInfo) => void;
 
 /**
- * Defines a callback triggered when the microphone state of the page changes.
+ * Defines a callback triggered when the microphone state of the web page changes.
  *
  * @param { MicrophoneCaptureStateChangeInfo } event - Original and new microphone state.
  * @syscap SystemCapability.Web.Webview.Core
@@ -2372,6 +2372,8 @@ declare enum ProtectedResourceType {
   /**
    * Video capture resource, such as a camera.
    *
+   * **Required permission**: ohos.permission.CAMERA
+   *
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 11]
    * @atomicservice [since 11]
@@ -2382,6 +2384,8 @@ declare enum ProtectedResourceType {
   /**
    * Audio capture resource, such as a microphone.
    *
+   * **Required permission**: ohos.permission.MICROPHONE
+   *
    * @syscap SystemCapability.Web.Webview.Core
    * @crossplatform [since 11]
    * @atomicservice [since 11]
@@ -2391,6 +2395,8 @@ declare enum ProtectedResourceType {
 
   /**
    * Sensor resource, such as an acceleration sensor.
+   *
+   * **Required permissions**: ohos.permission.ACCELEROMETER and ohos.permission.GYROSCOPE
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @atomicservice
@@ -6535,7 +6541,7 @@ declare enum WebKeyboardAvoidMode {
 
   /**
    * The soft keyboard avoidance behavior of the **Web** component follows the
-   * [KeyboardAvoidMode]{@link @ohos.arkui.UIContext:KeyboardAvoidMode} set by UIcontext. The **Web** component does not
+   * [KeyboardAvoidMode]{@link @ohos.arkui.UIContext:KeyboardAvoidMode} set by UIContext. The **Web** component does not
    * process the avoidance behavior of the component.
    *
    * @syscap SystemCapability.Web.Webview.Core
@@ -8367,8 +8373,9 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
   onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceResponse>): WebAttribute;
 
   /**
-   * Triggered when a permission request is received. To call this API, you need to declare the
-   * **ohos.permission.CAMERA** and **ohos.permission.MICROPHONE** permissions.
+   * Triggered when a permission request is received.
+   *
+   * **Required permissions**: ohos.permission.CAMERA and ohos.permission.MICROPHONE
    *
    * @param { Callback<OnPermissionRequestEvent> } callback - Callback invoked when a permission request is received.
    * @returns { WebAttribute }
@@ -9814,6 +9821,14 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * Sets whether to support an application to connect to media controller. If this attribute is not explicitly set, the
    * application can connect to media controller by default.
    *
+   * > **NOTE**
+   * >
+   * > - When **enabled** is **false**, Web audio and video are not connected to the media controller. If the
+   * > application goes to the background and the webpage audio continues playing, the Web component applies for a
+   * > continuous task of the AUDIO_PLAYBACK type on behalf of the application. In API version 26.0.0 and later,
+   * > the system displays the corresponding [continuous task](docroot://task-management/continuous-task.md)
+   * > notification in the notification panel. Deleting the notification stops the corresponding continuous task.
+   *
    * @param { boolean } enabled - Whether to support an application to connect to media controller.
    *     <br>The value **true** means to support an application to connect to media controller, and **false** means the
    *     opposite.
@@ -10481,6 +10496,8 @@ declare class WebAttribute extends CommonMethod<WebAttribute> {
    * > - Currently, only videos in H.264 and H.265 decoding formats are supported.
    * >
    * > - Only fullscreen requests initiated by video elements are responded to.
+   * >
+   * > - This API does not respond on 2-in-1 devices, but is supported on other device types.
    *
    * @param { boolean } enabled - Whether to enable the overlay fullscreen playback feature for the **Web** component.
    *     <br>**true** means the feature is enabled.

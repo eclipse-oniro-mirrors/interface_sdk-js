@@ -3823,12 +3823,12 @@ declare namespace webview {
      */
     disableServiceWorker?: boolean;
     /**
-     * Whether to disable non-proxy UDP for WebRTC. true means disabled, and false means the opposite. Default
-     * value: false. When WebRTC is enabled, it may allow malicious traffic to bypass the proxy tunnel, exposing
-     * the user's real physical IP address and resulting in privacy leakage. Disabling it forces all traffic
-     * through the TCP proxy, increasing latency and potentially preventing connection establishment for features
-     * such as video calls and real-time intercom. It is recommended that this feature be disabled in scenarios
-     * such as anonymous social networking, global services, and forcible proxy.
+     * Whether to disable non-proxy UDP for Web Real-Time Communications (WebRTC). true means disabled, and false
+     * means the opposite. Default value: false. When WebRTC is enabled, it may allow malicious traffic to bypass
+     * the proxy tunnel, exposing the user's real physical IP address and resulting in privacy leakage. Disabling
+     * it forces all traffic through the TCP proxy, increasing latency and potentially preventing connection
+     * establishment for features such as video calls and real-time intercom. It is recommended that this feature
+     * be disabled in scenarios such as anonymous social networking, global services, and forcible proxy.
      *
      * Read-only: No
      * 
@@ -5345,8 +5345,8 @@ declare namespace webview {
      *
      * @param { boolean } mute - Whether to mute the web page.
      *     <br>The value **true** means to mute the web page, and **false** means the opposite.
-     * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
-     *     <br>2. Incorrect parameter types.
+     * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types; 3. Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5831,9 +5831,9 @@ declare namespace webview {
     getLastJavascriptProxyCallingFrameUrl(): string;
 
     /**
-     * Enables the camera capture of the current web page. Before using the camera, add the **ohos.permission.CAMERA**
-     * permission to **module.json5**. For details about how to add the permission, see
-     * [Declaring Permissions in the Configuration File](docroot://security/AccessToken/declare-permissions.md).
+     * Enables the camera capture of the current web page.
+     *
+     * **Required permission**: ohos.permission.CAMERA
      *
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
@@ -5866,9 +5866,9 @@ declare namespace webview {
     closeCamera(): void;
 
     /**
-     * Resumes microphone capture on the current web page. Before using the microphone , add the
-     * **ohos.permission.MICROPHONE** permission to **module.json5**. For details about how to add the permission, see
-     * [Declaring Permissions in the Configuration File](docroot://security/AccessToken/declare-permissions.md).
+     * Resumes microphone capture on the current web page.
+     *
+     * **Required permission**: ohos.permission.MICROPHONE
      *
      * @throws { BusinessError } 17100001 - Init error. The WebviewController must be associated with a Web component.
      * @syscap SystemCapability.Web.Webview.Core
@@ -9436,7 +9436,7 @@ declare namespace webview {
    */
   enum SuspendType {
     /**
-     * The page enters the BFCache.
+     * The page enters the Back/Forward Cache (BFCache).
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 12 dynamic
@@ -9824,7 +9824,7 @@ declare namespace webview {
 
   /**
    * Represents a **MediaInfo** object used as a parameter of the
-   * [CreateNativeMediaPlayerCallback]{@link webview.CreateNativeMediaPlayerCallback} callback. The object contains
+   * [CreateNativeMediaPlayerCallback]{@link webview.CreateNativeMediaPlayerCallback} callback, containing
    * information about media on the web page. The application may create, based on the information, a player that takes
    * over media playback of the web page.
    *
