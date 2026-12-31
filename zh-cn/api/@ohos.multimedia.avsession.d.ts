@@ -3986,7 +3986,7 @@ declare namespace avSession {
      * @atomicservice
      * @since 26.1.0 dynamic&static
      */
-   occupy(moduleName?: string): Promise<void>;
+    occupy(moduleName?: string): Promise<void>;
 
     /**
      * 设置监听当前的媒体会话是否被抢占。在应用内多个模块复用一个媒体会话时需要注册该监听。使用callback异步回调。
