@@ -3453,9 +3453,8 @@ declare namespace webview {
          *
          * @param { boolean } mute - Whether to mute the web page.<br>The value **true** means to mute the web page, and
          *     **false** means the opposite.
-         * @throws { BusinessError } 401 - Parameter error. Possible causes:
-         *     1. Mandatory parameters are left unspecified.
-         *     2. Incorrect parameter types.
+         * @throws { BusinessError } 401 - [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;
+         * <br>2. Incorrect parameter types; 3. Parameter verification failed.
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
          * @syscap SystemCapability.Web.Webview.Core
@@ -3709,9 +3708,9 @@ declare namespace webview {
         getLastJavascriptProxyCallingFrameUrl(): string;
 
         /**
-         * Enables the camera capture of the current web page. Before using the camera, add the
-         * **ohos.permission.CAMERA** permission to **module.json5**. For details about how to add the permission, see
-         * [Declaring Permissions in the Configuration File](docroot://security/AccessToken/declare-permissions.md).
+         * Enables the camera capture of the current web page.
+         *
+         * **Required permission**: ohos.permission.CAMERA
          *
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
@@ -4864,9 +4863,9 @@ declare namespace webview {
         static enableAdvancedSecurityMode(securityParams: SecurityParams): void;
 
         /**
-         * Resumes microphone capture on the current web page. Before using the microphone , add the
-         * **ohos.permission.MICROPHONE** permission to **module.json5**. For details about how to add the permission,
-         * see [Declaring Permissions in the Configuration File](docroot://security/AccessToken/declare-permissions.md).
+         * Resumes microphone capture on the current web page.
+         *
+         * **Required permission**: ohos.permission.MICROPHONE
          *
          * @throws { BusinessError } 17100001 - Init error.
          *     The WebviewController must be associated with a Web component.
@@ -6870,7 +6869,7 @@ declare namespace webview {
      */
     enum SuspendType {
         /**
-         * The page enters the BFCache.
+         * The page enters the Back/Forward Cache (BFCache).
          *
          * @syscap SystemCapability.Web.Webview.Core
          * @since 23 static
@@ -7232,7 +7231,7 @@ declare namespace webview {
     /**
      * Represents a **MediaInfo** object used as a parameter of the
      * [CreateNativeMediaPlayerCallback](docroot://reference/apis-arkweb/arkts-apis-webview-t.md#createnativemediaplayercallback12)
-     * callback. The object contains information about media on the web page. The application may create, based on the
+     * callback, containing information about media on the web page. The application may create, based on the
      * information, a player that takes over media playback of the web page.
      *
      * @syscap SystemCapability.Web.Webview.Core

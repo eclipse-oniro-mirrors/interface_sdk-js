@@ -1584,6 +1584,8 @@ export declare enum ProtectedResourceType {
   /**
    * The video capture resource, such as camera.
    *
+   * **Required permission**: ohos.permission.CAMERA
+   *
    * @syscap SystemCapability.Web.Webview.Core
    * @since 23 static
    */
@@ -1592,12 +1594,16 @@ export declare enum ProtectedResourceType {
   /**
    * The audio capture resource, such as microphone.
    *
+   * **Required permission**: ohos.permission.MICROPHONE
+   *
    * @syscap SystemCapability.Web.Webview.Core
    * @since 23 static
    */
   AUDIO_CAPTURE = 'TYPE_AUDIO_CAPTURE',
   /**
    * The sensor resource, such as accelerometer.
+   *
+   * **Required permissions**: ohos.permission.ACCELEROMETER and ohos.permission.GYROSCOPE
    *
    * @syscap SystemCapability.Web.Webview.Core
    * @since 23 static
@@ -5765,8 +5771,9 @@ export declare interface WebAttribute extends CommonMethod {
      */
     default onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceResponse | null> | undefined): this;
   /**
-   * Triggered when a permission request is received. To call this API, you need to declare the
-   * **ohos.permission.CAMERA** and **ohos.permission.MICROPHONE** permissions.
+   * Triggered when a permission request is received.
+   *
+   * **Required permissions**: ohos.permission.CAMERA and ohos.permission.MICROPHONE
    *
    * @param { Callback<OnPermissionRequestEvent> | undefined } callback - Callback invoked when a permission request
    *     is received.
@@ -6689,6 +6696,14 @@ export declare interface WebAttribute extends CommonMethod {
   /**
    * Sets whether to support an application to connect to media controller. If this attribute is not explicitly set,
    * the application can connect to media controller by default.
+   *
+   * > **NOTE**
+   * >
+   * > - When **enabled** is **false**, Web audio and video are not connected to the media controller. If the
+   * > application goes to the background and the webpage audio continues playing, the Web component applies for a
+   * > continuous task of the AUDIO_PLAYBACK type on behalf of the application. In API version 26.0.0 and later,
+   * > the system displays the corresponding [continuous task](docroot://task-management/continuous-task.md)
+   * > notification in the notification panel. Deleting the notification stops the corresponding continuous task.
    *
    * @param { boolean | undefined } enabled - Whether to support an application to connect to media controller.<br>The
    *     value **true** means to support an application to connect to media controller, and **false** means the
