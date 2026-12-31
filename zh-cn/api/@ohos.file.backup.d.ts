@@ -453,13 +453,16 @@ declare namespace backup {
   type BundlePara = undefined | string;
 
   /**
-   * 返回应用备份数据量信息的回调函数。
-   * 备份服务返回结果或进度信息时触发的回调。
-   * 返回应用的处理结果或进度信息。
-   * 
+   * 备份服务上报应用自定义进度或文件处理异常时触发的回调。
+   *
    * @typedef {function} OnProcess
-   * @param { string } bundleName - 触发回调的应用名称。
-   * @param { string } process - 应用备份或恢复的进度信息。
+   * @param { string } bundleName - 应用包名。
+   * @param { string } process - 框架上报的JSON格式字符串。解析后，顶层对象中的`processResult`包含以下字段。
+   *     <br>`timeInfo`（string）：上报时的时间戳，单位为秒。
+   *     <br>`resultInfo`（string）：上报应用自定义进度时，保存`BackupExtensionAbility.onProcess`返回的原始字符串。
+   *     按该接口的示例上报时，需再解析一次`resultInfo`才能读取`progressInfo`数组。
+   *     <br>`errorInfo`（object）：框架上报文件处理异常时，包含`errorCode`（string，错误码）和
+   *     `errorMessage`（string，文件处理异常信息，可能包含脱敏后的文件路径）。
    * @syscap SystemCapability.FileManagement.StorageService.Backup
    * @systemapi
    * @stagemodelonly
@@ -704,11 +707,15 @@ declare namespace backup {
     onResultReport: OnResultReport;
 
     /**
-     * 备份服务返回结果或进度信息时触发的回调。
-     * 返回应用的处理结果或进度信息。
+     * 备份服务上报应用自定义进度或文件处理异常时触发的回调。
      *
-     * @param { string } bundleName 触发回调的应用名称。
-     * @param { string } process 应用备份或恢复的进度信息。
+     * @param { string } bundleName 应用包名。
+     * @param { string } process 框架上报的JSON格式字符串。解析后，顶层对象中的`processResult`包含以下字段。
+     *     <br>`timeInfo`（string）：上报时的时间戳，单位为秒。
+     *     <br>`resultInfo`（string）：上报应用自定义进度时，保存`BackupExtensionAbility.onProcess`返回的原始字符串。
+     *     按该接口的示例上报时，需再解析一次`resultInfo`才能读取`progressInfo`数组。
+     *     <br>`errorInfo`（object）：框架上报文件处理异常时，包含`errorCode`（string，错误码）和
+     *     `errorMessage`（string，文件处理异常信息，可能包含脱敏后的文件路径）。
      * @throws { BusinessError } 202 - Permission verification failed,
      *     application which is not a system application uses system API.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
@@ -729,8 +736,7 @@ declare namespace backup {
     onProcess(bundleName: string, process: string): void;
 
     /**
-     * 备份服务返回结果或进度信息时触发的回调。
-     * 返回应用的处理结果或进度信息。
+     * 备份服务上报应用自定义进度或文件处理异常时触发的回调。
      *
      * @type { OnProcess }
      * @throws { BusinessError } 202 - Permission verification failed,
