@@ -25608,10 +25608,9 @@ declare class CommonMethod<T> {
   accessibilityText(value: string): T;
 
   /**
-   * 指定屏幕朗读扫动走焦过程中组件的下一个焦点，并支持配置详细参数。
-   * 通过AccessibilityNextFocusParams参数，可以配置是否在无障碍下一个焦点处理过程中查找后代节点中的焦点。
+   * 设置屏幕朗读扫动走焦过程中下一个接收焦点的组件。
    *
-   * @param { string } nextId - 下一个被指定聚焦组件的唯一标识id。若唯一标识id无对应组件，则设置的accessibilityNextFocusId不存在，设置无效。
+   * @param { string } nextId - 下一个接收焦点的组件的唯一标识id（通过[id]{@link CommonMethod#id}设置）。<br>若唯一标识id无对应组件，则设置无效。
    * @returns { T } 返回当前对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
@@ -25797,6 +25796,9 @@ declare class CommonMethod<T> {
   /**
    * 设置无障碍虚拟子节点。对自绘制组件传入一个CustomBuilder，该CustomBuilder中的组件在后端仅做布局不做显示，辅助应用获取无障碍节点信息时会返回CustomBuilder中的节点信息。
    * 如使用画布组件Canvas时，可以通过虚拟节点设置相应位置和大小匹配的占位组件，让无障碍服务识别到对应区域的自绘制信息。
+   *
+   * <p><strong>注意</strong>：
+   * <br>该接口不支持在attributeModifier中调用。</p>
    *
    * @param { CustomBuilder } builder - 无障碍虚拟子节点，使开发者可以对自绘制组件传入一个CustomBuilder，该CustomBuilder中的组件在后端仅做布局不做显示，
    *         辅助应用获取无障碍节点信息时会返回CustomBuilder中的节点信息。

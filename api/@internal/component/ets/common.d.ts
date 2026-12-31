@@ -27634,32 +27634,18 @@ declare class CommonMethod<T> {
   accessibilityActionOptions(option: AccessibilityActionOptions | undefined): T;
 
   /**
-        * Specifies the next focus of a component during screen reader swipe focus traversal, and supports configuring
-        * detailed parameters.
-        * <br>Through the **AccessibilityNextFocusParams** parameter, you can configure whether to search for the focus
-        * in descendant nodes during accessibility next focus processing.
-        * @param { string } nextId - [Unique ID]{@link CommonMethod#id} of the next component to be focused. If the
-        *     unique ID has no corresponding component, the set accessibilityNextFocusId does not exist and the setting
-        *     is invalid.
-        * @param { AccessibilityNextFocusParams | undefined } nextFocusParams - Detailed parameters for accessibility next
-        *     focus processing, used to configure whether to search for focusable nodes among descendant nodes.
-        *     <br>When the value is **undefined**, the detailed parameters for next focus processing are not configured,
-        *     and the focus is not searched for in descendant nodes.
-        * @returns { T } Current object.
-        * @syscap SystemCapability.ArkUI.ArkUI.Full
-        * @stagemodelonly
-        * @crossplatform
-        * @form
-        * @atomicservice
-        * @since 26.0.0 dynamic
-        */
-  accessibilityNextFocusId(nextId: string, nextFocusParams : AccessibilityNextFocusParams | undefined): T;
-
-  /**
-   * Enable or disable specific smart gesture shortcuts, and set response priorities for them.
-   *
-   * @param { SmartGestureShortcutOptions } [options] - Options for configuring smart gesture shortcuts.
-   * @returns { T } return component instance who call the method.
+   * Specifies the next focus of a component during screen reader swipe focus traversal, and supports configuring
+   * detailed parameters.
+   * <br>Through the **AccessibilityNextFocusParams** parameter, you can configure whether to search for the focus
+   * in descendant nodes during accessibility next focus processing.
+   * @param { string } nextId - [Unique ID]{@link CommonMethod#id} of the next component to be focused. If the
+   *     unique ID has no corresponding component, the set accessibilityNextFocusId does not exist and the setting
+   *     is invalid.
+   * @param { AccessibilityNextFocusParams | undefined } nextFocusParams - Detailed parameters for accessibility next
+   *     focus processing, used to configure whether to search for focusable nodes among descendant nodes.
+   *     <br>When the value is **undefined**, the detailed parameters for next focus processing are not configured,
+   *     and the focus is not searched for in descendant nodes.
+   * @returns { T } Current object.
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
    * @crossplatform

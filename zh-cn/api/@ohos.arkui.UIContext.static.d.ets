@@ -4642,6 +4642,16 @@ export declare class UIContext {
   getWindowHeightBreakpoint(): HeightBreakpoint;
 
   /**
+   * 检查窗口信息是否已初始化。
+   *
+   * @returns { boolean } 有效的窗口宽高信息已初始化时，返回true；否则返回false。
+   * @syscap SystemCapability.ArkUI.ArkUI.Full
+   * @stagemodelonly
+   * @since 26.1.0 static
+   */
+  isWindowInfoInitialized(): boolean;
+
+  /**
    * 创建并弹出以bindSheetContent作为内容的半模态页面，使用Promise异步回调。通过该接口弹出的半模态页面样式完全按照bindSheetContent中设置的样式显示。
    *
    * > **说明：**
