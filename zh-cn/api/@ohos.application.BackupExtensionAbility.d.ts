@@ -161,14 +161,28 @@ declare class BackupExtensionAbility {
   getBackupInfo(): string;
 
   /**
-    * 返回应用执行备份或恢复业务的进度信息。
-    * 
-    * @returns { string } 应用处理数据的进度信息，返回值为JSON格式字符串。
-    * @syscap SystemCapability.FileManagement.StorageService.Backup
-    * @StageModelOnly
-    * @since 12 dynamic
-    * @since 23 static
-    */
+   * 返回应用执行备份或恢复业务的进度信息。
+   *
+   * @returns { string } 应用自定义进度信息的JSON格式字符串。
+   *     <br>**返回值示例**
+   *     <br>`{"progressInfo":[{"name":"test","processed":"25","total":"100","isPercentage":"true"}]}`
+   *     <br>**字段说明**
+   *     <br>推荐应用使用以下字段上报进度。框架不解析或校验这些字段。
+   *     示例中，`progressInfo`为数组，每个元素表示一个进度项，包含以下字段。
+   *     <br>`name`（string）：进度项名称，示例中为应用名称。
+   *     <br>`processed`（string）：已处理的数量，以数字字符串表示。
+   *     <br>`total`（string）：需要处理的总量，以数字字符串表示，与`processed`使用相同的计量单位。
+   *     <br>`isPercentage`（string，可选）：进度展示方式。取值为`"true"`时按百分比展示，
+   *     取值为`"false"`或省略时按数量展示。
+   *     <br>示例表示已处理100项中的25项，接收方可展示为25%。
+   *     <br>调用`JSON.stringify()`将进度对象转换为字符串后返回。框架将该字符串写入
+   *     `processResult.resultInfo`并上报，应用无需自行封装`processResult`。
+   *     返回空字符串`''`时，框架停止本次任务中对onProcess的后续调用。
+   * @syscap SystemCapability.FileManagement.StorageService.Backup
+   * @StageModelOnly
+   * @since 12 dynamic
+   * @since 23 static
+   */
   onProcess(): string;
   
   /**

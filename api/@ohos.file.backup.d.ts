@@ -453,13 +453,17 @@ declare namespace backup {
   type BundlePara = undefined | string;
 
   /**
-   * function that returns backup datasize by bundleName.
-   * Callback called when the backup_sa service return result information.
-   * The first return string parameter indicates the result of the bundle.
-   * 
+   * Called when the backup service reports application progress or a file processing error.
+   *
    * @typedef {function} OnProcess
-   * @param { string } bundleName - the bundleName that triggers the callback.
-   * @param { string } process - the process info of the bundle.
+   * @param { string } bundleName - Bundle name of the application.
+   * @param { string } process - A JSON string containing a top-level `processResult` object with the following fields.
+   *     <br>`timeInfo` (string): Timestamp of the report in seconds since the Unix epoch.
+   *     <br>`resultInfo` (string): For application progress, the original string returned by
+   *     `BackupExtensionAbility.onProcess`. When the application uses the example format, parse `resultInfo` again
+   *     to read the `progressInfo` array.
+   *     <br>`errorInfo` (object): For file processing errors, contains `errorCode` (string) and `errorMessage`
+   *     (string). The message may include a masked file path.
    * @syscap SystemCapability.FileManagement.StorageService.Backup
    * @systemapi
    * @stagemodelonly
@@ -704,11 +708,16 @@ declare namespace backup {
     onResultReport: OnResultReport;
 
     /**
-     * Callback called when the backup_sa service return result information.
-     * The first return string parameter indicates the result of the bundle.
+     * Called when the backup service reports application progress or a file processing error.
      *
-     * @param { string } bundleName the bundleName that triggers the callback.
-     * @param { string } process the process info of the bundle.
+     * @param { string } bundleName Bundle name of the application.
+     * @param { string } process A JSON string containing a top-level `processResult` object with the following fields.
+     *     <br>`timeInfo` (string): Timestamp of the report in seconds since the Unix epoch.
+     *     <br>`resultInfo` (string): For application progress, the original string returned by
+     *     `BackupExtensionAbility.onProcess`. When the application uses the example format, parse `resultInfo` again
+     *     to read the `progressInfo` array.
+     *     <br>`errorInfo` (object): For file processing errors, contains `errorCode` (string) and `errorMessage`
+     *     (string). The message may include a masked file path.
      * @throws { BusinessError } 202 - Permission verification failed,
      *     application which is not a system application uses system API.
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
@@ -729,8 +738,7 @@ declare namespace backup {
     onProcess(bundleName: string, process: string): void;
 
     /**
-     * Callback called when the backup_sa service return result information.
-     * The first return string parameter indicates the result of the bundle.
+     * Called when the backup service reports application progress or a file processing error.
      *
      * @type { OnProcess }
      * @throws { BusinessError } 202 - Permission verification failed,

@@ -172,15 +172,30 @@ declare class BackupExtensionAbility {
   getBackupInfo(): string;
 
   /**
-    * Callback to be called when getting backup/restore process info.
-    * Developer could override this method to provide the backup/restore process info.
-    * 
-    * @returns { string } Return the backup/restore process info.
-    * @syscap SystemCapability.FileManagement.StorageService.Backup
-    * @StageModelOnly
-    * @since 12 dynamic
-    * @since 23 static
-    */
+   * Callback to be called when getting backup/restore process info.
+   * Developer could override this method to provide the backup/restore process info.
+   *
+   * @returns { string } Application progress as a JSON string.
+   *     <br>**Example return value**
+   *     <br>`{"progressInfo":[{"name":"test","processed":"25","total":"100","isPercentage":"true"}]}`
+   *     <br>**Fields**
+   *     <br>The following fields are recommended for progress reports. The framework does not parse or validate them.
+   *     Each element of the `progressInfo` array represents one progress item.
+   *     <br>`name` (string): Name of the progress item. This example uses the application name.
+   *     <br>`processed` (string): Number of units processed, expressed as a numeric string.
+   *     <br>`total` (string): Total number of units to process, expressed as a numeric string in the same unit as
+   *     `processed`.
+   *     <br>`isPercentage` (string, optional): Use `"true"` to display a percentage. Use `"false"` or omit this field
+   *     to display counts.
+   *     <br>In this example, the application has processed 25 of 100 items. The recipient can display 25%.
+   *     <br>Use `JSON.stringify()` to serialize the progress object. The framework places the returned string in
+   *     `processResult.resultInfo`. The application does not need to construct `processResult`.
+   *     If you return an empty string (`''`), the framework stops calling `onProcess` for the current task.
+   * @syscap SystemCapability.FileManagement.StorageService.Backup
+   * @StageModelOnly
+   * @since 12 dynamic
+   * @since 23 static
+   */
   onProcess(): string;
   
   /**
