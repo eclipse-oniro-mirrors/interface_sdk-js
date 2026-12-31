@@ -188,7 +188,7 @@ declare namespace webview {
      */
     OFF = 0,
     /**
-     * 自动模式，用于解析的设定DNS服务器不可用时，可自动回落至系统DNS。
+     * 优先使用指定的HTTPDNS服务器解析域名。该服务器不可用时，自动回退到系统DNS。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice [since 11]
@@ -196,7 +196,7 @@ declare namespace webview {
      */
     AUTO = 1,
     /**
-     * 强制使用设定的HTTPDNS服务器进行域名解析。
+     * 仅使用指定的HTTPDNS服务器解析域名。该服务器不可用时，域名解析失败，不会回退到系统DNS。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice [since 11]
@@ -330,7 +330,7 @@ declare namespace webview {
    */
   enum WebHttpCookieSameSitePolicy {
     /**
-     * 允许在跨站请求中携带cookie，但必须同时设置secure属性。
+     * 允许在跨站请求中携带cookie，但必须同时设置secure属性；否则该cookie会被拒绝设置，且不会在请求中携带。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 dynamic
@@ -338,7 +338,7 @@ declare namespace webview {
     NONE = 0,
 
     /**
-     * 允许特定的跨站请求携带cookie，如某些get请求的导航场景。
+     * 允许在安全请求方法（如GET）的顶级导航跨站请求中携带cookie。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @since 23 dynamic
@@ -786,7 +786,9 @@ declare namespace webview {
      * 
      * true表示设置了该选项的scheme将作为标准scheme进行处理，false表示设置了该选项的scheme不作为标准scheme进行处理。
      * 
-     * 默认值：true。
+     * 默认值：false。
+     * 
+     * 当isStandard为true时，不应将isCspBypassing设置为true，否则可能无法按预期绕过CSP检查。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -799,7 +801,7 @@ declare namespace webview {
      * 
      * true表示设置了该选项的scheme将使用与“file”协议相同的安全规则来处理，false表示设置了该选项的scheme不使用与“file”协议相同的安全规则来处理。
      * 
-     * 默认值：true。
+     * 默认值：false。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -812,7 +814,7 @@ declare namespace webview {
      * 
      * true表示设置了该选项的scheme的内容只能从相同scheme的其他内容中显示或访问，false表示设置了该选项的scheme的内容允许从其他scheme的内容中显示或访问。
      * 
-     * 默认值：true。
+     * 默认值：false。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -821,10 +823,9 @@ declare namespace webview {
     isDisplayIsolated?: boolean;
 
     /**
-     * 设置了该选项的scheme是否将使用与应用于“https”的安全规则相同的安全规则来处理。true表示设置了该选项的scheme将使用与应用于“https”的安全规则相同的安全规则来处理，false表示设置了该选项的
-     * scheme不使用与应用于“https”的安全规则相同的安全规则来处理。
+     * 是否对该自定义协议应用与HTTPS相同的安全规则。true表示应用，false表示不应用。
      * 
-     * 默认值：true。
+     * 默认值：false。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -833,13 +834,13 @@ declare namespace webview {
     isSecure?: boolean;
 
     /**
-     * 设置了该选项的scheme可以绕过内容安全策略（CSP）检查。
+     * 是否允许该自定义协议绕过内容安全策略（CSP）检查。
      * 
-     * true表示设置了该选项的scheme可以绕过内容安全策略（CSP）检查，false表示设置了该选项的scheme不可以绕过内容安全策略（CSP）检查。
+     * true表示允许，false表示不允许。
      * 
-     * 默认值：true。
+     * 默认值：false。
      * 
-     * 当设置isStandard为true时，不应设置此值。若此时仍设置isCspBypassing为true，CSP检查绕过的行为可能不符合预期。
+     * 当isStandard为true时，不应设置此项。若仍将isCspBypassing设置为true，可能无法按预期绕过CSP检查。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -1079,7 +1080,7 @@ declare namespace webview {
     method: string;
 
     /**
-     * 请求的表单数据。
+     * POST请求的表单数据，采用`application/x-www-form-urlencoded`格式，例如`key1=value1&key2=value2`。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -2693,7 +2694,7 @@ declare namespace webview {
     historyUrl: string;
 
     /**
-     * 历史记录项的原始url地址。
+     * 历史记录项的原始URL地址，即导航初始请求的URL（若为空则回退为显示URL）。发生重定向时，historyRawUrl为重定向前的URL，historyUrl为重定向后的URL。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @crossplatform [since 11]
@@ -4063,13 +4064,15 @@ declare namespace webview {
      * > - 加载文字场景，需主动设置`<meta name="viewport" content="width=device-width, initial-scale=1.0" charset="utf-8">`避免文本字体大小不
      * > 一致。
      *
-     * @param { string } data - 按照"base64"或者"URL"编码后的一段字符串。
+     * @param { string } data - 待加载的数据。baseUrl和historyUrl同时为空时，可传入原始HTML或按"base64"/URL编码后的字符串；baseUrl或historyUrl非空时，可直接传入原始HTML字符串。
      * @param { string } mimeType - 媒体类型（MIME）。
-     * @param { string } encoding - 编码类型，具体为"base64"或者"URL"编码。
-     * @param { string } [baseUrl] - 指定的一个URL路径（"http"/"https"/"data"协议），并由Web组件赋值给`window.origin`。当加载大量html文件时，需设置为"
-     *     data"。
+     * @param { string } encoding - 数据的编码方式。baseUrl和historyUrl同时为空时，传入"base64"按Base64编码处理，其他取值不作为charset生效（data按原样拼接为data URL加载）；
+     *     baseUrl或historyUrl非空时，encoding作为charset值使用（如"UTF-8"），data可直接传入原始HTML，由Web组件转换为Base64格式的data URL后加载。
+     * @param { string } [baseUrl] - 用于解析相对路径的基础URL，支持"http"、"https"、"data"和"file"协议。当baseUrl不以"data:"开头时，Web组件据此确定`window.origin`
+     *     （传入"data:"协议时`window.origin`为"null"）。加载大量HTML文件时，需将baseUrl设置为"data"。加载沙箱中的图片时，可将baseUrl设置为图片所在目录的"file"协议URL，并开启fileAccess。
      *     <br>传入undefined或null会抛出异常错误码401。
-     * @param { string } [historyUrl] - 用作历史记录所使用的URL。非空时，历史记录以此URL进行管理。当baseUrl为空时，此属性无效。
+     * @param { string } [historyUrl] - 用作历史记录显示或跳转的URL。当baseUrl不以"data:"开头时（含baseUrl为空且historyUrl非空的场景），getUrl()返回该URL；
+     *     但getBackForwardEntries()历史记录项中的historyUrl和historyRawUrl仍为data URL。
      *     <br>传入undefined或null会抛出异常错误码401。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
@@ -4278,7 +4281,7 @@ declare namespace webview {
      * 
      * 前进或者后退页面时，直接使用已加载过的网页，无需重新加载网页。
      *
-     * @param { number } step - 需要前进或后退的步长。
+     * @param { number } step - 需要前进或后退的步长，正数代表前进，负数代表后退。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
@@ -4325,7 +4328,7 @@ declare namespace webview {
      *
      * @param { string } name - 要发送的消息名称。
      * @param { Array<WebMessagePort> } ports - 要发送的消息端口。
-     * @param { string } uri - 接收该消息的URI。
+     * @param { string } uri - 接收消息的网页来源，例如`https://www.example.com`。传入`*`表示不限制来源。为避免消息发送给非预期的页面，建议指定目标来源。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
      * @throws { BusinessError } 17100001 - Init error.
@@ -4350,7 +4353,7 @@ declare namespace webview {
     stop(): void;
 
     /**
-     * registerJavaScriptProxy提供了应用与Web组件加载的网页之间强大的交互能力。注入JavaScript对象到window对象中，并在window对象中调用该对象的方法。
+     * 将应用侧的JavaScript对象注册到网页的`window`对象上。网页可以通过注册的对象名调用应用侧提供的方法。
      * 
      * 示例请参考[前端页面调用应用侧函数](docroot://web/web-in-page-app-function-invoking.md)。
      * 
@@ -4366,8 +4369,7 @@ declare namespace webview {
      * >
      * > - 同步函数列表和异步函数列表不可同时为空，否则此次调用接口注册失败。
      * >
-     * > - 异步的作用在于：H5线程将异步JavaScript任务提交给ETS主线程后，无需等待任务执行完成并返回结果，H5线程即可继续执行后续任务。这在执行耗时较长的JavaScript任务或ETS线程较为拥堵的情况下，可以有效
-     * > 减少H5线程因JavaScript任务而被阻塞的情况。然而，异步JavaScript任务无法返回值，且任务执行的顺序无法保证，因此需要根据具体情境判断是否使用同步或异步方式。
+     * > - 调用异步方法时，网页线程将任务提交到应用主线程后即可继续执行，无需等待执行结果。异步方法无法返回结果，也不保证执行顺序。需要获取返回值或保证执行顺序时，请使用同步方法。
      * >
      * > - 注入的对象在页面下一次（重新）加载前不会出现在JavaScript中。
      *
@@ -4380,7 +4382,7 @@ declare namespace webview {
      *     <br>5. 方法的返回类型支持Promise，Promise的Callback不能有返回值。
      * @param { string } name - 注册对象的名称，与window中调用的对象名一致。注册后window对象可以通过此名字访问应用侧JavaScript对象。
      * @param { Array<string> } methodList - 参与注册的应用侧JavaScript对象的同步方法。
-     * @param { Array<string> } [asyncMethodList] - 参与注册的应用侧JavaScript对象的异步方法，默认为空。异步方法无法获取返回值。
+     * @param { Array<string> } [asyncMethodList] - 异步方法名列表，默认为空。网页无法获取异步方法的返回值。
      *     <br>传入undefined或null会抛出异常错误码401。 [since 12]
      * @param { string } [permission] - JSON字符串，默认为空，通过该字符串配置JSBridge的权限管控，可以定义object和method级别的URL白名单。
      *     <br>1. scheme（协议）和host（域名）参数不可为空，且host不支持通配符，只能填写完整的host。
@@ -4483,7 +4485,7 @@ declare namespace webview {
     searchNext(forward: boolean): void;
 
     /**
-     * 清除Web组件记录的SSL证书错误事件对应的用户操作行为。
+     * 清除Web组件记录的SSL证书错误处理决定。清除后，应用可在下次遇到相同证书错误时重新选择是否继续加载。
      *
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
@@ -4494,7 +4496,7 @@ declare namespace webview {
     clearSslCache(): void;
 
     /**
-     * 清除Web组件记录的客户端证书请求事件对应的用户操作行为。
+     * 清除Web组件记录的客户端证书选择。例如，切换账号后可调用此接口，以便下次收到客户端证书请求时重新选择证书。
      *
      * @throws { BusinessError } 17100001 - Init error.
      *     The WebviewController must be associated with a Web component.
@@ -4577,7 +4579,7 @@ declare namespace webview {
      * > - 多次调用runJavaScriptExt时，脚本按调用顺序依次执行，但Promise结果的返回顺序不保证与调用顺序一致。
      *
      * @param { string } script - JavaScript script. [since 10 - 11]
-     * @param { string | ArrayBuffer } script - JavaScript脚本。 [since 12]
+     * @param { string | ArrayBuffer } script - 要执行的JavaScript脚本。传入ArrayBuffer时，内容为脚本文本的字节数据，例如使用UTF-8编码的脚本文本。 [since 12]
      * @returns { Promise<JsMessageExt> } Promise实例，返回脚本执行的结果。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
@@ -4600,7 +4602,7 @@ declare namespace webview {
      * > - 多次调用runJavaScriptExt时，脚本按调用顺序依次执行，但回调结果的返回顺序不保证与调用顺序一致。
      *
      * @param { string } script - JavaScript script. [since 10 - 11]
-     * @param { string | ArrayBuffer } script - JavaScript脚本。 [since 12]
+     * @param { string | ArrayBuffer } script - 要执行的JavaScript脚本。传入ArrayBuffer时，内容为脚本文本的字节数据，例如使用UTF-8编码的脚本文本。 [since 12]
      * @param { AsyncCallback<JsMessageExt> } callback - 回调执行JavaScript脚本结果。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
@@ -4691,7 +4693,7 @@ declare namespace webview {
     pageDown(bottom: boolean): void;
 
     /**
-     * 获取当前页面的原始URL地址。
+     * 获取当前页面最初请求的URL。发生重定向时，该接口返回重定向前的URL，getUrl返回当前页面的URL。
      * 
      * 风险提示：如果想获取URL来做JavascriptProxy通信接口认证，请使用
      * [getLastJavascriptProxyCallingFrameUrl<sup>12+</sup>]{@link webview.WebviewController#getLastJavascriptProxyCallingFrameUrl}
@@ -4719,7 +4721,7 @@ declare namespace webview {
     getFavicon(): image.PixelMap;
 
     /**
-     * 设置JavaScript中的`window.navigator.onLine`属性。
+     * 设置网页通过`window.navigator.onLine`读取的在线状态。应用可将自行检测的网络状态通知网页。该接口不会改变设备的实际网络连接。
      *
      * @param { boolean } enable - 设置JavaScript中的`window.navigator.onLine`属性。
      *     <br>true表示设置JavaScript中的`window.navigator.onLine`属性为true，false表示设置JavaScript中的`window.navigator.onLine`属性为
@@ -5823,7 +5825,7 @@ declare namespace webview {
      *
      * @param { string } url - 本地JavaScript文件对应的网络地址，即业务网页请求该文件的服务器版本时使用的网络地址。网络地址仅支持http或https协议，长度不超过2048。如果该网络地址对应的缓存
      *     失效，则业务网页将通过网络请求对应的资源。
-     * @param { string | Uint8Array } script - 本地JavaScript的文本内容。内容不能为空。
+     * @param { string | Uint8Array } script - 待预编译的JavaScript脚本内容。传入Uint8Array时不能为空，内容为脚本文本的字节数据（例如使用UTF-8编码）；传入string时不校验是否为空。
      * @param { CacheOptions } cacheOptions - 用于控制字节码缓存更新。
      * @returns { Promise<number> } 生成字节码缓存的错误码，0表示无错误，-1表示内部错误。
      * @throws { BusinessError } 401 - Invalid input parameter.
@@ -5841,7 +5843,7 @@ declare namespace webview {
      *
      * @param { string } hostName - 要添加DNS记录的主机域名。
      * @param { string } address - 主机域名解析地址（支持IPv4，IPv6）。
-     * @param { number } aliveTime - 缓存有效时间（秒）。
+     * @param { number } aliveTime - DNS缓存的有效时间，单位为秒，取值为正整数。
      * @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.
      *     <br>2. Incorrect parameter types. 3.Parameter verification failed.
      * @syscap SystemCapability.Web.Webview.Core
@@ -5977,7 +5979,7 @@ declare namespace webview {
      * | scheme | string | 否 | 可选参数，不设置即不匹配该项，支持协议：http、https。 |
      * | host | string | 是 | 必选参数，精准匹配，即URL的host字段和规则字段完全一致才会放行，
      * 可允许同一host多条规则同时生效。 |
-     * | port | number | 否 | 可选字段，不设置即不匹配该项。 |
+     * | port | number | 否 | 端口号，取值范围为0到65535。未设置时，不校验端口号。 |
      * | path | string | 否 | 可选字段，不设置即不匹配该项，匹配方式为前缀匹配，
      * 以"pathA/pathB/pathC"为例：pathA/pathB/pathC三级目录下全部允许访问，
      * 其中pathC必须是完整的目录名或者文件名，不允许部分匹配。 |
@@ -6027,7 +6029,7 @@ declare namespace webview {
      * 例如`**.example.com`，或者`*ww.example.com`是不支持的。<br/>5. 通配符不能用在IP地址的匹配上。
      * 例如`127.0.0.*`无法匹配`127.0.0.1`。<br/>6. 如果是非ASCII的host（例如中文域名等），需要提前进行
      * IDN转换。 |
-     * | port | number | 否 | 可选字段，不设置即不匹配该项。 |
+     * | port | number | 否 | 端口号，取值范围为0到65535。未设置时，不校验端口号。 |
      * | path | string | 否 | 可选字段，不设置即不匹配该项。<br/>当supportWildcard为false时，匹配方式为前缀匹配，
      * 以`pathA/pathB/pathC`为例：`pathA/pathB/pathC`三级目录下全部允许访问，其中pathC必须是完整的目录名
      * 或者文件名，不支持部分匹配。<br/>当supportWildcard为true时，允许使用通配符\*进行任意字符串匹配，
@@ -7071,7 +7073,7 @@ declare namespace webview {
    */
   enum WebDownloadErrorCode {
     /**
-     * 未知的错误。
+     * 未知的下载错误。请检查下载任务的状态和失败时的日志。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7080,7 +7082,7 @@ declare namespace webview {
     ERROR_UNKNOWN = 0,
 
     /**
-     * 常规文件操作失败。
+     * 文件操作失败。请检查下载路径是否有效，以及目标文件能否创建或写入。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7089,7 +7091,7 @@ declare namespace webview {
     FILE_FAILED = 1,
 
     /**
-     * 没有权限访问文件。
+     * 没有权限访问文件（受安全限制）。请检查目标文件或目录的访问权限及安全限制。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7152,7 +7154,7 @@ declare namespace webview {
     FILE_TOO_SHORT = 13,
 
     /**
-     * 哈希不匹配。
+     * 断点续传时，已下载的部分文件哈希值与预期值不一致。请删除已有部分文件后重新下载。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7170,7 +7172,7 @@ declare namespace webview {
     FILE_SAME_AS_SOURCE = 15,
 
     /**
-     * 一般网络错误。
+     * 一般网络错误。请检查网络连接状态后重试下载。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -7215,7 +7217,7 @@ declare namespace webview {
     NETWORK_INVALID_REQUEST = 24,
 
     /**
-     * 服务器返回了一个一般性错误。
+     * 服务器返回了一般性错误，表示下载操作失败。请检查服务器返回的HTTP响应状态码和错误信息。
      *
      * @syscap SystemCapability.Web.Webview.Core
      * @atomicservice
@@ -10342,7 +10344,7 @@ declare namespace webview {
   /**
    * 页面跳转类型枚举。`PageTransition`值由两部分组成：
    *
-   * **核心类型**（低字节，取值 0–10）：表示主要的导航原因，如
+   * **核心类型**（低字节，本枚举已定义的取值为0、1、3、4、6、7、8；底层取值范围为0-10）：表示主要的导航原因，如
    * {@link LINK}、{@link TYPED}、{@link FORM_SUBMIT}、{@link RELOAD}、{@link AUTO_SUBFRAME}等。
    * 每次导航有且仅有一个核心类型。
    *
