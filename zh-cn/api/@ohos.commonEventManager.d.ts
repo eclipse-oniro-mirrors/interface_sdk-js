@@ -2876,6 +2876,8 @@ declare namespace commonEventManager {
      * 表示VPN连接状态的公共事件。
      *
      * 当VPN连接或者断开时会发送此公共事件。
+     * 
+     * 要订阅此事件，您的应用必须具备ohos.permission.GET_NETWORK_INFO权限
      *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi
