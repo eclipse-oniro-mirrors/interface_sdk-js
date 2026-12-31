@@ -607,7 +607,7 @@ declare namespace avSession {
    * @param { 'sessionCreate' } type - Registration Type, 'sessionCreate'
    * @param { function } callback - Used to handle ('sessionCreate' command)
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -637,7 +637,7 @@ declare namespace avSession {
    * @param { 'sessionDestroy' } type - Registration Type, 'sessionDestroy'
    * @param { function } callback - Used to handle ('sessionDestroy' command)
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -667,7 +667,7 @@ declare namespace avSession {
    * @param { 'topSessionChange' } type - Registration Type, top priority session change, 'topSessionChange'
    * @param { function } callback - Used to handle ('topSessionChange' command)
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -697,7 +697,7 @@ declare namespace avSession {
    * @param { 'sessionCreate' } type - Registration Type, session creation, 'sessionCreate'
    * @param { function } callback - Used to unregister listener for ('sessionCreate') command
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -757,7 +757,7 @@ declare namespace avSession {
    * @param { 'sessionDestroy' } type - Registration Type, session deletion, 'sessionDestroy'
    * @param { function } callback - Used to unregister listener for ('sessionDestroy') command
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -787,7 +787,7 @@ declare namespace avSession {
    * @param { 'topSessionChange' } type - Registration Type, top priority session change, 'topSessionChange'
    * @param { function } callback - Used to unregister listener for ('topSessionChange') command
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -817,7 +817,7 @@ declare namespace avSession {
    * @param { 'sessionServiceDie' } type - Registration Type, 'sessionServiceDie'
    * @param { function } callback - Used to handle ('sessionServiceDie') command.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -846,7 +846,7 @@ declare namespace avSession {
    * @param { 'sessionServiceDie' } type - Registration Type, 'sessionServiceDie'
    * @param { function } callback -  Used to unregister listener for ('sessionServiceDie') command.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1299,8 +1299,10 @@ declare namespace avSession {
    * @param { 'deviceAvailable' } type Registration Type
    * @param { function } callback Used to returns the device info
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1324,8 +1326,10 @@ declare namespace avSession {
    * @param { 'deviceAvailable' } type Registration Type
    * @param { function } callback Used to returns the device info
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 10 dynamic
@@ -1349,8 +1353,10 @@ declare namespace avSession {
    * @param { 'deviceOffline' } type - Registration Type
    * @param { function } callback - Used to returns the device info
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 11 dynamic
@@ -1374,8 +1380,10 @@ declare namespace avSession {
    * @param { 'deviceOffline' } type - Registration Type
    * @param { function } callback - Used to returns the device info
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types.
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
    * @systemapi
    * @since 11 dynamic
@@ -1400,7 +1408,8 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @param { AsyncCallback<AVCastController> } callback - async callback for the AVCastController.
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
@@ -1421,7 +1430,8 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @param { AsyncCallback<AVCastController | undefined> } callback - async callback for the AVCastController.
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
@@ -1438,7 +1448,8 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @returns { Promise<AVCastController> } Promise for the AVCastController
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
@@ -1459,7 +1470,8 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @returns { Promise<AVCastController | undefined> } Promise for the AVCastController
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
@@ -1476,10 +1488,13 @@ declare namespace avSession {
    * @param { SessionToken } session Specifies the sessionId which is to be casted.
    * @param { OutputDeviceInfo } device Specifies the device to cast.
    * @param { AsyncCallback<void> } callback A callback instance used to return when start casting.
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600108 - Device connecting failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1496,10 +1511,13 @@ declare namespace avSession {
    * @param { SessionToken } session Specifies the sessionId which is to be casted.
    * @param { OutputDeviceInfo } device Specifies the device to cast.
    * @returns { Promise<void> } Promise for the result
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-   *     2.Incorrect parameter types. 3.Parameter verification failed.
+   * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+   *     <br>1. Mandatory parameters are left unspecified;
+   *     <br>2. Incorrect parameter types;
+   *     <br>3. Parameter verification failed.parameter check failed.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600108 - Device connecting failed.
    * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -1609,7 +1627,7 @@ declare namespace avSession {
    * @param { 'deviceLogEvent' } type - Command to register 'deviceLogEvent'.
    * @param { Callback<DeviceLogEventCode> } callback - Used to handle ('deviceLogEvent') command
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1640,7 +1658,7 @@ declare namespace avSession {
    * @param { 'deviceLogEvent' } type - Command to register 'deviceLogEvent'.
    * @param { Callback<DeviceLogEventCode> } callback - Used to handle ('deviceLogEvent') command
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1935,7 +1953,7 @@ declare namespace avSession {
      * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
-     *     <br>3. Parameter verification failed.parameter check failed. 3.Parameter verification failed.
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -1952,7 +1970,7 @@ declare namespace avSession {
      * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
-     *     <br>3. Parameter verification failed.parameter check failed. 3.Parameter verification failed.
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2074,7 +2092,7 @@ declare namespace avSession {
      * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
-     *     <br>3. Parameter verification failed.parameter check failed. 3.Parameter verification failed.
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2106,7 +2124,7 @@ declare namespace avSession {
      * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
-     *     <br>3. Parameter verification failed.parameter check failed. 3.Parameter verification failed.
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @syscap SystemCapability.Multimedia.AVSession.Core
@@ -2577,7 +2595,7 @@ declare namespace avSession {
      *
      * @param { 'play' } type - Command to register 'play'.
      * @param { function } callback - Used to handle ('play') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2612,7 +2630,7 @@ declare namespace avSession {
      *
      * @param { 'pause' } type - Command to register 'pause'.
      * @param { function } callback - Used to handle ('pause') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2650,7 +2668,7 @@ declare namespace avSession {
      *
      * @param { 'stop' } type - Command to register 'stop'.
      * @param { function } callback - Used to handle ('stop') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2688,7 +2706,7 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - Command to register 'playNext'.
      * @param { function } callback - Used to handle ('playNext') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2723,7 +2741,7 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - Command to register 'playPrevious'.
      * @param { function } callback - Used to handle ('playPrevious') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2759,7 +2777,7 @@ declare namespace avSession {
      *
      * @param { 'fastForward' } type - Command to register 'fastForward'.
      * @param { function } callback - Callback used to return the result. The **time** parameter in the callback indicates the time to seek to, in seconds.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2795,7 +2813,7 @@ declare namespace avSession {
      *
      * @param { 'rewind' } type - Command to register 'rewind'.
      * @param { function } callback - Used to handle ('rewind') command, described by milliseconds.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2827,7 +2845,7 @@ declare namespace avSession {
      *
      * @param { 'play' } type - Command to register 'play'.
      * @param { function } callback - Used to handle ('play') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2858,7 +2876,7 @@ declare namespace avSession {
      *
      * @param { 'pause' } type - Command to register 'pause'.
      * @param { function } callback - Used to handle ('pause') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2888,7 +2906,7 @@ declare namespace avSession {
      *
      * @param { 'stop' } type - Command to register 'stop'.
      * @param { function } callback - Used to handle ('stop') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2918,7 +2936,7 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - Command to register 'playNext'.
      * @param { function } callback - Used to handle ('playNext') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2949,7 +2967,7 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - Command to register 'playPrevious'.
      * @param { function } callback - Used to handle ('playPrevious') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2980,7 +2998,7 @@ declare namespace avSession {
      *
      * @param { 'fastForward' } type - Command to register 'fastForward'.
      * @param { function } callback - Used to handle ('fastForward') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3011,7 +3029,7 @@ declare namespace avSession {
      *
      * @param { 'rewind' } type - Command to register 'rewind'.
      * @param { function } callback - Used to handle ('rewind') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3046,7 +3064,7 @@ declare namespace avSession {
      *
      * @param { 'playFromAssetId' } type - Command to register 'playFromAssetId'.
      * @param { function } callback - Used to handle ('playFromAssetId') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3065,7 +3083,7 @@ declare namespace avSession {
      *
      * @param { 'playFromAssetId' } type - Command to register 'playFromAssetId'.
      * @param { function } callback - Used to handle ('playFromAssetId') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3133,7 +3151,7 @@ declare namespace avSession {
      *
      * @param { 'seek' } type - Registration Type 'seek'
      * @param { function } callback - Used to handle seek command.The callback provides the seek time(ms)
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3162,7 +3180,7 @@ declare namespace avSession {
      *
      * @param { 'seek' } type - Registration Type 'seek'
      * @param { function } callback - Used to handle seek command.The callback provides the seek time(ms)
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3190,7 +3208,7 @@ declare namespace avSession {
      *
      * @param { 'setSpeed' } type - Registration Type 'setSpeed'
      * @param { function } callback - Used to handle setSpeed command.The callback provides the speed value
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3218,7 +3236,7 @@ declare namespace avSession {
      *
      * @param { 'setSpeed' } type - Registration Type 'setSpeed'
      * @param { function } callback - Used to handle setSpeed command.The callback provides the speed value
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3246,7 +3264,7 @@ declare namespace avSession {
      *
      * @param { 'setLoopMode' } type - Registration Type 'setLoopMode'
      * @param { function } callback - Used to handle setLoopMode command.The callback provides the {@link LoopMode}
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3275,7 +3293,7 @@ declare namespace avSession {
      *
      * @param { 'setLoopMode' } type - Registration Type 'setLoopMode'
      * @param { function } callback - Used to handle setLoopMode command.The callback provides the {@link LoopMode}
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3359,7 +3377,7 @@ declare namespace avSession {
      * @param { 'toggleFavorite' } type - Registration Type 'toggleFavorite'
      * @param { function } callback - Used to handle toggleFavorite command.The callback provides
      *     the assetId for which the favorite status needs to be switched.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3389,7 +3407,7 @@ declare namespace avSession {
      * @param { 'toggleFavorite' } type - Registration Type 'toggleFavorite'
      * @param { function } callback - Used to handle toggleFavorite command.The callback provides
      *     the assetId for which the favorite status needs to be switched.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3418,7 +3436,7 @@ declare namespace avSession {
      *
      * @param { 'handleKeyEvent' } type - Registration Type 'handleKeyEvent'
      * @param { function } callback - Used to handle key events.The callback provides the KeyEvent
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3446,7 +3464,7 @@ declare namespace avSession {
      *
      * @param { 'handleKeyEvent' } type - Registration Type 'handleKeyEvent'
      * @param { function } callback - Used to handle key events.The callback provides the KeyEvent
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3476,7 +3494,7 @@ declare namespace avSession {
      * @param { function } callback - Used to handle output device changed.
      *     The callback provide the new device info {@link OutputDeviceInfo} and related connection state {@link
      *     ConnectionState}.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3508,7 +3526,7 @@ declare namespace avSession {
      * @param { function } callback - Used to handle output device changed.
      *     The callback provide the new device info {@link OutputDeviceInfo} and related connection state {@link
      *     ConnectionState}.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3539,7 +3557,7 @@ declare namespace avSession {
      * @param { 'commonCommand' } type - Registration Type 'commonCommand'
      * @param { function } callback - Used to handle event when the common command is received
      *     The callback provide the command name and command args
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3570,7 +3588,7 @@ declare namespace avSession {
      * @param { 'commonCommand' } type - Registration Type 'commonCommand'
      * @param { function } callback - Used to cancel a specific listener
      *     The callback provide the command name and command args
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3601,7 +3619,7 @@ declare namespace avSession {
      * @param { 'skipToQueueItem' } type - Registration Type 'skipToQueueItem'
      * @param { function } callback - Used to handle the item to be played.
      *     The callback provide the new device info {@link OutputDeviceInfo}
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3631,7 +3649,7 @@ declare namespace avSession {
      * @param { 'skipToQueueItem' } type - Registration Type 'skipToQueueItem'
      * @param { function } callback - Used to handle the item to be played.
      *     The callback provide the new device info {@link OutputDeviceInfo}
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3662,7 +3680,7 @@ declare namespace avSession {
      *
      * @param { 'answer' } type - Command to register 'answer'.
      * @param { Callback<void> } callback - Used to handle ('answer') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3692,7 +3710,7 @@ declare namespace avSession {
      *
      * @param { 'answer' } type - Command to register 'answer'.
      * @param { Callback<void> } [callback] - Used to handle ('answer') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3722,7 +3740,7 @@ declare namespace avSession {
      *
      * @param { 'hangUp' } type - Command to register 'hangUp'.
      * @param { Callback<void> } callback - Used to handle ('hangUp') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3752,7 +3770,7 @@ declare namespace avSession {
      *
      * @param { 'hangUp' } type - Command to register 'hangUp'.
      * @param { Callback<void> } [callback] - Used to handle ('hangUp') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3782,7 +3800,7 @@ declare namespace avSession {
      *
      * @param { 'toggleCallMute' } type - Command to register 'toggleCallMute'.
      * @param { Callback<void> } callback - Used to handle ('toggleCallMute') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3812,7 +3830,7 @@ declare namespace avSession {
      *
      * @param { 'toggleCallMute' } type - Command to register 'toggleCallMute'.
      * @param { Callback<void> } [callback] - Used to handle ('toggleCallMute') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3840,7 +3858,7 @@ declare namespace avSession {
      *
      * @param { 'castDisplayChange' } type - Type of the 'castDisplayChange' to listen for.
      * @param { Callback<CastDisplayInfo> } callback - Callback used to return cast display information.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3868,7 +3886,7 @@ declare namespace avSession {
      *
      * @param { 'castDisplayChange' } type - Type of the 'castDisplayChange' to listen for.
      * @param { Callback<CastDisplayInfo> } [callback] - Callback used to return cast display information.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4317,8 +4335,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4332,8 +4352,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4348,8 +4370,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @param { AsyncCallback<void> } callback - The asyncCallback triggered when the command is executed successfully
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4363,8 +4387,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item media item info.
      * @returns { Promise<void> } Promise used to return the result.
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4499,7 +4525,7 @@ declare namespace avSession {
      *     about
      * @param { function } callback - The callback used to handle playback state changed event.
      *     The callback function provides the {@link AVPlaybackState} parameter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4542,7 +4568,7 @@ declare namespace avSession {
      * @param { 'playbackStateChange' } type
      * @param { function } callback - The callback used to handle playback state changed event.
      *     The callback function provides the {@link AVPlaybackState} parameter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4569,7 +4595,7 @@ declare namespace avSession {
      *
      * @param { 'mediaItemChange' } type Type of the playback event to listen for.
      * @param { Callback<AVQueueItem> } callback Callback used to listen for current item changed.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4594,7 +4620,7 @@ declare namespace avSession {
      * Unregister listener for current media item playback events.
      *
      * @param { 'mediaItemChange' } type Type of the playback event to listen for.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4620,7 +4646,7 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - Type of the 'playNext' event to listen for.
      * @param { Callback<void> } callback - Used to handle 'playNext' command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4647,7 +4673,7 @@ declare namespace avSession {
      * When canceling the callback, need to update the supported commands list.
      *
      * @param { 'playNext' } type - Type of the 'playNext' event to listen for.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4674,7 +4700,7 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - Type of the 'playPrevious' to listen for.
      * @param { Callback<void> } callback - Used to handle 'playPrevious' command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4701,7 +4727,7 @@ declare namespace avSession {
      * When canceling the callback, need to update the supported commands list.
      *
      * @param { 'playPrevious' } type - Type of the 'playPrevious' to listen for.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4728,7 +4754,7 @@ declare namespace avSession {
      *
      * @param { 'requestPlay' } type - Type of the 'requestPlay' to listen for.
      * @param { Callback<AVQueueItem> } callback - Used to handle 'requestPlay' command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4754,7 +4780,7 @@ declare namespace avSession {
      *
      * @param { 'requestPlay' } type - Type of the 'requestPlay' to listen for.
      * @param { Callback<AVQueueItem> } [callback] - Used to handle 'requestPlay' command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4780,7 +4806,7 @@ declare namespace avSession {
      *
      * @param { 'endOfStream' } type - Type of the 'endOfStream' to listen for.
      * @param { Callback<void> } callback - Used to handle 'endOfStream' command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4806,7 +4832,7 @@ declare namespace avSession {
      *
      * @param { 'endOfStream' } type - Type of the 'endOfStream' to listen for.
      * @param { Callback<void> } [callback] - Used to handle 'endOfStream' command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4831,7 +4857,7 @@ declare namespace avSession {
      *
      * @param { 'seekDone' } type - Type of the 'seekDone' to listen for.
      * @param { Callback<int> } callback - Callback used to listen for the playback seekDone event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4856,7 +4882,7 @@ declare namespace avSession {
      * Unregister listens for playback events.
      *
      * @param { 'seekDone' } type - Type of the 'seekDone' to listen for.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4882,7 +4908,7 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { Callback<Array<AVCastControlCommandType>> } callback - The callback used to handle the changes.
      *     The callback function provides an array of AVCastControlCommandType.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4912,7 +4938,7 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { Callback<Array<AVCastControlCommandType>> } [callback] - The callback used to handle the changes.
      *     The callback function provides an array of AVCastControlCommandType.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4941,7 +4967,7 @@ declare namespace avSession {
      *
      * @param { 'videoSizeChange' } type - Type of the 'videoSizeChange' to listen for.
      * @param { function } callback - Callback used to return video size.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4965,7 +4991,7 @@ declare namespace avSession {
      * Unregister listener for video size change event, used at remote side.
      *
      * @param { 'videoSizeChange' } type - Type of the 'videoSizeChange' to listen for.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4989,7 +5015,7 @@ declare namespace avSession {
      *
      * @param { 'error' } type Type of the 'error' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the playback error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5026,7 +5052,7 @@ declare namespace avSession {
      * Unregister listens for playback error events.
      *
      * @param { 'error' } type Type of the 'error' to listen for.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5063,7 +5089,7 @@ declare namespace avSession {
      *
      * @param { 'castControlGenericError' } type Type of the 'castControlGenericError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5119,7 +5145,7 @@ declare namespace avSession {
      *
      * @param { 'castControlGenericError' } type Type of the 'castControlGenericError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5143,7 +5169,7 @@ declare namespace avSession {
      *
      * @param { 'castControlIoError' } type Type of the 'castControlIoError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5205,7 +5231,7 @@ declare namespace avSession {
      *
      * @param { 'castControlIoError' } type Type of the 'castControlIoError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5229,7 +5255,7 @@ declare namespace avSession {
      *
      * @param { 'castControlParsingError' } type Type of the 'castControlParsingError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5267,7 +5293,7 @@ declare namespace avSession {
      *
      * @param { 'castControlParsingError' } type Type of the 'castControlParsingError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5291,7 +5317,7 @@ declare namespace avSession {
      *
      * @param { 'castControlDecodingError' } type Type of the 'castControlDecodingError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5327,7 +5353,7 @@ declare namespace avSession {
      *
      * @param { 'castControlDecodingError' } type Type of the 'castControlDecodingError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5351,7 +5377,7 @@ declare namespace avSession {
      *
      * @param { 'castControlAudioRendererError' } type Type of the 'castControlAudioRendererError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5381,7 +5407,7 @@ declare namespace avSession {
      *
      * @param { 'castControlAudioRendererError' } type Type of the 'castControlAudioRendererError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5405,7 +5431,7 @@ declare namespace avSession {
      *
      * @param { 'castControlDrmError' } type Type of the 'castControlDrmError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5449,7 +5475,7 @@ declare namespace avSession {
      *
      * @param { 'castControlDrmError' } type Type of the 'castControlDrmError' to listen for.
      * @param { ErrorCallback } callback Callback used to listen for the cast control error event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5473,7 +5499,7 @@ declare namespace avSession {
      *
      * @param { 'keyRequest' } type - Type of the 'keyRequest' to listen for.
      * @param { KeyRequestCallback } callback - Callback used to request drm key.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5499,7 +5525,7 @@ declare namespace avSession {
      *
      * @param { 'keyRequest' } type - Type of the 'keyRequest' to listen for.
      * @param { KeyRequestCallback } callback - Callback used to request drm key.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5609,7 +5635,7 @@ declare namespace avSession {
      * The constructor used to create a AVCastPickerHelper object.
      *
      * @param { Context } context - represents the context.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5669,7 +5695,7 @@ declare namespace avSession {
      *
      * @param { 'pickerStateChange' } type - 'pickerStateChange'
      * @param { Callback<AVCastPickerState> } callback - The callback used to handle picker state changed event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5695,7 +5721,7 @@ declare namespace avSession {
      *
      * @param { 'pickerStateChange' } type - 'pickerStateChange'
      * @param { Callback<AVCastPickerState> } [callback] - The callback used to handle picker state changed event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -8646,7 +8672,7 @@ declare namespace avSession {
      * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
-     *     <br>3. Parameter verification failed.parameter check failed. 3.Parameter verification failed.
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8679,7 +8705,7 @@ declare namespace avSession {
      * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
-     *     <br>3. Parameter verification failed.parameter check failed. 3.Parameter verification failed.
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws { BusinessError } 6600101 - Session service exception.
      * @throws { BusinessError } 6600102 - The session does not exist.
      * @throws { BusinessError } 6600103 - The session controller does not exist.
@@ -8917,7 +8943,7 @@ declare namespace avSession {
      * @param { function } callback - The callback used to handle metadata changed event.
      *     The callback function provides the {@link AVMetadata} parameter.
      *     It only contains the properties set in the filter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -8964,7 +8990,7 @@ declare namespace avSession {
      * @param { function } callback - The callback used to handle metadata changed event.
      *     The callback function provides the {@link AVMetadata} parameter.
      *     It only contains the properties set in the filter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -8998,7 +9024,7 @@ declare namespace avSession {
      *     that you cared about
      * @param { function } callback - The callback used to handle playback state changed event.
      *     The callback function provides the {@link AVPlaybackState} parameter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9043,7 +9069,7 @@ declare namespace avSession {
      * @param { 'playbackStateChange' } type
      * @param { function } callback - The callback used to handle playback state changed event.
      *     The callback function provides the {@link AVPlaybackState} parameter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9076,7 +9102,7 @@ declare namespace avSession {
      * @param { Callback<CallMetadata> } callback - The callback used to handle call metadata changed event.
      *     The callback function provides the {@link CallMetadata} parameter.
      *     It only contains the properties set in the filter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9123,7 +9149,7 @@ declare namespace avSession {
      * @param { Callback<CallMetadata> } callback - The callback used to handle call metadata changed event.
      *     The callback function provides the {@link CallMetadata} parameter.
      *     It only contains the properties set in the filter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9155,7 +9181,7 @@ declare namespace avSession {
      * @param { Array<keyof AVCallState> | 'all' } filter - The properties of {@link AVCallState} that you cared about
      * @param { Callback<AVCallState> } callback - The callback used to handle call state changed event.
      *     The callback function provides the {@link AVCallState} parameter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9199,7 +9225,7 @@ declare namespace avSession {
      * @param { 'callStateChange' } type - 'callStateChange'
      * @param { Callback<AVCallState> } callback - The callback used to handle call state changed event.
      *     The callback function provides the {@link AVCallState} parameter.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9228,7 +9254,7 @@ declare namespace avSession {
      *
      * @param { 'sessionDestroy' } type
      * @param { function } callback - The callback used to handle current session destroyed event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9257,7 +9283,7 @@ declare namespace avSession {
      *
      * @param { 'sessionDestroy' } type - 'sessionDestroy'
      * @param { function } callback - The callback used to handle current session destroyed event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9287,7 +9313,7 @@ declare namespace avSession {
      * @param { 'activeStateChange' } type - 'activeStateChange'
      * @param { function } callback - The callback used to handle the active state of this session changed event.
      *     The callback function provides the changed session state.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9319,7 +9345,7 @@ declare namespace avSession {
      * @param { 'activeStateChange' } type - 'activeStateChange'
      * @param { function } callback - The callback used to handle the active state of this session changed event.
      *     The callback function provides the changed session state.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9351,7 +9377,7 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { function } callback - The callback used to handle the changes.
      *     The callback function provides an array of AVControlCommandType.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9382,7 +9408,7 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { function } callback - The callback used to handle the changes.
      *     The callback function provides an array of AVControlCommandType.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9414,7 +9440,7 @@ declare namespace avSession {
      * @param { function } callback - Used to handle output device changed.
      *     The callback provide the new device info {@link OutputDeviceInfo} and related connection state {@link
      *     ConnectionState}.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9446,7 +9472,7 @@ declare namespace avSession {
      * @param { function } callback - Used to handle output device changed.
      *     The callback provide the new device info {@link OutputDeviceInfo} and related connection state {@link
      *     ConnectionState}.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9477,7 +9503,7 @@ declare namespace avSession {
      * @param { 'sessionEvent' } type - 'sessionEvent'
      * @param { function } callback - The callback used to handle session event changed event.
      *     The callback function provides the event string and key-value pair parameters.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9508,7 +9534,7 @@ declare namespace avSession {
      * @param { 'sessionEvent' } type - 'sessionEvent'
      * @param { function } callback - Used to cancel a specific listener
      *     The callback function provides the event string and key-value pair parameters.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9539,7 +9565,7 @@ declare namespace avSession {
      * @param { 'queueItemsChange' } type - Registration Type 'queueItemsChange'
      * @param { function } callback - Used to handle playlist changed.
      *     The callback provides the new array of AVQueueItem {@link AVQueueItem}
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9569,7 +9595,7 @@ declare namespace avSession {
      * @param { 'queueItemsChange' } type - Registration Type 'queueItemsChange'
      * @param { function } callback - Used to handle playlist changed.
      *     The callback provides the new array of AVQueueItem {@link AVQueueItem}
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9600,7 +9626,7 @@ declare namespace avSession {
      * @param { 'queueTitleChange' } type - Registration Type 'queueTitleChange'
      * @param { function } callback - Used to handle name of playlist changed.
      *     The callback provides the new name.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9630,7 +9656,7 @@ declare namespace avSession {
      * @param { 'queueTitleChange' } type - Registration Type 'queueTitleChange'
      * @param { function } callback - Used to handle name of playlist changed.
      *     The callback provides the new name.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9660,7 +9686,7 @@ declare namespace avSession {
      * @param { 'extrasChange' } type - Registration Type 'extrasChange'
      * @param { function } callback - Used to handle custom media packets changed.
      *     The callback provides the new media packets.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9691,7 +9717,7 @@ declare namespace avSession {
      * @param { 'extrasChange' } type - Registration Type 'extrasChange'
      * @param { function } callback - Used to handle custom media packets changed.
      *     The callback provides the new media packets.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.

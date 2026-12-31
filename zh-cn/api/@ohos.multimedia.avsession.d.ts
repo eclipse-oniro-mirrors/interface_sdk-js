@@ -611,7 +611,7 @@ declare namespace avSession {
    * @param { 'sessionCreate' } type - 事件回调类型，支持的事件是'sessionCreate'：会话创建事件，检测到会话创建时触发。
    * @param { function } callback - 回调函数。参数为会话相关描述。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -641,7 +641,7 @@ declare namespace avSession {
    * @param { 'sessionDestroy' } type - 事件回调类型，支持的事件是`'sessionDestroy'`：会话销毁事件，检测到会话销毁时触发。
    * @param { function } callback - 回调函数。参数为会话相关描述。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -670,7 +670,7 @@ declare namespace avSession {
    * @param { 'topSessionChange' } type - 事件回调类型，支持的事件是 `'topSessionChange'`：最新播放会话的变化事件，检测到最新的会话改变时触发。
    * @param { function } callback - 回调函数。参数为会话相关描述。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -700,7 +700,7 @@ declare namespace avSession {
    * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为会话相关描述，为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -761,7 +761,7 @@ declare namespace avSession {
    * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为会话相关描述，为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -791,7 +791,7 @@ declare namespace avSession {
    * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为会话相关描述，为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -820,7 +820,7 @@ declare namespace avSession {
    * @param { 'sessionServiceDie' } type - 事件回调类型，支持事件`'sessionServiceDie'`：会话服务死亡事件，检测到会话的服务死亡时触发。
    * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则返回错误对象。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -849,7 +849,7 @@ declare namespace avSession {
    * @param { function } callback -  回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
    *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的服务死亡监听。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1300,7 +1300,7 @@ declare namespace avSession {
    * @param { 'deviceAvailable' } type 事件回调类型，支持事件`'deviceAvailable'`，有设备被发现时触发回调。
    * @param { function } callback 回调函数。当监听事件注册成功，err为undefined，否则返回错误对象。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1326,7 +1326,7 @@ declare namespace avSession {
    * @param { 'deviceAvailable' } type 事件回调类型，支持事件`'deviceAvailable'`：设备发现回调。
    * @param { function } callback 用于返回设备信息。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1352,7 +1352,7 @@ declare namespace avSession {
    * @param { 'deviceOffline' } type - 事件回调类型，支持事件`'deviceOffline'`，有设备下线时触发回调。
    * @param { function } callback - 回调函数，参数deviceId是设备的ID。当监听事件注册成功，err为undefined，否则返回错误对象。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1379,7 +1379,7 @@ declare namespace avSession {
    * @param { function } callback - 回调函数，参数deviceId是设备的ID。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的
    *     事件监听。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws {BusinessError} 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1407,7 +1407,8 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId 用于指定要获取的投播控制器的sessionId。
    * @param { AsyncCallback<AVCastController> } callback - 回调函数，返回投播控制器实例。
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
@@ -1427,7 +1428,8 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @param { AsyncCallback<AVCastController | undefined> } callback - async callback for the AVCastController.
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
@@ -1445,7 +1447,8 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId 用于指定要获取的投播控制器的sessionId。
    * @returns { Promise<AVCastController> } Promise对象。返回投播控制器实例。
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
@@ -1465,7 +1468,8 @@ declare namespace avSession {
    * @permission ohos.permission.MANAGE_MEDIA_RESOURCES
    * @param { string } sessionId Specifies the sessionId to get controller.
    * @returns { Promise<AVCastController | undefined> } Promise for the AVCastController
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws { BusinessError } 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
    * @throws {BusinessError} 6600101 - Session service exception.
    * @throws {BusinessError} 6600102 - The session does not exist.
@@ -1482,9 +1486,10 @@ declare namespace avSession {
    * @param { SessionToken } session 会话令牌。SessionToken表示单个token。
    * @param { OutputDeviceInfo } device 设备相关信息。
    * @param { AsyncCallback<void> } callback 回调函数。当命令发送成功并启动投播，err为undefined，否则返回错误对象。
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1504,9 +1509,10 @@ declare namespace avSession {
    * @param { SessionToken } session 会话令牌。SessionToken表示单个token。
    * @param { OutputDeviceInfo } device 设备相关信息。
    * @returns { Promise<void> } Promise对象。当命令发送成功并启动投播，无返回结果，否则返回错误对象。
-   * @throws {BusinessError} 201 - permission denied.
+   * @throws {BusinessError} 201 - Permission verification failed.
+   *     The application does not have the permission required to call the API.
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1616,7 +1622,7 @@ declare namespace avSession {
    * @param { 'deviceLogEvent' } type - 事件回调类型，支持事件`'deviceLogEvent'`。
    * @param { Callback<DeviceLogEventCode> } callback - 回调函数，参数DeviceLogEventCode是当前设备日志返回值。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -1647,7 +1653,7 @@ declare namespace avSession {
    * @param { Callback<DeviceLogEventCode> } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关
    *     会话的事件监听。
    * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
-   * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+   * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
    *     <br>1. Mandatory parameters are left unspecified;
    *     <br>2. Incorrect parameter types;
    *     <br>3. Parameter verification failed.parameter check failed.
@@ -2593,7 +2599,7 @@ declare namespace avSession {
      *
      * @param { 'play' } type - 事件回调类型，支持的事件为`'play'`，当播放命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2626,7 +2632,7 @@ declare namespace avSession {
      *
      * @param { 'pause' } type - 事件回调类型，支持的事件为`'pause'`，当暂停命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2660,7 +2666,7 @@ declare namespace avSession {
      *
      * @param { 'stop' } type - 事件回调类型，支持的事件是`'stop'`，当停止命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2694,7 +2700,7 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - 事件回调类型，支持的事件是`'playNext'`，当播放下一首命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2727,7 +2733,7 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - 事件回调类型，支持的事件是`'playPrevious'`，当播放上一首命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2761,7 +2767,7 @@ declare namespace avSession {
      *
      * @param { 'fastForward' } type - 事件回调类型，支持的事件是 `'fastForward'`，当快进命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。参数time是时间节点，单位为秒。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2794,7 +2800,7 @@ declare namespace avSession {
      *
      * @param { 'rewind' } type - 事件回调类型，支持的事件是`'rewind'`，当快退命令被发送到会话时，触发该事件回调。
      * @param { function } callback - 回调函数。参数time是时间节点，单位为秒。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2826,7 +2832,7 @@ declare namespace avSession {
      * @param { 'play' } type - 关闭对应的监听事件，支持的事件是`'play'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2859,7 +2865,7 @@ declare namespace avSession {
      * @param { 'pause' } type - 关闭对应的监听事件，支持的事件是`'pause'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2888,7 +2894,7 @@ declare namespace avSession {
      * @param { 'stop' } type - 关闭对应的监听事件，支持的事件是`'stop'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2917,7 +2923,7 @@ declare namespace avSession {
      * @param { 'playNext' } type - 关闭对应的监听事件，支持的事件是 `'playNext'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2950,7 +2956,7 @@ declare namespace avSession {
      * @param { 'playPrevious' } type - 关闭对应的监听事件，支持的事件是`'playPrevious'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -2983,7 +2989,7 @@ declare namespace avSession {
      * @param { 'fastForward' } type - 关闭对应的监听事件，支持的事件是`'fastForward'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3016,7 +3022,7 @@ declare namespace avSession {
      * @param { 'rewind' } type - 关闭对应的监听事件，支持的事件是`'rewind'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3054,7 +3060,7 @@ declare namespace avSession {
      *
      * @param { 'playFromAssetId' } type - 事件回调类型，支持的事件是`'playFromAssetId'`，当媒体ID播放时，触发该事件回调。
      * @param { function } callback - 回调函数。参数assetId是媒体ID。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3080,7 +3086,7 @@ declare namespace avSession {
      * @param { 'playFromAssetId' } type - 关闭对应的监听事件，支持的事件是`'playFromAssetId'`。
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。参数assetId是媒体ID。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3150,7 +3156,7 @@ declare namespace avSession {
      *
      * @param { 'seek' } type - 事件回调类型，支持事件`'seek'`：当跳转节点命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数time是时间节点，单位为毫秒。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3180,7 +3186,7 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数time是时间节点，单位为毫秒。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3209,7 +3215,7 @@ declare namespace avSession {
      *
      * @param { 'setSpeed' } type - 事件回调类型，支持事件`'setSpeed'`：当设置播放速率的命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数speed是播放倍速。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3238,7 +3244,7 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数speed是播放倍速。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3267,7 +3273,7 @@ declare namespace avSession {
      *
      * @param { 'setLoopMode' } type - 事件回调类型，支持事件`'setLoopMode'`：当设置循环模式的命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数mode是循环模式。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3296,7 +3302,7 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数mode是循环模式。
      *     <br>- 当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>- 该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3378,7 +3384,7 @@ declare namespace avSession {
      *
      * @param { 'toggleFavorite' } type - 事件回调类型，支持事件`'toggleFavorite'`：当是否收藏的命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数assetId是媒体ID。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3408,7 +3414,7 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数assetId是媒体ID。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3438,7 +3444,7 @@ declare namespace avSession {
      *
      * @param { 'handleKeyEvent' } type - 事件回调类型，支持事件`'handleKeyEvent'`：当按键事件被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数event是按键事件。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3467,7 +3473,7 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数event是按键事件。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3498,7 +3504,7 @@ declare namespace avSession {
      * @param { 'outputDeviceChange' } type - 事件回调类型，支持事件`'outputDeviceChange'`：当播放设备变化时，触发该事件。
      * @param { function } callback - 回调函数，参数device是设备相关信息。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3529,7 +3535,7 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数device是设备相关信息。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3562,7 +3568,7 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，command为变化的自定义控制命令名，args为自定义控制命令的参数，参数内容与
      *     [sendCommonCommand]{@link avSession.AVSessionController.sendCommonCommand(command: string, args: {[key: string]: Object})}
      *     方法设置的参数内容完全一致。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3592,7 +3598,7 @@ declare namespace avSession {
      * @param { 'commonCommand' } type - 取消对应的监听事件，支持事件`'commonCommand'`。
      * @param { function } callback - 回调函数，参数command是变化的自定义控制命令名，args为自定义控制命令的参数。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有对command事件的监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3623,7 +3629,7 @@ declare namespace avSession {
      *
      * @param { 'skipToQueueItem' } type - 事件回调类型，支持事件`'skipToQueueItem'`：当播放列表选中单项的命令被发送到会话时，触发该事件。
      * @param { function } callback - 回调函数。参数itemId是选中的播放列表项的ID。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3653,7 +3659,7 @@ declare namespace avSession {
      * @param { function } callback - 回调函数，参数itemId是播放列表单项ID。
      *     <br>当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3683,7 +3689,7 @@ declare namespace avSession {
      *
      * @param { 'answer' } type - 事件回调类型，支持事件`'answer'`：当通话接听时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3712,7 +3718,7 @@ declare namespace avSession {
      *
      * @param { 'answer' } type - 关闭对应的监听事件，支持的事件是`'answer'`。
      * @param { Callback<void> } [callback] - Used to handle ('answer') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3741,7 +3747,7 @@ declare namespace avSession {
      *
      * @param { 'hangUp' } type - 事件回调类型，支持事件`'hangUp'`：当通话挂断时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3770,7 +3776,7 @@ declare namespace avSession {
      *
      * @param { 'hangUp' } type - 关闭对应的监听事件，支持的事件是`'hangUp'`。
      * @param { Callback<void> } [callback] - Used to handle ('hangUp') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3799,7 +3805,7 @@ declare namespace avSession {
      *
      * @param { 'toggleCallMute' } type - 事件回调类型，支持事件`'toggleCallMute'`：当通话静音或解除静音时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3828,7 +3834,7 @@ declare namespace avSession {
      *
      * @param { 'toggleCallMute' } type - 关闭对应的监听事件，支持的事件是`'toggleCallMute'`。
      * @param { Callback<void> } [callback] - Used to handle ('toggleCallMute') command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3857,7 +3863,7 @@ declare namespace avSession {
      *
      * @param { 'castDisplayChange' } type - 事件回调类型，支持事件`'castDisplayChange'`：当扩展屏投播显示设备变化时触发事件。
      * @param { Callback<CastDisplayInfo> } callback - 回调函数。参数是扩展屏投播显示设备信息。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -3884,7 +3890,7 @@ declare namespace avSession {
      *
      * @param { 'castDisplayChange' } type - 关闭对应的监听事件，支持的事件是`'castDisplayChange'`。
      * @param { Callback<CastDisplayInfo> } [callback] - Callback used to return cast display information.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4336,8 +4342,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item 播放列表中单项的相关属性。
      * @param { AsyncCallback<void> } callback - 回调函数。当命令发送成功，err为undefined，否则返回错误对象。
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4357,8 +4365,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item 播放列表中单项的相关属性。
      * @returns { Promise<void> } Promise对象。当命令发送成功，无返回结果，否则返回错误对象。
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4373,8 +4383,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item 播放列表中单项的相关属性。
      * @param { AsyncCallback<void> } callback - 回调函数。当命令发送成功，err为undefined，否则返回错误对象。
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4388,8 +4400,10 @@ declare namespace avSession {
      *
      * @param { AVQueueItem } item 播放列表中单项的相关属性。
      * @returns { Promise<void> } Promise对象。当命令发送成功，无返回结果，否则返回错误对象。
-     * @throws {BusinessError} 401 - parameter check failed. 1.Mandatory parameters are left unspecified.
-     *     2.Parameter verification failed.
+     * @throws {BusinessError} 401 - [Async]Parameter error. Possible causes:
+     *     <br>1. Mandatory parameters are left unspecified;
+     *     <br>2. Incorrect parameter types;
+     *     <br>3. Parameter verification failed.parameter check failed.
      * @throws {BusinessError} 6600101 - Session service exception.
      * @throws {BusinessError} 6600109 - The remote connection is not established.
      * @syscap SystemCapability.Multimedia.AVSession.AVCast
@@ -4523,7 +4537,7 @@ declare namespace avSession {
      * @param { Array<keyof AVPlaybackState> | 'all' } filter - 'all'表示关注播放状态所有字段变化；Array<keyof AVPlaybackState>表示关注
      *     Array中的字段变化。
      * @param { function } callback - 回调函数，参数state是变化后的播放状态。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4564,7 +4578,7 @@ declare namespace avSession {
      * @param { 'playbackStateChange' } type
      * @param { function } callback - 回调函数，参数state是变化后的播放状态。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4592,7 +4606,7 @@ declare namespace avSession {
      *
      * @param { 'mediaItemChange' } type 事件回调类型，支持事件`'mediaItemChange'`：当播放的媒体内容变化时，触发该事件。
      * @param { Callback<AVQueueItem> } callback 回调函数，参数AVQueueItem是当前正在播放的媒体内容。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4616,7 +4630,7 @@ declare namespace avSession {
      * 取消设置投播当前播放媒体内容事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'mediaItemChange' } type 取消对应的监听事件，支持事件`'mediaItemChange'`。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4642,7 +4656,7 @@ declare namespace avSession {
      *
      * @param { 'playNext' } type - 事件回调类型，支持事件`'playNext'`：当播放下一首状态变化时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4667,7 +4681,7 @@ declare namespace avSession {
      * 取消设置播放下一首资源事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'playNext' } type - 取消对应的监听事件，支持事件`'playNext'`。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4694,7 +4708,7 @@ declare namespace avSession {
      *
      * @param { 'playPrevious' } type - 事件回调类型，支持事件`'playPrevious'`：当播放上一首状态变化时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4719,7 +4733,7 @@ declare namespace avSession {
      * 取消设置播放上一首资源事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'playPrevious' } type - 取消对应的监听事件，支持事件`'playPrevious'`。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4746,7 +4760,7 @@ declare namespace avSession {
      *
      * @param { 'requestPlay' } type - 事件回调类型，支持事件`'requestPlay'`：当请求播放状态变化时，触发该事件。
      * @param { Callback<AVQueueItem> } callback - 回调函数，参数AVQueueItem是当前正在播放的媒体内容。当监听事件注册成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4771,7 +4785,7 @@ declare namespace avSession {
      *
      * @param { 'requestPlay' } type - 取消对应的监听事件，支持事件`'requestPlay'`。
      * @param { Callback<AVQueueItem> } [callback] - Used to handle 'requestPlay' command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4797,7 +4811,7 @@ declare namespace avSession {
      *
      * @param { 'endOfStream' } type - 事件回调类型，支持事件`'endOfStream'`：当资源播放结束时，触发该事件。
      * @param { Callback<void> } callback - 回调函数。当监听事件注册成功，err为undefined，否则返回错误对象。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4822,7 +4836,7 @@ declare namespace avSession {
      *
      * @param { 'endOfStream' } type - 取消对应的监听事件，支持事件`'endOfStream'`。
      * @param { Callback<void> } [callback] - Used to handle 'endOfStream' command
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4848,7 +4862,7 @@ declare namespace avSession {
      *
      * @param { 'seekDone' } type - 事件回调类型，支持事件`'seekDone'`：当seek结束时，触发该事件。
      * @param { Callback<int> } callback - 回调函数，返回seek后播放的位置。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4872,7 +4886,7 @@ declare namespace avSession {
      * 取消设置seek结束事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'seekDone' } type - 取消对应的监听事件，支持事件`'seekDone'`。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4898,7 +4912,7 @@ declare namespace avSession {
      *
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { Callback<Array<AVCastControlCommandType>> } callback - 回调函数。参数commands是有效命令的集合。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4927,7 +4941,7 @@ declare namespace avSession {
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { Callback<Array<AVCastControlCommandType>> } [callback] - The callback used to handle the changes.
      * The callback function provides an array of AVCastControlCommandType.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4957,7 +4971,7 @@ declare namespace avSession {
      *
      * @param { 'videoSizeChange' } type - 事件回调类型，支持事件`'videoSizeChange'`：当检测到会话的合法命令发生改变时，触发该事件。
      * @param { function } callback - 回调函数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -4980,7 +4994,7 @@ declare namespace avSession {
      * 取消视频尺寸事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'videoSizeChange' } type - 事件回调类型，支持事件`'videoSizeChange'`：当检测到会话的合法命令发生改变时，触发该事件。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5005,7 +5019,7 @@ declare namespace avSession {
      *
      * @param { 'error' } type 错误事件回调类型，支持的事件：'error'，用户操作和系统都会触发此事件。
      * @param { ErrorCallback } callback 错误事件回调方法：远端播放过程中发生的错误，会提供错误码ID和错误信息。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5041,7 +5055,7 @@ declare namespace avSession {
      * 取消播放的错误事件监听。指定callback，可取消对应监听；未指定callback，取消所有事件监听。
      *
      * @param { 'error' } type 错误事件回调类型，取消注册的事件：'error'。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5079,7 +5093,7 @@ declare namespace avSession {
      *
      * @param { 'castControlGenericError' } type 错误事件回调类型，支持的事件：'castControlGenericError'。
      * @param { ErrorCallback } callback 投播通用错误事件回调方法。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5134,7 +5148,7 @@ declare namespace avSession {
      *
      * @param { 'castControlGenericError' } type 取消对应的监听事件，支持的事件是'castControlGenericError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5159,7 +5173,7 @@ declare namespace avSession {
      *
      * @param { 'castControlIoError' } type 错误事件回调类型，支持的事件：'castControlIoError'。
      * @param { ErrorCallback } callback 投播输入/输出的错误事件回调方法。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5220,7 +5234,7 @@ declare namespace avSession {
      *
      * @param { 'castControlIoError' } type 取消对应的监听事件，支持的事件是'castControlIoError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5245,7 +5259,7 @@ declare namespace avSession {
      *
      * @param { 'castControlParsingError' } type 错误事件回调类型，支持的事件：'castControlParsingError'。
      * @param { ErrorCallback } callback 投播解析的错误事件回调方法。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5282,7 +5296,7 @@ declare namespace avSession {
      *
      * @param { 'castControlParsingError' } type 取消对应的监听事件，支持的事件是'castControlParsingError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5307,7 +5321,7 @@ declare namespace avSession {
      *
      * @param { 'castControlDecodingError' } type 错误事件回调类型，支持的事件：'castControlDecodingError'。
      * @param { ErrorCallback } callback 投播解码的错误事件回调方法。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5342,7 +5356,7 @@ declare namespace avSession {
      *
      * @param { 'castControlDecodingError' } type 取消对应的监听事件，支持的事件是'castControlDecodingError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5367,7 +5381,7 @@ declare namespace avSession {
      *
      * @param { 'castControlAudioRendererError' } type 错误事件回调类型，支持的事件：'castControlAudioRendererError'。
      * @param { ErrorCallback } callback 投播音频渲染器的错误事件回调方法。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5396,7 +5410,7 @@ declare namespace avSession {
      *
      * @param { 'castControlAudioRendererError' } type 取消对应的监听事件，支持的事件是'castControlAudioRendererError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5421,7 +5435,7 @@ declare namespace avSession {
      *
      * @param { 'castControlDrmError' } type 错误事件回调类型，支持的事件：'castControlDrmError'。
      * @param { ErrorCallback } callback 投播drm的错误事件回调方法。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5464,7 +5478,7 @@ declare namespace avSession {
      *
      * @param { 'castControlDrmError' } type 取消对应的监听事件，支持的事件是'castControlDrmError'。
      * @param { ErrorCallback } callback 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5489,7 +5503,7 @@ declare namespace avSession {
      *
      * @param { 'keyRequest' } type - 事件回调类型，支持事件`'keyRequest'`：当DRM资源播放需要许可证时，触发该事件。
      * @param { KeyRequestCallback } callback - 回调函数，媒体资源及许可证请求数据。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5514,7 +5528,7 @@ declare namespace avSession {
      *
      * @param { 'keyRequest' } type - 取消对应的监听事件，支持的事件是`'keyRequest'`。
      * @param { KeyRequestCallback } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5629,7 +5643,7 @@ declare namespace avSession {
      * 创建AVCastPickerHelper对象，获取context请参考[getHostContext]{@link @ohos.arkui.UIContext:UIContext.getHostContext}。
      *
      * @param { Context } context - 应用上下文（仅支持[UIAbilityContext]{@link ./application/UIAbilityContext:UIAbilityContext}）。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5688,7 +5702,7 @@ declare namespace avSession {
      *
      * @param { 'pickerStateChange' } type - 'pickerStateChange'
      * @param { Callback<AVCastPickerState> } callback - 回调函数，参数state是变化后的半模态窗口状态。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -5714,7 +5728,7 @@ declare namespace avSession {
      *
      * @param { 'pickerStateChange' } type - 'pickerStateChange'
      * @param { Callback<AVCastPickerState> } [callback] - The callback used to handle picker state changed event.
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9037,7 +9051,7 @@ declare namespace avSession {
      * @param { 'metadataChange' } type
      * @param { Array<keyof AVMetadata> | 'all' } filter - 'all'表示关注元数据所有字段变化；Array<keyof AVMetadata>表示关注Array中的字段变化。
      * @param { function } callback - 回调函数，参数data是需要更新的元数据。只包含需要更新的元数据属性，不代表当前全量的元数据。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9081,7 +9095,7 @@ declare namespace avSession {
      * @param { 'metadataChange' } type
      * @param { function } callback - 回调函数，参数data是需要更新的元数据。只包含需要更新的元数据属性，并不代表当前全量的元数据。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9115,7 +9129,7 @@ declare namespace avSession {
      * @param { Array<keyof AVPlaybackState> | 'all' } filter - 'all'表示关注播放状态所有字段更新。
      *     <br>Array<keyof AVPlaybackstate> 表示关注Array中的字段更新。
      * @param { function } callback - 回调函数，参数state是需要更新的播放状态。只包含需要更新的播放状态属性，并不代表当前全量的播放状态。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9158,7 +9172,7 @@ declare namespace avSession {
      * @param { 'playbackStateChange' } type
      * @param { function } callback - 回调函数，参数state是需要更新的播放状态。只包含需要更新的播放状态属性，并不代表当前全量的播放状态。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9191,7 +9205,7 @@ declare namespace avSession {
      * @param { Array<keyof CallMetadata> | 'all' } filter - 'all'表示关注通话元数据所有字段变化；Array<keyof CallMetadata> 表示关注Array中的字
      *     段变化。| 'all'。
      * @param { Callback<CallMetadata> } callback - 回调函数，参数callmetadata是变化后的通话元数据。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9235,7 +9249,7 @@ declare namespace avSession {
      * @param { 'callMetadataChange' } type - 'callMetadataChange'
      * @param { Callback<CallMetadata> } callback - 回调函数，参数calldata是变化后的通话原数据。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9268,7 +9282,7 @@ declare namespace avSession {
      * @param { Array<keyof AVCallState> | 'all' } filter - 'all' 表示关注通话状态所有字段变化；Array<keyof AVCallState>表示关注Array中的字段变
      *     化。| 'all'。
      * @param { Callback<AVCallState> } callback - 回调函数，参数callstate是变化后的通话状态。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9310,7 +9324,7 @@ declare namespace avSession {
      * @param { 'callStateChange' } type - 'callStateChange'
      * @param { Callback<AVCallState> } callback - 回调函数，参数callstate是变化后的通话状态。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9340,7 +9354,7 @@ declare namespace avSession {
      *
      * @param { 'sessionDestroy' } type
      * @param { function } callback - 回调函数。当监听事件注册成功，err为undefined，否则为错误对象。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9369,7 +9383,7 @@ declare namespace avSession {
      * @param { 'sessionDestroy' } type - 'sessionDestroy'
      * @param { function } callback - 回调函数。当监听事件取消成功，err为undefined，否则返回错误对象。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9399,7 +9413,7 @@ declare namespace avSession {
      *
      * @param { 事件回调类型，支持事件`'activeStateChange'`：当检测到会话的激活状态发生改变时，触发该事件。 } type - 事件回调类型，支持事件`'activeStateChange'`：当检测到会话的激活状态发生改变时，触发该事件。
      * @param { function } callback - 回调函数。参数isActive表示会话是否被激活。true表示被激活，false表示禁用。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9429,7 +9443,7 @@ declare namespace avSession {
      * @param { 'activeStateChange' } type - 'activeStateChange'
      * @param { function } callback - 回调函数。参数isActive表示会话是否被激活。true表示被激活，false表示禁用。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9460,7 +9474,7 @@ declare namespace avSession {
      *
      * @param { 'validCommandChange' } type - 'validCommandChange'
      * @param { function } callback - 回调函数。参数commands是有效命令的集合。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9490,7 +9504,7 @@ declare namespace avSession {
      * @param { 取消对应的监听事件，支持事件`'validCommandChange'`。 } type - 取消对应的监听事件，支持事件`'validCommandChange'`。
      * @param { function } callback - 回调函数。参数commands是有效命令的集合。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9521,7 +9535,7 @@ declare namespace avSession {
      *
      * @param { 'outputDeviceChange' } type - 事件回调类型，支持事件为`'outputDeviceChange'`：当播放设备变化时，触发该事件）。
      * @param { function } callback - 回调函数，参数device是设备相关信息。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9551,7 +9565,7 @@ declare namespace avSession {
      * @param { 'outputDeviceChange' } type - 取消对应的监听事件，支持事件`'outputDeviceChange'`。
      * @param { function } callback - 回调函数，参数device是设备相关信息。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9582,7 +9596,7 @@ declare namespace avSession {
      *
      * @param { 'sessionEvent' } type - 'sessionEvent'
      * @param { function } callback - 回调函数，sessionEvent为变化的会话事件名，args为事件的参数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9611,7 +9625,7 @@ declare namespace avSession {
      *
      * @param { 取消对应的监听事件，支持事件`'sessionEvent'`。 } type - 取消对应的监听事件，支持事件`'sessionEvent'`。
      * @param { function } callback - 回调函数，参数sessionEvent是变化的事件名，args为事件的参数。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9642,7 +9656,7 @@ declare namespace avSession {
      *
      * @param { 'queueItemsChange' } type - 事件回调类型，支持事件`'queueItemsChange'`：当session修改播放列表时，触发该事件。
      * @param { function } callback - 回调函数，items为变化的播放列表。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9671,7 +9685,7 @@ declare namespace avSession {
      * @param { 'queueItemsChange' } type - 取消对应的监听事件，支持事件`'queueItemsChange'`。
      * @param { function } callback - 回调函数，参数items是变化的播放列表。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9700,7 +9714,7 @@ declare namespace avSession {
      *
      * @param { 'queueTitleChange' } type - 事件回调类型，支持事件`'queueTitleChange'`：当session修改播放列表名称时，触发该事件。
      * @param { function } callback - 回调函数，title为变化的播放列表名称。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9729,7 +9743,7 @@ declare namespace avSession {
      * @param { 'queueTitleChange' } type - 取消对应的监听事件，支持事件`'queueTitleChange'`。
      * @param { function } callback - 回调函数，参数items是变化的播放列表名称。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消所有相关会话的事件监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9757,7 +9771,7 @@ declare namespace avSession {
      *
      * @param { 'extrasChange' } type - 事件回调类型，支持事件`'extrasChange'`：当媒体提供方设置自定义媒体数据包时，触发该事件。
      * @param { function } callback - 回调函数，extras为媒体提供方新设置的自定义媒体数据包，该自定义媒体数据包与dispatchSessionEvent方法设置的数据包完全一致。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
@@ -9787,7 +9801,7 @@ declare namespace avSession {
      * @param { 'extrasChange' } type - 取消对应的监听事件，支持事件`'extrasChange'`。
      * @param { function } callback - 注册监听事件时的回调函数。
      *     <br>该参数为可选参数，若不填写该参数，则认为取消会话所有与此事件相关的监听。
-     * @throws { BusinessError } 401 - [Async]Parameter error. Possible causes:
+     * @throws { BusinessError } 401 - [Sync]Parameter error. Possible causes:
      *     <br>1. Mandatory parameters are left unspecified;
      *     <br>2. Incorrect parameter types;
      *     <br>3. Parameter verification failed.parameter check failed.
