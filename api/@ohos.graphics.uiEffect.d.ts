@@ -38,6 +38,11 @@ import { LinearGradientBlurOptions } from '@ohos.arkui.component';
  * - [Filter]{@link uiEffect.Filter}: Used to add specified Filter effects to a component.
  * - [VisualEffect]{@link uiEffect.VisualEffect}: Used to add specified VisualEffect effects to a component.
  *
+ * > **NOTE**
+ * >
+ * > The APIs of this module all rely on existing content on the canvas for rendering.
+ * > If used in conjunction with APIs that have offscreen capabilities (such as the offscreen mode of [blendMode<sup>11+</sup>]{@link @global:CommonMethod#blendMode(value: BlendMode, type?: BlendApplyType)}), unexpected effects may occur.
+ *
  * @syscap SystemCapability.Graphics.Drawing
  * @form [since 22]
  * @since 12 dynamic
