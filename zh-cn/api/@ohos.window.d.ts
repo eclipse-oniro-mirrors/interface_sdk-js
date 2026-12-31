@@ -9428,8 +9428,8 @@ declare namespace window {
      * 开启主窗口或子窗口关闭事件的监听。此监听仅能通过系统提供的窗口标题栏关闭按键触发，其余关闭窗口的方式不触发回调。
      * 
      * 该接口触发的回调函数是异步执行。子窗口的同步关闭事件监听参考
-     * [on('subWindowClose')]{@link window.Window.on(type: 'subWindowClose', callback: Callback<void>)}方法。主窗口的同步关闭事件监听参考
-     * [on('windowStageClose')]{@link window.WindowStage.on(type: 'windowStageClose', callback: Callback<void>)}方法。
+     * [on('subWindowClose')]{@link @ohos.window:window.Window.on(type: 'subWindowClose', callback: Callback<void>)}方法。主窗口的同步关闭事件监听参考
+     * [on('windowStageClose')]{@link @ohos.window:window.WindowStage.on(eventType: 'windowStageClose', callback: Callback<void>)}方法。
      *
      * @param { 'windowWillClose' } type - 监听事件，固定为'windowWillClose'，即窗口关闭事件。
      * @param { Callback<void, Promise<boolean>> } callback - 回调函数。当点击窗口系统提供的右上角关闭按钮事件发生时的回调。该回调函数不返回任何参数。回调函数内部逻辑需要有
