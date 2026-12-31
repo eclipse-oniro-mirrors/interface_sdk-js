@@ -3092,6 +3092,8 @@ declare namespace commonEventManager {
      * Indicates the common event that the VPN connection status has changed.
      *
      * This common event is sent when a VPN connection is established or disconnected.
+     * 
+     * To subscribe to this common event, your application must have the ohos.permission.GET_NETWORK_INFO permission.
      *
      * @syscap SystemCapability.Notification.CommonEvent
      * @systemapi
