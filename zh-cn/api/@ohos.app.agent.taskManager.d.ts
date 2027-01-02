@@ -80,6 +80,25 @@ declare namespace taskManager {
    * @since 26.1.0 dynamic&static
    */
   function finishTask(taskId: string): Promise<void>;
+
+  /**
+   * 根据指定的任务ID，取消归因于该任务的所有执行中操作（例如通过insightIntentDriver.execute发起的意图执行或CLI调用）。
+   * **取消传递与收敛**：取消信号会通过各执行任务既有的取消通道下发。实现方会收到取消监听器回调（取消原因为**USER_CANCELLED**），
+   * 或观察到isCancelled()/isExecutionCancelled()变为true，随后执行操作会在系统宽限期内完成收敛。
+   * **任务与进程边界**：调用本接口不会结束任务本身，任务将持续存活直至调用finishTask或由系统自动结束；本接口也不会终止归因于该
+   * 任务的进程，进程生命周期仍由finishTask负责管控。
+   * **无在途任务处理**：若当前任务下没有正在执行的操作，接口返回的Promise会直接兑现。
+   *
+   * @param { string } taskId - 任务 ID。
+   * @returns { Promise<void> } Promise对象，无返回结果。
+   * @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API.
+   * @throws { BusinessError } 16000302 - Task not found.
+   * @syscap SystemCapability.Ability.AgentRuntime.Core
+   * @systemapi
+   * @stagemodelonly
+   * @since 26.1.0 dynamic&static
+   */
+  function cancelTask(taskId: string): Promise<void>;
 }
 
 export default taskManager;
