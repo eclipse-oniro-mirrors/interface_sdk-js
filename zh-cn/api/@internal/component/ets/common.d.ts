@@ -3869,7 +3869,8 @@ declare enum AccessibilityRoleType {
 declare type AccessibilityFocusCallback = (isFocus: boolean) => void;
 
 /**
- * 辅助功能操作类型的枚举
+ * 定义组件当前触发的无障碍控制操作类型。
+ *
  * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -3904,7 +3905,8 @@ declare enum AccessibilityAction {
 }
 
 /**
- * intercept action的枚举
+ * 定义AccessibilityActionInterceptCallback的无障碍控制操作拦截结果。
+ *
  * @enum { number }
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @stagemodelonly
@@ -21986,6 +21988,10 @@ declare class CommonMethod<T> {
   /**
    * 开启无障碍模式后，单指触摸绑定了该回调且可被无障碍聚焦的组件时，触发该回调。
    *
+   * > **说明：**
+   * >
+   * > 本接口与onAccessibilityHoverTransparent为互补关系：onAccessibilityHover处理可被无障碍识别为可聚焦组件的悬浮事件（回调参数为AccessibilityHoverEvent）；onAccessibilityHoverTransparent处理无法被无障碍识别为可聚焦组件的触摸事件（回调参数为TouchEvent）。同一组件同一时刻仅会触发其中一个回调。若需同时监听两类组件，可将两个接口分别绑定到不同组件上。该接口不支持在attributeModifier中调用。
+   *
    * @param { AccessibilityCallback } callback - 提供开启无障碍模式后的无障碍悬浮回调事件，当单指触摸绑定该回调的可被无障碍识别为可聚焦的组件时触发该回调。
    * @returns { T } 返回当前组件。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -22001,6 +22007,10 @@ declare class CommonMethod<T> {
    * 不支持触摸位置位于以下组件区域内的场景，包括[UIExtension]{@link @global:UIExtension}、[Web]{@link @global:Web}<!--Del-->、[FormComponent]{@link @global:FormComponent}<!--DelEnd-->、[XComponent]{@link @global:XComponent}，以及与第三方UI框架对接的场景。在上述场景下，该回调接口无法生效。
    * 组件无法被无障碍悬浮识别为可聚焦的主要原因包括，组件的无障碍重要性accessibilityLevel为"no"或者"no-hide-descendants"；
    * 组件无文本且未配置无障碍文本accessibilityText，同时不支持点击或长按操作。
+   *
+   * > **说明：**
+   * >
+   * > 本接口与onAccessibilityHover为互补关系，同一组件同一时刻仅会触发其中一个回调。该接口不支持在attributeModifier中调用。
    *
    * @param { AccessibilityTransparentCallback } callback - 提供开启朗读类辅助应用后未能被无障碍悬浮响应的触摸事件。
    *         当手指触摸在组件区域，且该组件及子组件全部没有被无障碍悬浮识别为可聚焦时，触发该回调。
@@ -25540,14 +25550,11 @@ declare class CommonMethod<T> {
   keyboardShortcut(value: string | FunctionKey, keys: Array<ModifierKey>, action?: () => void): T;
 
   /**
-   * 设置是否启用无障碍分组。启用无障碍分组后，组件及其子组件作为一整个可选中组件，无障碍服务不再关注子组件内容。
-   * 若组件启用无障碍分组，当组件不包含通用文本属性，同时未设置无障碍文本accessibilityText时，将默认拼接其子组件的通用文本属性作为组件的合并文本。
-   * 若某一子组件没有通用文本属性，则忽略该子组件不进行拼接，此时合并文本不使用子组件的无障碍文本。
-   * 当子组件accessibilityLevel设置为"yes"时则不受accessibilityGroup约束，在满足屏幕朗读其他规则下，子组件可聚焦。
-   * 通过accessibilityPreferred启用优先拼接无障碍文本进行朗读后，将优先拼接其子组件的无障碍文本属性作为组件的合并文本。
-   * 若某一子组件未设置无障碍文本，则继续拼接该子组件的通用文本属性，若该子组件没有通用文本属性，则忽略该子组件不进行拼接。
-   * 从API version 23开始，通过accessibilityOptions中的相关配置项（stateControllerRoleType或stateControllerId、
-   * actionControllerRoleType或actionControllerId），可以指定一个特定子组件，由该子组件的状态信息和点击事件来接管当前聚合组件的无障碍能力。
+   * 设置是否启用无障碍分组。启用无障碍分组后，组件及其子组件作为一整个可选中组件，无障碍服务不再关注子组件内容。 若组件启用无障碍分组，当组件不包含通用文本属性，同时未设置无障碍文本accessibilityText时，将默认拼接其子组件的通用文本属性作为组件的合并文本。若某一子组件没有通用文本属性，则忽略该子组件不进行拼接，此时合并文本不使用子组件的无障碍文本。 当子组件accessibilityLevel设置为"yes"时则不受accessibilityGroup约束，在满足屏幕朗读其他规则下，子组件可聚焦。
+   *
+   * > **说明：**
+   * >
+   * > 该接口不支持在attributeModifier中调用。
    *
    * @param { boolean } value - 无障碍分组，设置为true时表示该组件及其所有子组件为一整个可以选中的组件，无障碍服务将不再关注其子组件内容，会合并子组件的文本与无障碍信息，并将其发送至无障碍服务；
    *         设置为false表示不启用无障碍分组。
@@ -25572,6 +25579,10 @@ declare class CommonMethod<T> {
    * 从API version 23开始，通过accessibilityOptions中的相关配置项（stateControllerRoleType或stateControllerId、
    * actionControllerRoleType或actionControllerId），可以指定一个特定子组件，由该子组件的状态信息和点击事件来接管当前聚合组件的无障碍能力。
    *
+   * > **说明：**
+   * >
+   * > 该接口不支持在attributeModifier中调用。
+   *
    * @param { boolean } isGroup - 无障碍分组，设置为true时表示该组件及其所有子组件为一整个可以选中的组件，无障碍服务将不再关注其子组件内容，会合并子组件的文本与无障碍信息，并将其发送至无障碍服务；
    *         设置为false表示不启用无障碍分组。
    *     默认值：false
@@ -25590,7 +25601,11 @@ declare class CommonMethod<T> {
   accessibilityGroup(isGroup: boolean, accessibilityOptions: AccessibilityOptions): T;
 
   /**
-   * 设置无障碍文本，支持通过Resource引用资源文件。当组件不包含文本属性时，开发人员可通过设置无障碍文本属性，使不包含文字信息的组件能够播报无障碍文本的内容；当组件同时包含文本属性时，在朗读场景仅播报无障碍文本。
+   * 设置无障碍文本。当组件不包含文本属性时，开发人员可通过设置无障碍文本属性，使不包含文字信息的组件能够播报无障碍文本的内容；当组件同时包含文本属性时，在朗读场景仅播报无障碍文本。
+   *
+   * > **说明：**
+   * >
+   * > 该接口不支持在attributeModifier中调用。
    *
    * @param { string } value - 无障碍文本，当组件不包含文本属性时，屏幕朗读选中此组件时不播报，使用者无法清楚地知道当前选中了什么组件。
    *         为了解决此场景，开发人员可为不包含文字信息的组件设置无障碍文本，当屏幕朗读选中此组件时播报无障碍文本的内容，帮助屏幕朗读的使用者清楚地知道自己选中了什么组件。
@@ -25671,6 +25686,10 @@ declare class CommonMethod<T> {
   /**
    * 设置无障碍文本，支持通过Resource引用资源文件。当组件不包含文本属性时，开发人员可通过设置无障碍文本属性，使不包含文字信息的组件能够播报无障碍文本的内容；当组件同时包含文本属性时，在朗读场景仅播报无障碍文本。
    *
+   * > **说明：**
+   * >
+   * > 该接口不支持在attributeModifier中调用。
+   *
    * @param { Resource } text - 无障碍文本引用资源，当组件不包含文本属性时，屏幕朗读选中此组件时不播报，使用者无法清楚地知道当前选中了什么组件。
    *         为了解决此场景，开发人员可为不包含文字信息的组件设置无障碍文本，当屏幕朗读选中此组件时播报无障碍文本的内容，帮助屏幕朗读的使用者清楚地知道自己选中了什么组件。
    *     **说明：**<br/>若组件既拥有文本属性，又拥有无障碍文本属性，则组件被选中时，仅播报无障碍文本内容。
@@ -25732,6 +25751,10 @@ declare class CommonMethod<T> {
   /**
    * 设置组件的文本提示信息，仅在与车机交互的场景下供车机的无障碍服务监听并响应。
    *
+   * > **说明：**
+   * >
+   * > 从API version 20开始，该接口支持在attributeModifier中调用。该接口用于设置组件通用属性，通过该属性接口进行配置的文本内容仅会被车机的无障碍服务所监听并响应，因此该接口仅在与车机交互的场景下生效<!--RP1--><!--RP1End-->。
+   *
    * @param { string } value - 组件的文本提示信息，仅在与车机交互的场景下供车机的无障碍服务监听并响应。
    * @returns { T } 返回当前对象。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -25744,7 +25767,11 @@ declare class CommonMethod<T> {
   accessibilityTextHint(value: string): T;
 
   /**
-   * 设置无障碍说明，支持通过Resource引用资源文件。该属性用于为用户进一步说明当前组件，开发人员可为组件设置相对较详细的解释文本，帮助用户理解将要执行的操作。
+   * 设置无障碍说明。该属性用于为用户进一步说明当前组件，开发人员可为组件设置相对较详细的解释文本，帮助用户理解将要执行的操作。
+   *
+   * > **说明：**
+   * >
+   * > 该接口不支持在attributeModifier中调用。
    *
    * @param { string } value - 无障碍说明，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，帮助用户理解将要执行的操作。如帮助用户理解将要执行的操作可能导致什么后果，尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件既拥有文本属性又拥有无障碍说明属性，则组件被选中时，先播报组件的文本属性，再播报无障碍说明属性的内容。
    *     默认值：“”
@@ -25760,6 +25787,10 @@ declare class CommonMethod<T> {
 
   /**
    * 设置无障碍说明，支持通过Resource引用资源文件。该属性用于为用户进一步说明当前组件，开发人员可为组件设置相对较详细的解释文本，帮助用户理解将要执行的操作。
+   *
+   * > **说明：**
+   * >
+   * > 该接口不支持在attributeModifier中调用。
    *
    * @param { Resource } description - 无障碍说明引用资源，用于为用户进一步说明当前组件，开发人员可为组件的该属性设置相对较详细的解释文本，帮助用户理解将要执行的操作。
    *         如帮助用户理解将要执行的操作可能导致什么后果，尤其是当这些后果无法从组件本身属性与无障碍文本中了解到时。若组件既拥有文本属性又拥有无障碍说明属性，则组件被选中时，先播报组件的文本属性，再播报无障碍说明属性的内容。
@@ -25815,6 +25846,10 @@ declare class CommonMethod<T> {
   /**
    * 无障碍节点是否选中的状态维护，用于支持多选，表示组件是否被选中。此接口只影响屏幕朗读场景下的组件状态播报信息。
    *
+   * > **说明：**
+   * >
+   * > 从API version 20开始，该接口支持在attributeModifier中调用。
+   *
    * @param { boolean } isCheck - 用于表示组件是否被选中。<br/>支持的值为：<br/>true：当前组件被选中。<br/>false：当前组件未被选中。<br/>
    *         undefined：由组件自行确定选中状态。<br/>默认值：undefined
    *     **说明：**<br/>1. 使用该接口设置true或false后，会默认修改该组件的checkable属性为true。
@@ -25834,6 +25869,10 @@ declare class CommonMethod<T> {
 
   /**
    * 无障碍节点是否选中的状态维护，用于支持单选，表示组件是否被选中。此接口只影响屏幕朗读场景下的组件状态播报信息。
+   *
+   * > **说明：**
+   * >
+   * > 从API version 20开始，该接口支持在attributeModifier中调用。
    *
    * @param { boolean } isSelect - 用于表示组件是否被选中。<br/>支持的值为：<br/>true：当前组件被选中。<br/>false：当前组件未被选中。<br/>
    *         undefined：由组件自行确定选中状态。<br/>默认值：undefined
@@ -26128,6 +26167,11 @@ declare class CommonMethod<T> {
   /**
    * 设置无障碍焦点绿框的绘制层级。
    *
+   * > **说明：**
+   * >
+   * > 1. 在聚焦节点层级绘制获焦无障碍绿框，默认使用该层级绘制，由于组件的绘制顺序以及图形绘制顺序，绘制的绿框会被父组件或者Z序控制更高的兄弟组件遮挡裁切。
+   * > 2. 在Z序控制顶层绘制绿框情况下，可以避免由于组件遮挡overlay、裁切clip导致无障碍绿框无法正常显示。但由于具备较高的绘制层级，如果在交互过程中需要遮挡当前获焦的组件，且不希望显示无障碍绿框，则不适合使用该配置。
+   *
    * @param { FocusDrawLevel } drawLevel - 无障碍焦点绿框的绘制层级，用于控制绿框的绘制位置。默认情况下在聚焦节点层级绘制（即绘制聚焦节点本身）。
    *         可选值及含义参见FocusDrawLevel枚举，包括在聚焦节点层级绘制和在Z序控制顶层绘制两种模式。
    * @returns { T } 返回当前对象。
@@ -26377,6 +26421,7 @@ declare class CommonMethod<T> {
    * @returns { T } 返回当前组件，可用于链式调用。
    * @syscap SystemCapability.ArkUI.ArkUI.Full
    * @stagemodelonly
+   * @crossplatform
    * @atomicservice
    * @since 26.0.0 dynamic
    */
