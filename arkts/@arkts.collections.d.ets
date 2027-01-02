@@ -5175,10 +5175,11 @@ declare namespace collections {
      * Obtains the index of the last occurrence of the specified value in this ArkTS Int32Array.
      *
      * @param { number } searchElement - Value to search for.
-     * @param { number } [fromIndex] - Index from which the search starts. The default value is the ArkTS Int32Array
-     *     length minus 1 (i.e., starting from the end). If the index is greater than or equal to the length of the
-     *     ArkTS Int32Array, **-1** is returned. If a negative number is passed in, the search starts from the end
-     *     of the ArkTS Int32Array.
+     * @param { number } [fromIndex] - Index from which the search starts, searching backward from that position.
+     *     The default value is the ArkTS Int32Array length minus 1 (i.e., starting from the end). If the index is
+     *     greater than or equal to the length of the ArkTS Int32Array, the search starts from the end and proceeds
+     *     backward. If the provided index value is negative, it is regarded as an offset from the end of the array,
+     *     and the search proceeds from back to front.
      * @returns { number } Index of the last occurrence of the value. If the value is not found, **-1** is returned.
      * @throws { BusinessError } 10200011 - The lastIndexOf method cannot be bound.
      * @throws { BusinessError } 10200201 - Concurrent modification error.
